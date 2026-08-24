@@ -1,0 +1,32 @@
+# ROS 2
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ML
+*.pt
+*.pth
+*.onnx
+
+# ROS bags
+*.db3
+*.mcap
+
+# Large datasets
+datasets/*
+
+# Experiment temporary files
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
