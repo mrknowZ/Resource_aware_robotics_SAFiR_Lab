@@ -1,198 +1,134 @@
 # Resource-Aware Off-Road Exploration Project Plan
 
-## Main Objective
+## Project Status
 
-Develop an autonomous UGV exploration system that uses aerial information and onboard resource state to maximize exploration efficiency.
+The project is currently in **Phase 1: System Setup and Baselines**. Later-phase components described here are planned research work and must not be implemented until their prerequisites and phase gates are satisfied.
 
-Primary platforms:
+## Research Objective
 
-- Clearpath Jackal
-- Clearpath Husky
+Develop an autonomous exploration framework for Clearpath Jackal and Husky UGVs that maximizes useful area coverage while accounting for travel distance, terrain risk, energy use, and onboard computation. The system will combine local robot sensing with aerial or satellite priors, but local perception and Nav2 will retain responsibility for immediate motion safety.
 
-## Overall Architecture
+The primary research questions are:
 
-Aerial / Satellite Image
-        |
-        v
-DINOv2 Visual Features
-        |
-        v
-JAFAR Feature Upsampling
-        |
-        v
-Global Traversability Prediction
-        |
-        +------------------+
-        |                  |
-        v                  v
-Traversability Cost    Energy Cost
-        |                  |
-        +---------+--------+
-                  |
-                  v
-        Resource-Aware Planner
-                  ^
-        +---------+----------+
-        |         |          |
-        v         v          v
-Local LiDAR   Battery     CPU/GPU
-Camera        Power       Temperature
-        |         |          |
-        +---------+----------+
-                  |
-                  v
-                 Nav2
-                  |
-                  v
-          Jackal / Husky
+1. How much do aerial terrain priors improve exploration efficiency beyond local-only exploration?
+2. How can terrain-dependent energy and compute costs be incorporated into frontier selection?
+3. How should exploration degrade as energy or compute resources become constrained?
+4. Which aerial representation among DINOv2, DINOv2 with JAFAR, and DINOv3 is most useful for global traversability prediction?
+
+## Target Platforms
+
+- Development: Ubuntu 22.04, ROS 2 Humble, Python 3.10
+- Robots: Clearpath Jackal (primary) and Clearpath Husky (secondary)
+- Baseline simulation: Clearpath/Gazebo with Nav2
+- Photorealistic and aerial simulation: HERCULES with Unreal Engine and AirSim/Cosys-AirSim
+- Final validation: real Jackal and Husky experiments after simulation gates are met
+
+## System Concept
+
+The system has three information layers:
+
+1. **Local safety and navigation:** LiDAR/camera perception, odometry, IMU, local costmaps, controller feedback, and Nav2.
+2. **Long-range priors:** aerial or satellite imagery, terrain features, predicted traversability, uncertainty, and predicted route energy.
+3. **Mission and resource reasoning:** frontier detection, resource monitoring, utility scoring, degraded modes, and return-energy constraints.
+
+The aerial/global layer informs long-range frontier ranking. It is not a substitute for local obstacle detection, Nav2 costmaps, controller safeguards, or physical-robot safety procedures. The detailed component boundaries and data flow are defined in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Planner Objective
 
-For each candidate exploration frontier f:
+For each feasible frontier candidate \(f\), the planned classical frontier scorer is:
 
-U(f) =
-wI * InformationGain(f)
-- wD * Distance(f)
-- wT * TraversabilityCost(f)
-- wE * EnergyCost(f)
-- wC * ComputeCost(f)
+\[
+U(f) = w_I I(f)
+       - w_D D(f)
+       - w_T T(f)
+       - w_E E(f)
+       - w_C C(f)
+\]
 
-Choose:
+where:
 
-f* = argmax U(f)
+- \(I(f)\): expected information gain
+- \(D(f)\): travel-distance or path cost
+- \(T(f)\): traversability and terrain-risk cost
+- \(E(f)\): predicted energy cost
+- \(C(f)\): predicted compute cost
+- \(w_I, w_D, w_T, w_E, w_C\): documented experimental weights
 
-## Global vs Local Navigation
+The selected frontier is \(f^* = \arg\max_f U(f)\), subject to feasibility, Nav2 planning, safety constraints, and a return-energy reserve. Classical, interpretable resource-aware frontier planning will be established before considering RL or CMDP methods.
 
-Global information:
+## Technical Workstreams
 
-- satellite images
-- UAV imagery
-- terrain priors
-- DEM/slope
-- predicted traversability
-- predicted energy
+### Robotics Baseline
 
-Local information:
+Establish a reproducible ROS 2, Clearpath, Gazebo, Nav2, SLAM, sensor, and resource-monitoring baseline. This is the only active implementation workstream during Phase 1.
 
-- 3D LiDAR
-- camera
-- odometry
-- IMU
-- local obstacles
+### Local Traversability
 
-Global maps guide long-range decisions.
+Estimate terrain condition from onboard sensing and vehicle response. Candidate evidence includes LiDAR geometry, camera observations, slope, roughness, and platform response. The output will be a local traversability representation consumable by navigation and later learning pipelines.
 
-Local perception always has priority for immediate safety and obstacle avoidance.
+### Aerial Feature Pipeline
 
-## Traversability Pipeline
+Georeference and tile aerial imagery, then evaluate DINOv2, DINOv2 with JAFAR, and DINOv3 representations under a common protocol. Model choice will be evidence-based rather than assumed in advance.
 
-Satellite RGB
-    |
-    v
-DINOv2
-    |
-    v
-JAFAR
-    |
-    v
-Dense visual features
+### Global Traversability and Uncertainty
 
-Robot measurements:
-GPS + terrain observations + local traversability
-    |
-    v
-Training samples
-    |
-    v
-Regression / Gaussian Process
-    |
-    v
-Global traversability map
+Associate sparse robot measurements with aerial features and learn global terrain-cost predictions. Initial interpretable baselines may include Random Forest, XGBoost, or an MLP; uncertainty-aware methods such as Gaussian Process Regression can be evaluated after the baseline is working.
 
-## Energy Pipeline
+### Terrain-Dependent Energy
 
-Record:
+Model energy per metre or route energy from terrain, slope, speed, turning, platform state, and measured electrical data. Route-level estimates will later contribute to frontier utility and return-home checks.
 
-- position
-- terrain
-- speed
-- slope
-- turning
-- voltage
-- current
-- power
-- energy
+### Resource-Aware Exploration
 
-Learn:
+Combine information gain, distance, traversability, energy, and compute estimates in an interpretable frontier scorer. Resource state will also determine inference frequency, planning frequency, candidate count, and degraded-mode behavior.
 
-Energy per meter =
-f(terrain, slope, speed, turning)
+### Simulation and Real-World Validation
 
-Use predicted energy along planned paths.
+Use Clearpath/Gazebo for ROS/Nav2 baseline testing and HERCULES for larger photorealistic and aerial experiments. Real Jackal/Husky validation follows successful simulation, safety review, and explicit human control of any motion-producing commands.
 
-## Compute-Aware Pipeline
+## Baselines and Comparisons
 
-Monitor:
+The intended staged comparison is:
 
-- CPU
-- GPU
-- RAM
-- temperature
-- inference latency
-- computer power
-- battery
+- **B0:** Standard Nav2 point-to-point navigation
+- **B1:** Classical frontier exploration
+- **B2:** Local traversability-aware frontier exploration
+- **B3:** Aerial-prior frontier exploration
+- **B4:** Full resource-aware frontier exploration
 
-Reduce computational load when resources become constrained.
+Each new baseline should add one clearly attributable capability. Ablations should separately evaluate traversability, aerial priors, energy cost, compute cost, uncertainty, and degraded-mode behavior.
 
-## Degraded Mode
+## Evaluation Metrics
 
-Normal mode:
+Primary mission metrics:
 
-- full perception
-- frequent planning
-- full model inference
+- area coverage and useful information gained
+- mission time and path length
+- total energy and area per joule
+- success rate, interventions, and return-home success
+- terrain-risk exposure and navigation failures
+- CPU usage, RAM usage, inference latency, and area per CPU-second
 
-Moderate-resource mode:
+Additional metrics may be introduced when a later phase requires them, but definitions, units, sampling rates, and aggregation methods must be recorded before comparison.
 
-- reduced inference frequency
-- reduced planning frequency
-- fewer frontier candidates
+## Execution Principles
 
-Low-resource mode:
+- Advance one phase at a time using the gates in [PHASES.md](PHASES.md).
+- Keep ROS integration modular and keep reusable ML/model logic separate from ROS nodes.
+- Preserve a local-only fallback when aerial data or learned predictions are missing or stale.
+- Version configurations, parameters, datasets, model artifacts, and evaluation scripts.
+- Record important experiments using the repository experiment protocol and log.
+- Record architecture-affecting choices in `docs/DECISIONS.md` before implementation.
+- Do not treat planned architecture as implemented capability.
 
-- minimum required perception
-- return-home priority
-- preserve battery reserve
+## Expected Research Outputs
 
-Return-home constraint:
-
-Remaining Energy >
-Estimated Return Energy + Safety Reserve
-
-If false:
-
-stop exploration and return home.
-
-## Evaluation
-
-Compare:
-
-B0 - Standard Nav2
-B1 - Frontier exploration
-B2 - Local traversability-aware exploration
-B3 - Aerial-prior exploration
-B4 - Resource-aware exploration
-
-Primary metrics:
-
-- coverage %
-- mission time
-- path length
-- total energy
-- area / Joule
-- CPU usage
-- GPU usage
-- area / CPU-second
-- success rate
-- interventions
-- return-home success
+- reproducible ROS 2 and simulation baseline
+- local traversability mapping component
+- benchmarked aerial feature representations
+- global traversability and uncertainty maps
+- terrain-dependent energy model
+- classical resource-aware frontier planner and degraded modes
+- Clearpath/Gazebo and HERCULES experiment results
+- real-robot validation results after simulation approval gates
+- ablation study, technical documentation, and research paper draft
