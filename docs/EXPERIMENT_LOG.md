@@ -485,3 +485,553 @@ Threats to validity: Zero local packages means the result cannot establish compi
 Next action: Run a bounded, no-motion SLAM Toolbox validation in the isolated `/opt/ros/humble` Jackal Fortress simulation before starting Nav2.
 
 ---
+
+### Experiment: `20260826T165802Z_jackal_clearpath-gz_slam-pre-b0_r01`
+
+Status: `valid_with_deviations`
+
+Date: 2026-08-26
+
+UTC start/end: valid simulator 2026-08-26T16:58:02Z / approximately 17:07:12Z; SLAM 17:04:05Z / approximately 17:06:43Z; post-shutdown process check completed at 17:07:34Z
+
+Local timezone: America/Toronto, EDT (UTC-04:00)
+
+Git commit: `c2e837e5a7434c5f2461fe745fb814b2ebaccaa0`
+
+Branch and dirty state: `main`; clean before execution and before documentation updates
+
+Platform: simulated Clearpath Jackal J100 (`j100-0000`)
+
+Environment: Ubuntu 22.04.5; ROS 2 Humble; isolated `env -i` Bash with `/opt/ros/humble` plus `/home/holetown/resource_aware_exploration/ros2_ws/install`; Python 3.10.12 at `/usr/bin/python3`; ROS domain 98 with `ROS_LOCALHOST_ONLY=1`; Ignition partition `resource_aware_slam_20260826T165335Z`
+
+Planner: `not_applicable: SLAM pipeline validation; Nav2 was not started`
+
+Baseline: `pre-B0 Phase 1 SLAM integration validation`
+
+Operator/observer: Codex under the user's explicit simulation-only, no-motion task authorization
+
+#### Objective and Hypothesis
+
+Objective: Determine whether installed SLAM Toolbox can consume the simulated J100 LaserScan and odometry/TF stack, publish a minimally sane map and `map→odom`, remain stable without motion, and shut down cleanly.
+
+Alternative hypothesis: SLAM Toolbox 2.6.10 can satisfy every bounded no-motion pipeline criterion when connected to the verified lidar3d-only J100 interfaces without tuning the mapper.
+
+Null hypothesis: A missing/incompatible scan, invalid TF chain, SLAM launch failure, absent map or `map→odom`, blocking runtime error, motion command, or incomplete shutdown prevents the pipeline from passing.
+
+Independent variable: `not_applicable: single-configuration readiness validation`
+
+Primary metric and expected direction: Binary pass of all 12 user-defined integration criteria; expected result `PASS`.
+
+Secondary metrics: Scan and odometry rates, effective parameters, topic endpoints, TF edge rates, occupancy-grid metadata/value counts, node survival, diagnostic log content, and process cleanup.
+
+Success criteria: Clean approved overlay; J100 spawn; suitable LaserScan and odometry; valid robot TF; SLAM launch and scan subscription; `/map`; `map→odom`; no blocking/repeating TF failure; no motion command; clean shutdown.
+
+Abort/invalidation criteria: Environment contamination; PointCloud2-only input; disconnected robot TF; physical-robot evidence; any motion command; simulator/SLAM fatal failure; or inability to stop only task-owned sessions.
+
+Planned repetitions and seed: One bounded readiness run; simulator default seed was not explicitly set or recorded.
+
+#### Configuration and Controls
+
+Configuration: `/etc/clearpath/robot.yaml`, SHA-256 `1dfebdea57c7467f02e3ddc15aaaedbbcc175c4da78eff5c8b6e1d62bc76ac59`; J100; namespace `j100_0000`; Clearpath 1.3.3; SLAM Toolbox 2.6.10; `generate:=false`.
+
+World/map/route and revision: Packaged `/opt/ros/humble/share/clearpath_gz/worlds/warehouse.sdf`, SHA-256 `493b18a64ca97d412564eadbce61f7b359e6eb677eedd60715077a83eef34dd7`; no route or navigation goal.
+
+Initial state/pose: x=0.0 m, y=0.0 m, z=0.3 m, yaw=0.0 rad; spawned model `j100_0000/robot`.
+
+Mission budget and return reserve: `not_applicable: no motion mission or return behavior`
+
+Sensors, topics, and logging rates: `/j100_0000/sensors/lidar3d_0/scan` (`sensor_msgs/msg/LaserScan`, approximately 20 Hz, frame `lidar3d_0_laser`); `/j100_0000/sensors/lidar3d_0/points` (`PointCloud2`, not echoed or consumed by SLAM); raw `/j100_0000/platform/odom`; filtered `/j100_0000/platform/odom/filtered` approximately 50 Hz; `/j100_0000/tf`; `/j100_0000/tf_static`; no ROS bag.
+
+Controlled variables: Packaged Fortress warehouse/J100 baseline; localhost-only DDS; task-specific Ignition partition; stationary spawn; simulated time; no Nav2, RViz, goal, `cmd_vel`, map save, parameter tuning, physical-robot interface, or high-bandwidth payload echo.
+
+Known uncontrolled variables: Simulator scheduling, graphical/display stack, cached Gazebo assets, default simulator seed, and package-emitted startup warnings.
+
+Commands:
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/holetown/resource_aware_exploration/ros2_ws/install/local_setup.bash
+
+ros2 launch clearpath_gz simulation.launch.py \
+  setup_path:=/etc/clearpath \
+  world:=warehouse \
+  rviz:=false \
+  generate:=false
+
+ros2 run slam_toolbox async_slam_toolbox_node --ros-args \
+  -r __node:=slam_toolbox \
+  --params-file /opt/ros/humble/share/slam_toolbox/config/mapper_params_online_async.yaml \
+  -p use_sim_time:=true \
+  -p base_frame:=base_link \
+  -p odom_frame:=odom \
+  -p map_frame:=map \
+  -p scan_topic:=/j100_0000/sensors/lidar3d_0/scan \
+  -r /tf:=/j100_0000/tf \
+  -r /tf_static:=/j100_0000/tf_static
+```
+
+Both foreground sessions used the isolated environment, domain 98, `ROS_LOCALHOST_ONLY=1`, and the task partition above. The installed asynchronous parameter file remained unchanged; SHA-256 `45c1854a72e9fa9b0b1b8b770efd9f81b354867b87bb89eed9ad53b741513f34`.
+
+Deviations from registered plan: A preliminary simulator launch at 16:56:26Z was stopped before validation because the default sandbox denied required localhost DDS sockets. No task process remained. The valid run was repeated outside that socket restriction under the user's authorization. SLAM remained active for approximately 158 seconds rather than the requested approximate 30–60 seconds while the bounded graph, map, TF, stability, and shutdown evidence was collected. No success criterion was weakened.
+
+#### Safety and Approvals
+
+Execution type: `simulation`
+
+Physical-robot motion approval: `not_applicable: localhost-only ROS domain and simulated hardware; no motion command or navigation goal was sent`
+
+Safety operator and emergency-stop check: `not_applicable: isolated no-motion simulation`
+
+GPU approval: Normal Gazebo execution was explicitly authorized by this simulation task; GPU inspection, diagnostics, telemetry, configuration, and separate GPU workloads were not authorized.
+
+GPU use/telemetry: `not_collected: GPU inspection and telemetry not authorized`
+
+Safety events: None. No `cmd_vel`, goal, Nav2, physical-robot interface, package installation, `sudo`, storage action, or GPU inspection/configuration command was used.
+
+#### Artifacts
+
+Experiment metadata/configuration: This entry and the matching status in `docs/CURRENT_STATUS.md` and `docs/PHASES.md`; no separate repository experiment directory was created.
+
+Simulator launch log: `/tmp/resource_aware_slam_20260826T165335Z.zsc1ZE/ros_logs/2026-08-26-12-58-02-211724-holetown-desktop-141569/launch.log` (5,717 bytes), SHA-256 `e96a0bd9c2228d2d0e62f9473cf278ab1e32c937df54d8f41c201baa0200261b`.
+
+SLAM log: `/tmp/resource_aware_slam_20260826T165335Z.zsc1ZE/ros_logs/async_slam_toolbox_node_143324_1787763845654.log` (469 bytes), SHA-256 `6bf0035117bab97079c17f19ce0a05020ed378870f05c8d6e630e106cb9131b7`.
+
+Raw ROS bag/telemetry: `not_collected: bounded readiness validation used lightweight live probes only`
+
+Derived results: `not_created: summarized map and TF evidence is recorded below`
+
+Analysis script commit/configuration: Inline read-only ROS 2 graph, rclpy occupancy-grid/TF summary probes, and bounded `tf2_echo` commands at the Git commit above.
+
+Checksums or manifest: Robot, world, parameter, and log checksums are recorded in this entry. The combined `/etc/clearpath` file-content digest matched before and after: `bbf9b061f6bef95d3a44f002f79cc43a63a499471ad6620858c072fd136c6b85`.
+
+#### Results
+
+| Required item | Runtime evidence | Classification |
+|---|---|---|
+| Environment isolation | AMENT only `/opt/ros/humble`; local install in COLCON; no forbidden path; localhost-only domain 98 | **PASS** |
+| Simulation | Fortress 6.18.0 loaded `warehouse`; `j100_0000/robot` was listed | **PASS** |
+| LaserScan available | `/j100_0000/sensors/lidar3d_0/scan`, LaserScan, frame `lidar3d_0_laser`, approximately 20.0 Hz | **PASS** |
+| Odometry | Raw and filtered topics present; filtered approximately 50.0 Hz; live `odom→base_link` TF | **PASS** |
+| Pre-SLAM TF | `odom→base_link→chassis_link→default_mount→lidar3d_0_link→lidar3d_0_laser` resolved; no duplicate edge stream observed | **PASS** |
+| SLAM launch | `/slam_toolbox` used packaged async mapper plus required interface overrides | **PASS** |
+| Scan ingestion | SLAM endpoint subscribed to the LaserScan; the runtime console reported `Registering sensor: [Custom Described Lidar]` | **PASS** |
+| Map publication | Sole `/slam_toolbox` publisher on `/map` and `/map_metadata` | **PASS** |
+| Map sanity | Frame `map`; 0.05 m; 599×503; 301,297 cells; 7,982 known, 7,890 free, 92 occupied above 50, 293,315 unknown, 0 invalid | **PASS** |
+| Map timestamp | Distinct map stamps 464.901 and 469.950 simulated seconds | **PASS** |
+| `map→odom` TF | Approximately 49.9 Hz; composed `map→lidar3d_0_laser` lookup succeeded | **PASS** |
+| Runtime stability | SLAM alive at the end of the observation; no fatal, extrapolation, or message-filter failure in its log | **PASS** |
+| No robot motion commanded | No publish, goal, or motion command was issued; sampled transforms remained at the stationary spawn | **PASS** |
+| Clean shutdown | SLAM exit 0, simulator launch exit 0, all recorded PIDs absent, empty task-domain ROS graph | **PASS** |
+
+The TF graph showed five advertised dynamic publishers before SLAM, including nodes that create publishers even when their configured TF output is disabled. A six-second edge sample contained one `odom→base_link` stream at approximately 50 Hz. After SLAM started, one `map→odom` edge stream appeared at approximately 50 Hz. Humble's rclpy callback did not expose publisher GIDs, so unique publisher authority was not proven; the bounded samples found one stream for each reported edge and no TF-conflict warning.
+
+| Metric | Value | Unit/source/definition |
+|---|---:|---|
+| Mission time | `not_applicable` | no navigation or mapping-performance mission |
+| SLAM active time | 158 | s; process log interval, approximately |
+| Path length | `not_collected` | no motion command; no trajectory metric recorded |
+| Total energy | `not_collected` | outside readiness scope |
+| CPU mean / p95 / max | `not_collected` | resource monitor not started |
+| GPU mean / p95 / max | `not_collected: GPU inspection and telemetry not authorized` | not measured |
+| RAM mean / p95 / max | `not_collected` | resource monitor not started |
+| Temperature mean / max | `not_collected` | resource monitor not started |
+| Success | `true` | all 12 requested no-motion integration criteria passed |
+| Interventions | 3 | preliminary sandbox-attempt shutdown; planned SLAM shutdown; planned simulator shutdown |
+| Return outcome | `not_applicable` | no motion or return behavior |
+
+Terminal state and reason: All evidence was collected; SLAM was stopped first with Ctrl-C and exited 0; simulation remained live, then its foreground launch was stopped with Ctrl-C and exited 0. Gazebo's child status `-2` reflects the planned SIGINT.
+
+Intervention timestamps/categories: Approximately 16:56:27Z, aborted sandbox-restricted launch; approximately 17:06:43Z, planned SLAM shutdown; approximately 17:07:11Z, planned simulator shutdown.
+
+Return trigger, completion, and reserve: `not_applicable`
+
+Problems: The packaged async profile warned once that its configured 0.0 m minimum range is below the LiDAR's 0.9 m minimum supported range. The valid simulator retained prior non-blocking diagnostics, including an ERROR-level missing-joystick message for `/dev/input/ps4`, plus warnings for startup IMU free-fall, the renamed control plugin, controller-period mismatch, QML/EGL, and assets. Short bounded `tf2_echo` probes ended while still reporting unknown frames during discovery; separate live TF edge and composed-chain probes subsequently established the chains reported above, but those probe outputs were not retained as standalone artifacts. The preliminary sandbox attempt produced local-socket errors and was terminated before validation. No repeated blocking SLAM TF error occurred.
+
+Data quality limitations: One stationary run; no ROS bag; no map saved; no motion; no mapping coverage/completeness assessment; no localization-accuracy, loop-closure, dynamic-obstacle, or navigation test. Publisher-GID attribution for individual TF edges was unavailable through the installed Humble rclpy API.
+
+Post-run validation: `valid_with_deviations`
+
+Validation reason: All requested success criteria passed, configuration content was unchanged, and cleanup was complete. The preliminary socket-restricted attempt and 158-second SLAM duration are retained as procedural deviations.
+
+#### Interpretation
+
+Conclusion: SLAM Toolbox is compatible with the simulated J100 LaserScan and odometry/TF stack when the actual lidar3d topic, `base_link`, and namespaced TF buses are supplied at runtime. This proves pipeline readiness only, not mapping performance.
+
+Does the result support the hypothesis?: Yes.
+
+Threats to validity: Stationary single run; transient runtime overrides instead of a project-owned configuration; 3D LiDAR-derived LaserScan geometry; no publisher-GID attribution; no motion, navigation, or saved-map evaluation.
+
+Next action: Perform a bounded no-motion Nav2 bringup validation in the same isolated Jackal Fortress simulation, without sending a navigation goal.
+
+---
+
+### Experiment: `20260826T181704Z_jackal_nav2-bringup-preflight_r01`
+
+Status: `aborted`
+
+Date: 2026-08-26
+
+UTC start/end: 2026-08-26T18:17:04Z / 2026-08-26T18:20:30Z
+
+Local timezone: America/Toronto, EDT (UTC-04:00)
+
+Git commit: `c2e837e5a7434c5f2461fe745fb814b2ebaccaa0`
+
+Branch and dirty state: `main`; dirty before this preflight with the three requested documentation updates from the completed SLAM task
+
+Platform: intended simulated Clearpath Jackal J100 (`j100-0000`); no simulator was launched
+
+Environment: Ubuntu 22.04.5; ROS 2 Humble; isolated `env -i` Bash with `/opt/ros/humble` plus `/home/holetown/resource_aware_exploration/ros2_ws/install`; Python 3.10.12 at `/usr/bin/python3`; reserved ROS domain 99 with `ROS_LOCALHOST_ONLY=1`; no ROS graph was started
+
+Planner: `not_started: mandatory configuration STOP gate reached before Nav2 launch`
+
+Baseline: `pre-B0 Phase 1 Nav2 configuration preflight`
+
+Operator/observer: Codex under the user's simulation-only, no-motion validation request
+
+#### Objective and Hypothesis
+
+Objective: Determine whether the installed Clearpath Humble J100 Nav2 profile is appropriate unchanged for the previously verified simulated lidar3d J100 and root-map SLAM pipeline.
+
+Alternative hypothesis: `clearpath_nav2_demos` 1.0.0 provides an unchanged J100 profile that connects to the available LaserScan and SLAM map and is therefore eligible for bounded no-motion launch.
+
+Null hypothesis: The packaged profile assumes unavailable sensor or map interfaces and must not be launched under the task's explicit STOP rule.
+
+Independent variable: `not_applicable: static compatibility gate`
+
+Primary metric and expected direction: Exact match between configured costmap observation topics and the selected robot's available LaserScan; expected result was a match.
+
+Secondary metrics: Package prefixes and versions, available launches, namespace behavior, frame assumptions, costmap structure, map input, and exposed launch arguments.
+
+Success criteria: Clean environment and an appropriate unchanged packaged J100 Nav2 configuration that could consume the existing scan, map, odometry, and TF interfaces.
+
+Abort/invalidation criteria: Any Project-Zero contamination or absence of an appropriate unchanged J100 configuration. The latter criterion was met.
+
+Planned repetitions and seed: One deterministic static preflight; seed not applicable.
+
+#### Configuration and Controls
+
+Configuration: `/etc/clearpath/robot.yaml`, SHA-256 `1dfebdea57c7467f02e3ddc15aaaedbbcc175c4da78eff5c8b6e1d62bc76ac59`; `clearpath_nav2_demos` 1.0.0 J100 profile `/opt/ros/humble/share/clearpath_nav2_demos/config/j100/nav2.yaml`, SHA-256 `9f4393828df40c8d880114995a62666c65bd803be999577f43914a0f19b52007`; launcher `/opt/ros/humble/share/clearpath_nav2_demos/launch/nav2.launch.py`, SHA-256 `254b27a30f83e8c1676c2068487c9a992e857aea08be8b7abd6aae02262e103e`.
+
+World/map/route and revision: Intended packaged `warehouse` world and live SLAM `/map`; neither was started; no route or goal.
+
+Initial state/pose: `not_applicable: simulator not launched`
+
+Mission budget and return reserve: `not_applicable: no navigation mission`
+
+Sensors, topics, and logging rates: Robot configuration declares lidar3d and the previously verified LaserScan is `/j100_0000/sensors/lidar3d_0/scan`; no live sensor was started in this preflight.
+
+Controlled variables: Read-only installed-package inspection; isolated package resolution; no package/configuration edit; no simulation, SLAM, Nav2, AMCL, teleop, goal, velocity publication, physical robot, GPU command, or storage-device/mount operation.
+
+Known uncontrolled variables: Existing dirty documentation state from the prior completed task; installed package contents.
+
+Commands:
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/holetown/resource_aware_exploration/ros2_ws/install/local_setup.bash
+
+ros2 pkg prefix nav2_bringup
+ros2 pkg prefix clearpath_nav2_demos
+ros2 pkg prefix clearpath_gz
+ros2 pkg prefix slam_toolbox
+
+find /opt/ros/humble/share/clearpath_nav2_demos -maxdepth 4 -type f -printf '%p\n' | sort
+sed -n '1,320p' /opt/ros/humble/share/clearpath_nav2_demos/launch/nav2.launch.py
+sed -n '1,420p' /opt/ros/humble/share/clearpath_nav2_demos/config/j100/nav2.yaml
+rg -n 'lidar|scan|namespace|base_frame|robot_base_frame|global_frame|odom|map|params|j100|slam|localization' \
+  /opt/ros/humble/share/clearpath_nav2_demos \
+  /etc/clearpath/robot.yaml \
+  /etc/clearpath/sensors \
+  /etc/clearpath/platform/config/localization.yaml
+```
+
+These ran in an isolated, non-profile, non-rc Bash environment with `PYTHONDONTWRITEBYTECODE=1`. The nominal command below was identified but **not executed**:
+
+```bash
+ros2 launch clearpath_nav2_demos nav2.launch.py \
+  setup_path:=/etc/clearpath/ \
+  use_sim_time:=true
+```
+
+Deviations from registered plan: The task stopped before simulator reproduction because the static inspection proved the mandatory Step 3 incompatibility in advance. Continuing through simulation and SLAM would not change that gate and would add unnecessary runtime.
+
+#### Safety and Approvals
+
+Execution type: `analysis only`
+
+Physical-robot motion approval: `not_applicable: no ROS graph or robot interface was started`
+
+Safety operator and emergency-stop check: `not_applicable: static inspection only`
+
+GPU approval: `absent`
+
+GPU use/telemetry: `not_collected: no GPU inspection or workload was authorized or performed`
+
+Safety events: None. No simulation, SLAM, Nav2, lifecycle transition, navigation goal, `cmd_vel`, teleop, physical-robot communication, package installation, `sudo`, configuration change, or storage-device action occurred.
+
+#### Artifacts
+
+Experiment metadata/configuration: This append-only entry and matching Phase 1 status documentation; no repository experiment directory was created.
+
+Raw ROS bag/telemetry: `not_collected: no ROS runtime occurred`
+
+Derived results: `not_created: static compatibility findings are recorded here`
+
+Analysis script commit/configuration: Direct read-only package, YAML, launch, environment, and checksum inspection at the Git commit above.
+
+Checksums or manifest: Robot, J100 Nav2 profile, and Nav2 launcher checksums are recorded above.
+
+#### Results
+
+| Required item | Evidence | Classification |
+|---|---|---|
+| Environment isolation | All four requested packages resolved from `/opt/ros/humble`; AMENT contained only `/opt/ros/humble`; local COLCON prefix only; no forbidden path | **PASS** |
+| Packaged launch inventory | `localization.launch.py`, `nav2.launch.py`, and `slam.launch.py`; no alternative lidar3d J100 Nav2 launch/profile | **PASS — inspected** |
+| Namespace and frames | Launcher derives `j100_0000`; config uses `map`, `odom`, and `base_link` | **COMPATIBLE IN PART** |
+| Local costmap configuration | 5 m × 5 m, 0.06 m resolution, J100 footprint, static/voxel/inflation layers; voxel scan source is `sensors/lidar2d_0/scan` | **BLOCKED** |
+| Global costmap configuration | 0.06 m resolution, J100 footprint, static/obstacle/inflation layers; obstacle scan source is `sensors/lidar2d_0/scan` | **BLOCKED** |
+| LaserScan compatibility | Launcher remaps only to `/j100_0000/sensors/lidar2d_0/scan`; selected robot exposes `/j100_0000/sensors/lidar3d_0/scan` | **FAIL — STOP CONDITION** |
+| Map compatibility | Costmaps resolve their static-layer map input to `/j100_0000/map`; no packaged remap connects it to the verified SLAM publisher `/map` | **BLOCKED** |
+| Launch override support | Only `use_sim_time` and `setup_path`; no scan-topic, map-topic, or parameter-file argument | **MISSING** |
+| Simulation | Not launched because the mandatory static gate failed | **NOT RUN** |
+| SLAM | Not launched; the earlier validated baseline was not reproduced | **NOT RUN** |
+| Nav2/lifecycle servers | Not launched | **NOT RUN** |
+| Costmap publication/obstacles | Not launched | **NOT RUN** |
+| TF and navigation action | Not evaluated under Nav2 | **NOT RUN** |
+| Navigation goal sent | No action invocation occurred | **NO** |
+| Motion commanded | No publisher, teleop, or goal command occurred | **NO** |
+| Clean shutdown | No task runtime process was started; the final process scan was empty | **NOT APPLICABLE** |
+
+No Nav2 nodes, lifecycle states, costmap topics, or runtime action interfaces existed because the run correctly stopped before launch.
+
+| Metric | Value | Unit/source/definition |
+|---|---:|---|
+| Runtime duration | `not_applicable` | static inspection only |
+| Path length | `not_collected` | no simulated robot or motion runtime |
+| Total energy | `not_collected` | outside static-preflight scope |
+| CPU mean / p95 / max | `not_collected` | no runtime workload |
+| GPU mean / p95 / max | `not_collected: GPU inspection not authorized` | not measured |
+| RAM mean / p95 / max | `not_collected` | no runtime workload |
+| Temperature mean / max | `not_collected` | not measured |
+| Success | `false` | mandatory packaged-configuration compatibility gate failed |
+| Interventions | 0 | no process required intervention |
+| Return outcome | `not_applicable` | no motion or mission |
+
+Terminal state and reason: Aborted at the explicit Step 3 STOP gate after identifying the exact packaged sensor and map interface incompatibilities.
+
+Intervention timestamps/categories: `not_applicable`
+
+Return trigger, completion, and reserve: `not_applicable`
+
+Problems: The packaged local and global costmaps require `sensors/lidar2d_0/scan`, but the robot has only lidar3d. The launcher hard-remaps only the nonexistent lidar2d endpoint and exposes no scan/map/parameter override. The costmaps resolve their map input to `/j100_0000/map`, with no packaged remap to the verified SLAM publisher `/map`.
+
+Data quality limitations: Static inspection only. No lifecycle, costmap, TF, action-server, stationarity, warning, or runtime-stability evidence was collected. The prior simulation and SLAM results remain separate completed baselines.
+
+Post-run validation: `valid`
+
+Validation reason: The preflight correctly exercised the required STOP rule and produced reproducible static evidence without launching an incompatible navigation stack.
+
+#### Interpretation
+
+Conclusion: The installed Clearpath J100 Nav2 profile is not appropriate unchanged for this lidar3d-only J100 and the previously verified root-map SLAM arrangement.
+
+Does the result support the hypothesis?: No; it supports the null hypothesis.
+
+Threats to validity: No runtime confirmation was attempted by design. A future project-owned compatibility configuration could resolve the static mismatches, but it was outside this task.
+
+Next action: Create and statically review a repository-owned J100 Nav2 compatibility configuration that uses `/j100_0000/sensors/lidar3d_0/scan` for both costmaps and remaps their `/j100_0000/map` input to the verified `/map`; do not launch it until that review passes.
+
+---
+
+### Experiment: `20260826T185501Z_j100_nav2-compat-static_r01`
+
+Status: `completed`
+
+Date: 2026-08-26
+
+UTC start/end: 2026-08-26T18:55:01Z / 2026-08-26T19:04:27Z
+
+Local timezone: America/Toronto, EDT (UTC-04:00)
+
+Git commit: `c2e837e5a7434c5f2461fe745fb814b2ebaccaa0`
+
+Branch and dirty state: `main`; dirty before this task with the three requested documentation updates from the completed SLAM/Nav2-preflight work; this task added the repository-owned package and updated the four requested Phase 1 documents
+
+Platform: intended simulated Clearpath Jackal J100 (`j100-0000`); no simulator or robot process was launched
+
+Environment: Ubuntu 22.04.5; ROS 2 Humble; isolated `env -i` Bash sourced only from `/opt/ros/humble/setup.bash` for dependency checks and build; Python 3.10.12 at `/usr/bin/python3`; no Conda, venv, Project-Zero, or old workspace overlay
+
+Planner: `not_started: static configuration and build only`
+
+Baseline: `pre-B0 Phase 1 J100 Nav2 compatibility artifact`
+
+Operator/observer: Codex under the user's static-only, no-motion task
+
+#### Objective and Hypothesis
+
+Objective: Create and statically validate a minimal repository-owned J100 Nav2 compatibility package that connects the stock Clearpath costmaps to the verified lidar3d LaserScan and root `/map` interface without changing installed Clearpath or robot configuration.
+
+Alternative hypothesis: A configuration with exactly two Clearpath YAML parameter substitutions plus explicit launch remaps can satisfy every requested static compatibility and build criterion while preserving the verified namespace and frame design.
+
+Null hypothesis: Additional tuning, installed-package changes, frame renaming, or unavailable dependencies are required.
+
+Independent variable: Repository-owned lidar/map compatibility layer relative to the unchanged stock Clearpath J100 profile.
+
+Primary metric and expected direction: All ten task success criteria pass; expected result was 10/10 static criteria with no runtime launch.
+
+Secondary metrics: Exact semantic YAML difference count, launch-remap inventory, dependency prefixes, build exit code/stderr, overlay package prefix, source/install hashes, and before/after installed-configuration hashes.
+
+Success criteria: Package exists; installed Clearpath and `/etc/clearpath` remain unchanged; both costmaps use lidar3d LaserScan; root-map handling is explicit; frames and namespaced TF remain compatible; build and package-prefix checks pass; Project-Zero is absent; no runtime node starts.
+
+Abort/invalidation criteria: Missing installed dependency, any unexpected YAML semantic difference, malformed launch/manifest/CMake, unresolved scan or map path, forbidden reference, failed build/prefix check, changed installed configuration, or any runtime node launch.
+
+Planned repetitions and seed: One deterministic static review and build; seed not applicable.
+
+#### Configuration and Controls
+
+Configuration: New `ament_cmake` package `ros2_ws/src/resource_aware_bringup`; stock reference `/opt/ros/humble/share/clearpath_nav2_demos/config/j100/nav2.yaml`, SHA-256 `9f4393828df40c8d880114995a62666c65bd803be999577f43914a0f19b52007`; stock Clearpath launcher SHA-256 `254b27a30f83e8c1676c2068487c9a992e857aea08be8b7abd6aae02262e103e`.
+
+World/map/route and revision: Verified prior SLAM interface `/map` and `/map_metadata`; no world, map publisher, route, or goal was started in this task.
+
+Initial state/pose: `not_applicable: no simulator or robot runtime`
+
+Mission budget and return reserve: `not_applicable: no mission`
+
+Sensors, topics, and logging rates: Statically targeted previously verified `/j100_0000/sensors/lidar3d_0/scan` (`sensor_msgs/msg/LaserScan`, frame `lidar3d_0_laser`); no live sensor or rate was sampled.
+
+Controlled variables: Stock Clearpath parameter values; namespace `j100_0000`; frames `map`, `odom`, and `base_link`; installed Nav2 relative TF remaps; Humble-only build environment; no planner/controller tuning; no package installation; no runtime.
+
+Known uncontrolled variables: Existing dirty documentation changes; generated colcon workspace state from the earlier empty build; existing rosdep cache under `/home/holetown/.ros`.
+
+Commands:
+
+```bash
+source /opt/ros/humble/setup.bash
+
+rosdep check \
+  --from-paths /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup \
+  --ignore-src
+
+cd /home/holetown/resource_aware_exploration/ros2_ws
+colcon build --symlink-install
+
+source install/setup.bash
+ros2 pkg prefix resource_aware_bringup
+```
+
+These commands ran inside an `env -i`, non-profile, non-rc Bash environment with `PYTHONNOUSERSITE=1` and `PYTHONDONTWRITEBYTECODE=1`. Accepted read-only assertions used PyYAML with duplicate-key rejection, Python `ast.parse`/`compile`, `xml.etree.ElementTree`, `catkin_pkg`, `rg`, `sha256sum`, and `dpkg -V`. No `ros2 launch`, `ros2 run`, ROS graph, or node command was used.
+
+Deviations from registered plan: `ament_xmllint` could not retrieve the package-format XSD in the network-restricted environment; local Python XML syntax, `catkin_pkg` semantic parsing, and the clean build all passed. A supplemental inherited-shell `xmllint --noout` check resolved to the Miniforge executable and passed, but it is excluded from the clean-shell acceptance evidence. An initial rosdep check with a temporary HOME could not see the pre-existing cache and reported uninitialized; the required clean-shell check was repeated with `HOME=/home/holetown`, reading the existing cache, and passed without init/update/install. The owned YAML adds a terminal newline absent upstream; parsed configuration differs only at the two intended leaves.
+
+#### Safety and Approvals
+
+Execution type: `analysis only`
+
+Physical-robot motion approval: `not_applicable: no robot or ROS runtime`
+
+Safety operator and emergency-stop check: `not_applicable: no physical or simulated motion interface was started`
+
+GPU approval: `absent`
+
+GPU use/telemetry: `not_collected: GPU approval absent; no NVIDIA, CUDA, nvcc, or GPU command was run`
+
+Safety events: None. No Nav2, Gazebo, SLAM, lifecycle transition, navigation goal, `cmd_vel`, teleop, physical-robot communication, package installation, `sudo`, GPU action, storage-device action, or installed configuration edit occurred.
+
+#### Artifacts
+
+Experiment metadata/configuration: `ros2_ws/src/resource_aware_bringup/` and this append-only log entry; no separate experiment directory was created.
+
+Raw ROS bag/telemetry: `not_collected: no ROS runtime occurred`
+
+Derived results: Static validation output and colcon logs under `ros2_ws/log/build_2026-08-26_15-01-02/`; no dataset or runtime result was produced.
+
+Analysis script commit/configuration: Inline read-only assertions at the Git commit above; no standalone analysis script was created.
+
+Checksums or manifest: `CMakeLists.txt` `ed344c8d266cf94bfba297ad0d3a76e2429dc1dd75d8b719fdaef30656838097`; `package.xml` `d84fde57b14771d07be1f3ce4864140298e2952e3c1655e2e0ad0d984c2fc0ce`; `config/j100_nav2.yaml` `92fd9a0de6087b309d5d57987d3f68ef5206ffa2f567bfbac56fa6a4fb15ec79`; `launch/j100_nav2.launch.py` `41bef2b6ceb9d95e10efd7f173281ac204d8956856e76e81d9bae3637016baa1`.
+
+#### Results
+
+| Required item | Evidence | Classification |
+|---|---|---|
+| Package creation | Four requested source files exist under `resource_aware_bringup` | **PASS** |
+| YAML validation | Duplicate-safe parse; exact stock semantic comparison found two changed leaves and no others | **PASS** |
+| Local LiDAR compatibility | `voxel_layer.scan.topic` is `sensors/lidar3d_0/scan`; FQN costmap remap targets the verified sensor topic | **PASS** |
+| Global LiDAR compatibility | `obstacle_layer.scan.topic` is `sensors/lidar3d_0/scan`; FQN costmap remap targets the verified sensor topic | **PASS** |
+| Map compatibility | Exact `/j100_0000/map` → `/map` launch remap; no frame rename | **PASS** |
+| TF/namespace review | Default `j100_0000`; `map`, `odom`, `base_link`, and scan frame contract preserved; installed relative TF remaps remain namespaced | **PASS** |
+| Simulation time | Launch argument retained; default `true` for Phase 1 simulation | **PASS** |
+| Dependency/reference checks | Existing rosdep cache reports satisfied; direct and config-required packages resolve from `/opt/ros/humble`; all files exist | **PASS** |
+| Forbidden references | No `lidar2d_0`, Project-Zero, home-directory, or temporary-path reference in the new package | **PASS** |
+| Build | `Summary: 1 package finished [1min 0s]`; exit 0; package stderr 0 bytes | **PASS** |
+| Overlay prefix | `/home/holetown/resource_aware_exploration/ros2_ws/install/resource_aware_bringup`; source/install hashes match | **PASS** |
+| Installed Clearpath invariance | Demo tree digest `91867588937f92645f0d228158e5571e65a808187d6a7a6a007037ff2a960915` before/after; `dpkg -V` silent | **PASS** |
+| `/etc/clearpath` invariance | Tree digest `3569d1569b1c69ebecbf2158fabbe084ac5f595a24710c0fcae320b95e1718cd` and robot YAML digest `1dfebdea57c7467f02e3ddc15aaaedbbcc175c4da78eff5c8b6e1d62bc76ac59` before/after | **PASS** |
+| Runtime launched | No Nav2, Gazebo, SLAM, or robot runtime command was issued | **NO — REQUIRED** |
+
+Exact intentional YAML deviations from stock Clearpath:
+
+```text
+local_costmap.local_costmap.ros__parameters.voxel_layer.scan.topic
+  sensors/lidar2d_0/scan -> sensors/lidar3d_0/scan
+
+global_costmap.global_costmap.ros__parameters.obstacle_layer.scan.topic
+  sensors/lidar2d_0/scan -> sensors/lidar3d_0/scan
+```
+
+Exact launch-level compatibility behavior relative to the stock Clearpath launcher:
+
+```text
+/j100_0000/local_costmap/sensors/lidar3d_0/scan
+  -> /j100_0000/sensors/lidar3d_0/scan
+
+/j100_0000/global_costmap/sensors/lidar3d_0/scan
+  -> /j100_0000/sensors/lidar3d_0/scan
+
+/j100_0000/map -> /map
+```
+
+The project launcher selects an explicit configurable namespace with default `j100_0000` instead of stock `setup_path`/platform discovery, and defaults `use_sim_time` to `true` instead of the stock launch default `false`. It continues to include the installed `nav2_bringup/navigation_launch.py`, use the owned parameter file, disable composition as stock does, and inherit Nav2's namespaced TF remaps.
+
+| Metric | Value | Unit/source/definition |
+|---|---:|---|
+| Explored area | `not_applicable` | no runtime |
+| Coverage | `not_applicable` | no runtime |
+| Mission time | `not_applicable` | no mission |
+| Path length | `not_applicable` | no motion |
+| Total energy | `not_collected` | analysis-only task |
+| Area per energy | `not_applicable` | no area or energy measurement |
+| CPU mean / p95 / max | `not_collected` | build telemetry was outside scope |
+| CPU time | `not_collected` | build telemetry was outside scope |
+| GPU mean / p95 / max | `not_collected: GPU approval absent` | no GPU inspection |
+| RAM mean / p95 / max | `not_collected` | build telemetry was outside scope |
+| Temperature mean / max | `not_collected` | no sensor query |
+| Success | `true` | all static/package/build criteria passed |
+| Interventions | 0 | no runtime process required intervention |
+| Return outcome | `not_applicable` | no mission |
+
+Terminal state and reason: Static package, build, overlay-prefix, and installed-file invariance checks passed; work stopped before runtime as required.
+
+Intervention timestamps/categories: `not_applicable`
+
+Return trigger, completion, and reserve: `not_applicable`
+
+Problems: No blocking package problem. Remote-XSD validation was unavailable in the restricted environment, but two independent local manifest parses and the ament build passed. The repository launcher is J100-specific and does not dynamically reject a different platform.
+
+Data quality limitations: Static single review only. Node names, lifecycle transitions, resolved live subscriptions, costmap publication and obstacle content, TF behavior under Nav2, action servers, stability, and shutdown were not observed.
+
+Post-run validation: `valid`
+
+Validation reason: Every authorized static and build criterion passed, exact deviations are bounded and recorded, installed configuration hashes were invariant, and no runtime or prohibited action occurred.
+
+#### Interpretation
+
+Conclusion: The repository now owns a buildable J100 Nav2 compatibility layer whose static topic, map, namespace, and TF contracts match the previously verified lidar3d and root-map simulation pipeline without changing Clearpath's installed files.
+
+Does the result support the hypothesis?: Yes, for static/build compatibility only; runtime behavior remains unknown.
+
+Threats to validity: No ROS runtime confirmation; exact remap resolution is based on installed Humble/Nav2 launch and Costmap2D namespace behavior; single installed package versions; J100-specific explicit namespace; default simulation time is inappropriate for a future real-robot launch unless overridden and separately approved.
+
+Next action: Perform one bounded, no-motion runtime validation of `resource_aware_bringup/j100_nav2.launch.py` in the isolated Clearpath J100 Fortress and verified SLAM pipeline, without sending a navigation goal or `cmd_vel`.
+
+---

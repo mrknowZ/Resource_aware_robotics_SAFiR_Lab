@@ -84,6 +84,68 @@ The Phase 1 no-motion simulator smoke test completed on 2026-08-26 using only th
 
 The launch used `generate:=false`; the combined `/etc/clearpath` file-content digest matched before and after the run. Nav2, SLAM, physical robots, and motion commands were not used. Full evidence and warnings are in [`environment_audit.md`](environment_audit.md), and the run entry is in [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md).
 
+## No-Motion SLAM Toolbox Baseline
+
+The bounded SLAM Toolbox pipeline validation completed on 2026-08-26 using the packaged asynchronous mapper with the verified simulated J100. The valid simulator run was active from 16:58:02 to approximately 17:07:12 UTC; SLAM was active from 17:04:05 to approximately 17:06:43 UTC. The longer-than-planned 158-second SLAM interval is documented as a deviation from the requested approximate 30–60 seconds.
+
+| Item | Result |
+|---|---|
+| Environment | **PASS** — isolated Humble plus `ros2_ws/install`; localhost-only domain 98; no Conda, `ros2_env`, Project-Zero, or other workspace overlay |
+| Simulation | **PASS** — Clearpath 1.3.3, Fortress 6.18.0, `/etc/clearpath/robot.yaml`, J100 `j100-0000`, namespace `j100_0000`, packaged `warehouse` world |
+| SLAM package/configuration | **PASS** — SLAM Toolbox 2.6.10; packaged `mapper_params_online_async.yaml`; no tuning file or installed configuration changed |
+| Runtime interface overrides | `scan_topic=/j100_0000/sensors/lidar3d_0/scan`, `base_frame=base_link`, `odom_frame=odom`, `map_frame=map`, simulated time, and namespaced TF remaps |
+| LaserScan | **PASS** — `sensor_msgs/msg/LaserScan`, frame `lidar3d_0_laser`, approximately 20 Hz; SLAM subscriber present; sensor registered successfully |
+| Odometry | **PASS** — raw and filtered odometry present; filtered output approximately 50 Hz; SLAM consumed odometry through the `odom→base_link` TF chain |
+| Pre-SLAM TF | **PASS** — `odom→base_link→chassis_link→default_mount→lidar3d_0_link→lidar3d_0_laser`; no competing `odom→base_link` edge stream observed in the bounded sample |
+| Map | **PASS** — `/map` and `/map_metadata` from `/slam_toolbox`; two maps five simulated seconds apart used frame `map`, resolution 0.05 m, dimensions 599×503, and contained valid unknown/free/occupied values |
+| SLAM TF | **PASS** — `map→odom` and `odom→base_link` were observed at approximately 50 Hz; the composed `map→lidar3d_0_laser` transform resolved |
+| Runtime stability | **PASS** — SLAM remained alive, registered the scan, published maps and TF, and logged no fatal, extrapolation, or message-filter failure |
+| Motion/Nav2 | **PASS** — no `cmd_vel`, goal, or other motion command was sent; Nav2 was not started |
+| Shutdown | **PASS** — SLAM exited 0 before simulator shutdown; simulator launch exited 0; all recorded task processes disappeared and the task ROS graph became empty |
+
+The SLAM log retained one non-blocking warning: the configured `min_laser_range` of 0.0 m is below this simulated LiDAR's 0.9 m minimum supported range. No parameter was tuned in this validation. Mapping coverage, localization accuracy, loop closure, map quality under motion, and navigation remain untested.
+
+## Nav2 Bringup Preflight Finding
+
+The bounded no-motion Nav2 task stopped at the required configuration-inspection gate on 2026-08-26. No simulator, SLAM, or Nav2 node was launched during this attempt.
+
+| Item | Preflight result |
+|---|---|
+| Environment | **PASS** — isolated Humble plus `ros2_ws/install`; `nav2_bringup`, `clearpath_nav2_demos`, `clearpath_gz`, and `slam_toolbox` all resolved from `/opt/ros/humble`; no Conda, `ros2_env`, or Project-Zero path was present |
+| Installed packages | Nav2 1.1.20 and `clearpath_nav2_demos` 1.0.0 |
+| Available Clearpath launches | `localization.launch.py`, `nav2.launch.py`, and `slam.launch.py` |
+| Selected platform profile | `/opt/ros/humble/share/clearpath_nav2_demos/config/j100/nav2.yaml` |
+| Frame assumptions | `map`, `odom`, and `base_link`; these match the previously verified frame names |
+| Local costmap | 5 m × 5 m rolling costmap, 0.06 m resolution, `odom` frame, J100 footprint, static/voxel/inflation layers |
+| Global costmap | `map` frame, 0.06 m resolution, J100 footprint, static/obstacle/inflation layers |
+| **Blocking LiDAR mismatch** | Both costmaps configure `sensors/lidar2d_0/scan`; the launcher remaps only to `/j100_0000/sensors/lidar2d_0/scan`. The selected robot declares only lidar3d and exposes `/j100_0000/sensors/lidar3d_0/scan` |
+| Additional map interface issue | The packaged namespaced costmaps resolve their static-layer map input to `/j100_0000/map`; no packaged remap connects it to the previously verified SLAM publisher `/map` |
+| Launch override support | The packaged launcher exposes only `use_sim_time` and `setup_path`; it has no scan-topic, map-topic, or parameter-file override argument |
+| Gate result | **STOPPED AS REQUIRED** — the unchanged packaged J100 configuration cannot satisfy the LiDAR obstacle-input criterion |
+| Safety | No navigation goal, `cmd_vel`, teleop command, physical-robot communication, or task ROS process occurred |
+
+The nominal packaged command `ros2 launch clearpath_nav2_demos nav2.launch.py setup_path:=/etc/clearpath/ use_sim_time:=true` was inspected but deliberately not executed. Lifecycle states, costmap publication, obstacle contents, Nav2 actions, TF under Nav2, runtime stability, and runtime shutdown therefore remain untested rather than failed.
+
+## Repository-Owned J100 Nav2 Compatibility Configuration
+
+The static incompatibility identified above was resolved in the repository on 2026-08-26 without modifying the installed Clearpath packages or `/etc/clearpath`. The new `ament_cmake` package is `ros2_ws/src/resource_aware_bringup`; Nav2, Gazebo, SLAM, and physical-robot interfaces were not started during its creation, validation, or build.
+
+| Item | Static result |
+|---|---|
+| Upstream reference | Clearpath J100 `nav2.yaml`, SHA-256 `9f4393828df40c8d880114995a62666c65bd803be999577f43914a0f19b52007` |
+| Owned configuration | `resource_aware_bringup/config/j100_nav2.yaml`; every parsed Clearpath parameter is preserved except the two scan-topic leaves below |
+| Local costmap deviation | `voxel_layer.scan.topic`: `sensors/lidar2d_0/scan` → `sensors/lidar3d_0/scan` |
+| Global costmap deviation | `obstacle_layer.scan.topic`: `sensors/lidar2d_0/scan` → `sensors/lidar3d_0/scan` |
+| LiDAR launch remaps | Both costmap-scoped lidar3d scan names explicitly remap to `/j100_0000/sensors/lidar3d_0/scan` |
+| Map launch remap | `/j100_0000/map` explicitly remaps to the verified SLAM output `/map`; `/map_metadata` requires no Humble StaticLayer remap |
+| Namespace and TF | Default namespace `j100_0000`; frames remain `map`, `odom`, `base_link`, and scan-header frame `lidar3d_0_laser`; installed Nav2's `/tf→tf` and `/tf_static→tf_static` rules remain under the pushed namespace, resolving to `/j100_0000/tf` and `/j100_0000/tf_static` |
+| Simulation time | Supported as a launch argument and defaults to `true` for the active Phase 1 simulation baseline; this is an intentional launch-level difference from the stock Clearpath default `false` |
+| Static validation | **PASS** — duplicate-safe YAML parse; exact two-leaf semantic diff; Python AST/compile; XML and `catkin_pkg` manifest parse; CMake inspection; referenced-file and installed-dependency checks; banned-reference scan |
+| Build | **PASS** — isolated Humble-only `colcon build --symlink-install`; one package finished, empty stderr |
+| Installed prefix | **PASS** — `/home/holetown/resource_aware_exploration/ros2_ws/install/resource_aware_bringup` |
+| Installed/configuration invariance | **PASS** — Clearpath demo tree, stock YAML/launcher, `/etc/clearpath` tree, and `robot.yaml` hashes matched before and after; `dpkg -V ros-humble-clearpath-nav2-demos` was silent |
+| Runtime status | **NOT RUN** — lifecycle, costmaps, topic connections, TF behavior under Nav2, action servers, stability, and shutdown remain unverified |
+
 ## Phase 1 Progress
 
 - [x] Create the initial repository layout.
@@ -97,6 +159,8 @@ The launch used `generate:=false`; the combined `/etc/clearpath` file-content di
 - [ ] Inspect the Husky configuration if Husky is selected for a later baseline.
 - [x] Run the no-motion Clearpath Jackal simulator smoke test.
 - [x] Verify simulated TF, odometry, LiDAR, IMU, and GPS; record camera as not configured.
+- [x] Validate the bounded no-motion SLAM Toolbox scan, map, and TF pipeline.
+- [x] Resolve the packaged J100 Nav2 lidar/map interface mismatch with a statically validated repository-owned package.
 - [ ] Verify Nav2 autonomous navigation in simulation.
 - [ ] Implement and validate the Phase 1 resource monitor.
 - [x] Record the reproducible simulator smoke test.
@@ -112,8 +176,13 @@ The launch used `generate:=false`; the combined `/etc/clearpath` file-content di
 - FAT32 limits individual files to approximately 4 GB, requiring future ROS bag splitting, camera segmentation, point-cloud chunking, and bounded generated/model artifacts.
 - The secondary disk contains unrelated data that must remain untouched.
 - GPU runtime status is outside the current authorized scope.
-- `ros2_ws/src/` contains no ROS packages, so the successful empty build does not yet establish package compilation or test readiness.
+- The workspace now contains and successfully builds `resource_aware_bringup`; no package-level automated test suite exists yet.
+- Neither the stock SLAM Toolbox launch nor the packaged Clearpath J100 SLAM demo matches this lidar3d-only namespaced configuration without runtime interface overrides; no project-owned SLAM configuration exists yet.
+- The no-motion SLAM map validates connectivity only. Mapping performance, localization accuracy, loop closure, and motion behavior remain unknown.
+- The installed `clearpath_nav2_demos` 1.0.0 J100 profile remains incompatible unchanged. The repository-owned package resolves its known lidar/map mismatches statically, but runtime connections and behavior have not yet been demonstrated.
+- `j100_nav2.launch.py` is deliberately J100-specific and accepts an explicit namespace instead of deriving a platform and namespace from `/etc/clearpath`; using it for a different model or namespace without review is unsupported.
+- The compatibility launch defaults `use_sim_time` to `true` for Phase 1 simulation. A later non-simulation use would need an explicit `use_sim_time:=false` and a separate safety review.
 
 ## Next Action
 
-Run a bounded, no-motion SLAM Toolbox validation in the isolated `/opt/ros/humble` Jackal Fortress simulation before starting Nav2.
+Perform one bounded, no-motion runtime validation of `resource_aware_bringup/j100_nav2.launch.py` in the isolated Clearpath J100 Fortress and verified SLAM pipeline, without sending a navigation goal or `cmd_vel`.

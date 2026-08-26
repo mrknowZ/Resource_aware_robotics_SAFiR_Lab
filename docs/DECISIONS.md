@@ -77,3 +77,15 @@ Record durable research and architecture choices here. Add a new entry when a de
 - Secondary tier: Reserve `/media/holetown/F0FD-3C17/Research-SAFiR/` as the intended bulk-data root described in `DATA_MANAGEMENT.md`. A read-only check found no exact-path conflict, but the directory does not yet exist and must not be created without explicit approval.
 - Consequence: Every future file stored on the FAT32 filesystem must remain below approximately 4 GB. ROS bags will require splitting, long camera recordings segmentation, point-cloud exports chunking, HERCULES outputs many smaller files, and large ML outputs a pre-save size check.
 - Protection: Existing unrelated files must not be deleted or modified. Do not create storage symlinks or move repository files or datasets to the HDD without explicit approval.
+
+## D-010: Own J100 Nav2 Compatibility Configuration in the Repository
+
+- Date: 2026-08-26
+- Status: Accepted
+- Decision: Use the project-owned `resource_aware_bringup` package for the research J100 Nav2 compatibility configuration instead of editing installed Clearpath packages or `/etc/clearpath`.
+- Upstream reference: `/opt/ros/humble/share/clearpath_nav2_demos/config/j100/nav2.yaml`, SHA-256 `9f4393828df40c8d880114995a62666c65bd803be999577f43914a0f19b52007`.
+- Rationale: The stock Humble J100 profile configures both costmap observation sources for `sensors/lidar2d_0/scan` and resolves its namespaced map input to `/j100_0000/map`, while the verified research J100 exposes `/j100_0000/sensors/lidar3d_0/scan` as `sensor_msgs/msg/LaserScan` and the verified SLAM pipeline publishes `/map`.
+- Exact parameter deviations: Change only the local voxel-layer and global obstacle-layer scan-topic leaves from `sensors/lidar2d_0/scan` to `sensors/lidar3d_0/scan`; preserve all other Clearpath J100 parameters and the `map`, `odom`, and `base_link` frame IDs.
+- Launch policy: Push the explicit `j100_0000` namespace by default, remap both costmap-scoped lidar3d scan names to `/j100_0000/sensors/lidar3d_0/scan`, and remap `/j100_0000/map` to `/map`. Retain Nav2's relative TF remaps so the namespace continues to use `/j100_0000/tf` and `/j100_0000/tf_static`.
+- Simulation-time policy: Keep `use_sim_time` configurable and default it to `true` for the active Phase 1 simulation baseline; this intentionally differs from the stock Clearpath launch default of `false`.
+- Consequence: Installed Clearpath files remain immutable and reproducible, while project-specific compatibility is version-controlled. The package is J100-specific, does not dynamically validate the platform, and must complete a bounded no-motion runtime validation before any Nav2 baseline is claimed.
