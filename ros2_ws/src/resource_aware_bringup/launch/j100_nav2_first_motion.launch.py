@@ -80,6 +80,16 @@ def launch_setup(context, *args, **kwargs):
                     src=f'{namespace_prefix}/map',
                     dst='/map',
                 ),
+                # behavior_server creates a cmd_vel publisher even though this
+                # profile exposes only the non-motion Wait behavior. Keep that
+                # output disconnected so it cannot bypass velocity_smoother.
+                SetRemap(
+                    src='behavior_server:cmd_vel',
+                    dst=(
+                        f'{namespace_prefix}/first_motion/isolated/'
+                        'behavior_cmd_vel'
+                    ),
+                ),
                 IncludeLaunchDescription(
                     PythonLaunchDescriptionSource(nav2_launch),
                     launch_arguments={
