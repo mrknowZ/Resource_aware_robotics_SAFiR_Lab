@@ -18,13 +18,14 @@ This roadmap is sequential. Only Phase 1 is active; Phases 2-8 are planned and m
 - [x] Verify TF, odometry, and configured simulated sensor topics
 - [x] Verify bounded no-motion SLAM Toolbox scan, map, and TF behavior
 - [x] Resolve the packaged J100 Nav2 `lidar2d_0`/root-map incompatibility with the repository-owned `resource_aware_bringup` package
-- [ ] Configure and test Nav2 in simulation
-- [ ] Record a reproducible simulated navigation run
+- [x] Verify bounded no-motion Nav2 runtime compatibility in simulation
+- [x] Define and statically review the first controlled-motion Nav2 simulation protocol
+- [ ] Record a reproducible controlled simulated navigation run
 - [ ] Create a modular `resource_monitor` package
 - [ ] Log CPU, RAM, temperature, process timing, and mission data without interacting with the GPU stack
 - [x] Record the simulator smoke-test baseline, parameters, commands, and results
 
-**Current Phase 1 dependency:** The repository-owned `resource_aware_bringup` package now passes static validation and an isolated Humble build with lidar3d costmap inputs, explicit `/j100_0000/map` → `/map` handling, and the verified namespace/frame design. Nav2 runtime lifecycle, costmap, topic, TF, stability, and shutdown criteria remain untested, so no Nav2 runtime baseline has been claimed.
+**Current Phase 1 state:** The repository-owned `resource_aware_bringup` package has passed static/build validation and a no-motion runtime validation with active Nav2 lifecycle servers, live `/map` and lidar3d costmap subscriptions, populated local/global costmaps, valid TF, available navigation actions, no nonzero command observed, stationary odometry, and clean shutdown. The first controlled-motion protocol is now statically reviewed, but its execution is blocked because the current 1.0 m/s linear and effective 1.0 rad/s angular limits exceed the first-test review range and no temporary safety profile has been approved. No navigation goal has been sent, so controlled/autonomous navigation and the Phase 1 completion gate remain unverified.
 
 **Completion gate:** A simulated Clearpath UGV autonomously completes a documented Nav2 task while navigation and permitted CPU-side resource data are recorded reproducibly. No physical robot motion is part of this gate.
 

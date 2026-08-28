@@ -1,47 +1,202 @@
+
+
+
 # Resource-Aware Off-Road Exploration
 
-## Research Objective
+## Project
 
-Develop a modular resource-aware autonomous off-road exploration framework for Clearpath Jackal and Husky UGVs that maximizes useful area coverage while accounting for travel distance, terrain risk, energy use, and compute cost.
+Research project for autonomous off-road exploration using Clearpath Jackal and Husky UGVs.
 
-## Current Software Target
+The system will combine:
+
+- ROS 2
+- Nav2
+- local LiDAR/camera perception
+- aerial/satellite traversability priors
+- DINOv2
+- JAFAR
+- terrain and energy prediction
+- resource monitoring
+- frontier exploration
+- degraded-mode planning
+- HERCULES simulation
+- real Jackal/Husky testing
+
+## Target Environment
+
+Primary development environment:
 
 - Ubuntu 22.04
-- ROS 2 Humble and Nav2
+- ROS 2 Humble
 - Python 3.10
-- Clearpath Jackal and Husky
-- Clearpath/Gazebo for the ROS and navigation baseline
-- HERCULES with Unreal Engine and AirSim/Cosys-AirSim for later photorealistic experiments
 
-## Repository Conventions
+Robots:
 
-- Keep ROS 2 packages in `ros2_ws/src/` and follow normal ROS 2 package conventions.
-- Keep reusable ML code under `ml/` and separate it from ROS interfaces where practical.
-- Keep robot configuration under `config/`, simulation assets under `simulation/`, reusable utilities under `scripts/`, and research documentation under `docs/`.
-- Keep source, metadata, and small active artifacts in their designated repository directories; place bulk data according to `docs/DATA_MANAGEMENT.md`.
-- Record architectural choices in `docs/DECISIONS.md`, current progress in `docs/CURRENT_STATUS.md`, and experiments according to `docs/EXPERIMENT_PROTOCOL.md` and `docs/EXPERIMENT_LOG.md`.
-- Do not silently change the documented architecture or storage layout.
+- Clearpath Jackal
+- Clearpath Husky
 
-## Storage Policy
+Simulation:
 
-- Keep the Git repository, ROS 2 workspace, software, configuration, documentation, and small active data on the primary NVMe under `~/resource_aware_exploration/`.
-- The approved bulk-data root is `/media/holetown/F0FD-3C17/Research-SAFiR/` on the existing FAT32 filesystem of `/dev/sda`; the directory is not yet created and requires explicit approval before creation.
-- Never format, repartition, convert, repair, or otherwise modify `/dev/sda` at the filesystem or partition level. Never run `mkfs`, `fdisk`, `parted`, `wipefs`, filesystem conversion tools, or filesystem repair tools against it.
-- Do not delete or modify unrelated data already on the secondary disk, create storage symlinks, or move repository/data files there without explicit approval.
-- Keep individual files destined for the FAT32 filesystem below approximately 4 GB; splitting, segmentation, and chunking requirements are documented in `docs/DATA_MANAGEMENT.md`.
+- Clearpath simulator
+- HERCULES
+- Unreal Engine
+- AirSim/Cosys-AirSim
 
-## Safety and Approval Gates
+Navigation:
 
-- Never send commands that can move a physical robot. Preparing commands or configuration is allowed, but physical motion requires explicit human execution or approval.
-- Do not disable emergency stops, alter motor safety settings, or activate physical-robot controllers without explicit approval.
-- Do not inspect, use, install, remove, update, or configure NVIDIA hardware, drivers, firmware, CUDA, cuDNN, `nvcc`, GPU packages, GPU environment settings, or GPU power/performance settings without explicit user approval.
-- Do not use `sudo` or install, update, or remove system packages without explicit user approval.
+- ROS 2
+- Nav2
 
-## Working Method
+## Research Goal
 
-1. Inspect existing code, documentation, configuration, and environment before editing.
-2. Explain major architectural or dependency changes before implementation.
-3. Make the smallest working change and keep components modular.
-4. Preserve existing content and reproducibility; record dependencies and commands.
-5. Build and test only the relevant components after meaningful code changes.
-6. Document important experiments, results, failures, and decisions.
+Develop a resource-aware exploration framework that maximizes useful area coverage while minimizing:
+
+- energy consumption
+- computational cost
+- travel cost
+- terrain risk
+
+The final planner should consider:
+
+Information Gain
+Distance Cost
+Traversability Cost
+Energy Cost
+Compute Cost
+
+Conceptually:
+
+Utility(frontier) =
+InformationGain
+- DistanceCost
+- TraversabilityCost
+- EnergyCost
+- ComputeCost
+
+## Development Phases
+
+Phase 1:
+Environment, Clearpath, Nav2 and resource monitoring baseline.
+
+Phase 2:
+Local terrain traversability estimation.
+
+Phase 3:
+Aerial/satellite image processing with DINOv2.
+
+Phase 4:
+Global aerial traversability prediction.
+
+Phase 5:
+Terrain-dependent energy prediction.
+
+Phase 6:
+Resource-aware frontier exploration.
+
+Phase 7:
+HERCULES large-scale simulation experiments.
+
+Phase 8:
+Real-world Jackal/Husky experiments and evaluation.
+
+## Important Development Rules
+
+Do not attempt to build the entire project at once.
+
+Always:
+
+1. Inspect existing code and environment first.
+2. Explain major changes before implementing them.
+3. Make the smallest working change.
+4. Build and test after changes.
+5. Keep ROS packages modular.
+6. Keep ML code separate from ROS interfaces where practical.
+7. Document commands and experiments.
+8. Preserve reproducibility.
+9. Record dependencies.
+10. Do not silently change system architecture.
+
+## Physical Robot Safety
+
+Never automatically send commands that can move a physical robot.
+
+Do not automatically:
+
+- publish /cmd_vel to a physical robot
+- execute NavigateToPose on a physical robot
+- disable an emergency stop
+- change motor safety configuration
+- activate controllers that can cause movement
+
+Prepare commands and configurations, but require human execution/approval for physical robot motion.
+
+Simulation may be controlled automatically.
+
+## ROS Development
+
+Use normal ROS 2 package conventions.
+
+Workspace:
+
+ros2_ws/
+
+Packages will eventually include:
+
+- resource_monitor
+- aerial_prior
+- traversability_mapper
+- energy_model
+- frontier_detector
+- resource_aware_planner
+- degraded_mode_manager
+
+Use:
+
+colcon build
+
+and run appropriate tests after meaningful code changes.
+
+## Experiment Rules
+
+Every important experiment should record:
+
+- date
+- Git commit
+- robot/simulator
+- environment
+- planner
+- parameters
+- path length
+- mission time
+- area coverage
+- energy
+- CPU usage
+- GPU usage
+- RAM
+- temperature
+- success/failure
+- notes
+
+Store experiment outputs under:
+
+experiments/
+results/
+## Token Efficiency
+
+- Do not repeat project background already documented in the repository.
+- Read existing documentation before asking for context.
+- Prefer editing repository documentation over reproducing long content in chat.
+- Terminal output should be summarized unless full output is required for debugging.
+- Research tasks should save detailed evidence to files.
+- Final responses should contain only:
+  - result
+  - evidence
+  - blockers
+  - files changed
+  - next action
+
+## Current Priority
+
+We are currently working on PHASE 1.
+
+Do not implement DINOv2, JAFAR, reinforcement learning, or advanced aerial traversability until the basic ROS 2 / Clearpath / Nav2 baseline works.

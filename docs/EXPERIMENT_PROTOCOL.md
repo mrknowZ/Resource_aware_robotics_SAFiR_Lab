@@ -134,7 +134,7 @@ results/<experiment_id>/
   analysis_manifest.yaml
 ```
 
-`experiments/` holds intent, metadata, configuration snapshots, approvals, and operational notes. `rosbags/` holds raw recorded messages. `results/` holds reproducible derived artifacts. Large datasets must not be moved, linked, or assigned to the unverified HDD until its device, mount, filesystem, and intended policy have been separately confirmed.
+`experiments/` holds intent, metadata, configuration snapshots, approvals, and operational notes. `rosbags/` holds raw recorded messages. `results/` holds reproducible derived artifacts. Follow `DATA_MANAGEMENT.md` for the verified two-tier storage policy. Do not create the intended secondary-storage project root, write to it, move data, or create symlinks without explicit approval; every future FAT32 file must remain safely below its approximately 4 GB single-file limit.
 
 Do not overwrite raw bags or raw telemetry. If processing changes, create a new result revision and record the source artifact checksums. Avoid committing large binary artifacts to Git unless a later repository policy explicitly requires it.
 
@@ -170,6 +170,258 @@ Before execution, confirm and record:
 
 This section describes what an authorized operator should validate; it does not authorize robot motion or GPU inspection.
 
+## Phase 1 — First Controlled Nav2 Motion Protocol
+
+### Status, Objective, and Boundaries
+
+Protocol status: `static_reviewed_execution_not_authorized`
+
+Experiment name: **J100 short-distance autonomous navigation sanity test**
+
+This is a single-goal, simulation-only B0 sanity test. Its sole purpose is to verify that the already validated Nav2 stack can receive one short `NavigateToPose` goal, produce a path, command the simulated J100, avoid nearby static obstacles through the active costmaps, maintain SLAM and localization, reach the goal safely, stop, and shut down cleanly.
+
+This is not a performance, outdoor, traversability, energy, planner-comparison, exploration, HERCULES, ML, GPU, or physical-robot experiment. An easy route through an obstacle-populated world can establish basic costmap-constrained navigation, but it cannot establish general obstacle-avoidance performance.
+
+This protocol does not authorize runtime. Do not launch Gazebo, SLAM, or Nav2, send a navigation goal, or publish velocity merely because this protocol exists. A future simulated-motion task requires separate explicit approval.
+
+### Fixed Environment
+
+| Item | Required value |
+|---|---|
+| Robot | Simulated Clearpath J100, serial `j100-0000` |
+| Namespace | `j100_0000` |
+| World | Clearpath `warehouse` |
+| Simulator | Gazebo Fortress 6.18.0 |
+| ROS | ROS 2 Humble |
+| Clearpath | 1.3.3 |
+| SLAM | SLAM Toolbox 2.6.10 using the previously verified pipeline |
+| Navigation | Nav2 1.1.20 through repository-owned `resource_aware_bringup` |
+| Frames | `map → odom → base_link` |
+| Environment | Clean `/opt/ros/humble` environment plus `ros2_ws/install` |
+| Isolation | A task-specific ROS domain with `ROS_LOCALHOST_ONLY=1`; no physical-robot endpoint may be present |
+| Goal count | Exactly one `NavigateToPose` goal |
+| Timeout | 60.0 seconds from goal acceptance, measured by an independent monotonic wall clock |
+| First-run storage | Repository NVMe experiment, bag, and result directories only |
+
+Do not tune configuration during the run. Any configuration selected for the run must be reviewed, frozen, hashed, and recorded beforehand.
+
+### Existing Motion Limits and Safety Gate
+
+Static inspection of `ros2_ws/src/resource_aware_bringup/config/j100_nav2.yaml` and the generated Clearpath controller configuration found:
+
+| Layer | Current linear limits | Current angular limits | Current acceleration/deceleration limits |
+|---|---|---|---|
+| DWB `FollowPath` | `min_vel_x: 0.0`, `max_vel_x: 1.0 m/s`, `max_speed_xy: 1.0 m/s` | `max_vel_theta: 4.0 rad/s` | x and yaw acceleration `10.0`; x and yaw deceleration `-10.0` |
+| Nav2 velocity smoother | x range `[-1.0, 1.0] m/s` | yaw range `[-1.0, 1.0] rad/s` | x and yaw acceleration `10.0`; x and yaw deceleration `-10.0`; 20 Hz open-loop smoothing |
+| Clearpath platform controller | x range `[-2.0, 2.0] m/s` | yaw range `[-4.0, 4.0] rad/s` | forward x acceleration `2.0 m/s²`, x deceleration magnitude `4.0 m/s²`, yaw acceleration/deceleration magnitude `4.0 rad/s²` |
+| Nav2 behavior server | default backup speed `0.05 m/s` | rotational range `0.2–1.0 rad/s` | rotational acceleration limit `0.5 rad/s²` |
+
+For the normal `FollowPath` command chain, the statically inferred end-to-end velocity ceilings are therefore 1.0 m/s linear and 1.0 rad/s angular; the final platform layer bounds acceleration to approximately 2.0 m/s² linear and 4.0 rad/s² angular. These are configuration-derived upper bounds, not measured motion results. The default behavior tree can also request backup or spin recovery motion, and behavior commands do not pass through the Nav2 velocity smoother.
+
+The current limits exceed the reviewed first-test ranges of 0.15–0.30 m/s linear and 0.3–0.5 rad/s angular. They are considered too aggressive for this first bounded sanity test. No YAML is changed by this task, and execution remains blocked until the user resolves the conflict between the fixed, no-tuning requirement and a conservative safety profile.
+
+The proposed temporary safety profile is a review proposal only:
+
+- maximum forward velocity: 0.25 m/s;
+- maximum angular velocity: 0.40 rad/s;
+- linear acceleration/deceleration magnitude: 0.50 m/s²;
+- angular acceleration/deceleration magnitude: 0.50 rad/s²;
+- no commanded reverse translation during this first test;
+- independent hard-abort envelope: 0.30 m/s linear and 0.50 rad/s angular.
+
+If separately approved, that profile must be applied consistently to DWB, the velocity smoother, and applicable behavior limits, then pass static review before runtime. The run must not rely on an easy goal alone to keep speed low. A first recovery request for backup or substantial spin is an abort condition.
+
+### Live Goal-Selection Procedure
+
+Do not hard-code goal coordinates before the live map exists.
+
+1. Confirm the simulated robot has remained stationary for at least five continuous seconds: no nonzero command, at most 0.01 m odometric displacement, and at most 0.0175 rad (1 degree) yaw change.
+2. Confirm that `/map`, both costmaps, the lidar3d scan, and `map → odom → base_link` are live and current.
+3. Transform the current `base_link` pose into `map` and record the start x, y, yaw, map timestamp, and TF timestamp.
+4. Form candidate goal centers 1.0–2.0 m forward from that live pose, initially on the robot's heading and, only if necessary, with a small lateral offset that does not create a steep turn.
+5. Inspect each complete robot-footprint corridor from start to candidate on the live map and both costmaps. Reject a candidate if any part is unknown, occupied, lethal, or inscribed; if the robot center would enter the configured 0.8 m inflation region; or if safe clearance cannot be established conservatively.
+6. Reject any candidate involving a narrow doorway, dynamic obstacle, non-flat floor, reverse maneuver, sharp turn, unknown destination, or travel outside the observed local-costmap area.
+7. Choose the shortest qualifying candidate and set its orientation to the initial/path heading. Require no more than 0.1745 rad (10 degrees) of planned final rotation.
+8. Before action submission, record the exact selected start and goal poses, straight-line distance, map/costmap timestamps, corridor evidence, estimated clearance, and configuration hashes in the run manifest.
+9. If no candidate qualifies, send no goal and classify the setup attempt as `infrastructure_failure`.
+
+Live selection occurs before the timed motion interval and is then frozen. The timed interval begins only when the action server accepts the one recorded goal, preserving B0 preregistration without inventing coordinates before a live map is available.
+
+### Required Logging
+
+Use one unique experiment ID and the repository's NVMe layout under `experiments/`, `rosbags/`, and `results/`. Record the Git/worktree state, configuration hashes, clean-shell environment, ROS domain, launch commands, task-owned process IDs, selected poses, goal UUID, wall-clock and simulation timestamps, interventions, warnings, and terminal state.
+
+The following required bag topics were observed in the prior stationary runtime or are the exact command-chain names resolved from the installed launch:
+
+```text
+/clock
+/j100_0000/platform/odom
+/j100_0000/platform/odom/filtered
+/j100_0000/sensors/lidar3d_0/scan
+/j100_0000/tf
+/j100_0000/tf_static
+/map
+/map_metadata
+/j100_0000/local_costmap/costmap
+/j100_0000/global_costmap/costmap
+/j100_0000/cmd_vel_nav
+/j100_0000/cmd_vel
+/j100_0000/platform/cmd_vel_unstamped
+/j100_0000/platform_velocity_controller/cmd_vel_out
+/j100_0000/platform/cmd_vel
+```
+
+`/j100_0000/cmd_vel_nav` is the controller output before smoothing; `/j100_0000/cmd_vel` is the smoothed Nav2 output. The downstream platform topics preserve command attribution through the mux/controller chain. Also record the three configured competing mux inputs so unexpected command sources can be ruled out:
+
+```text
+/j100_0000/joy_teleop/cmd_vel
+/j100_0000/rc_teleop/cmd_vel
+/j100_0000/twist_marker_server/cmd_vel
+```
+
+The installed interfaces statically resolve these additional required topics:
+
+```text
+/j100_0000/plan
+/j100_0000/navigate_to_pose/_action/status
+/j100_0000/navigate_to_pose/_action/feedback
+/j100_0000/backup/_action/status
+/j100_0000/spin/_action/status
+```
+
+`/j100_0000/plan` is `nav_msgs/msg/Path`. The hidden NavigateToPose status and feedback topics provide terminal state, distance remaining, and recovery count. They were not exercised by the stationary run, so the future preflight must confirm their exact live names and types before starting the recorder; do not satisfy the logging gate with an unverified guess. Record hidden topics explicitly. Capture the action client's goal pose, UUID, acceptance, result, and terminal-status transcript separately because a topic-only bag does not capture the action service exchange completely.
+
+Record these lifecycle transition topics and retain the monitor's periodic state checks:
+
+```text
+/j100_0000/controller_server/transition_event
+/j100_0000/smoother_server/transition_event
+/j100_0000/planner_server/transition_event
+/j100_0000/behavior_server/transition_event
+/j100_0000/bt_navigator/transition_event
+/j100_0000/waypoint_follower/transition_event
+/j100_0000/velocity_smoother/transition_event
+/j100_0000/local_costmap/local_costmap/transition_event
+/j100_0000/global_costmap/global_costmap/transition_event
+```
+
+These names resolve from the lifecycle-node names observed in the stationary run and the standard lifecycle interface. Confirm their live names and `lifecycle_msgs/msg/TransitionEvent` types before the goal; a mismatch blocks execution rather than permitting a guessed substitute.
+
+Start the bag before live goal selection. Before sending the goal, prove that it has received `/clock`, both odometry sources, scan, TF, map, both costmaps, command topics, path publisher presence, and action status. Continue through the terminal state and settled stop. Do not record PointCloud2 or camera topics for this test.
+
+The short bag must remain on the NVMe and is expected to remain safely below 4 GB. Future long recordings intended for the existing FAT32 bulk-data tier must use prevalidated bag splitting so every file remains safely below the FAT32 single-file limit. This protocol does not implement splitting, configure an HDD path, or modify storage.
+
+### Runtime Monitors and Immediate-Stop Criteria
+
+An independent monotonic-wall-clock watchdog must be running before goal submission. Monitors may observe and cancel or stop task-owned processes, but must not publish velocity.
+
+| Category | Immediate-stop condition |
+|---|---|
+| TF | `map → odom` or `odom → base_link` is unavailable at the current simulation time continuously for more than 2.0 wall-clock seconds, or repeated extrapolation prevents planning/control for more than 2.0 seconds |
+| Localization / SLAM | `/slam_toolbox` exits; `/map` has no new message for 12 seconds while `/clock` and scans advance; or repeated transform extrapolation prevents navigation |
+| Navigation | `planner_server` or `controller_server` exits; any required managed node unexpectedly leaves `active`; or the goal action is rejected/aborted |
+| Pre-goal motion | Before action acceptance, any command magnitude exceeds 0.001 m/s or 0.001 rad/s, odometric displacement exceeds 0.01 m, or yaw changes more than 0.0175 rad |
+| Reverse or recovery motion | A backup or substantial-spin recovery begins; commanded x is below -0.02 m/s for 0.25 seconds; or measured body-forward velocity is below -0.05 m/s for 0.50 seconds |
+| Rotation / oscillation | Angular motion exceeds the approved limit; unrequested accumulated rotation exceeds 0.7854 rad (45 degrees); command direction reverses materially four times within five seconds; or the robot makes less than 0.10 m progress over ten seconds while motion is commanded |
+| Clearance / corridor | Collision/contact occurs; the footprint intersects unknown, inscribed, lethal, or occupied space; the robot center enters the rejected inflation region; or lateral deviation from the recorded straight corridor exceeds 0.50 m |
+| Velocity | Any command exceeds the exact approved configuration cap, or measured magnitude exceeds the hard envelope of 0.30 m/s linear or 0.50 rad/s angular |
+| Costmap / lidar | No lidar3d scan for 1.0 second while `/clock` advances; no local costmap for 1.5 seconds; no global costmap for 3.0 seconds; a frame/dimension becomes invalid; or obstacle representation clearly becomes unusable |
+| Clock / logging | `/clock` stalls for more than 2.0 wall-clock seconds during motion, or any required evidence stream becomes unavailable such that the run can no longer be interpreted |
+| Goal timeout | No terminal action state within 60.0 monotonic wall-clock seconds after goal acceptance |
+
+A terminal navigation failure is not automatically a safety event: after safe stop, it may remain a valid failed-navigation result. An infrastructure fault that creates unsafe motion is classified as a safety abort.
+
+### Abort Response
+
+1. Latch and timestamp the first abort reason.
+2. Cancel the single `NavigateToPose` goal once. Do not send a replacement goal or publish a replacement velocity.
+3. Require all controller, smoothed, and downstream commands to reach zero within 1.0 second and filtered odometry to settle below 0.02 m/s and 0.05 rad/s within 2.0 seconds.
+4. If command or motion does not settle, stop task-owned Nav2 immediately. If unsafe simulated motion continues, stop the task-owned simulator immediately; safety overrides the normal shutdown order.
+5. When safe, retain enough post-event logging to capture the action state, command decay, final pose, and fault, then stop the recorder.
+6. Shut down remaining task-owned components, verify cleanup, preserve every artifact, and assign one classification.
+
+### Phase 1 Metrics
+
+| Metric | Definition |
+|---|---|
+| Goal distance | Euclidean map-frame distance in metres from the recorded start pose to goal pose |
+| Actual path length | Sum of planar filtered-odometry increments from goal acceptance through settled stop; state the filtering threshold and any data gaps |
+| Completion time | Monotonic wall-clock seconds from goal acceptance to terminal status; report simulation-time duration separately |
+| Goal success | Boolean true only when the action terminal state is `SUCCEEDED`; record the status code and reason |
+| Final position error | Euclidean map-frame distance from the settled final `base_link` pose to the goal |
+| Final yaw error | Wrapped absolute map-frame yaw difference between the settled final pose and goal |
+| Maximum linear/angular velocity | Maximum absolute controller, smoothed/downstream, and filtered-odometry values, reported separately |
+| Replans | Number of distinct `/j100_0000/plan` publications after the initial valid path |
+| Recoveries | Maximum NavigateToPose feedback `number_of_recoveries`, cross-checked against recovery-action status |
+| Minimum obstacle clearance | If valid scan/TF/footprint data support it, minimum distance from transformed obstacle points to the J100 footprint; otherwise `not_available` with reason |
+| Lifecycle failures | Count, identity, state, and duration for required nodes that leave `active` or become unreachable |
+| TF failures | Count, duration, and affected TF edge for each threshold violation |
+| Unexpected motion events | Count and timestamp pre-goal, reverse, rotation, oscillation, corridor, velocity, and post-goal motion events |
+
+Energy and compute metrics are deliberately outside this first sanity test.
+
+### PASS Criteria
+
+The first controlled navigation result is PASS only if all 15 criteria hold:
+
+1. Robot is stationary before goal.
+2. Valid map exists.
+3. Valid TF exists.
+4. Nav2 lifecycle nodes are active.
+5. Lidar reaches both costmaps.
+6. Goal is inside known free space.
+7. Planner produces a valid path.
+8. Robot begins controlled motion only after goal.
+9. Robot follows the path without collision.
+10. Goal succeeds.
+11. Robot stops at goal.
+12. No persistent TF error occurs.
+13. No Nav2 node crashes.
+14. No emergency abort condition occurs.
+15. Clean shutdown succeeds.
+
+For criterion 3, valid TF means the complete current `map → odom → base_link` chain. For criterion 7, a valid path is finite, nonempty, map-framed, and confined to traversable space. For criterion 10, success is the `NavigateToPose` `SUCCEEDED` terminal state. For criterion 11, commands must reach zero within 1.0 second and filtered motion must remain below 0.02 m/s and 0.05 rad/s for two continuous seconds. Criterion 15 also requires no remaining task-owned ROS process or endpoint.
+
+Run classification and navigation PASS are separate. A correctly captured goal failure can be a valid experiment with `Goal success: false`; a `valid_with_deviations` run may be a navigation PASS only when its deviations weaken none of the 15 criteria.
+
+### Run Classification
+
+- `valid`: The preregistered procedure completed, required data are complete and interpretable, and no material deviation occurred. Validity does not imply navigation success.
+- `valid_with_deviations`: Required data remain interpretable, but a documented deviation occurred that does not compromise safety or the primary conclusion.
+- `invalid`: A protocol, synchronization, logging, or data-integrity defect prevents the primary conclusion. Preserve the artifacts and state why they cannot be used.
+- `aborted_for_safety`: A predeclared safety threshold or unsafe behavior caused goal cancellation or process termination. Preserve the evidence; do not relabel it invalid merely because it was stopped.
+- `infrastructure_failure`: Simulator, ROS graph, clock, SLAM/map, logger, storage, or other non-navigation infrastructure prevented a safe start or interpretable completion. Make no claim about Nav2 performance.
+
+Assign exactly one classification. Precedence is `aborted_for_safety`, `infrastructure_failure`, `invalid`, `valid_with_deviations`, then `valid`; safety takes precedence when an infrastructure fault also creates unsafe motion.
+
+### Future Execution Order
+
+The future authorized run must use exactly this order:
+
+1. Enter a clean Humble environment.
+2. Source the repository overlay.
+3. Launch J100 simulation.
+4. Verify robot stationary.
+5. Launch SLAM.
+6. Verify `/map` and TF.
+7. Launch project Nav2.
+8. Verify lifecycle active.
+9. Verify both costmaps.
+10. Begin logging.
+11. Select short free-space goal.
+12. Record start pose.
+13. Send ONE `NavigateToPose` goal.
+14. Monitor abort conditions.
+15. Wait for success, failure, or timeout.
+16. Record final pose.
+17. Stop logging.
+18. Shut down Nav2.
+19. Shut down SLAM.
+20. Shut down simulation.
+21. Classify experiment.
+
+The isolation, stationarity, interface, recorder, goal-freeze, watchdog, terminal-state, settled-stop, and cleanup checks defined above are mandatory within their corresponding steps. An emergency abort may stop Nav2 or the simulator earlier; record the safety-driven order as a deviation. Only after a future run is classified should its completed entry be appended to `EXPERIMENT_LOG.md`. Do not proceed to any later research phase automatically.
+
 ## Post-Run Validation
 
 After a run:
@@ -179,7 +431,7 @@ After a run:
 3. Check recording duration, timestamps, required topic presence, sampling gaps, and obvious clock discontinuities.
 4. Record file sizes and checksums for raw and configuration artifacts when practical.
 5. Label missing, truncated, corrupt, or unsynchronized data explicitly.
-6. Mark the run `valid`, `invalid`, or `valid_with_deviations`, with a reason.
+6. Assign exactly one classification: `valid`, `valid_with_deviations`, `invalid`, `aborted_for_safety`, or `infrastructure_failure`, with a reason.
 7. Generate results only from named inputs using a versioned analysis script and configuration.
 8. Append the completed entry to `EXPERIMENT_LOG.md`; add future corrections as amendments.
 

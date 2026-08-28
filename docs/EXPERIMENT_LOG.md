@@ -1035,3 +1035,336 @@ Threats to validity: No ROS runtime confirmation; exact remap resolution is base
 Next action: Perform one bounded, no-motion runtime validation of `resource_aware_bringup/j100_nav2.launch.py` in the isolated Clearpath J100 Fortress and verified SLAM pipeline, without sending a navigation goal or `cmd_vel`.
 
 ---
+
+### Experiment: `20260826T193427Z_jackal_nav2-no-motion_pre-b0_r01`
+
+Status: `valid_with_deviations`
+
+Date: 2026-08-26
+
+UTC start/end: 2026-08-26T19:34:27Z / 2026-08-26T20:07:37Z
+
+Local timezone: America/Toronto, EDT (UTC-04:00)
+
+Git commit: `4c05395f06b467d651fb57eca20122b258a3b17c`
+
+Branch and dirty state: `main`; clean before the run; only `docs/CURRENT_STATUS.md`, `docs/EXPERIMENT_LOG.md`, and `docs/PHASES.md` were modified afterward as required
+
+Platform: simulated Clearpath Jackal J100 (`j100-0000`) in namespace `j100_0000`; no physical robot connection or command
+
+Environment: Ubuntu 22.04.5; ROS 2 Humble from `/opt/ros/humble`; repository overlay from `/home/holetown/resource_aware_exploration/ros2_ws/install`; Python 3.10.12 at `/usr/bin/python3`; ROS domain 100 restricted to localhost; `IGN_PARTITION=resource_aware_nav2_20260826T193427Z`; no Conda, venv, `ros2_env`, Project-Zero, or unrelated ROS workspace
+
+Planner: Nav2 1.1.20 with repository-owned `resource_aware_bringup` 0.1.0; planner action interfaces were observed but no planner action was invoked
+
+Baseline: `pre-B0 Phase 1 J100 Nav2 no-motion runtime compatibility`
+
+Operator/observer: Codex under the user's simulation-only, no-motion authorization
+
+#### Objective and Hypothesis
+
+Objective: Validate `resource_aware_bringup/j100_nav2.launch.py` against the verified J100 Fortress and SLAM Toolbox pipeline without sending a goal or intentionally publishing velocity.
+
+Alternative hypothesis: The repository-owned lidar3d and root-map compatibility layer will allow all Nav2 lifecycle servers to activate, both costmaps to consume live map and scan data, populated costmaps and valid TF to persist, and navigation actions to become available while the simulated robot remains stationary.
+
+Null hypothesis: A launch, lifecycle, map, scan, costmap, TF, or action incompatibility will prevent the no-motion Nav2 baseline from reaching a stable active state.
+
+Independent variable: Runtime use of the repository-owned J100 Nav2 compatibility launch and parameter file with the already validated simulator and SLAM pipeline.
+
+Primary metric and expected direction: All 16 functional and safety success criteria pass without a navigation goal, nonzero velocity, motion, crash, or configuration mutation.
+
+Secondary metrics: Exact lifecycle states; map/scan endpoint relationships; costmap frames, dimensions, resolution, timestamps, and cell contents; TF edge activity; action inventory; command-message counts; odometry displacement; process duration; warnings; shutdown; and protected-file hashes.
+
+Success criteria: Clean isolated environment; simulator and SLAM reproduce; project launch succeeds; lifecycle nodes activate; root `/map` and lidar3d scan reach the appropriate costmaps; both costmaps publish valid populated data; TF is valid; `NavigateToPose` exists; no goal or intentional velocity is sent; robot stays stationary; stack remains stable for the requested bounded interval; shutdown is clean.
+
+Abort/invalidation criteria: Failed simulator or SLAM reproduction; Project-Zero contamination; a Nav2 runtime incompatibility; any lifecycle error; missing required map, scan, costmap, TF, or action interface; any non-finite or exactly nonzero velocity component; odometry displacement above 0.01 m or yaw change above 0.017453293 rad; task-node crash; or inability to stop only task-owned processes.
+
+Planned repetitions and seed: One no-motion runtime validation; the Gazebo default seed was not explicitly set or recorded.
+
+#### Configuration and Controls
+
+Configuration: Clearpath 1.3.3; Gazebo Fortress 6.18.0; `/etc/clearpath/robot.yaml`; packaged SLAM Toolbox 2.6.10 asynchronous mapper configuration; repository-owned `j100_nav2.launch.py` and `j100_nav2.yaml`; simulated time enabled.
+
+World/map/route and revision: Packaged `warehouse` world; live SLAM root `/map`; no static route, target pose, or navigation goal.
+
+Initial state/pose: Simulator-spawned stationary J100 pose; the passive guard's raw-odometry first pose was approximately `(2.865e-15 m, 1.175e-30 m, 8.224e-16 rad)` and filtered first pose was approximately `(3.878e-06 m, 2.672e-21 m, 4.441e-16 rad)`.
+
+Mission budget and return reserve: `not_applicable: no mission or goal`
+
+Sensors, topics, and logging rates: `/j100_0000/sensors/lidar3d_0/scan` (`LaserScan`), lidar3d points, raw and filtered odometry, namespaced TF, root `/map`, local/global costmaps, navigation action graph, and the complete velocity-command chain were inspected with bounded subscriber/graph probes. No ROS bag was recorded.
+
+Controlled variables: J100 model and namespace; warehouse world; Fortress major version 6; root SLAM map; `map`, `odom`, `base_link`, and `lidar3d_0_laser` frames; repository config; localhost-only ROS domain; no input device, goal, teleop, parameter tuning, package change, GPU action, or storage action.
+
+Known uncontrolled variables: Gazebo GUI/display behavior; command-wrapper and approval/session-handoff latency; normal scheduler load; simulated sensor startup; existing absent joystick device; temporary ROS log volume.
+
+Clean-shell preamble:
+
+```bash
+env -i \
+  USER=holetown LOGNAME=holetown SHELL=/bin/bash \
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+  ROS_DOMAIN_ID=100 ROS_LOCALHOST_ONLY=1 \
+  IGN_PARTITION=resource_aware_nav2_20260826T193427Z \
+  ROS_LOG_DIR=/tmp/resource_aware_nav2_20260826T193427Z.j8Fhm7/ros_logs \
+  PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+  /bin/bash --noprofile --norc
+
+source /opt/ros/humble/setup.bash
+source /home/holetown/resource_aware_exploration/ros2_ws/install/local_setup.bash
+```
+
+For the GUI-enabled simulator process only, the existing `DISPLAY=:1`, `XAUTHORITY=/run/user/1000/gdm/Xauthority`, `XDG_RUNTIME_DIR=/run/user/1000`, and session D-Bus address were passed through to this otherwise isolated environment. They added no ROS, Python, or workspace prefix.
+
+Exact simulation command:
+
+```bash
+ros2 launch clearpath_gz simulation.launch.py \
+  setup_path:=/etc/clearpath \
+  world:=warehouse \
+  rviz:=false \
+  generate:=false
+```
+
+Exact SLAM command:
+
+```bash
+ros2 run slam_toolbox async_slam_toolbox_node --ros-args \
+  -r __node:=slam_toolbox \
+  --params-file /opt/ros/humble/share/slam_toolbox/config/mapper_params_online_async.yaml \
+  -p use_sim_time:=true \
+  -p base_frame:=base_link \
+  -p odom_frame:=odom \
+  -p map_frame:=map \
+  -p scan_topic:=/j100_0000/sensors/lidar3d_0/scan \
+  -r /tf:=/j100_0000/tf \
+  -r /tf_static:=/j100_0000/tf_static
+```
+
+Exact Nav2 command:
+
+```bash
+ros2 launch resource_aware_bringup j100_nav2.launch.py \
+  namespace:=j100_0000 \
+  use_sim_time:=true
+```
+
+No `ros2 action send_goal`, navigation CLI, teleop command, joystick input, or velocity publication command was issued. Probes were subscriber-only except for read-only lifecycle-state service requests; no lifecycle transition was requested manually.
+
+Deviations from registered plan: The Nav2 launch lived 304.874 seconds and its managed nodes were active for approximately 301.080 seconds, exceeding the requested 60-second observation and 90-second normal maximum. Command-wrapper/session-handoff latency and diagnostic-probe retries delayed shutdown. A SLAM assertion initially compared the float32 resolution to 0.05 with exact equality; the corrected tolerance-based check passed. One combined probe was terminated when its wrapper did not return. The first guard startup failed before monitoring because Humble's middleware rejected two message types for the same joystick topic in one node; the corrected guard then started before Nav2 and covered the mux-compatible joystick type and full motion-output chain. The first Nav2 probe used a graph API not exposed as a `Node` method in Humble; the compatible `rclpy.action` API returned all actions. Its final assertion expected two `/map` samples but the short window received one; pre-Nav2 sampling had already recorded two increasing maps, live endpoint evidence proved both costmap subscriptions, and four increasing populated global-costmap samples were captured, so the stack was not rerun or modified. These diagnostic issues did not publish motion or change ROS state beyond read-only requests.
+
+#### Safety and Approvals
+
+Execution type: `simulation`
+
+Physical-robot motion approval: `not_applicable: no physical robot was contacted and the task prohibited physical motion`
+
+Safety operator and emergency-stop check: `not_applicable: simulation-only no-motion test`
+
+GPU approval: `absent`
+
+GPU use/telemetry: `not_collected: GPU approval absent; no NVIDIA, CUDA, nvcc, driver, firmware, power, or GPU command was run`
+
+Safety events: None. No navigation goal or intentional velocity was sent. The passive guard aborted on any non-finite or exactly nonzero component and used stationarity limits of 0.01 m and 0.017453293 rad; no abort condition occurred.
+
+#### Artifacts
+
+Experiment metadata/configuration: This append-only entry and the matching Phase 1 status documents; no `experiments/` directory was created for this no-data run.
+
+Raw ROS bag/telemetry: `not_collected: bounded live validation only; no bag was authorized or needed`
+
+Derived results: `not_created: runtime summaries are recorded in this entry`
+
+Analysis script commit/configuration: Inline bounded `rclpy` subscribers, graph inspection, lifecycle `GetState` requests, action graph queries, process checks, and hash checks at the Git commit above; no standalone script was created.
+
+Temporary logs: `/tmp/resource_aware_nav2_20260826T193427Z.j8Fhm7/ros_logs`; these are temporary workstation logs, not a versioned experiment artifact.
+
+Checksums or manifest:
+
+- `/etc/clearpath/robot.yaml`: `1dfebdea57c7467f02e3ddc15aaaedbbcc175c4da78eff5c8b6e1d62bc76ac59`
+- packaged SLAM parameters: `45c1854a72e9fa9b0b1b8b770efd9f81b354867b87bb89eed9ad53b741513f34`
+- project launch: `41bef2b6ceb9d95e10efd7f173281ac204d8956856e76e81d9bae3637016baa1`
+- project Nav2 YAML: `92fd9a0de6087b309d5d57987d3f68ef5206ffa2f567bfbac56fa6a4fb15ec79`
+- `/etc/clearpath` tree: `3569d1569b1c69ebecbf2158fabbe084ac5f595a24710c0fcae320b95e1718cd`
+- stock `clearpath_nav2_demos` tree: `91867588937f92645f0d228158e5571e65a808187d6a7a6a007037ff2a960915`
+
+All six values matched before and after the runtime.
+
+#### Results
+
+| Required item | Runtime evidence | Classification |
+|---|---|---|
+| Environment isolation | ROS 2 Humble, `/opt/ros/humble/bin/ros2`, `/usr/bin/python3`, Clearpath/SLAM under `/opt`, project package under the repository install prefix; no forbidden path | **PASS** |
+| Simulation | Required clock, raw/filtered odometry, LaserScan, PointCloud2, TF, and static TF were live; robot spawned as `j100_0000/robot` | **PASS** |
+| SLAM | `/slam_toolbox`, `/map`, and `/map_metadata` were live; map was 599×503 at 0.05 m and contained unknown, free, and occupied cells | **PASS** |
+| Project Nav2 launch | All eight launched Nav2 processes started; no process crashed before controlled shutdown | **PASS** |
+| Lifecycle activation | Seven managed Nav2 servers and both costmap child nodes reported `active` | **PASS** |
+| `/map` compatibility | `/slam_toolbox` published root `/map`; both costmap child nodes subscribed transient-local/reliable; `/j100_0000/map` had no endpoint | **PASS** |
+| Local lidar3d subscription | `/j100_0000/local_costmap/local_costmap` subscribed best-effort/volatile to the simulator bridge's lidar3d LaserScan | **PASS** |
+| Global lidar3d subscription | `/j100_0000/global_costmap/global_costmap` subscribed best-effort/volatile to the same lidar3d LaserScan | **PASS** |
+| Local costmap | Four increasing samples; `odom`; 83×83; 0.059999999 m; 6,889 cells; 4,435 free; 2,454 positive; 850 lethal; no invalid value | **PASS** |
+| Global costmap | Four increasing samples; `map`; 599×503; 0.050000001 m after StaticLayer resized to the incoming map resolution; 301,297 cells; 8,232 free; 3,358 positive; 1,768 lethal; 289,707 unknown; no invalid value | **PASS** |
+| TF | Dynamic `map→odom` and `odom→base_link` had increasing stamps; required static sensor chain was present; no timeout, extrapolation, stale-frame, or missing-frame error was logged | **PASS** |
+| Navigation interfaces | `NavigateToPose`, `ComputePathToPose`, and `FollowPath` existed under `/j100_0000`; nine additional Nav2 actions were also present | **PASS** |
+| Navigation goal sent | No action was invoked | **NO** |
+| Intentional velocity sent | No publisher command or teleop input was used | **NO** |
+| Robot stationarity | No nonzero command event; maximum raw displacement `1.0674e-15` m and filtered displacement `5.14851e-06` m, both below 0.01 m | **PASS** |
+| Runtime stability | Required nodes stayed active, costmaps continued publishing, TF stamps increased, and Nav2 nodes logged no pre-shutdown warning/error for 301.080 seconds after activation | **PASS WITH DURATION DEVIATION** |
+| Clean shutdown | Nav2 exited cleanly, then SLAM exited 0, then the simulation launch exited 0; monitor stopped last; task process scan and domain graph were empty | **PASS** |
+
+Exact runtime Nav2 nodes:
+
+```text
+/j100_0000/controller_server
+/j100_0000/smoother_server
+/j100_0000/planner_server
+/j100_0000/behavior_server
+/j100_0000/bt_navigator
+/j100_0000/waypoint_follower
+/j100_0000/velocity_smoother
+/j100_0000/lifecycle_manager_navigation
+/j100_0000/local_costmap/local_costmap
+/j100_0000/global_costmap/global_costmap
+```
+
+Lifecycle states at the runtime snapshot:
+
+```text
+/j100_0000/controller_server                 active
+/j100_0000/smoother_server                   active
+/j100_0000/planner_server                    active
+/j100_0000/behavior_server                   active
+/j100_0000/bt_navigator                      active
+/j100_0000/waypoint_follower                 active
+/j100_0000/velocity_smoother                 active
+/j100_0000/local_costmap/local_costmap       active
+/j100_0000/global_costmap/global_costmap     active
+```
+
+`/j100_0000/lifecycle_manager_navigation` was present and healthy as the normal manager node; it is not itself a lifecycle node.
+
+Exact map and scan relationships:
+
+```text
+/slam_toolbox
+  publishes /map [nav_msgs/msg/OccupancyGrid, reliable, transient_local]
+  subscribes /map [nav_msgs/msg/OccupancyGrid, reliable, volatile]
+  subscribes /j100_0000/sensors/lidar3d_0/scan
+             [sensor_msgs/msg/LaserScan, best_effort, volatile]
+
+/j100_0000/local_costmap/local_costmap
+  subscribes /map [nav_msgs/msg/OccupancyGrid, reliable, transient_local]
+  subscribes /j100_0000/sensors/lidar3d_0/scan
+             [sensor_msgs/msg/LaserScan, best_effort, volatile]
+
+/j100_0000/global_costmap/global_costmap
+  subscribes /map [nav_msgs/msg/OccupancyGrid, reliable, transient_local]
+  subscribes /j100_0000/sensors/lidar3d_0/scan
+             [sensor_msgs/msg/LaserScan, best_effort, volatile]
+
+/j100_0000/sensors/lidar3d_0_gz_bridge
+  publishes /j100_0000/sensors/lidar3d_0/scan
+            [sensor_msgs/msg/LaserScan, reliable, volatile]
+
+/j100_0000/map
+  no publishers or subscribers
+```
+
+Exact TF chain:
+
+```text
+map
+  -> odom
+    -> base_link
+      -> chassis_link
+        -> default_mount
+          -> lidar3d_0_link
+            -> lidar3d_0_laser
+```
+
+In one runtime sample, `map→odom` produced 400 messages with 160 distinct transform stamps from simulated time 1549.952 to 1557.902, while `odom→base_link` produced 352 messages with 352 distinct stamps from 1550.703 to 1557.738. Repeated `map→odom` stamps reflected publication between SLAM pose updates; no second parent or conflicting edge was observed.
+
+Exact namespaced action inventory, inspected without invocation:
+
+```text
+/j100_0000/assisted_teleop             nav2_msgs/action/AssistedTeleop
+/j100_0000/backup                      nav2_msgs/action/BackUp
+/j100_0000/compute_path_through_poses  nav2_msgs/action/ComputePathThroughPoses
+/j100_0000/compute_path_to_pose        nav2_msgs/action/ComputePathToPose
+/j100_0000/drive_on_heading            nav2_msgs/action/DriveOnHeading
+/j100_0000/follow_path                 nav2_msgs/action/FollowPath
+/j100_0000/follow_waypoints            nav2_msgs/action/FollowWaypoints
+/j100_0000/navigate_through_poses      nav2_msgs/action/NavigateThroughPoses
+/j100_0000/navigate_to_pose            nav2_msgs/action/NavigateToPose
+/j100_0000/smooth_path                 nav2_msgs/action/SmoothPath
+/j100_0000/spin                        nav2_msgs/action/Spin
+/j100_0000/wait                        nav2_msgs/action/Wait
+```
+
+Passive motion-guard summary:
+
+| Topic | Messages observed | Nonzero messages |
+|---|---:|---:|
+| `/j100_0000/cmd_vel_nav` | 1 zero-valued shutdown message | 0 |
+| `/j100_0000/cmd_vel` | 0 | 0 |
+| `/j100_0000/platform/cmd_vel_unstamped` | 0 | 0 |
+| `/j100_0000/platform/cmd_vel` | 0 | 0 |
+| `/j100_0000/joy_teleop/cmd_vel` | 0 | 0 |
+| `/j100_0000/twist_marker_server/cmd_vel` | 0 | 0 |
+| `/j100_0000/rc_teleop/cmd_vel` | 0 | 0 |
+| `/j100_0000/platform_velocity_controller/cmd_vel_out` | 20,691 zero-valued messages | 0 |
+
+The guard ran for 438.554 seconds, beginning before Nav2 and ending after simulation shutdown. Raw odometry changed by at most `1.0673871e-15` m and `3.0558130e-16` rad; filtered odometry changed by at most `5.14850999e-06` m and `4.4408921e-16` rad. No fatal guard event occurred.
+
+Warning/error inventory:
+
+- Simulator startup: missing `/dev/input/ps4` joystick; IMU not represented in `gz_ros2_control` hardware information; `ign_ros2_control` rename notice; 0.02 s controller period slower than the 0.003 s simulation period; transient IMU free-fall messages; GUI/QML/EGL diagnostics.
+- SLAM: the known 0.0 m configured minimum versus 0.9 m simulated LiDAR minimum warning; two isolated message-filter queue drops, one at startup and one approximately 68 simulated seconds later. The sensor registered and map/TF publication continued.
+- Nav2: no pre-shutdown node warning, error, fatal message, lifecycle regression, or process crash; the launch log contains only the expected Ctrl-C interruption warning at controlled shutdown.
+- Shutdown: foreground Ctrl-C generated normal launch interruption notices; Gazebo's child process reported exit `-2` from SIGINT while the parent launch returned 0. This was controlled shutdown, not a runtime crash.
+- Diagnostic probes: the assertion/API/type-compatibility retries listed under deviations affected only observation code and did not alter the stack.
+
+| Metric | Value | Unit/source/definition |
+|---|---:|---|
+| Explored area | `not_applicable` | no goal or motion |
+| Coverage | `not_applicable` | no mission |
+| Mission time | `not_applicable` | no mission |
+| Path length | `not_collected: no motion and no path integration` | not reported as zero |
+| Total energy | `not_collected: resource monitor not implemented` | outside this runtime-validation scope |
+| Area per energy | `not_applicable` | no area/energy measurement |
+| CPU mean / p95 / max | `not_collected` | resource telemetry outside scope |
+| CPU time | `not_collected` | resource telemetry outside scope |
+| GPU mean / p95 / max | `not_collected: GPU approval absent` | no GPU command or telemetry |
+| RAM mean / p95 / max | `not_collected` | resource telemetry outside scope |
+| Temperature mean / max | `not_collected` | no temperature query |
+| Nav2 launch duration | 304.874 | seconds, launch start to last Nav2 process exit |
+| Nav2 active duration | 301.080 | seconds, managed-active message to shutdown signal |
+| Passive guard duration | 438.554 | seconds |
+| Success | `true` | interface and safety criteria passed; overall run remains `valid_with_deviations` because the 90 s normal maximum was exceeded |
+| Interventions | 0 stack; 4 diagnostic | no stack reconfiguration; bounded probe/monitor retries only |
+| Return outcome | `not_applicable` | no mission |
+
+Terminal state and reason: Completed after functional compatibility and stationarity evidence was collected. Shutdown order was Nav2 → SLAM Toolbox → Clearpath simulation → passive guard. All exact task roots and descendants disappeared, and a final domain-100 graph probe found no other node.
+
+Intervention timestamps/categories: Diagnostic-only retries occurred before and during evidence collection: float-tolerance correction, termination of one non-returning probe wrapper, motion-guard message-type correction before Nav2, and Humble action-graph/assertion correction. No planner, controller, lifecycle, robot, simulator, or configuration intervention occurred after Nav2 launch.
+
+Return trigger, completion, and reserve: `not_applicable: no goal, mission, return behavior, or reserve`
+
+Problems: The observation exceeded the requested normal time bound. The probe stack also exposed Humble API/message-type quirks and a too-strict two-map-sample assertion. None was a Nav2 integration failure, but the timing protocol needs a hard external cutoff before a motion-enabled test.
+
+Data quality limitations: One no-motion run on one installed software stack and world; no path, controller, collision-avoidance, replanning, recovery, resource, or mission-performance measurement. The passive guard monitored the mux-compatible `Twist` joystick input and downstream command chain; it did not simultaneously create a second-type subscription for the graph's conflicting `TwistStamped` joystick declaration. The absent joystick produced no input, and the final controller output remained exactly zero. Temporary logs were not copied into a durable experiment directory. The short Nav2 probe captured one direct `/map` message, while the earlier SLAM gate captured two increasing maps and live costmap evidence established ongoing consumption.
+
+Post-run validation: `valid_with_deviations`
+
+Validation reason: Simulation, SLAM, Nav2 launch, lifecycle activation, runtime map/scan compatibility, populated costmaps, TF, action availability, stationarity, protected-file invariance, and controlled cleanup all passed. The result is not fully protocol-conforming because the Nav2 active interval exceeded 90 seconds; no conclusion about navigation under motion is permitted.
+
+#### Interpretation
+
+Conclusion: The repository-owned J100 compatibility layer works at no-motion runtime with the verified Fortress/SLAM pipeline. It correctly connects root `/map` and lidar3d LaserScan to both costmaps, activates Nav2, publishes populated costmaps, preserves TF, exposes navigation actions, and remains stationary. This is a compatibility baseline, not an autonomous-navigation baseline.
+
+Does the result support the hypothesis?: Yes, for no-motion functional integration. The timing deviation does not negate the observed interface behavior, but it prevents calling the procedure strictly bounded to the requested 90-second maximum.
+
+Threats to validity: Single run; single J100/world/software version; no action invocation; no motion; no physical robot; no resource telemetry; one direct map sample during the final short probe; temporary rather than archived logs; diagnostic wrapper latency; and no test of planner/controller/recovery behavior.
+
+Next action: Define and statically review the first bounded controlled-motion Nav2 simulation protocol, including the goal, abort criteria, and required logging; do not send the goal yet.
+
+---

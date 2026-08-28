@@ -126,7 +126,7 @@ The bounded no-motion Nav2 task stopped at the required configuration-inspection
 
 The nominal packaged command `ros2 launch clearpath_nav2_demos nav2.launch.py setup_path:=/etc/clearpath/ use_sim_time:=true` was inspected but deliberately not executed. Lifecycle states, costmap publication, obstacle contents, Nav2 actions, TF under Nav2, runtime stability, and runtime shutdown therefore remain untested rather than failed.
 
-## Repository-Owned J100 Nav2 Compatibility Configuration
+## Repository-Owned J100 Nav2 Compatibility Configuration (Static Gate)
 
 The static incompatibility identified above was resolved in the repository on 2026-08-26 without modifying the installed Clearpath packages or `/etc/clearpath`. The new `ament_cmake` package is `ros2_ws/src/resource_aware_bringup`; Nav2, Gazebo, SLAM, and physical-robot interfaces were not started during its creation, validation, or build.
 
@@ -144,7 +144,51 @@ The static incompatibility identified above was resolved in the repository on 20
 | Build | **PASS** — isolated Humble-only `colcon build --symlink-install`; one package finished, empty stderr |
 | Installed prefix | **PASS** — `/home/holetown/resource_aware_exploration/ros2_ws/install/resource_aware_bringup` |
 | Installed/configuration invariance | **PASS** — Clearpath demo tree, stock YAML/launcher, `/etc/clearpath` tree, and `robot.yaml` hashes matched before and after; `dpkg -V ros-humble-clearpath-nav2-demos` was silent |
-| Runtime status | **NOT RUN** — lifecycle, costmaps, topic connections, TF behavior under Nav2, action servers, stability, and shutdown remain unverified |
+| Runtime status at this static gate | **NOT RUN** — runtime validation was deliberately deferred; see the subsequent no-motion runtime section |
+
+## Repository-Owned J100 Nav2 No-Motion Runtime Validation
+
+The repository-owned compatibility launch completed a no-motion runtime validation on 2026-08-26 in the isolated Clearpath J100 Fortress and verified SLAM pipeline. All functional integration criteria passed. The result is `valid_with_deviations`: the Nav2 launch remained alive for 304.874 seconds and all required lifecycle nodes were active for approximately 301.080 seconds, exceeding the requested normal maximum of 90 seconds because command-wrapper/session-handoff latency and diagnostic-probe retries delayed evidence collection and shutdown. The stack remained stable, no navigation goal was sent, and no nonzero motion command was observed.
+
+| Item | Runtime result |
+|---|---|
+| Run | `20260826T193427Z_jackal_nav2-no-motion_pre-b0_r01`; Git commit `4c05395f06b467d651fb57eca20122b258a3b17c`; namespace `j100_0000` |
+| Environment | **PASS** — isolated ROS 2 Humble plus `ros2_ws/install`; ROS domain 100 restricted to localhost; no Conda, `ros2_env`, Project-Zero, or unrelated workspace prefix |
+| Versions | Nav2 1.1.20; `resource_aware_bringup` 0.1.0; Clearpath 1.3.3; Gazebo Fortress 6.18.0 |
+| Simulation and SLAM | **PASS** — the verified J100 simulation and SLAM pipeline reproduced before Nav2, including `/map`, `/map_metadata`, lidar3d LaserScan, odometry, and TF |
+| Nav2 launch | **PASS** — `resource_aware_bringup/j100_nav2.launch.py` launched successfully and all managed nodes became active |
+| Lifecycle nodes | **PASS** — `/j100_0000/{controller_server,smoother_server,planner_server,behavior_server,bt_navigator,waypoint_follower,velocity_smoother}` and both costmap child nodes were `active`; `/j100_0000/lifecycle_manager_navigation` remained present as the non-lifecycle manager node |
+| Map compatibility | **PASS** — `/slam_toolbox` published root `/map`; both costmap child nodes had live transient-local subscriptions to `/map`; `/j100_0000/map` had no endpoints |
+| LiDAR compatibility | **PASS** — the simulator bridge published `/j100_0000/sensors/lidar3d_0/scan`; SLAM and both costmap child nodes had live subscriptions |
+| Local costmap | **PASS** — frame `odom`, 83×83 cells, 0.06 m resolution; 2,454 positive cells including 850 lethal cells in the sampled grid |
+| Global costmap | **PASS** — frame `map`, 599×503 cells, 0.05 m resolution after the static layer resized to the incoming SLAM map; 3,358 positive cells including 1,768 lethal cells in the sampled grid |
+| TF | **PASS** — live `map→odom→base_link` plus static `base_link→chassis_link→default_mount→lidar3d_0_link→lidar3d_0_laser` |
+| Navigation actions | **PASS** — namespaced `NavigateToPose`, `ComputePathToPose`, and `FollowPath` interfaces were available; no action was invoked |
+| Motion safety | **PASS** — a passive 438.554-second guard observed 20,691 zero-valued controller-output messages and one zero-valued `cmd_vel_nav` shutdown message, with no nonzero velocity event; maximum filtered-odometry displacement was 0.000005149 m against a 0.01 m limit |
+| Runtime stability | **PASS WITH DURATION DEVIATION** — no Nav2 node crash, lifecycle regression, TF fault, or pre-shutdown Nav2-node warning/error occurred; the requested 90-second normal maximum was exceeded |
+| Shutdown and invariance | **PASS** — Nav2, SLAM, and simulation stopped in order; recorded task processes disappeared, the isolated ROS graph became empty, and protected configuration hashes matched their pre-run values |
+
+The run retained non-blocking simulator startup diagnostics, including the ERROR-level absent-joystick message plus IMU startup, the `ign_ros2_control` rename, and controller-period warnings. SLAM logged its known minimum-range warning and two isolated scan-queue drops. Nav2 had no pre-shutdown node warning/error; its launch log retained the expected Ctrl-C interruption warning. Gazebo reported the expected SIGINT exit during controlled shutdown.
+
+This validation establishes lifecycle management, runtime map/scan remapping, populated costmaps, TF connectivity, action-server availability, stability, stationarity, and cleanup without motion. It does not validate planning to a goal, controller behavior during motion, obstacle avoidance under motion, or successful autonomous navigation.
+
+## Phase 1 — First Controlled Nav2 Motion Protocol
+
+The static protocol for the **J100 short-distance autonomous navigation sanity test** was defined and reviewed on 2026-08-26 in `EXPERIMENT_PROTOCOL.md`. The protocol covers one live-selected 1–2 m mostly straight goal in known free warehouse space, a 60-second monotonic-wall-clock timeout, exact logging roles and topic names, immediate-stop criteria, metrics, all 15 PASS criteria, five run classifications, and the required 21-step future execution order.
+
+No runtime was executed for this protocol task: Gazebo, SLAM, and Nav2 were not launched; no `NavigateToPose` goal or `cmd_vel` was sent; no experiment-log entry was added; and no GPU, physical robot, package, or storage operation occurred.
+
+The safety-limit review found a blocking conflict:
+
+| Item | Static finding |
+|---|---|
+| Current DWB limits | 1.0 m/s maximum linear velocity, 4.0 rad/s maximum angular candidate velocity, and 10.0-unit x/yaw acceleration and deceleration magnitudes |
+| Current velocity-smoother limits | 1.0 m/s linear, 1.0 rad/s angular, and 10.0-unit x/yaw acceleration and deceleration magnitudes |
+| Statically inferred end-to-end FollowPath bounds | Approximately 1.0 m/s linear, 1.0 rad/s angular, 2.0 m/s² linear acceleration, and 4.0 rad/s² angular acceleration after the generated platform controller |
+| Review outcome | **NOT READY FOR MOTION** — the current speed bounds exceed the requested 0.15–0.30 m/s and 0.3–0.5 rad/s first-test review ranges |
+| Proposed only; not applied | 0.25 m/s linear, 0.40 rad/s angular, 0.50 m/s² linear acceleration/deceleration, 0.50 rad/s² angular acceleration/deceleration, and no reverse command |
+
+The checked-in YAML remains unchanged. Execution is blocked until the user explicitly decides whether a separately reviewed temporary safety profile is permitted despite the first-run no-tuning constraint. The exact live planner/action topic endpoints and the independent timeout/abort monitor must also pass pre-goal validation in a later authorized runtime task.
 
 ## Phase 1 Progress
 
@@ -161,10 +205,13 @@ The static incompatibility identified above was resolved in the repository on 20
 - [x] Verify simulated TF, odometry, LiDAR, IMU, and GPS; record camera as not configured.
 - [x] Validate the bounded no-motion SLAM Toolbox scan, map, and TF pipeline.
 - [x] Resolve the packaged J100 Nav2 lidar/map interface mismatch with a statically validated repository-owned package.
+- [x] Validate repository-owned J100 Nav2 lifecycle, map/scan, costmap, TF, and action interfaces without motion.
+- [x] Define and statically review the first controlled-motion Nav2 simulation protocol.
 - [ ] Verify Nav2 autonomous navigation in simulation.
 - [ ] Implement and validate the Phase 1 resource monitor.
 - [x] Record the reproducible simulator smoke test.
-- [ ] Record a reproducible Nav2 baseline experiment.
+- [x] Record the reproducible no-motion Nav2 runtime compatibility experiment.
+- [ ] Record a reproducible controlled-motion Nav2 baseline experiment.
 
 ## Known Risks and Open Items
 
@@ -179,10 +226,15 @@ The static incompatibility identified above was resolved in the repository on 20
 - The workspace now contains and successfully builds `resource_aware_bringup`; no package-level automated test suite exists yet.
 - Neither the stock SLAM Toolbox launch nor the packaged Clearpath J100 SLAM demo matches this lidar3d-only namespaced configuration without runtime interface overrides; no project-owned SLAM configuration exists yet.
 - The no-motion SLAM map validates connectivity only. Mapping performance, localization accuracy, loop closure, and motion behavior remain unknown.
-- The installed `clearpath_nav2_demos` 1.0.0 J100 profile remains incompatible unchanged. The repository-owned package resolves its known lidar/map mismatches statically, but runtime connections and behavior have not yet been demonstrated.
+- The installed `clearpath_nav2_demos` 1.0.0 J100 profile remains incompatible unchanged. The repository-owned package has demonstrated its lidar/map remaps and Nav2 interfaces at no-motion runtime, but planning and controller behavior under a goal remain untested.
+- The no-motion Nav2 launch stayed active for approximately 301 seconds after lifecycle activation, exceeding the requested 90-second normal maximum because tool-wrapper/session-handoff latency and diagnostic-probe retries delayed evidence collection and shutdown. Functional evidence remains valid, but the timing overrun is a recorded procedural deviation.
 - `j100_nav2.launch.py` is deliberately J100-specific and accepts an explicit namespace instead of deriving a platform and namespace from `/etc/clearpath`; using it for a different model or namespace without review is unsupported.
 - The compatibility launch defaults `use_sim_time` to `true` for Phase 1 simulation. A later non-simulation use would need an explicit `use_sim_time:=false` and a separate safety review.
+- The current 1.0 m/s linear and effective 1.0 rad/s angular FollowPath caps are too aggressive for the first controlled-motion review range. No motion run is authorized until the no-tuning/safety-profile conflict is explicitly resolved.
+- The default Nav2 behavior tree includes backup and spin recoveries; the first-motion protocol treats their activation as an abort condition, but the monitoring/abort mechanism has not yet been implemented or tested.
+- `/j100_0000/plan` and hidden NavigateToPose feedback/status names are statically resolved installed interfaces but were not exercised in the stationary run. Their exact live names and types remain a mandatory pre-goal logging gate.
+- Minimum obstacle clearance is not published directly and may require offline scan/TF/footprint derivation. The simulated LaserScan has a 0.9 m minimum supported range, so close-clearance derivation needs separate validation and must be reported as unavailable if it cannot be made reliable.
 
 ## Next Action
 
-Perform one bounded, no-motion runtime validation of `resource_aware_bringup/j100_nav2.launch.py` in the isolated Clearpath J100 Fortress and verified SLAM pipeline, without sending a navigation goal or `cmd_vel`.
+Obtain explicit approval to create and statically validate a separate repository-owned conservative first-test safety profile; do not launch the experiment.
