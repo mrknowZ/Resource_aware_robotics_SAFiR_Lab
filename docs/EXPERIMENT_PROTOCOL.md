@@ -176,6 +176,8 @@ This section describes what an authorized operator should validate; it does not 
 
 Protocol status: `static_reviewed_execution_not_authorized`
 
+Static review date: 2026-08-28
+
 Experiment name: **J100 short-distance autonomous navigation sanity test**
 
 This is a single-goal, simulation-only B0 sanity test. Its sole purpose is to verify that the already validated Nav2 stack can receive one short `NavigateToPose` goal, produce a path, command the simulated J100, avoid nearby static obstacles through the active costmaps, maintain SLAM and localization, reach the goal safely, stop, and shut down cleanly.
@@ -239,7 +241,7 @@ Do not hard-code goal coordinates before the live map exists.
 2. Confirm that `/map`, both costmaps, the lidar3d scan, and `map → odom → base_link` are live and current.
 3. Transform the current `base_link` pose into `map` and record the start x, y, yaw, map timestamp, and TF timestamp.
 4. Form candidate goal centers 1.0–2.0 m forward from that live pose, initially on the robot's heading and, only if necessary, with a small lateral offset that does not create a steep turn.
-5. Inspect each complete robot-footprint corridor from start to candidate on the live map and both costmaps. Reject a candidate if any part is unknown, occupied, lethal, or inscribed; if the robot center would enter the configured 0.8 m inflation region; or if safe clearance cannot be established conservatively.
+5. Inspect each complete robot-footprint corridor from start to candidate on the live map and both costmaps. Reject a candidate if any part is unknown, occupied, lethal, or inscribed; if the planned robot centerline comes within 0.8 m of a mapped obstacle, matching the configured inflation radius; or if that clearance cannot be established conservatively.
 6. Reject any candidate involving a narrow doorway, dynamic obstacle, non-flat floor, reverse maneuver, sharp turn, unknown destination, or travel outside the observed local-costmap area.
 7. Choose the shortest qualifying candidate and set its orientation to the initial/path heading. Require no more than 0.1745 rad (10 degrees) of planned final rotation.
 8. Before action submission, record the exact selected start and goal poses, straight-line distance, map/costmap timestamps, corridor evidence, estimated clearance, and configuration hashes in the run manifest.
@@ -319,7 +321,7 @@ An independent monotonic-wall-clock watchdog must be running before goal submiss
 |---|---|
 | TF | `map → odom` or `odom → base_link` is unavailable at the current simulation time continuously for more than 2.0 wall-clock seconds, or repeated extrapolation prevents planning/control for more than 2.0 seconds |
 | Localization / SLAM | `/slam_toolbox` exits; `/map` has no new message for 12 seconds while `/clock` and scans advance; or repeated transform extrapolation prevents navigation |
-| Navigation | `planner_server` or `controller_server` exits; any required managed node unexpectedly leaves `active`; or the goal action is rejected/aborted |
+| Navigation | `planner_server` or `controller_server` exits, or any required managed node unexpectedly leaves `active` |
 | Pre-goal motion | Before action acceptance, any command magnitude exceeds 0.001 m/s or 0.001 rad/s, odometric displacement exceeds 0.01 m, or yaw changes more than 0.0175 rad |
 | Reverse or recovery motion | A backup or substantial-spin recovery begins; commanded x is below -0.02 m/s for 0.25 seconds; or measured body-forward velocity is below -0.05 m/s for 0.50 seconds |
 | Rotation / oscillation | Angular motion exceeds the approved limit; unrequested accumulated rotation exceeds 0.7854 rad (45 degrees); command direction reverses materially four times within five seconds; or the robot makes less than 0.10 m progress over ten seconds while motion is commanded |
@@ -329,7 +331,7 @@ An independent monotonic-wall-clock watchdog must be running before goal submiss
 | Clock / logging | `/clock` stalls for more than 2.0 wall-clock seconds during motion, or any required evidence stream becomes unavailable such that the run can no longer be interpreted |
 | Goal timeout | No terminal action state within 60.0 monotonic wall-clock seconds after goal acceptance |
 
-A terminal navigation failure is not automatically a safety event: after safe stop, it may remain a valid failed-navigation result. An infrastructure fault that creates unsafe motion is classified as a safety abort.
+A rejected, aborted, or otherwise unsuccessful goal must transition immediately to stop verification and terminal logging. It is not automatically `aborted_for_safety`: after a verified safe stop, it may remain a valid failed-navigation result. It becomes a safety abort only if a separate safety threshold is triggered. An infrastructure fault that creates unsafe motion is classified as a safety abort.
 
 ### Abort Response
 
@@ -345,7 +347,7 @@ A terminal navigation failure is not automatically a safety event: after safe st
 | Metric | Definition |
 |---|---|
 | Goal distance | Euclidean map-frame distance in metres from the recorded start pose to goal pose |
-| Actual path length | Sum of planar filtered-odometry increments from goal acceptance through settled stop; state the filtering threshold and any data gaps |
+| Actual path length | Sum of planar filtered-odometry increments of at least 0.001 m from goal acceptance through settled stop; treat smaller increments as stationary numerical jitter and report any data gaps |
 | Completion time | Monotonic wall-clock seconds from goal acceptance to terminal status; report simulation-time duration separately |
 | Goal success | Boolean true only when the action terminal state is `SUCCEEDED`; record the status code and reason |
 | Final position error | Euclidean map-frame distance from the settled final `base_link` pose to the goal |

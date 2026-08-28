@@ -1,6 +1,6 @@
 # Current Status
 
-Last updated: 2026-08-26
+Last updated: 2026-08-28
 
 ## Current Phase
 
@@ -174,9 +174,9 @@ This validation establishes lifecycle management, runtime map/scan remapping, po
 
 ## Phase 1 — First Controlled Nav2 Motion Protocol
 
-The static protocol for the **J100 short-distance autonomous navigation sanity test** was defined and reviewed on 2026-08-26 in `EXPERIMENT_PROTOCOL.md`. The protocol covers one live-selected 1–2 m mostly straight goal in known free warehouse space, a 60-second monotonic-wall-clock timeout, exact logging roles and topic names, immediate-stop criteria, metrics, all 15 PASS criteria, five run classifications, and the required 21-step future execution order.
+The static protocol for the **J100 short-distance autonomous navigation sanity test** was defined on 2026-08-26 and re-reviewed against the current repository configuration on 2026-08-28 in `EXPERIMENT_PROTOCOL.md`. The protocol covers one live-selected 1–2 m mostly straight goal in known free warehouse space, a 60-second monotonic-wall-clock timeout, exact logging roles and topic names, immediate-stop criteria, metrics, all 15 PASS criteria, five run classifications, and the required 21-step future execution order.
 
-No runtime was executed for this protocol task: Gazebo, SLAM, and Nav2 were not launched; no `NavigateToPose` goal or `cmd_vel` was sent; no experiment-log entry was added; and no GPU, physical robot, package, or storage operation occurred.
+No runtime was executed during either static protocol review: Gazebo, SLAM, and Nav2 were not launched; no `NavigateToPose` goal or `cmd_vel` was sent; no experiment-log entry was added; and no GPU, physical robot, package, or storage operation occurred.
 
 The safety-limit review found a blocking conflict:
 
