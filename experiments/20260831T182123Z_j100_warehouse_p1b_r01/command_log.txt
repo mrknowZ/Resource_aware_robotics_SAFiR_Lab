@@ -1,0 +1,46 @@
+P1-B r01 command/activity log
+UTC run window: 2026-08-31T18:21:23Z to 2026-08-31T19:09:31Z
+
+IMPORTANT PROVENANCE LIMITATION
+The exact full shell launch command lines and parent launch PIDs were not captured during acquisition. Do not reconstruct them as exact commands. The verified repository entrypoints, child PIDs, environment, and action chronology are preserved below and in manifest.yaml.
+
+Environment
+- clean ROS 2 Humble underlay plus repository overlay
+- ROS_DOMAIN_ID=105
+- ROS_LOCALHOST_ONLY=1
+- no Conda or Project-Zero overlay
+
+Verified entrypoints
+- simulation: resource_aware_bringup/j100_first_motion_simulation.launch.py
+- SLAM: slam_toolbox/async_slam_toolbox_node with the verified J100 lidar3d namespace/remaps
+- Nav2: resource_aware_bringup/j100_nav2_first_motion.launch.py
+- RViz: resource_aware_bringup/j100_phase1_rviz.launch.py
+- watchdog: resource_aware_bringup/j100_first_motion_watchdog.launch.py
+- goal selection: live_goal_selector.py
+- one-goal action supervision: one_goal_supervisor.py
+
+Chronology
+1. Started visible Gazebo Fortress warehouse J100 simulation.
+2. Started verified SLAM, conservative first-motion Nav2, and repository RViz profile.
+3. Verified visible GUIs, fresh map/TF/lidar/costmaps, nine ACTIVE lifecycle nodes, runtime limits, no-recovery behavior, isolated command graph, and stationarity.
+4. Started watchdog and observed retained READY.
+5. Started ROS bag recording before live goal selection.
+6. First supervisor invocation failed closed on map discovery; it recorded send_goal_calls=0 and sent no action.
+7. Selected the shortest qualifying live-map candidate and revalidated live streams/pose at the send gate.
+8. Atomic send guard authorized one action request.
+9. Accepted goal UUID f20f03ea65864e349c294774c0994e5c at wall monotonic 76189.554503242 and bag time 2128.662 s.
+10. Nav2 reported SUCCEEDED at wall monotonic 76192.915100739 and bag time 2132.022 s.
+11. Watchdog latched COMMAND_STOP_TIMEOUT at wall monotonic 76193.938535922 and bag time 2133.045 s.
+12. Watchdog confirmed both cancel services and lifecycle pause; STOP_REQUESTS_CONFIRMED was the last event.
+13. Independent command plus raw/filtered odometry observation showed the simulated robot stopped; formal ABORT_STOP_CONFIRMED did not occur.
+14. Stopped the watchdog manually; child returned designed abort code 42 and launch wrapper returned 0.
+15. Stopped recording, Nav2, SLAM, then RViz/Gazebo. Nav2/SLAM/RViz exited normally. Gazebo server/controllers stopped, but the GUI emitted a teardown segmentation fault.
+16. Verified no task process remained and the domain-105 ROS graph was empty.
+
+Motion boundaries
+- NavigateToPose action sends: exactly 1
+- NavigateThroughPoses sends: 0
+- manual cmd_vel publications: 0
+- teleop inputs: 0
+- physical-robot commands: 0
+

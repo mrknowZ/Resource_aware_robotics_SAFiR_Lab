@@ -1,0 +1,53 @@
+/rosbag2_recorder
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /j100_0000/behavior_server/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/bt_navigator/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/cmd_vel_nav: geometry_msgs/msg/Twist
+    /j100_0000/controller_server/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/first_motion/disabled/joy_mux_input: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/disabled/marker_mux_input: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/disabled/rc_mux_input: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/isolated/behavior_cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/isolated/direct_model_cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/first_motion/isolated/joy_source_cmd_vel: geometry_msgs/msg/TwistStamped
+    /j100_0000/first_motion/isolated/marker_source_cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/first_motion_watchdog/event: std_msgs/msg/String
+    /j100_0000/global_costmap/costmap: nav_msgs/msg/OccupancyGrid
+    /j100_0000/global_costmap/global_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/local_costmap/costmap: nav_msgs/msg/OccupancyGrid
+    /j100_0000/local_costmap/local_costmap/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/plan: nav_msgs/msg/Path
+    /j100_0000/planner_server/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/platform/cmd_vel: geometry_msgs/msg/Twist
+    /j100_0000/platform/cmd_vel_unstamped: geometry_msgs/msg/Twist
+    /j100_0000/platform/odom: nav_msgs/msg/Odometry
+    /j100_0000/platform/odom/filtered: nav_msgs/msg/Odometry
+    /j100_0000/platform_velocity_controller/cmd_vel_out: geometry_msgs/msg/TwistStamped
+    /j100_0000/sensors/lidar3d_0/scan: sensor_msgs/msg/LaserScan
+    /j100_0000/smoother_server/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/tf: tf2_msgs/msg/TFMessage
+    /j100_0000/tf_static: tf2_msgs/msg/TFMessage
+    /j100_0000/velocity_smoother/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /j100_0000/waypoint_follower/transition_event: lifecycle_msgs/msg/TransitionEvent
+    /map: nav_msgs/msg/OccupancyGrid
+    /map_metadata: nav_msgs/msg/MapMetaData
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /events/write_split: rosbag2_interfaces/msg/WriteSplitEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /rosbag2_recorder/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /rosbag2_recorder/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /rosbag2_recorder/get_parameters: rcl_interfaces/srv/GetParameters
+    /rosbag2_recorder/list_parameters: rcl_interfaces/srv/ListParameters
+    /rosbag2_recorder/set_parameters: rcl_interfaces/srv/SetParameters
+    /rosbag2_recorder/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+    /j100_0000/navigate_to_pose: nav2_msgs/action/NavigateToPose

@@ -1,0 +1,19 @@
+controller_server
+FollowPath.max_vel_x=Double value is: 0.25
+FollowPath.max_vel_theta=Double value is: 0.4
+FollowPath.max_speed_xy=Double value is: 0.25
+FollowPath.acc_lim_x=Double value is: 0.5
+FollowPath.acc_lim_theta=Double value is: 0.5
+FollowPath.decel_lim_x=Double value is: -0.5
+FollowPath.decel_lim_theta=Double value is: -0.5
+velocity_smoother
+max_velocity=Double values are: array('d', [0.25, 0.0, 0.4])
+min_velocity=Double values are: array('d', [0.0, 0.0, -0.4])
+max_accel=Double values are: array('d', [0.5, 0.0, 0.5])
+max_decel=Double values are: array('d', [-0.5, 0.0, -0.5])
+velocity_timeout=Double value is: 1.0
+platform_velocity_controller
+linear.x.has_velocity_limits=Boolean value is: True
+linear.x.has_acceleration_limits=Boolean value is: True
+linear.x.max_velocity=Double value is: 0.25
+linear.x.min_velocity=

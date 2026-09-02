@@ -1,0 +1,34 @@
+flowchart TD
+    classDef step fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef gate fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef stop fill:#ffd6d6,stroke:#b02a37,color:#4a1016
+    classDef future fill:#e7e7e7,stroke:#6c757d,color:#343a40,stroke-dasharray: 5 5
+
+    START["Clean ROS 2 Humble shell<br/>source repository overlay"]:::step
+    SIM["Operator launches<br/>j100_first_motion_simulation.launch.py"]:::step
+    INSTALLED["Includes installed clearpath_gz<br/>warehouse simulation"]:::step
+    SIMGATE{"Gazebo visible and<br/>J100 stationary?"}:::gate
+    SLAM["Operator launches packaged<br/>SLAM Toolbox with verified remaps"]:::step
+    MAPGATE{"Fresh /map, scan and<br/>map-to-odom-to-base_link TF?"}:::gate
+    NAV["Operator launches<br/>j100_nav2_first_motion.launch.py"]:::step
+    RVIZ["Operator separately launches<br/>j100_phase1_rviz.launch.py"]:::step
+    NAVGATE{"RViz visible, nine lifecycle nodes ACTIVE,<br/>costmaps healthy, limits loaded?"}:::gate
+    WATCH["Operator separately launches<br/>j100_first_motion_watchdog.launch.py"]:::step
+    READYGATE{"Watchdog READY after<br/>stationary qualification?"}:::gate
+    P1A["P1-A stationary preflight<br/>PASS and clean shutdown"]:::step
+    P1B["P1-B: choose one safe 1–2 m goal<br/>and execute only under its protocol"]:::future
+    NOGO["NO-GOAL SAFETY GATE<br/>send no goal; investigate and shut down"]:::stop
+
+    START --> SIM --> INSTALLED --> SIMGATE
+    SIMGATE -- No --> NOGO
+    SIMGATE -- Yes --> SLAM --> MAPGATE
+    MAPGATE -- No --> NOGO
+    MAPGATE -- Yes --> NAV --> RVIZ --> NAVGATE
+    NAVGATE -- No --> NOGO
+    NAVGATE -- Yes --> WATCH --> READYGATE
+    READYGATE -- No --> NOGO
+    READYGATE -- Yes --> P1A
+    P1A -. separate future authorized task .-> P1B
+
+    NOTE["There is no single repository launch that<br/>orchestrates this entire sequence."]:::gate
+    NOTE -. documents operator ownership .-> START

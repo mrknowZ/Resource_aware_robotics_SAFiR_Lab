@@ -1,0 +1,92 @@
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 9dd2842..e07c147 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -89,3 +89,13 @@ Record durable research and architecture choices here. Add a new entry when a de
+ - Launch policy: Push the explicit `j100_0000` namespace by default, remap both costmap-scoped lidar3d scan names to `/j100_0000/sensors/lidar3d_0/scan`, and remap `/j100_0000/map` to `/map`. Retain Nav2's relative TF remaps so the namespace continues to use `/j100_0000/tf` and `/j100_0000/tf_static`.
+ - Simulation-time policy: Keep `use_sim_time` configurable and default it to `true` for the active Phase 1 simulation baseline; this intentionally differs from the stock Clearpath launch default of `false`.
+ - Consequence: Installed Clearpath files remain immutable and reproducible, while project-specific compatibility is version-controlled. The package is J100-specific, does not dynamically validate the platform, and must complete a bounded no-motion runtime validation before any Nav2 baseline is claimed.
++
++## D-011: Require Visible Gazebo and RViz Supervision for Simulation Motion
++
++- Date: 2026-08-28
++- Status: Accepted
++- Decision: Every runtime simulation test involving robot movement must keep the Gazebo GUI and RViz2 open, visible, and available for continuous user monitoring. Motion-enabled simulation must not run headlessly.
++- Required RViz evidence: When applicable, show RobotModel, TF, the lidar3d LaserScan, `/map`, local and global Nav2 costmaps, and the planned Nav2 path using verified topic names.
++- Pre-goal gate: If the Gazebo GUI is absent, the robot is not visibly stationary, RViz fails, a required display is unavailable or incorrect, or the user cannot continue visual supervision, stop before sending any navigation goal.
++- Rationale: The first motion baselines need independent visual evidence of model state, sensing, mapping, costmaps, path generation, and unexpected motion in addition to logged ROS telemetry.
++- Consequence: The repository owns a visualization-only Phase 1 RViz profile with no goal-submission tool. Future motion protocols and experiment records must treat both visible GUIs as mandatory safety gates, not optional diagnostics.
+diff --git a/ros2_ws/src/resource_aware_bringup/CMakeLists.txt b/ros2_ws/src/resource_aware_bringup/CMakeLists.txt
+index faa2372..92082ba 100644
+--- a/ros2_ws/src/resource_aware_bringup/CMakeLists.txt
++++ b/ros2_ws/src/resource_aware_bringup/CMakeLists.txt
+@@ -2,6 +2,21 @@ cmake_minimum_required(VERSION 3.8)
+ project(resource_aware_bringup)
+ 
+ find_package(ament_cmake REQUIRED)
++find_package(nav_msgs REQUIRED)
++find_package(rclcpp REQUIRED)
++find_package(rosgraph_msgs REQUIRED)
++
++add_executable(
++  j100_map_freshness_probe
++  src/j100_map_freshness_probe.cpp
++)
++target_compile_features(j100_map_freshness_probe PUBLIC cxx_std_17)
++ament_target_dependencies(
++  j100_map_freshness_probe
++  nav_msgs
++  rclcpp
++  rosgraph_msgs
++)
+ 
+ install(
+   DIRECTORY behavior_trees config launch rviz
+@@ -15,6 +30,11 @@ install(
+   DESTINATION lib/${PROJECT_NAME}
+ )
+ 
++install(
++  TARGETS j100_map_freshness_probe
++  DESTINATION lib/${PROJECT_NAME}
++)
++
+ if(BUILD_TESTING)
+   find_package(ament_cmake_pytest REQUIRED)
+   ament_add_pytest_test(
+diff --git a/ros2_ws/src/resource_aware_bringup/package.xml b/ros2_ws/src/resource_aware_bringup/package.xml
+index 2f60bf6..9faf07b 100644
+--- a/ros2_ws/src/resource_aware_bringup/package.xml
++++ b/ros2_ws/src/resource_aware_bringup/package.xml
+@@ -12,19 +12,29 @@
+ 
+   <exec_depend>action_msgs</exec_depend>
+   <exec_depend>ament_index_python</exec_depend>
++  <exec_depend>clearpath_common</exec_depend>
++  <exec_depend>clearpath_control</exec_depend>
++  <exec_depend>clearpath_generator_common</exec_depend>
++  <exec_depend>clearpath_generator_gz</exec_depend>
++  <exec_depend>clearpath_gz</exec_depend>
++  <exec_depend>clearpath_platform_description</exec_depend>
++  <exec_depend>diff_drive_controller</exec_depend>
+   <exec_depend>geometry_msgs</exec_depend>
++  <exec_depend>joint_state_broadcaster</exec_depend>
+   <exec_depend>launch</exec_depend>
+   <exec_depend>launch_ros</exec_depend>
+   <exec_depend>lifecycle_msgs</exec_depend>
+-  <exec_depend>nav_msgs</exec_depend>
++  <depend>nav_msgs</depend>
+   <exec_depend>nav2_bringup</exec_depend>
+   <exec_depend>nav2_common</exec_depend>
+   <exec_depend>nav2_msgs</exec_depend>
+   <exec_depend>rclpy</exec_depend>
+-  <exec_depend>rosgraph_msgs</exec_depend>
++  <depend>rclcpp</depend>
++  <depend>rosgraph_msgs</depend>
+   <exec_depend>rviz_default_plugins</exec_depend>
+   <exec_depend>rviz2</exec_depend>
+   <exec_depend>std_msgs</exec_depend>
++  <exec_depend>xacro</exec_depend>
+ 
+   <test_depend>ament_cmake_pytest</test_depend>
+ 

@@ -1,0 +1,101 @@
+schema_version: 1
+experiment_id: 20260902T185229Z_j100_warehouse_p1b_r02
+phase_gate: P1-B
+run_index: r02
+status: awaiting_exact_user_approval
+classification: pending
+utc_registered: "2026-09-02T18:53:48Z"
+git:
+  branch: main
+  commit: 095f4c5511b37f5eb7f561038849f5c9883715f5
+  commit_subject: Fix stage-aware watchdog stop confirmation
+  required_watchdog_commit_present: true
+  dirty_at_start: true
+  preserved_unrelated_work: true
+environment:
+  ros_distro: humble
+  ros_domain_id: 106
+  ros_localhost_only: true
+  ros2_cli_daemon: disabled
+  ign_partition: safir_20260902T185229Z_p1b_r02
+  conda_active: false
+  virtualenv_active: false
+  project_zero_overlay: false
+  python_user_site: disabled
+  simulator: Gazebo Fortress
+  platform: Clearpath J100 warehouse simulation
+  display: ":1"
+safety:
+  simulation_motion_only: true
+  preapproval_motion_authorized: false
+  exact_approval_phrase: SEND ONE SIMULATION GOAL
+  navigate_to_pose_send_limit: 1
+  manual_cmd_vel_allowed: false
+  teleoperation_allowed: false
+  recovery_motion_allowed: false
+  maximum_linear_velocity_mps: 0.25
+  maximum_angular_velocity_radps: 0.40
+  goal_timeout_sec: 60.0
+  post_goal_command_stop_timeout_sec: 1.0
+  post_goal_settle_timeout_sec: 2.0
+  post_goal_stationary_hold_sec: 2.0
+entrypoints:
+  simulation: resource_aware_bringup/j100_first_motion_simulation.launch.py
+  slam: slam_toolbox/async_slam_toolbox_node with registered namespace remaps
+  nav2: resource_aware_bringup/j100_nav2_first_motion.launch.py
+  rviz: resource_aware_bringup/j100_phase1_rviz.launch.py
+  watchdog: resource_aware_bringup/j100_first_motion_watchdog.launch.py
+  map_probe: resource_aware_bringup/j100_map_freshness_probe
+  goal_selector: experiments/20260902T185229Z_j100_warehouse_p1b_r02/live_goal_selector.py
+  action_supervisor: experiments/20260902T185229Z_j100_warehouse_p1b_r02/one_goal_supervisor.py
+goal:
+  send_calls: 0
+  selected: true
+  approved: false
+  selection_wall_utc: "2026-09-02T19:08:37.813060+00:00"
+  frame: map
+  start: {x: 0.0000036871012078793706, y: 0.0000000000000000000016374018619075942, yaw: 0.0000000000000004440892098500626}
+  proposed: {x: 1.000003687101208, y: 0.0000000000000004440908472519245, yaw: 0.0000000000000004440892098500626}
+  planned_distance_m: 1.0
+  planned_yaw_change_rad: 0.0
+  mapped_obstacle_clearance_at_least_m: 0.8
+  swept_footprint_radius_m: 0.36
+preflight:
+  passed: true
+  completed_utc: "2026-09-02T19:10:50Z"
+  gazebo_visible: true
+  rviz_visible: true
+  robot_visible: true
+  robot_stationary: true
+  watchdog_ready: true
+  slam_map_fresh: true
+  tf_valid: true
+  lidar_fresh: true
+  all_nine_nav2_lifecycle_nodes_active: true
+  local_costmap_fresh: true
+  global_costmap_fresh: true
+  command_chain_nonzero_samples: 0
+  runtime_limits_verified: true
+  motion_recovery_endpoints_present: false
+  recorder_all_requested_topics_subscribed: true
+artifacts:
+  experiment_record: experiment.md
+  command_log: command_log.txt
+  configuration_snapshots: configuration/
+  configuration_hashes: configuration/SHA256SUMS
+  pre_run_git_status: evidence/pre_run_git_status.txt
+  pre_run_git_log: evidence/pre_run_git_log.txt
+  pre_run_tracked_patch: evidence/pre_run_tracked_worktree.patch
+  bag: rosbags/20260902T185229Z_j100_warehouse_p1b_r02/
+  derived_results: results/20260902T185229Z_j100_warehouse_p1b_r02/
+  preflight: preflight.md
+  selected_goal: selected_goal.json
+  stationary_probe: evidence/stationary_preflight.json
+  map_probe: evidence/map_freshness_probe.txt
+  lifecycle_states: evidence/lifecycle_states.txt
+  command_graph: evidence/ros_graph_and_command_chain.txt
+  gazebo_image: evidence/gazebo_stationary_confirmation.png
+  rviz_image: evidence/rviz_live_preapproval.png
+notes:
+  - A first passive selector invocation failed closed because the run-scoped helper needed explicit namespaced TF remaps; it sent no goal and is preserved as selected_goal_attempt01_failed.json.
+  - The initial recorder was stopped before goal selection because it omitted --include-unpublished-topics. That stationary-only segment is preserved separately with suffix _recorder_option_preflight; the primary r02 recorder started before successful live goal selection and subscribed to every requested topic.

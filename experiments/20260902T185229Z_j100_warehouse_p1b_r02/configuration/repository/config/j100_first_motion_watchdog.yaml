@@ -1,0 +1,86 @@
+/j100_0000/first_motion_watchdog:
+  ros__parameters:
+    use_sim_time: true
+    simulation_only: true
+
+    max_linear_velocity_mps: 0.25
+    max_angular_velocity_radps: 0.40
+    limit_epsilon: 0.000001
+
+    pre_goal_command_epsilon: 0.001
+    pre_goal_linear_velocity_mps: 0.01
+    pre_goal_angular_velocity_radps: 0.02
+    pre_goal_displacement_m: 0.01
+    pre_goal_yaw_rad: 0.017453293
+
+    reverse_command_velocity_mps: 0.02
+    reverse_command_duration_sec: 0.25
+    reverse_odometry_velocity_mps: 0.05
+    reverse_odometry_duration_sec: 0.50
+    rotation_velocity_radps: 0.30
+    rotation_only_linear_mps: 0.02
+    rotation_duration_sec: 2.0
+    max_accumulated_rotation_rad: 0.785398163
+
+    stationary_ready_sec: 5.0
+    goal_timeout_sec: 60.0
+    clock_stale_timeout_sec: 2.0
+    odom_stale_timeout_sec: 1.0
+    lifecycle_poll_sec: 0.50
+    lifecycle_stale_sec: 2.0
+    initialization_timeout_sec: 20.0
+    post_goal_settle_timeout_sec: 2.0
+    post_goal_stationary_hold_sec: 2.0
+    post_goal_command_stop_timeout_sec: 1.0
+    post_goal_linear_velocity_mps: 0.02
+    post_goal_angular_velocity_radps: 0.05
+
+    clock_topic: /clock
+    odom_topics:
+      - /j100_0000/platform/odom
+      - /j100_0000/platform/odom/filtered
+    twist_topics:
+      - /j100_0000/cmd_vel_nav
+      - /j100_0000/cmd_vel
+      - /j100_0000/platform/cmd_vel_unstamped
+      - /j100_0000/platform/cmd_vel
+    twist_stamped_topics:
+      - /j100_0000/platform_velocity_controller/cmd_vel_out
+    navigate_status_topic: /j100_0000/navigate_to_pose/_action/status
+    navigate_cancel_service: /j100_0000/navigate_to_pose/_action/cancel_goal
+    navigate_through_status_topic: /j100_0000/navigate_through_poses/_action/status
+    navigate_through_cancel_service: /j100_0000/navigate_through_poses/_action/cancel_goal
+    lifecycle_manager_service: /j100_0000/lifecycle_manager_navigation/manage_nodes
+    event_topic: /j100_0000/first_motion_watchdog/event
+    required_publisher_topics:
+      - /j100_0000/platform/odom
+      - /j100_0000/platform/odom/filtered
+      - /j100_0000/cmd_vel_nav
+      - /j100_0000/cmd_vel
+      - /j100_0000/platform/cmd_vel_unstamped
+      - /j100_0000/platform_velocity_controller/cmd_vel_out
+      - /j100_0000/navigate_to_pose/_action/status
+      - /j100_0000/navigate_through_poses/_action/status
+    required_stop_command_topics:
+      - /j100_0000/cmd_vel_nav
+      - /j100_0000/cmd_vel
+      - /j100_0000/platform/cmd_vel_unstamped
+      - /j100_0000/platform/cmd_vel
+      - /j100_0000/platform_velocity_controller/cmd_vel_out
+    # Only this non-actuating upstream source may remain quiescent after an
+    # ordinary action terminal, and only with a recent retained zero. Every
+    # active downstream stage still requires a fresh post-terminal zero.
+    terminal_quiescent_command_topics:
+      - /j100_0000/cmd_vel_nav
+    # Relative names are resolved canonically beneath the launch namespace.
+    # lifecycle_manager_navigation is intentionally not a LifecycleNode.
+    lifecycle_nodes:
+      - controller_server
+      - smoother_server
+      - planner_server
+      - behavior_server
+      - bt_navigator
+      - waypoint_follower
+      - velocity_smoother
+      - local_costmap/local_costmap
+      - global_costmap/global_costmap

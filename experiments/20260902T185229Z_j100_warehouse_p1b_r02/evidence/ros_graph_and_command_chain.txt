@@ -1,0 +1,617 @@
+/clock_bridge
+/j100_0000/behavior_server
+/j100_0000/bt_navigator
+/j100_0000/bt_navigator_navigate_through_poses_rclcpp_node
+/j100_0000/bt_navigator_navigate_to_pose_rclcpp_node
+/j100_0000/cmd_vel_bridge
+/j100_0000/controller_manager
+/j100_0000/controller_server
+/j100_0000/ekf_node
+/j100_0000/first_motion_watchdog
+/j100_0000/global_costmap/global_costmap
+/j100_0000/gps_0_gz_bridge
+/j100_0000/gz_ros2_control
+/j100_0000/imu_0_gz_bridge
+/j100_0000/imu_filter_node
+/j100_0000/joint_state_broadcaster
+/j100_0000/joy_node
+/j100_0000/lidar3d_0_static_tf
+/j100_0000/lifecycle_manager_navigation
+/j100_0000/local_costmap/local_costmap
+/j100_0000/odom_base_tf_bridge
+/j100_0000/planner_server
+/j100_0000/platform_velocity_controller
+/j100_0000/robot_state_publisher
+/j100_0000/sensors/lidar3d_0_gz_bridge
+/j100_0000/smoother_server
+/j100_0000/teleop_twist_joy_node
+/j100_0000/transform_listener_impl_557553ea6980
+/j100_0000/transform_listener_impl_5649157ea0a0
+/j100_0000/transform_listener_impl_596f6e7bb6d0
+/j100_0000/transform_listener_impl_59d2feb382a0
+/j100_0000/transform_listener_impl_6276bab05fb0
+/j100_0000/twist_mux
+/j100_0000/twist_server_node
+/j100_0000/velocity_smoother
+/j100_0000/waypoint_follower
+/j100_nav2_phase1_rviz
+/rosbag2_recorder
+/slam_toolbox
+/transform_listener_impl_5da44eba6ae0
+/transform_listener_impl_5f2450c6ec20
+
+ACTIONS
+/j100_0000/compute_path_through_poses [nav2_msgs/action/ComputePathThroughPoses]
+/j100_0000/compute_path_to_pose [nav2_msgs/action/ComputePathToPose]
+/j100_0000/follow_path [nav2_msgs/action/FollowPath]
+/j100_0000/follow_waypoints [nav2_msgs/action/FollowWaypoints]
+/j100_0000/navigate_through_poses [nav2_msgs/action/NavigateThroughPoses]
+/j100_0000/navigate_to_pose [nav2_msgs/action/NavigateToPose]
+/j100_0000/smooth_path [nav2_msgs/action/SmoothPath]
+/j100_0000/wait [nav2_msgs/action/Wait]
+
+TOPIC /j100_0000/cmd_vel_nav
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: controller_server
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.82.f7.cc.b3.00.00.00.00.00.00.55.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: first_motion_watchdog
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.6a.f8.6f.e1.00.00.00.00.00.00.16.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.25.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: velocity_smoother
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.8e.f7.c9.84.00.00.00.00.00.00.1f.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: velocity_smoother
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.8e.f7.c9.84.00.00.00.00.00.00.1e.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: twist_mux
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.1d.f3.7c.3a.00.00.00.00.00.00.13.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: first_motion_watchdog
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.6a.f8.6f.e1.00.00.00.00.00.00.17.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.17.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/platform/cmd_vel_unstamped
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: twist_mux
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.1d.f3.7c.3a.00.00.00.00.00.00.1a.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: first_motion_watchdog
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.6a.f8.6f.e1.00.00.00.00.00.00.18.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.33.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: platform_velocity_controller
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.b6.f3.25.bb.00.00.00.00.00.00.67.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/platform/cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: first_motion_watchdog
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.6a.f8.6f.e1.00.00.00.00.00.00.19.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.34.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/platform_velocity_controller/cmd_vel_out
+Type: geometry_msgs/msg/TwistStamped
+
+Publisher count: 1
+
+Node name: platform_velocity_controller
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/TwistStamped
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.b6.f3.25.bb.00.00.00.00.00.00.66.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 2
+
+Node name: first_motion_watchdog
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/TwistStamped
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.6a.f8.6f.e1.00.00.00.00.00.00.1a.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/TwistStamped
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.31.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: cmd_vel_bridge
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.23.f3.12.be.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.28.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/isolated/direct_model_cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: cmd_vel_bridge
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.23.f3.12.be.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.20.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/isolated/marker_source_cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: twist_server_node
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.1b.f3.1c.d0.00.00.00.00.00.00.17.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.19.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/isolated/joy_source_cmd_vel
+Type: geometry_msgs/msg/TwistStamped
+
+Publisher count: 1
+
+Node name: teleop_twist_joy_node
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/TwistStamped
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.21.f3.32.9f.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/TwistStamped
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.35.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/isolated/behavior_cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: behavior_server
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.43.ac.88.f7.cb.80.00.00.00.00.00.00.2c.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.18.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/disabled/rc_mux_input
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: twist_mux
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.1d.f3.7c.3a.00.00.00.00.00.00.16.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.1f.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/disabled/marker_mux_input
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: twist_mux
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.1d.f3.7c.3a.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.1b.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+TOPIC /j100_0000/first_motion/disabled/joy_mux_input
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: twist_mux
+Node namespace: /j100_0000
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.1d.f3.7c.3a.00.00.00.00.00.00.15.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: rosbag2_recorder
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.43.ac.7a.f9.61.03.00.00.00.00.00.00.22.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+

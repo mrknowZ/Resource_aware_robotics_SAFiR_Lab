@@ -1,0 +1,59 @@
+flowchart TD
+    classDef future fill:#e7e7e7,stroke:#6c757d,color:#343a40,stroke-dasharray: 5 5
+    classDef current fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef constraint fill:#fff3bf,stroke:#b08900,color:#3d3300
+
+    LABEL["PROPOSED RESEARCH ARCHITECTURE<br/>NOT CURRENTLY IMPLEMENTED"]:::constraint
+
+    subgraph AERIAL["Global aerial branch"]
+        AERIALRGB["Satellite / UAV RGB"]:::future
+        FEATURES["DINOv2<br/>DINOv2 plus JAFAR<br/>DINOv3"]:::future
+        PRIOR["Global aerial<br/>traversability prior"]:::future
+        AERIALRGB --> FEATURES --> PRIOR
+    end
+
+    subgraph GEOMETRY["Local geometry branch"]
+        VLP["VLP-16 PointCloud2"]:::future
+        GEOM["3D geometry and elevation"]:::future
+        METRICS["Slope and roughness"]:::future
+        GTRAV["Geometric traversability"]:::future
+        VLP --> GEOM --> METRICS --> GTRAV
+    end
+
+    subgraph VISUAL["Local visual branch"]
+        D435["RealSense D435 RGB<br/>proposed, not configured"]:::future
+        VFEATURES["Visual features"]:::future
+        VTRAV["Visual traversability"]:::future
+        D435 --> VFEATURES --> VTRAV
+    end
+
+    ENERGY["Terrain-dependent energy model"]:::future
+    RESOURCES["Resource monitor<br/>CPU, RAM, temperature, process timing"]:::future
+    UNCERTAINTY["Prediction uncertainty<br/>and safety constraints"]:::constraint
+    FUSION["Global prior plus local geometry<br/>plus local visual evidence"]:::future
+    FRONTIERS["Frontier candidates<br/>and information gain"]:::future
+    UTILITY["Visualization-brief utility<br/>U(f) = InformationGain - DistanceCost<br/>- TraversabilityCost - EnergyCost<br/>- ComputeCost - RiskCost"]:::future
+    POLICY["Durable docs currently use I-D-T-E-C<br/>with risk and uncertainty as constraints;<br/>formula policy remains unresolved"]:::constraint
+    PLANNER["Resource-aware frontier planner"]:::future
+    DEGRADED["Degraded-mode policy<br/>adapt sensing, inference and planning"]:::future
+    NAV2["Current Nav2 local planning,<br/>control and immediate safety"]:::current
+    UGV["Future Jackal / Husky execution"]:::future
+    OUTCOME["Coverage, mission time, path,<br/>energy, compute, risk and success metrics"]:::future
+    COMPARE["HERCULES / Clearpath simulation<br/>versus real-robot comparison"]:::future
+
+    LABEL --> AERIALRGB
+    LABEL --> VLP
+    LABEL --> D435
+    PRIOR --> FUSION
+    GTRAV --> FUSION
+    VTRAV --> FUSION
+    GTRAV --> ENERGY
+    FUSION --> FRONTIERS --> UTILITY
+    ENERGY --> UTILITY
+    RESOURCES --> UTILITY
+    RESOURCES --> DEGRADED
+    UNCERTAINTY --> UTILITY
+    POLICY -. discrepancy to resolve .-> UTILITY
+    UTILITY --> PLANNER --> NAV2 --> UGV
+    DEGRADED -. resource and mode policy .-> PLANNER
+    UGV --> OUTCOME --> COMPARE

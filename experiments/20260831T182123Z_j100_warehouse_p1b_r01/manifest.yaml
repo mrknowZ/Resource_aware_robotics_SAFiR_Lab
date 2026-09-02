@@ -1,0 +1,74 @@
+schema_version: 1
+experiment_id: 20260831T182123Z_j100_warehouse_p1b_r01
+phase_gate: P1-B
+classification: aborted_for_safety
+utc_start: "2026-08-31T18:21:23Z"
+utc_end: "2026-08-31T19:09:31Z"
+git:
+  branch: main
+  commit: 89ba1f645e851d5884e708840b98fe3d4692137e
+  dirty_at_start: true
+environment:
+  ros_distro: humble
+  ros_domain_id: 105
+  ros_localhost_only: true
+  conda_active: false
+  project_zero_overlay: false
+  simulator: Gazebo Fortress
+  platform: Clearpath J100 warehouse simulation
+  display: ":1"
+entrypoints:
+  simulation: resource_aware_bringup/j100_first_motion_simulation.launch.py
+  slam: slam_toolbox/async_slam_toolbox_node with the previously verified namespaced lidar3d pipeline
+  nav2: resource_aware_bringup/j100_nav2_first_motion.launch.py
+  rviz: resource_aware_bringup/j100_phase1_rviz.launch.py
+  watchdog: resource_aware_bringup/j100_first_motion_watchdog.launch.py
+  goal_selector: experiments/20260831T182123Z_j100_warehouse_p1b_r01/live_goal_selector.py
+  action_supervisor: experiments/20260831T182123Z_j100_warehouse_p1b_r01/one_goal_supervisor.py
+  analysis: experiments/20260831T182123Z_j100_warehouse_p1b_r01/analyze_p1b_bag.py
+known_child_pids:
+  gazebo: 119177
+  slam_toolbox: 120100
+  controller_server: 120220
+  smoother_server: 120222
+  planner_server: 120224
+  behavior_server: 120226
+  bt_navigator: 120228
+  waypoint_follower: 120230
+  velocity_smoother: 120232
+  lifecycle_manager_navigation: 120234
+  rviz: 120375
+  watchdog: 121827
+goal:
+  send_calls: 1
+  uuid: f20f03ea65864e349c294774c0994e5c
+  selected_map_stamp_sec: 1866.402
+  acceptance_bag_stamp_sec: 2128.662
+  terminal_bag_stamp_sec: 2132.022
+  result: SUCCEEDED
+  timeout_sec: 60.0
+  selection_to_acceptance_sim_sec: 262.260
+  send_gate_revalidated_map_costmaps_tf_and_pose: true
+  selection_map_byte_identical_to_last_preacceptance_map: true
+evidence:
+  tf_timestamp_at_selection: "not_preserved: the live transform passed but its exact timestamp was not written to the selector artifact"
+  exact_costmap_timestamps_at_selection: "not_preserved: current unique-stamp counts were written, not each exact stamp"
+  exact_shell_launch_commands: "not_preserved: verified entrypoints and child PIDs are recorded, but the complete shell command lines were not captured"
+  configuration_snapshots: "not_copied: repository paths and SHA-256 hashes are recorded under configuration/SHA256SUMS; the worktree was dirty"
+artifacts:
+  selected_goal: selected_goal.json
+  no_send_failed_closed_record: one_goal_result.json
+  atomic_one_goal_guard: navigate_to_pose.send_guard
+  accepted_goal_result: one_goal_result_goal01.json
+  configuration_hashes: configuration/SHA256SUMS
+  command_log: command_log.txt
+  validation: validation.md
+  bag: rosbags/20260831T182123Z_j100_warehouse_p1b_r01/
+  derived_metrics: results/20260831T182123Z_j100_warehouse_p1b_r01/metrics.json
+limitations:
+  - The exact shell launch command lines, parent launch PIDs, goal-selection TF timestamp, and exact costmap timestamps were not persisted during acquisition.
+  - Configuration files were not copied before the run; hashes identify the executed repository files, but the dirty source state is not fully reconstructible from Git commit alone.
+  - Minimum obstacle clearance along the executed trajectory is not available because no versioned scan/TF/footprint clearance derivation was preregistered or preserved.
+  - Goal selection preceded acceptance by 262.260 simulation seconds; map bytes were unchanged and the live streams and pose were revalidated at the send gate.
+  - Visual frame capture remained temporary rather than a versioned experiment artifact.
+

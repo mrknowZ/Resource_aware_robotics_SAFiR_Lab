@@ -1,0 +1,86 @@
+{
+  "active_navigation_goal_seen": false,
+  "clock_count": 1679,
+  "commands": {
+    "/j100_0000/cmd_vel": {
+      "count": 0,
+      "last_angular_radps": null,
+      "last_linear_mps": null,
+      "max_abs_angular_radps": 0.0,
+      "max_abs_linear_mps": 0.0,
+      "nonzero_count": 0
+    },
+    "/j100_0000/cmd_vel_nav": {
+      "count": 0,
+      "last_angular_radps": null,
+      "last_linear_mps": null,
+      "max_abs_angular_radps": 0.0,
+      "max_abs_linear_mps": 0.0,
+      "nonzero_count": 0
+    },
+    "/j100_0000/platform/cmd_vel": {
+      "count": 0,
+      "last_angular_radps": null,
+      "last_linear_mps": null,
+      "max_abs_angular_radps": 0.0,
+      "max_abs_linear_mps": 0.0,
+      "nonzero_count": 0
+    },
+    "/j100_0000/platform/cmd_vel_unstamped": {
+      "count": 0,
+      "last_angular_radps": null,
+      "last_linear_mps": null,
+      "max_abs_angular_radps": 0.0,
+      "max_abs_linear_mps": 0.0,
+      "nonzero_count": 0
+    },
+    "/j100_0000/platform_velocity_controller/cmd_vel_out": {
+      "count": 240,
+      "last_angular_radps": 0.0,
+      "last_linear_mps": 0.0,
+      "max_abs_angular_radps": 0.0,
+      "max_abs_linear_mps": 0.0,
+      "nonzero_count": 0
+    }
+  },
+  "duration_wall_sec": 6.001918120018672,
+  "odometry": {
+    "/j100_0000/platform/odom": {
+      "count": 240,
+      "displacement_m": 1.314960004260904e-17,
+      "first_pose": [
+        1.5111340227519407e-15,
+        3.2755119123148423e-31,
+        4.2706924868570605e-16
+      ],
+      "last_pose": [
+        1.5242836227945497e-15,
+        3.3319252198798634e-31,
+        4.3102285820625837e-16
+      ],
+      "max_abs_angular_radps": 1.1601375789033425e-18,
+      "max_abs_linear_mps": 3.1751299077727787e-18,
+      "yaw_change_rad": 3.9536095205523175e-18
+    },
+    "/j100_0000/platform/odom/filtered": {
+      "count": 251,
+      "displacement_m": 3.899789500106605e-08,
+      "first_pose": [
+        3.7260984816642497e-06,
+        1.6547201313878583e-21,
+        4.440892098500626e-16
+      ],
+      "last_pose": [
+        3.6871005866631836e-06,
+        1.6374015859961086e-21,
+        4.440892098500626e-16
+      ],
+      "max_abs_angular_radps": 2.6413293114204348e-17,
+      "max_abs_linear_mps": 0.0005192270150794543,
+      "yaw_change_rad": 0.0
+    }
+  },
+  "pass": true,
+  "publisher_absence_is_verified_separately": true,
+  "scan_count": 100
+}

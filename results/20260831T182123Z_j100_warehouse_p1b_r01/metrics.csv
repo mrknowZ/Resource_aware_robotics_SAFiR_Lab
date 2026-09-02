@@ -1,0 +1,26 @@
+metric,value,unit_or_definition
+classification,aborted_for_safety,registered precedence
+navigate_to_pose_goals_sent,1,count
+goal_result,SUCCEEDED,status 4
+goal_distance,1.000000,m map-frame Euclidean
+actual_path_length,0.7355654574410653,m filtered odometry increments >=0.001 m through 10 s post-terminal
+unfiltered_sample_path_length,0.7462136140181184,m filtered odometry all sampled increments through 10 s post-terminal
+completion_time,3.360597496997798,s monotonic wall acceptance-to-terminal
+final_position_error,0.2584050553214057,m map frame
+final_yaw_error,0.06718673681310695,rad wrapped absolute
+max_command_linear_velocity,0.2499999999999999,m/s
+max_command_angular_velocity,0.14736842105263157,rad/s
+max_platform_controller_linear_acceleration,0.5000000000064102,m/s^2 adjacent-sample finite difference
+max_platform_controller_angular_acceleration,0.5000000000064102,rad/s^2 adjacent-sample finite difference
+replans,3,count
+recoveries,0,count
+tf_failures,0,count
+lifecycle_failures_before_pause,0,count
+unexpected_motion_events,0,count
+map_changed_cells,0,count byte-identical comparison
+map_unknown_to_known_cells,0,count
+minimum_obstacle_clearance,not_available,no versioned executed-trajectory scan/TF/footprint derivation
+safety_abort,COMMAND_STOP_TIMEOUT,watchdog reason
+robot_stopped,true,independent visual/command/raw+filtered odometry evidence
+clean_shutdown,false,watchdog manual exit and Gazebo GUI teardown fault
+

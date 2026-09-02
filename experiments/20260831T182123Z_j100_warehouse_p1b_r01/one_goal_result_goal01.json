@@ -1,0 +1,155 @@
+{
+  "abort_reason": "watchdog ABORT: COMMAND_STOP_TIMEOUT",
+  "acceptance_monotonic": 76189.554503242,
+  "acceptance_wall_epoch": 1788203079.5461612,
+  "accepted": true,
+  "cancel_requested": false,
+  "cancel_response_received": false,
+  "completion_time_wall_sec": 3.360597496997798,
+  "distinct_plans": 4,
+  "feedback_count": 336,
+  "filtered_odom_path_length_m": 0.7355654574410653,
+  "final_pose": {
+    "x": 0.7434520999061365,
+    "y": -0.03089575268831071,
+    "yaw": 0.06718673681310784
+  },
+  "goal_pose": {
+    "x": 1.000003508168655,
+    "y": 8.881823825845228e-16,
+    "yaw": 8.881784197001252e-16
+  },
+  "goal_uuid_hex": "f20f03ea65864e349c294774c0994e5c",
+  "health_failures": [
+    "watchdog ABORT: COMMAND_STOP_TIMEOUT"
+  ],
+  "map_final_known_cells": 7982,
+  "map_net_known_area_change_m2": 0.0,
+  "map_resolution_m": 0.05000000074505806,
+  "map_start_known_cells": 7982,
+  "maxima": {
+    "cmd_vel_angular_radps": 0.14736842105263157,
+    "cmd_vel_linear_mps": 0.2499999999999999,
+    "cmd_vel_nav_angular_radps": 0.14736842105263157,
+    "cmd_vel_nav_linear_mps": 0.2499999999999999,
+    "controller_output_angular_radps": 0.14736842105263157,
+    "controller_output_linear_mps": 0.2499999999999999,
+    "filtered_odom_angular_radps": 0.1507822453624082,
+    "filtered_odom_linear_mps": 0.24665494359913392,
+    "platform_cmd_vel_angular_radps": 0.0,
+    "platform_cmd_vel_linear_mps": 0.0,
+    "platform_cmd_vel_unstamped_angular_radps": 0.14736842105263157,
+    "platform_cmd_vel_unstamped_linear_mps": 0.2499999999999999
+  },
+  "post_goal_stop_confirmed": false,
+  "recoveries": 0,
+  "replans": 3,
+  "send_goal_calls": 1,
+  "start_pose_at_send": {
+    "x": 3.3889387029813655e-06,
+    "y": 3.824316988163009e-21,
+    "yaw": 8.881784197001252e-16
+  },
+  "status": "SUCCEEDED",
+  "status_code": 4,
+  "terminal_monotonic": 76192.915100739,
+  "tf_failures": 0,
+  "timeout_sec": 60.0,
+  "watchdog_events": [
+    {
+      "goal_timeout_sec": 60.0,
+      "max_angular_velocity_radps": 0.4,
+      "max_linear_velocity_mps": 0.25,
+      "observed_stationary_sec": 5.0,
+      "state": "READY",
+      "wall_monotonic_sec": 75120.958370797
+    },
+    {
+      "goal_id": "f20f03ea65864e349c294774c0994e5c",
+      "state": "GOAL_MONITORING_STARTED",
+      "timeout_sec": 60.0,
+      "wall_monotonic_sec": 76189.55464947
+    },
+    {
+      "goal_id": "f20f03ea65864e349c294774c0994e5c",
+      "state": "GOAL_TERMINAL",
+      "status": 4,
+      "wall_monotonic_sec": 76192.91505164
+    },
+    {
+      "goal_id": "f20f03ea65864e349c294774c0994e5c",
+      "limit": "fresh post-stop zero on each active/required command stage within 1.0 s",
+      "measured": {
+        "/j100_0000/cmd_vel": {
+          "angular": 0.0,
+          "linear": 0.0,
+          "post_stop_message": true,
+          "publisher_required": true,
+          "publishers_present": true,
+          "zero_seen_by_deadline": true
+        },
+        "/j100_0000/cmd_vel_nav": {
+          "angular": 0.0,
+          "linear": 0.0,
+          "post_stop_message": false,
+          "publisher_required": true,
+          "publishers_present": true,
+          "zero_seen_by_deadline": false
+        },
+        "/j100_0000/platform/cmd_vel": {
+          "angular": null,
+          "linear": null,
+          "post_stop_message": false,
+          "publisher_required": false,
+          "publishers_present": false,
+          "zero_seen_by_deadline": false
+        },
+        "/j100_0000/platform/cmd_vel_unstamped": {
+          "angular": 0.0,
+          "linear": 0.0,
+          "post_stop_message": true,
+          "publisher_required": true,
+          "publishers_present": true,
+          "zero_seen_by_deadline": true
+        },
+        "/j100_0000/platform_velocity_controller/cmd_vel_out": {
+          "angular": 0.0,
+          "linear": 0.0,
+          "post_stop_message": true,
+          "publisher_required": true,
+          "publishers_present": true,
+          "zero_seen_by_deadline": true
+        }
+      },
+      "reason": "COMMAND_STOP_TIMEOUT",
+      "source": "stop_verification",
+      "state": "ABORT",
+      "wall_monotonic_sec": 76193.938535922
+    },
+    {
+      "action": "navigate_to_pose",
+      "confirmed": true,
+      "return_code": 0,
+      "state": "CANCEL_RESPONSE",
+      "wall_monotonic_sec": 76193.939492125
+    },
+    {
+      "action": "navigate_through_poses",
+      "confirmed": true,
+      "return_code": 0,
+      "state": "CANCEL_RESPONSE",
+      "wall_monotonic_sec": 76193.939542304
+    },
+    {
+      "confirmed": true,
+      "state": "LIFECYCLE_PAUSE_RESPONSE",
+      "wall_monotonic_sec": 76194.861111976
+    },
+    {
+      "reason": "COMMAND_STOP_TIMEOUT",
+      "state": "STOP_REQUESTS_CONFIRMED",
+      "wall_monotonic_sec": 76194.888261247
+    }
+  ],
+  "watchdog_final_state": "STOP_REQUESTS_CONFIRMED"
+}

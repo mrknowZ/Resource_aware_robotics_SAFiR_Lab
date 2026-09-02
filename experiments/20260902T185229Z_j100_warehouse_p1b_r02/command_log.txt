@@ -1,0 +1,40 @@
+P1-B r02 exact command record
+Experiment ID: 20260902T185229Z_j100_warehouse_p1b_r02
+
+Shared isolated environment for every ROS process:
+env -i HOME=/home/holetown USER=holetown LOGNAME=holetown SHELL=/bin/bash PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 DISPLAY=:1 XAUTHORITY=/run/user/1000/gdm/Xauthority XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ROS_DOMAIN_ID=106 ROS_LOCALHOST_ONLY=1 ROS2CLI_NO_DAEMON=1 ROS2CLI_DISABLE_DAEMON=1 IGN_PARTITION=safir_20260902T185229Z_p1b_r02 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 LIBGL_ALWAYS_SOFTWARE=1 ROS_LOG_DIR=/home/holetown/resource_aware_exploration/experiments/20260902T185229Z_j100_warehouse_p1b_r02/runtime_logs bash --noprofile --norc -c '<source and command>'
+
+Every ROS shell sources, in this order only:
+source /opt/ros/humble/setup.bash
+source /home/holetown/resource_aware_exploration/ros2_ws/install/local_setup.bash
+
+Registered runtime entrypoints:
+1. ros2 launch resource_aware_bringup j100_first_motion_simulation.launch.py
+2. ros2 run slam_toolbox async_slam_toolbox_node --ros-args -r __node:=slam_toolbox --params-file /opt/ros/humble/share/slam_toolbox/config/mapper_params_online_async.yaml -p use_sim_time:=true -p base_frame:=base_link -p odom_frame:=odom -p map_frame:=map -p scan_topic:=/j100_0000/sensors/lidar3d_0/scan -r /tf:=/j100_0000/tf -r /tf_static:=/j100_0000/tf_static
+3. ros2 launch resource_aware_bringup j100_nav2_first_motion.launch.py namespace:=j100_0000
+4. ros2 launch resource_aware_bringup j100_phase1_rviz.launch.py
+5. ros2 launch resource_aware_bringup j100_first_motion_watchdog.launch.py
+
+Goal command: NOT AUTHORIZED OR RUN. It will be recorded here only after the
+exact approval phrase is received. The supervisor itself enforces an atomic
+one-send guard and does not publish Twist.
+
+Acquisition notes before approval:
+- Started the five registered stack entrypoints in order; their complete
+  consoles are simulation_console.log, slam_console.log, nav2_console.log,
+  rviz_console.log, and watchdog_console.log.
+- An initial stationary-only recorder invocation omitted
+  --include-unpublished-topics. It was cleanly stopped before live selection
+  and preserved at rosbags/20260902T185229Z_j100_warehouse_p1b_r02_recorder_option_preflight/.
+- The primary recorder was then started with both --include-hidden-topics and
+  --include-unpublished-topics. Its console states: All requested topics are
+  subscribed. Stopping discovery.
+- First selector invocation omitted the namespaced TF remaps and failed closed;
+  selected_goal_attempt01_failed.json records selected=false and no action was
+  sent.
+- Successful passive selector command:
+  /usr/bin/python3 experiments/20260902T185229Z_j100_warehouse_p1b_r02/live_goal_selector.py --output experiments/20260902T185229Z_j100_warehouse_p1b_r02/selected_goal.json --timeout-sec 15 --clearance-m 0.8 --ros-args -p use_sim_time:=true -r /tf:=/j100_0000/tf -r /tf_static:=/j100_0000/tf_static
+- Proposed map-frame goal: x=1.000003687101208, y=4.440908472519245e-16,
+  yaw=4.440892098500626e-16; planned distance=1.0 m; yaw change=0.0 rad.
+- As of the approval pause: NavigateToPose send calls=0, manual cmd_vel
+  publications=0, teleop actions=0, and intentional motion=0.

@@ -1,0 +1,41 @@
+schema_version: 1
+experiment_id: 20260831T182123Z_j100_warehouse_p1b_r01
+analysis_revision: 1
+created_after_acquisition: true
+environment: clean ROS 2 Humble plus repository overlay
+script:
+  path: experiments/20260831T182123Z_j100_warehouse_p1b_r01/analyze_p1b_bag.py
+  sha256: f2b758001033351f77bb3e327c9965155becd40d185b5e5640c3331a75fea945
+invocation: >-
+  python3 experiments/20260831T182123Z_j100_warehouse_p1b_r01/analyze_p1b_bag.py
+  rosbags/20260831T182123Z_j100_warehouse_p1b_r01
+  experiments/20260831T182123Z_j100_warehouse_p1b_r01/one_goal_result_goal01.json
+inputs:
+  - path: rosbags/20260831T182123Z_j100_warehouse_p1b_r01/20260831T182123Z_j100_warehouse_p1b_r01_0.db3
+    sha256: 3a18bd4b1d0e2e6b2970d3603dd569a9da373660c43f488960b4e1e789a4871e
+  - path: experiments/20260831T182123Z_j100_warehouse_p1b_r01/one_goal_result_goal01.json
+    sha256: 96e4921dd4ceda2de9e673e91e2c834dde79e0de9c4372f9db800bc5b505e1dd
+  - path: experiments/20260831T182123Z_j100_warehouse_p1b_r01/selected_goal.json
+    sha256: 4b3b34f98cc41df7fbde50758ede82b36f67e9f1a54c2d422f0368b76a68595a
+outputs:
+  - path: results/20260831T182123Z_j100_warehouse_p1b_r01/analysis_output.json
+    sha256: 1fcf3a18baba9c24e8fc00acc1a8543aeef34821ad8a162f36904aa53ef9e673
+  - path: results/20260831T182123Z_j100_warehouse_p1b_r01/metrics.json
+    sha256: 62f939531c5ebafae53218e48afd94fa9b996243acaa3681e729d4d3471cee72
+  - path: results/20260831T182123Z_j100_warehouse_p1b_r01/metrics.csv
+    sha256: 0bb69cf65d1cbef43d92a7a21aa216f69d9c46db1160be02909ac22daa3aabfb
+  - path: results/20260831T182123Z_j100_warehouse_p1b_r01/events.csv
+    sha256: a0af8e21e9ce45d228d6baffe0e8c57971ec4b9399d673024e827d72b1af395a
+  - path: results/20260831T182123Z_j100_warehouse_p1b_r01/summary.md
+    sha256: d2de1f5fb8935b5bbd45eb9129da98f727fc25e884550c762b43a91d539e137b
+definitions:
+  path_length: filtered odometry from first active goal status through 10.0 simulation seconds after terminal; sum only increments >=0.001 m
+  unfiltered_path: same window, all adjacent position increments
+  replans: plan publications during active goal minus the initial plan
+  accelerations: maximum absolute adjacent-sample finite difference for 0.001 <= dt <= 0.25 s, reported by command layer
+  map_growth: last map before active goal status versus final map inside the 10-second post-terminal analysis window
+  post_abort_stop: raw and filtered odometry in the first 3.0 simulation seconds after watchdog ABORT
+limitations:
+  - Final map-frame pose comes from the run's live action supervisor, not reconstructed TF playback.
+  - Minimum executed-trajectory obstacle clearance is not derived.
+  - Resource and GPU telemetry are outside this analysis.

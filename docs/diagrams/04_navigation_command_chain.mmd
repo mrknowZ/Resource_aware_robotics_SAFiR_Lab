@@ -1,0 +1,46 @@
+flowchart TD
+    classDef nav fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef limit fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef safety fill:#ffd6d6,stroke:#b02a37,color:#4a1016
+    classDef isolated fill:#f1f1f1,stroke:#777,color:#333,stroke-dasharray: 5 5
+    classDef topic fill:#e8f1ff,stroke:#315d9c,color:#10284a
+
+    GOAL["NavigateToPose<br/>one future P1-B goal"]:::topic
+    BT["bt_navigator<br/>no-recovery BT"]:::nav
+    PLANNER["planner_server<br/>Navfn GridBased"]:::nav
+    PLAN["/j100_0000/plan"]:::topic
+    RVIZPLAN["RViz planned-path display"]:::topic
+    DWB["controller_server / DWB<br/>vx <= 0.25 m/s; abs(wz) <= 0.40 rad/s<br/>ax/decel = +/-0.50 m/s²<br/>aw/decel = +/-0.50 rad/s²"]:::limit
+    RAW["/j100_0000/cmd_vel_nav"]:::topic
+    SMOOTHER["velocity_smoother<br/>20 Hz, OPEN_LOOP<br/>vx 0..0.25; wz -0.40..0.40<br/>linear/angular accel and decel +/-0.50"]:::limit
+    SMOOTH["/j100_0000/cmd_vel"]:::topic
+    MUX["twist_mux<br/>first-motion inputs isolated"]:::safety
+    PLATFORMTOPIC["/j100_0000/platform/<br/>cmd_vel_unstamped"]:::topic
+    PLATFORM["platform_velocity_controller<br/>velocity and acceleration enforcement<br/>same 0.25 / 0.40 / +/-0.50 envelope"]:::limit
+    WHEELS["simulated wheels"]:::nav
+
+    GOAL -- NavigateToPose action goal --> BT
+    BT -- ComputePathToPose action --> PLANNER
+    PLANNER -. computed path action result .-> BT
+    PLANNER --> PLAN
+    PLAN -. visualization only .-> RVIZPLAN
+    BT -- FollowPath action --> DWB
+    DWB --> RAW --> SMOOTHER --> SMOOTH --> MUX --> PLATFORMTOPIC --> PLATFORM
+    PLATFORM -. joint command interfaces .-> WHEELS
+
+    ISOLATED["Gazebo teleop, marker, joy, RC,<br/>direct-model and behavior cmd_vel"]:::isolated
+    QUARANTINE["isolated topic namespaces<br/>or disabled mux inputs<br/>NO actuator connection"]:::isolated
+    ISOLATED --> QUARANTINE
+
+    ALT["/j100_0000/platform/cmd_vel<br/>dormant alternate path monitored"]:::isolated
+    ALT --> QUARANTINE
+
+    TELEMETRY["platform_velocity_controller/cmd_vel_out<br/>limited-command telemetry only"]:::topic
+    PLATFORM -. publishes .-> TELEMETRY
+
+    WATCH["Watchdog<br/>on abort: cancel both action families<br/>plus lifecycle-manager PAUSE;<br/>does not clamp velocity"]:::safety
+    RAW -. observed .-> WATCH
+    SMOOTH -. observed .-> WATCH
+    PLATFORMTOPIC -. observed .-> WATCH
+    TELEMETRY -. observed .-> WATCH
+    ALT -. observed .-> WATCH

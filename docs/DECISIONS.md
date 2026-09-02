@@ -89,3 +89,13 @@ Record durable research and architecture choices here. Add a new entry when a de
 - Launch policy: Push the explicit `j100_0000` namespace by default, remap both costmap-scoped lidar3d scan names to `/j100_0000/sensors/lidar3d_0/scan`, and remap `/j100_0000/map` to `/map`. Retain Nav2's relative TF remaps so the namespace continues to use `/j100_0000/tf` and `/j100_0000/tf_static`.
 - Simulation-time policy: Keep `use_sim_time` configurable and default it to `true` for the active Phase 1 simulation baseline; this intentionally differs from the stock Clearpath launch default of `false`.
 - Consequence: Installed Clearpath files remain immutable and reproducible, while project-specific compatibility is version-controlled. The package is J100-specific, does not dynamically validate the platform, and must complete a bounded no-motion runtime validation before any Nav2 baseline is claimed.
+
+## D-011: Require Visible Gazebo and RViz Supervision for Simulation Motion
+
+- Date: 2026-08-28
+- Status: Accepted
+- Decision: Every runtime simulation test involving robot movement must keep the Gazebo GUI and RViz2 open, visible, and available for continuous user monitoring. Motion-enabled simulation must not run headlessly.
+- Required RViz evidence: When applicable, show RobotModel, TF, the lidar3d LaserScan, `/map`, local and global Nav2 costmaps, and the planned Nav2 path using verified topic names.
+- Pre-goal gate: If the Gazebo GUI is absent, the robot is not visibly stationary, RViz fails, a required display is unavailable or incorrect, or the user cannot continue visual supervision, stop before sending any navigation goal.
+- Rationale: The first motion baselines need independent visual evidence of model state, sensing, mapping, costmaps, path generation, and unexpected motion in addition to logged ROS telemetry.
+- Consequence: The repository owns a visualization-only Phase 1 RViz profile with no goal-submission tool. Future motion protocols and experiment records must treat both visible GUIs as mandatory safety gates, not optional diagnostics.

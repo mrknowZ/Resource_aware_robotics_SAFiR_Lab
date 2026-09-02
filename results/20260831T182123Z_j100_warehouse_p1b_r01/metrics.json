@@ -1,0 +1,163 @@
+{
+  "experiment_id": "20260831T182123Z_j100_warehouse_p1b_r01",
+  "classification": "aborted_for_safety",
+  "git": {
+    "branch": "main",
+    "commit": "89ba1f645e851d5884e708840b98fe3d4692137e",
+    "dirty_at_start": true
+  },
+  "environment": {
+    "execution_type": "simulation_only",
+    "ros_distribution": "humble",
+    "ros_domain_id": 105,
+    "ros_localhost_only": true,
+    "simulator": "Gazebo Fortress",
+    "platform": "Clearpath J100 warehouse simulation"
+  },
+  "pre_motion_gate": {
+    "passed": true,
+    "gazebo_visible": true,
+    "rviz_visible": true,
+    "robot_stationary": true,
+    "map_fresh": true,
+    "tf_valid": true,
+    "lidar_healthy": true,
+    "local_costmap_healthy": true,
+    "global_costmap_healthy": true,
+    "all_nine_lifecycle_nodes_active": true,
+    "watchdog_ready": true,
+    "unexpected_nonzero_motion": false
+  },
+  "goal": {
+    "selection_source": "live map, current map-to-base_link pose, and live local/global costmaps",
+    "safe_reason": "The shortest qualifying forward candidate had an exactly free swept 0.36 m map-footprint corridor, zero-valued costmap centerlines, no unknown/inscribed/lethal cell in either swept costmap footprint, at least 0.8 m mapped-obstacle clearance, flat visible warehouse floor, no doorway or dynamic obstacle, and effectively zero requested yaw change.",
+    "send_goal_calls": 1,
+    "uuid": "f20f03ea65864e349c294774c0994e5c",
+    "accepted": true,
+    "result": "SUCCEEDED",
+    "status_code": 4,
+    "timeout_sec": 60.0,
+    "start_pose_map": {
+      "x_m": 0.0000033889387029813655,
+      "y_m": 3.824316988163009e-21,
+      "yaw_rad": 8.881784197001252e-16
+    },
+    "goal_pose_map": {
+      "x_m": 1.000003508168655,
+      "y_m": 8.881823825845228e-16,
+      "yaw_rad": 8.881784197001252e-16
+    },
+    "goal_distance_m": 1.0,
+    "selected_map_stamp_sim_sec": 1866.402,
+    "acceptance_bag_stamp_sim_sec": 2128.662,
+    "selection_to_acceptance_sim_sec": 262.26,
+    "selection_map_byte_identical_to_last_preacceptance_map": true,
+    "send_gate_streams_and_pose_revalidated": true,
+    "completion_time_monotonic_wall_sec": 3.360597496997798
+  },
+  "motion_metrics": {
+    "actual_filtered_odom_path_length_m": 0.7355654574410653,
+    "path_length_increment_threshold_m": 0.001,
+    "path_analysis_cutoff": "10.0 simulation seconds after terminal status; formal watchdog stop confirmation did not occur",
+    "unfiltered_sample_path_length_m": 0.7462136140181184,
+    "final_pose_map": {
+      "x_m": 0.7434520999061365,
+      "y_m": -0.03089575268831071,
+      "yaw_rad": 0.06718673681310784
+    },
+    "final_position_error_m": 0.2584050553214057,
+    "final_yaw_error_rad": 0.06718673681310695,
+    "final_yaw_error_deg": 3.849516458647267,
+    "max_abs_cmd_vel_nav_linear_mps": 0.2499999999999999,
+    "max_abs_cmd_vel_nav_angular_radps": 0.14736842105263157,
+    "max_abs_smoothed_linear_mps": 0.2499999999999999,
+    "max_abs_smoothed_angular_radps": 0.14736842105263157,
+    "max_abs_platform_controller_linear_mps": 0.2499999999999999,
+    "max_abs_platform_controller_angular_radps": 0.14736842105263157,
+    "max_abs_filtered_odom_linear_mps": 0.24665494359913376,
+    "max_abs_filtered_odom_angular_radps": 0.1507822453624082,
+    "replans": 3,
+    "recoveries": 0,
+    "tf_failures": 0,
+    "lifecycle_failures_before_safety_pause": 0,
+    "unexpected_motion_events": 0
+  },
+  "obstacle_clearance": {
+    "selection_gate_mapped_clearance_at_least_m": 0.8,
+    "minimum_executed_trajectory_clearance_m": null,
+    "minimum_executed_trajectory_clearance_status": "not_available: no versioned scan/TF/footprint derivation was preregistered or preserved"
+  },
+  "acceleration_observations": {
+    "method": "maximum absolute adjacent-sample finite difference using simulation/header timestamps; controller output is the final enforced command stage",
+    "cmd_vel_nav_linear_mps2": 0.5482456140376634,
+    "cmd_vel_nav_angular_radps2": 2.476780185761871,
+    "smoothed_linear_mps2": 0.520833333335781,
+    "smoothed_angular_radps2": 0.520833333335781,
+    "platform_controller_linear_mps2": 0.5000000000064102,
+    "platform_controller_angular_radps2": 0.5000000000064102,
+    "interpretation": "The upstream DWB command can change faster than the enforced downstream envelope before smoothing. The repository velocity smoother and platform controller constrained the downstream command; the 0.520833 smoothed estimate reflects 0.025 increments observed across quantized 0.048 s simulation-time intervals, while final controller output measured 0.500000."
+  },
+  "slam_map_growth": {
+    "known_cells_at_goal_acceptance": 7982,
+    "known_cells_at_settled_final_pose": 7982,
+    "net_known_cells": 0,
+    "changed_cells": 0,
+    "unknown_to_known_cells": 0,
+    "map_data_byte_identical": true,
+    "map_cell_count": 301297,
+    "resolution_m_per_cell": 0.05000000074505806,
+    "net_known_area_m2": 0.0
+  },
+  "watchdog": {
+    "safety_abort": true,
+    "reason": "COMMAND_STOP_TIMEOUT",
+    "event_sequence": [
+      "READY",
+      "GOAL_MONITORING_STARTED",
+      "GOAL_TERMINAL(status=4)",
+      "ABORT(COMMAND_STOP_TIMEOUT)",
+      "CANCEL_RESPONSE(navigate_to_pose, confirmed)",
+      "CANCEL_RESPONSE(navigate_through_poses, confirmed)",
+      "LIFECYCLE_PAUSE_RESPONSE(confirmed)",
+      "STOP_REQUESTS_CONFIRMED"
+    ],
+    "trigger_detail": "/j100_0000/cmd_vel_nav retained a zero value but did not publish a new post-terminal zero within 1.0 s; all required downstream command stages published fresh zeros.",
+    "child_exit_code": 42,
+    "launch_wrapper_exit_code": 0,
+    "manual_sigint_after_verified_stop": true,
+    "post_goal_stop_confirmed_event": false,
+    "abort_stop_confirmed_event": false
+  },
+  "post_test": {
+    "robot_stopped": true,
+    "post_abort_observation_sec": 3.0,
+    "nonzero_command_messages": 0,
+    "filtered_odom_max_linear_mps": 0.0003627693,
+    "filtered_odom_max_angular_radps": 2.74e-17,
+    "filtered_odom_displacement_m": 9.47e-7,
+    "bag_window_after_abort_sec": 2.982,
+    "bag_window_raw_odom_samples": 143,
+    "bag_window_raw_odom_max_linear_mps": 9.763599890748554e-17,
+    "bag_window_raw_odom_max_angular_radps": 1.2645095732204391e-16,
+    "bag_window_raw_odom_max_displacement_m": 0.0,
+    "bag_window_raw_odom_max_yaw_change_rad": 0.0,
+    "bag_window_filtered_odom_samples": 150,
+    "bag_window_filtered_odom_max_linear_mps": 0.0003626734141043906,
+    "bag_window_filtered_odom_max_angular_radps": 2.8467895882962835e-17,
+    "bag_window_filtered_odom_max_displacement_m": 1.074637675657046e-6,
+    "bag_window_filtered_odom_max_yaw_change_rad": 2.635895945957145e-10,
+    "formal_watchdog_stop_confirmation": false,
+    "clean_shutdown": false,
+    "final_ros_graph_clear": true,
+    "task_processes_remaining": 0,
+    "shutdown_warning": "Nav2, SLAM, and RViz exited normally and Gazebo's server/controllers stopped, but the watchdog required manual SIGINT after its designed code-42 abort and the Gazebo GUI emitted a teardown segmentation fault."
+  },
+  "bag": {
+    "path": "rosbags/20260831T182123Z_j100_warehouse_p1b_r01/",
+    "message_count": 654372,
+    "duration_sim_time_sec": 1060.509,
+    "database_bytes": 545804288,
+    "database_sha256": "3a18bd4b1d0e2e6b2970d3603dd569a9da373660c43f488960b4e1e789a4871e",
+    "metadata_sha256": "749c6d54443ca9c11629fcaf4f2c0d293093edefc06198f5e1946005c20697b5"
+  }
+}

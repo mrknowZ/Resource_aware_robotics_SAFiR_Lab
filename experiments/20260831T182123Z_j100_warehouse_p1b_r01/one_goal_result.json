@@ -1,0 +1,51 @@
+{
+  "abort_reason": null,
+  "accepted": false,
+  "cancel_requested": false,
+  "cancel_response_received": false,
+  "distinct_plans": 0,
+  "exception": "required live stream is stale before send: map",
+  "feedback_count": 0,
+  "filtered_odom_path_length_m": 0.0,
+  "goal_pose": {
+    "x": 1.000003508168655,
+    "y": 8.881823825845228e-16,
+    "yaw": 8.881784197001252e-16
+  },
+  "health_failures": [],
+  "map_final_known_cells": null,
+  "map_resolution_m": null,
+  "map_start_known_cells": null,
+  "maxima": {
+    "cmd_vel_angular_radps": 0.0,
+    "cmd_vel_linear_mps": 0.0,
+    "cmd_vel_nav_angular_radps": 0.0,
+    "cmd_vel_nav_linear_mps": 0.0,
+    "controller_output_angular_radps": 0.0,
+    "controller_output_linear_mps": 0.0,
+    "filtered_odom_angular_radps": 2.48857613537948e-17,
+    "filtered_odom_linear_mps": 0.0005192269472615965,
+    "platform_cmd_vel_angular_radps": 0.0,
+    "platform_cmd_vel_linear_mps": 0.0,
+    "platform_cmd_vel_unstamped_angular_radps": 0.0,
+    "platform_cmd_vel_unstamped_linear_mps": 0.0
+  },
+  "post_goal_stop_confirmed": false,
+  "recoveries": 0,
+  "replans": 0,
+  "send_goal_calls": 0,
+  "status": "NOT_SENT",
+  "tf_failures": 0,
+  "timeout_sec": 60.0,
+  "watchdog_events": [
+    {
+      "goal_timeout_sec": 60.0,
+      "max_angular_velocity_radps": 0.4,
+      "max_linear_velocity_mps": 0.25,
+      "observed_stationary_sec": 5.0,
+      "state": "READY",
+      "wall_monotonic_sec": 75120.958370797
+    }
+  ],
+  "watchdog_final_state": "READY"
+}

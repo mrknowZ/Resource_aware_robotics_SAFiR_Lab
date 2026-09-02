@@ -2,6 +2,21 @@ cmake_minimum_required(VERSION 3.8)
 project(resource_aware_bringup)
 
 find_package(ament_cmake REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rosgraph_msgs REQUIRED)
+
+add_executable(
+  j100_map_freshness_probe
+  src/j100_map_freshness_probe.cpp
+)
+target_compile_features(j100_map_freshness_probe PUBLIC cxx_std_17)
+ament_target_dependencies(
+  j100_map_freshness_probe
+  nav_msgs
+  rclcpp
+  rosgraph_msgs
+)
 
 install(
   DIRECTORY behavior_trees config launch rviz
@@ -12,6 +27,11 @@ install(
 
 install(
   PROGRAMS scripts/j100_first_motion_watchdog.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(
+  TARGETS j100_map_freshness_probe
   DESTINATION lib/${PROJECT_NAME}
 )
 

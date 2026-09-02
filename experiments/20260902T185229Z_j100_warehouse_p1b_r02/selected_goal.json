@@ -1,0 +1,120 @@
+{
+  "candidate_order_m": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "candidates": [
+    {
+      "distance_m": 1.0,
+      "global_costmap_centerline_zero": true,
+      "global_costmap_corridor_max": 22,
+      "global_costmap_footprint_corridor_clear": true,
+      "local_costmap_centerline_zero": true,
+      "local_costmap_corridor_max": 22,
+      "local_costmap_footprint_corridor_clear": true,
+      "map_footprint_corridor_known_free": true,
+      "map_occupied_clearance_at_least_0_8m": true
+    },
+    {
+      "distance_m": 1.25,
+      "global_costmap_centerline_zero": true,
+      "global_costmap_corridor_max": 22,
+      "global_costmap_footprint_corridor_clear": true,
+      "local_costmap_centerline_zero": true,
+      "local_costmap_corridor_max": 22,
+      "local_costmap_footprint_corridor_clear": true,
+      "map_footprint_corridor_known_free": true,
+      "map_occupied_clearance_at_least_0_8m": true
+    },
+    {
+      "distance_m": 1.5,
+      "global_costmap_centerline_zero": true,
+      "global_costmap_corridor_max": 22,
+      "global_costmap_footprint_corridor_clear": true,
+      "local_costmap_centerline_zero": true,
+      "local_costmap_corridor_max": 22,
+      "local_costmap_footprint_corridor_clear": true,
+      "map_footprint_corridor_known_free": false,
+      "map_occupied_clearance_at_least_0_8m": false
+    },
+    {
+      "distance_m": 1.75,
+      "global_costmap_centerline_zero": true,
+      "global_costmap_corridor_max": 22,
+      "global_costmap_footprint_corridor_clear": true,
+      "local_costmap_centerline_zero": true,
+      "local_costmap_corridor_max": 22,
+      "local_costmap_footprint_corridor_clear": true,
+      "map_footprint_corridor_known_free": false,
+      "map_occupied_clearance_at_least_0_8m": false
+    },
+    {
+      "distance_m": 2.0,
+      "global_costmap_centerline_zero": true,
+      "global_costmap_corridor_max": 22,
+      "global_costmap_footprint_corridor_clear": true,
+      "local_costmap_centerline_zero": true,
+      "local_costmap_corridor_max": 22,
+      "local_costmap_footprint_corridor_clear": true,
+      "map_footprint_corridor_known_free": false,
+      "map_occupied_clearance_at_least_0_8m": false
+    }
+  ],
+  "clearance_requirement_m": 0.8,
+  "final_yaw_change_rad": 0.0,
+  "global_costmap_stamp": {
+    "nanosec": 138000000,
+    "sec": 759
+  },
+  "global_costmap_unique_stamps": 2,
+  "goal_distance_m": 1.0,
+  "goal_pose": {
+    "x": 1.000003687101208,
+    "y": 4.440908472519245e-16,
+    "yaw": 4.440892098500626e-16
+  },
+  "known_free_footprint_radius_m": 0.36,
+  "local_costmap_stamp": {
+    "nanosec": 81000000,
+    "sec": 759
+  },
+  "local_costmap_unique_stamps": 3,
+  "local_start_pose": {
+    "x": 3.6871012078793706e-06,
+    "y": 1.6374018619075942e-21,
+    "yaw": 4.440892098500626e-16
+  },
+  "map_frame": "map",
+  "map_free_cells": 7890,
+  "map_height_cells": 503,
+  "map_known_area_m2": 19.955000594705346,
+  "map_known_cells": 7982,
+  "map_resolution_m": 0.05000000074505806,
+  "map_stamp": {
+    "nanosec": 751000000,
+    "sec": 758
+  },
+  "map_to_base_link_tf_stamp": {
+    "nanosec": 108000000,
+    "sec": 759
+  },
+  "map_unique_stamps": 2,
+  "map_width_cells": 599,
+  "odom_to_base_link_tf_stamp": {
+    "nanosec": 108000000,
+    "sec": 759
+  },
+  "reason": "Mostly-forward live-map candidate on known free warehouse floor; the swept 0.36 m robot-footprint corridor is mapped free, occupied map cells remain at least 0.8 m from the centerline, both costmap centerlines are zero-valued, and neither swept costmap footprint contains unknown, inscribed, or lethal cells.",
+  "selected": true,
+  "selection_wall_monotonic_sec": 249227.821423634,
+  "selection_wall_utc": "2026-09-02T19:08:37.813060+00:00",
+  "selector": "live occupancy map and global costmap",
+  "start_pose": {
+    "x": 3.6871012078793706e-06,
+    "y": 1.6374018619075942e-21,
+    "yaw": 4.440892098500626e-16
+  }
+}

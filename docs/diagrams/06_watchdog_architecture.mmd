@@ -1,0 +1,74 @@
+flowchart TD
+    classDef input fill:#e8f1ff,stroke:#315d9c,color:#10284a
+    classDef state fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef safe fill:#ffd6d6,stroke:#b02a37,color:#4a1016
+    classDef current fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef limit fill:#f1f1f1,stroke:#777,color:#333,stroke-dasharray: 5 5
+
+    subgraph INPUTS["Observed inputs and service discovery"]
+        CLOCK["/clock"]:::input
+        ODOM["raw and filtered odometry"]:::input
+        CMDS["four Twist command topics<br/>plus controller telemetry"]:::input
+        STATUS["NavigateToPose and<br/>NavigateThroughPoses status"]:::input
+        GRAPH["required publishers,<br/>cancel services and pause service"]:::input
+        GETSTATE["nine Lifecycle GetState services"]:::input
+    end
+
+    subgraph LIFE["Lifecycle readiness helper"]
+        UNKNOWN["UNKNOWN"]:::state
+        DISC["DISCOVERING<br/>service absent, request pending,<br/>or ACTIVE sample stale"]:::state
+        INACTIVE["INACTIVE"]:::state
+        ACTIVE["ACTIVE<br/>state id 3 and fresh"]:::current
+        ERROR["ERROR<br/>expired, failed or malformed response"]:::safe
+        RETRY["Detach/cancel expired future;<br/>retry on next 0.5 s poll"]:::state
+        UNKNOWN --> DISC
+        DISC --> ACTIVE
+        DISC --> INACTIVE
+        DISC -- expiry or response failure --> ERROR
+        INACTIVE --> DISC
+        ERROR --> RETRY --> DISC
+        ACTIVE -- stale sample --> DISC
+        ACTIVE -- fresh non-active reply --> INACTIVE
+        ACTIVE -- expiry or response failure --> ERROR
+        ACTIVE -- fresh ACTIVE reply --> ACTIVE
+    end
+
+    ALLACTIVE["All nine required nodes<br/>fresh and ACTIVE"]:::current
+    INIT["Initialization<br/>20 s monotonic wall-clock deadline"]:::state
+    QUALIFY["Require fresh advancing clock,<br/>both odometries, all nine ACTIVE,<br/>services and publishers, then 5 s<br/>within pre-goal stationarity limits"]:::current
+    READY["READY"]:::current
+    MONITOR["Monitor limits, pre-goal motion,<br/>reverse, rotation, freshness,<br/>lifecycle, endpoints, goal count,<br/>60 s goal timeout and stop settling"]:::current
+    ABORT["ABORT event"]:::safe
+    ACTIONS["Cancel both navigation action families<br/>and PAUSE Nav2 lifecycle manager;<br/>then verify the robot stops"]:::safe
+    NORMALSTOP["Terminal goal plus<br/>confirmed post-goal stop"]:::current
+    SIGINT["Idempotent normal Ctrl-C cleanup"]:::current
+    ABORTSTOP["Abort-side stop verification<br/>confirmed or failed"]:::safe
+    EXIT0["Normal shutdown<br/>exit code 0"]:::current
+    EXIT42["Fail-safe abort shutdown<br/>exit code 42"]:::safe
+    EVENTS["Transient-local JSON event publisher"]:::input
+    NOMOTION["NO Twist publisher<br/>NO navigation-goal action client<br/>never commands robot motion"]:::limit
+    EXTERNAL["Outside watchdog scope:<br/>TF, map, LiDAR, costmaps,<br/>clearance and progress"]:::limit
+    OPGATE["Separate operator preflight<br/>and motion-authorization gate"]:::safe
+
+    CLOCK --> INIT
+    ODOM --> INIT
+    CMDS --> INIT
+    STATUS --> INIT
+    GRAPH --> INIT
+    GETSTATE --> UNKNOWN
+    ACTIVE --> ALLACTIVE --> INIT
+    INIT --> QUALIFY --> READY --> MONITOR
+    INIT -- deadline or unsafe state --> ABORT
+    MONITOR -- violation --> ABORT --> ACTIONS
+    READY -- normal Ctrl-C --> SIGINT --> EXIT0
+    MONITOR -- terminal status and stop settles --> NORMALSTOP --> EXIT0
+    ACTIONS --> ABORTSTOP --> EXIT42
+    ABORT --> EVENTS
+    READY --> EVENTS
+    MONITOR --> EVENTS
+    ACTIONS --> EVENTS
+    NORMALSTOP --> EVENTS
+    ABORTSTOP --> EVENTS
+    NOMOTION -. design invariant .-> MONITOR
+    EXTERNAL -. passive probes and visible review .-> OPGATE
+    READY -. required watchdog condition .-> OPGATE

@@ -1,0 +1,113 @@
+flowchart TD
+    classDef node fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef topic fill:#e8f1ff,stroke:#315d9c,color:#10284a
+    classDef auxiliary fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef isolated fill:#f1f1f1,stroke:#777,color:#333,stroke-dasharray: 5 5
+
+    subgraph SIM["Verified simulator-side nodes"]
+        GZ["Gazebo Fortress<br/>J100 warehouse"]:::node
+        CLOCKBR["/clock_bridge"]:::node
+        LIDARBR["/j100_0000/sensors/<br/>lidar3d_0_gz_bridge"]:::node
+        ODOMBR["/j100_0000/<br/>odom_base_tf_bridge"]:::node
+        EKF["/j100_0000/ekf_node"]:::node
+        RSP["/j100_0000/<br/>robot_state_publisher"]:::node
+        MUX["/j100_0000/twist_mux"]:::node
+        PLATFORM["/j100_0000/<br/>platform_velocity_controller"]:::node
+        CONTROL["/j100_0000/gz_ros2_control<br/>and controller_manager"]:::node
+    end
+
+    subgraph MAP["Mapping"]
+        SLAM["/slam_toolbox"]:::node
+    end
+
+    subgraph NAV["Nav2 namespace /j100_0000"]
+        BTN["/j100_0000/bt_navigator"]:::node
+        PLAN["/j100_0000/planner_server"]:::node
+        GC["/j100_0000/global_costmap/<br/>global_costmap"]:::node
+        CTRL["/j100_0000/controller_server<br/>DWB FollowPath plugin"]:::node
+        LC["/j100_0000/local_costmap/<br/>local_costmap"]:::node
+        VS["/j100_0000/velocity_smoother"]:::node
+        BEH["/j100_0000/behavior_server<br/>Wait only"]:::node
+        PATHSM["/j100_0000/smoother_server"]:::auxiliary
+        WAY["/j100_0000/waypoint_follower"]:::auxiliary
+        LM["/j100_0000/lifecycle_manager_navigation<br/>manager, not a LifecycleNode"]:::auxiliary
+    end
+
+    WATCH["/j100_0000/<br/>first_motion_watchdog"]:::node
+    RVIZ["/j100_nav2_phase1_rviz"]:::node
+
+    TCLOCK["/clock"]:::topic
+    TSCAN["/j100_0000/sensors/<br/>lidar3d_0/scan"]:::topic
+    TPOINTS["/j100_0000/sensors/<br/>lidar3d_0/points<br/>no Phase 1 consumer"]:::auxiliary
+    TODOM["/j100_0000/platform/odom"]:::topic
+    TFILT["/j100_0000/platform/<br/>odom/filtered"]:::topic
+    TTF["/j100_0000/tf and tf_static"]:::topic
+    TMAP["/map and /map_metadata"]:::topic
+    TGC["/j100_0000/global_costmap/costmap"]:::topic
+    TLC["/j100_0000/local_costmap/costmap"]:::topic
+    TPATH["/j100_0000/plan"]:::topic
+    TNAV["/j100_0000/cmd_vel_nav"]:::topic
+    TSMOOTH["/j100_0000/cmd_vel"]:::topic
+    TPLAT["/j100_0000/platform/<br/>cmd_vel_unstamped"]:::topic
+    TOUT["/j100_0000/platform_velocity_controller/<br/>cmd_vel_out<br/>limited-command telemetry"]:::topic
+    STATUS["/j100_0000/navigate_to_pose/<br/>_action/status"]:::topic
+    EVENT["/j100_0000/<br/>first_motion_watchdog/event JSON"]:::topic
+    QUAR["quarantined Gazebo, marker,<br/>joy and direct-model sources"]:::isolated
+    DEAD["isolated topics / disabled inputs<br/>NO actuator connection"]:::isolated
+
+    GZ --> CLOCKBR --> TCLOCK
+    GZ --> LIDARBR
+    LIDARBR --> TSCAN
+    LIDARBR --> TPOINTS
+    PLATFORM --> TODOM --> EKF --> TFILT
+    GZ --> ODOMBR --> TTF
+    EKF --> TTF
+    RSP --> TTF
+    TSCAN --> SLAM
+    TTF -. odom-to-base lookup .-> SLAM
+    SLAM --> TMAP
+    SLAM --> TTF
+    TSCAN --> GC
+    TSCAN --> LC
+    TMAP --> GC
+    TMAP --> LC
+    TTF --> GC
+    TTF --> LC
+    GC --> TGC
+    LC --> TLC
+    GC -- in-process costmap API --> PLAN
+    PLAN --> TPATH
+    LC -- in-process costmap API --> CTRL
+    BTN -- ComputePathToPose action --> PLAN
+    PLAN -. computed path action result .-> BTN
+    BTN -- FollowPath action --> CTRL
+    CTRL --> TNAV --> VS --> TSMOOTH --> MUX --> TPLAT --> PLATFORM
+    PLATFORM -. joint command interfaces .-> CONTROL
+    CONTROL -. simulated hardware .-> GZ
+    LM -. manages .-> BTN
+    LM -. manages .-> PLAN
+    LM -. manages .-> CTRL
+    LM -. manages .-> VS
+    LM -. manages .-> BEH
+    LM -. manages .-> PATHSM
+    LM -. manages .-> WAY
+    CTRL -. hosts and transitions child LifecycleNode .-> LC
+    PLAN -. hosts and transitions child LifecycleNode .-> GC
+    QUAR --> DEAD
+    TCLOCK --> WATCH
+    TODOM --> WATCH
+    TFILT --> WATCH
+    TNAV --> WATCH
+    TSMOOTH --> WATCH
+    TPLAT --> WATCH
+    PLATFORM -. publishes .-> TOUT
+    TOUT --> WATCH
+    BTN --> STATUS
+    STATUS --> WATCH
+    WATCH --> EVENT
+    TMAP --> RVIZ
+    TSCAN --> RVIZ
+    TTF --> RVIZ
+    TGC --> RVIZ
+    TLC --> RVIZ
+    TPATH --> RVIZ

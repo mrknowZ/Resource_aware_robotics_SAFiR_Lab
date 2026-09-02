@@ -1,0 +1,52 @@
+stateDiagram-v2
+    [*] --> ENV
+    state "Environment and clean Humble shell\nDONE" as ENV
+    state "J100 Gazebo baseline\nDONE" as SIMBASE
+    state "Stationary SLAM and TF\nDONE" as SLAMBASE
+    state "Repository Nav2 compatibility\nDONE" as COMPAT
+    state "Stationary Nav2 integration\nDONE" as NAVBASE
+    state "Safety profile, source isolation and RViz\nDONE" as SAFETY
+    state "Watchdog static and runtime readiness\nDONE" as WATCHDOG
+    state "P1-A Stationary simulation preflight\nDONE / PASS" as P1A
+    state "P1-B One controlled 1–2 m simulation goal\nCURRENT GATE / NEXT / not executed" as P1B
+    state "P1-C Longer simulation navigation\nNOT STARTED" as P1C
+    state "P1-D Map save/reload and repeatability\nNOT STARTED" as P1D
+    state "P1-E Real Jackal stationary validation\nNOT STARTED; human-controlled" as P1E
+    state "P1-F Real Jackal controlled 1–2 m test\nNOT STARTED; explicit approval required" as P1F
+    state "P1-G Several short real navigation trials\nNOT STARTED" as P1G
+    state "P1-H Simulation-vs-real comparison\nNOT STARTED" as P1H
+    state "CPU-side resource monitor and reproducible mission data\nNOT STARTED / REQUIRED BEFORE FREEZE" as RESBASE
+    state "Phase 1 PASS and freeze" as FREEZE
+    state "Phase 2 Local terrain traversability\nBLOCKED until Phase 1 freeze" as P2
+
+    ENV --> SIMBASE
+    SIMBASE --> SLAMBASE
+    SLAMBASE --> COMPAT
+    COMPAT --> NAVBASE
+    NAVBASE --> SAFETY
+    SAFETY --> WATCHDOG
+    WATCHDOG --> P1A
+    P1A --> P1B: separate authorized task
+    P1B --> P1C: controlled motion passes
+    P1C --> P1D: longer navigation passes
+    P1D --> P1E: simulation baseline repeatable
+    P1E --> P1F: stationary real validation passes
+    P1F --> P1G: controlled real motion passes
+    P1G --> P1H: phase real experiments complete
+    P1H --> RESBASE: comparison accepted
+    RESBASE --> FREEZE: resource baseline accepted
+    FREEZE --> P2
+
+    note right of P1B
+      Current project gate.
+      No NavigateToPose has been sent
+      under the controlled protocol.
+    end note
+
+    note right of FREEZE
+      Every major phase must include
+      simulation/offline validation,
+      real stationary validation,
+      controlled real short motion,
+      phase experiment and comparison.
+    end note

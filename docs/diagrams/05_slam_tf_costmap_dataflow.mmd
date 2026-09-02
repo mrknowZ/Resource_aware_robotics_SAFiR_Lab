@@ -1,0 +1,52 @@
+flowchart TD
+    classDef current fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef topic fill:#e8f1ff,stroke:#315d9c,color:#10284a
+    classDef frame fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef future fill:#e7e7e7,stroke:#6c757d,color:#343a40,stroke-dasharray: 5 5
+
+    LIDAR["VLP-16 Gazebo bridge"]:::current
+    SCAN["LaserScan<br/>/j100_0000/sensors/lidar3d_0/scan"]:::topic
+    POINTS["PointCloud2<br/>/j100_0000/sensors/lidar3d_0/points"]:::topic
+    PLATFORM["/j100_0000/<br/>platform_velocity_controller"]:::current
+    RAWODOM["/j100_0000/platform/odom"]:::topic
+    EKF["/j100_0000/ekf_node"]:::current
+    ODOMBR["/j100_0000/odom_base_tf_bridge"]:::current
+    RSP["/j100_0000/robot_state_publisher"]:::current
+    FILTODOM["/j100_0000/platform/odom/filtered"]:::topic
+    SLAM["/slam_toolbox<br/>packaged async node, manual launch"]:::current
+    MAP["/map and /map_metadata"]:::topic
+    TF["/j100_0000/tf and tf_static"]:::topic
+
+    subgraph FRAMES["Exact validated frame chain"]
+        F1["map"]:::frame --> F2["odom"]:::frame --> F3["base_link"]:::frame --> F4["chassis_link"]:::frame --> F5["default_mount"]:::frame --> F6["lidar3d_0_link"]:::frame --> F7["lidar3d_0_laser"]:::frame
+    end
+
+    subgraph COSTMAPS["Nav2 costmaps"]
+        GLOBAL["global_costmap<br/>frame map<br/>static + obstacle + inflation"]:::current
+        LOCAL["local_costmap<br/>frame odom, rolling 5 x 5 m<br/>static + voxel + inflation"]:::current
+    end
+
+    PLANNER["planner_server / Navfn"]:::current
+    CONTROLLER["controller_server / DWB"]:::current
+    TERRAIN["Future point-cloud terrain<br/>and elevation processing"]:::future
+
+    LIDAR --> SCAN
+    LIDAR --> POINTS
+    PLATFORM --> RAWODOM --> EKF --> FILTODOM
+    EKF -- odom-to-base transform participant --> TF
+    ODOMBR -- simulator transform bridge --> TF
+    RSP -- fixed robot and sensor joints --> TF
+    SCAN --> SLAM
+    TF -. odom-to-base lookup .-> SLAM
+    SLAM --> MAP
+    SLAM -- map-to-odom transform --> TF
+    TF -- carries validated frame tree --> F1
+    MAP --> GLOBAL
+    MAP --> LOCAL
+    SCAN --> GLOBAL
+    SCAN --> LOCAL
+    TF --> GLOBAL
+    TF --> LOCAL
+    GLOBAL -- in-process costmap API --> PLANNER
+    LOCAL -- in-process costmap API --> CONTROLLER
+    POINTS -. not consumed in Phase 1 .-> TERRAIN

@@ -1,0 +1,14 @@
+{
+  "candidate_order_m": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "clearance_requirement_m": 0.8,
+  "error": "missing live inputs: ['map->base_link TF', 'odom->base_link TF', 'simultaneously fresh selection inputs']",
+  "known_free_footprint_radius_m": 0.36,
+  "selected": false,
+  "selector": "live occupancy map and global costmap"
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+  Simulation-only behavior tree for the first controlled J100 motion test.
+  It deliberately contains no spin, backup, drive-on-heading, assisted-teleop,
+  costmap-clear, or retry/recovery branch. A planning or control failure ends
+  the single goal instead of initiating recovery motion.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="NavigateWithConservativeReplanning">
+      <RateController hz="1.0">
+        <ComputePathToPose
+          goal="{goal}"
+          path="{path}"
+          planner_id="GridBased"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>
