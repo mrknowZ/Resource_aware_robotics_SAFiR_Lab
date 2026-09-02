@@ -13,6 +13,8 @@ import json
 import math
 import os
 import time
+from dataclasses import dataclass
+from enum import Enum
 from functools import partial
 
 from action_msgs.msg import GoalStatus, GoalStatusArray
@@ -24,6 +26,7 @@ from nav2_msgs.srv import ManageLifecycleNodes
 from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import (
     DurabilityPolicy,
@@ -48,6 +51,318 @@ TERMINAL_GOAL_STATES = {
     GoalStatus.STATUS_ABORTED,
 }
 
+TERMINAL_QUIESCENT_COMMAND_TOPICS = (
+    '/j100_0000/cmd_vel_nav',
+)
+
+REQUIRED_LIFECYCLE_NODES = (
+    'controller_server',
+    'smoother_server',
+    'planner_server',
+    'behavior_server',
+    'bt_navigator',
+    'waypoint_follower',
+    'velocity_smoother',
+    'local_costmap/local_costmap',
+    'global_costmap/global_costmap',
+)
+
+
+class LifecycleReadinessStatus(str, Enum):
+    """Explicit state of one required lifecycle node."""
+
+    UNKNOWN = 'UNKNOWN'
+    DISCOVERING = 'DISCOVERING'
+    INACTIVE = 'INACTIVE'
+    ACTIVE = 'ACTIVE'
+    ERROR = 'ERROR'
+
+
+@dataclass
+class LifecycleNodeReadiness:
+    """Mutable query state for one lifecycle-managed Nav2 node."""
+
+    node_name: str
+    service_name: str
+    client: object
+    status: LifecycleReadinessStatus = LifecycleReadinessStatus.UNKNOWN
+    future: object = None
+    request_started_wall: float = None
+    last_response_wall: float = None
+    state_id: int = None
+    attempts: int = 0
+    service_seen: bool = False
+    service_available: bool = False
+    detail: str = 'not queried'
+
+
+class LifecycleReadinessMonitor:
+    """Deterministically query the exact lifecycle nodes required for motion."""
+
+    def __init__(
+        self,
+        namespace,
+        node_names,
+        clients,
+        start_wall,
+        request_timeout_sec,
+        stale_timeout_sec,
+        initialization_timeout_sec,
+    ):
+        names = self.validate_node_names(node_names)
+        if set(clients) != set(names):
+            raise ValueError(
+                'lifecycle client keys must match the required node names'
+            )
+        for name, value in (
+            ('request_timeout_sec', request_timeout_sec),
+            ('stale_timeout_sec', stale_timeout_sec),
+            ('initialization_timeout_sec', initialization_timeout_sec),
+        ):
+            if value <= 0.0:
+                raise ValueError(f'{name} must be positive')
+
+        self.namespace = self.normalize_namespace(namespace)
+        self.start_wall = start_wall
+        self.request_timeout_sec = request_timeout_sec
+        self.stale_timeout_sec = stale_timeout_sec
+        self.initialization_timeout_sec = initialization_timeout_sec
+        self.entries = {
+            node_name: LifecycleNodeReadiness(
+                node_name=node_name,
+                service_name=self.resolve_service_name(
+                    self.namespace,
+                    node_name,
+                ),
+                client=clients[node_name],
+            )
+            for node_name in names
+        }
+
+    @staticmethod
+    def normalize_namespace(namespace):
+        """Return one canonical absolute ROS namespace."""
+        if not isinstance(namespace, str) or not namespace.strip('/'):
+            raise ValueError('lifecycle namespace must not be empty')
+        stripped = namespace.strip('/')
+        parts = stripped.split('/')
+        if any(not part or part in {'.', '..'} for part in parts):
+            raise ValueError(f'invalid lifecycle namespace: {namespace!r}')
+        return '/' + '/'.join(parts)
+
+    @staticmethod
+    def validate_node_names(node_names):
+        """Require the canonical nine nodes and exclude the manager process."""
+        names = tuple(node_names)
+        invalid = [
+            name
+            for name in names
+            if (
+                not isinstance(name, str)
+                or not name
+                or name != name.strip('/')
+                or any(
+                    not part or part in {'.', '..'}
+                    for part in name.split('/')
+                )
+            )
+        ]
+        if invalid:
+            raise ValueError(
+                f'lifecycle node names must be canonical and relative: '
+                f'{invalid}'
+            )
+        if len(names) != len(set(names)):
+            raise ValueError('lifecycle node names must be unique')
+        if set(names) != set(REQUIRED_LIFECYCLE_NODES):
+            missing = sorted(set(REQUIRED_LIFECYCLE_NODES) - set(names))
+            unexpected = sorted(set(names) - set(REQUIRED_LIFECYCLE_NODES))
+            raise ValueError(
+                'lifecycle nodes must match the validated set; '
+                f'missing={missing}, unexpected={unexpected}'
+            )
+        return names
+
+    @classmethod
+    def resolve_service_name(cls, namespace, node_name):
+        """Resolve a relative lifecycle node to its absolute GetState service."""
+        canonical_namespace = cls.normalize_namespace(namespace)
+        if (
+            not isinstance(node_name, str)
+            or not node_name
+            or node_name != node_name.strip('/')
+        ):
+            raise ValueError(
+                f'lifecycle node name must be relative: {node_name!r}'
+            )
+        parts = node_name.split('/')
+        if any(not part or part in {'.', '..'} for part in parts):
+            raise ValueError(f'invalid lifecycle node name: {node_name!r}')
+        return f'{canonical_namespace}/{node_name}/get_state'
+
+    def poll(self, now):
+        """Advance every service query without blocking the ROS executor."""
+        for entry in self.entries.values():
+            self._poll_entry(entry, now)
+
+    def _poll_entry(self, entry, now):
+        future = entry.future
+        if future is not None:
+            if future.done():
+                entry.future = None
+                entry.request_started_wall = None
+                self._consume_response(entry, future, now)
+                return
+            if future.cancelled():
+                entry.future = None
+                entry.request_started_wall = None
+                self._mark_error(entry, 'GetState request was cancelled')
+                return
+            request_age = now - entry.request_started_wall
+            if request_age >= self.request_timeout_sec:
+                detach_error = None
+                try:
+                    entry.client.remove_pending_request(future)
+                except Exception as error:
+                    detach_error = str(error)
+                try:
+                    future.cancel()
+                except Exception as error:
+                    if detach_error is None:
+                        detach_error = str(error)
+                entry.future = None
+                entry.request_started_wall = None
+                detail = (
+                    'GetState response timeout after '
+                    f'{request_age:.3f} s; request detached for retry'
+                )
+                if detach_error is not None:
+                    detail += f'; detach error: {detach_error}'
+                self._mark_error(entry, detail)
+                return
+            if entry.last_response_wall is None:
+                entry.status = LifecycleReadinessStatus.DISCOVERING
+                entry.detail = (
+                    f'GetState request pending for {request_age:.3f} s'
+                )
+            return
+
+        entry.service_available = entry.client.service_is_ready()
+        if not entry.service_available:
+            if not self._has_fresh_active_response(entry, now):
+                entry.status = LifecycleReadinessStatus.DISCOVERING
+                entry.detail = 'GetState service not discovered yet'
+            return
+
+        entry.service_seen = True
+        try:
+            entry.future = entry.client.call_async(GetState.Request())
+        except Exception as error:
+            self._mark_error(
+                entry,
+                f'GetState request failed: {error}',
+            )
+            return
+        entry.request_started_wall = now
+        entry.attempts += 1
+        if not self._has_fresh_active_response(entry, now):
+            entry.status = LifecycleReadinessStatus.DISCOVERING
+            entry.detail = f'GetState request {entry.attempts} pending'
+
+    def _consume_response(self, entry, future, now):
+        try:
+            response = future.result()
+            current_state = response.current_state
+            state_id = int(current_state.id)
+            state_label = str(current_state.label)
+        except Exception as error:
+            self._mark_error(
+                entry,
+                f'malformed or failed GetState response: {error}',
+            )
+            return
+
+        entry.last_response_wall = now
+        entry.state_id = state_id
+        entry.detail = f'state={state_label!r} id={state_id}'
+        if state_id == State.PRIMARY_STATE_ACTIVE:
+            entry.status = LifecycleReadinessStatus.ACTIVE
+        else:
+            entry.status = LifecycleReadinessStatus.INACTIVE
+
+    @staticmethod
+    def _mark_error(entry, detail):
+        entry.status = LifecycleReadinessStatus.ERROR
+        entry.state_id = None
+        entry.detail = detail
+
+    def _has_fresh_active_response(self, entry, now):
+        return (
+            entry.status == LifecycleReadinessStatus.ACTIVE
+            and entry.last_response_wall is not None
+            and now - entry.last_response_wall <= self.stale_timeout_sec
+        )
+
+    def initialization_timed_out(self, now):
+        """Use only monotonic wall time supplied by the caller."""
+        return now - self.start_wall >= self.initialization_timeout_sec
+
+    def snapshot(self, now):
+        """Return a JSON-safe aggregate with exact per-node blockers."""
+        nodes = {}
+        blockers = []
+        for entry in self.entries.values():
+            status = entry.status
+            detail = entry.detail
+            response_age = None
+            if entry.last_response_wall is not None:
+                response_age = max(0.0, now - entry.last_response_wall)
+            if (
+                status == LifecycleReadinessStatus.ACTIVE
+                and response_age is not None
+                and response_age > self.stale_timeout_sec
+            ):
+                status = LifecycleReadinessStatus.DISCOVERING
+                detail = (
+                    f'last ACTIVE response stale by '
+                    f'{response_age - self.stale_timeout_sec:.3f} s; '
+                    f'{detail}'
+                )
+            node_state = {
+                'service': entry.service_name,
+                'status': status.value,
+                'state_id': entry.state_id,
+                'response_age_sec': response_age,
+                'attempts': entry.attempts,
+                'service_seen': entry.service_seen,
+                'request_pending': entry.future is not None,
+                'detail': detail,
+            }
+            nodes[entry.node_name] = node_state
+            if status != LifecycleReadinessStatus.ACTIVE:
+                blockers.append(
+                    {
+                        'node': entry.node_name,
+                        **node_state,
+                    }
+                )
+        return {
+            'ready': not blockers,
+            'namespace': self.namespace,
+            'timed_out': self.initialization_timed_out(now),
+            'nodes': nodes,
+            'blockers': blockers,
+        }
+
+    @staticmethod
+    def format_blockers(snapshot):
+        """Format exact lifecycle blockers for transition-only logging."""
+        return '; '.join(
+            f"{item['node']}={item['status']} "
+            f"({item['service']}: {item['detail']})"
+            for item in snapshot['blockers']
+        )
+
 
 def yaw_from_quaternion(quaternion):
     """Return planar yaw from a geometry_msgs Quaternion."""
@@ -68,11 +383,221 @@ def wrapped_angle_difference(angle, reference):
     )
 
 
+def capture_terminal_quiescence_evidence(
+    *,
+    stop_wall,
+    goal_start_wall,
+    goal_terminal_wall,
+    aborted,
+    command_timeout,
+    zero_epsilon,
+    terminal_quiescent_topics,
+    latest_velocity,
+):
+    """Snapshot the exact upstream zero available at the terminal epoch."""
+    normal_terminal_stop = (
+        not aborted
+        and goal_start_wall is not None
+        and goal_terminal_wall is not None
+        and goal_terminal_wall == stop_wall
+    )
+    evidence = {}
+    for topic in terminal_quiescent_topics:
+        value = latest_velocity.get(topic)
+        evidence[topic] = (
+            normal_terminal_stop
+            and value is not None
+            and value[0] <= zero_epsilon
+            and value[1] <= zero_epsilon
+            and value[2] >= goal_start_wall
+            and value[2] < stop_wall
+            and stop_wall - value[2] <= command_timeout
+        )
+    return evidence
+
+
+def evaluate_stop_commands(
+    *,
+    now,
+    stop_wall,
+    goal_start_wall,
+    goal_terminal_wall,
+    aborted,
+    command_timeout,
+    zero_epsilon,
+    required_topics,
+    terminal_quiescent_topics,
+    terminal_quiescence_at_stop,
+    required_publisher_topics,
+    latest_velocity,
+    zero_by_deadline,
+    nonzero_after_stop,
+    publishers_present,
+):
+    """Evaluate command-stop evidence without changing watchdog state.
+
+    A normal action terminal may arrive just after controller_server emits its
+    final zero.  Only the explicitly approved, non-actuating upstream source
+    may therefore qualify from a recent pre-terminal zero.  Every downstream
+    stage still needs an explicit post-terminal zero by the existing deadline.
+    """
+    normal_terminal_stop = (
+        not aborted
+        and goal_start_wall is not None
+        and goal_terminal_wall is not None
+        and goal_terminal_wall == stop_wall
+    )
+    elapsed = now - stop_wall
+    command_state = {}
+    commands_stopped = True
+    nonzero_topics = []
+
+    for topic in required_topics:
+        value = latest_velocity.get(topic)
+        publisher_required = topic in required_publisher_topics
+        publisher_present = bool(publishers_present.get(topic, False))
+        sample_zero = (
+            value is not None
+            and value[0] <= zero_epsilon
+            and value[1] <= zero_epsilon
+        )
+        post_stop_message = (
+            value is not None and value[2] >= stop_wall
+        )
+        no_later_nonzero = not nonzero_after_stop.get(topic, False)
+        if not no_later_nonzero:
+            nonzero_topics.append(topic)
+
+        fresh_post_stop_zero = (
+            sample_zero
+            and post_stop_message
+            and zero_by_deadline.get(topic, False)
+            and no_later_nonzero
+            and (publisher_present or not publisher_required)
+        )
+        terminal_quiescence = (
+            normal_terminal_stop
+            and topic in terminal_quiescent_topics
+            and terminal_quiescence_at_stop.get(topic, False)
+            and publisher_present
+            and sample_zero
+            and no_later_nonzero
+        )
+        inactive_optional_path = (
+            not publisher_required
+            and not publisher_present
+            and no_later_nonzero
+            and (
+                value is None
+                or (sample_zero and value[2] < stop_wall)
+            )
+        )
+        valid = (
+            fresh_post_stop_zero
+            or terminal_quiescence
+            or inactive_optional_path
+        )
+        command_state[topic] = {
+            'linear': None if value is None else value[0],
+            'angular': None if value is None else value[1],
+            'post_stop_message': post_stop_message,
+            'zero_seen_by_deadline': zero_by_deadline.get(topic, False),
+            'publishers_present': publisher_present,
+            'publisher_required': publisher_required,
+            'nonzero_after_stop': not no_later_nonzero,
+            'fresh_post_stop_zero': fresh_post_stop_zero,
+            'terminal_quiescence_allowed': (
+                topic in terminal_quiescent_topics
+            ),
+            'terminal_quiescence_observed_at_stop': (
+                terminal_quiescence_at_stop.get(topic, False)
+            ),
+            'terminal_quiescence_qualified': terminal_quiescence,
+            'inactive_optional_path': inactive_optional_path,
+            'valid': valid,
+        }
+        commands_stopped = commands_stopped and valid
+
+    return {
+        'confirmed': commands_stopped,
+        'timed_out': (
+            not commands_stopped and elapsed >= command_timeout
+        ),
+        'nonzero_topics': nonzero_topics,
+        'topics': command_state,
+    }
+
+
+def evaluate_stop_odometry(
+    *,
+    now,
+    stop_wall,
+    odom_topics,
+    latest_velocity,
+    last_odom_wall,
+    settled_since,
+    stale_timeout,
+    settle_timeout,
+    stationary_hold,
+):
+    """Evaluate fresh, dual-odometry stationary evidence deterministically."""
+    elapsed = now - stop_wall
+    topic_state = {}
+    stale_topics = []
+    all_settled = True
+    all_held = True
+    settle_deadline_missed = False
+
+    for topic in odom_topics:
+        last_sample = last_odom_wall.get(topic)
+        settled_wall = settled_since.get(topic)
+        fresh = (
+            last_sample is not None
+            and 0.0 <= now - last_sample <= stale_timeout
+        )
+        if not fresh:
+            stale_topics.append(topic)
+        currently_settled = settled_wall is not None and fresh
+        held = (
+            currently_settled
+            and now - settled_wall >= stationary_hold
+        )
+        settled_by_deadline = (
+            settled_wall is not None
+            and 0.0 <= settled_wall - stop_wall <= settle_timeout
+        )
+        if not settled_by_deadline:
+            settle_deadline_missed = True
+        topic_state[topic] = {
+            'latest_velocity': latest_velocity.get(topic),
+            'last_sample_wall': last_sample,
+            'settled_since_wall': settled_wall,
+            'fresh': fresh,
+            'currently_settled': currently_settled,
+            'stationary_hold_complete': held,
+            'settled_by_deadline': settled_by_deadline,
+        }
+        all_settled = all_settled and currently_settled
+        all_held = all_held and held
+
+    return {
+        'confirmed': (
+            all_settled and all_held and not settle_deadline_missed
+        ),
+        'stale_topics': stale_topics,
+        'settle_timed_out': (
+            elapsed >= settle_timeout and settle_deadline_missed
+        ),
+        'topics': topic_state,
+    }
+
+
 class FirstMotionWatchdog(Node):
     """Observe the approved first-motion envelope and request a safe abort."""
 
     def __init__(self):
         super().__init__('first_motion_watchdog')
+        self._watchdog_destroy_started = False
 
         self._simulation_only = self._parameter('simulation_only', True)
         if not self._simulation_only:
@@ -236,28 +761,23 @@ class FirstMotionWatchdog(Node):
                 ],
             )
         )
-        lifecycle_services = list(
+        self._terminal_quiescent_command_topics = list(
             self._parameter(
-                'lifecycle_state_services',
-                [
-                    '/j100_0000/controller_server/get_state',
-                    '/j100_0000/smoother_server/get_state',
-                    '/j100_0000/planner_server/get_state',
-                    '/j100_0000/behavior_server/get_state',
-                    '/j100_0000/bt_navigator/get_state',
-                    '/j100_0000/waypoint_follower/get_state',
-                    '/j100_0000/velocity_smoother/get_state',
-                    '/j100_0000/local_costmap/local_costmap/get_state',
-                    '/j100_0000/global_costmap/global_costmap/get_state',
-                ],
+                'terminal_quiescent_command_topics',
+                list(TERMINAL_QUIESCENT_COMMAND_TOPICS),
+            )
+        )
+        lifecycle_nodes = list(
+            self._parameter(
+                'lifecycle_nodes',
+                list(REQUIRED_LIFECYCLE_NODES),
             )
         )
 
-        self._validate_configuration(lifecycle_services)
+        self._validate_configuration(lifecycle_nodes)
 
-        now = time.monotonic()
-        self._start_wall = now
         self._last_lifecycle_poll = 0.0
+        self._last_lifecycle_blockers = None
         self._last_endpoint_check = 0.0
         self._missing_publishers = list(self._required_publisher_topics)
         self._last_clock_wall = None
@@ -277,6 +797,10 @@ class FirstMotionWatchdog(Node):
         self._stop_phase_wall = None
         self._command_stop_confirmed = False
         self._command_zero_by_deadline = {}
+        self._command_nonzero_after_stop = {}
+        self._terminal_quiescence_at_stop = {}
+        self._last_command_stop_evaluation = None
+        self._last_odometry_stop_evaluation = None
         self._stop_failure_published = False
         self._shutdown_at = None
         self._odom_baselines = {}
@@ -301,7 +825,6 @@ class FirstMotionWatchdog(Node):
         self._event_publisher = self.create_publisher(
             String, event_topic, event_qos
         )
-        self._subscriptions = []
 
         clock_qos = QoSProfile(
             history=HistoryPolicy.KEEP_LAST,
@@ -309,67 +832,74 @@ class FirstMotionWatchdog(Node):
             reliability=ReliabilityPolicy.BEST_EFFORT,
             durability=DurabilityPolicy.VOLATILE,
         )
-        self._subscriptions.append(
-            self.create_subscription(
-                ClockMessage,
-                self._clock_topic,
-                self._clock_callback,
-                clock_qos,
-            )
+        self.create_subscription(
+            ClockMessage,
+            self._clock_topic,
+            self._clock_callback,
+            clock_qos,
         )
         for topic in self._odom_topics:
-            self._subscriptions.append(
-                self.create_subscription(
-                    Odometry,
-                    topic,
-                    partial(self._odom_callback, topic),
-                    qos_profile_sensor_data,
-                )
+            self.create_subscription(
+                Odometry,
+                topic,
+                partial(self._odom_callback, topic),
+                qos_profile_sensor_data,
             )
         for topic in self._twist_topics:
-            self._subscriptions.append(
-                self.create_subscription(
-                    Twist,
-                    topic,
-                    partial(self._twist_callback, topic),
-                    qos_profile_sensor_data,
-                )
+            self.create_subscription(
+                Twist,
+                topic,
+                partial(self._twist_callback, topic),
+                qos_profile_sensor_data,
             )
         for topic in self._twist_stamped_topics:
-            self._subscriptions.append(
-                self.create_subscription(
-                    TwistStamped,
-                    topic,
-                    partial(self._twist_stamped_callback, topic),
-                    qos_profile_sensor_data,
-                )
-            )
-        self._subscriptions.append(
             self.create_subscription(
-                GoalStatusArray,
-                self._navigate_status_topic,
-                self._goal_status_callback,
-                qos_profile_action_status_default,
+                TwistStamped,
+                topic,
+                partial(self._twist_stamped_callback, topic),
+                qos_profile_sensor_data,
             )
+        self.create_subscription(
+            GoalStatusArray,
+            self._navigate_status_topic,
+            self._goal_status_callback,
+            qos_profile_action_status_default,
         )
-        self._subscriptions.append(
-            self.create_subscription(
-                GoalStatusArray,
-                self._navigate_through_status_topic,
-                self._through_goal_status_callback,
-                qos_profile_action_status_default,
-            )
+        self.create_subscription(
+            GoalStatusArray,
+            self._navigate_through_status_topic,
+            self._through_goal_status_callback,
+            qos_profile_action_status_default,
         )
 
-        self._lifecycle = {}
-        for service in lifecycle_services:
-            self._lifecycle[service] = {
-                'client': self.create_client(GetState, service),
-                'future': None,
-                'active': False,
-                'active_seen': False,
-                'last_response_wall': None,
-            }
+        lifecycle_namespace = LifecycleReadinessMonitor.normalize_namespace(
+            self.get_namespace()
+        )
+        if lifecycle_namespace != '/j100_0000':
+            raise ValueError(
+                'first-motion lifecycle monitoring requires namespace '
+                '/j100_0000'
+            )
+        lifecycle_clients = {
+            node_name: self.create_client(
+                GetState,
+                LifecycleReadinessMonitor.resolve_service_name(
+                    lifecycle_namespace,
+                    node_name,
+                ),
+            )
+            for node_name in lifecycle_nodes
+        }
+        self._start_wall = time.monotonic()
+        self._lifecycle_monitor = LifecycleReadinessMonitor(
+            namespace=lifecycle_namespace,
+            node_names=lifecycle_nodes,
+            clients=lifecycle_clients,
+            start_wall=self._start_wall,
+            request_timeout_sec=self._lifecycle_stale,
+            stale_timeout_sec=self._lifecycle_stale,
+            initialization_timeout_sec=self._initialization_timeout,
+        )
 
         self._cancel_clients = {
             'navigate_to_pose': self.create_client(
@@ -394,16 +924,25 @@ class FirstMotionWatchdog(Node):
             'odometry, Nav2 ACTIVE states, and five seconds of stationarity'
         )
 
+    def destroy_node(self):
+        """Destroy the watchdog and its rclpy-owned entities at most once."""
+        if self._watchdog_destroy_started:
+            return
+        self._watchdog_destroy_started = True
+        super().destroy_node()
+
     def _parameter(self, name, default):
         return self.declare_parameter(name, default).value
 
-    def _validate_configuration(self, lifecycle_services):
+    def _validate_configuration(self, lifecycle_nodes):
         positive = {
             'max_linear_velocity_mps': self._max_linear,
             'max_angular_velocity_radps': self._max_angular,
             'goal_timeout_sec': self._goal_timeout,
             'stationary_ready_sec': self._stationary_ready,
             'lifecycle_poll_sec': self._lifecycle_poll,
+            'lifecycle_stale_sec': self._lifecycle_stale,
+            'initialization_timeout_sec': self._initialization_timeout,
             'post_goal_settle_timeout_sec': self._post_goal_settle_timeout,
             'post_goal_stationary_hold_sec': self._post_goal_stationary_hold,
             'post_goal_command_stop_timeout_sec': (
@@ -422,8 +961,7 @@ class FirstMotionWatchdog(Node):
             raise ValueError('first-motion goal timeout must remain exactly 60 s')
         if len(self._odom_topics) != 2:
             raise ValueError('both raw and filtered odometry topics are required')
-        if len(lifecycle_services) != 9:
-            raise ValueError('all nine validated Nav2 lifecycle services are required')
+        LifecycleReadinessMonitor.validate_node_names(lifecycle_nodes)
         monitored_topics = set(
             self._twist_topics + self._twist_stamped_topics
         )
@@ -431,6 +969,21 @@ class FirstMotionWatchdog(Node):
             monitored_topics
         ):
             raise ValueError('stop-command topics must also be monitored')
+        if (
+            tuple(self._terminal_quiescent_command_topics)
+            != TERMINAL_QUIESCENT_COMMAND_TOPICS
+        ):
+            raise ValueError(
+                'only /j100_0000/cmd_vel_nav may qualify as a '
+                'terminal-quiescent command source'
+            )
+        if not set(self._terminal_quiescent_command_topics).issubset(
+            self._required_stop_command_topics
+        ):
+            raise ValueError(
+                'terminal-quiescent command topics must remain required '
+                'stop-command topics'
+            )
         if len(self._required_publisher_topics) < 8:
             raise ValueError('all required command, odometry, and action publishers are required')
 
@@ -601,6 +1154,7 @@ class FirstMotionWatchdog(Node):
             )
             if not is_zero:
                 self._command_zero_by_deadline[source] = False
+                self._command_nonzero_after_stop[source] = True
             elif (
                 now - self._stop_phase_wall
                 <= self._post_goal_command_stop_timeout
@@ -794,43 +1348,49 @@ class FirstMotionWatchdog(Node):
         self._command_zero_by_deadline = {
             topic: False for topic in self._required_stop_command_topics
         }
+        self._command_nonzero_after_stop = {
+            topic: False for topic in self._required_stop_command_topics
+        }
+        self._terminal_quiescence_at_stop = (
+            capture_terminal_quiescence_evidence(
+                stop_wall=now,
+                goal_start_wall=self._goal_start_wall,
+                goal_terminal_wall=self._goal_terminal_wall,
+                aborted=self._aborted,
+                command_timeout=self._post_goal_command_stop_timeout,
+                zero_epsilon=self._pre_goal_command_epsilon,
+                terminal_quiescent_topics=(
+                    self._terminal_quiescent_command_topics
+                ),
+                latest_velocity=self._latest_velocity,
+            )
+        )
+        self._last_command_stop_evaluation = None
+        self._last_odometry_stop_evaluation = None
 
     def _request_lifecycle_states(self, now):
-        for service, entry in self._lifecycle.items():
-            future = entry['future']
-            if future is not None and not future.done():
-                continue
-            if not entry['client'].service_is_ready():
-                continue
-            future = entry['client'].call_async(GetState.Request())
-            entry['future'] = future
-            future.add_done_callback(
-                partial(self._lifecycle_response, service)
+        self._lifecycle_monitor.poll(now)
+        snapshot = self._lifecycle_monitor.snapshot(now)
+        fingerprint = tuple(
+            (
+                item['node'],
+                item['status'],
+                item['detail'],
             )
+            for item in snapshot['blockers']
+        )
+        if fingerprint != self._last_lifecycle_blockers:
+            self._last_lifecycle_blockers = fingerprint
+            if snapshot['blockers']:
+                self.get_logger().info(
+                    'Lifecycle readiness waiting: '
+                    + LifecycleReadinessMonitor.format_blockers(snapshot)
+                )
+            else:
+                self.get_logger().info(
+                    'Lifecycle readiness: all nine required nodes ACTIVE'
+                )
         self._last_lifecycle_poll = now
-
-    def _lifecycle_response(self, service, future):
-        now = time.monotonic()
-        entry = self._lifecycle[service]
-        entry['future'] = None
-        try:
-            state_id = int(future.result().current_state.id)
-        except Exception as error:  # rclpy service errors are runtime-specific
-            self.get_logger().error(
-                f'lifecycle state query failed for {service}: {error}'
-            )
-            return
-        entry['last_response_wall'] = now
-        entry['active'] = state_id == State.PRIMARY_STATE_ACTIVE
-        if entry['active']:
-            entry['active_seen'] = True
-        elif self._ready and not self._aborted:
-            self._abort(
-                'LIFECYCLE_NOT_ACTIVE',
-                service,
-                state_id,
-                State.PRIMARY_STATE_ACTIVE,
-            )
 
     def _refresh_endpoint_state(self, now):
         self._missing_publishers = [
@@ -841,13 +1401,7 @@ class FirstMotionWatchdog(Node):
         self._last_endpoint_check = now
 
     def _readiness_snapshot(self, now):
-        lifecycle_ready = all(
-            entry['active']
-            and entry['active_seen']
-            and entry['last_response_wall'] is not None
-            and now - entry['last_response_wall'] <= self._lifecycle_stale
-            for entry in self._lifecycle.values()
-        )
+        lifecycle = self._lifecycle_monitor.snapshot(now)
         odom_ready = all(
             topic in self._last_odom_wall
             and now - self._last_odom_wall[topic] <= self._odom_stale
@@ -869,7 +1423,8 @@ class FirstMotionWatchdog(Node):
         return {
             'clock_ready': clock_ready,
             'odom_ready': odom_ready,
-            'lifecycle_ready': lifecycle_ready,
+            'lifecycle_ready': lifecycle['ready'],
+            'lifecycle': lifecycle,
             'services_ready': services_ready,
             'publishers_ready': publishers_ready,
             'missing_publishers': self._missing_publishers,
@@ -879,7 +1434,6 @@ class FirstMotionWatchdog(Node):
         if self._stop_phase_wall is None or self._stop_confirmed:
             return
 
-        elapsed = now - self._stop_phase_wall
         if not self._aborted:
             readiness = self._readiness_snapshot(now)
             unhealthy = {
@@ -906,103 +1460,101 @@ class FirstMotionWatchdog(Node):
                 )
                 return
 
-        command_state = {}
-        commands_stopped = True
-        for topic in self._required_stop_command_topics:
-            value = self._latest_velocity.get(topic)
-            publishers_present = bool(
-                self.get_publishers_info_by_topic(topic)
-            )
-            current_zero = (
-                value is not None
-                and value[2] >= self._stop_phase_wall
-                and value[0] <= self._pre_goal_command_epsilon
-                and value[1] <= self._pre_goal_command_epsilon
-            )
-            publisher_required = topic in self._required_publisher_topics
-            zero_by_deadline = self._command_zero_by_deadline.get(
-                topic,
-                False,
-            )
-            inactive_optional_path = (
-                not publisher_required
-                and not publishers_present
-                and (value is None or value[2] < self._stop_phase_wall)
-            )
-            valid = (
-                current_zero and zero_by_deadline
-            ) or inactive_optional_path
-            command_state[topic] = {
-                'linear': None if value is None else value[0],
-                'angular': None if value is None else value[1],
-                'post_stop_message': (
-                    value is not None
-                    and value[2] >= self._stop_phase_wall
-                ),
-                'zero_seen_by_deadline': zero_by_deadline,
-                'publishers_present': publishers_present,
-                'publisher_required': publisher_required,
-            }
-            commands_stopped = commands_stopped and valid
-
-        self._command_stop_confirmed = commands_stopped
+        publishers_present = {
+            topic: bool(self.get_publishers_info_by_topic(topic))
+            for topic in self._required_stop_command_topics
+        }
+        command_evaluation = evaluate_stop_commands(
+            now=now,
+            stop_wall=self._stop_phase_wall,
+            goal_start_wall=self._goal_start_wall,
+            goal_terminal_wall=self._goal_terminal_wall,
+            aborted=self._aborted,
+            command_timeout=self._post_goal_command_stop_timeout,
+            zero_epsilon=self._pre_goal_command_epsilon,
+            required_topics=self._required_stop_command_topics,
+            terminal_quiescent_topics=(
+                self._terminal_quiescent_command_topics
+            ),
+            terminal_quiescence_at_stop=(
+                self._terminal_quiescence_at_stop
+            ),
+            required_publisher_topics=self._required_publisher_topics,
+            latest_velocity=self._latest_velocity,
+            zero_by_deadline=self._command_zero_by_deadline,
+            nonzero_after_stop=self._command_nonzero_after_stop,
+            publishers_present=publishers_present,
+        )
+        self._last_command_stop_evaluation = command_evaluation
+        self._command_stop_confirmed = command_evaluation['confirmed']
         if (
-            not commands_stopped
-            and elapsed >= self._post_goal_command_stop_timeout
+            command_evaluation['nonzero_topics']
+            and not self._stop_failure_published
+        ):
+            self._stop_failure(
+                'POST_STOP_NONZERO_COMMAND',
+                command_evaluation['topics'],
+                'no nonzero command on any monitored stage after the stop '
+                'epoch',
+            )
+            return
+        if (
+            command_evaluation['timed_out']
             and not self._stop_failure_published
         ):
             self._stop_failure(
                 'COMMAND_STOP_TIMEOUT',
-                command_state,
-                'fresh post-stop zero on each active/required command stage '
+                command_evaluation['topics'],
+                'recent terminal-quiescent zero only on cmd_vel_nav; fresh '
+                'post-stop zero on every active downstream command stage '
                 f'within {self._post_goal_command_stop_timeout} s',
             )
+            return
 
-        for topic in self._odom_topics:
-            last_sample = self._last_odom_wall.get(topic)
-            if (
-                last_sample is None
-                or now - last_sample > self._odom_stale
-            ):
-                # A stale interval breaks the continuous stationary hold. A
-                # later fresh sample must start a new interval.
-                self._odom_settled_since[topic] = None
-
-        odom_currently_settled = all(
-            self._odom_settled_since.get(topic) is not None
-            and topic in self._last_odom_wall
-            and now - self._last_odom_wall[topic] <= self._odom_stale
-            for topic in self._odom_topics
+        odometry_evaluation = evaluate_stop_odometry(
+            now=now,
+            stop_wall=self._stop_phase_wall,
+            odom_topics=self._odom_topics,
+            latest_velocity=self._latest_velocity,
+            last_odom_wall=self._last_odom_wall,
+            settled_since=self._odom_settled_since,
+            stale_timeout=self._odom_stale,
+            settle_timeout=self._post_goal_settle_timeout,
+            stationary_hold=self._post_goal_stationary_hold,
         )
-        settle_deadline_missed = any(
-            settled_since is None
-            or settled_since - self._stop_phase_wall
-            > self._post_goal_settle_timeout
-            for settled_since in self._odom_settled_since.values()
-        )
+        self._last_odometry_stop_evaluation = odometry_evaluation
         if (
-            elapsed >= self._post_goal_settle_timeout
-            and settle_deadline_missed
+            odometry_evaluation['stale_topics']
+            and not self._stop_failure_published
+        ):
+            for topic in odometry_evaluation['stale_topics']:
+                # A stale interval breaks the continuous stationary hold.
+                self._odom_settled_since[topic] = None
+            self._stop_failure(
+                'POST_STOP_ODOMETRY_STALE',
+                odometry_evaluation['topics'],
+                {
+                    'required_topics': self._odom_topics,
+                    'freshness_sec': self._odom_stale,
+                },
+            )
+            return
+        if (
+            odometry_evaluation['settle_timed_out']
             and not self._stop_failure_published
         ):
             self._stop_failure(
                 'ODOMETRY_SETTLE_TIMEOUT',
-                {
-                    topic: self._latest_velocity.get(topic)
-                    for topic in self._odom_topics
-                },
+                odometry_evaluation['topics'],
                 {
                     'linear': self._post_goal_linear,
                     'angular': self._post_goal_angular,
                     'settle_within_sec': self._post_goal_settle_timeout,
                 },
             )
+            return
 
-        odom_held = odom_currently_settled and all(
-            now - self._odom_settled_since[topic]
-            >= self._post_goal_stationary_hold
-            for topic in self._odom_topics
-        )
+        odom_held = odometry_evaluation['confirmed']
         if (
             self._command_stop_confirmed
             and odom_held
@@ -1023,6 +1575,8 @@ class FirstMotionWatchdog(Node):
                 reason=self._abort_reason,
                 goal_id=self._goal_id,
                 terminal_status=self._goal_terminal_status,
+                command_evidence=command_evaluation['topics'],
+                odometry_evidence=odometry_evaluation['topics'],
             )
             self._shutdown_at = now + 0.25
 
@@ -1091,6 +1645,9 @@ class FirstMotionWatchdog(Node):
 
         if not self._ready:
             readiness = self._readiness_snapshot(now)
+            initialization_expired = (
+                self._lifecycle_monitor.initialization_timed_out(now)
+            )
             prerequisites_ready = all(
                 readiness[key]
                 for key in (
@@ -1123,12 +1680,13 @@ class FirstMotionWatchdog(Node):
                     'READY: the watchdog may now monitor exactly one '
                     'NavigateToPose goal'
                 )
-            elif now - self._start_wall > self._initialization_timeout:
+            elif initialization_expired:
                 self._abort(
                     'INITIALIZATION_TIMEOUT',
                     'watchdog',
                     {**readiness, 'stationary_ready': stationary_ready},
-                    'all prerequisites plus five observed stationary seconds',
+                    'all prerequisites plus five observed stationary seconds '
+                    'before the 20-second monotonic deadline',
                 )
             return
 
@@ -1158,12 +1716,40 @@ class FirstMotionWatchdog(Node):
             )
             return
         if not readiness['lifecycle_ready']:
-            self._abort(
-                'LIFECYCLE_RESPONSE_STALE',
-                'Nav2 lifecycle services',
-                'inactive or stale',
-                self._lifecycle_stale,
+            blockers = readiness['lifecycle']['blockers']
+            inactive = next(
+                (
+                    item
+                    for item in blockers
+                    if item['status']
+                    == LifecycleReadinessStatus.INACTIVE.value
+                ),
+                None,
             )
+            if inactive is not None:
+                self._abort(
+                    'LIFECYCLE_NOT_ACTIVE',
+                    inactive['service'],
+                    inactive,
+                    {
+                        'required_status': (
+                            LifecycleReadinessStatus.ACTIVE.value
+                        ),
+                        'required_state_id': State.PRIMARY_STATE_ACTIVE,
+                    },
+                )
+            else:
+                self._abort(
+                    'LIFECYCLE_RESPONSE_STALE',
+                    'Nav2 lifecycle services',
+                    blockers,
+                    {
+                        'required_status': (
+                            LifecycleReadinessStatus.ACTIVE.value
+                        ),
+                        'freshness_sec': self._lifecycle_stale,
+                    },
+                )
             return
         if not readiness['services_ready']:
             self._abort(
@@ -1308,15 +1894,16 @@ def main(args=None):
     try:
         node = FirstMotionWatchdog()
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        if node is not None:
-            if node._abort_reason is not None:
-                exit_code = 42
-            node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
+        try:
+            if node is not None:
+                if node._abort_reason is not None:
+                    exit_code = 42
+                node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
     return exit_code
 
 

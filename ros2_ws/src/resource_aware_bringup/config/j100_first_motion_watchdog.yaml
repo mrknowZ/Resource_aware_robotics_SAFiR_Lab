@@ -67,13 +67,20 @@
       - /j100_0000/platform/cmd_vel_unstamped
       - /j100_0000/platform/cmd_vel
       - /j100_0000/platform_velocity_controller/cmd_vel_out
-    lifecycle_state_services:
-      - /j100_0000/controller_server/get_state
-      - /j100_0000/smoother_server/get_state
-      - /j100_0000/planner_server/get_state
-      - /j100_0000/behavior_server/get_state
-      - /j100_0000/bt_navigator/get_state
-      - /j100_0000/waypoint_follower/get_state
-      - /j100_0000/velocity_smoother/get_state
-      - /j100_0000/local_costmap/local_costmap/get_state
-      - /j100_0000/global_costmap/global_costmap/get_state
+    # Only this non-actuating upstream source may remain quiescent after an
+    # ordinary action terminal, and only with a recent retained zero. Every
+    # active downstream stage still requires a fresh post-terminal zero.
+    terminal_quiescent_command_topics:
+      - /j100_0000/cmd_vel_nav
+    # Relative names are resolved canonically beneath the launch namespace.
+    # lifecycle_manager_navigation is intentionally not a LifecycleNode.
+    lifecycle_nodes:
+      - controller_server
+      - smoother_server
+      - planner_server
+      - behavior_server
+      - bt_navigator
+      - waypoint_follower
+      - velocity_smoother
+      - local_costmap/local_costmap
+      - global_costmap/global_costmap

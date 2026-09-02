@@ -1,12 +1,40 @@
 # Current Status
 
-Last updated: 2026-08-28
+Last updated: 2026-09-02
 
 ## Current Phase
 
-**Phase 1: System Setup and Baselines**
+**Phase 1: Baseline Navigation**
 
-The immediate objective is a reproducible Clearpath ROS 2 and Nav2 simulation baseline with resource monitoring. Later ML, aerial-feature, HERCULES, reinforcement-learning, and real-robot phases have not started.
+P1-B run `20260831T182123Z_j100_warehouse_p1b_r01` executed exactly one live-map-selected 1.0 m NavigateToPose goal on 2026-08-31. The complete visible pre-motion gate passed, the goal was accepted and returned `SUCCEEDED` in 3.361 seconds, command velocities remained inside the approved envelope, no recovery/TF/lifecycle/corridor failure occurred, and the robot stopped. The watchdog then latched `COMMAND_STOP_TIMEOUT` because `/j100_0000/cmd_vel_nav` did not publish a *new* zero after terminal status even though its retained value and every required downstream stage were zero. Under the preregistered classification precedence, P1-B r01 is **`aborted_for_safety`**, so P1-B has not passed and P1-C is blocked. The stop-confirmation mismatch is now corrected and statically validated, but no runtime revalidation was executed; the r01 result and both gate states therefore remain unchanged. All physical-robot work remains blocked pending its later approved gates. Later ML, aerial-feature, HERCULES, and reinforcement-learning work has not started.
+
+## Mandatory Phase Validation Rule
+
+Every major phase must proceed in this order:
+
+1. simulation or offline validation;
+2. real Jackal stationary validation;
+3. controlled real Jackal short-motion test;
+4. the phase experiment;
+5. simulation-versus-real comparison;
+6. documented PASS and phase freeze; and
+7. the next phase.
+
+A phase is not complete until its real-Jackal validation passes. A simulation-only technical result is necessary evidence, not a phase-completion decision.
+
+## Phase 1 Gate Sequence
+
+| Step | Gate | Current status |
+|---|---|---|
+| P1-A | Stationary simulation preflight | **PASS — r04 proved visible stationary operation, fresh map/TF/LiDAR/costmaps, nine ACTIVE lifecycle nodes, watchdog `READY`, 60 seconds of zero commands, normal watchdog code-0 teardown, and a clear final graph.** |
+| P1-B | One controlled 1–2 m simulation Nav2 test | **NOT PASSED — r01 completed one 1.0 m goal with Nav2 `SUCCEEDED`, then watchdog `COMMAND_STOP_TIMEOUT`; classified `aborted_for_safety`. The focused static fix passes, but runtime revalidation is pending.** |
+| P1-C | Longer simulation navigation | Not started |
+| P1-D | Map save/reload and repeatability | Not started |
+| P1-E | Real Jackal stationary validation | Not started |
+| P1-F | Real Jackal controlled 1–2 m test | Not started |
+| P1-G | Several short real navigation trials (Phase 1 experiment) | Not started |
+| P1-H | Simulation-versus-real comparison | Not started |
+| Freeze | Phase 1 PASS/freeze | Not eligible |
 
 ## Known Workstation Information
 
@@ -174,21 +202,183 @@ This validation establishes lifecycle management, runtime map/scan remapping, po
 
 ## Phase 1 — First Controlled Nav2 Motion Protocol
 
-The static protocol for the **J100 short-distance autonomous navigation sanity test** was defined on 2026-08-26 and re-reviewed against the current repository configuration on 2026-08-28 in `EXPERIMENT_PROTOCOL.md`. The protocol covers one live-selected 1–2 m mostly straight goal in known free warehouse space, a 60-second monotonic-wall-clock timeout, exact logging roles and topic names, immediate-stop criteria, metrics, all 15 PASS criteria, five run classifications, and the required 21-step future execution order.
+The static protocol for the **J100 short-distance autonomous navigation sanity test** was defined on 2026-08-26 and extended on 2026-08-28 in `EXPERIMENT_PROTOCOL.md`. It covers one live-selected 1–2 m mostly straight goal in known free warehouse space, a 60-second monotonic-wall-clock timeout, exact logging roles and topic names, immediate-stop criteria, metrics, all 15 PASS criteria, five run classifications, mandatory visible Gazebo/RViz supervision, and the required 26-step future execution order.
 
-No runtime was executed during either static protocol review: Gazebo, SLAM, and Nav2 were not launched; no `NavigateToPose` goal or `cmd_vel` was sent; no experiment-log entry was added; and no GPU, physical robot, package, or storage operation occurred.
+A separate first-test implementation now exists without changing the normal `j100_nav2.yaml` or `j100_nav2.launch.py`:
 
-The safety-limit review found a blocking conflict:
-
-| Item | Static finding |
+| Item | Static result |
 |---|---|
-| Current DWB limits | 1.0 m/s maximum linear velocity, 4.0 rad/s maximum angular candidate velocity, and 10.0-unit x/yaw acceleration and deceleration magnitudes |
-| Current velocity-smoother limits | 1.0 m/s linear, 1.0 rad/s angular, and 10.0-unit x/yaw acceleration and deceleration magnitudes |
-| Statically inferred end-to-end FollowPath bounds | Approximately 1.0 m/s linear, 1.0 rad/s angular, 2.0 m/s² linear acceleration, and 4.0 rad/s² angular acceleration after the generated platform controller |
-| Review outcome | **NOT READY FOR MOTION** — the current speed bounds exceed the requested 0.15–0.30 m/s and 0.3–0.5 rad/s first-test review ranges |
-| Proposed only; not applied | 0.25 m/s linear, 0.40 rad/s angular, 0.50 m/s² linear acceleration/deceleration, 0.50 rad/s² angular acceleration/deceleration, and no reverse command |
+| Conservative profile | **PASS** — dedicated `j100_nav2_first_motion.yaml`; 0.25 m/s forward, 0.40 rad/s yaw, 0.50 m/s² linear and 0.50 rad/s² angular acceleration/deceleration, zero reverse x output from the smoother |
+| Recovery behavior | **PASS** — behavior server loads `wait` only; both exposed navigation action servers receive repository no-recovery trees, and NavigateThroughPoses remains prohibited and watchdog-canceled |
+| Watchdog design | **PASS** — standalone simulation-only node monitors two odometry streams, five command-chain stages, both navigation action statuses, advancing simulation clock, required graph endpoints, and nine Nav2 lifecycle services using steady wall time; it has no motion publisher or navigation-goal client |
+| Abort response | **PASS (STATIC)** — latch event, cancel both navigation action families, request Nav2 lifecycle pause, inspect responses/timeouts, continue monitoring, verify post-stop command and odometry settling, and exit only after both control responses and stop evidence are confirmed |
+| RViz profile | **PASS (STATIC)** — RobotModel, TF, lidar3d LaserScan, root map, local/global costmaps, and plan; no goal-submission tool or Navigation 2 panel |
+| Launch policy | **PASS (STATIC)** — dedicated simulation launch fixes `use_sim_time=true`, accepts only `j100_0000`, requires `ROS_LOCALHOST_ONLY=1`, resolves the repository no-recovery BT at launch time, and leaves the normal launch unchanged |
+| Command/controller hardening | **PASS (STATIC, subsequently runtime-validated)** — the first-motion simulator wrapper quarantines the Gazebo command bridge and marker/joy/RC sources, the Nav2 launch isolates behavior-server output, and a repository controller profile enables 0.25 m/s, 0.40 rad/s, and 0.50 acceleration limits; P1-A and P1-B later exercised the protected chain |
+| Syntax and contract checks | **PASS** — Python/AST, ROS YAML, RViz YAML, package XML, two no-recovery BT XML files, exact 16-leaf profile diff, launch-time BT rewrites, launch imports/arguments, no Project-Zero path, and no installed-system write |
+| Dependencies | **PASS** — `rosdep check --from-paths src --ignore-src` reported all system dependencies satisfied; nothing was installed |
+| Build | **PASS** — clean Humble `colcon build --symlink-install`; 1 package finished |
+| Installed-file invariance | **PASS** — recorded hashes for the inspected `/opt/ros/humble` and `/etc/clearpath` references were unchanged, and the normal repository configuration files have no diff |
 
-The checked-in YAML remains unchanged. Execution is blocked until the user explicitly decides whether a separately reviewed temporary safety profile is permitted despite the first-run no-tuning constraint. The exact live planner/action topic endpoints and the independent timeout/abort monitor must also pass pre-goal validation in a later authorized runtime task.
+At the implementation gate, no runtime was executed. The subsequent P1-A stationary preflight on 2026-08-28 loaded this profile and demonstrated Nav2 lifecycle activation, both costmaps, visible RViz, and watchdog `READY` state without a goal or intentional velocity. That runtime result is recorded below and does not authorize P1-B.
+
+## P1-A — Stationary Simulation Preflight
+
+Run `20260828T181040Z_j100_p1a-stationary-preflight_r01` completed on 2026-08-28 in isolated ROS domain 101 with `ROS_LOCALHOST_ONLY=1`. Gazebo and RViz were rendered on the visible desktop with `LIBGL_ALWAYS_SOFTWARE=1`; no GPU query, CUDA command, physical-robot interface, navigation goal, teleop input, or intentional velocity command was used.
+
+**P1-A result: FAIL.** The stationary runtime components passed, but command-source isolation did not and repeated `/map` freshness was not established.
+
+| Item | P1-A evidence |
+|---|---|
+| Gazebo | **PASS** — Fortress 6.18.0 warehouse GUI was visibly mapped; the J100 was present and remained stationary throughout watchdog monitoring |
+| RViz | **PASS** — repository Phase 1 configuration was visibly mapped with Global Status `Ok`, SLAM map, local/global costmaps, robot model, TF, and lidar scan rendered |
+| SLAM / TF | **PASS WITH MAP-FRESHNESS UNKNOWN** — `/map` was available at 599×503 and 0.05 m; lidar scan was approximately 20 Hz; `map→odom→base_link` resolved continuously. A separate 12-second rate probe received no new `/map` sample, so the protocol's freshness bound was not established. |
+| Nav2 | **PASS** — all seven managed servers plus both costmap child nodes returned lifecycle state `active`; local costmap was 83×83 at 0.06 m and approximately 1.667 Hz; global costmap was 599×503 at 0.05 m and approximately 0.5 Hz |
+| Conservative profile | **PASS** — live controller limits were 0.25 m/s and 0.40 rad/s; controller acceleration/deceleration magnitudes were 0.50; the live velocity smoother matched those bounds |
+| Watchdog | **PASS** — emitted `READY` approximately 6.24 seconds after initialization, after its required five-second stationarity window, with 0.25 m/s, 0.40 rad/s, and 60 s configured limits; no abort event occurred before it was stopped first |
+| Stationarity | **PASS** — throughout watchdog monitoring, sampled odometry and command values stayed below its pre-goal thresholds. Raw start/end displacement was approximately `3.1e-15` m and yaw change approximately `9.0e-16` rad; filtered displacement was approximately `4.96e-7` m and yaw change approximately `8.9e-16` rad; sampled controller output was exactly zero. |
+| Motion interfaces | **PASS** — no nonempty or active navigation-goal UUID was observed, no intentional `cmd_vel` or teleop input was used, and no physical robot command was sent |
+| Shutdown | **PASS WITH DIAGNOSTIC** — watchdog, RViz, Nav2, SLAM, and Gazebo stopped in the required order; the isolated graph was empty. Nav2 and RViz exited cleanly; the watchdog child reported the expected SIGINT/`KeyboardInterrupt` diagnostic during Ctrl-C teardown. |
+
+The live command chain was:
+
+```text
+/j100_0000/controller_server
+  -> /j100_0000/cmd_vel_nav
+  -> /j100_0000/velocity_smoother
+  -> /j100_0000/cmd_vel
+  -> /j100_0000/twist_mux (external priority 1)
+  -> /j100_0000/platform/cmd_vel_unstamped
+  -> /j100_0000/platform_velocity_controller
+  -> simulated J100 wheels
+
+/j100_0000/platform_velocity_controller
+  -> /j100_0000/platform_velocity_controller/cmd_vel_out
+     (controller output-command telemetry from the `publish_limited_velocity`
+      interface; no controller limits were enforced; not an actuator hop)
+```
+
+Live endpoint inventory:
+
+| Topic | Publishers | Subscribers / role |
+|---|---|---|
+| `/j100_0000/cmd_vel_nav` | 1: `controller_server` | 2: `velocity_smoother`, watchdog |
+| `/j100_0000/cmd_vel` | 3: `velocity_smoother`, wait-only `behavior_server`, `cmd_vel_bridge` | 2: `twist_mux`, watchdog |
+| `/j100_0000/platform/cmd_vel_unstamped` | 1: `twist_mux` | 2: platform controller, watchdog |
+| `/j100_0000/platform_velocity_controller/cmd_vel_out` | 1: platform controller | 1: watchdog; telemetry |
+| `/j100_0000/platform/cmd_vel` | 0 | 2: `cmd_vel_bridge`, watchdog |
+| `/j100_0000/twist_marker_server/cmd_vel` | 1: `twist_server_node` (`Twist`) | 1: `twist_mux`; priority 8 |
+| `/j100_0000/joy_teleop/cmd_vel` | 1: `teleop_twist_joy_node` (`TwistStamped`); no joystick messages because `/dev/input/ps4` was unavailable | 1: `twist_mux` (`Twist`); types were incompatible in this run; priority 10 |
+| `/j100_0000/rc_teleop/cmd_vel` | 0 | 1: `twist_mux`; priority 12 |
+
+The safety gate failed for these live competing or bypass paths:
+
+- `/j100_0000/cmd_vel` had three publishers: the velocity smoother, the wait-only behavior server, and `cmd_vel_bridge`. The bridge republishes Gazebo Transport `/j100_0000/cmd_vel`, which is owned by the visible Gazebo Teleop panel and is independent of Nav2's conservative smoother.
+- The Gazebo Teleop panel exposed forward 1.00 m/s and yaw 0.50 rad/s maxima, above the first-test Nav2 limits. It emitted no message during the passive observation, but remained an immediately available command source.
+- `/j100_0000/twist_marker_server/cmd_vel` had a compatible publisher and enters `twist_mux` at priority 8, above the Nav2/external input's priority 1. The configured joy and RC mux inputs have priorities 10 and 12; RC had no publisher, while the live joy publisher used `TwistStamped` against the mux's `Twist` subscription.
+- `/j100_0000/platform/cmd_vel` had no publisher, but `cmd_vel_bridge` subscribed to it and targeted Gazebo model command topic `/model/j100_0000/robot/cmd_vel` outside the mux and ROS platform-controller path. Its actuation effect on this `ign_ros2_control` model was not exercised, so it is recorded as a dormant bypass candidate rather than proven model motion.
+- The platform controller's `has_velocity_limits` and `has_acceleration_limits` flags were false. Its stored 2.0 m/s and 4.0 rad/s maxima were therefore not enforcing the conservative Nav2 envelope.
+
+The watchdog observes the downstream effects of these paths, but detection and cancellation occur after a command can be delivered; it is not a preventive command-source interlock. P1-B is not ready.
+
+After this failed run, a repository-owned static revision added preventive command isolation and controller-side limit enforcement for the first-motion simulator profile. At that point the revision had build/static evidence only and did not change the historical P1-A result. The required no-motion runtime rerun is recorded below.
+
+Nonblocking diagnostics retained for regression comparison were the missing `/dev/input/ps4` joystick, the known SLAM 0.0 m configured versus 0.9 m supported minimum-range warning, four SLAM scan-queue drops, one RViz old-transform scan drop, one local-costmap and two global-costmap old-transform scan drops, the watchdog Ctrl-C `KeyboardInterrupt`, and Gazebo's expected child exit `-2` during controlled SIGINT shutdown. None coincided with motion, lifecycle regression, lost costmap publication, or an uncleared task graph.
+
+## P1-A Rerun — Final Stationary Preflight
+
+Run `20260831T030341Z_j100_p1a-stationary-preflight_r02` used clean ROS 2 Humble plus the repository overlay in localhost-only domain 102. No goal, intentional velocity, teleop input, physical-robot command, GPU query, CUDA command, package change, or storage change occurred.
+
+**P1-A result: FAIL.** The first-motion runtime and stationarity evidence passed, including the previously blocking command graph and `/map` freshness checks. The gate remains failed only because the watchdog child raised `ValueError: list.remove(x): x not in list` and reported exit code 1 during requested Ctrl-C cleanup.
+
+| Item | Rerun evidence |
+|---|---|
+| Gazebo / RViz | **PASS** — both GUIs were captured side by side; the J100 was visible in the warehouse and RViz Global Status was `Ok` with RobotModel, TF, lidar3d scan, map, both costmaps, and enabled plan display |
+| SLAM / map / TF | **PASS** — two independent reliable transient-local probes each received a retained map plus a strictly newer map from the sole `slam_toolbox` publisher; final refresh gap 0.804 s and map age 0.171 s; repeated `map→odom→base_link` transforms resolved |
+| Nav2 / costmaps / LiDAR | **PASS** — all nine required lifecycle nodes were `active`; scan approximately 20.0 Hz; local costmap 83×83 at 0.06 m and 1.667 Hz; global costmap 599×503 at 0.05 m and approximately 0.667 Hz |
+| Runtime limits | **PASS** — DWB and velocity smoother loaded 0.25 m/s, 0.40 rad/s, and ±0.50 acceleration/deceleration; platform-controller velocity and acceleration enforcement flags were true with the same envelope |
+| Recovery restrictions | **PASS** — `behavior_plugins=['wait']`; spin, backup, drive-on-heading, and assisted-teleop actions were absent; both BT parameters resolved to repository no-recovery trees; behavior output had no subscriber |
+| Command isolation | **PASS** — `/cmd_vel` had only `velocity_smoother`; isolated Gazebo, marker, joy, behavior, and direct-model endpoints had no actuator connection; `/platform/cmd_vel` had no publisher |
+| Interfaces | **PASS** — NavigateToPose, ComputePathToPose, and FollowPath each had one server and were not invoked |
+| Watchdog monitoring | **PASS** — reached `READY`, retained only the `READY` event, detected all nine lifecycle states, and produced no false abort during the 60-second sample |
+| Stationarity | **PASS** — 2,778 downstream limited-command samples were exactly zero; raw displacement `1.36e-16` m; filtered displacement `1.28e-6` m; no nonempty goal status was observed |
+| Shutdown | **FAIL** — requested order was preserved and the final isolated graph was empty, but the watchdog child exited 1 from duplicate subscription-list cleanup; RViz, Nav2, SLAM, and the simulator launcher otherwise stopped successfully |
+
+The rerun is `valid_with_deviations`: its stationary safety evidence is complete and interpretable, but a clean-shutdown gate cannot pass while the watchdog reports an unhandled teardown exception. P1-B remains blocked; this task did not repair the defect or execute motion.
+
+### Post-r02 Watchdog Cleanup Remediation — Static Only
+
+On 2026-08-31, the watchdog cleanup defect was corrected without changing its monitoring thresholds, timeout, lifecycle checks, publishers, service actions, or robot-control behavior. The root cause was application code overwriting rclpy's private `_subscriptions` ownership list and then manually appending each result of `create_subscription()`, even though rclpy had already registered it. That discarded the pre-existing simulated-time subscription from node ownership and duplicated each watchdog subscription for teardown.
+
+The watchdog now leaves subscription ownership exclusively with rclpy, guards `destroy_node()` so repeated cleanup calls destroy the node only once, treats both `KeyboardInterrupt` and `ExternalShutdownException` as normal shutdown paths, and uses idempotent context shutdown. The updated source SHA-256 is `f4de4c38b9b1fbeee07216102b371c7a4101ae9e4089c5abbc4a82cdc5bc9e57`.
+
+Static validation passed in a clean ROS 2 Humble environment: Python compilation, `ament_flake8`, six focused cleanup tests, `colcon build --symlink-install --packages-select resource_aware_bringup`, and package-integrated `colcon test` all succeeded. The tests cover unique rclpy ownership and normal cleanup, cleanup called twice, `KeyboardInterrupt`, context-driven external shutdown, node cleanup after context shutdown, and node destruction after one subscription was already removed. An AST safety check still found exactly one `std_msgs/msg/String` event publisher, no navigation action client, no private subscription-registry write, and no velocity publisher.
+
+No Gazebo, RViz, Nav2, SLAM, navigation goal, velocity publication, teleop, or physical-robot interaction occurred. This is not runtime shutdown evidence: the r02 record and classification remain unchanged, P1-A remains **FAIL**, and P1-B remains blocked until a stationary rerun proves a clean watchdog exit under the full launch stack.
+
+### P1-A Watchdog Shutdown Revalidation — r03
+
+Run `20260831T051823Z_j100_p1a-watchdog-shutdown_r03` used a clean Humble shell plus only the repository overlay in localhost-only domain 103. The valid stack used the warehouse simulator, software-rendered visible Gazebo/RViz, the verified SLAM pipeline, the first-motion Nav2 profile, and the corrected watchdog. No `NavigateToPose`, teleop, intentional `cmd_vel`, physical-robot interaction, GPU/CUDA command, package change, or storage change occurred.
+
+**P1-A result: FAIL (`infrastructure_failure`).** Independent pre-watchdog probes found all nine required Nav2 lifecycle nodes active. The watchdog nevertheless kept `lifecycle_ready=false`, never emitted `READY`, and triggered its 20-second initialization timeout. Its configured abort path issued cancel-all requests and a lifecycle pause; no goal existed and no command velocity became nonzero.
+
+| Item | r03 evidence |
+|---|---|
+| Gazebo / RViz | **PASS** — both windows were visible side by side; the warehouse J100 and required RobotModel, TF, lidar3d scan, map, local/global costmaps, and enabled plan display were visible |
+| Robot stationary | **PASS** — no visual movement; repeated `map→base_link` samples remained identity and the sampled platform-controller limited output was exactly zero |
+| SLAM / map / TF / LiDAR | **PASS** — the QoS-correct map probe received retained plus newer maps from the sole `slam_toolbox` publisher; TF resolved repeatedly; lidar ran at approximately 20.0 Hz |
+| Nav2 / costmaps | **PASS before watchdog abort** — all nine required lifecycle nodes returned `active [3]`; local costmap ran at approximately 1.667 Hz and global costmap at approximately 0.667 Hz |
+| Runtime limits / recovery | **PASS** — DWB, velocity smoother, and platform controller reported 0.25 m/s linear, 0.40 rad/s angular, and ±0.50 m/s² or rad/s²; controller enforcement flags were true and `behavior_plugins=['wait']` |
+| Command chain | **PASS** — the sole intended graph was controller server → velocity smoother → twist mux → platform controller; no `/platform/cmd_vel` publisher existed |
+| Watchdog runtime | **FAIL** — no `READY`; `INITIALIZATION_TIMEOUT` measured clock, odometry, services, and publishers ready but lifecycle readiness false, then invoked the safety-stop path |
+| Watchdog shutdown | **FAIL** — the child exited its abort code 42 and the Ctrl-C launch pipeline returned 130, not normal code 0; no `ValueError`, `list.remove`, duplicate-subscription cleanup error, traceback, or `ExternalShutdownException` appeared |
+| Final cleanup | **PASS for process/graph removal** — RViz, Nav2, SLAM, and simulator roots exited; no recorded task PID or GUI remained; domain 103 had no nodes and only `/parameter_events` and `/rosout` after the final CLI probe |
+
+The required stop order was preserved after the false trigger. RViz, Nav2, and SLAM stopped normally; Gazebo's child retained the expected SIGINT `-2` status while its launch wrapper returned 0. Overall clean shutdown remains failed because the watchdog child did not exit normally. P1-B was not executed and remains blocked.
+
+### Post-r03 Watchdog Lifecycle-Readiness Remediation — Static Only
+
+The r03 namespace and expected-node configuration were correct. The watchdog queried exactly the nine lifecycle-managed nodes under `/j100_0000`: controller server, smoother server, planner server, behavior server, BT navigator, waypoint follower, velocity smoother, and both nested costmap nodes. `lifecycle_manager_navigation` was correctly excluded from `GetState` monitoring because it is a normal node and remains only the `manage_nodes` safety-stop service. `smoother_server` and `velocity_smoother` were correctly treated as distinct nodes.
+
+The exact runtime failure was lost service-response delivery, followed by an application-level retry defect. Nav2 logs recorded response-delivery timeouts for `controller_server`, `local_costmap/local_costmap`, `planner_server`, and `global_costmap/global_costmap`. The watchdog stored each corresponding future and skipped it forever while it remained pending; it had no per-request deadline, detach, cancellation, or retry. Consequently those entries never acquired a fresh ACTIVE response and the aggregate Boolean stayed false until the existing 20-second monotonic initialization deadline.
+
+The watchdog now uses a deterministic per-node helper with explicit `UNKNOWN`, `DISCOVERING`, `INACTIVE`, `ACTIVE`, and `ERROR` states. It derives canonical `/j100_0000/<relative-node>/get_state` services from the launch namespace, validates the exact nine-node set, permits temporary discovery/pending states only within the unchanged fail-safe deadline, expires a lost request after the existing two-second lifecycle freshness interval, detaches and cancels it explicitly, and retries at the existing bounded poll cadence. Responses are consumed by the polling state machine instead of executor-scheduled done callbacks, eliminating stale-callback ownership races. Status-transition logs and timeout/abort evidence now name every blocking node, service, status, response age, and error.
+
+Safety semantics remain fail-safe: all nine nodes must provide a fresh `GetState` response with state ID 3 (`ACTIVE`); a valid non-ACTIVE response blocks readiness and still causes an immediate post-READY abort; an unavailable, failed, malformed, or perpetually delayed service cannot produce `READY`; the initialization deadline remains 20.0 seconds on monotonic wall time; lifecycle freshness remains 2.0 seconds; stationary qualification remains 5.0 seconds; motion thresholds and the 60.0-second goal timeout are unchanged. The helper does not query the lifecycle manager as a managed node and does not publish velocity or send a navigation goal.
+
+Static validation passed in a clean ROS 2 Humble environment: Python compilation, YAML/launch parsing, package-wide `ament_flake8`, 15 deterministic lifecycle tests, all six existing cleanup tests, `colcon build --symlink-install --packages-select resource_aware_bringup`, and package-integrated `colcon test`/`colcon test-result` completed with zero errors or failures. Tests cover all ACTIVE, one INACTIVE, UNKNOWN, temporary discovery, delayed service appearance, canonical namespace and nested costmap resolution, manager exclusion, exact node-set validation, monotonic timeout boundary, the r03 lost-response expiry/detach/cancel/retry path, malformed and failed responses, retry recovery, stale ACTIVE state, exact blocker reporting, and cleanup regression behavior.
+
+No Gazebo, RViz, SLAM, Nav2 runtime, navigation goal, velocity publication, teleop, or physical-robot interaction occurred. This correction is static evidence only: r03 remains `infrastructure_failure`, P1-A remains **FAIL**, and P1-B remains blocked until a stationary rerun demonstrates watchdog `READY` followed by a normal code-0 shutdown.
+
+### P1-A Stationary Preflight — r04 PASS
+
+Run `20260831T150113Z_j100_p1a-stationary-preflight_r04` used a clean `env -i` ROS 2 Humble shell plus only the repository overlay in localhost-only domain 104. Gazebo Fortress and RViz were visible together with the warehouse J100 in view. The required RobotModel, TF, lidar3d LaserScan, map, both costmaps, and enabled plan display rendered with RViz Global Status `Ok`. No navigation action, teleop input, intentional `cmd_vel`, physical-robot endpoint, GPU/CUDA command, package operation, or storage operation was used.
+
+**P1-A result: PASS (`valid`).** The QoS-correct map probe passed both before and after watchdog observation, current `map→base_link` TF resolved, and a six-second passive sample received 121 scans, 11 local-costmap grids, and four global-costmap grids. Independent `GetState` queries returned state ID 3 (`active`) for controller server, smoother server, planner server, behavior server, BT navigator, waypoint follower, velocity smoother, local costmap, and global costmap both before watchdog launch and at the final live check.
+
+The watchdog initially reported explicit `DISCOVERING`/pending diagnostics while lifecycle clients discovered their services. It recovered without a stuck future, logged `Lifecycle readiness: all nine required nodes ACTIVE`, and then logged `READY: the watchdog may now monitor exactly one NavigateToPose goal`. The retained event was exactly `READY` with the unchanged 0.25 m/s linear limit, 0.40 rad/s angular limit, five-second stationary qualification, and 60-second goal timeout. No `INITIALIZATION_TIMEOUT`, abort, lifecycle-stale condition, false trigger, or response lockup occurred.
+
+The uninterrupted 60.002-second passive sample observed a 59.997-second advancing simulation clock, zero messages on idle upstream command stages, and 2,811 downstream platform-controller messages whose linear and angular values were all exactly zero. Raw odometry displacement was `1.46e-16 m`; filtered odometry displacement was `1.52e-6 m`, consistent with estimator numerical noise. No NavigateToPose goal status appeared, and the watchdog event history was exactly `[READY]`. The runtime parameter audit confirmed DWB limits of 0.25 m/s and 0.40 rad/s with ±0.50 linear/angular acceleration, matching velocity-smoother arrays and enabled platform-controller velocity/acceleration enforcement. The behavior server exposed only `wait`; no Spin, BackUp, DriveOnHeading, or AssistedTeleop action was present.
+
+Shutdown followed the requested stages: watchdog, Nav2, SLAM, then RViz/Gazebo. The watchdog child logged `process has finished cleanly`, the launch session returned 0, and there was no `ValueError`, duplicate cleanup, `ExternalShutdownException`, traceback, or abort code. Nav2, SLAM, RViz, and the simulator launch returned 0; the Gazebo child retained its expected controlled-SIGINT `-2` status. All recorded roots stopped, the Gazebo/RViz windows closed, and domain 104 contained no nodes. P1-B was not executed and no motion capability was invoked.
+
+## P1-B — First Controlled Simulation Motion
+
+Run `20260831T182123Z_j100_warehouse_p1b_r01` used clean ROS 2 Humble plus the repository overlay in localhost-only domain 105. Gazebo and RViz were visible throughout the gate and motion. The live-map selector chose the shortest qualifying candidate: 1.0 m forward with effectively zero yaw change, an exactly free swept map footprint, clear live local/global costmap footprints, and at least 0.8 m mapped-obstacle clearance. Selection preceded acceptance by 262.260 simulation seconds, but the map remained byte-identical and the send gate revalidated current map/costmaps/TF/pose. An initial supervisor invocation failed closed on transient-local map discovery and sent no goal; the atomic guard then permitted exactly one accepted NavigateToPose UUID.
+
+**P1-B result: NOT PASSED (`aborted_for_safety`).** Nav2 returned `SUCCEEDED` after 3.361 seconds. The filtered-odometry path was 0.735565 m; final position error was 0.258405 m and yaw error was 0.067187 rad. Maximum command was 0.250000 m/s linear and 0.147368 rad/s angular. The final platform-controller finite-difference acceleration maxima were 0.500000 m/s² and 0.500000 rad/s². Three replans, zero recoveries, zero TF failures, zero lifecycle failures before the safety pause, zero unexpected-motion events, and zero net SLAM known-cell growth were recorded.
+
+Approximately 1.023 seconds after Nav2 terminal success, the watchdog latched `COMMAND_STOP_TIMEOUT`. `/j100_0000/cmd_vel_nav` retained a zero but produced no new post-terminal zero within the one-second deadline; `/cmd_vel`, `/platform/cmd_vel_unstamped`, and platform-controller output all produced fresh zeros. The watchdog confirmed both cancel responses and lifecycle pause but did not emit `ABORT_STOP_CONFIRMED` or exit automatically. A separate three-second observation found all 97 command messages zero, filtered displacement `9.47e-7 m`, and no continued motion; the watchdog was then stopped manually and returned its designed abort code 42.
+
+The 654,372-message ROS bag, manifest, config hashes, command chronology, validation report, versioned analysis, and derived metrics are stored under the run-scoped `rosbags/`, `experiments/`, and `results/` paths. Exact full launch commands, copied pre-run configuration snapshots, selection TF timestamp, individual costmap timestamps, and executed-trajectory minimum clearance remain explicitly unavailable. Nav2, SLAM, and RViz exited normally, all task processes stopped, and the final domain-105 graph was empty. The Gazebo server/controllers stopped, but its GUI emitted a teardown segmentation fault, so clean shutdown is recorded as FAIL. The actual command architecture matched the Mermaid baseline; no visualization document changed. No second goal, manual velocity, teleop input, physical-robot interaction, GPU/CUDA action, package operation, or storage-device operation occurred.
+
+### Post-r01 Watchdog Stop-Confirmation Revision — Static Only
+
+The r01 bag shows the final upstream `/j100_0000/cmd_vel_nav` zero 0.039 seconds before the terminal status. The controller then legitimately became quiescent, while the downstream smoothed, muxed, and final controller stages emitted explicit post-terminal zeros and both odometry streams independently showed a stop. The original watchdog reset all command-zero evidence at the terminal callback and therefore made a new upstream publication mandatory, causing the false `COMMAND_STOP_TIMEOUT`.
+
+The repository watchdog now permits retained-zero quiescence only for `/j100_0000/cmd_vel_nav`, only after an ordinary action terminal, only when that zero was observed during the goal and within the existing 1.0-second interval before terminal, only while its publisher remains present, and only if no later nonzero command is observed. All active downstream command stages still require explicit post-terminal zero evidence within 1.0 second. The alternate `/j100_0000/platform/cmd_vel` path is inactive only with no publisher and no retained nonzero evidence. Raw and filtered odometry must both remain fresh, settle inside the unchanged 0.02 m/s and 0.05 rad/s envelope within 2.0 seconds, and hold it for two continuous seconds. Nonzero commands, stale evidence, missed deadlines, and motion that fails to settle remain fail-safe aborts; abort exit status remains 42, while a formally confirmed ordinary stop schedules normal exit.
+
+Static-only validation passed Python compilation, lint, 59 focused/package unit tests, and clean-Humble build/test. The watchdog still has only its `std_msgs/msg/String` event publisher and has no velocity publisher or navigation action client. No simulator, ROS runtime graph, goal, command, or robot motion was used. This does not reclassify r01 or pass P1-B.
 
 ## Phase 1 Progress
 
@@ -207,11 +397,26 @@ The checked-in YAML remains unchanged. Execution is blocked until the user expli
 - [x] Resolve the packaged J100 Nav2 lidar/map interface mismatch with a statically validated repository-owned package.
 - [x] Validate repository-owned J100 Nav2 lifecycle, map/scan, costmap, TF, and action interfaces without motion.
 - [x] Define and statically review the first controlled-motion Nav2 simulation protocol.
-- [ ] Verify Nav2 autonomous navigation in simulation.
+- [x] Create and statically validate the separate conservative Nav2 profile, no-recovery tree, safety watchdog, and mandatory RViz configuration.
+- [x] Execute P1-A visible stationary simulation preflight; runtime health and monitored stationarity passed, but the safety gate failed because competing/bypass command paths remain and map freshness was not established.
+- [x] Add and statically validate repository-owned first-motion command-source isolation and controller-side conservative limits.
+- [x] Rerun P1-A with QoS-correct map freshness, isolated command sources, effective controller limits, visible GUIs, and a 60-second stationary sample; all runtime gates passed except watchdog teardown.
+- [x] Correct and statically validate the watchdog subscription cleanup.
+- [x] Repeat P1-A after the cleanup fix; r03 stopped without motion after a watchdog lifecycle-readiness initialization timeout and child exit 42.
+- [x] Diagnose and statically validate the r03 watchdog lifecycle-readiness failure with bounded lost-request retry and exact per-node status reporting.
+- [x] Repeat only stationary P1-A; r04 proved watchdog `READY`, a healthy 60-second stationary interval, and normal code-0 shutdown.
+- [x] Execute and record P1-B r01 with exactly one controlled 1.0 m simulation goal; classified `aborted_for_safety`, so the P1-B gate remains unpassed.
+- [x] Diagnose, correct, and statically validate the r01 watchdog post-terminal stop-confirmation mismatch without motion.
+- [ ] Runtime-revalidate the corrected stop-confirmation semantics in a separately authorized P1-B rerun.
+- [ ] Execute P1-C longer simulation navigation.
+- [ ] Execute P1-D map save/reload and repeatability validation.
+- [ ] Execute P1-E through P1-G approved real-Jackal stationary and short-motion validations.
+- [ ] Complete P1-H simulation-versus-real comparison and explicitly PASS/freeze Phase 1.
+- [x] Verify one short Nav2 autonomous goal in simulation; action result `SUCCEEDED`, while the enclosing P1-B safety gate remains unpassed.
 - [ ] Implement and validate the Phase 1 resource monitor.
 - [x] Record the reproducible simulator smoke test.
 - [x] Record the reproducible no-motion Nav2 runtime compatibility experiment.
-- [ ] Record a reproducible controlled-motion Nav2 baseline experiment.
+- [x] Record the reproducible controlled-motion P1-B r01 experiment, including its safety abort and raw bag.
 
 ## Known Risks and Open Items
 
@@ -223,18 +428,25 @@ The checked-in YAML remains unchanged. Execution is blocked until the user expli
 - FAT32 limits individual files to approximately 4 GB, requiring future ROS bag splitting, camera segmentation, point-cloud chunking, and bounded generated/model artifacts.
 - The secondary disk contains unrelated data that must remain untouched.
 - GPU runtime status is outside the current authorized scope.
-- The workspace now contains and successfully builds `resource_aware_bringup`; no package-level automated test suite exists yet.
+- The workspace now contains and successfully builds `resource_aware_bringup`; 15 lifecycle-readiness, six cleanup, and 38 stop-confirmation tests pass, but broader package-level coverage remains absent.
 - Neither the stock SLAM Toolbox launch nor the packaged Clearpath J100 SLAM demo matches this lidar3d-only namespaced configuration without runtime interface overrides; no project-owned SLAM configuration exists yet.
 - The no-motion SLAM map validates connectivity only. Mapping performance, localization accuracy, loop closure, and motion behavior remain unknown.
-- The installed `clearpath_nav2_demos` 1.0.0 J100 profile remains incompatible unchanged. The repository-owned package has demonstrated its lidar/map remaps and Nav2 interfaces at no-motion runtime, but planning and controller behavior under a goal remain untested.
+- The installed `clearpath_nav2_demos` 1.0.0 J100 profile remains incompatible unchanged. The repository-owned package planned and controlled one short goal successfully, but P1-B remains unpassed and broader planning/controller repeatability is untested.
 - The no-motion Nav2 launch stayed active for approximately 301 seconds after lifecycle activation, exceeding the requested 90-second normal maximum because tool-wrapper/session-handoff latency and diagnostic-probe retries delayed evidence collection and shutdown. Functional evidence remains valid, but the timing overrun is a recorded procedural deviation.
 - `j100_nav2.launch.py` is deliberately J100-specific and accepts an explicit namespace instead of deriving a platform and namespace from `/etc/clearpath`; using it for a different model or namespace without review is unsupported.
 - The compatibility launch defaults `use_sim_time` to `true` for Phase 1 simulation. A later non-simulation use would need an explicit `use_sim_time:=false` and a separate safety review.
-- The current 1.0 m/s linear and effective 1.0 rad/s angular FollowPath caps are too aggressive for the first controlled-motion review range. No motion run is authorized until the no-tuning/safety-profile conflict is explicitly resolved.
-- The default Nav2 behavior tree includes backup and spin recoveries; the first-motion protocol treats their activation as an abort condition, but the monitoring/abort mechanism has not yet been implemented or tested.
-- `/j100_0000/plan` and hidden NavigateToPose feedback/status names are statically resolved installed interfaces but were not exercised in the stationary run. Their exact live names and types remain a mandatory pre-goal logging gate.
+- The normal Nav2 profile retains its 1.0 m/s linear and effective 1.0 rad/s angular FollowPath caps and must not be selected for controlled Phase 1 motion. P1-B r01 exercised the dedicated profile and stayed within its 0.25 m/s, 0.40 rad/s, and downstream 0.50 acceleration/deceleration envelope.
+- P1-B exercised nominal no-recovery goal execution: Nav2 succeeded with zero recoveries. This is a single short simulation result, not repeatability or a P1-B pass.
+- In r02 the watchdog failed duplicate-subscription teardown; in r03 lost `GetState` futures prevented readiness; r04 closed both stationary defects. P1-B r01 exposed a motion-time stop-verification mismatch when controller-server `/cmd_vel_nav` ceased after its final zero. The mismatch is resolved statically with an exact upstream-only quiescence policy while downstream command and dual-odometry evidence remain mandatory; motion-time proof is still pending.
+- A ROS-only watchdog cannot guarantee a stop after total DDS, simulator, or lifecycle-manager failure. Visible human supervision and immediate task-owned process shutdown remain mandatory fallbacks.
+- The core watchdog does not implement the protocol's TF/map/scan/costmap freshness, corridor/clearance, direction-reversal-count, or progress-rate rules. Separately prevalidated passive probes and visual supervision remain mandatory; their absence blocks a motion goal.
+- The first P1-A run confirmed unsafe command paths and disabled platform-controller enforcement. The repository wrapper then isolated those paths and enforced the limits in r02; P1-B r01 exercised that protected path during one short goal. Broader routes and repeatability remain untested.
+- The r02 duplicate-subscription cleanup exception and r03 lifecycle-readiness timeout did not recur in r04. P1-B exercised the watchdog's `ABORT` → two confirmed cancels → confirmed lifecycle pause → `STOP_REQUESTS_CONFIRMED` path during motion, but the upstream publication mismatch prevented `ABORT_STOP_CONFIRMED` and automatic exit.
+- The Phase 1 RViz profile rendered the robot, live map, TF, lidar, both costmaps, and global plan during the one-goal motion. Visual evidence remains limited to this single simulation route.
+- `/j100_0000/plan` and hidden NavigateToPose feedback/status interfaces were exercised and recorded live: four plans, 336 feedback messages, and terminal status 4. The bag used the actual isolated/disabled first-motion command endpoint names after repository remapping.
+- P1-B r01 clean shutdown failed conservatively: the watchdog required manual SIGINT after its designed abort code 42, and the Gazebo GUI emitted a teardown segmentation fault despite clean server/controller stop and a clear final task graph.
 - Minimum obstacle clearance is not published directly and may require offline scan/TF/footprint derivation. The simulated LaserScan has a 0.9 m minimum supported range, so close-clearance derivation needs separate validation and must be reported as unavailable if it cannot be made reliable.
 
 ## Next Action
 
-Obtain explicit approval to create and statically validate a separate repository-owned conservative first-test safety profile; do not launch the experiment.
+Separately authorize and repeat only P1-B with the corrected watchdog to validate formal post-terminal stop confirmation and normal watchdog shutdown at runtime.

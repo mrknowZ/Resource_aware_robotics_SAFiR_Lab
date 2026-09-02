@@ -174,7 +174,7 @@ This section describes what an authorized operator should validate; it does not 
 
 ### Status, Objective, and Boundaries
 
-Protocol status: `static_reviewed_execution_not_authorized`
+Protocol status: `static_profile_validated_execution_not_authorized`
 
 Static review date: 2026-08-28
 
@@ -220,18 +220,50 @@ Static inspection of `ros2_ws/src/resource_aware_bringup/config/j100_nav2.yaml` 
 
 For the normal `FollowPath` command chain, the statically inferred end-to-end velocity ceilings are therefore 1.0 m/s linear and 1.0 rad/s angular; the final platform layer bounds acceleration to approximately 2.0 m/s² linear and 4.0 rad/s² angular. These are configuration-derived upper bounds, not measured motion results. The default behavior tree can also request backup or spin recovery motion, and behavior commands do not pass through the Nav2 velocity smoother.
 
-The current limits exceed the reviewed first-test ranges of 0.15–0.30 m/s linear and 0.3–0.5 rad/s angular. They are considered too aggressive for this first bounded sanity test. No YAML is changed by this task, and execution remains blocked until the user resolves the conflict between the fixed, no-tuning requirement and a conservative safety profile.
+The normal limits exceed the reviewed first-test ranges of 0.15–0.30 m/s linear and 0.3–0.5 rad/s angular. The normal `config/j100_nav2.yaml` and normal `launch/j100_nav2.launch.py` therefore remain unchanged and are not authorized for the first motion run. The separate simulation-only profile is `config/j100_nav2_first_motion.yaml`, selected only by `launch/j100_nav2_first_motion.launch.py`.
 
-The proposed temporary safety profile is a review proposal only:
+The exact parameter differences from the normal profile are:
 
-- maximum forward velocity: 0.25 m/s;
-- maximum angular velocity: 0.40 rad/s;
-- linear acceleration/deceleration magnitude: 0.50 m/s²;
-- angular acceleration/deceleration magnitude: 0.50 rad/s²;
-- no commanded reverse translation during this first test;
-- independent hard-abort envelope: 0.30 m/s linear and 0.50 rad/s angular.
+| Parameter | Normal profile | First-motion profile |
+|---|---:|---:|
+| `bt_navigator.ros__parameters.default_nav_to_pose_bt_xml` | Nav2 default recovery tree | Repository `j100_first_motion_no_recovery.xml`, injected by the dedicated launch |
+| `bt_navigator.ros__parameters.default_nav_through_poses_bt_xml` | Nav2 default recovery tree | Repository `j100_first_motion_through_poses_no_recovery.xml`, injected by the dedicated launch |
+| `controller_server.ros__parameters.FollowPath.max_vel_x` | `1.0` | `0.25` m/s |
+| `controller_server.ros__parameters.FollowPath.max_vel_theta` | `4.0` | `0.40` rad/s |
+| `controller_server.ros__parameters.FollowPath.max_speed_xy` | `1.0` | `0.25` m/s |
+| `controller_server.ros__parameters.FollowPath.acc_lim_x` | `10.0` | `0.50` m/s² |
+| `controller_server.ros__parameters.FollowPath.acc_lim_theta` | `10.0` | `0.50` rad/s² |
+| `controller_server.ros__parameters.FollowPath.decel_lim_x` | `-10.0` | `-0.50` m/s² |
+| `controller_server.ros__parameters.FollowPath.decel_lim_theta` | `-10.0` | `-0.50` rad/s² |
+| `controller_server.ros__parameters.FollowPath.trans_stopped_velocity` | `0.25` | `0.05` m/s |
+| `behavior_server.ros__parameters.behavior_plugins` | spin, backup, drive-on-heading, assisted-teleop, wait | wait only |
+| `behavior_server.ros__parameters.max_rotational_vel` | `1.0` | `0.40` rad/s, defense in depth while spin remains disabled |
+| `velocity_smoother.ros__parameters.max_velocity` | `[1.0, 0.0, 1.0]` | `[0.25, 0.0, 0.40]` |
+| `velocity_smoother.ros__parameters.min_velocity` | `[-1.0, 0.0, -1.0]` | `[0.0, 0.0, -0.40]` |
+| `velocity_smoother.ros__parameters.max_accel` | `[10.0, 0.0, 10.0]` | `[0.50, 0.0, 0.50]` |
+| `velocity_smoother.ros__parameters.max_decel` | `[-10.0, 0.0, -10.0]` | `[-0.50, 0.0, -0.50]` |
 
-If separately approved, that profile must be applied consistently to DWB, the velocity smoother, and applicable behavior limits, then pass static review before runtime. The run must not rely on an easy goal alone to keep speed low. A first recovery request for backup or substantial spin is an abort condition.
+`min_vel_x` was already `0.0` and remains unchanged. Setting the smoother's minimum x velocity to `0.0` prevents FollowPath reverse output in this profile. Lowering `trans_stopped_velocity` to `0.05` keeps DWB's rotate-to-goal transition below the new `0.25` m/s full-speed cap instead of treating full test speed as stopped.
+
+The velocity smoother runs at 20 Hz in open-loop mode. With 0.50 m/s² linear and 0.50 rad/s² angular limits, x may change by at most approximately 0.025 m/s and yaw by 0.025 rad/s per smoothing tick on the normal FollowPath command chain. During the first P1-A run, the generated platform controller remained looser and competing mux sources remained outside Nav2's smoother. That historical result remains a failed gate.
+
+For the P1-A rerun and every later first-motion run, `j100_first_motion_simulation.launch.py` is the required simulator entry point. It keeps `/etc/clearpath` read-only with `generate:=false`, rejects non-`/opt/ros/humble` Clearpath overlays, loads repository-owned `j100_first_motion_control.yaml`, quarantines both directions of the Gazebo command bridge, disconnects marker/joy/RC mux inputs, and leaves only the smoothed Nav2 `cmd_vel` input connected to the stock mux. `j100_nav2_first_motion.launch.py` separately routes the wait-only behavior server's command output to an isolated topic.
+
+The repository controller profile enables the installed Humble `diff_drive_controller` velocity and acceleration enforcement flags. It limits x to `[0.0, 0.25]` m/s, yaw to `[-0.40, 0.40]` rad/s, linear acceleration to `[-0.50, 0.50]` m/s², and angular acceleration to `[-0.50, 0.50]` rad/s². This is defense in depth after DWB and the velocity smoother. It does not authorize motion or prove the remaps at runtime; P1-A remains failed until the revised graph passes a stationary preflight.
+
+### First-Test Recovery Decision
+
+Motion-capable behavior-server plugins are disabled only in the first-motion profile: the server loads `wait` but does not load spin, backup, drive-on-heading, or assisted-teleop. The dedicated launch injects repository-owned no-recovery trees for both action servers exposed by Humble. The permitted NavigateToPose tree contains only periodic `ComputePathToPose` and `FollowPath`. The fallback NavigateThroughPoses tree likewise has no recovery branch, but that action remains prohibited and causes an immediate watchdog abort if observed. A planning or controller failure therefore terminates the action instead of initiating recovery motion.
+
+This double gate is required because Humble's behavior server publishes directly to its `cmd_vel` output and bypasses the Nav2 velocity smoother. Although `rotational_acc_lim` is already `0.5`, Spin uses it for braking-speed selection rather than as a previous-command slew limiter; a parameter-only Spin configuration cannot guarantee the requested 0.50 rad/s² acceleration envelope. Disabled plugin parameter blocks remain in the full profile as dormant copied configuration, but they are not listed in `behavior_plugins` and are not loaded. Any recovery count or motion-capable recovery action observed during the future test is an abort and configuration-integrity failure.
+
+### Static Validation Record
+
+Revalidated on 2026-08-30 in a clean ROS 2 Humble shell: the first-motion YAML, no-recovery behavior trees, launch descriptions, watchdog syntax and configuration, RViz display contract, repository controller limits, manifest dependencies, and package build passed static checks. No ROS node, simulator, navigation action, or velocity publisher was started.
+
+On 2026-08-28, the first-motion assets passed YAML/RViz/XML parsing, Python compilation and AST checks, exact 16-leaf semantic comparison against the normal profile, launch-time behavior-tree path rewriting, launch-description imports, `ros2 launch --show-args`, installed-executable discovery, `ament_flake8`, and `rosdep check --from-paths src --ignore-src`. A clean ROS 2 Humble `colcon build --symlink-install` completed with one package built. The AST safety check found exactly one watchdog publisher of type `std_msgs/msg/String`, no velocity publisher, no navigation action client, and only lifecycle-state, CancelGoal, and lifecycle-manager service clients.
+
+The normal repository Nav2 YAML and launch file have no Git diff. Before and after validation, the inspected reference hashes under `/opt/ros/humble` and `/etc/clearpath` matched. The source contains no Project-Zero path. The later simulator wrapper intentionally reads the installed `/opt/ros/humble` packages and existing `/etc/clearpath` configuration, but uses `generate:=false` and performs no installed-system write or modification. These are static/build results only: no motion test was executed and no navigation goal or velocity command was sent.
 
 ### Live Goal-Selection Procedure
 
@@ -248,6 +280,24 @@ Do not hard-code goal coordinates before the live map exists.
 9. If no candidate qualifies, send no goal and classify the setup attempt as `infrastructure_failure`.
 
 Live selection occurs before the timed motion interval and is then frozen. The timed interval begins only when the action server accepts the one recorded goal, preserving B0 preregistration without inventing coordinates before a live map is available.
+
+### Mandatory Visual Supervision for Simulation Motion
+
+Every runtime simulation test involving robot movement must run with both the Gazebo GUI and RViz2 open, visible, and continuously available to the user. A motion-enabled simulation must never run headlessly. This is a pre-goal safety gate, not an optional diagnostic convenience.
+
+For this test, use `launch/j100_phase1_rviz.launch.py` with `rviz/j100_nav2_phase1.rviz`. Before a goal is sent, the user must visually confirm:
+
+- the J100 is visible and stationary in the Gazebo GUI;
+- RViz uses fixed frame `map`;
+- RobotModel is available from `/j100_0000/robot_description`;
+- the `map → odom → base_link` TF chain is coherent through the namespaced TF remaps;
+- `/j100_0000/sensors/lidar3d_0/scan` is visible;
+- `/map` is visible and current;
+- `/j100_0000/local_costmap/costmap` is visible;
+- `/j100_0000/global_costmap/costmap` is visible; and
+- the `/j100_0000/plan` Path display is enabled and correctly subscribed, with the produced path visually checked immediately after goal acceptance.
+
+The repository RViz profile intentionally omits GoalTool, SetInitialPose, PublishPoint, and the Navigation 2 panel so opening the required visualization cannot itself submit a goal. If the Gazebo GUI is absent, the robot is not visibly stationary, RViz fails to open, any mandatory RViz display is wrong or unavailable, or visual monitoring cannot continue, stop before sending a navigation goal and classify the setup attempt as `infrastructure_failure`.
 
 ### Required Logging
 
@@ -271,9 +321,10 @@ The following required bag topics were observed in the prior stationary runtime 
 /j100_0000/platform/cmd_vel_unstamped
 /j100_0000/platform_velocity_controller/cmd_vel_out
 /j100_0000/platform/cmd_vel
+/j100_0000/first_motion_watchdog/event
 ```
 
-`/j100_0000/cmd_vel_nav` is the controller output before smoothing; `/j100_0000/cmd_vel` is the smoothed Nav2 output. The downstream platform topics preserve command attribution through the mux/controller chain. Also record the three configured competing mux inputs so unexpected command sources can be ruled out:
+`/j100_0000/cmd_vel_nav` is the controller output before smoothing; `/j100_0000/cmd_vel` is the smoothed Nav2 output. The downstream platform topics preserve command attribution through the mux/controller chain, and the watchdog event topic records readiness, terminal-stop confirmation, and any latched abort. Also record the three configured competing mux inputs so unexpected command sources can be ruled out:
 
 ```text
 /j100_0000/joy_teleop/cmd_vel
@@ -287,11 +338,10 @@ The installed interfaces statically resolve these additional required topics:
 /j100_0000/plan
 /j100_0000/navigate_to_pose/_action/status
 /j100_0000/navigate_to_pose/_action/feedback
-/j100_0000/backup/_action/status
-/j100_0000/spin/_action/status
+/j100_0000/navigate_through_poses/_action/status
 ```
 
-`/j100_0000/plan` is `nav_msgs/msg/Path`. The hidden NavigateToPose status and feedback topics provide terminal state, distance remaining, and recovery count. They were not exercised by the stationary run, so the future preflight must confirm their exact live names and types before starting the recorder; do not satisfy the logging gate with an unverified guess. Record hidden topics explicitly. Capture the action client's goal pose, UUID, acceptance, result, and terminal-status transcript separately because a topic-only bag does not capture the action service exchange completely.
+`/j100_0000/plan` is `nav_msgs/msg/Path`. The hidden NavigateToPose status and feedback topics provide terminal state, distance remaining, and recovery count. The NavigateThroughPoses status topic is recorded only to prove that the prohibited action remained inactive. Because the first-motion behavior server intentionally does not load Spin or BackUp, their action status endpoints must be absent; unexpected presence is a configuration-integrity failure, not a missing-log failure. These hidden interfaces were not exercised by the stationary run, so the future preflight must confirm their exact live names and types before starting the recorder; do not satisfy the logging gate with an unverified guess. Record hidden topics explicitly. Capture the action client's goal pose, UUID, acceptance, result, and terminal-status transcript separately because a topic-only bag does not capture the action service exchange completely.
 
 Record these lifecycle transition topics and retain the monitor's periodic state checks:
 
@@ -326,18 +376,37 @@ An independent monotonic-wall-clock watchdog must be running before goal submiss
 | Reverse or recovery motion | A backup or substantial-spin recovery begins; commanded x is below -0.02 m/s for 0.25 seconds; or measured body-forward velocity is below -0.05 m/s for 0.50 seconds |
 | Rotation / oscillation | Angular motion exceeds the approved limit; unrequested accumulated rotation exceeds 0.7854 rad (45 degrees); command direction reverses materially four times within five seconds; or the robot makes less than 0.10 m progress over ten seconds while motion is commanded |
 | Clearance / corridor | Collision/contact occurs; the footprint intersects unknown, inscribed, lethal, or occupied space; the robot center enters the rejected inflation region; or lateral deviation from the recorded straight corridor exceeds 0.50 m |
-| Velocity | Any command exceeds the exact approved configuration cap, or measured magnitude exceeds the hard envelope of 0.30 m/s linear or 0.50 rad/s angular |
+| Velocity | Any command or measured magnitude exceeds the approved test maximum of 0.25 m/s linear or 0.40 rad/s angular, allowing only the watchdog's 0.000001 numeric comparison epsilon |
 | Costmap / lidar | No lidar3d scan for 1.0 second while `/clock` advances; no local costmap for 1.5 seconds; no global costmap for 3.0 seconds; a frame/dimension becomes invalid; or obstacle representation clearly becomes unusable |
 | Clock / logging | `/clock` stalls for more than 2.0 wall-clock seconds during motion, or any required evidence stream becomes unavailable such that the run can no longer be interpreted |
 | Goal timeout | No terminal action state within 60.0 monotonic wall-clock seconds after goal acceptance |
+
+The repository-owned implementation is `scripts/j100_first_motion_watchdog.py`, configured by `config/j100_first_motion_watchdog.yaml` and started separately with `launch/j100_first_motion_watchdog.launch.py`. It is not part of the normal Nav2 launch and is not automatically started by the first-motion Nav2 launch; the future operator starts it only after all visual gates pass.
+
+Before beginning its five-second stationarity window, the watchdog requires a fresh advancing `/clock`, fresh raw and filtered odometry, all nine validated Nav2 lifecycle services in primary state `active`, both navigation cancel services, the lifecycle-manager pause service, and publishers for the required odometry, command-chain, and action-status endpoints. Any prerequisite loss resets the window. It reports `READY` only after those prerequisites remain present for five continuously observed stationary wall-clock seconds. It observes:
+
+- raw and filtered odometry;
+- the pre-smoother, smoothed, mux/controller-input, simulator-command, and final limited controller-output velocity stages;
+- both navigation action status topics, while permitting only one NavigateToPose goal; and
+- the lifecycle state services for controller, smoother, planner, behavior, BT navigator, waypoint follower, velocity smoother, and both costmap child nodes.
+
+All timing uses Python's monotonic wall clock and a steady ROS timer, so a paused or failed simulation clock cannot suspend the 60-second timeout. It latches the first violation for non-finite or over-limit velocity, pre-goal displacement/yaw/velocity, command x below `-0.02` m/s for 0.25 seconds, measured x below `-0.05` m/s for 0.50 seconds, rotation at or above 0.30 rad/s with at most 0.02 m/s translation for 2.0 seconds, accumulated rotation over 0.7854 rad, stale odometry, stale simulation clock, lifecycle or required-endpoint failure, a prohibited/second/early goal, failure to settle after a terminal goal, or the 60-second goal timeout. The in-node timeout starts on the first observed active NavigateToPose status; the future action client must enforce the authoritative 60.0-second deadline from its own acceptance timestamp because cross-topic status delivery can be later.
+
+The watchdog has no `Twist` or `TwistStamped` publisher and no navigation action client. On its first abort it publishes a transient-local JSON event on `/j100_0000/first_motion_watchdog/event`, sends the standard all-zero cancel-all request to both navigation action families, and requests `PAUSE` from `/j100_0000/lifecycle_manager_navigation/manage_nodes`. It records service responses and treats an explicit cancel rejection, unknown-goal response, service failure, or one-second response timeout as `STOP_REQUEST_UNCONFIRMED`. It continues monitoring after an abort.
+
+Stop confirmation distinguishes the non-actuating upstream intent source from actuator-facing downstream stages. After an ordinary action terminal, `/j100_0000/cmd_vel_nav` may become quiescent without a new message only when the terminal-epoch snapshot contains a finite zero within the 0.001 command threshold, that sample was observed during the active goal and no more than 1.0 second before the terminal epoch, its publisher remains present, its current value remains zero, and no later nonzero command is observed. A later zero does not erase the qualifying snapshot. This exception is locked to that one topic and is only provisional evidence: formal confirmation also requires fresh post-terminal zero messages within 1.0 second on `/j100_0000/cmd_vel`, `/j100_0000/platform/cmd_vel_unstamped`, and `/j100_0000/platform_velocity_controller/cmd_vel_out`. The alternate `/j100_0000/platform/cmd_vel` path qualifies as inactive only when it has no publisher and no retained nonzero evidence; if it is active, it also requires a fresh post-terminal zero. During an abort stop phase, the upstream quiescence exception is disabled and every active/required stage requires an explicit post-stop zero. Any post-stop nonzero command invalidates confirmation and causes a fail-safe abort; a later zero does not erase that evidence.
+
+Both raw and filtered odometry must enter the unchanged 0.02 m/s and 0.05 rad/s settled envelope within 2.0 seconds, stay fresh, and hold that envelope continuously for a further two seconds before the watchdog emits the formal `POST_GOAL_STOP_CONFIRMED` or `ABORT_STOP_CONFIRMED` event. An odometry gap longer than the configured 1.0-second freshness limit breaks the hold and triggers fail-safe stop-verification failure. During an ordinary terminal stop, the simulation clock, required lifecycle states, abort services, and required publishers must also remain healthy; a loss converts the stop into an abort. After a safety abort that occurred before stop verification, automatic exit additionally requires fresh strict stop evidence plus confirmed responses from both cancel services and the lifecycle pause request; the abort remains latched and exits code 42. A rejection, failure, response timeout, or failure of stop evidence itself remains latched and deliberately keeps the watchdog alive for human task-process shutdown, which also returns code 42. Any command or odometric motion above the stop envelope during the short exit grace period revokes stop confirmation, cancels automatic exit, and restarts stop verification. A formally confirmed ordinary stop schedules normal code-0 watchdog exit. It never sends a goal or replacement velocity.
+
+This core watchdog intentionally does not claim the protocol's TF-chain, SLAM/map, lidar, costmap, footprint/corridor, direction-reversal-count, or progress-rate checks. Those remain mandatory through separately prevalidated passive probes plus continuous Gazebo/RViz supervision; absence of that evidence blocks step 18. A ROS-only monitor cannot guarantee a stop after total DDS, simulator, external publisher, or lifecycle-manager failure and is not a physical emergency stop. The repository wrapper and controller profile passed P1-A and were exercised by P1-B r01; the revised post-terminal stop-confirmation semantics are statically validated but still require a separately authorized runtime revalidation. Immediate human task-process shutdown remains the fallback whenever stop confirmation fails.
 
 A rejected, aborted, or otherwise unsuccessful goal must transition immediately to stop verification and terminal logging. It is not automatically `aborted_for_safety`: after a verified safe stop, it may remain a valid failed-navigation result. It becomes a safety abort only if a separate safety threshold is triggered. An infrastructure fault that creates unsafe motion is classified as a safety abort.
 
 ### Abort Response
 
 1. Latch and timestamp the first abort reason.
-2. Cancel the single `NavigateToPose` goal once. Do not send a replacement goal or publish a replacement velocity.
-3. Require all controller, smoothed, and downstream commands to reach zero within 1.0 second and filtered odometry to settle below 0.02 m/s and 0.05 rad/s within 2.0 seconds.
+2. Request cancel-all once; this protocol permits only the single `NavigateToPose` goal. Do not send a replacement goal or publish a replacement velocity.
+3. Require all active controller, smoothed, mux, simulator-command, and downstream command paths to reach zero within 1.0 second. Require raw and filtered odometry to settle below 0.02 m/s and 0.05 rad/s within 2.0 seconds and remain freshly observed there for two continuous seconds.
 4. If command or motion does not settle, stop task-owned Nav2 immediately. If unsafe simulated motion continues, stop the task-owned simulator immediately; safety overrides the normal shutdown order.
 5. When safe, retain enough post-event logging to capture the action state, command decay, final pose, and fault, then stop the recorder.
 6. Shut down remaining task-owned components, verify cleanup, preserve every artifact, and assign one classification.
@@ -354,7 +423,7 @@ A rejected, aborted, or otherwise unsuccessful goal must transition immediately 
 | Final yaw error | Wrapped absolute map-frame yaw difference between the settled final pose and goal |
 | Maximum linear/angular velocity | Maximum absolute controller, smoothed/downstream, and filtered-odometry values, reported separately |
 | Replans | Number of distinct `/j100_0000/plan` publications after the initial valid path |
-| Recoveries | Maximum NavigateToPose feedback `number_of_recoveries`, cross-checked against recovery-action status |
+| Recoveries | Maximum NavigateToPose feedback `number_of_recoveries`; expected exactly zero, cross-checked against the no-recovery tree hashes and absence of Spin/BackUp action endpoints |
 | Minimum obstacle clearance | If valid scan/TF/footprint data support it, minimum distance from transformed obstacle points to the J100 footprint; otherwise `not_available` with reason |
 | Lifecycle failures | Count, identity, state, and duration for required nodes that leave `active` or become unreachable |
 | TF failures | Count, duration, and affected TF edge for each threshold violation |
@@ -400,29 +469,34 @@ Assign exactly one classification. Precedence is `aborted_for_safety`, `infrastr
 
 The future authorized run must use exactly this order:
 
-1. Enter a clean Humble environment.
+1. Start a clean Humble shell.
 2. Source the repository overlay.
-3. Launch J100 simulation.
-4. Verify robot stationary.
+3. Launch Gazebo Fortress **with its GUI**.
+4. Verify the J100 is visible and stationary.
 5. Launch SLAM.
-6. Verify `/map` and TF.
-7. Launch project Nav2.
-8. Verify lifecycle active.
-9. Verify both costmaps.
-10. Begin logging.
-11. Select short free-space goal.
-12. Record start pose.
-13. Send ONE `NavigateToPose` goal.
-14. Monitor abort conditions.
-15. Wait for success, failure, or timeout.
-16. Record final pose.
-17. Stop logging.
-18. Shut down Nav2.
-19. Shut down SLAM.
-20. Shut down simulation.
-21. Classify experiment.
+6. Launch Nav2 with the conservative first-motion profile.
+7. Launch RViz2 with the project RViz configuration.
+8. Verify RobotModel.
+9. Verify the lidar3d LaserScan.
+10. Verify `/map`.
+11. Verify the local costmap.
+12. Verify the global costmap.
+13. Verify the planned-path display is enabled and correctly subscribed.
+14. Start the safety watchdog and wait for its `READY` event.
+15. Start logging and verify the required streams are captured.
+16. Choose a safe 1–2 m goal in known free space.
+17. Show and record the selected start pose and goal.
+18. Send **one** `NavigateToPose` goal.
+19. Visually monitor the robot in Gazebo and RViz.
+20. Monitor all abort criteria.
+21. Stop at success, failure, or the 60-second timeout; record terminal and final poses.
+22. Stop logging after stop verification and terminal evidence.
+23. After watchdog stop confirmation and automatic exit, close RViz and shut down Nav2.
+24. Shut down SLAM.
+25. Shut down Gazebo.
+26. Classify the run.
 
-The isolation, stationarity, interface, recorder, goal-freeze, watchdog, terminal-state, settled-stop, and cleanup checks defined above are mandatory within their corresponding steps. An emergency abort may stop Nav2 or the simulator earlier; record the safety-driven order as a deviation. Only after a future run is classified should its completed entry be appended to `EXPERIMENT_LOG.md`. Do not proceed to any later research phase automatically.
+The isolation, Gazebo-GUI, RViz, stationarity, interface, recorder, goal-freeze, watchdog, terminal-state, settled-stop, and cleanup checks defined above are mandatory within their corresponding steps. If either GUI fails or any mandatory display is unavailable, stop before step 18. An emergency abort may stop Nav2 or the simulator earlier; record the safety-driven order as a deviation. Only after a future run is classified should its completed entry be appended to `EXPERIMENT_LOG.md`. Do not proceed to any later research phase automatically.
 
 ## Post-Run Validation
 
