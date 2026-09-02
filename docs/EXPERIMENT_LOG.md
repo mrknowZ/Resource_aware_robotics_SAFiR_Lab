@@ -2379,3 +2379,29 @@ Impact on original conclusion: None. Static tests demonstrate the intended prosp
 Next action: Separately authorize and repeat only P1-B with the corrected watchdog, preserving the one-goal and visible-supervision protocol, to validate formal stop confirmation and normal watchdog shutdown at runtime.
 
 ---
+
+### Amendment: P1-B r01 stage-aware stop-convergence correction
+
+Date: 2026-09-02
+
+Related experiment: `20260831T182123Z_j100_warehouse_p1b_r01`
+
+Amendment type: Correction and completion of the later static software remediation; **not** a new runtime experiment.
+
+Original record: Unchanged. P1-B r01 remains `aborted_for_safety` after the watchdog's `COMMAND_STOP_TIMEOUT`; P1-B remains not passed and P1-C remains blocked.
+
+Correction to prior amendment: Commit `ff3e317` fixed the ownership of the pre-terminal upstream `/j100_0000/cmd_vel_nav` zero, but retained a global post-stop-nonzero latch. The immutable r01 trace contains legitimate asynchronous downstream convergence after terminal success: smoothed and muxed command stages reached zero at +0.267 seconds and final platform-controller output reached zero at +0.318 seconds, after bounded nonzero samples through +0.297 seconds. Exact replay demonstrated that `ff3e317` would label that convergence `POST_STOP_NONZERO_COMMAND`, so it was only a partial fix.
+
+Completed remediation: The ordinary-terminal upstream source qualifies only from its recent valid pre-terminal zero with publisher presence and no later upstream nonzero. Each active downstream stage may carry bounded, within-limit deceleration until its first explicit zero, which must arrive within the unchanged one-second deadline. That first zero is sticky qualification; any subsequent nonzero is sticky fail-safe reactivation, and stale latest-zero evidence fails with `POST_STOP_COMMAND_STALE`. A later upstream zero cannot replace a missing terminal snapshot. During an abort stop, no upstream snapshot exception is available: every active stage may converge under the existing safety limits but must publish an explicit fresh zero within the deadline. The optional direct platform path remains safe-inactive only with no publisher and no retained nonzero evidence.
+
+Unchanged safety contract: Raw and filtered odometry must remain fresh, enter the existing 0.02 m/s and 0.05 rad/s envelope within two seconds, and hold it continuously for two seconds. Velocity/profile limits, reverse and rotation guards, lifecycle and clock health, required publishers, cancel-all and lifecycle-pause behavior, abort exit 42, normal confirmed-stop exit 0, and the absence of a motion publisher or goal action client are unchanged.
+
+Static validation: Python compilation passed; package-wide `ament_flake8` checked nine files with no problems; all relevant launch Python and YAML files parsed; the exact deterministic r01 replay plus all focused failure paths passed as 52/52 stop-confirmation cases; and clean ROS 2 Humble `colcon build --symlink-install`, `colcon test`, and `colcon test-result --verbose` passed. The integrated result reported 76 results, zero errors, zero failures, and zero skips. Static AST inspection still finds only the `std_msgs/msg/String` event publisher and no navigation action client.
+
+Runtime and safety scope: No Gazebo, RViz, SLAM, Nav2 runtime, simulation, goal, intentional `cmd_vel`, physical robot, package installation, GPU/CUDA access, or storage operation was used.
+
+Impact on original conclusion: None. This correction supplies the complete prospective static contract but does not reclassify an immutable run or prove runtime timing. P1-B r01 remains `aborted_for_safety`; P1-B remains **NOT PASSED** and P1-C remains blocked.
+
+Next action: Separately authorize and repeat only P1-B with the stage-aware watchdog under the existing one-goal and visible-supervision protocol, validating formal stop confirmation and normal watchdog shutdown at runtime.
+
+---

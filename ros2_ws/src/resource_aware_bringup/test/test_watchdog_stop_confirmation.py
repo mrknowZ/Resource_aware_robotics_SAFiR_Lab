@@ -59,11 +59,11 @@ def command_evidence(**overrides):
         for topic in COMMAND_TOPICS
     }
     zero_by_deadline.update(overrides.pop('zero_by_deadline', {}))
-    nonzero_after_stop = {
+    nonzero_after_qualified_zero = {
         topic: False for topic in COMMAND_TOPICS
     }
-    nonzero_after_stop.update(
-        overrides.pop('nonzero_after_stop', {})
+    nonzero_after_qualified_zero.update(
+        overrides.pop('nonzero_after_qualified_zero', {})
     )
     publishers_present = {
         topic: topic in REQUIRED_PUBLISHERS
@@ -100,7 +100,9 @@ def command_evidence(**overrides):
         'required_publisher_topics': REQUIRED_PUBLISHERS,
         'latest_velocity': latest_velocity,
         'zero_by_deadline': zero_by_deadline,
-        'nonzero_after_stop': nonzero_after_stop,
+        'nonzero_after_qualified_zero': (
+            nonzero_after_qualified_zero
+        ),
         'publishers_present': publishers_present,
     }
     arguments.update(overrides)
@@ -133,6 +135,37 @@ def odometry_evidence(**overrides):
     }
     arguments.update(overrides)
     return WATCHDOG.evaluate_stop_odometry(**arguments)
+
+
+def observe_stop_command(harness, topic, linear, angular, offset):
+    """Replay one post-terminal command sample through production logic."""
+    now = harness._stop_phase_wall + offset
+    harness._latest_velocity[topic] = (linear, angular, now)
+    (
+        harness._command_zero_by_deadline[topic],
+        harness._command_nonzero_after_qualified_zero[topic],
+    ) = WATCHDOG.update_stop_command_evidence(
+        source=topic,
+        linear=linear,
+        angular=angular,
+        now=now,
+        stop_wall=harness._stop_phase_wall,
+        command_timeout=harness._post_goal_command_stop_timeout,
+        zero_epsilon=harness._pre_goal_command_epsilon,
+        normal_terminal_stop=(
+            not harness._aborted
+            and harness._goal_start_wall is not None
+            and harness._goal_terminal_wall == harness._stop_phase_wall
+        ),
+        terminal_quiescent_topics=(
+            harness._terminal_quiescent_command_topics
+        ),
+        zero_by_deadline=harness._command_zero_by_deadline,
+        nonzero_after_qualified_zero=(
+            harness._command_nonzero_after_qualified_zero
+        ),
+    )
+    return now
 
 
 def test_r01_upstream_silence_is_correlated_not_treated_as_stop_alone():
@@ -207,17 +240,121 @@ def test_stop_phase_snapshots_quiescence_only_for_normal_terminal(
 
     assert harness._terminal_quiescence_at_stop[UPSTREAM] is expected
     assert all(
-        not value for value in harness._command_nonzero_after_stop.values()
+        not value
+        for value in (
+            harness._command_nonzero_after_qualified_zero.values()
+        )
     )
 
 
 @pytest.mark.parametrize('topic', [UPSTREAM, SMOOTHED, MUXED, CONTROLLER])
 def test_any_later_nonzero_command_invalidates_stop(topic):
-    result = command_evidence(nonzero_after_stop={topic: True})
+    result = command_evidence(
+        nonzero_after_qualified_zero={topic: True},
+    )
 
     assert not result['confirmed']
     assert topic in result['nonzero_topics']
     assert not result['topics'][topic]['valid']
+
+
+def test_later_upstream_nonzero_is_sticky_and_aborts():
+    harness = StopPhaseHarness()
+
+    observe_stop_command(harness, UPSTREAM, 0.01, 0.0, 0.050)
+    observe_stop_command(harness, UPSTREAM, 0.0, 0.0, 0.100)
+    harness._monitor_stop_phase(100.100)
+
+    assert harness._command_nonzero_after_qualified_zero[UPSTREAM]
+    assert harness.failures[0][0] == 'POST_STOP_NONZERO_COMMAND'
+    assert not harness._stop_confirmed
+
+
+@pytest.mark.parametrize('topic', [SMOOTHED, MUXED, CONTROLLER])
+def test_downstream_deceleration_is_allowed_until_first_zero(topic):
+    harness = StopPhaseHarness()
+    harness._command_zero_by_deadline[topic] = False
+    for peer in (SMOOTHED, MUXED, CONTROLLER):
+        if peer != topic:
+            harness._latest_velocity[peer] = (0.0, 0.0, 100.1)
+    for odom_topic in ODOM_TOPICS:
+        harness._latest_velocity[odom_topic] = (0.03, 0.0, 100.1)
+        harness._last_odom_wall[odom_topic] = 100.1
+        harness._odom_settled_since[odom_topic] = None
+
+    observe_stop_command(harness, topic, 0.10, 0.02, 0.100)
+    harness._monitor_stop_phase(100.100)
+
+    assert not harness._command_zero_by_deadline[topic]
+    assert not harness._command_nonzero_after_qualified_zero[topic]
+    assert harness.failures == []
+
+
+@pytest.mark.parametrize('topic', [SMOOTHED, MUXED, CONTROLLER])
+def test_downstream_nonzero_after_qualifying_zero_is_sticky(topic):
+    harness = StopPhaseHarness()
+    harness._command_zero_by_deadline[topic] = False
+
+    observe_stop_command(harness, topic, 0.10, 0.02, 0.100)
+    observe_stop_command(harness, topic, 0.0, 0.0, 0.200)
+    observe_stop_command(harness, topic, 0.01, 0.0, 0.300)
+    observe_stop_command(harness, topic, 0.0, 0.0, 0.400)
+    harness._monitor_stop_phase(100.400)
+
+    assert harness._command_zero_by_deadline[topic]
+    assert harness._command_nonzero_after_qualified_zero[topic]
+    assert harness.failures[0][0] == 'POST_STOP_NONZERO_COMMAND'
+
+
+@pytest.mark.parametrize('topic', [SMOOTHED, MUXED, CONTROLLER])
+def test_downstream_never_zero_by_deadline_times_out(topic):
+    harness = StopPhaseHarness()
+    harness._command_zero_by_deadline[topic] = False
+    observe_stop_command(harness, topic, 0.01, 0.0, 0.999)
+    latest = {
+        command_topic: (0.0, 0.0, 101.001)
+        for command_topic in (SMOOTHED, MUXED, CONTROLLER)
+        if command_topic != topic
+    }
+    latest[topic] = harness._latest_velocity[topic]
+    harness._latest_velocity.update(latest)
+    for odom_topic in ODOM_TOPICS:
+        harness._latest_velocity[odom_topic] = (0.0, 0.0, 101.001)
+        harness._last_odom_wall[odom_topic] = 101.001
+
+    harness._monitor_stop_phase(101.001)
+
+    assert harness.failures[0][0] == 'COMMAND_STOP_TIMEOUT'
+    assert not harness._last_command_stop_evaluation['topics'][topic][
+        'zero_seen_by_deadline'
+    ]
+
+
+def test_normal_upstream_cannot_qualify_from_only_a_later_zero():
+    result = command_evidence(
+        latest_velocity={UPSTREAM: (0.0, 0.0, 100.1)},
+        zero_by_deadline={UPSTREAM: True},
+        terminal_quiescence_at_stop={UPSTREAM: False},
+    )
+
+    assert not result['confirmed']
+    assert result['timed_out']
+    assert not result['topics'][UPSTREAM]['fresh_post_stop_zero']
+
+
+def test_stale_downstream_zero_evidence_is_explicitly_unsafe():
+    result = command_evidence(
+        now=102.2,
+        latest_velocity={
+            SMOOTHED: (0.0, 0.0, 101.199),
+            MUXED: (0.0, 0.0, 102.2),
+            CONTROLLER: (0.0, 0.0, 102.2),
+        },
+    )
+
+    assert not result['confirmed']
+    assert SMOOTHED in result['stale_topics']
+    assert result['topics'][SMOOTHED]['stale_post_stop_zero']
 
 
 @pytest.mark.parametrize('topic', [SMOOTHED, MUXED, CONTROLLER])
@@ -275,7 +412,12 @@ def test_later_continuous_zero_preserves_on_time_zero_evidence():
 def test_late_upstream_zero_does_not_erase_quiescence_snapshot():
     result = command_evidence(
         now=102.2,
-        latest_velocity={UPSTREAM: (0.0, 0.0, 102.2)},
+        latest_velocity={
+            UPSTREAM: (0.0, 0.0, 102.2),
+            SMOOTHED: (0.0, 0.0, 102.2),
+            MUXED: (0.0, 0.0, 102.2),
+            CONTROLLER: (0.0, 0.0, 102.2),
+        },
         terminal_quiescence_at_stop={UPSTREAM: True},
     )
 
@@ -396,7 +538,7 @@ class StopPhaseHarness:
             topic: topic in {SMOOTHED, MUXED, CONTROLLER}
             for topic in COMMAND_TOPICS
         }
-        self._command_nonzero_after_stop = {
+        self._command_nonzero_after_qualified_zero = {
             topic: False for topic in COMMAND_TOPICS
         }
         self._terminal_quiescence_at_stop = {
@@ -444,6 +586,94 @@ class StopPhaseHarness:
     def _publish_event(self, state, **details):
         self.events.append((state, details))
 
+    def destroy_node(self):
+        return None
+
+
+def test_exact_p1b_r01_timeline_confirms_stop_and_exits_zero():
+    harness = StopPhaseHarness()
+    harness._latest_velocity = {
+        UPSTREAM: (0.0, 0.0, 99.961),
+        RAW_ODOM: (0.03, 0.0, 100.0),
+        FILTERED_ODOM: (0.03, 0.0, 100.0),
+    }
+    harness._command_zero_by_deadline = {
+        topic: False for topic in COMMAND_TOPICS
+    }
+    harness._command_nonzero_after_qualified_zero = {
+        topic: False for topic in COMMAND_TOPICS
+    }
+    harness._last_odom_wall = {
+        RAW_ODOM: 100.0,
+        FILTERED_ODOM: 100.0,
+    }
+    harness._odom_settled_since = {
+        RAW_ODOM: None,
+        FILTERED_ODOM: None,
+    }
+
+    # Exact r01 ordering: bounded downstream decay follows terminal success.
+    observe_stop_command(harness, CONTROLLER, 0.150053, 0.084263, 0.003)
+    harness._monitor_stop_phase(100.003)
+    observe_stop_command(harness, SMOOTHED, 0.121053, 0.055263, 0.018)
+    observe_stop_command(harness, MUXED, 0.121053, 0.055263, 0.018)
+    harness._monitor_stop_phase(100.018)
+    observe_stop_command(harness, SMOOTHED, 0.021053, 0.0, 0.216)
+    observe_stop_command(harness, MUXED, 0.021053, 0.0, 0.216)
+    harness._monitor_stop_phase(100.216)
+    observe_stop_command(harness, SMOOTHED, 0.0, 0.0, 0.267)
+    observe_stop_command(harness, MUXED, 0.0, 0.0, 0.267)
+    observe_stop_command(harness, CONTROLLER, 0.005553, 0.0, 0.297)
+    harness._monitor_stop_phase(100.297)
+    observe_stop_command(harness, CONTROLLER, 0.0, 0.0, 0.318)
+    harness._monitor_stop_phase(100.318)
+
+    assert harness.failures == []
+    assert all(
+        harness._command_zero_by_deadline[topic]
+        for topic in (SMOOTHED, MUXED, CONTROLLER)
+    )
+    assert not any(
+        harness._command_nonzero_after_qualified_zero.values()
+    )
+
+    # Raw and filtered odometry independently settle at their r01 offsets.
+    harness._latest_velocity[RAW_ODOM] = (0.0, 0.0, 100.402)
+    harness._last_odom_wall[RAW_ODOM] = 100.402
+    harness._odom_settled_since[RAW_ODOM] = 100.402
+    harness._latest_velocity[FILTERED_ODOM] = (0.03, 0.0, 100.402)
+    harness._last_odom_wall[FILTERED_ODOM] = 100.402
+    harness._monitor_stop_phase(100.402)
+    harness._latest_velocity[RAW_ODOM] = (0.0, 0.0, 100.480)
+    harness._last_odom_wall[RAW_ODOM] = 100.480
+    harness._latest_velocity[FILTERED_ODOM] = (0.0, 0.0, 100.480)
+    harness._last_odom_wall[FILTERED_ODOM] = 100.480
+    harness._odom_settled_since[FILTERED_ODOM] = 100.480
+    harness._monitor_stop_phase(100.480)
+
+    # Keep downstream zero and both odometry streams fresh through the hold.
+    for offset in (1.023, 2.481):
+        for topic in (SMOOTHED, MUXED, CONTROLLER):
+            observe_stop_command(harness, topic, 0.0, 0.0, offset)
+        now = 100.0 + offset
+        for odom_topic in ODOM_TOPICS:
+            harness._latest_velocity[odom_topic] = (0.0, 0.0, now)
+            harness._last_odom_wall[odom_topic] = now
+        harness._monitor_stop_phase(now)
+
+    assert harness.failures == []
+    assert harness._abort_reason is None
+    assert harness._stop_confirmed
+    assert harness.events[-1][0] == 'POST_GOAL_STOP_CONFIRMED'
+    assert harness._shutdown_at == pytest.approx(102.731)
+    with (
+        patch.object(WATCHDOG.rclpy, 'init'),
+        patch.object(WATCHDOG, 'FirstMotionWatchdog', return_value=harness),
+        patch.object(WATCHDOG.rclpy, 'spin'),
+        patch.object(WATCHDOG.rclpy, 'try_shutdown'),
+    ):
+        assert WATCHDOG.main() == 0
+
 
 def test_complete_correlated_evidence_emits_formal_normal_confirmation():
     harness = StopPhaseHarness()
@@ -464,7 +694,7 @@ def test_complete_correlated_evidence_emits_formal_normal_confirmation():
 
 def test_nonzero_downstream_command_requests_fail_safe_abort():
     harness = StopPhaseHarness()
-    harness._command_nonzero_after_stop[MUXED] = True
+    harness._command_nonzero_after_qualified_zero[MUXED] = True
 
     harness._monitor_stop_phase(100.2)
 
@@ -472,9 +702,25 @@ def test_nonzero_downstream_command_requests_fail_safe_abort():
     assert not harness._stop_confirmed
 
 
+def test_stale_downstream_command_requests_fail_safe_abort():
+    harness = StopPhaseHarness()
+    harness._latest_velocity[SMOOTHED] = (0.0, 0.0, 101.099)
+    harness._latest_velocity[MUXED] = (0.0, 0.0, 102.1)
+    harness._latest_velocity[CONTROLLER] = (0.0, 0.0, 102.1)
+
+    harness._monitor_stop_phase(102.1)
+
+    assert harness.failures[0][0] == 'POST_STOP_COMMAND_STALE'
+    assert not harness._stop_confirmed
+
+
 def test_stale_odometry_requests_fail_safe_abort():
     harness = StopPhaseHarness()
+    for topic in (SMOOTHED, MUXED, CONTROLLER):
+        harness._latest_velocity[topic] = (0.0, 0.0, 101.1)
     harness._last_odom_wall[RAW_ODOM] = 100.0
+    harness._last_odom_wall[FILTERED_ODOM] = 101.1
+    harness._latest_velocity[FILTERED_ODOM] = (0.0, 0.0, 101.1)
 
     harness._monitor_stop_phase(101.1)
 
@@ -485,8 +731,14 @@ def test_stale_odometry_requests_fail_safe_abort():
 
 def test_abort_stop_requires_fresh_upstream_zero_and_stays_abort():
     harness = StopPhaseHarness(aborted=True)
-    harness._latest_velocity[UPSTREAM] = (0.0, 0.0, 100.1)
-    harness._command_zero_by_deadline[UPSTREAM] = True
+    harness._command_zero_by_deadline = {
+        topic: False for topic in COMMAND_TOPICS
+    }
+    for topic in REQUIRED_PUBLISHERS:
+        observe_stop_command(harness, topic, 0.10, 0.02, 0.1)
+        assert not harness._command_nonzero_after_qualified_zero[topic]
+        observe_stop_command(harness, topic, 0.0, 0.0, 0.2)
+        observe_stop_command(harness, topic, 0.0, 0.0, 2.2)
 
     harness._monitor_stop_phase(102.2)
 
@@ -498,7 +750,7 @@ def test_abort_stop_requires_fresh_upstream_zero_and_stays_abort():
 
 def test_stop_evidence_failure_remains_latched_for_human_shutdown():
     harness = StopPhaseHarness(aborted=True)
-    harness._latest_velocity[UPSTREAM] = (0.0, 0.0, 100.1)
+    harness._latest_velocity[UPSTREAM] = (0.0, 0.0, 102.2)
     harness._command_zero_by_deadline[UPSTREAM] = True
     harness._stop_failure_published = True
 

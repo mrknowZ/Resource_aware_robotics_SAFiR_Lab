@@ -416,6 +416,49 @@ def capture_terminal_quiescence_evidence(
     return evidence
 
 
+def update_stop_command_evidence(
+    *,
+    source,
+    linear,
+    angular,
+    now,
+    stop_wall,
+    command_timeout,
+    zero_epsilon,
+    normal_terminal_stop,
+    terminal_quiescent_topics,
+    zero_by_deadline,
+    nonzero_after_qualified_zero,
+):
+    """Advance one command stage's stop-convergence evidence.
+
+    The upstream controller intent is already qualified when its approved
+    terminal snapshot contains a recent zero.  Downstream stages may carry a
+    bounded command while the smoother/controller drain, but each must reach
+    its first zero by the existing deadline.  Any nonzero after either kind of
+    qualifying zero is a fail-safe reactivation and remains latched.
+    """
+    is_zero = linear <= zero_epsilon and angular <= zero_epsilon
+    zero_seen = bool(zero_by_deadline.get(source, False))
+    reactivated = bool(
+        nonzero_after_qualified_zero.get(source, False)
+    )
+    strict_terminal_source = (
+        normal_terminal_stop
+        and source in terminal_quiescent_topics
+    )
+    within_deadline = (
+        0.0 <= now - stop_wall <= command_timeout
+    )
+
+    if is_zero and within_deadline:
+        zero_seen = True
+    elif not is_zero and (strict_terminal_source or zero_seen):
+        reactivated = True
+
+    return zero_seen, reactivated
+
+
 def evaluate_stop_commands(
     *,
     now,
@@ -431,7 +474,7 @@ def evaluate_stop_commands(
     required_publisher_topics,
     latest_velocity,
     zero_by_deadline,
-    nonzero_after_stop,
+    nonzero_after_qualified_zero,
     publishers_present,
 ):
     """Evaluate command-stop evidence without changing watchdog state.
@@ -451,6 +494,7 @@ def evaluate_stop_commands(
     command_state = {}
     commands_stopped = True
     nonzero_topics = []
+    stale_topics = []
 
     for topic in required_topics:
         value = latest_velocity.get(topic)
@@ -464,17 +508,41 @@ def evaluate_stop_commands(
         post_stop_message = (
             value is not None and value[2] >= stop_wall
         )
-        no_later_nonzero = not nonzero_after_stop.get(topic, False)
+        no_later_nonzero = not nonzero_after_qualified_zero.get(
+            topic,
+            False,
+        )
         if not no_later_nonzero:
             nonzero_topics.append(topic)
 
+        sample_fresh = (
+            value is not None
+            and 0.0 <= now - value[2] <= command_timeout
+        )
+
+        normal_terminal_snapshot_required = (
+            normal_terminal_stop
+            and topic in terminal_quiescent_topics
+        )
         fresh_post_stop_zero = (
-            sample_zero
+            not normal_terminal_snapshot_required
+            and sample_zero
             and post_stop_message
+            and sample_fresh
             and zero_by_deadline.get(topic, False)
             and no_later_nonzero
             and (publisher_present or not publisher_required)
         )
+        stale_post_stop_zero = (
+            not normal_terminal_snapshot_required
+            and sample_zero
+            and post_stop_message
+            and zero_by_deadline.get(topic, False)
+            and no_later_nonzero
+            and not sample_fresh
+        )
+        if stale_post_stop_zero:
+            stale_topics.append(topic)
         terminal_quiescence = (
             normal_terminal_stop
             and topic in terminal_quiescent_topics
@@ -501,11 +569,13 @@ def evaluate_stop_commands(
             'linear': None if value is None else value[0],
             'angular': None if value is None else value[1],
             'post_stop_message': post_stop_message,
+            'sample_fresh': sample_fresh,
             'zero_seen_by_deadline': zero_by_deadline.get(topic, False),
             'publishers_present': publisher_present,
             'publisher_required': publisher_required,
-            'nonzero_after_stop': not no_later_nonzero,
+            'nonzero_after_qualified_zero': not no_later_nonzero,
             'fresh_post_stop_zero': fresh_post_stop_zero,
+            'stale_post_stop_zero': stale_post_stop_zero,
             'terminal_quiescence_allowed': (
                 topic in terminal_quiescent_topics
             ),
@@ -524,6 +594,7 @@ def evaluate_stop_commands(
             not commands_stopped and elapsed >= command_timeout
         ),
         'nonzero_topics': nonzero_topics,
+        'stale_topics': stale_topics,
         'topics': command_state,
     }
 
@@ -797,7 +868,7 @@ class FirstMotionWatchdog(Node):
         self._stop_phase_wall = None
         self._command_stop_confirmed = False
         self._command_zero_by_deadline = {}
-        self._command_nonzero_after_stop = {}
+        self._command_nonzero_after_qualified_zero = {}
         self._terminal_quiescence_at_stop = {}
         self._last_command_stop_evaluation = None
         self._last_odometry_stop_evaluation = None
@@ -1148,18 +1219,31 @@ class FirstMotionWatchdog(Node):
             and self._stop_phase_wall is not None
             and source in self._required_stop_command_topics
         ):
-            is_zero = (
-                linear <= self._pre_goal_command_epsilon
-                and angular <= self._pre_goal_command_epsilon
+            (
+                self._command_zero_by_deadline[source],
+                self._command_nonzero_after_qualified_zero[source],
+            ) = update_stop_command_evidence(
+                source=source,
+                linear=linear,
+                angular=angular,
+                now=now,
+                stop_wall=self._stop_phase_wall,
+                command_timeout=self._post_goal_command_stop_timeout,
+                zero_epsilon=self._pre_goal_command_epsilon,
+                normal_terminal_stop=(
+                    not self._aborted
+                    and self._goal_start_wall is not None
+                    and self._goal_terminal_wall
+                    == self._stop_phase_wall
+                ),
+                terminal_quiescent_topics=(
+                    self._terminal_quiescent_command_topics
+                ),
+                zero_by_deadline=self._command_zero_by_deadline,
+                nonzero_after_qualified_zero=(
+                    self._command_nonzero_after_qualified_zero
+                ),
             )
-            if not is_zero:
-                self._command_zero_by_deadline[source] = False
-                self._command_nonzero_after_stop[source] = True
-            elif (
-                now - self._stop_phase_wall
-                <= self._post_goal_command_stop_timeout
-            ):
-                self._command_zero_by_deadline[source] = True
         if is_odometry and self._stop_phase_wall is not None:
             if (
                 linear <= self._post_goal_linear
@@ -1348,7 +1432,7 @@ class FirstMotionWatchdog(Node):
         self._command_zero_by_deadline = {
             topic: False for topic in self._required_stop_command_topics
         }
-        self._command_nonzero_after_stop = {
+        self._command_nonzero_after_qualified_zero = {
             topic: False for topic in self._required_stop_command_topics
         }
         self._terminal_quiescence_at_stop = (
@@ -1482,7 +1566,9 @@ class FirstMotionWatchdog(Node):
             required_publisher_topics=self._required_publisher_topics,
             latest_velocity=self._latest_velocity,
             zero_by_deadline=self._command_zero_by_deadline,
-            nonzero_after_stop=self._command_nonzero_after_stop,
+            nonzero_after_qualified_zero=(
+                self._command_nonzero_after_qualified_zero
+            ),
             publishers_present=publishers_present,
         )
         self._last_command_stop_evaluation = command_evaluation
@@ -1494,8 +1580,25 @@ class FirstMotionWatchdog(Node):
             self._stop_failure(
                 'POST_STOP_NONZERO_COMMAND',
                 command_evaluation['topics'],
-                'no nonzero command on any monitored stage after the stop '
-                'epoch',
+                'no upstream command after its terminal zero and no '
+                'downstream reactivation after a qualifying zero',
+            )
+            return
+        if (
+            command_evaluation['stale_topics']
+            and not self._stop_failure_published
+        ):
+            self._stop_failure(
+                'POST_STOP_COMMAND_STALE',
+                command_evaluation['topics'],
+                {
+                    'required_topics': (
+                        self._required_stop_command_topics
+                    ),
+                    'freshness_sec': (
+                        self._post_goal_command_stop_timeout
+                    ),
+                },
             )
             return
         if (
