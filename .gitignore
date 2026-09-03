@@ -20,6 +20,7 @@ venv/
 
 # Large datasets
 datasets/*
+!datasets/.gitkeep
 
 # Experiment temporary files
 *.log
