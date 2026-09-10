@@ -8,6 +8,16 @@ Last updated: 2026-09-02
 
 P1-B run `20260831T182123Z_j100_warehouse_p1b_r01` executed exactly one live-map-selected 1.0 m NavigateToPose goal on 2026-08-31. The complete visible pre-motion gate passed, the goal was accepted and returned `SUCCEEDED` in 3.361 seconds, command velocities remained inside the approved envelope, no recovery/TF/lifecycle/corridor failure occurred, and the robot stopped. The watchdog then latched `COMMAND_STOP_TIMEOUT` because its old stop contract treated the terminal status as a simultaneous hard-zero boundary across the asynchronous command chain. Under the preregistered classification precedence, P1-B r01 is **`aborted_for_safety`**, so P1-B has not passed and P1-C is blocked. The stop contract is now stage-aware and statically validated, but no runtime revalidation was executed; the r01 result and both gate states therefore remain unchanged. All physical-robot work remains blocked pending its later approved gates. Later ML, aerial-feature, HERCULES, and reinforcement-learning work has not started.
 
+## HERCULES UAV–UGV Data-Collection Pilot (scoped stretch goal)
+
+Automated synchronized UAV-UGV capture mirroring Fortin et al. (arXiv:2409.18253).
+Does not change the official phase status. Plan: `docs/HERCULES_PILOT_PLAN.md`.
+
+- 2026-09-10 — Step 1 (plan) approved with 7 locked decisions.
+- 2026-09-10 — Step A done: `ml/terrain_costs/labels.py` (sim-agnostic Mz/Momega,
+  numpy-only Welch, `alpha` always a parameter, scipy-swappable backend); 23/23
+  synthetic unit tests pass.
+
 ## Mandatory Phase Validation Rule
 
 Every major phase must proceed in this order:
