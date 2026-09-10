@@ -8,6 +8,19 @@ Last updated: 2026-09-02
 
 P1-B run `20260831T182123Z_j100_warehouse_p1b_r01` executed exactly one live-map-selected 1.0 m NavigateToPose goal on 2026-08-31. The complete visible pre-motion gate passed, the goal was accepted and returned `SUCCEEDED` in 3.361 seconds, command velocities remained inside the approved envelope, no recovery/TF/lifecycle/corridor failure occurred, and the robot stopped. The watchdog then latched `COMMAND_STOP_TIMEOUT` because its old stop contract treated the terminal status as a simultaneous hard-zero boundary across the asynchronous command chain. Under the preregistered classification precedence, P1-B r01 is **`aborted_for_safety`**, so P1-B has not passed and P1-C is blocked. The stop contract is now stage-aware and statically validated, but no runtime revalidation was executed; the r01 result and both gate states therefore remain unchanged. All physical-robot work remains blocked pending its later approved gates. Later ML, aerial-feature, HERCULES, and reinforcement-learning work has not started.
 
+## Cesium for Unreal — Linux setup (scoped, UE5/HERCULES side)
+
+Validate Cesium for Unreal on a small area toward a geo-registered Sherbrooke
+off-road environment. Plan: `docs/CESIUM_SETUP_PLAN.md`. Does not change phase status.
+
+- 2026-09-10 — Step 1 (plan) approved. Finding: no HERCULES-upstream Cesium Linux
+  fix exists; Cesium v2.11.1 is already installed and already streaming Google 3D
+  Tiles in `Blocks.uproject`.
+- 2026-09-10 — Step 2 (verify) done: headless load check PASS — CesiumForUnreal
+  mounts + both modules load + runtime initializes, zero Cesium errors on Linux
+  UE 5.2.1. Nothing to build/fix. Startup map is `/Game/CityMap` (problematic);
+  crash history is Vulkan GPU-contention, not plugin-related.
+
 ## HERCULES UAV–UGV Data-Collection Pilot (scoped stretch goal)
 
 Automated synchronized UAV-UGV capture mirroring Fortin et al. (arXiv:2409.18253).
@@ -17,6 +30,10 @@ Does not change the official phase status. Plan: `docs/HERCULES_PILOT_PLAN.md`.
 - 2026-09-10 — Step A done: `ml/terrain_costs/labels.py` (sim-agnostic Mz/Momega,
   numpy-only Welch, `alpha` always a parameter, scipy-swappable backend); 23/23
   synthetic unit tests pass.
+- 2026-09-10 — Step B (config) done: `pilot_leader_follower.json` (Husky IMU +
+  RGB, Drone nadir RGB, SteppableClock); launch wrappers now use that one file.
+  SteppableClock confirmed a no-op (Hero mode already defaults to it). Manual
+  WASD teleop smoke test pending user run.
 
 ## Mandatory Phase Validation Rule
 
