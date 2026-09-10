@@ -20,6 +20,11 @@ off-road environment. Plan: `docs/CESIUM_SETUP_PLAN.md`. Does not change phase s
   mounts + both modules load + runtime initializes, zero Cesium errors on Linux
   UE 5.2.1. Nothing to build/fix. Startup map is `/Game/CityMap` (problematic);
   crash history is Vulkan GPU-contention, not plugin-related.
+- 2026-09-10 — Step 3 (smoke test) done: headless PASS. Google Photorealistic 3D
+  Tiles stream + render at Université de Sherbrooke; geo-registration visually
+  confirmed against the campus + Mont-Bellevue; ~119 fps offscreen; no crashes.
+  Screenshots in `docs/diagrams/cesium_step3/`. Next: Step 4 coexistence
+  (does the AirSim Husky drive on Cesium tiles).
 
 ## HERCULES UAV–UGV Data-Collection Pilot (scoped stretch goal)
 

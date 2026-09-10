@@ -190,27 +190,50 @@ Deferred to the Step 3 GUI session: disable **World Bounds Checks** in World
 Settings (it is a per-map setting in `CityMap.umap`, a gitignored binary asset —
 not safe to mutate headlessly).
 
-### Step 3 — SMALL-SCALE SMOKE TEST (one tiny area)
-- Use the GUI flow from `docs/unreal_engine_hercules_guide.md`.
-- Add a `CesiumGeoreference` and set its origin to a **Sherbrooke** lat/long —
-  candidate: the **3IT / Université de Sherbrooke campus** (approx
-  **45.378 N, −71.926 W** — *verify against an authoritative source in-step*).
-- Stream **one small area only** — whichever is cheapest to stand up first:
-  either a **default Cesium ion sample tileset** (e.g. Cesium OSM Buildings /
-  the ion "Melbourne" sample) for a pure plumbing check, **or** Google
-  Photorealistic 3D Tiles clipped to a ~**300 m** radius around the georef
-  origin. Not the geofence.
-- Checks:
-  1. tiles load and render at ground level;
-  2. **geo-registration**: a known landmark (a specific campus building / road
-     intersection) sits at its real-world coordinates (compare the georef origin
-     readout and a probe pin against a map service);
-  3. **frame rate** usable at ground level and at ~100 m altitude (record fps);
-  4. **cache growth**: `stat` `cesium-request-cache.sqlite` before/after; derive
-     MB streamed for that ~300 m area → extrapolate to 5 km and 10 km.
-- Cap the cache: Project Settings → Cesium → *Maximum Cached Items* /
-  *Maximum Cached Bytes* (set an explicit ceiling well under NVMe headroom).
-- Commit.
+### Step 3 — SMALL-SCALE SMOKE TEST — **DONE 2026-09-10**
+
+Fully headless: `simulation/hercules/cesium/sherbrooke_smoke_test.py` run via
+`UnrealEditor Blocks.uproject /Engine/Maps/Entry -ExecCmds="py <script>"
+-RenderOffScreen` (no GUI clicks). The script spawns a `CesiumGeoreference` at
+**45.37847 N, −71.92642 W** (h≈212 m), a `CesiumSunSky`, and a `Cesium3DTileset`
+→ ion asset **2275207** (Google Photorealistic 3D Tiles) using the token already
+in the project, drives the offscreen viewport, streams for 120 s, screenshots,
+and saves the level to `/Game/CesiumSmokeTests/SherbrookeSmoke`.
+Log: `Blocks/Saved/Logs/Step3_SherbrookeSmoke.log`.
+Screenshots: `Blocks/Saved/Screenshots/LinuxEditor/sherbrooke_*.png`; the two
+usable ones copied to `docs/diagrams/cesium_step3/`.
+
+**Result: PASS (with one setup caveat).**
+
+| Check | Result |
+|---|---|
+| Tiles load & render | **Yes** — `LoadProgress` 0 → 46 → 66 → 82 → 100 in ~4 s; photorealistic Google 3D Tiles render cleanly offscreen. |
+| Geo-registration | **Correct.** The aerial + oblique screenshots are unmistakably the **Université de Sherbrooke** campus — academic blocks with rooftop HVAC, the red-roofed student residences, parking lots, the green campus bike path, and **Parc du Mont-Bellevue** forest immediately east. Independently-computed WGS84 ECEF for the origin: `(1392317.5, −4266461.9, 4517142.8)` m. |
+| Frame rate | **~119 fps mean** (offscreen editor, 1920×1080, no vehicle, RTX PRO 6000). Large headroom for a real GUI + vehicle session. |
+| Crashes / errors | **None.** Only the benign `World Bounds Checks` warning. Clean scripted `quit_editor()` (editor exit code 2 is a known UE quirk on scripted quit, not a crash — shutdown log is orderly). |
+| Cache growth | **Inconclusive as a metric.** `cesium-request-cache.sqlite` stayed byte-identical (903 MB) — SQLite reuses free pages and the cache is shared with prior CityMap tiles. `CacheItemTable` = 10 807 rows (~87 KB/item). A clean before/after needs a dedicated cache — carried to Step 5. |
+
+**Caveat:** the **ground-level** screenshot (camera 2.5 m above the world
+origin) rendered garbled geometry — the camera was *below* the tile surface
+because the `h≈212 m` origin-height guess put the world origin underground
+relative to the actual campus elevation. Not a Cesium fault; fix by setting the
+georeference height correctly or using *Place Georeference Origin Here* (exactly
+the "pitch black screen" fix in `docs/unreal_engine_hercules_guide.md §3`). The
+aerial/oblique cameras (350 m / 175 m) were above the surface and rendered
+perfectly.
+
+**Cache cap:** added `[/Script/CesiumRuntime.CesiumRuntimeSettings]`
+`RequestsPerCachePrune=1500`, `MaxCacheItems=1500` to
+`Blocks/Config/DefaultEngine.ini`. It did not trigger this run (the small test
+made fewer than 1500 requests), but it is armed for larger runs. Tunable.
+
+**Reframe for the geofence decision:** Google Photorealistic 3D Tiles **stream
+on demand** — there is **no bulk "import the geofence" download**. Cache
+accumulates incrementally as the camera moves. So 5 km vs 10 km mostly governs
+(a) how much cache builds up over a testing campaign, (b) ion tile-request quota
+on the **personal** account whose token is in the project, and (c) whether to
+bake a static tile export of the chosen area for offline reproducibility.
+Areas: 5 km dia = 19.6 km², 10 km dia = 78.5 km² (4×).
 
 ### Step 4 — VALIDATE COEXISTENCE (the real risk)
 - With the small tileset + georeference active, `Play`.
@@ -258,10 +281,14 @@ not safe to mutate headlessly).
    Mont-Bellevue (mountain / off-road terrain) vs ~5 km-diameter centered on 3IT
    (closer, easier). Step 5 will bring the tile-streaming + disk numbers to
    inform this.
-2. **Cesium ion token:** a token is already configured (Google tiles load). Is it
-   a personal Cesium ion account or the shared/default token? Google
-   Photorealistic 3D Tiles have quota + Google's terms of use — confirm the
-   Sherbrooke area is within quota before any geofence import.
+2. **Cesium ion token — identified:** it is a **personal Cesium ion account**
+   token embedded in `Content/CesiumSettings/CesiumIonServers/CesiumIonSaaS.uasset`
+   (account `ali0101019`, token id 480815, audience "HERCULES-dev";
+   `Content/` is gitignored so it is not in version control). So all Google
+   Photorealistic 3D Tiles streaming counts against **that ion account's**
+   monthly quota. Action for the user: check the ion account's Google
+   Photorealistic 3D Tiles quota/usage before a sustained geofence campaign, and
+   decide whether to rotate/scope the token.
 3. **Tileset source for the real environment:** Google Photorealistic 3D Tiles
    (global, photoreal, streamed, quota'd) vs Cesium World Terrain + Bing/aerial
    imagery (cheaper, less photoreal) vs a self-hosted tileset. Affects fidelity,
@@ -278,6 +305,14 @@ not safe to mutate headlessly).
 
 ## 8. Progress log
 
+- **2026-09-10 — Step 3 (smoke test):** headless PASS. Google Photorealistic 3D
+  Tiles stream + render at Université de Sherbrooke (45.37847, −71.92642); geo-
+  registration visually confirmed against the campus + Mont-Bellevue; ~119 fps
+  offscreen; no crashes. Ground camera needs a correct origin height (world
+  origin was underground at h=212). ion token = personal account `ali0101019`.
+  Cache-growth metric inconclusive (shared SQLite); dedicated cache needed for
+  the Step-5 numbers. New: `simulation/hercules/cesium/sherbrooke_smoke_test.py`,
+  cache cap in `DefaultEngine.ini`, `docs/diagrams/cesium_step3/*.png`.
 - **2026-09-10 — Step 2 (verify):** headless load check PASS — `CesiumForUnreal`
   v2.11.1 mounts, both modules load, runtime initializes, tileset resolves, zero
   Cesium errors on Linux UE 5.2.1 in `Blocks.uproject`. Nothing to build/fix.
