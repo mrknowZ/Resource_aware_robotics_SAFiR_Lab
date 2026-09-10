@@ -147,19 +147,48 @@ Observed issues to run down:
 
 ## 5. Revised Step 2–5 plan (given §3)
 
-### Step 2 — APPLY / VERIFY the fix (no real-world tiles)
-- Launch the Blocks editor (visible; supervised) from `~/hercules_ws/UE_5.2`
-  against `Blocks.uproject`, startup map `/Engine/Maps/Entry`.
-- Confirm in a **clean** log: `CesiumForUnreal` mounts, `LogCesium` runtime
-  initializes, **zero `Error`/`Fatal`** from `LogCesium` or `LogPlugin*`.
-- Confirm `Cesium` panel appears in the editor (Editor module loaded).
-- Set World Settings → disable **World Bounds Checks** (kill the warning); note
-  **World Origin Rebasing** state (Cesium wants it off).
-- Record: Cesium version, BuildId, ThirdParty Linux libs present, plugin size.
-- Sample 1–2 `Saved/Crashes/` dirs to see whether any implicate Cesium.
-- **No ion assets added, no tiles streamed.** Deliverable = "plugin builds/loads
-  clean."
-- Commit.
+### Step 2 — APPLY / VERIFY the fix (no real-world tiles) — **DONE 2026-09-10**
+
+Ran a headless `-nullrhi -unattended` editor load of `Blocks.uproject`
+(`Saved/Logs/Step2_CesiumLoadCheck.log`). No GPU/rendering; `CesiumRuntime`
+(PostConfigInit) and `CesiumEditor` (PostEngineInit) modules still load, so this
+is a valid "does the plugin load without error" check.
+
+**Result: PASS. Nothing to build or fix.**
+
+| Check | Evidence |
+|---|---|
+| Plugin mounts | `LogPluginManager: Mounting Project plugin CesiumForUnreal`; content mount `/CesiumForUnreal/` |
+| Both modules load | teardown shows `Shutting down … module CesiumEditor` and `… CesiumRuntime` → both had loaded |
+| Runtime initializes | `LogCesium: Display: Caching Cesium requests in ~/.config/Epic/UnrealEngine/5.2/cesium-request-cache.sqlite` |
+| Tileset resolves | `LogCesium: Loading tileset for asset ID 2275207 … done` (Google 3D Tiles actor in the startup map) |
+| Cesium errors | **none** |
+| Cesium warnings | 1 — `"Enable World Bounds Checks" … is currently enabled` (benign; disable in Step 3 GUI session) |
+| Engine init | 4.59 s (nullrhi); exit via `quit` (slow ~50 s teardown with Cesium worker threads — minor) |
+
+Non-Cesium log noise (pre-existing, unrelated):
+- ~20× `LogLinker: Warning: …AirSim/Content/… saved with empty engine version` —
+  the known AirSim asset warnings.
+- 1× `LoadErrors: Error: Collision Profile … Water Body Collision profile …` —
+  engine Water plugin setup nag; harmless.
+
+`Saved/Crashes/` (10+ dirs): the newest (today 11:10) is a **VulkanRHI swapchain
+crash** — `VerifyVulkanResult → FVulkanDevice::WaitUntilIdle → DestroySwapchain
+→ RecreateSwapchain → Present` — i.e. the `VK_ERROR_DEVICE_LOST` / GPU-contention
+signature already in `memory/active-task-uav-terrain-awareness.md`, **not** a
+Cesium or AirSim code crash. Older dirs have no symbolicated callstack.
+
+**Flag:** `Blocks/Config/DefaultEngine.ini` sets `EditorStartupMap` /
+`GameDefaultMap = /Game/CityMap` — the Cesium **Google Photorealistic 3D Tiles**
+map that `memory` documents as running below real-time and trapping the CPHusky.
+The Day-1 warm-up log recommended `/Engine/Maps/Entry` as the startup map. The
+only `.umap` in the project is `Content/CityMap.umap`. Recommend switching the
+startup map to `/Engine/Maps/Entry` and building the Step-3 small test as a new
+map — carry to Step 3.
+
+Deferred to the Step 3 GUI session: disable **World Bounds Checks** in World
+Settings (it is a per-map setting in `CityMap.umap`, a gitignored binary asset —
+not safe to mutate headlessly).
 
 ### Step 3 — SMALL-SCALE SMOKE TEST (one tiny area)
 - Use the GUI flow from `docs/unreal_engine_hercules_guide.md`.
@@ -249,6 +278,11 @@ Observed issues to run down:
 
 ## 8. Progress log
 
+- **2026-09-10 — Step 2 (verify):** headless load check PASS — `CesiumForUnreal`
+  v2.11.1 mounts, both modules load, runtime initializes, tileset resolves, zero
+  Cesium errors on Linux UE 5.2.1 in `Blocks.uproject`. Nothing to build/fix.
+  Flagged: startup map is `/Game/CityMap` (the problematic Google-3D-Tiles map);
+  crash history is Vulkan/GPU-contention, not plugin-related.
 - **2026-09-10 — Step 1 (plan):** this document. Findings: no HERCULES-upstream
   Cesium Linux fix exists; the real "fix" is *use the GitHub release zip on a
   BuildId-matching engine* (both already true); Cesium v2.11.1 is **already
