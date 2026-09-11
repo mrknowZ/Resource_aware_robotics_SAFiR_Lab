@@ -1,0 +1,41 @@
+[INFO] [1788375678.126436880] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1788375678.127414058] [rosbag2_storage]: Opened database '/home/holetown/resource_aware_exploration/rosbags/20260902T185229Z_j100_warehouse_p1b_r02/20260902T185229Z_j100_warehouse_p1b_r02_0.db3' for READ_WRITE.
+[INFO] [1788375678.127939097] [rosbag2_recorder]: Listening for topics...
+[INFO] [1788375678.127943897] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1788375678.128820063] [rosbag2_recorder]: Subscribed to topic '/j100_0000/first_motion_watchdog/event'
+[INFO] [1788375678.128871014] [rosbag2_recorder]: Recording...
+[INFO] [1788375678.231309221] [rosbag2_recorder]: Subscribed to topic '/j100_0000/navigate_through_poses/_action/status'
+[INFO] [1788375678.232374300] [rosbag2_recorder]: Subscribed to topic '/j100_0000/global_costmap/global_costmap/transition_event'
+[INFO] [1788375678.232970441] [rosbag2_recorder]: Subscribed to topic '/j100_0000/local_costmap/local_costmap/transition_event'
+[INFO] [1788375678.233946559] [rosbag2_recorder]: Subscribed to topic '/j100_0000/local_costmap/costmap'
+[INFO] [1788375678.234402307] [rosbag2_recorder]: Subscribed to topic '/j100_0000/bt_navigator/transition_event'
+[INFO] [1788375678.235013608] [rosbag2_recorder]: Subscribed to topic '/j100_0000/first_motion/isolated/marker_source_cmd_vel'
+[INFO] [1788375678.235434086] [rosbag2_recorder]: Subscribed to topic '/j100_0000/first_motion/isolated/behavior_cmd_vel'
+[INFO] [1788375678.235861574] [rosbag2_recorder]: Subscribed to topic '/j100_0000/first_motion/isolated/joy_source_cmd_vel'
+[INFO] [1788375678.236250201] [rosbag2_recorder]: Subscribed to topic '/j100_0000/controller_server/transition_event'
+[INFO] [1788375678.236645038] [rosbag2_recorder]: Subscribed to topic '/j100_0000/waypoint_follower/transition_event'
+[INFO] [1788375678.237035965] [rosbag2_recorder]: Subscribed to topic '/j100_0000/navigate_to_pose/_action/status'
+[WARN] [1788375678.237355541] [ROSBAG2_TRANSPORT]: Some, but not all, publishers on topic "/j100_0000/tf" are offering RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL. Falling back to RMW_QOS_POLICY_DURABILITY_VOLATILE as it will connect to all publishers. Previously-published latched messages will not be retrieved.
+[INFO] [1788375678.237949652] [rosbag2_recorder]: Subscribed to topic '/j100_0000/tf'
+[INFO] [1788375678.238959500] [rosbag2_recorder]: Subscribed to topic '/j100_0000/navigate_to_pose/_action/feedback'
+[INFO] [1788375678.239374758] [rosbag2_recorder]: Subscribed to topic '/j100_0000/platform_velocity_controller/cmd_vel_out'
+[INFO] [1788375678.239969729] [rosbag2_recorder]: Subscribed to topic '/j100_0000/platform/odom/filtered'
+[INFO] [1788375678.240700212] [rosbag2_recorder]: Subscribed to topic '/j100_0000/cmd_vel_nav'
+[INFO] [1788375678.241214351] [rosbag2_recorder]: Subscribed to topic '/j100_0000/planner_server/transition_event'
+[INFO] [1788375678.241733371] [rosbag2_recorder]: Subscribed to topic '/j100_0000/platform/odom'
+[INFO] [1788375678.242239260] [rosbag2_recorder]: Subscribed to topic '/j100_0000/platform/cmd_vel_unstamped'
+[INFO] [1788375678.242704218] [rosbag2_recorder]: Subscribed to topic '/j100_0000/plan'
+[INFO] [1788375678.243111136] [rosbag2_recorder]: Subscribed to topic '/j100_0000/behavior_server/transition_event'
+[INFO] [1788375678.243475872] [rosbag2_recorder]: Subscribed to topic '/j100_0000/global_costmap/costmap'
+[INFO] [1788375678.243901320] [rosbag2_recorder]: Subscribed to topic '/j100_0000/tf_static'
+[INFO] [1788375679.154952351] [rosbag2_recorder]: Subscribed to topic '/j100_0000/smoother_server/transition_event'
+[INFO] [1788375679.155554042] [rosbag2_recorder]: Subscribed to topic '/j100_0000/velocity_smoother/transition_event'
+[INFO] [1788375679.156328666] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1788375679.156858066] [rosbag2_recorder]: Subscribed to topic '/j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel'
+[INFO] [1788375679.157332385] [rosbag2_recorder]: Subscribed to topic '/map_metadata'
+[INFO] [1788375679.158136409] [rosbag2_recorder]: Subscribed to topic '/j100_0000/sensors/lidar3d_0/scan'
+[INFO] [1788375679.158584427] [rosbag2_recorder]: Subscribed to topic '/j100_0000/cmd_vel'
+[INFO] [1788375679.159009525] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1788375722.668731641] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1788375722.670275706] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1788375722.670322797] [rosbag2_recorder]: Recording stopped

@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""
+hercules_teleop.py
+Interactive Multi-Robot Teleoperation Console for HERCULES + resource_aware_exploration.
+Provides unified control over Husky UGV and Drone UAV via standard ROS 2 interfaces.
+"""
+
+import os
+import sys
+import select
+import termios
+import tty
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from std_srvs.srv import Trigger, SetBool
+from std_msgs.msg import String
+
+HELP_TEXT = """
+===========================================================
+  HERCULES Heterogeneous Multi-Robot Control Console
+===========================================================
+ Husky UGV Controls:           UAV Drone Controls:
+    w : Forward                   t : Takeoff (climb to 8m)
+    s : Backward                  l : Land
+    a : Turn Left                 f : Toggle Auto-Follow Husky
+    d : Turn Right                u : Ascend
+  space : Emergency Stop          o : Descend
+                                  i / k : Forward / Backward
+                                  j / ; : Turn Left / Right
+
+ Speed:
+    1 - 5 : Set Husky Speed (0.5 to 2.5 m/s)
+    q     : Quit
+===========================================================
+"""
+
+
+class TeleopConsole(Node):
+    def __init__(self):
+        super().__init__('hercules_teleop_console')
+
+        # Publishers
+        self.pub_husky_cmd = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.pub_drone_cmd = self.create_publisher(Twist, '/drone/cmd_vel', 10)
+
+        # Service clients for Drone
+        self.cli_takeoff = self.create_client(Trigger, '/drone/takeoff')
+        self.cli_land = self.create_client(Trigger, '/drone/land')
+        self.cli_follow = self.create_client(SetBool, '/drone/set_follow_husky')
+
+        # Drone status subscriber
+        self.sub_drone_status = self.create_subscription(
+            String, '/drone/status', self.status_cb, 10
+        )
+        self.last_status = "Unknown"
+        self.auto_follow = True
+
+        self.husky_lin_speed = 1.5
+        self.husky_ang_speed = 1.0
+
+    def status_cb(self, msg: String):
+        self.last_status = msg.data
+
+    def send_husky(self, vx, wz):
+        t = Twist()
+        t.linear.x = float(vx)
+        t.angular.z = float(wz)
+        self.pub_husky_cmd.publish(t)
+
+    def send_drone(self, vx=0.0, vy=0.0, vz=0.0, wz=0.0):
+        t = Twist()
+        t.linear.x = float(vx)
+        t.linear.y = float(vy)
+        t.linear.z = float(vz)
+        t.angular.z = float(wz)
+        self.pub_drone_cmd.publish(t)
+
+    def call_takeoff(self):
+        if self.cli_takeoff.wait_for_service(timeout_sec=1.0):
+            req = Trigger.Request()
+            self.cli_takeoff.call_async(req)
+            print(">>> Sent Drone Takeoff Command")
+        else:
+            print("[Warning] /drone/takeoff service not available")
+
+    def call_land(self):
+        if self.cli_land.wait_for_service(timeout_sec=1.0):
+            req = Trigger.Request()
+            self.cli_land.call_async(req)
+            print(">>> Sent Drone Land Command")
+        else:
+            print("[Warning] /drone/land service not available")
+
+    def toggle_follow(self):
+        self.auto_follow = not self.auto_follow
+        if self.cli_follow.wait_for_service(timeout_sec=1.0):
+            req = SetBool.Request()
+            req.data = self.auto_follow
+            self.cli_follow.call_async(req)
+            print(f">>> Drone Auto-Follow Husky: {self.auto_follow}")
+        else:
+            print(f"[Notice] Auto-follow set to {self.auto_follow} (service offline)")
+
+
+def get_key(settings):
+    tty.setraw(sys.stdin.fileno())
+    rlist, _, _ = select.select([sys.stdin], [], [], 0.05)
+    if rlist:
+        key = sys.stdin.read(1)
+    else:
+        key = ''
+    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, settings)
+    return key
+
+
+def main():
+    settings = termios.tcgetattr(sys.stdin)
+    rclpy.init()
+    node = TeleopConsole()
+
+    print(HELP_TEXT)
+
+    try:
+        while rclpy.ok():
+            rclpy.spin_once(node, timeout_sec=0.01)
+            key = get_key(settings)
+
+            if key == 'q':
+                break
+            elif key == 'w':
+                node.send_husky(node.husky_lin_speed, 0.0)
+            elif key == 's':
+                node.send_husky(-node.husky_lin_speed, 0.0)
+            elif key == 'a':
+                node.send_husky(0.0, node.husky_ang_speed)
+            elif key == 'd':
+                node.send_husky(0.0, -node.husky_ang_speed)
+            elif key == ' ':
+                node.send_husky(0.0, 0.0)
+                node.send_drone(0.0, 0.0, 0.0, 0.0)
+            elif key == 't':
+                node.call_takeoff()
+            elif key == 'l':
+                node.call_land()
+            elif key == 'f':
+                node.toggle_follow()
+            elif key == 'u':
+                node.send_drone(vz=1.5)  # ascend
+            elif key == 'o':
+                node.send_drone(vz=-1.5) # descend
+            elif key == 'i':
+                node.send_drone(vx=2.0)
+            elif key == 'k':
+                node.send_drone(vx=-2.0)
+            elif key == 'j':
+                node.send_drone(wz=1.0)
+            elif key == ';':
+                node.send_drone(wz=-1.0)
+            elif key in ['1', '2', '3', '4', '5']:
+                node.husky_lin_speed = int(key) * 0.5
+                print(f"Husky Speed set to: {node.husky_lin_speed} m/s")
+
+    except Exception as e:
+        print("Error:", e)
+    finally:
+        termios.tcsetattr(sys.stdin, termios.TCSADRAIN, settings)
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

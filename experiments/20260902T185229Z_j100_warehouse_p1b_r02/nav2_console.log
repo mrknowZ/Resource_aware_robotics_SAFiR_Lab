@@ -1,0 +1,186 @@
+[INFO] [launch]: All log files can be found below /home/holetown/resource_aware_exploration/experiments/20260902T185229Z_j100_warehouse_p1b_r02/runtime_logs/2026-09-02-14-59-17-081407-holetown-desktop-259965
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [259970]
+[INFO] [smoother_server-2]: process started with pid [259972]
+[INFO] [planner_server-3]: process started with pid [259974]
+[INFO] [behavior_server-4]: process started with pid [259976]
+[INFO] [bt_navigator-5]: process started with pid [259978]
+[INFO] [waypoint_follower-6]: process started with pid [259980]
+[INFO] [velocity_smoother-7]: process started with pid [259982]
+[INFO] [lifecycle_manager-8]: process started with pid [259984]
+[waypoint_follower-6] [INFO] [1788375557.197193543] [j100_0000.waypoint_follower]: 
+[waypoint_follower-6] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-6] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1788375557.197422239] [j100_0000.planner_server]: 
+[planner_server-3] 	planner_server lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-6] [INFO] [1788375557.197505861] [j100_0000.waypoint_follower]: Creating
+[planner_server-3] [INFO] [1788375557.198059745] [j100_0000.planner_server]: Creating
+[lifecycle_manager-8] [INFO] [1788375557.199946213] [j100_0000.lifecycle_manager_navigation]: Creating
+[velocity_smoother-7] [INFO] [1788375557.201284697] [j100_0000.velocity_smoother]: 
+[velocity_smoother-7] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-7] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-8] [INFO] [1788375557.201567984] [j100_0000.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-2] [INFO] [1788375557.201899693] [j100_0000.smoother_server]: 
+[smoother_server-2] 	smoother_server lifecycle node launched. 
+[smoother_server-2] 	Waiting on external lifecycle transitions to activate
+[smoother_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1788375557.202428817] [j100_0000.controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO] [1788375557.202464977] [j100_0000.bt_navigator]: 
+[bt_navigator-5] 	bt_navigator lifecycle node launched. 
+[bt_navigator-5] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-5] [INFO] [1788375557.202521529] [j100_0000.bt_navigator]: Creating
+[smoother_server-2] [INFO] [1788375557.202518899] [j100_0000.smoother_server]: Creating smoother server
+[behavior_server-4] [INFO] [1788375557.203616977] [j100_0000.behavior_server]: 
+[behavior_server-4] 	behavior_server lifecycle node launched. 
+[behavior_server-4] 	Waiting on external lifecycle transitions to activate
+[behavior_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1788375557.204148260] [j100_0000.controller_server]: Creating controller server
+[planner_server-3] [INFO] [1788375557.204918530] [j100_0000.global_costmap.global_costmap]: 
+[planner_server-3] 	global_costmap lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1788375557.205127566] [j100_0000.global_costmap.global_costmap]: Creating Costmap
+[controller_server-1] [INFO] [1788375557.213874529] [j100_0000.local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1788375557.214140286] [j100_0000.local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-8] [INFO] [1788375557.294509510] [j100_0000.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO] [1788375557.294548721] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1788375557.294776267] [j100_0000.controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1788375557.295081015] [j100_0000.controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1788375557.295218208] [j100_0000.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1788375557.295247979] [j100_0000.local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1788375557.299168649] [j100_0000.local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1788375557.301245852] [j100_0000.local_costmap.local_costmap]: Subscribing to the map topic (/j100_0000/map) with transient local durability
+[controller_server-1] [INFO] [1788375557.302042663] [j100_0000.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1788375557.302059843] [j100_0000.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-1] [INFO] [1788375557.302403732] [j100_0000.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1788375557.306347303] [j100_0000.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-1] [INFO] [1788375557.306365093] [j100_0000.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1788375557.306715432] [j100_0000.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1788375557.309863233] [j100_0000.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO] [1788375557.310212552] [j100_0000.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1788375557.310379476] [j100_0000.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1788375557.311019902] [j100_0000.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-1] [INFO] [1788375557.311551896] [j100_0000.controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-1] [INFO] [1788375557.312498370] [j100_0000.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 599 X 503 at 0.050000 m/pix
+[controller_server-1] [INFO] [1788375557.315855086] [j100_0000.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-1] [INFO] [1788375557.316113112] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.316176254] [j100_0000.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-1] [INFO] [1788375557.316434471] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.316502382] [j100_0000.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-1] [INFO] [1788375557.316598795] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.316665276] [j100_0000.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-1] [INFO] [1788375557.316831861] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.316901242] [j100_0000.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-1] [INFO] [1788375557.317058836] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.317115648] [j100_0000.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-1] [INFO] [1788375557.317229271] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.317287302] [j100_0000.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-1] [INFO] [1788375557.317405895] [j100_0000.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1788375557.317442766] [j100_0000.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-8] [INFO] [1788375557.320450783] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-2] [INFO] [1788375558.272654894] [j100_0000.smoother_server]: Configuring smoother server
+[smoother_server-2] [INFO] [1788375558.277934498] [j100_0000.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-2] [INFO] [1788375558.278343538] [j100_0000.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-8] [INFO] [1788375558.281989211] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-3] [INFO] [1788375558.282159486] [j100_0000.planner_server]: Configuring
+[planner_server-3] [INFO] [1788375558.282189586] [j100_0000.global_costmap.global_costmap]: Configuring
+[planner_server-3] [INFO] [1788375558.285406118] [j100_0000.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-3] [INFO] [1788375558.287333878] [j100_0000.global_costmap.global_costmap]: Subscribing to the map topic (/j100_0000/map) with transient local durability
+[planner_server-3] [INFO] [1788375558.288270502] [j100_0000.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-3] [INFO] [1788375558.288285392] [j100_0000.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-3] [INFO] [1788375558.288688222] [j100_0000.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-3] [INFO] [1788375558.290884648] [j100_0000.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-3] [INFO] [1788375558.290899599] [j100_0000.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-3] [INFO] [1788375558.291428952] [j100_0000.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-3] [INFO] [1788375558.295918486] [j100_0000.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-3] [INFO] [1788375558.295954177] [j100_0000.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1788375558.296292566] [j100_0000.planner_server]: Planner Server has GridBased  planners available.
+[planner_server-3] [INFO] [1788375558.298654866] [j100_0000.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 599 X 503 at 0.050000 m/pix
+[lifecycle_manager-8] [INFO] [1788375558.300962185] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-4] [INFO] [1788375558.301152270] [j100_0000.behavior_server]: Configuring
+[behavior_server-4] [INFO] [1788375558.306201709] [j100_0000.behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-4] [INFO] [1788375558.306579778] [j100_0000.behavior_server]: Configuring wait
+[lifecycle_manager-8] [INFO] [1788375558.309854072] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1788375558.310001015] [j100_0000.bt_navigator]: Configuring
+[lifecycle_manager-8] [INFO] [1788375558.339291122] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO] [1788375558.339437156] [j100_0000.waypoint_follower]: Configuring
+[waypoint_follower-6] [INFO] [1788375558.344799743] [j100_0000.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-8] [INFO] [1788375558.345310936] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-7] [INFO] [1788375558.345618963] [j100_0000.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-8] [INFO] [1788375558.347974673] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1788375558.348055686] [j100_0000.controller_server]: Activating
+[controller_server-1] [INFO] [1788375558.348084366] [j100_0000.local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1788375558.348093917] [j100_0000.local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1788375558.348159958] [j100_0000.local_costmap.local_costmap]: start
+[controller_server-1] [INFO] [1788375558.598721516] [j100_0000.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375558.701965457] [j100_0000.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-8] [INFO] [1788375558.702015819] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-2] [INFO] [1788375558.702292486] [j100_0000.smoother_server]: Activating
+[smoother_server-2] [INFO] [1788375558.702323687] [j100_0000.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375558.804879581] [j100_0000.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-8] [INFO] [1788375558.804932312] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-3] [INFO] [1788375558.805216220] [j100_0000.planner_server]: Activating
+[planner_server-3] [INFO] [1788375558.805274861] [j100_0000.global_costmap.global_costmap]: Activating
+[planner_server-3] [INFO] [1788375558.805290492] [j100_0000.global_costmap.global_costmap]: Checking transform
+[planner_server-3] [INFO] [1788375558.805400784] [j100_0000.global_costmap.global_costmap]: start
+[planner_server-3] [INFO] [1788375559.856269895] [j100_0000.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1788375559.857318762] [j100_0000.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375559.960264319] [j100_0000.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-8] [INFO] [1788375559.960321080] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-4] [INFO] [1788375559.960587617] [j100_0000.behavior_server]: Activating
+[behavior_server-4] [INFO] [1788375559.960624188] [j100_0000.behavior_server]: Activating wait
+[behavior_server-4] [INFO] [1788375559.960640269] [j100_0000.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375560.063665414] [j100_0000.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-8] [INFO] [1788375560.063694255] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1788375560.063814198] [j100_0000.bt_navigator]: Activating
+[bt_navigator-5] [INFO] [1788375560.072349134] [j100_0000.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375560.174833813] [j100_0000.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-8] [INFO] [1788375560.174897494] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO] [1788375560.175201692] [j100_0000.waypoint_follower]: Activating
+[waypoint_follower-6] [INFO] [1788375560.175236903] [j100_0000.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375560.278293616] [j100_0000.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-8] [INFO] [1788375560.278332957] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-7] [INFO] [1788375560.278574443] [j100_0000.velocity_smoother]: Activating
+[velocity_smoother-7] [INFO] [1788375560.278637645] [j100_0000.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788375560.382010626] [j100_0000.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-8] [INFO] [1788375560.382052127] [j100_0000.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO] [1788375560.382060607] [j100_0000.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-1] [INFO] [1788375865.721288640] [j100_0000.local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar3d_0_laser' at time 506.751 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-8] [INFO] [1788377366.398489240] [j100_0000.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-8] [INFO] [1788377366.398539039] [j100_0000.lifecycle_manager_navigation]: [34m[1mPausing managed nodes...[0m[0m
+[lifecycle_manager-8] [INFO] [1788377366.398544889] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[velocity_smoother-7] [INFO] [1788377366.398792194] [j100_0000.velocity_smoother]: Deactivating
+[velocity_smoother-7] [INFO] [1788377366.398861402] [j100_0000.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377366.510603999] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[waypoint_follower-6] [INFO] [1788377366.510864314] [j100_0000.waypoint_follower]: Deactivating
+[waypoint_follower-6] [INFO] [1788377366.510904293] [j100_0000.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377366.622412585] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[bt_navigator-5] [INFO] [1788377366.622589731] [j100_0000.bt_navigator]: Deactivating
+[bt_navigator-5] [INFO] [1788377366.622631550] [j100_0000.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377366.734229050] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[behavior_server-4] [INFO] [1788377366.734394017] [j100_0000.behavior_server]: Deactivating
+[behavior_server-4] [INFO] [1788377366.734444046] [j100_0000.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377366.846062435] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[planner_server-3] [INFO] [1788377366.846241781] [j100_0000.planner_server]: Deactivating
+[planner_server-3] [INFO] [1788377366.846298000] [j100_0000.global_costmap.global_costmap]: Deactivating
+[planner_server-3] [INFO] [1788377367.805582155] [j100_0000.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1788377367.805616474] [j100_0000.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377367.917492800] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[smoother_server-2] [INFO] [1788377367.917689246] [j100_0000.smoother_server]: Deactivating
+[smoother_server-2] [INFO] [1788377367.917740305] [j100_0000.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377368.029344378] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[controller_server-1] [INFO] [1788377368.029498445] [j100_0000.controller_server]: Deactivating
+[controller_server-1] [INFO] [1788377368.029570143] [j100_0000.local_costmap.local_costmap]: Deactivating
+[controller_server-1] [INFO] [1788377368.148395549] [j100_0000.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1788377368.260000033] [j100_0000.lifecycle_manager_navigation]: [34m[1mManaged nodes have been paused[0m[0m

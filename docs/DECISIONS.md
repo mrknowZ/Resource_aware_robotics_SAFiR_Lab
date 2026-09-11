@@ -99,3 +99,13 @@ Record durable research and architecture choices here. Add a new entry when a de
 - Pre-goal gate: If the Gazebo GUI is absent, the robot is not visibly stationary, RViz fails, a required display is unavailable or incorrect, or the user cannot continue visual supervision, stop before sending any navigation goal.
 - Rationale: The first motion baselines need independent visual evidence of model state, sensing, mapping, costmaps, path generation, and unexpected motion in addition to logged ROS telemetry.
 - Consequence: The repository owns a visualization-only Phase 1 RViz profile with no goal-submission tool. Future motion protocols and experiment records must treat both visible GUIs as mandatory safety gates, not optional diagnostics.
+
+## D-012: Use HERCULES Exclusively for Future Simulation Research
+
+- Date: 2026-09-06
+- Status: Accepted
+- Decision: Stop all new Gazebo work. Preserve the existing Clearpath/Gazebo Fortress, Nav2, and watchdog baseline exactly as frozen historical evidence, but use only HERCULES for subsequent simulation integration, development, and research experiments.
+- Supersedes: D-005 and D-006 only where they assign future simulation work between HERCULES and Gazebo. It does not rewrite, delete, invalidate, or authorize changes to completed Gazebo experiments or their frozen artifacts.
+- Primary simulated platform: Integrate the laboratory's Clearpath Jackal J100 as a custom HERCULES skid-steer vehicle using the installed J100 description and the actual `j100-0000` configuration as the reference. A stock HERCULES Husky must not be represented as a Jackal result.
+- Rationale: The project requires one photorealistic simulation environment for the remaining aerial-ground, perception, traversability, energy, exploration, and resource-aware planning research.
+- Consequence: No future task may launch, extend, repair, retest, or otherwise use Gazebo unless the user explicitly reverses this decision. HERCULES work must remain isolated from `/opt/ros/humble`, `/etc/clearpath`, and the frozen repository-owned Fortress/Nav2/watchdog code. The official phase status remains unchanged; HERCULES readiness or simulation evidence alone does not mark any phase PASS.

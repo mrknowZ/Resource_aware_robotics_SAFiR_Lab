@@ -1,0 +1,55 @@
+{
+  "animation_class": "/AirSim/VehicleAdv/CPHusky/CPHusky_animation.CPHusky_animation_C",
+  "body_com_nudge_cm": {
+    "x": 1.2,
+    "y": -0.2,
+    "z": 6.7
+  },
+  "body_mass_override_kg": 18.430999755859375,
+  "bones": [
+    "CPHusky_Base",
+    "CPHusky_Wheel_BL",
+    "CPHusky_Wheel_BR",
+    "CPHusky_Wheel_FL",
+    "CPHusky_Wheel_FR"
+  ],
+  "inherited_static_meshes": [
+    null
+  ],
+  "materials": [
+    "/JackalJ100/Vehicle/Clearpath_Dark_Grey.Clearpath_Dark_Grey",
+    "/JackalJ100/Vehicle/Clearpath_Wheel_Black.Clearpath_Wheel_Black"
+  ],
+  "materials_support_skeletal_mesh": [
+    true,
+    true
+  ],
+  "mesh": "/JackalJ100/Vehicle/SK_JackalJ100.SK_JackalJ100",
+  "motion_calibrated": false,
+  "movement_inertia_tensor_scale": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+  },
+  "pawn": "/JackalJ100/Vehicle/BP_JackalJ100Pawn.BP_JackalJ100Pawn",
+  "physics_asset": "/JackalJ100/Vehicle/SK_JackalJ100_PhysicsAsset.SK_JackalJ100_PhysicsAsset",
+  "physics_shape_visual_validation": false,
+  "skeleton": "/JackalJ100/Vehicle/SK_JackalJ100_Skeleton.SK_JackalJ100_Skeleton",
+  "status": "static_validation_pass",
+  "wheel_blueprint": "/JackalJ100/Vehicle/BP_JackalJ100Wheel.BP_JackalJ100Wheel",
+  "wheel_bones": [
+    "CPHusky_Wheel_FL",
+    "CPHusky_Wheel_FR",
+    "CPHusky_Wheel_BL",
+    "CPHusky_Wheel_BR"
+  ],
+  "wheel_classes": [
+    "/JackalJ100/Vehicle/BP_JackalJ100Wheel.BP_JackalJ100Wheel_C",
+    "/JackalJ100/Vehicle/BP_JackalJ100Wheel.BP_JackalJ100Wheel_C",
+    "/JackalJ100/Vehicle/BP_JackalJ100Wheel.BP_JackalJ100Wheel_C",
+    "/JackalJ100/Vehicle/BP_JackalJ100Wheel.BP_JackalJ100Wheel_C"
+  ],
+  "wheel_mass_kg": 0.47699999809265137,
+  "wheel_radius_cm": 9.800000190734863,
+  "wheel_width_cm": 4.0
+}

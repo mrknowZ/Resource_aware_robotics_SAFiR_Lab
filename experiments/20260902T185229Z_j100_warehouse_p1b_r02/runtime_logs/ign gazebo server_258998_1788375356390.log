@@ -1,0 +1,67 @@
+[INFO] [1788375356.738486933] [j100_0000.gz_ros2_control]: connected to service!! /j100_0000/robot_state_publisher asking for robot_description
+[INFO] [1788375357.476159281] [j100_0000.gz_ros2_control]: Received URDF from param server
+[INFO] [1788375357.478469069] [j100_0000.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1788375357.478515931] [j100_0000.gz_ros2_control]: Loading joint: front_left_wheel_joint
+[INFO] [1788375357.478521761] [j100_0000.gz_ros2_control]: 	State:
+[INFO] [1788375357.478525251] [j100_0000.gz_ros2_control]: 		 position
+[INFO] [1788375357.478529111] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478531701] [j100_0000.gz_ros2_control]: 	Command:
+[INFO] [1788375357.478534872] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478544902] [j100_0000.gz_ros2_control]: Loading joint: rear_left_wheel_joint
+[INFO] [1788375357.478547642] [j100_0000.gz_ros2_control]: 	State:
+[INFO] [1788375357.478549752] [j100_0000.gz_ros2_control]: 		 position
+[INFO] [1788375357.478551902] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478554962] [j100_0000.gz_ros2_control]: 	Command:
+[INFO] [1788375357.478557533] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478563903] [j100_0000.gz_ros2_control]: Loading joint: front_right_wheel_joint
+[INFO] [1788375357.478567403] [j100_0000.gz_ros2_control]: 	State:
+[INFO] [1788375357.478570273] [j100_0000.gz_ros2_control]: 		 position
+[INFO] [1788375357.478573173] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478575193] [j100_0000.gz_ros2_control]: 	Command:
+[INFO] [1788375357.478577513] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478582464] [j100_0000.gz_ros2_control]: Loading joint: rear_right_wheel_joint
+[INFO] [1788375357.478585954] [j100_0000.gz_ros2_control]: 	State:
+[INFO] [1788375357.478589054] [j100_0000.gz_ros2_control]: 		 position
+[INFO] [1788375357.478592154] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478594944] [j100_0000.gz_ros2_control]: 	Command:
+[INFO] [1788375357.478598014] [j100_0000.gz_ros2_control]: 		 velocity
+[INFO] [1788375357.478671937] [j100_0000.gz_ros2_control]: Loading sensor: imu_0
+[INFO] [1788375357.478675588] [j100_0000.gz_ros2_control]: 	State:
+[WARN] [1788375357.478678408] [j100_0000.gz_ros2_control]: IMU sensor 'imu_0' not found in hardware_info, skipping.
+[INFO] [1788375357.478712839] [resource_manager]: Initialize hardware 'j100_hardware' 
+[WARN] [1788375357.478728330] [j100_0000.gz_ros2_control]: The ign_ros2_control plugin got renamed to gz_ros2_control.
+Update the <ros2_control> tag and gazebo plugin to
+<hardware>
+  <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+</hardware>
+<gazebo>
+  <plugin filename="gz_ros2_control-system"name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    ...
+  </plugin>
+</gazebo>
+[INFO] [1788375357.478759051] [resource_manager]: Successful initialization of hardware 'j100_hardware'
+[INFO] [1788375357.478784662] [resource_manager]: 'configure' hardware 'j100_hardware' 
+[INFO] [1788375357.478787692] [j100_0000.gz_ros2_control]: System Successfully configured!
+[INFO] [1788375357.478794873] [resource_manager]: Successful 'configure' of hardware 'j100_hardware'
+[INFO] [1788375357.478799463] [resource_manager]: 'activate' hardware 'j100_hardware' 
+[INFO] [1788375357.478804793] [resource_manager]: Successful 'activate' of hardware 'j100_hardware'
+[INFO] [1788375357.478808633] [j100_0000.gz_ros2_control]: Loading controller_manager
+[WARN] [1788375357.512104809] [j100_0000.gz_ros2_control]:  Desired controller update period (0.02 s) is slower than the gazebo simulation period (0.003 s).
+[INFO] [1788375357.633471115] [j100_0000.controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1788375357.639572183] [j100_0000.controller_manager]: Loading controller 'platform_velocity_controller'
+[INFO] [1788375357.646196872] [j100_0000.controller_manager]: Configuring controller 'joint_state_broadcaster'
+[INFO] [1788375357.646366969] [j100_0000.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1788375357.649664119] [j100_0000.controller_manager]: Configuring controller 'platform_velocity_controller'
+[WARN] [1788375882.302526287] [j100_0000.platform_velocity_controller.rclcpp]: failed to send response to /j100_0000/platform_velocity_controller/get_parameters (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+[INFO] [1788377366.123864011] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1788377366.123946589] [j100_0000.controller_manager]: Shutdown request received....
+[INFO] [1788377366.123992958] [j100_0000.controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1788377366.124012168] [j100_0000.controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1788377366.124039907] [j100_0000.controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1788377366.124066597] [j100_0000.controller_manager]: Deactivating controller 'platform_velocity_controller'
+[INFO] [1788377366.124087626] [j100_0000.controller_manager]: Shutting down controller 'platform_velocity_controller'
+[INFO] [1788377366.124107026] [resource_manager]: 'deactivate' hardware 'j100_hardware' 
+[INFO] [1788377366.124118585] [resource_manager]: Successful 'deactivate' of hardware 'j100_hardware'
+[INFO] [1788377366.124120485] [resource_manager]: 'shutdown' hardware 'j100_hardware' 
+[INFO] [1788377366.124123475] [resource_manager]: Successful 'shutdown' of hardware 'j100_hardware'
+[INFO] [1788377366.124126335] [j100_0000.controller_manager]: Shutting down the controller manager.

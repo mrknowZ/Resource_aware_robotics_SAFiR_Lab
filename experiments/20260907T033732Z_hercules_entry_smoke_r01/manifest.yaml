@@ -1,0 +1,66 @@
+experiment_id: 20260907T033732Z_hercules_entry_smoke_r01
+status: pass_with_limitations
+classification: diagnostic_simulation_smoke_test
+official_phase_effect: none
+
+time:
+  start_utc: "2026-09-07T03:37:32Z"
+  evidence_cutoff_utc: "2026-09-07T03:40:24Z"
+  local_timezone: America/Toronto
+
+project_repository:
+  commit: 5928db4244aa5f4f668bb73905d7d978ec5a8b79
+  branch: main
+  worktree_dirty: true
+
+simulator:
+  name: HERCULES
+  source_commit: 129a0b68767c1cac1dcc3f6f7b8f0a1cf934ecaa
+  source_worktree_dirty: true
+  unreal_engine: 5.2.1-26001984
+  project: Blocks
+  map: /Engine/Maps/Entry
+  mode: SkidVehicle
+  vehicle_name: Husky1
+  vehicle_type: CPHusky
+  rpc_host: 127.0.0.1
+  rpc_port: 41451
+  api_control: false
+  settings_sha256: d7530457c501d455a223a7f40beb9dde8156910aaf42305100cdbfb7479f3e70
+  uproject_sha256: cca3876b9f258762eec6fbdd3e8581e80def1dbe92a5c6ed0a71a30cd0d31d75
+
+ros:
+  distribution: humble
+  domain_id: 116
+  localhost_only: true
+  node: /airsim_node
+  bridge_executable: airsim_node
+  bridge_port: 41451
+  publish_clock: true
+  enable_api_control: false
+
+observed_topics:
+  - /airsim_node/Husky1/car_state
+  - /airsim_node/Husky1/environment
+  - /airsim_node/Husky1/global_gps
+  - /airsim_node/Husky1/odom_local
+  - /airsim_node/clock
+  - /tf
+  - /tf_static
+
+measurements:
+  odometry_rate_hz: approximately_100
+  gps_rate_hz: approximately_100
+  commanded_motion: none
+  reported_speed_mps: 0.0
+  energy: not_collected
+  coverage: not_applicable
+  gpu_metrics: not_collected
+
+limitations:
+  - The generic Unreal Entry map is a smoke-test host, not a validated HERCULES terrain environment.
+  - RGB, depth, LiDAR, and IMU streams were not configured in the minimal settings used for this run.
+  - The project and HERCULES source worktrees contained pre-existing changes.
+  - The installed ROS overlay was built before this run in an environment whose log contains inherited Conda and CUDA paths.
+  - The run was requested interactively and was documented immediately afterward rather than preregistered.
+

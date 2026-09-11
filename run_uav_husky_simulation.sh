@@ -1,0 +1,1 @@
+/home/holetown/resource_aware_exploration/scripts/run_uav_husky_simulation.sh
