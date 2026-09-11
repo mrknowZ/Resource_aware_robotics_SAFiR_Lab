@@ -235,19 +235,76 @@ on the **personal** account whose token is in the project, and (c) whether to
 bake a static tile export of the chosen area for offline reproducibility.
 Areas: 5 km dia = 19.6 km², 10 km dia = 78.5 km² (4×).
 
-### Step 4 — VALIDATE COEXISTENCE (the real risk)
-- With the small tileset + georeference active, `Play`.
-- Confirm the **HERCULES Husky + drone spawn** and the **Husky drives** and the
-  **drone flies** on/over the Cesium tiles (tileset collision enabled; georef
-  origin at the spawn point).
-- Explicitly watch for the known failure signatures
-  (`memory/active-task-uav-terrain-awareness.md`): sim running below real-time,
-  CPHusky wheels spinning with ~0 translation ("trapped on the tileset"), editor
-  SIGSEGV in `SkidVehiclePawnSimApi::updateRenderedState`, Vulkan
-  `VK_ERROR_DEVICE_LOST`.
-- If the Husky will not drive on tiles, or the editor crashes → **STOP, write it
-  up, do not attempt a workaround** (guardrail).
-- Commit (pass or documented-fail).
+### Step 4 — VALIDATE COEXISTENCE — **DONE 2026-09-10/11 — CONFLICT FOUND, STOPPING PER GUARDRAIL**
+
+Tested on `/Game/CityMap` — HERCULES's own combined AirSim+Cesium map, entered
+via `UnrealEditor Blocks.uproject /Game/CityMap -ExecCmds="Play" -windowed`
+(visible per D-011; this step involves real vehicle motion). Vehicle behaviour
+probed externally and safely bounded:
+`simulation/hercules/cesium/coexistence_probe.py` (reuses HERCULES's own
+proven `drive_distance` P-controller and 0.3 m/s target speed from
+`calibration_camimu_UGV.py`; never calls `simSetVehiclePose`/`reset` on Husky1,
+the documented CPHusky crash trigger). Log:
+`Blocks/Saved/Logs/Step4_Coexistence.log`. Screenshots:
+`docs/diagrams/cesium_step4/`.
+
+**Result: real conflict found — vehicle spawn placement, not a plugin-load
+conflict. Stopping here per the guardrail rather than forcing a fix.**
+
+| | Run 1 (`-unattended`) | Run 2 (no `-unattended`) |
+|---|---|---|
+| Husky1 initial NED pos | `(0, 0, 596.5)` | `(0, 0, 512.9)` |
+| Drone1 initial NED pos | `(0, 0, 27.3)` | `(0, 0, 24.7)` |
+| PIE session length | ~16 s (self-ended) | ~43 s (self-ended) |
+| Crash? | No | No |
+
+Both runs: **Husky1 spawns 500+ m below the world origin in NED (i.e. deep
+underground/inside the Cesium tile mesh)**; **Drone1 spawns ~25 m below**. This
+is the same failure class already in `memory/active-task-uav-terrain-awareness.md`
+("Launching UE with `-game` straight to `/Game/CityMap` spawns Husky+Drone
+~60 m below ground, embedded in geometry") — reproduced here even through the
+*documented-working* editor-Play path, and at far larger magnitude (500 m+
+vs. ~60 m), most likely because the settings.json currently in effect (from the
+separate HERCULES pilot task: `pilot_leader_follower.json`) was never tuned
+against CityMap's specific PlayerStart/georeference placement.
+
+**Visual confirmation** (camera grabs via AirSim RPC, no editor screenshot
+needed):
+- `husky_embedded_underground.png` — Husky1's front camera sees a flat,
+  featureless grey-brown wall filling the whole frame: the camera is **inside
+  solid tile geometry**, consistent with being ~500 m underground.
+- `drone_broken_tile_geometry.png` — Drone1's front camera shows a washed-out
+  sky with shattered, low-LOD tile fragments — the "spiderweb" broken-geometry
+  symptom already named as a known Cesium visual issue in
+  `docs/unreal_engine_hercules_guide.md §3`.
+
+**No crash in either run** — no `Fatal`, no `SIGSEGV`, no new entry in
+`Saved/Crashes/`; the editor process exited cleanly both times. Both plugins
+mount and run together without error (`AirSimGameMode` active in the same
+session as `LogCesium: Loading tileset for asset ID 2275207`, as already seen in
+Steps 2–3) — **this is not a plugin-load conflict.**
+
+**Secondary, unexplained procedural oddity:** PIE self-terminated on its own
+after 16–43 s in both runs, with or without `-unattended`, with no error logged
+— not caused by the probe (which was still inside its bounded drive loop when
+teardown began in Run 1). Not investigated further; flagged rather than chased,
+per the effort/guardrail balance for this step.
+
+**Per the guardrail — "if Cesium and AirSim genuinely conflict, stop and report
+it rather than trying to force a workaround" — stopping here.** This is a real,
+reproducible **vehicle-spawn/georeference coordinate-frame mismatch** on
+CityMap with the current settings.json, not a Cesium plugin defect and not
+something Step 4 should paper over (e.g. by hand-tuning spawn offsets or the
+georeference origin) without your direction. Options for a future,
+explicitly-approved step: (a) hand-tune Husky1/Drone1 `X/Y/Z` in settings.json
+against CityMap's actual `PlayerStart`/georeference placement (the approach the
+project guide implies was used originally), (b) build a purpose-made small
+map (georeference + tileset + a manually-placed, verified-on-surface
+`PlayerStart`) the way Step 3's scene was built, with the origin-height
+correction from Step 3 applied *before* vehicles are ever spawned, or
+(c) accept that AirSim-vehicle-on-Cesium-terrain needs a per-map calibration
+step and add a documented "verify vehicles are above the surface before use"
+check to the pilot's Leader-Follower plan.
 
 ### Step 5 — REPORT + DECISION POINT
 - Update `docs/CURRENT_STATUS.md` and this doc: what works, open issues.
@@ -277,6 +334,13 @@ Areas: 5 km dia = 19.6 km², 10 km dia = 78.5 km² (4×).
 
 ## 7. Open decisions / items needing the user
 
+0. **Step 4 stopped on a real conflict (see above).** How do you want to
+   proceed: (a) hand-tune Husky1/Drone1 spawn offsets against CityMap, (b)
+   build a fresh small calibrated map (Step 3's approach, with origin-height
+   correction applied before vehicles spawn), (c) treat this as a documented
+   per-map calibration requirement and move on to Step 5's reporting without a
+   fix, or (d) something else? Step 5 (report + geofence decision) can proceed
+   on the Step 1–3 evidence regardless, if you'd rather not block on this.
 1. **Geofence size — the user's call, not decided here:** ~10 km-diameter Parc du
    Mont-Bellevue (mountain / off-road terrain) vs ~5 km-diameter centered on 3IT
    (closer, easier). Step 5 will bring the tile-streaming + disk numbers to
@@ -305,6 +369,15 @@ Areas: 5 km dia = 19.6 km², 10 km dia = 78.5 km² (4×).
 
 ## 8. Progress log
 
+- **2026-09-10/11 — Step 4 (coexistence):** CONFLICT FOUND, stopped per
+  guardrail. On CityMap, Husky1 spawns 500+ m below world origin (embedded in
+  tile geometry, visually confirmed), Drone1 ~25 m below (broken tile-LOD
+  view). Reproduced across 2 independent runs; no crash either time; both
+  plugins load/run together fine (not a plugin conflict — a vehicle-spawn /
+  georeference coordinate mismatch on CityMap with the current settings.json).
+  Not fixed — needs your direction before any further step. New:
+  `simulation/hercules/cesium/coexistence_probe.py`,
+  `docs/diagrams/cesium_step4/*.png`.
 - **2026-09-10 — Step 3 (smoke test):** headless PASS. Google Photorealistic 3D
   Tiles stream + render at Université de Sherbrooke (45.37847, −71.92642); geo-
   registration visually confirmed against the campus + Mont-Bellevue; ~119 fps

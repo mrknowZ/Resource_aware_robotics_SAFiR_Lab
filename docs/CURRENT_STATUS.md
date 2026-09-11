@@ -23,8 +23,14 @@ off-road environment. Plan: `docs/CESIUM_SETUP_PLAN.md`. Does not change phase s
 - 2026-09-10 — Step 3 (smoke test) done: headless PASS. Google Photorealistic 3D
   Tiles stream + render at Université de Sherbrooke; geo-registration visually
   confirmed against the campus + Mont-Bellevue; ~119 fps offscreen; no crashes.
-  Screenshots in `docs/diagrams/cesium_step3/`. Next: Step 4 coexistence
-  (does the AirSim Husky drive on Cesium tiles).
+  Screenshots in `docs/diagrams/cesium_step3/`.
+- 2026-09-11 — Step 4 (coexistence) done: CONFLICT FOUND, stopped per guardrail.
+  On CityMap, Husky1 spawns 500+ m below world origin (embedded in tile
+  geometry, visually confirmed via camera grab), Drone1 ~25 m below. Not a
+  plugin conflict (both load/run together fine) — a vehicle-spawn/georeference
+  coordinate mismatch on CityMap with the current settings.json. Reproduced
+  twice; no crash. Awaiting user direction before any fix; Step 5 (report +
+  geofence decision) can proceed on Steps 1-3 regardless.
 
 ## HERCULES UAV–UGV Data-Collection Pilot (scoped stretch goal)
 
