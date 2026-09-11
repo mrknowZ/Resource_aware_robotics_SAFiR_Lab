@@ -1,0 +1,36 @@
+{
+  "hotspots": [
+    {
+      "label": "FirstMotionWatchdog",
+      "risk": 0.944,
+      "type": "CLASS"
+    },
+    {
+      "label": "MapFreshnessProbe",
+      "risk": 0.466,
+      "type": "CLASS"
+    },
+    {
+      "label": "LifecycleReadinessMonitor",
+      "risk": 0.422,
+      "type": "CLASS"
+    },
+    {
+      "label": "._monitor_stop_phase()",
+      "risk": 0.371,
+      "type": "FUNCTION"
+    },
+    {
+      "label": "._tick()",
+      "risk": 0.342,
+      "type": "FUNCTION"
+    }
+  ],
+  "blast_radius": {
+    "FirstMotionWatchdog": 28,
+    "Supervisor": 18,
+    "StopPhaseHarness": 18,
+    "GenerationError": 17,
+    "build_gltf()": 16
+  }
+}

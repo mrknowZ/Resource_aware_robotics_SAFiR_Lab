@@ -1,0 +1,742 @@
+{
+  "accessors": [
+    {
+      "bufferView": 0,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 2976,
+      "max": [
+        0.25,
+        0.18400000643730163,
+        0.16879375278949738
+      ],
+      "min": [
+        -0.2443431466817856,
+        -1.3709068463763074e-09,
+        -0.16879375278949738
+      ],
+      "name": "body_POSITION",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 2976,
+      "name": "body_NORMAL",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 0,
+      "componentType": 5121,
+      "count": 2976,
+      "name": "body_JOINTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 2976,
+      "name": "body_WEIGHTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 2976,
+      "max": [
+        2975.0
+      ],
+      "min": [
+        0.0
+      ],
+      "name": "body_INDICES",
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 5,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "max": [
+        -0.030999998509883886,
+        0.13433081370592118,
+        -0.16280219875097274
+      ],
+      "min": [
+        -0.23100000149011612,
+        -0.06533081370592117,
+        -0.21278780124902724
+      ],
+      "name": "rear_left_POSITION",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 6,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "rear_left_NORMAL",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "byteOffset": 0,
+      "componentType": 5121,
+      "count": 8016,
+      "name": "rear_left_JOINTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 8,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "rear_left_WEIGHTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 8016,
+      "max": [
+        8015.0
+      ],
+      "min": [
+        0.0
+      ],
+      "name": "rear_left_INDICES",
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 10,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "max": [
+        -0.030999998509883886,
+        0.13433081370592118,
+        0.21278780124902724
+      ],
+      "min": [
+        -0.23100000149011612,
+        -0.06533081370592117,
+        0.16280219875097274
+      ],
+      "name": "rear_right_POSITION",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 11,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "rear_right_NORMAL",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "byteOffset": 0,
+      "componentType": 5121,
+      "count": 8016,
+      "name": "rear_right_JOINTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 13,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "rear_right_WEIGHTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 8016,
+      "max": [
+        8015.0
+      ],
+      "min": [
+        0.0
+      ],
+      "name": "rear_right_INDICES",
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 15,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "max": [
+        0.23100000149011612,
+        0.13433081370592118,
+        -0.16280219875097274
+      ],
+      "min": [
+        0.030999998509883886,
+        -0.06533081370592117,
+        -0.21278780124902724
+      ],
+      "name": "front_left_POSITION",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 16,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "front_left_NORMAL",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "byteOffset": 0,
+      "componentType": 5121,
+      "count": 8016,
+      "name": "front_left_JOINTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 18,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "front_left_WEIGHTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 8016,
+      "max": [
+        8015.0
+      ],
+      "min": [
+        0.0
+      ],
+      "name": "front_left_INDICES",
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 20,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "max": [
+        0.23100000149011612,
+        0.13433081370592118,
+        0.21278780124902724
+      ],
+      "min": [
+        0.030999998509883886,
+        -0.06533081370592117,
+        0.16280219875097274
+      ],
+      "name": "front_right_POSITION",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 21,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "front_right_NORMAL",
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 22,
+      "byteOffset": 0,
+      "componentType": 5121,
+      "count": 8016,
+      "name": "front_right_JOINTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 23,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 8016,
+      "name": "front_right_WEIGHTS_0",
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 24,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 8016,
+      "max": [
+        8015.0
+      ],
+      "min": [
+        0.0
+      ],
+      "name": "front_right_INDICES",
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 25,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 5,
+      "name": "J100_INVERSE_BIND_MATRICES",
+      "type": "MAT4"
+    }
+  ],
+  "asset": {
+    "generator": "resource-aware-exploration J100 rig generator 1.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 35712,
+      "byteOffset": 0,
+      "name": "body_POSITION",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 35712,
+      "byteOffset": 35712,
+      "name": "body_NORMAL",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 11904,
+      "byteOffset": 71424,
+      "name": "body_JOINTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 47616,
+      "byteOffset": 83328,
+      "name": "body_WEIGHTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 5952,
+      "byteOffset": 130944,
+      "name": "body_INDICES",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 136896,
+      "name": "rear_left_POSITION",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 233088,
+      "name": "rear_left_NORMAL",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 32064,
+      "byteOffset": 329280,
+      "name": "rear_left_JOINTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 128256,
+      "byteOffset": 361344,
+      "name": "rear_left_WEIGHTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 16032,
+      "byteOffset": 489600,
+      "name": "rear_left_INDICES",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 505632,
+      "name": "rear_right_POSITION",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 601824,
+      "name": "rear_right_NORMAL",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 32064,
+      "byteOffset": 698016,
+      "name": "rear_right_JOINTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 128256,
+      "byteOffset": 730080,
+      "name": "rear_right_WEIGHTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 16032,
+      "byteOffset": 858336,
+      "name": "rear_right_INDICES",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 874368,
+      "name": "front_left_POSITION",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 970560,
+      "name": "front_left_NORMAL",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 32064,
+      "byteOffset": 1066752,
+      "name": "front_left_JOINTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 128256,
+      "byteOffset": 1098816,
+      "name": "front_left_WEIGHTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 16032,
+      "byteOffset": 1227072,
+      "name": "front_left_INDICES",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 1243104,
+      "name": "front_right_POSITION",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96192,
+      "byteOffset": 1339296,
+      "name": "front_right_NORMAL",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 32064,
+      "byteOffset": 1435488,
+      "name": "front_right_JOINTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 128256,
+      "byteOffset": 1467552,
+      "name": "front_right_WEIGHTS_0",
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 16032,
+      "byteOffset": 1595808,
+      "name": "front_right_INDICES",
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 320,
+      "byteOffset": 1611840,
+      "name": "J100_INVERSE_BIND_MATRICES"
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 1612160,
+      "uri": "SK_JackalJ100.bin"
+    }
+  ],
+  "extras": {
+    "j100Rig": {
+      "boneOrder": [
+        "CPHusky_Base",
+        "CPHusky_Wheel_BL",
+        "CPHusky_Wheel_BR",
+        "CPHusky_Wheel_FL",
+        "CPHusky_Wheel_FR"
+      ],
+      "coordinateConvention": {
+        "expectedUnreal": "UE FRU=(ros_x,-ros_y,ros_z), centimetres after Interchange import",
+        "input": "ROS REP-103 FLU (+X forward, +Y left, +Z up), metres",
+        "output": "glTF RH Y-up: (x,y,z)=(ros_x,ros_z,-ros_y), metres"
+      },
+      "dimensionsMeters": {
+        "chassis_height": 0.184,
+        "chassis_length": 0.42,
+        "chassis_width": 0.31,
+        "footprint_vertical_offset": -0.0655,
+        "track": 0.37559,
+        "wheel_radius": 0.098,
+        "wheel_vertical_offset": 0.0345,
+        "wheel_width": 0.04,
+        "wheelbase": 0.262
+      },
+      "sourceLicense": "BSD (clearpath_platform_description package declaration)",
+      "sourceMeshes": {
+        "body": {
+          "file": "j100_base.stl",
+          "sha256": "c3b5f30039d8cc3152218f743072f8bc6968484017b989bad2ed41ee2dbda818"
+        },
+        "wheel": {
+          "file": "j100_wheel.stl",
+          "sha256": "a39bc365311f097b1328f7b39426939c98a299f1ef3d745f590168509d367fe4"
+        }
+      },
+      "sourceXacros": {
+        "platform": {
+          "file": "j100.urdf.xacro",
+          "sha256": "5c6a209e8c38c29aefec9de778d3ea2e22afbc98427efcd1a844e693df5936dd"
+        },
+        "wheel": {
+          "file": "wheel.urdf.xacro",
+          "sha256": "6162fb1afd3383bde4d0d6f3083e3f0d98b92d148dfcc6f1af57d5948dba6f0f"
+        }
+      },
+      "wheelCentersGltfMeters": {
+        "front_left": [
+          0.131,
+          0.0345,
+          -0.187795
+        ],
+        "front_right": [
+          0.131,
+          0.0345,
+          0.187795
+        ],
+        "rear_left": [
+          -0.131,
+          0.0345,
+          -0.187795
+        ],
+        "rear_right": [
+          -0.131,
+          0.0345,
+          0.187795
+        ]
+      }
+    }
+  },
+  "materials": [
+    {
+      "name": "Clearpath_Dark_Grey",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.12,
+          0.14,
+          0.15,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.72
+      }
+    },
+    {
+      "name": "Clearpath_Wheel_Black",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.025,
+          0.025,
+          0.025,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Jackal_J100_Rigged",
+      "primitives": [
+        {
+          "attributes": {
+            "JOINTS_0": 2,
+            "NORMAL": 1,
+            "POSITION": 0,
+            "WEIGHTS_0": 3
+          },
+          "extras": {
+            "rigidJoint": "CPHusky_Base",
+            "sourceMesh": "j100_base.stl",
+            "urdfRole": "body"
+          },
+          "indices": 4,
+          "material": 0,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "JOINTS_0": 7,
+            "NORMAL": 6,
+            "POSITION": 5,
+            "WEIGHTS_0": 8
+          },
+          "extras": {
+            "rigidJoint": "CPHusky_Wheel_BL",
+            "sourceMesh": "j100_wheel.stl",
+            "urdfRole": "rear_left"
+          },
+          "indices": 9,
+          "material": 1,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "JOINTS_0": 12,
+            "NORMAL": 11,
+            "POSITION": 10,
+            "WEIGHTS_0": 13
+          },
+          "extras": {
+            "rigidJoint": "CPHusky_Wheel_BR",
+            "sourceMesh": "j100_wheel.stl",
+            "urdfRole": "rear_right"
+          },
+          "indices": 14,
+          "material": 1,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "JOINTS_0": 17,
+            "NORMAL": 16,
+            "POSITION": 15,
+            "WEIGHTS_0": 18
+          },
+          "extras": {
+            "rigidJoint": "CPHusky_Wheel_FL",
+            "sourceMesh": "j100_wheel.stl",
+            "urdfRole": "front_left"
+          },
+          "indices": 19,
+          "material": 1,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "JOINTS_0": 22,
+            "NORMAL": 21,
+            "POSITION": 20,
+            "WEIGHTS_0": 23
+          },
+          "extras": {
+            "rigidJoint": "CPHusky_Wheel_FR",
+            "sourceMesh": "j100_wheel.stl",
+            "urdfRole": "front_right"
+          },
+          "indices": 24,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "name": "CPHusky_Base"
+    },
+    {
+      "name": "CPHusky_Wheel_BL",
+      "translation": [
+        -0.131,
+        0.0345,
+        -0.187795
+      ]
+    },
+    {
+      "name": "CPHusky_Wheel_BR",
+      "translation": [
+        -0.131,
+        0.0345,
+        0.187795
+      ]
+    },
+    {
+      "name": "CPHusky_Wheel_FL",
+      "translation": [
+        0.131,
+        0.0345,
+        -0.187795
+      ]
+    },
+    {
+      "name": "CPHusky_Wheel_FR",
+      "translation": [
+        0.131,
+        0.0345,
+        0.187795
+      ]
+    },
+    {
+      "mesh": 0,
+      "name": "Jackal_J100_SkinnedMesh",
+      "skin": 0
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Jackal_J100",
+      "nodes": [
+        0,
+        5
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "inverseBindMatrices": 25,
+      "joints": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "name": "Jackal_J100_Skeleton",
+      "skeleton": 0
+    }
+  ]
+}

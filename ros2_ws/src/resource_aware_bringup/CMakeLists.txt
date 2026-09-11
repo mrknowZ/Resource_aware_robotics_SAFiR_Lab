@@ -26,7 +26,12 @@ install(
 )
 
 install(
-  PROGRAMS scripts/j100_first_motion_watchdog.py
+  PROGRAMS
+    scripts/j100_first_motion_watchdog.py
+    scripts/hercules_twist_to_car_cmd.py
+    scripts/hercules_uav_controller.py
+    scripts/hercules_camera_bridge.py
+    scripts/hercules_ros_bridge.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

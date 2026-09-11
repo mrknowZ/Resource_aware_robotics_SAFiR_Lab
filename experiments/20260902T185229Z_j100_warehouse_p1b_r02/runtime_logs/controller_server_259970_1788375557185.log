@@ -1,0 +1,52 @@
+[INFO] [1788375557.202428817] [j100_0000.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1788375557.204148260] [j100_0000.controller_server]: Creating controller server
+[INFO] [1788375557.213874529] [j100_0000.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1788375557.214140286] [j100_0000.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1788375557.294776267] [j100_0000.controller_server]: Configuring controller interface
+[INFO] [1788375557.295081015] [j100_0000.controller_server]: getting goal checker plugins..
+[INFO] [1788375557.295218208] [j100_0000.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1788375557.295247979] [j100_0000.local_costmap.local_costmap]: Configuring
+[INFO] [1788375557.299168649] [j100_0000.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1788375557.301245852] [j100_0000.local_costmap.local_costmap]: Subscribing to the map topic (/j100_0000/map) with transient local durability
+[INFO] [1788375557.302042663] [j100_0000.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1788375557.302059843] [j100_0000.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1788375557.302403732] [j100_0000.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1788375557.306347303] [j100_0000.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1788375557.306365093] [j100_0000.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1788375557.306715432] [j100_0000.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1788375557.309863233] [j100_0000.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1788375557.310212552] [j100_0000.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1788375557.310379476] [j100_0000.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1788375557.311019902] [j100_0000.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1788375557.311551896] [j100_0000.controller_server]: Setting transform_tolerance to 0.200000
+[INFO] [1788375557.312498370] [j100_0000.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 599 X 503 at 0.050000 m/pix
+[INFO] [1788375557.315855086] [j100_0000.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1788375557.316113112] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.316176254] [j100_0000.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1788375557.316434471] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.316502382] [j100_0000.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1788375557.316598795] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.316665276] [j100_0000.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1788375557.316831861] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.316901242] [j100_0000.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1788375557.317058836] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.317115648] [j100_0000.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1788375557.317229271] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.317287302] [j100_0000.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1788375557.317405895] [j100_0000.controller_server]: Critic plugin initialized
+[INFO] [1788375557.317442766] [j100_0000.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1788375558.348055686] [j100_0000.controller_server]: Activating
+[INFO] [1788375558.348084366] [j100_0000.local_costmap.local_costmap]: Activating
+[INFO] [1788375558.348093917] [j100_0000.local_costmap.local_costmap]: Checking transform
+[INFO] [1788375558.348159958] [j100_0000.local_costmap.local_costmap]: start
+[INFO] [1788375558.598721516] [j100_0000.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1788375865.721288640] [j100_0000.local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar3d_0_laser' at time 506.751 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1788377368.029498445] [j100_0000.controller_server]: Deactivating
+[INFO] [1788377368.029570143] [j100_0000.local_costmap.local_costmap]: Deactivating
+[INFO] [1788377368.148395549] [j100_0000.controller_server]: Destroying bond (controller_server) to lifecycle manager.

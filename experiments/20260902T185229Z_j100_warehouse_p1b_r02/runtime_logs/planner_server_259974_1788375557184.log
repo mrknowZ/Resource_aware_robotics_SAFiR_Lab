@@ -1,0 +1,34 @@
+[INFO] [1788375557.197422239] [j100_0000.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1788375557.198059745] [j100_0000.planner_server]: Creating
+[INFO] [1788375557.204918530] [j100_0000.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1788375557.205127566] [j100_0000.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1788375558.282159486] [j100_0000.planner_server]: Configuring
+[INFO] [1788375558.282189586] [j100_0000.global_costmap.global_costmap]: Configuring
+[INFO] [1788375558.285406118] [j100_0000.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1788375558.287333878] [j100_0000.global_costmap.global_costmap]: Subscribing to the map topic (/j100_0000/map) with transient local durability
+[INFO] [1788375558.288270502] [j100_0000.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1788375558.288285392] [j100_0000.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1788375558.288688222] [j100_0000.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1788375558.290884648] [j100_0000.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1788375558.290899599] [j100_0000.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1788375558.291428952] [j100_0000.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1788375558.295918486] [j100_0000.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[INFO] [1788375558.295954177] [j100_0000.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1788375558.296292566] [j100_0000.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1788375558.298654866] [j100_0000.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 599 X 503 at 0.050000 m/pix
+[INFO] [1788375558.805216220] [j100_0000.planner_server]: Activating
+[INFO] [1788375558.805274861] [j100_0000.global_costmap.global_costmap]: Activating
+[INFO] [1788375558.805290492] [j100_0000.global_costmap.global_costmap]: Checking transform
+[INFO] [1788375558.805400784] [j100_0000.global_costmap.global_costmap]: start
+[INFO] [1788375559.856269895] [j100_0000.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1788375559.857318762] [j100_0000.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1788377366.846241781] [j100_0000.planner_server]: Deactivating
+[INFO] [1788377366.846298000] [j100_0000.global_costmap.global_costmap]: Deactivating
+[INFO] [1788377367.805582155] [j100_0000.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1788377367.805616474] [j100_0000.planner_server]: Destroying bond (planner_server) to lifecycle manager.

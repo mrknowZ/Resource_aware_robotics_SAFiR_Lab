@@ -188,7 +188,26 @@ stepped collector.
 
 ---
 
-## 6. `settings.json` changes needed
+## Progress log
+
+- **2026-09-10 — Step 1 (plan):** approved with 7 locked decisions (see the
+  approval message; superseded the §11 open questions).
+- **2026-09-10 — Step A:** `ml/terrain_costs/labels.py` built (numpy-only Welch,
+  `compute_mz`, `compute_momega`, `alpha` always a parameter, injectable
+  `psd_fn`). 23/23 synthetic unit tests pass.
+- **2026-09-10 — Step B (config):** `simulation/hercules/uav_husky/config/pilot_leader_follower.json`
+  created and copied to `~/Documents/AirSim/settings.json`; the 3 launch
+  wrappers (`start_hercules.sh`, `run_uav_husky_simulation.sh` + its `scripts/`
+  target) now `cp` that one versioned file instead of each carrying a divergent
+  inline heredoc. **`ClockType: SteppableClock` is a documentation no-op** —
+  `SimMode: Hero` already defaults to SteppableClock in AirSim
+  (`AirSimSettings.hpp:1642`), so runtime clock behaviour is unchanged. Real
+  changes: Husky1 gains an IMU sensor (SensorType 2) + an explicit `front_center`
+  RGB camera; Drone1 camera `"3"` is pinned nadir (`Pitch: -90`, 1280², FOV 60).
+  All additive. WASD teleop smoke test: **pending user run** (needs the visible
+  viewport, >few minutes, GPU).
+
+## 6. `settings.json` changes (Step B — implemented)
 
 Edits go to `~/Documents/AirSim/settings.json` **and** a versioned copy under
 `simulation/hercules/uav_husky/config/` (new: `pilot_leader_follower.json`).

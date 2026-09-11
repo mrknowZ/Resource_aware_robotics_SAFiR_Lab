@@ -1,0 +1,36 @@
+[INFO] [1788375557.199946213] [j100_0000.lifecycle_manager_navigation]: Creating
+[INFO] [1788375557.201567984] [j100_0000.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1788375557.294509510] [j100_0000.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1788375557.294548721] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1788375557.320450783] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1788375558.281989211] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1788375558.300962185] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1788375558.309854072] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1788375558.339291122] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1788375558.345310936] [j100_0000.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1788375558.347974673] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1788375558.701965457] [j100_0000.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1788375558.702015819] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1788375558.804879581] [j100_0000.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1788375558.804932312] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1788375559.960264319] [j100_0000.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1788375559.960321080] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1788375560.063665414] [j100_0000.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1788375560.063694255] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1788375560.174833813] [j100_0000.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1788375560.174897494] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1788375560.278293616] [j100_0000.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1788375560.278332957] [j100_0000.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1788375560.382010626] [j100_0000.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1788375560.382052127] [j100_0000.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1788375560.382060607] [j100_0000.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1788377366.398489240] [j100_0000.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1788377366.398539039] [j100_0000.lifecycle_manager_navigation]: [34m[1mPausing managed nodes...[0m[0m
+[INFO] [1788377366.398544889] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[INFO] [1788377366.510603999] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1788377366.622412585] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1788377366.734229050] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[INFO] [1788377366.846062435] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[INFO] [1788377367.917492800] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[INFO] [1788377368.029344378] [j100_0000.lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[INFO] [1788377368.260000033] [j100_0000.lifecycle_manager_navigation]: [34m[1mManaged nodes have been paused[0m[0m

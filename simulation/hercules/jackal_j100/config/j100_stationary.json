@@ -1,0 +1,76 @@
+{
+  "SeeDocsAt": "https://lunarlab-gatech.github.io/HERCULES/settings/",
+  "SettingsVersion": 2.0,
+  "SimMode": "SkidVehicle",
+  "ViewMode": "GroundObserver",
+  "CameraDirector": {
+    "X": -3.0,
+    "Y": -3.0,
+    "Z": -2.0,
+    "Pitch": 25.0,
+    "Yaw": 45.0,
+    "Roll": 0.0,
+    "FollowDistance": -2.0
+  },
+  "ClockType": "SteppableClock",
+  "EngineSound": false,
+  "LocalHostIp": "127.0.0.1",
+  "ApiServerPort": 41451,
+  "PawnPaths": {
+    "JackalJ100": {
+      "PawnBP": "Class'/JackalJ100/Vehicle/BP_JackalJ100Pawn.BP_JackalJ100Pawn_C'"
+    }
+  },
+  "Vehicles": {
+    "j100_0000": {
+      "VehicleType": "CPHusky",
+      "PawnPath": "JackalJ100",
+      "AutoCreate": true,
+      "AllowAPIAlways": false,
+      "EnableCollisions": true,
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0,
+      "Yaw": 0.0,
+      "Sensors": {
+        "imu_0": {
+          "SensorType": 2,
+          "Enabled": true,
+          "GenerateNoise": false,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "gps_0": {
+          "SensorType": 3,
+          "Enabled": true,
+          "X": -0.18,
+          "Y": -0.126,
+          "Z": -0.1815,
+          "UpdateFrequency": 10
+        },
+        "lidar3d_0": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "RotationsPerSecond": 20,
+          "MeasurementsPerCycle": 900,
+          "UpdateFrequency": 20,
+          "Range": 130.0,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": -0.2217,
+          "Roll": 0.0,
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "VerticalFOVUpper": 15.0,
+          "VerticalFOVLower": -15.0,
+          "HorizontalFOVStart": 0.0,
+          "HorizontalFOVEnd": 360.0,
+          "DrawDebugPoints": false,
+          "GenerateNoise": false
+        }
+      }
+    }
+  }
+}

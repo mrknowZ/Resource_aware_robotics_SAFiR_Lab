@@ -1,0 +1,37 @@
+{
+  "SettingsVersion": 2.0,
+  "SimMode": "Hero",
+  "LocalHostIp": "127.0.0.1",
+  "ClockType": "SteppableClock",
+  "ViewMode": "GroundObserver",
+  "EngineSound": false,
+  "CameraDirector": {
+    "X": -8.0,
+    "Y": -8.0,
+    "Z": -4.0,
+    "Pitch": -15.0,
+    "Roll": 0.0,
+    "Yaw": 45.0
+  },
+  "Vehicles": {
+    "Husky1": {
+      "VehicleType": "CPHusky",
+      "AutoCreate": true,
+      "AllowAPIAlways": false,
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0,
+      "Yaw": 0.0
+    },
+    "Drone1": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "AllowAPIAlways": false,
+      "IsFpvVehicle": true,
+      "X": 3.0,
+      "Y": 0.0,
+      "Z": -1.5,
+      "Yaw": 0.0
+    }
+  }
+}
