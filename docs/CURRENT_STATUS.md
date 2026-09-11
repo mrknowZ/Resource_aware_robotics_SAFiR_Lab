@@ -31,6 +31,14 @@ off-road environment. Plan: `docs/CESIUM_SETUP_PLAN.md`. Does not change phase s
   coordinate mismatch on CityMap with the current settings.json. Reproduced
   twice; no crash. Awaiting user direction before any fix; Step 5 (report +
   geofence decision) can proceed on Steps 1-3 regardless.
+- 2026-09-11 — Step 4 follow-up: fixed the georeference-height root cause
+  (`calibrate_citymap_spawn.py` -> `/Game/CityMapCalibrated`, original CityMap
+  untouched). Drone1 now correctly positioned (real street-level Cesium
+  imagery in its camera). Husky1 improved (596m -> 297m underground) but still
+  broken -- drive test showed chaotic falling/tumbling (wild oscillating
+  speed, XY drift), matching the separate, already-documented CPHusky Chaos
+  physics instability, not a coordinate problem. Stopped here to check in
+  rather than keep digging into vehicle physics.
 
 ## HERCULES UAV–UGV Data-Collection Pilot (scoped stretch goal)
 

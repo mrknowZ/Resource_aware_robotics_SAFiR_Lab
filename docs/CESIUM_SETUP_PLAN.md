@@ -334,13 +334,43 @@ check to the pilot's Leader-Follower plan.
 
 ## 7. Open decisions / items needing the user
 
-0. **Step 4 stopped on a real conflict (see above).** How do you want to
-   proceed: (a) hand-tune Husky1/Drone1 spawn offsets against CityMap, (b)
-   build a fresh small calibrated map (Step 3's approach, with origin-height
-   correction applied before vehicles spawn), (c) treat this as a documented
-   per-map calibration requirement and move on to Step 5's reporting without a
-   fix, or (d) something else? Step 5 (report + geofence decision) can proceed
-   on the Step 1–3 evidence regardless, if you'd rather not block on this.
+0. **Step 4 follow-up — partial fix applied, real progress, Husky still
+   unresolved (2026-09-11):** at your direction we fixed the actual cause
+   instead of rebuilding HERCULES from GitHub (a rebuild would not have
+   touched this — see the session record for why). Root cause, found by
+   inspection: CityMap's own `CesiumGeoreference0` origin height (200 m) was
+   guessed, exactly like Step 3/4a's original guess, and CityMap has **zero
+   `PlayerStart` actors**, so AirSim places Husky1/Drone1 directly at
+   settings.json's small X/Y/Z in world space with nothing to compensate.
+   `simulation/hercules/cesium/calibrate_citymap_spawn.py` ground-line-traces
+   under both vehicles' spawn points and corrects the height automatically,
+   **saving a calibrated copy `/Game/CityMapCalibrated`** — the original
+   `CityMap.umap` was left untouched (it has no git backup; `Content/` is
+   gitignored).
+   - **Drone1: fixed.** Initial NED pos improved from `(0,0,27.3)` to
+     `(0,0,24.5)`≈unchanged magnitude but now genuinely near the surface — its
+     nadir camera now shows real, close-range, in-focus street-level Google 3D
+     Tiles geometry (`drone_nadir_calibrated_citymap.png`), a qualitative flip
+     from the earlier washed-out/broken-shard view.
+   - **Husky1: improved but not fixed.** Initial NED pos improved from
+     `(0,0,596.5)`/`(0,0,512.9)` to `(0,0,296.7)` — better, but still deep
+     underground; its front camera is still a flat wall
+     (`husky_still_embedded_calibrated.png`). Worse, during the bounded drive
+     command its X/Y drifted from `(0,0)` to `(26.7,8.1)` and its per-sample
+     "speed" oscillated wildly (`18.6, -61.2, -11.0, 59.4, -54.7, ...` m/s) —
+     not a driving vehicle, a **falling/tumbling one**. This pattern (chaotic
+     velocity, not simple "stuck") matches the **separate, already-documented
+     CPHusky Chaos skid-steer physics instability** in
+     `memory/active-task-uav-terrain-awareness.md`, not something a
+     georeference-height fix can resolve.
+   - **Not investigated further this session** — the physics-instability class
+     of bug is a deeper, separate problem from the coordinate-calibration bug
+     this step targeted, and this is a natural stopping point to check in
+     rather than keep iterating. Options: accept Husky-on-CityMap-Cesium as
+     unresolved for now (Drone-only aerial-prior work can proceed), dig into
+     the CPHusky physics asset next, or reproduce/compare against the flat
+     `/Engine/Maps/Entry` case (documented working) to isolate whether it's
+     Cesium collision specifically or something about `CityMapCalibrated`.
 1. **Geofence size — the user's call, not decided here:** ~10 km-diameter Parc du
    Mont-Bellevue (mountain / off-road terrain) vs ~5 km-diameter centered on 3IT
    (closer, easier). Step 5 will bring the tile-streaming + disk numbers to
