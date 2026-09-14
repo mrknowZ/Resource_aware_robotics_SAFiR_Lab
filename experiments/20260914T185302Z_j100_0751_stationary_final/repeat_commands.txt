@@ -1,0 +1,26 @@
+# Ethernet and environment (run on the field laptop)
+nmcli connection up Jackal
+source /opt/ros/humble/setup.bash
+source /home/ali/Resource_aware_robotics_SAFiR_Lab/install/setup.bash
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+
+# RViz (fixed frame odom; no motion tools)
+ros2 launch resource_aware_bringup real_jackal_rviz.launch.py
+
+# In another terminal, record a new stationary bag. Press Ctrl-C after about 60 s.
+source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+bag=/home/ali/Resource_aware_robotics_SAFiR_Lab/rosbags/$(date -u +%Y%m%dT%H%M%SZ)_j100_0751_stationary
+ros2 bag record --storage sqlite3 --max-bag-size 1073741824 -o "$bag" \
+  /j100_0751/sensors/lidar3d_0/scan \
+  /j100_0751/sensors/imu_0/data \
+  /j100_0751/platform/odom \
+  /j100_0751/sensors/gps_0/fix \
+  /j100_0751/platform/bms/state \
+  /j100_0751/tf \
+  /j100_0751/tf_static
+
+# Validate after stopping; do not replay onto the live robot network.
+ros2 bag info "$bag"
+ros2 run tf2_ros tf2_echo odom base_link --ros-args \
+  -r /tf:=/j100_0751/tf -r /tf_static:=/j100_0751/tf_static
