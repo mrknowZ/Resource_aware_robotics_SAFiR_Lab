@@ -1,0 +1,12 @@
+flowchart LR
+  A[UAV images + calibration] --> P[Aligned terrain patches]
+  I[Robot pose + IMU] --> P
+  I --> L[Mz / Momega labels]
+  P --> D[Grouped real / synthetic datasets]
+  L --> D
+  D --> B[ResNet18 baseline]
+  D --> F[DINOv2 feature regression]
+  B --> E[Held-out error and resource evaluation]
+  F --> E
+  E --> M[Terrain maps and offline routes]
+  M --> V[Separately approved field validation]

@@ -1,5 +1,8 @@
 # Codebase knowledge map
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 Generated 2026-09-09 using the installed Graphify VS Code extension's engine
 (`anytechie-graphify==0.4.41`; extension `0.1.35`). Analysis covers the current
 working tree, including uncommitted source. It does not establish runtime correctness.

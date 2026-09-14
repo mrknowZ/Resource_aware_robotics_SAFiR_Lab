@@ -1,5 +1,8 @@
 # SAFiR Codebase Visualization
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 This document is a source-backed view of the repository as it exists in Phase 1. Green elements are verified current components, yellow elements are partial/procedural or important constraints, gray dashed elements are proposed future work, and red elements are safety controls. A line marked *future* is not an implemented interface.
 
 ## Viewing Mermaid in VS Code
@@ -822,3 +825,22 @@ flowchart TD
 - Empty `ml/`, `simulation/`, data, experiment, result, and planned-package paths are scaffolds, not implemented modules. The repository currently has one ROS package: `resource_aware_bringup`.
 - The diagrams describe the inspected working tree, which already contained uncommitted Phase 1 documentation and `resource_aware_bringup` changes before this task. They should not be interpreted as an inventory of Git `HEAD` alone.
 - The persistent per-phase real-validation rule supersedes older architecture wording that presents real robot validation only as a final project stage.
+
+## Active paper/DINO workstream
+
+The following is planned architecture, not completed implementation.
+
+```mermaid
+flowchart LR
+  A[UAV images + calibration] --> P[Aligned terrain patches]
+  I[Robot pose + IMU] --> P
+  I --> L[Mz / Momega labels]
+  P --> D[Grouped real / synthetic datasets]
+  L --> D
+  D --> B[ResNet18 baseline]
+  D --> F[DINOv2 feature regression]
+  B --> E[Held-out error and resource evaluation]
+  F --> E
+  E --> M[Terrain maps and offline routes]
+  M --> V[Separately approved field validation]
+```

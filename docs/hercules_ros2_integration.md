@@ -1,5 +1,8 @@
 # HERCULES Multi-Robot ROS 2 Integration Guide
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 This guide documents the ROS 2 integration connecting the **HERCULES** photorealistic multi-robot simulation (Unreal Engine 5.2.1 + Cosys-AirSim) with the **`resource_aware_exploration`** research stack.
 
 ---

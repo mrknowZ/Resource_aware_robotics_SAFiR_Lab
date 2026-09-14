@@ -1,5 +1,8 @@
 # Experiment Log
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 Use this document as the append-only human-readable record of important experiments. The experiment protocol is defined in `docs/EXPERIMENT_PROTOCOL.md`.
 
 ## Logging Rules

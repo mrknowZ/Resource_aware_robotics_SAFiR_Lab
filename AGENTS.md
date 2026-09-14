@@ -1,13 +1,10 @@
-
-
-
-# Resource-Aware Off-Road Exploration
+# UAV-Assisted Terrain Awareness with DINO Features
 
 ## Project
 
-Research project for autonomous off-road exploration using Clearpath Jackal and Husky UGVs.
+Immediate research: UAV-assisted terrain-awareness reproduction and a DINOv2 comparison using Jackal field data and HERCULES. The broader resource-aware exploration system is deferred.
 
-The system will combine:
+The broader roadmap (not all immediate implementation scope) includes:
 
 - ROS 2
 - Nav2
@@ -47,57 +44,13 @@ Navigation:
 - ROS 2
 - Nav2
 
-## Research Goal
+## Active Research Goal and Milestones
 
-Develop a resource-aware exploration framework that maximizes useful area coverage while minimizing:
+The immediate scope is reproducing UAV-assisted self-supervised terrain awareness and evaluating DINOv2 features against the paper's ResNet18 baseline. See docs/RESEARCH_SCOPE.md for authoritative requirements, docs/PROJECT_PLAN.md for work packages and docs/CURRENT_STATUS.md for evidence. Resource-aware exploration is deferred.
 
-- energy consumption
-- computational cost
-- travel cost
-- terrain risk
+Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2 comparison; offline terrain maps/routes; separately approved field evaluation. Original Phase 1 is not marked passed. D-013 allows parallel simulation/offline development. Do not interpret the old Phase-1-only restriction as blocking this user-approved scope.
 
-The final planner should consider:
-
-Information Gain
-Distance Cost
-Traversability Cost
-Energy Cost
-Compute Cost
-
-Conceptually:
-
-Utility(frontier) =
-InformationGain
-- DistanceCost
-- TraversabilityCost
-- EnergyCost
-- ComputeCost
-
-## Development Phases
-
-Phase 1:
-Environment, Clearpath, Nav2 and resource monitoring baseline.
-
-Phase 2:
-Local terrain traversability estimation.
-
-Phase 3:
-Aerial/satellite image processing with DINOv2.
-
-Phase 4:
-Global aerial traversability prediction.
-
-Phase 5:
-Terrain-dependent energy prediction.
-
-Phase 6:
-Resource-aware frontier exploration.
-
-Phase 7:
-HERCULES large-scale simulation experiments.
-
-Phase 8:
-Real-world Jackal/Husky experiments and evaluation.
+HERCULES is the only future simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
 
 ## Important Development Rules
 
@@ -140,7 +93,7 @@ Workspace:
 
 ros2_ws/
 
-Packages will eventually include:
+Deferred broader-roadmap packages may eventually include:
 
 - resource_monitor
 - aerial_prior
@@ -197,6 +150,4 @@ results/
 
 ## Current Priority
 
-We are currently working on PHASE 1.
-
-Do not implement DINOv2, JAFAR, reinforcement learning, or advanced aerial traversability until the basic ROS 2 / Clearpath / Nav2 baseline works.
+Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 is a proposed extension, not yet a trained capability. Do not implement deferred frontier exploration, JAFAR, DINOv3 or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.

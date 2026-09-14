@@ -1,5 +1,8 @@
 # HERCULES Integration and Installation-Readiness Audit
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 Date: 2026-09-02
 
 Scope: diagnosis only; repository and workstation inspection was read-only except for creating this report.

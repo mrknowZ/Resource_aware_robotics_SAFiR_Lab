@@ -1,5 +1,8 @@
 # Cesium for Unreal — Linux Setup Plan
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 Status: **PLAN — Step 1 of 5. Awaiting review before Step 2.**
 
 Scope: get Cesium for Unreal working + validated on a **small** test area in the

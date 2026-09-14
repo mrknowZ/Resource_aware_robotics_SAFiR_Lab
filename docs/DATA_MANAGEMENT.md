@@ -1,5 +1,8 @@
 # Data Management
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 ## Purpose
 
 Define the approved two-tier storage architecture for code, robot data, learned features, models, and experiment artifacts while protecting the existing secondary filesystem and unrelated data.
@@ -170,3 +173,7 @@ Every dataset or experiment identifier should map to:
 - Available space is shared with unrelated existing data, which must remain untouched.
 
 No deferred item authorizes a filesystem, partition, mount, directory, symlink, or data-movement change.
+
+## Active paper/DINO data policy
+
+Follow datasets/README.md for real/synthetic separation and docs/EXPERIMENT_PROTOCOL.md for calibration, label and split provenance (paths relative to repository root). Historical ROS bags were uploaded through Git LFS under the 2026-09-11 user instruction; earlier metadata-only statements above are superseded for those recordings. New bulk uploads remain explicit tasks. Preserve source bags and derive versioned patches/features without overwriting them. Do not assume that an active battery publisher provides valid measured current.
