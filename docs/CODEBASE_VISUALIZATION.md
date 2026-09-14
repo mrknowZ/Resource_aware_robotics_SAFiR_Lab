@@ -53,7 +53,7 @@ flowchart TD
         GEOM["Slope, roughness and<br/>geometric traversability"]:::future
         VISTRAV["Visual features and<br/>visual traversability"]:::future
     end
-
+V
     subgraph MAP["MAPPING"]
         SLAM["SLAM Toolbox<br/>2D map and map-to-odom TF"]:::current
         MAPTOPIC["/map"]:::current
