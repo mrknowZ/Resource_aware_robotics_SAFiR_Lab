@@ -1,6 +1,6 @@
 # Development Phases
 
-This roadmap is sequential. Only Phase 1 is active; Phases 2-8 are planned and must not be implemented automatically. A phase advances when its completion gate is demonstrated and documented, not merely when its checklist has been started.
+This roadmap's completion order is sequential: a phase cannot be marked PASS/frozen before every phase ahead of it. Per [[D-013]] (2026-09-14, `docs/DECISIONS.md`), simulation/offline development effort on Phases 2-8 may now proceed in parallel rather than waiting for Phase 1 to freeze, given the fixed 12-week project window. Real-Jackal execution for any phase remains blocked until that phase's own simulation validation is complete and separately authorized. A phase advances when its completion gate is demonstrated and documented, not merely when its checklist has been started.
 
 ## Mandatory Phase Validation Sequence
 
