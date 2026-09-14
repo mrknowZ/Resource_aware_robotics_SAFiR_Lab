@@ -1,5 +1,8 @@
 # HERCULES Unreal Engine 5 & Cesium Complete Beginner's Guide
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 This guide covers everything you need to navigate, control, and run simulations in Unreal Engine 5 for the HERCULES platform.
 
 ---

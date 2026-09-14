@@ -1,5 +1,8 @@
 # AI Agent Briefing: HERCULES Multi-Robot Simulation & ROS 2 Architecture
 
+> Scope update (2026-09-14): [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md) governs the active paper/DINO workstream; [CURRENT_STATUS.md](CURRENT_STATUS.md) distinguishes current evidence from historical notes. Earlier phase restrictions and proposed architecture below are retained as historical context, not active scope.
+
+
 You are assisting on the **Resource-Aware Off-Road Exploration** research project at SAFiR Lab.
 This document provides complete instructions, architecture context, and operational commands for running and developing the multi-robot simulation stack.
 
