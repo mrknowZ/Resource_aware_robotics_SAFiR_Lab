@@ -15,16 +15,33 @@ It does NOT hold for captures recorded on ``/Game/CityMap`` by
 above the plane of ``-z_ned ~= -183 m`` and correctly aborts with
 ``invalid drone height above ground plane``.
 
-This adapter does exactly ONE thing to the data: it subtracts the recorded
-ground plane from the NED down-coordinate of BOTH vehicles' poses,
+This adapter applies exactly TWO pure translations to each vehicle's poses.
 
-    z_ned' = z_ned - ground_ned_z
+First it puts both vehicles in ONE frame. Capture scripts log
+``simGetVehiclePose``, which is PER-VEHICLE-ORIGIN (``PawnSimApi::getPose()``
+calls ``toLocalNed``, subtracting the vehicle's own spawn pivot --
+``NedTransform.cpp:15-19``), so the Husky's and the drone's rows are NOT in the
+same frame. Each vehicle's spawn translation from ``settings.json`` is added
+back:
 
-which translates the world so that ``z = 0`` really is the ground plane the
-importer assumes. Nothing else is touched -- x, y, the quaternions, the IMU
-file and the RGB frames are passed through byte-for-byte (symlinked), and every
-conversion, validation and homography is then done by the real
-``hercules_import.convert()``.
+    p_global = p_logged + spawn_xyz(vehicle)
+
+Second it levels the ground, subtracting the recorded plane from the NED
+down-coordinate so that ``z = 0`` is the ground the importer assumes:
+
+    z' = z_global - ground_ned_z_global
+
+Nothing else is touched -- t, the quaternions, the IMU file and the RGB frames
+are passed through byte-for-byte (symlinked), and every conversion, validation
+and homography is then done by the real ``hercules_import.convert()``.
+
+The first translation was MISSING until 2026-09-21. With Drone1 spawned at
+(X=3, Z=-1.0) it made every aerial patch land 3 m from the ground its label was
+measured on -- zero overlap in 167 of 167 samples -- and made the drone height
+in the homography 1.0 m short, an 11% footprint scale error. Evidence and the
+live fiducial test are in
+``results/20260921_homography_alignment_check/RESULTS.md``. Any dataset built
+before that date is misregistered and must be rebuilt.
 
 It also runs a PREFLIGHT that reports the achieved IMU rate, its jitter, the
 Nyquist limit against the requested label band, and the gyro variance. A
@@ -71,8 +88,50 @@ def read_ground_plane_z(capture_dir: Path, override: float | None) -> tuple[floa
     return float(meta['ground_ned_z']), f'{meta_path}:ground_ned_z'
 
 
-def rebase_pose_file(src: Path, dst: Path, ground_z: float) -> int:
-    """Copy ``t px py pz qw qx qy qz`` rows, subtracting ``ground_z`` from pz only."""
+SETTINGS_PATH = Path.home() / 'Documents' / 'AirSim' / 'settings.json'
+
+
+def read_spawn_offsets(vehicles, settings_path: Path = SETTINGS_PATH) -> dict:
+    """Per-vehicle spawn translation in NED metres, from the AirSim settings.
+
+    ``simGetVehiclePose`` -- which every capture script logs -- is
+    PER-VEHICLE-ORIGIN: ``PawnSimApi::getPose()`` calls ``toLocalNed``, which
+    subtracts the vehicle's own spawn pivot (``NedTransform.cpp:15-19``). So the
+    Husky's and the drone's logged poses are in DIFFERENT frames, and adding
+    each vehicle's spawn translation back is what puts them in the one shared
+    world frame the homography assumes.
+
+    Omitting this was a real defect: with Drone1 at spawn (X=3, Z=-1.0) every
+    patch in the 2026-09-20 dataset was sampled 3 m from the labelled ground,
+    with zero overlap in 167/167 samples, and the drone height used in the
+    homography was 1.0 m short (an 11% footprint scale error). Measured in
+    results/20260921_homography_alignment_check/RESULTS.md.
+    """
+    if not settings_path.is_file():
+        raise SystemExit(f'{settings_path} not found; cannot resolve per-vehicle '
+                         f'spawn offsets, which are required to put both vehicles '
+                         f'in a common frame')
+    veh = json.loads(settings_path.read_text()).get('Vehicles', {})
+    out = {}
+    for name in vehicles:
+        if name not in veh:
+            raise SystemExit(f'{settings_path}: no Vehicles.{name}; refusing to '
+                             f'guess its spawn offset')
+        v = veh[name]
+        out[name] = tuple(float(v.get(ax, 0.0)) for ax in ('X', 'Y', 'Z'))
+    return out
+
+
+def rebase_pose_file(src: Path, dst: Path, ground_z: float,
+                     spawn: tuple = (0.0, 0.0, 0.0)) -> int:
+    """Copy ``t px py pz qw qx qy qz`` rows into the shared, ground-levelled frame.
+
+    Two corrections, both pure translations that leave x/y/quaternion semantics
+    intact: the vehicle's own ``spawn`` offset is added, putting the row in the
+    global frame; then ``ground_z`` (already in the global frame) is subtracted
+    from pz so the drivable ground sits at z=0, as
+    ``ml.aerial_features.hercules_import`` assumption 1 requires.
+    """
     rows = 0
     with src.open() as fin, dst.open('w') as fout:
         for lineno, line in enumerate(fin, 1):
@@ -82,7 +141,9 @@ def rebase_pose_file(src: Path, dst: Path, ground_z: float) -> int:
             parts = stripped.split()
             if len(parts) < 8:
                 raise SystemExit(f'{src}:{lineno}: expected 8 fields, got {len(parts)}')
-            parts[3] = f'{float(parts[3]) - ground_z:.6f}'
+            parts[1] = f'{float(parts[1]) + spawn[0]:.6f}'
+            parts[2] = f'{float(parts[2]) + spawn[1]:.6f}'
+            parts[3] = f'{float(parts[3]) + spawn[2] - ground_z:.6f}'
             fout.write(' '.join(parts[:8]) + '\n')
             rows += 1
     if rows == 0:
@@ -102,22 +163,34 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
         raise SystemExit(f'staging dir already exists (refusing to overwrite): {staging_dir}')
     (staging_dir / husky).mkdir(parents=True)
     (staging_dir / drone).mkdir(parents=True)
-    n_h = rebase_pose_file(capture_dir / husky / POSE_FILE, staging_dir / husky / POSE_FILE, ground_z)
-    n_d = rebase_pose_file(capture_dir / drone / POSE_FILE, staging_dir / drone / POSE_FILE, ground_z)
+    spawn = read_spawn_offsets((husky, drone))
+    # ground_ned_z is recorded from the Husky's logged (vehicle-local) z, so it
+    # must be lifted into the global frame by the Husky's own spawn offset
+    # before it can be subtracted from globally-framed rows.
+    ground_z_global = ground_z + spawn[husky][2]
+    n_h = rebase_pose_file(capture_dir / husky / POSE_FILE, staging_dir / husky / POSE_FILE,
+                           ground_z_global, spawn[husky])
+    n_d = rebase_pose_file(capture_dir / drone / POSE_FILE, staging_dir / drone / POSE_FILE,
+                           ground_z_global, spawn[drone])
     link_through(capture_dir / husky / 'imu.txt', staging_dir / husky / 'imu.txt')
     link_through(capture_dir / drone / image_subdir, staging_dir / drone / image_subdir)
     (staging_dir / 'ground_plane_rebase.txt').write_text(
         'This directory is a STAGED VIEW of a HERCULES capture, not a capture.\n\n'
         f'source capture      : {capture_dir.resolve()}\n'
-        f'ground_ned_z applied: {ground_z!r} m\n\n'
+        f'ground_ned_z applied: {ground_z!r} m\n'
+        f'spawn offsets applied : {spawn!r} (NED m, per vehicle)\n\n'
         'Both vehicles\' pose_world_frame.txt files were rewritten with\n'
-        '    pz_staged = pz_source - ground_ned_z\n'
-        'and nothing else: t, px, py and the quaternion are byte-identical values,\n'
+        '    px_staged = px_source + spawn_x\n'
+        '    py_staged = py_source + spawn_y\n'
+        '    pz_staged = pz_source + spawn_z - ground_ned_z_global\n'
+        'and nothing else: t and the quaternion are byte-identical values,\n'
         'and imu.txt plus the RGB frame directory are symlinks to the source capture.\n'
         'The purpose is solely to put the drivable ground at the world z=0 plane that\n'
         'ml.aerial_features.hercules_import assumption 1 requires. No calibration,\n'
         'label or validation logic lives here.\n')
     return {'staging_dir': str(staging_dir.resolve()), 'ground_ned_z': ground_z,
+            'ground_ned_z_global': ground_z_global,
+            'spawn_offsets_ned': {k: list(v) for k, v in spawn.items()},
             'husky_pose_rows': n_h, 'drone_pose_rows': n_d}
 
 

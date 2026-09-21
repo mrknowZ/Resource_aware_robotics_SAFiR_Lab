@@ -176,6 +176,27 @@ def main():
     except Exception as exc:
         print(f"WARNING: could not read spawn heights ({exc}); assuming 0 offset")
 
+    # The same per-vehicle-origin correction is needed on X and Y, not just Z:
+    # station_x/station_y below are compared against dp.position.x_val/.y_val,
+    # which are in the DRONE's local frame. Using the Husky's x/y raw left the
+    # 3 m spawn X offset in the error, flying the drone 3 m further ahead than
+    # commanded and pushing the Husky out of the nadir footprint -- which is how
+    # every capture through 2026-09-20 was recorded. Measured in
+    # results/20260921_homography_alignment_check.
+    spawn_x_h = spawn_y_h = spawn_x_d = spawn_y_d = 0.0
+    try:
+        with open(Path.home() / "Documents" / "AirSim" / "settings.json") as fh:
+            _veh = json.load(fh).get("Vehicles", {})
+        spawn_x_h = float(_veh.get("Husky1", {}).get("X", 0.0))
+        spawn_y_h = float(_veh.get("Husky1", {}).get("Y", 0.0))
+        spawn_x_d = float(_veh.get("Drone1", {}).get("X", 0.0))
+        spawn_y_d = float(_veh.get("Drone1", {}).get("Y", 0.0))
+    except Exception as exc:
+        print(f"WARNING: could not read spawn X/Y ({exc}); assuming 0 offset")
+    station_off_x, station_off_y = spawn_x_h - spawn_x_d, spawn_y_h - spawn_y_d
+    print(f"station XY offset (Husky-local -> Drone-local): "
+          f"({station_off_x:+.2f}, {station_off_y:+.2f}) m")
+
     drone_ground = ground + (spawn_h - spawn_d)
     target = drone_ground - args.hover_agl
     print(f"husky ground(NED)={ground:.3f}  drone ground={drone_ground:.3f} "
@@ -383,8 +404,10 @@ def main():
                 hq = hp.orientation
                 hyaw_r = math.atan2(2 * (hq.w_val * hq.z_val + hq.x_val * hq.y_val),
                                     1 - 2 * (hq.y_val ** 2 + hq.z_val ** 2))
-                station_x = hp.position.x_val + args.lead * math.cos(hyaw_r)
-                station_y = hp.position.y_val + args.lead * math.sin(hyaw_r)
+                station_x = (hp.position.x_val + station_off_x
+                             + args.lead * math.cos(hyaw_r))
+                station_y = (hp.position.y_val + station_off_y
+                             + args.lead * math.sin(hyaw_r))
                 ex = station_x - dpos.x_val
                 ey = station_y - dpos.y_val
                 derr = math.hypot(ex, ey)
@@ -425,8 +448,10 @@ def main():
                 hq0 = hp.orientation
                 hyaw_r = math.atan2(2 * (hq0.w_val * hq0.z_val + hq0.x_val * hq0.y_val),
                                     1 - 2 * (hq0.y_val ** 2 + hq0.z_val ** 2))
-                station_x = hp.position.x_val + args.lead * math.cos(hyaw_r)
-                station_y = hp.position.y_val + args.lead * math.sin(hyaw_r)
+                station_x = (hp.position.x_val + station_off_x
+                             + args.lead * math.cos(hyaw_r))
+                station_y = (hp.position.y_val + station_off_y
+                             + args.lead * math.sin(hyaw_r))
                 ex = station_x - dp.position.x_val
                 ey = station_y - dp.position.y_val
                 derr = math.hypot(ex, ey)

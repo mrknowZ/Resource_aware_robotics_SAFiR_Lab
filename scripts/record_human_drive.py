@@ -59,14 +59,26 @@ def main():
 
     ground = car.simGetVehiclePose("Husky1").position.z_val
     spawn_h = spawn_d = 0.0
+    off_x = off_y = 0.0
     try:
         with open(Path.home() / "Documents" / "AirSim" / "settings.json") as fh:
             veh = json.load(fh).get("Vehicles", {})
         spawn_h = float(veh.get("Husky1", {}).get("Z", 0.0))
         spawn_d = float(veh.get("Drone1", {}).get("Z", 0.0))
+        # X/Y need the same per-vehicle-origin correction as Z: the station
+        # error below subtracts the drone's LOCAL x/y from the Husky's LOCAL
+        # x/y, so the 3 m spawn X offset parked the drone 3 m north of the
+        # Husky instead of overhead. See
+        # results/20260921_homography_alignment_check.
+        off_x = (float(veh.get("Husky1", {}).get("X", 0.0))
+                 - float(veh.get("Drone1", {}).get("X", 0.0)))
+        off_y = (float(veh.get("Husky1", {}).get("Y", 0.0))
+                 - float(veh.get("Drone1", {}).get("Y", 0.0)))
     except Exception as exc:
-        print(f"WARNING: spawn heights unreadable ({exc})")
+        print(f"WARNING: spawn offsets unreadable ({exc})")
     target = ground + (spawn_h - spawn_d) - args.hover_agl
+    print(f"station XY offset (Husky-local -> Drone-local): "
+          f"({off_x:+.2f}, {off_y:+.2f}) m")
     print(f"husky ground={ground:.2f}  drone hover target={target:.2f}")
 
     if not args.no_drone:
@@ -159,8 +171,8 @@ def main():
                 # the nadir frame. Explicit YawMode(False, 0.0) is mandatory:
                 # without it the drone inherited a saturated yaw-rate command
                 # and span at -4.0 rad/s, rotating every aerial frame.
-                ex = hp.position.x_val - dp.position.x_val
-                ey = hp.position.y_val - dp.position.y_val
+                ex = hp.position.x_val + off_x - dp.position.x_val
+                ey = hp.position.y_val + off_y - dp.position.y_val
                 derr = math.hypot(ex, ey)
                 if derr < DRONE_DEADBAND:
                     tx = ty = 0.0

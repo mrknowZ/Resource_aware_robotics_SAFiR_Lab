@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "status": "generated",
+  "domain": "synthetic",
+  "config": {
+    "schema_version": 1,
+    "patch_size_m": 2.0,
+    "spacing_m": 1.0,
+    "image_pixels": 64,
+    "max_pose_gap_s": 0.3,
+    "max_image_gap_s": 1.5,
+    "min_speed_m_s": 0.3,
+    "max_speed_m_s": 1.5,
+    "max_yaw_rate_rad_s": 0.2,
+    "label_band_hz": [
+      1.0,
+      30.0
+    ],
+    "max_imu_jitter_fraction": 0.02,
+    "min_imu_samples": 32,
+    "max_speed_variation_fraction": 0.2,
+    "smoothing_sigma_points": 0.5,
+    "runs": [
+      {
+        "run_id": "20260921_024528",
+        "site_id": "site_20260921_024528",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "citymap_mixed",
+        "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/run_manifest.json"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/cfg_0.20.json": "9d22eafe7941454125b2c46768e30ec4e8aaaaabda9420f9a1fc602858fff532",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/run_manifest.json": "b5c28110ccb4112e6977aa84bfd024aa2017409654f592c571b574a94d8d8577",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/calibration_reference.txt": "c0723173a26bf039ce76714f5676f37f146538c5a6c6cff9ea685716b498c43c",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/pose_reference.txt": "e41ea731c6a0dc95d9bc5b2f4072db08f68052227a62b472f402b3f7e66ab5ee",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/clock_reference.txt": "cd5c3aef710bcd9480a7fe21c3c31a8103590f7127fcd4a59626b07c2b733e18",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/poses.csv": "fd92332972ae36d56b5187fe42cbc4bfebd8f340c96137f3bec0c3db02e197c2",
+    "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/imu.csv": "4a9d4665e54b2c0875546987061a3809e6ffcedd9eda3a9af6df71370fdb26e2",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/57.574350.png": "b21f64ae2fb7da142c6c2088f82bd10cd8b003bcf50bbf45a62d1844859043af",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/58.739642.png": "f2dee62193db3c7d3dbe40e7d27b6a69d3eea356b5dd726afdb62f0983a0ccb0",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/68.119731.png": "055a9c033107f21e397bb23b3792d94059833d31d0b0347e3dc1a0ef2819af7c",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/69.294674.png": "1d3dd556fc04ed35211268144fd7b24d1482b255050eea9fb33a2e9e59198c87",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/72.832775.png": "cbd8d117b8e7670190c5e7c2c631558cd8b9962b8e090bdfc1e82e8ee48155bf",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/76.455899.png": "047570c27eb176251f1bff72ae21f934a44340cdf8cb077b74030801a81e2932",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/77.623436.png": "f522e4739d3db274633a40c235fe9157d7a53b1cca333047004e969e432d7fcd",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/85.920768.png": "97d330494f92595da4662f1a151b75123f534be2796101c87618e372c560715e",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/90.566440.png": "f071df6ba52752195bba27a17514ba25b7608c376fed6e42a5ef379aa199a333",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/91.728263.png": "4ad38cc250a98819522ac098ee2c9d19760f8955c55ec2eb3fce85b78025f19d",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/94.073773.png": "1cc549058c6c4ee06c4d9a71f5ba8d53f27a93ab4ba15400a70d359c574604ee",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/96.409627.png": "fad43bdf47ad00adb02a85bded78f2903f4179f66abd4135e38537d42137c051",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/98.725519.png": "202cb751bb9c4d797f5f95899fecbf41b7814e05a1c7e16ec5fa10b526ca2ad2",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/104.512643.png": "fcb7646b8a0b7d92182432b22bca70955cc64dc2213e7ab828a89580c01146ef",
+    "/home/holetown/resource_aware_exploration/experiments/20260921_024528_autonomous_avoid_capture/Drone1/rgb/109.247118.png": "dacc872495ca8490bdef962e25111f5ce6f5d5f3c7f16b96f2f2b720cdd6b441"
+  },
+  "samples": [
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "ae72202ae81f6edc84d26656",
+      "image": "patches/ae72202ae81f6edc84d26656.png",
+      "source_image_sha256": "b21f64ae2fb7da142c6c2088f82bd10cd8b003bcf50bbf45a62d1844859043af",
+      "patch_sha256": "c4687b426298b07cdb0a70a9b1d93b5eaa7ce81bfd4eaeea76e8e43e6e6eee9f",
+      "t": 58.000044,
+      "image_time_mapped": 57.57435,
+      "xy_yaw": [
+        65.66217,
+        73.240349,
+        0.857916715
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0715767773909044,
+      "speed_m_s": 0.9332042473287067,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 4,
+      "Mz": 0.0022815582881538115,
+      "Momega": 0.005773396635136924,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "597df763cb10b686ecc68759",
+      "image": "patches/597df763cb10b686ecc68759.png",
+      "source_image_sha256": "f2dee62193db3c7d3dbe40e7d27b6a69d3eea356b5dd726afdb62f0983a0ccb0",
+      "patch_sha256": "aa2ac67057cd6c1ed50259704b00af55ece8c859cf5a7089baaeb1fddfac6673",
+      "t": 59.200001,
+      "image_time_mapped": 58.739642,
+      "xy_yaw": [
+        66.451408,
+        74.114487,
+        0.815978195
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0480542240671535,
+      "speed_m_s": 0.9541491051095897,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 4,
+      "Mz": 0.0013178730040580345,
+      "Momega": 0.005638218630612828,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "0e16bb59f66e6e494610ee38",
+      "image": "patches/0e16bb59f66e6e494610ee38.png",
+      "source_image_sha256": "055a9c033107f21e397bb23b3792d94059833d31d0b0347e3dc1a0ef2819af7c",
+      "patch_sha256": "ae3adb39006acfe3da6bece7fecb6984ed1a353c665e0ec53f87e2b71c30a8d8",
+      "t": 67.600014,
+      "image_time_mapped": 68.119731,
+      "xy_yaw": [
+        71.491196,
+        79.425079,
+        0.811079906
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1606791912926187,
+      "speed_m_s": 0.861564511108643,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.012600815761201025,
+      "Momega": 0.020812892613747302,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "dcfa67830d4ce215f7f2df42",
+      "image": "patches/dcfa67830d4ce215f7f2df42.png",
+      "source_image_sha256": "1d3dd556fc04ed35211268144fd7b24d1482b255050eea9fb33a2e9e59198c87",
+      "patch_sha256": "a0adc78f0e7f7e18a2eae0b7a347d959d3001b7966ce2f45622f0e3d3bdac0a2",
+      "t": 68.800073,
+      "image_time_mapped": 69.294674,
+      "xy_yaw": [
+        72.203529,
+        80.175812,
+        0.811242588
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0991278815640417,
+      "speed_m_s": 0.9098122400252605,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.01259849318240367,
+      "Momega": 0.01899996581381827,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "6d4b04987a8408a677d9a3df",
+      "image": "patches/6d4b04987a8408a677d9a3df.png",
+      "source_image_sha256": "cbd8d117b8e7670190c5e7c2c631558cd8b9962b8e090bdfc1e82e8ee48155bf",
+      "patch_sha256": "b8f928a03b676ef4bf1f561133e2319fb2428c7be601f0c09956a6045393fc5b",
+      "t": 72.400003,
+      "image_time_mapped": 72.832775,
+      "xy_yaw": [
+        74.353073,
+        82.442665,
+        0.81168504
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1206064104686697,
+      "speed_m_s": 0.8923739777481474,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.007201984714427314,
+      "Momega": 0.021166256684242848,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "d6035b663bcdf3e1348cb940",
+      "image": "patches/d6035b663bcdf3e1348cb940.png",
+      "source_image_sha256": "047570c27eb176251f1bff72ae21f934a44340cdf8cb077b74030801a81e2932",
+      "patch_sha256": "4d14c39fe7defc271e989bab275509c0a4dbe143c519ca8837145329206b6923",
+      "t": 76.00003,
+      "image_time_mapped": 76.455899,
+      "xy_yaw": [
+        76.478783,
+        84.686157,
+        0.812037795
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1685357890841654,
+      "speed_m_s": 0.8557718208902659,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.008342590830805817,
+      "Momega": 0.05128575758826388,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "035e5ace5447ff7d93316e42",
+      "image": "patches/035e5ace5447ff7d93316e42.png",
+      "source_image_sha256": "f522e4739d3db274633a40c235fe9157d7a53b1cca333047004e969e432d7fcd",
+      "patch_sha256": "3018a4d548d7974ff3f172be49741d7022cdec4ae68d791b7d398afd5c03f773",
+      "t": 77.200048,
+      "image_time_mapped": 77.623436,
+      "xy_yaw": [
+        77.192047,
+        85.441849,
+        0.812058601
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1502326584884361,
+      "speed_m_s": 0.8693893297327668,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.004348305193620631,
+      "Momega": 0.029849334295666382,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "bed3899e93e380db3f143f3d",
+      "image": "patches/bed3899e93e380db3f143f3d.png",
+      "source_image_sha256": "97d330494f92595da4662f1a151b75123f534be2796101c87618e372c560715e",
+      "patch_sha256": "3ee8be197d9288a2bb8e5173adabfc79babddd701160d7078aa8d817b2b5f6fa",
+      "t": 85.600011,
+      "image_time_mapped": 85.920768,
+      "xy_yaw": [
+        81.862259,
+        90.880196,
+        0.979020675
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.160238249767623,
+      "speed_m_s": 0.8618919434868519,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.0025037261998519336,
+      "Momega": 0.0055753080700242956,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "0f59703c5a25507e27df0cfc",
+      "image": "patches/0f59703c5a25507e27df0cfc.png",
+      "source_image_sha256": "f071df6ba52752195bba27a17514ba25b7608c376fed6e42a5ef379aa199a333",
+      "patch_sha256": "d95297a3b2503e1cfa2f05d96d577a88e1b286c42f3cf0665badad1b5a218283",
+      "t": 90.400011,
+      "image_time_mapped": 90.56644,
+      "xy_yaw": [
+        83.857857,
+        94.440773,
+        1.144707882
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1335264828153135,
+      "speed_m_s": 0.8822025909057926,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.0795068096437705,
+      "Momega": 0.10392015025785359,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "10acafa4e657944a6b307835",
+      "image": "patches/10acafa4e657944a6b307835.png",
+      "source_image_sha256": "4ad38cc250a98819522ac098ee2c9d19760f8955c55ec2eb3fce85b78025f19d",
+      "patch_sha256": "497518afc0521d8a3fc3359ff58e3b603a20349a915e72bfc3564879abb7ebfa",
+      "t": 91.600052,
+      "image_time_mapped": 91.728263,
+      "xy_yaw": [
+        84.258949,
+        95.373222,
+        1.185937247
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.2173250648916125,
+      "speed_m_s": 0.8214732685957119,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.03787503585574965,
+      "Momega": 0.06881872949507216,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "4a53cf50d4882cef7679cb44",
+      "image": "patches/4a53cf50d4882cef7679cb44.png",
+      "source_image_sha256": "1cc549058c6c4ee06c4d9a71f5ba8d53f27a93ab4ba15400a70d359c574604ee",
+      "patch_sha256": "1238a3b454ea0170149eb5f10f52b845c6126466c744aeff1dc5ffaf71828dd0",
+      "t": 94.20007,
+      "image_time_mapped": 94.073773,
+      "xy_yaw": [
+        85.002121,
+        97.454773,
+        1.274001543
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1851416083403212,
+      "speed_m_s": 0.8437810241093514,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 24,
+      "Mz": 0.001638305139331106,
+      "Momega": 0.00460512893872359,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "d9de64e7d48de0d6da15c01e",
+      "image": "patches/d9de64e7d48de0d6da15c01e.png",
+      "source_image_sha256": "fad43bdf47ad00adb02a85bded78f2903f4179f66abd4135e38537d42137c051",
+      "patch_sha256": "14f0acd6fe9235427fcca28974f772d868e59a3eb5a479e016886d3d245b5977",
+      "t": 96.600075,
+      "image_time_mapped": 96.409627,
+      "xy_yaw": [
+        85.524071,
+        99.420639,
+        1.348472838
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.145523172463761,
+      "speed_m_s": 0.872963571613507,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 25,
+      "Mz": 0.01945946841239144,
+      "Momega": 0.03774737195510946,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "7f56f1fff3bf5ff2cfc04f4c",
+      "image": "patches/7f56f1fff3bf5ff2cfc04f4c.png",
+      "source_image_sha256": "202cb751bb9c4d797f5f95899fecbf41b7814e05a1c7e16ec5fa10b526ca2ad2",
+      "patch_sha256": "306c753e19ea4a9fa8354ed6ca86615099098ebf6f8a841518b36a8e50e9e243",
+      "t": 99.000057,
+      "image_time_mapped": 98.725519,
+      "xy_yaw": [
+        85.911751,
+        101.436752,
+        1.423304806
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1769985486999728,
+      "speed_m_s": 0.8496187196700687,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 26,
+      "Mz": 0.251923437435752,
+      "Momega": 0.24328689092422415,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "062c3cb1449dfd8ce64a31aa",
+      "image": "patches/062c3cb1449dfd8ce64a31aa.png",
+      "source_image_sha256": "fcb7646b8a0b7d92182432b22bca70955cc64dc2213e7ab828a89580c01146ef",
+      "patch_sha256": "61c018ea1c315a82153fff0e9c1c0dfe402895e614206a323f95a7287438ef15",
+      "t": 105.000069,
+      "image_time_mapped": 104.512643,
+      "xy_yaw": [
+        86.283234,
+        106.600037,
+        1.522695965
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1050256894603085,
+      "speed_m_s": 0.904956336796475,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 30,
+      "Mz": 0.02139746042730854,
+      "Momega": 0.03787133450263438,
+      "sample_rate_hz": 333.3333333333207
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "site_20260921_024528",
+      "run_id": "20260921_024528",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "patch_id": "0d9c6ae3f28688b30e0bcaec",
+      "image": "patches/0d9c6ae3f28688b30e0bcaec.png",
+      "source_image_sha256": "dacc872495ca8490bdef962e25111f5ce6f5d5f3c7f16b96f2f2b720cdd6b441",
+      "patch_sha256": "532b7e082695ab9aff4cb25248e139005b3df5d11a8b28f4231311208cb57b5a",
+      "t": 109.800021,
+      "image_time_mapped": 109.247118,
+      "xy_yaw": [
+        86.473892,
+        110.735359,
+        1.53037009
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.1151818098663762,
+      "speed_m_s": 0.8967147698722081,
+      "label_band_hz": [
+        1.0,
+        30.0
+      ],
+      "segment_id": 33,
+      "Mz": 0.0030184325546405762,
+      "Momega": 0.02384765486364626,
+      "sample_rate_hz": 333.3333333333207
+    }
+  ],
+  "rejected": [
+    {
+      "run_id": "20260921_024528",
+      "t": 53.400017,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 54.600058,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 55.600022,
+      "reason": "window too short for two low-band cycles"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 56.800033,
+      "reason": "window too short for two low-band cycles"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 60.400023,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 61.600079,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 62.800042,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 64.000057,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 65.200004,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 66.40005,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 70.000041,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 71.200886,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 73.600021,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 74.800065,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 78.400002,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 79.600028,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 80.800049,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 82.000078,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 83.200046,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 84.400015,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 86.800001,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 88.000002,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 89.200047,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 93.000048,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 95.400047,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 97.800039,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 100.200023,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 101.400001,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 102.600025,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 103.800068,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 106.200049,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 107.400272,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 108.600054,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 111.000032,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "20260921_024528",
+      "t": 112.200042,
+      "reason": "incomplete pose travel window"
+    }
+  ],
+  "split_counts": {
+    "train": 15,
+    "val": 0,
+    "test": 0
+  },
+  "adaptations": [
+    "site holdout",
+    "nearest single aerial view",
+    "planar precomputed homography",
+    "mean Momega over travel window",
+    "two-low-band-cycle window minimum"
+  ],
+  "units": {
+    "Mz": "log1p acceleration band power",
+    "Momega": "rad/s"
+  }
+}

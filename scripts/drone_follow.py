@@ -29,6 +29,9 @@ from pathlib import Path
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
 
+# Drone1 nadir camera "3" in settings.json: square sensor, 60 deg FOV.
+CAM_FOV_DEG = 60.0
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -64,15 +67,27 @@ def main():
     car = airsim.CarClient(port=41452); car.confirmConnection()
     drone = airsim.MultirotorClient(port=41451); drone.confirmConnection()
 
-    spawn_h = spawn_d = 0.0
+    # simGetVehiclePose is PER-VEHICLE-ORIGIN (PawnSimApi::getPose -> toLocalNed,
+    # NedTransform.cpp:15-19): each vehicle's pose is measured from its OWN spawn
+    # point. Correcting only Z -- as this script did until 2026-09-21 -- left the
+    # 3 m spawn X offset in the station-keeping error, so a commanded 4 m lead
+    # flew the drone 7 m ahead in truth and pushed the Husky out of the nadir
+    # footprint. Measured in results/20260921_homography_alignment_check.
+    spawn = {"Husky1": [0.0, 0.0, 0.0], "Drone1": [0.0, 0.0, 0.0]}
     try:
         veh = json.loads((Path.home() / "Documents" / "AirSim" / "settings.json")
                          .read_text()).get("Vehicles", {})
-        spawn_h = float(veh.get("Husky1", {}).get("Z", 0.0))
-        spawn_d = float(veh.get("Drone1", {}).get("Z", 0.0))
-    except Exception:
-        pass
-    offset = spawn_h - spawn_d
+        for name in spawn:
+            v = veh.get(name, {})
+            spawn[name] = [float(v.get(ax, 0.0)) for ax in ("X", "Y", "Z")]
+    except Exception as exc:
+        print(f"WARNING: could not read spawn offsets ({exc}); assuming 0")
+    # Husky-local -> Drone-local translation, applied to the station point.
+    off = [spawn["Husky1"][i] - spawn["Drone1"][i] for i in range(3)]
+    spawn_h, spawn_d = spawn["Husky1"][2], spawn["Drone1"][2]
+    offset = off[2]
+    print(f"spawn offsets: Husky1={spawn['Husky1']} Drone1={spawn['Drone1']} "
+          f"-> station shift (x,y,z)={off}")
 
     ground = car.simGetVehiclePose("Husky1").position.z_val
     target_z = ground + offset - args.agl
@@ -106,9 +121,11 @@ def main():
             h = hp_full.position
             d = drone.simGetVehiclePose("Drone1").position
             hy = math.radians(husky_yaw_deg())
-            # Station point sits args.lead metres ahead along the Husky heading.
-            tx_pos = h.x_val + args.lead * math.cos(hy)
-            ty_pos = h.y_val + args.lead * math.sin(hy)
+            # Station point sits args.lead metres ahead along the Husky heading,
+            # expressed in the DRONE's local frame so it is directly comparable
+            # with d.x_val/d.y_val -- hence the off[0]/off[1] spawn correction.
+            tx_pos = h.x_val + off[0] + args.lead * math.cos(hy)
+            ty_pos = h.y_val + off[1] + args.lead * math.sin(hy)
             ex, ey = tx_pos - d.x_val, ty_pos - d.y_val
             err = math.hypot(ex, ey)
             if err < args.deadband:
@@ -129,7 +146,14 @@ def main():
                 drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
                 yaw_mode=ymode, vehicle_name="Drone1")
             agl = h.z_val + offset - d.z_val
-            husky_in_frame = math.hypot(h.x_val - d.x_val, h.y_val - d.y_val)
+            # TRUE ground distance from nadir to the Husky: both vehicles put in
+            # one frame by shifting the Husky into the drone's.
+            husky_in_frame = math.hypot(h.x_val + off[0] - d.x_val,
+                                        h.y_val + off[1] - d.y_val)
+            # Half-width of the nadir footprint at this height from the real
+            # camera FOV, so "is the Husky visible" is measured, not assumed.
+            half_fov_m = agl * math.tan(math.radians(CAM_FOV_DEG / 2.0))
+            seen = "SEEN" if husky_in_frame < half_fov_m else "OUT OF FRAME"
             flag = "OK " if err < 2.0 else "catching up"
             dq = drone.simGetVehiclePose("Drone1").orientation
             dyaw = math.degrees(math.atan2(2 * (dq.w_val * dq.z_val + dq.x_val * dq.y_val),
@@ -137,7 +161,8 @@ def main():
             hy = husky_yaw_deg()
             derr = ((dyaw - hy + 180) % 360) - 180
             print(f"\rstation_err={err:5.2f} m  lead={args.lead:.1f}m  husky_offset="
-                  f"{husky_in_frame:5.2f}m  agl={agl:5.1f}m  yaw_err={derr:+5.1f}deg  {flag:11s}",
+                  f"{husky_in_frame:5.2f}m/{half_fov_m:4.1f}m  agl={agl:5.1f}m  "
+                  f"yaw_err={derr:+5.1f}deg  {seen:12s} {flag:11s}",
                   end="", flush=True)
             time.sleep(dt)
     except KeyboardInterrupt:

@@ -139,6 +139,20 @@ def build(config_path, output):
         raise ValueError('invalid label band')
     if cfg['image_pixels'] < 2 or cfg['min_imu_samples'] < 16 or cfg['smoothing_sigma_points'] < 0:
         raise ValueError('invalid image/label settings')
+    # Aerial view selection. The method images terrain the UGV is ABOUT TO cross,
+    # so the frame must predate the label: at the label instant the robot is
+    # standing on the patch and occludes the very ground being labelled. Picking
+    # the nearest frame in time -- what this did until 2026-09-21 -- put the robot
+    # inside 15 of 15 patches once the patches were correctly registered. See
+    # results/20260921_corrected_geometry_capture/RESULTS.md.
+    min_lead = float(cfg.get('min_image_lead_s', 0.0))
+    max_lead = float(cfg.get('max_image_lead_s', cfg['max_image_gap_s']))
+    clearance = float(cfg.get('min_robot_clearance_m', 0.0))
+    if not (math.isfinite(min_lead) and math.isfinite(max_lead) and math.isfinite(clearance)):
+        raise ValueError('image-lead settings must be finite')
+    if min_lead < 0 or clearance < 0 or max_lead <= min_lead:
+        raise ValueError('require 0 <= min_image_lead_s < max_image_lead_s and '
+                         'min_robot_clearance_m >= 0')
     if len({run['run_id'] for run in cfg['runs']}) != len(cfg['runs']):
         raise ValueError('duplicate run IDs')
     # Validate site assignment before emitting anything.
@@ -198,20 +212,55 @@ def build(config_path, output):
                     raise ValueError('invalid motion inside label window')
                 if np.max(np.abs(velocities/speed-1)) > cfg['max_speed_variation_fraction']:
                     raise ValueError('speed variation exceeds window assumption')
-                j = int(np.argmin(np.abs(corrected-t)))
-                if abs(corrected[j]-t) > cfg['max_image_gap_s']:
-                    raise ValueError('image association too distant')
-                image = images[j]
-                # Also validate the camera timestamp is covered by the robot pose timeline.
-                interpolate_pose(poses, corrected[j], cfg['max_pose_gap_s'])
                 pose = interpolate_pose(poses, t, cfg['max_pose_gap_s'])
                 labels = window_labels(imu, t, alpha, band, cfg['max_imu_jitter_fraction'], cfg['min_imu_samples'])
+                # Candidate views: frames that PRECEDE the label by an allowed lead
+                # and in which the robot is clear of the patch it will later cross.
+                candidates = []
+                for k, t_img in enumerate(corrected):
+                    lead = t - t_img
+                    if not min_lead <= lead <= max_lead:
+                        continue
+                    try:
+                        # The camera timestamp must also be covered by the pose timeline.
+                        robot = interpolate_pose(poses, t_img, cfg['max_pose_gap_s'])
+                    except ValueError:
+                        continue
+                    gap = float(np.linalg.norm(robot[:2] - pose[:2]))
+                    if gap < clearance:
+                        continue
+                    # Prefer the view whose patch sits nearest the nadir point: that
+                    # is where ground resolution is best and where an error in the
+                    # flat-ground assumption or in airframe tilt displaces it least.
+                    h = finite_array(images[k]['world_to_pixel'], (3, 3))
+                    q = h @ np.array([pose[1], pose[0], 1.0])
+                    if abs(q[2]) < 1e-10:
+                        continue
+                    centre = np.array(images[k]['image_size_px'], dtype=float) / 2.0
+                    off = float(np.linalg.norm(np.array([q[0]/q[2], q[1]/q[2]]) - centre))
+                    candidates.append((off, k, lead, gap))
+                if not candidates:
+                    raise ValueError('image association: no aerial view precedes this label within the lead window with the robot clear of the patch')
+                candidates.sort()
+                patch = image = None
+                for off, k, lead, gap in candidates:
+                    cand = images[k]
+                    path = (parent/cand['path']).resolve()
+                    with Image.open(path) as im:
+                        if list(im.size) != cand['image_size_px']:
+                            raise ValueError('image dimensions disagree with calibration')
+                        try:
+                            patch = aligned_patch(im, cand['world_to_pixel'], pose,
+                                                  cfg['patch_size_m'], cfg['image_pixels'])
+                        except ValueError:
+                            # Patch falls outside this frame's support; try the next.
+                            continue
+                    image, j, image_lead_s, robot_clearance_m = cand, k, lead, gap
+                    break
+                if patch is None:
+                    raise ValueError('image association: patch outside the support of every candidate aerial view')
                 path = (parent/image['path']).resolve()
                 digest = inputs.setdefault(str(path), sha256(path))
-                with Image.open(path) as im:
-                    if list(im.size) != image['image_size_px']:
-                        raise ValueError('image dimensions disagree with calibration')
-                    patch = aligned_patch(im, image['world_to_pixel'], pose, cfg['patch_size_m'], cfg['image_pixels'])
                 ident = hashlib.sha256(f"{run['domain']}:{run['site_id']}:{run['run_id']}:{t:.9f}".encode()).hexdigest()[:24]
                 target = Path('patches')/(ident+'.png'); patch.save(output/target)
                 rows.append({**{k: run[k] for k in ['domain', 'site_id', 'run_id', 'split', 'platform', 'terrain']},
@@ -219,6 +268,8 @@ def build(config_path, output):
                              'patch_sha256': sha256(output/target), 't': float(t),
                              'image_time_mapped': float(corrected[j]), 'xy_yaw': pose.tolist(),
                              'patch_size_m': cfg['patch_size_m'], 'alpha_s': alpha,
+                             'image_lead_s': float(image_lead_s),
+                             'robot_clearance_m': float(robot_clearance_m),
                              'speed_m_s': speed, 'label_band_hz': band.tolist(),
                              'segment_id': segment_id, **labels})
             except ValueError as e:
