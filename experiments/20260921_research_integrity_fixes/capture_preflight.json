@@ -1,0 +1,35 @@
+{
+  "pose_continuity": {
+    "samples": 920,
+    "duration_s": 183.80008800000002,
+    "median_rate_hz": 4.999999999999929,
+    "max_gap_s": 0.20206299999999544,
+    "gaps_over_limit": 0,
+    "gap_limit_s": 0.3,
+    "longest_gap_free_span_s": 183.80008800000002,
+    "body_z_range_m": 2.8837979999999996
+  },
+  "clock_mapping_verified": false,
+  "clock_note": "Rate/continuity checks do not establish cross-stream clock alignment",
+  "n_imu_rows": 48240,
+  "duration_s": 144.729087,
+  "achieved_rate_hz": 333.3333333333207,
+  "nyquist_hz": 166.66666666666035,
+  "max_jitter_fraction": 1.0,
+  "az_mean": -9.79562690717247,
+  "az_std": 0.2627044060050303,
+  "gyro_std": 0.07211835317169406,
+  "min_imu_samples_required": 32,
+  "blockers": [
+    "IMU sampling jitter max|dt/median-1| = 1.000; window_labels rejects irregular sampling and performs no implicit resampling."
+  ],
+  "warnings": [
+    "IMU/pose timeline spans must be reconciled with capture clock evidence; independent zero origins are not synchronization",
+    "Body height varies: the fixed ground-plane projection needs independent registration validation"
+  ],
+  "domain": "synthetic",
+  "source_sha256": {
+    "experiments/20260921_024528_autonomous_avoid_capture/Husky1/imu.txt": "6883fc7c98356202dd6290a8dd5e4d3a3fda2d1383be398aad1bbf201de87b05",
+    "experiments/20260921_024528_autonomous_avoid_capture/Husky1/pose_world_frame.txt": "7443bdf2b0425b16594187447334c4ae9a4e8110ea255fa8f4ee1e045d1db206"
+  }
+}

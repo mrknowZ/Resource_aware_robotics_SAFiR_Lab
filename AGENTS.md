@@ -220,4 +220,4 @@ doubt, report the uncertainty rather than resolving it in your own favor.
 
 ## Current Priority
 
-Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 and DINOv3 are proposed extensions, not yet a trained capability. Do not implement deferred frontier exploration, JAFAR or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.
+Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 and DINOv3 adapters and exploratory comparisons exist; no validated terrain-prediction capability or model superiority is established. See docs/status/ISSUE_RESOLUTION_20260921.md for current blockers. Do not implement deferred frontier exploration, JAFAR or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.

@@ -1,5 +1,7 @@
 # Do frozen DINO features contain terrain information the regression head fails to use?
 
+> **Interpretation correction:** see [current issue resolution](../../docs/status/ISSUE_RESOLUTION_20260921.md). Absence of significance is not proof of no skill; adjacent overlapping windows do not establish a repeatability ceiling; nonlinear encoders can create linear separability. Historical numerical outputs below are unchanged. Clock alignment and planar geometry remain additional unresolved validity assumptions.
+
 Dataset: `results/20260921_dataset_rebuild_corrected/dataset/dataset.json`, 167 samples,
 9 runs (sizes 5, 25, 42, 18, 16, 13, 14, 19, 15), target `Mz` (log1p acceleration band
 power). Scripts and cached features live alongside this file:

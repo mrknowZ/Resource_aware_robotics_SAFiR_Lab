@@ -1,5 +1,7 @@
 # 2026-09-21 — Synthesis: why no model predicts terrain roughness here
 
+> **Interpretation correction:** see [current issue resolution](../docs/status/ISSUE_RESOLUTION_20260921.md). Absence of significance is not proof of no skill; adjacent overlapping windows do not establish a repeatability ceiling; nonlinear encoders can create linear separability. Historical numerical outputs below are unchanged. Clock alignment and planar geometry remain additional unresolved validity assumptions.
+
 Read this before trusting any earlier rank-correlation number in `results/`.
 
 ## Headline

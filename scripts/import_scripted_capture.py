@@ -58,6 +58,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import hashlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -88,10 +90,10 @@ def read_ground_plane_z(capture_dir: Path, override: float | None) -> tuple[floa
     return float(meta['ground_ned_z']), f'{meta_path}:ground_ned_z'
 
 
-SETTINGS_PATH = Path.home() / 'Documents' / 'AirSim' / 'settings.json'
+# Never use today's live settings to interpret a historical capture.
 
 
-def read_spawn_offsets(vehicles, settings_path: Path = SETTINGS_PATH) -> dict:
+def read_spawn_offsets(vehicles, settings_path: Path) -> dict:
     """Per-vehicle spawn translation in NED metres, from the AirSim settings.
 
     ``simGetVehiclePose`` -- which every capture script logs -- is
@@ -158,12 +160,13 @@ def link_through(src: Path, dst: Path) -> None:
 
 
 def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, drone: str,
-          image_subdir: str) -> dict:
+          image_subdir: str, settings_path: Path) -> dict:
     if staging_dir.exists():
         raise SystemExit(f'staging dir already exists (refusing to overwrite): {staging_dir}')
+    spawn = read_spawn_offsets((husky, drone), settings_path)
     (staging_dir / husky).mkdir(parents=True)
     (staging_dir / drone).mkdir(parents=True)
-    spawn = read_spawn_offsets((husky, drone))
+    shutil.copyfile(settings_path, staging_dir / 'capture_settings.json')
     # ground_ned_z is recorded from the Husky's logged (vehicle-local) z, so it
     # must be lifted into the global frame by the Husky's own spawn offset
     # before it can be subtracted from globally-framed rows.
@@ -194,7 +197,7 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
             'husky_pose_rows': n_h, 'drone_pose_rows': n_d}
 
 
-def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int) -> dict:
+def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int, max_pose_gap_s=0.3) -> dict:
     """Report whether this capture's IMU can support the requested label band at all."""
     imu = read_imu_txt(capture_dir / husky / 'imu.txt')
     t = imu[:, 0]
@@ -223,7 +226,24 @@ def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int
         warnings.append(f'vertical acceleration std is {float(np.std(az)):.2e} m/s^2 -- effectively '
                         'flat/uniform terrain; any Mz computed will be at the numerical noise floor '
                         'and is not a terrain signal.')
-    return {'n_imu_rows': int(len(imu)), 'duration_s': float(t[-1] - t[0]),
+    from ml.aerial_features.hercules_import import read_pose_world_frame
+    poses = read_pose_world_frame(capture_dir / husky / POSE_FILE)
+    pose_dt = np.diff(poses[:, 0])
+    gap_mask = pose_dt > max_pose_gap_s
+    breaks = np.r_[0, np.flatnonzero(gap_mask) + 1, len(poses)]
+    longest = max(float(poses[b-1, 0] - poses[a, 0]) for a, b in zip(breaks[:-1], breaks[1:]))
+    pose_report = {'samples': len(poses), 'duration_s': float(poses[-1, 0] - poses[0, 0]), 'median_rate_hz': float(1 / np.median(pose_dt)),
+                   'max_gap_s': float(pose_dt.max()), 'gaps_over_limit': int(gap_mask.sum()),
+                   'gap_limit_s': max_pose_gap_s, 'longest_gap_free_span_s': longest,
+                   'body_z_range_m': float(np.ptp(poses[:, 3]))}
+    warnings.append('IMU/pose timeline spans must be reconciled with capture clock evidence; independent zero origins are not synchronization')
+    if gap_mask.any():
+        warnings.append('Pose gaps detected: label-window validity and yield must be checked before training')
+    if pose_report['body_z_range_m'] > 0.1:
+        warnings.append('Body height varies: the fixed ground-plane projection needs independent registration validation')
+    return {'pose_continuity': pose_report, 'clock_mapping_verified': False,
+            'clock_note': 'Rate/continuity checks do not establish cross-stream clock alignment',
+            'n_imu_rows': int(len(imu)), 'duration_s': float(t[-1] - t[0]),
             'achieved_rate_hz': fs, 'nyquist_hz': fs / 2.0, 'max_jitter_fraction': jitter,
             'az_mean': float(np.mean(az)), 'az_std': float(np.std(az)),
             'gyro_std': float(np.std(gyro)), 'min_imu_samples_required': min_imu_samples,
@@ -242,8 +262,11 @@ def main() -> None:
     p.add_argument('--drone-name', default='Drone1')
     p.add_argument('--drone-image-subdir', default='rgb')
     p.add_argument('--drone-camera-key', default='3')
-    p.add_argument('--pilot-config', type=Path,
-                   default=REPO_ROOT / 'simulation/hercules/uav_husky/config/pilot_leader_follower.json')
+    p.add_argument('--capture-settings', '--pilot-config', dest='capture_settings', type=Path,
+                   help='Exact settings used during capture; defaults to capture/capture_settings.json')
+    p.add_argument('--clock-reference', type=Path,
+                   help='Evidence establishing shared origin/rate for IMU, pose and imagery; '
+                        'default is unverified, which blocks dataset generation')
     p.add_argument('--gravity-sign', type=float, choices=[1.0, -1.0], default=-1.0)
     p.add_argument('--max-pose-gap-s', type=float, default=0.2)
     p.add_argument('--run-id', required=True)
@@ -251,7 +274,8 @@ def main() -> None:
     p.add_argument('--split', required=True, choices=['train', 'val', 'test'])
     p.add_argument('--platform', default='CPHusky')
     p.add_argument('--terrain', default='citymap_pavement')
-    p.add_argument('--domain', default='synthetic', choices=['real', 'synthetic'])
+    p.add_argument('--domain', default='synthetic', choices=['synthetic'],
+                   help='HERCULES captures are always synthetic, never real field evidence')
     p.add_argument('--patch-size-m', type=float, default=2.0)
     p.add_argument('--spacing-m', type=float, default=1.0)
     p.add_argument('--image-pixels', type=int, default=64)
@@ -279,7 +303,7 @@ def main() -> None:
     a = p.parse_args()
 
     capture_dir = a.capture_dir.resolve()
-    report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32)
+    report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32, a.max_pose_gap_s)
     print(json.dumps({k: v for k, v in report.items() if not k.startswith('_')}, indent=2))
     for w in report['warnings']:
         print(f'WARNING: {w}')
@@ -293,16 +317,23 @@ def main() -> None:
               'geometry only.')
         raise SystemExit(3)
 
+    settings = a.capture_settings or capture_dir / 'capture_settings.json'
+    if not settings.is_file():
+        raise SystemExit('Capture settings missing: provide the exact historical --capture-settings; live settings are not a fallback')
+    clock_text = a.clock_reference.read_text() if a.clock_reference else None
+    if clock_text is not None and not clock_text.strip():
+        raise SystemExit('Clock reference is empty')
     ground_z, ground_src = read_ground_plane_z(capture_dir, a.ground_plane_z_ned)
     staged = stage(capture_dir, a.staging_dir, ground_z, a.husky_name, a.drone_name,
-                   a.drone_image_subdir)
+                   a.drone_image_subdir, settings)
     print(f'\nstaged (ground plane from {ground_src}): {json.dumps(staged, indent=2)}')
 
-    result = convert(a.staging_dir, a.output_dir, a.pilot_config,
+    result = convert(a.staging_dir, a.output_dir, Path(a.staging_dir) / 'capture_settings.json',
                      husky_name=a.husky_name, drone_name=a.drone_name,
                      drone_camera_key=a.drone_camera_key,
                      drone_image_dir=Path(a.staging_dir) / a.drone_name / a.drone_image_subdir,
-                     gravity_sign=a.gravity_sign, max_pose_gap_s=a.max_pose_gap_s)
+                     gravity_sign=a.gravity_sign, max_pose_gap_s=a.max_pose_gap_s,
+                     clock_mapping_verified=bool(clock_text))
     config_path = write_pipeline_config(
         a.output_dir, a.run_id, a.site_id, a.split, a.platform, a.terrain, domain=a.domain,
         patch_size_m=a.patch_size_m, spacing_m=a.spacing_m, image_pixels=a.image_pixels,
@@ -311,15 +342,27 @@ def main() -> None:
         min_robot_clearance_m=a.min_robot_clearance_m,
         min_speed_m_s=a.min_speed_m_s, max_speed_m_s=a.max_speed_m_s,
         max_yaw_rate_rad_s=a.max_yaw_rate_rad_s, label_band_hz=tuple(a.label_band_hz))
-    # Record the one adaptation this script makes, next to the importer's own provenance.
-    (Path(a.output_dir) / 'pose_reference.txt').open('a').write(
-        f'\nADAPTER NOTE (scripts/import_scripted_capture.py): the source capture\n'
-        f'{capture_dir}\nrecords poses on /Game/CityMap where the drivable ground is at\n'
-        f'z_ned = {ground_z!r} m (source: {ground_src}), not at the AirSim origin. Both vehicles\'\n'
-        f'pz were translated by -{ground_z!r} m before conversion so that the importer\'s\n'
-        f'world z=0 ground-plane assumption holds. x, y, quaternions, imu.txt and the RGB\n'
-        f'frames are unmodified. Terrain relief relative to that single plane is still\n'
-        f'unmodelled, exactly as in the importer\'s assumption 1.\n')
+    # Scripted captures do NOT use the original importer's shared stepped clock.
+    # Keep that distinction explicit; no timestamp shifting is inferred here.
+    (Path(a.output_dir) / 'clock_reference.txt').write_text(
+        clock_text if clock_text else
+        'UNVERIFIED: scripted capture uses separate sensor-relative IMU timestamps '
+        'and independently started wall-clock pose/image logs. Identity mapping '
+        'has not been established. Dataset generation must remain blocked.\n')
+    (Path(a.output_dir) / 'pose_reference.txt').write_text(
+        f'Scripted capture: {capture_dir}\n'
+        f'Per-vehicle spawn offsets NED: {staged["spawn_offsets_ned"]}\n'
+        f'Ground plane global NED z: {staged["ground_ned_z_global"]}; source: {ground_src}\n'
+        'XYZ translations were applied; timestamps/quaternions and raw sensor data '
+        'were not changed. A single plane does not model local relief or the '
+        'body-origin-to-ground offset.\n')
+    shutil.copyfile(settings, Path(a.output_dir) / 'capture_settings.json')
+    (Path(a.output_dir) / 'adapter_provenance.json').write_text(json.dumps({
+        'capture': str(capture_dir), 'settings_source': str(settings.resolve()),
+        'settings_sha256': hashlib.sha256(settings.read_bytes()).hexdigest(),
+        'clock_reference_source': str(a.clock_reference.resolve()) if a.clock_reference else None,
+        'clock_mapping_verified': bool(clock_text), 'staged': staged,
+    }, indent=2) + '\n')
     print(json.dumps({'converted': {k: v for k, v in result.items() if k != 'manifest_path'},
                       'manifest': str(result['manifest_path']),
                       'config': str(config_path)}, indent=2))

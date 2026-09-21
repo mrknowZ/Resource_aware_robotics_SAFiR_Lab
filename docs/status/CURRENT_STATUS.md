@@ -1,5 +1,9 @@
 # Current status
 
+## Current findings and remediation — 2026-09-21
+
+Read [issue resolution](ISSUE_RESOLUTION_20260921.md) first. DINOv2/DINOv3 and context/earlier-frame selection are implemented; previous model rankings were retracted. Cross-validation failure handling, camera mounting projection and scripted-import provenance are now corrected. Clock alignment, terrain-plane validity and field sensor/paired-data acceptance remain open. Older dated sections below are historical and do not override this update.
+
 ## Outdoor recording software preparation — 2026-09-21
 
 User-confirmed equipment: Jackal `/j100_0751`, VLP-16, D435 and DJI Mini 5 Pro.

@@ -113,3 +113,31 @@ def test_gravity_sign_warning_flagged(tmp_path):
     result = convert(raw, tmp_path / 'converted', PILOT_CONFIG, gravity_sign=1.0)
     assert result['gravity_warning'] is not None
     assert 'gravity-sign' in result['gravity_warning']
+
+
+@pytest.mark.parametrize('yaw', [0.0, math.pi / 2])
+def test_camera_mount_translation_changes_projection(tmp_path, yaw):
+    """Analytic fixture: optical axis must hit image centre below actual camera."""
+    from PIL import Image
+    from ml.aerial_features.hercules_import import build_images_manifest
+    intr = {'width': 32, 'height': 32, 'fx': 16, 'cx': 16, 'cy': 16,
+            'mount_frd_m': [1.0, 2.0, 0.1]}
+    Image.new('RGB', (32, 32)).save(tmp_path / '0.500000.png')
+    poses = np.array([[0, 3, 4, yaw], [1, 3, 4, yaw]])
+    heights = np.array([[0, 10], [1, 10]])
+    frame = build_images_manifest(tmp_path, poses, heights, intr, 2)[0]
+    x = 3 + math.cos(yaw) + 2 * math.sin(yaw)
+    y = 4 + math.sin(yaw) - 2 * math.cos(yaw)
+    assert frame['camera_center_enu_m'] == pytest.approx([x, y, 9.9])
+    h = np.array(frame['world_to_pixel'])
+    assert h @ [x, y, 1] == pytest.approx([16, 16, 1])
+    assert np.linalg.norm(h[:2, 0]) == pytest.approx(16 / 9.9)
+
+
+def test_scene_intrinsics_not_first_capture_setting(tmp_path):
+    cfg = json.loads(PILOT_CONFIG.read_text())
+    camera = cfg['Vehicles']['Drone1']['Cameras']['3']
+    camera['CaptureSettings'].insert(0, {'ImageType': 1, 'Width': 1, 'Height': 2, 'FOV_Degrees': 0})
+    path = tmp_path / 'camera.json'; path.write_text(json.dumps(cfg))
+    intr = load_nadir_camera_intrinsics(path, 'Drone1', '3')
+    assert intr['width'] == 1280 and intr['mount_frd_m'][2] == 0.1

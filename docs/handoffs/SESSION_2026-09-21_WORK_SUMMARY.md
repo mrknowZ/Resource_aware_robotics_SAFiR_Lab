@@ -1,5 +1,7 @@
 # Session work summary — 2026-09-20/21
 
+> **Superseded status/recommendations:** see [current issue resolution](../status/ISSUE_RESOLUTION_20260921.md). Earlier model rankings were retracted; old Git state and instructions are historical. The user now requires scoped commits and Graphify refreshes. Original text below is preserved as evidence.
+
 **For the next agent.** This covers what was done in *this session only*. For
 full project background (architecture, the 9 standing user rules, the C++
 kinematics fix, bug history), read

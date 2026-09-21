@@ -1,5 +1,7 @@
 # AI HANDOFF — 2026-09-21 — FULL CONTEXT
 
+> **Superseded status/recommendations:** see [current issue resolution](../status/ISSUE_RESOLUTION_20260921.md). Earlier model rankings were retracted; old Git state and instructions are historical. The user now requires scoped commits and Graphify refreshes. Original text below is preserved as evidence.
+
 **Read this file in full before doing or saying anything.**
 
 Self-contained. Supersedes `AI_HANDOFF_2026-09-20_FULL_CONTEXT.md` (still accurate

@@ -21,7 +21,7 @@ sequenceDiagram
     participant P12 as .final_verify()
     participant P13 as _run_cli()
     participant P14 as .release()
-    participant P15 as main()
+    participant P15 as run_checked()
     participant P16 as _get_git_commit()
     participant P17 as self_test()
     participant P18 as build_config()

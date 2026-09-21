@@ -10,4 +10,4 @@ Reorganized 2026-09-16 (previously ~30 files flat in `docs/`, now grouped by pur
 - **`diagrams/`** — Mermaid/SVG architecture diagrams (unchanged, already its own folder).
 - **`archive/`** — frozen historical snapshots (unchanged; do not edit — see D-012 and surrounding decisions in `status/DECISIONS.md` for why past evidence is preserved as-is).
 
-Start at `status/CURRENT_STATUS.md` for what's actually true right now, and `plans/RESEARCH_SCOPE.md` for what's in scope.
+Start at [current issue resolution](status/ISSUE_RESOLUTION_20260921.md) and `status/CURRENT_STATUS.md` for what's actually true right now, and `plans/RESEARCH_SCOPE.md` for what's in scope.

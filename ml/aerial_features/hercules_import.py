@@ -240,7 +240,15 @@ def load_nadir_camera_intrinsics(pilot_config_path, vehicle, camera_key):
     caps = cam.get('CaptureSettings') or cfg.get('CameraDefaults', {}).get('CaptureSettings')
     if not caps:
         raise ValueError(f'{pilot_config_path}: no CaptureSettings for {vehicle}/{camera_key}')
-    width, height, fov_deg = caps[0]['Width'], caps[0]['Height'], caps[0]['FOV_Degrees']
+    scene = [c for c in caps if c.get('ImageType', 0) == 0]
+    if len(scene) != 1:
+        raise ValueError('requires exactly one RGB Scene CaptureSettings entry')
+    width, height, fov_deg = scene[0]['Width'], scene[0]['Height'], scene[0]['FOV_Degrees']
+    if not np.isfinite([width, height, fov_deg]).all() or width < 2 or height < 2 or not 0 < fov_deg < 180:
+        raise ValueError('invalid camera dimensions or FOV')
+    mount = [float(cam.get(k, 0.0)) for k in ('X', 'Y', 'Z')]
+    if not np.isfinite(mount).all():
+        raise ValueError('nonfinite camera mount')
     if width != height:
         raise ValueError(
             f'nadir projection assumes a square sensor (fx==fy); got {width}x{height} '
@@ -248,6 +256,7 @@ def load_nadir_camera_intrinsics(pilot_config_path, vehicle, camera_key):
     fx = (width / 2.0) / math.tan(math.radians(fov_deg) / 2.0)
     return {'width': int(width), 'height': int(height), 'fov_degrees': float(fov_deg),
             'fx': fx, 'fy': fx, 'cx': width / 2.0, 'cy': height / 2.0,
+            'mount_frd_m': mount,
             'source': str(Path(pilot_config_path).resolve()), 'vehicle': vehicle, 'camera_key': camera_key}
 
 
@@ -297,13 +306,20 @@ def build_images_manifest(drone_image_dir, drone_poses_enu, drone_heights, intr,
         if size != [intr['width'], intr['height']]:
             raise ValueError(f'{path}: image size {size} does not match configured '
                               f"camera CaptureSettings {[intr['width'], intr['height']]}")
-        homography = nadir_world_to_pixel(x0, y0, yaw, height, intr)
+        # Body FRD mount: forward follows yaw; right is negative ENU-left;
+        # positive down reduces camera height. Valid under the level-flight model.
+        forward, right, down = intr.get('mount_frd_m', [0.0, 0.0, 0.0])
+        camera_x = x0 + forward * math.cos(yaw) + right * math.sin(yaw)
+        camera_y = y0 + forward * math.sin(yaw) - right * math.cos(yaw)
+        camera_height = height - down
+        homography = nadir_world_to_pixel(camera_x, camera_y, yaw, camera_height, intr)
         # Absolute path: pathlib's "/" operator discards a Path's left side when the right
         # side is already absolute, so pipeline.build()'s "(manifest_dir/path).resolve()"
         # resolves this correctly regardless of where run_manifest.json ends up, without
         # needing to copy every source frame next to the manifest.
         images.append({'t': t_img, 'path': str(path.resolve()), 'image_size_px': size,
-                        'world_to_pixel': homography})
+                        'world_to_pixel': homography,
+                        'camera_center_enu_m': [camera_x, camera_y, camera_height]})
     if not images:
         raise ValueError(f'{drone_image_dir}: no *.png frames found')
     return images
@@ -314,7 +330,7 @@ PROVENANCE_TEXT = {
         "Camera intrinsics for the nadir homography come directly from the configured "
         "AirSim CaptureSettings for {vehicle}/camera '{camera_key}' in\n{source}\n\n"
         "  width={width} height={height} fov_degrees={fov_degrees} -> fx=fy={fx:.4f} px, "
-        "cx={cx:.1f} cy={cy:.1f}\n\n"
+        "cx={cx:.1f} cy={cy:.1f}\nCamera mount FRD metres: {mount_frd_m}\n\n"
         "This is the simulator's own configured/exact pinhole model (no lens distortion is "
         "rendered by AirSim), not an empirically fitted calibration -- there is no checkerboard "
         "or bundle-adjustment procedure behind it. It is only as trustworthy as the CaptureSettings "

@@ -1,6 +1,6 @@
 # convert()
 
-> God node · 26 connections · [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L358)
+> God node · 26 connections · [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L374)
 
 ## Call Trace Diagram
 
@@ -46,72 +46,73 @@ sequenceDiagram
     participant P37 as .connect()
     participant P38 as inspect_bag()
     participant P39 as load_nadir_camera_intrinsics()
-    participant P40 as _run_cli()
+    participant P40 as main()
     participant P41 as main()
-    participant P42 as main()
-    participant P43 as main()
-    participant P44 as build_images_manifest()
-    participant P45 as ._check_velocity()
-    participant P46 as import_skeletal_source()
-    participant P47 as collect_report()
-    participant P48 as main()
-    participant P49 as stage()
-    participant P50 as build_backbone_metadata()
-    participant P51 as ._consume_response()
-    participant P52 as finish()
-    participant P53 as source_hashes()
-    participant P54 as main()
+    participant P42 as _run_cli()
+    participant P43 as build_images_manifest()
+    participant P44 as main()
+    participant P45 as main()
+    participant P46 as stage()
+    participant P47 as ._check_velocity()
+    participant P48 as import_skeletal_source()
+    participant P49 as collect_report()
+    participant P50 as main()
+    participant P51 as build_backbone_metadata()
+    participant P52 as ._consume_response()
+    participant P53 as finish()
+    participant P54 as source_hashes()
     participant P55 as .lidar_ground_estimate()
     participant P56 as test_argv_preserves_spaces_without_shell_eval()
     participant P57 as test_blocked_preflight_cannot_start_recorder()
-    participant P58 as test_e2e_cli_zero_variance_rejected()
-    participant P59 as .test_zero_variance_input_exit_code_2()
-    participant P60 as .test_non_finite_input_exit_code_1()
-    participant P61 as .test_start_inside_obstacle_exit_code_3()
-    participant P62 as .test_unreachable_goal_exit_code_3()
-    participant P63 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P64 as test_export_evaluation_artifacts_generates_all_files()
-    participant P65 as test_visualize_invalid_costmap_raises()
-    participant P66 as finish()
-    participant P67 as main()
+    participant P58 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P59 as test_e2e_cli_zero_variance_rejected()
+    participant P60 as .test_zero_variance_input_exit_code_2()
+    participant P61 as .test_non_finite_input_exit_code_1()
+    participant P62 as .test_start_inside_obstacle_exit_code_3()
+    participant P63 as .test_unreachable_goal_exit_code_3()
+    participant P64 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P65 as test_export_evaluation_artifacts_generates_all_files()
+    participant P66 as test_visualize_invalid_costmap_raises()
+    participant P67 as finish()
     participant P68 as main()
-    participant P69 as recorder_command()
-    participant P70 as source_provenance()
-    participant P71 as test_e2e_cli_live_evaluation_execution()
-    participant P72 as test_e2e_cli_quarantine_path_rejected()
-    participant P73 as test_visualize_start_equals_goal()
-    participant P74 as main()
+    participant P69 as main()
+    participant P70 as recorder_command()
+    participant P71 as source_provenance()
+    participant P72 as test_e2e_cli_live_evaluation_execution()
+    participant P73 as test_e2e_cli_quarantine_path_rejected()
+    participant P74 as test_visualize_start_equals_goal()
     participant P75 as main()
     participant P76 as main()
-    participant P77 as get_pose_and_state()
-    participant P78 as test_recorder_gracefully_stops_only_its_child()
-    participant P79 as tick()
-    participant P80 as run_all_adversarial_tests()
-    participant P81 as main()
-    participant P82 as find_drone_image_dir()
-    participant P83 as .takeoff_callback()
-    participant P84 as .do_GET()
-    participant P85 as .takeoff_cb()
-    participant P86 as .land_cb()
-    participant P87 as .land_callback()
-    participant P88 as main()
-    participant P89 as aligned_patch()
-    participant P90 as read_imu_txt()
-    participant P91 as .__getitem__()
-    participant P92 as test_hercules_import_feeds_pipeline_build()
-    participant P93 as read_pose_world_frame()
-    participant P94 as convert_pose_table()
-    participant P95 as convert_imu_table()
-    participant P96 as .__getitem__()
-    participant P97 as test_fixture_domain_rejected_for_real_config()
-    participant P98 as grab()
-    participant P99 as get_image()
-    participant P100 as test_missing_husky_imu_raises()
-    participant P101 as test_missing_drone_images_raises()
-    participant P102 as test_gravity_sign_warning_flagged()
-    participant P103 as write_csv()
-    participant P104 as write_provenance_files()
-    participant P105 as patch_features()
+    participant P77 as main()
+    participant P78 as get_pose_and_state()
+    participant P79 as test_recorder_gracefully_stops_only_its_child()
+    participant P80 as tick()
+    participant P81 as run_all_adversarial_tests()
+    participant P82 as main()
+    participant P83 as find_drone_image_dir()
+    participant P84 as .takeoff_callback()
+    participant P85 as .do_GET()
+    participant P86 as .takeoff_cb()
+    participant P87 as .land_cb()
+    participant P88 as .land_callback()
+    participant P89 as main()
+    participant P90 as aligned_patch()
+    participant P91 as read_pose_world_frame()
+    participant P92 as read_imu_txt()
+    participant P93 as .__getitem__()
+    participant P94 as test_hercules_import_feeds_pipeline_build()
+    participant P95 as convert_pose_table()
+    participant P96 as convert_imu_table()
+    participant P97 as .__getitem__()
+    participant P98 as test_fixture_domain_rejected_for_real_config()
+    participant P99 as grab()
+    participant P100 as get_image()
+    participant P101 as test_missing_husky_imu_raises()
+    participant P102 as test_missing_drone_images_raises()
+    participant P103 as test_gravity_sign_warning_flagged()
+    participant P104 as write_csv()
+    participant P105 as write_provenance_files()
+    participant P106 as patch_features()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -214,10 +215,10 @@ sequenceDiagram
     P48-->>- P1: return
     P1->>+ P49: calls
     P49-->>- P1: return
-    P1->>+ P5: calls
-    P5-->>- P1: return
     P1->>+ P50: calls
     P50-->>- P1: return
+    P1->>+ P5: calls
+    P5-->>- P1: return
     P1->>+ P51: calls
     P51-->>- P1: return
     P1->>+ P52: calls
@@ -264,6 +265,8 @@ sequenceDiagram
     P72-->>- P1: return
     P1->>+ P73: calls
     P73-->>- P1: return
+    P1->>+ P74: calls
+    P74-->>- P1: return
     P1->>+ P8: calls
     P8-->>- P1: return
     P1->>+ P9: calls
@@ -274,8 +277,6 @@ sequenceDiagram
     P12-->>- P1: return
     P1->>+ P13: calls
     P13-->>- P1: return
-    P1->>+ P74: calls
-    P74-->>- P1: return
     P1->>+ P75: calls
     P75-->>- P1: return
     P1->>+ P76: calls
@@ -302,16 +303,16 @@ sequenceDiagram
     P86-->>- P1: return
     P1->>+ P87: calls
     P87-->>- P1: return
+    P1->>+ P88: calls
+    P88-->>- P1: return
     P0->>+ P36: calls
     P36-->>- P0: return
     P0->>+ P39: calls
     P39-->>- P0: return
-    P0->>+ P44: calls
-    P44-->>- P0: return
     P0->>+ P43: calls
     P43-->>- P0: return
-    P0->>+ P88: calls
-    P88-->>- P0: return
+    P0->>+ P41: calls
+    P41-->>- P0: return
     P0->>+ P89: calls
     P89-->>- P0: return
     P0->>+ P90: calls
@@ -326,16 +327,16 @@ sequenceDiagram
     P94-->>- P0: return
     P0->>+ P95: calls
     P95-->>- P0: return
-    P0->>+ P74: calls
-    P74-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
+    P0->>+ P75: calls
+    P75-->>- P0: return
     P0->>+ P97: calls
     P97-->>- P0: return
-    P0->>+ P82: calls
-    P82-->>- P0: return
     P0->>+ P98: calls
     P98-->>- P0: return
+    P0->>+ P83: calls
+    P83-->>- P0: return
     P0->>+ P99: calls
     P99-->>- P0: return
     P0->>+ P100: calls
@@ -350,6 +351,8 @@ sequenceDiagram
     P104-->>- P0: return
     P0->>+ P105: calls
     P105-->>- P0: return
+    P0->>+ P106: calls
+    P106-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -362,10 +365,10 @@ sequenceDiagram
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[aligned_patch()]] `INFERRED`
+- [[read_pose_world_frame()]] `EXTRACTED`
 - [[read_imu_txt()]] `EXTRACTED`
 - [[.__getitem__()]] `INFERRED`
 - [[test_hercules_import_feeds_pipeline_build()]] `INFERRED`
-- [[read_pose_world_frame()]] `EXTRACTED`
 - [[convert_pose_table()]] `EXTRACTED`
 - [[convert_imu_table()]] `EXTRACTED`
 - [[main()]] `EXTRACTED`

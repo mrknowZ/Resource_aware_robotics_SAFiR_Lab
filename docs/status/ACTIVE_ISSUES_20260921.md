@@ -1,5 +1,7 @@
 # Active issues — documentation review, 2026-09-21
 
+> **Superseded status/recommendations:** see [current issue resolution](ISSUE_RESOLUTION_20260921.md). Earlier model rankings were retracted; old Git state and instructions are historical. The user now requires scoped commits and Graphify refreshes. Original text below is preserved as evidence.
+
 Scope: reviewed documentation, result reports, relevant source selection logic and refreshed Graphify. No live simulator/robot checks, training or independent recomputation of research metrics. Reported research numbers below remain document evidence.
 
 ## Priority issues

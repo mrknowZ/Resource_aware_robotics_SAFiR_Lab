@@ -2,17 +2,17 @@
   "hotspots": [
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.872,
+      "risk": 0.871,
       "type": "CLASS"
     },
     {
       "label": "SpawnGuard",
-      "risk": 0.643,
+      "risk": 0.642,
       "type": "CLASS"
     },
     {
       "label": "build()",
-      "risk": 0.467,
+      "risk": 0.469,
       "type": "FUNCTION"
     },
     {
@@ -27,7 +27,7 @@
     }
   ],
   "blast_radius": {
-    "save()": 30,
+    "save()": 31,
     "plan_astar()": 28,
     "FirstMotionWatchdog": 28,
     "load_dino_costmap()": 27,
