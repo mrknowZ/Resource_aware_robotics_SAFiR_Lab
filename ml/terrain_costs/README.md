@@ -38,7 +38,7 @@ window). `query_times=[...]` → one label per query time, each over its own
    estimator) can be swapped in later **without changing callers**.
 4. **Mp (energy) is not here and will not be** unless it is computed from a
    real measured battery current/voltage stream. The simulation has no battery
-   model — see `docs/HERCULES_PILOT_PLAN.md` §7.
+   model — see `docs/plans/HERCULES_PILOT_PLAN.md` §7.
 
 ## Tests
 

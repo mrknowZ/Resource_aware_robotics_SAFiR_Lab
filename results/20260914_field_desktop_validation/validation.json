@@ -1,0 +1,33 @@
+{
+  "source_commit": "06c944cc771e2b43f881f6ab7d45d13e85e0ffe8",
+  "classification": "integrity_and_decode_pass; sensor_acceptance_requires_followup",
+  "sha256": {
+    "/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final/20260914T185302Z_j100_0751_stationary_final_0.db3": "6747fd74e630529ea1b1c7885e946bb4decc420652b84e0267a43b7ec9fe3f1a",
+    "/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final/metadata.yaml": "777e32e69758433bad3cc8a285aa0a64205f9cfcf44a1f154a0751338a863d82",
+    "/home/holetown/jackal_field_validation_06c944c/experiments/20260914T185302Z_j100_0751_stationary_final/manifest.yaml": "23fac5f0af4e67b93a8e9a86b0dd3bb5a5bd8f5dec790f1017ed5c5130a881de"
+  },
+  "duration_s": 87.02348571,
+  "message_counts": {
+    "/j100_0751/platform/odom": 4352,
+    "/j100_0751/sensors/imu_0/data": 4353,
+    "/j100_0751/tf": 10154,
+    "/j100_0751/tf_static": 1,
+    "/j100_0751/platform/bms/state": 87,
+    "/j100_0751/sensors/gps_0/fix": 870,
+    "/j100_0751/sensors/lidar3d_0/scan": 863
+  },
+  "tf_multiple_parent_children": {
+    "imu_0_link": [
+      "chassis_link",
+      "odom"
+    ]
+  },
+  "notes": [
+    "Operator physical safety/visual checks remain reported evidence.",
+    "No replay, ROS node, robot connection, or source-file modification.",
+    "A TF parent conflict is observed; its publisher identity and connection to RViz drops are not established.",
+    "Negative storage-minus-header offsets merit clock-domain checks, not automatic timestamp correction.",
+    "Recorded stationary pitch-rate offset merits bias/axis/calibration inspection; it is not corrected here.",
+    "M1 paired dataset readiness and M2/M3 research acceptance remain blocked."
+  ]
+}

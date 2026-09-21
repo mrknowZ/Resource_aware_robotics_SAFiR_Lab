@@ -1,0 +1,38 @@
+{
+  "experiment": "dinov3_uav_demo",
+  "date": "2026-09-15",
+  "status": "partial_blocked",
+  "camera": {
+    "topic": "/drone/camera/downward/image_raw",
+    "type": "sensor_msgs/msg/Image",
+    "publisher_count_previous_probe": 1,
+    "publisher_count_current_probe": 0,
+    "frame_id": "Drone1",
+    "input": "input/uav_rgb.png",
+    "input_metadata": "input/metadata.json",
+    "dimensions": [1280, 1280],
+    "encoding": "rgb8",
+    "visual_sanity": "invalid_for_terrain_demo: near-uniform blue/sky frame",
+    "current_capture_state": "blocked: topic not published; Unreal Play/runtime likely inactive or exited",
+    "likely_cause": "Unreal process is not currently in an active Play session; camera orientation cannot be diagnosed until a fresh frame arrives"
+  },
+  "dinov3_status": "official Transformers API present; no local checkpoint",
+  "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "weight_access": "blocked: Hugging Face resolver returned HTTP 401 Unauthorized",
+  "dependencies": {
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "transformers": "5.17.0",
+    "pillow": "12.3.0",
+    "cuda_inference_available": true,
+    "execution_requested": "not_run"
+  },
+  "implementation": "scripts/dinov3_demo/extract_features.py",
+  "outputs": "not_created: official weights unavailable and input failed visual sanity check",
+  "simulation_configuration_modified": false,
+  "limitations": [
+    "Existing input was reused from the prior capture because the current camera frame was not a new representative terrain view.",
+    "No DINOv3 token extraction, PCA, cluster visualization, or terrain representation claim is made.",
+    "This is not traversability prediction."
+  ]
+}

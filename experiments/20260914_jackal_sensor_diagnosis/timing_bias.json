@@ -1,0 +1,52 @@
+{
+  "scans": 863,
+  "scan_times_outside_recorded_odom_tf_range": 0,
+  "bracketing_tf_arrival_wait_ms": {
+    "max": 53.423028,
+    "p95": 15.455919100000001
+  },
+  "timing_limit": "Offline storage-order estimate; not the live RViz callback queue or tf2 buffer.",
+  "gyro_by_time_third": [
+    {
+      "samples": 1451,
+      "mean_rad_s": [
+        0.002860214787154753,
+        -0.04086284006180063,
+        0.00217503869968969
+      ],
+      "std_rad_s": [
+        0.00047452167956737236,
+        0.0013549634319506357,
+        0.0005568231545444863
+      ]
+    },
+    {
+      "samples": 1451,
+      "mean_rad_s": [
+        0.0028679159480813946,
+        -0.040803431165497686,
+        0.002283221237787619
+      ],
+      "std_rad_s": [
+        0.0004825583052462319,
+        0.0013384857344501126,
+        0.0005684001774264308
+      ]
+    },
+    {
+      "samples": 1451,
+      "mean_rad_s": [
+        0.0029137561188883653,
+        -0.040766392290838664,
+        0.002289455535492348
+      ],
+      "std_rad_s": [
+        0.0004794770709227565,
+        0.0013271158025950148,
+        0.0005606140642308732
+      ]
+    }
+  ],
+  "odom_to_imu_max_translation_m": 0.0,
+  "interpretation": "No correction applied; source publisher, sensor model and clock services require live inspection."
+}

@@ -1,0 +1,41 @@
+{
+  "experiment_id": "20260920_wp5_three_way_comparison",
+  "generated_utc": "2026-09-21T01:30:24.738728Z",
+  "metric": "Mz",
+  "test_n": 35,
+  "seed": 0,
+  "epochs": 40,
+  "device": "cpu",
+  "classification": "single_seed_preliminary",
+  "headline": "No model beats the constant predictor. DINO ~28% better than scratch ResNet18.",
+  "models": {
+    "resnet18": {
+      "rmse": 0.10731579270824117,
+      "mae": 0.06198304489056708,
+      "checkpoint_sha256": "011cff84cadb2c86c9cda28c988fe97c853618d1a6947abda9c03ab009d920be",
+      "dataset_sha256": "acdc26bed1b23287697772017721e995583a3aa65a54ff160337735832c3ab73",
+      "beats_constant": false,
+      "rmse_vs_constant_pct": -40.29
+    },
+    "dinov2": {
+      "rmse": 0.0769809133501246,
+      "mae": 0.048724063508367305,
+      "checkpoint_sha256": "87b3a91c8338c445e6ab350bdb2ae03f745ff4ccfd5ce55d08b1fdafb63a5f31",
+      "dataset_sha256": "acdc26bed1b23287697772017721e995583a3aa65a54ff160337735832c3ab73",
+      "beats_constant": false,
+      "rmse_vs_constant_pct": -0.63
+    },
+    "dinov3": {
+      "rmse": 0.07766107832337155,
+      "mae": 0.047236974314555945,
+      "checkpoint_sha256": "9960cd0b3fc0ff119b39b1c4dcb8ea1c1430e775dac1ba14430c9b42c9f38005",
+      "dataset_sha256": "acdc26bed1b23287697772017721e995583a3aa65a54ff160337735832c3ab73",
+      "beats_constant": false,
+      "rmse_vs_constant_pct": -1.52
+    }
+  },
+  "constant": {
+    "rmse": 0.07649580502946582,
+    "mae": 0.028554359659500296
+  }
+}

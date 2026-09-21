@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Adapter: stage a HERCULES *scripted-drive* capture so the UNMODIFIED
+``ml.aerial_features.hercules_import`` can read it.
+
+Why this exists
+---------------
+``ml.aerial_features.hercules_import`` assumes the world ``z = 0`` plane IS the
+ground the Husky drives on (module docstring, assumption 1: ``z_up = -z_ned``).
+That holds for the HERCULES maps whose spawn plane sits at the AirSim origin.
+
+It does NOT hold for captures recorded on ``/Game/CityMap`` by
+``scripts/autonomous_avoid_capture.py``: there the drivable ground sits at
+``z_ned = +ground_ned_z`` (recorded in the capture's ``metadata.json``, e.g.
+193.3969 m for the 20260919 capture), so the importer computes a drone height
+above the plane of ``-z_ned ~= -183 m`` and correctly aborts with
+``invalid drone height above ground plane``.
+
+This adapter does exactly ONE thing to the data: it subtracts the recorded
+ground plane from the NED down-coordinate of BOTH vehicles' poses,
+
+    z_ned' = z_ned - ground_ned_z
+
+which translates the world so that ``z = 0`` really is the ground plane the
+importer assumes. Nothing else is touched -- x, y, the quaternions, the IMU
+file and the RGB frames are passed through byte-for-byte (symlinked), and every
+conversion, validation and homography is then done by the real
+``hercules_import.convert()``.
+
+It also runs a PREFLIGHT that reports the achieved IMU rate, its jitter, the
+Nyquist limit against the requested label band, and the gyro variance. A
+capture whose IMU cannot support the configured ``--label-band-hz`` is REFUSED
+(exit 3) rather than imported into a manifest that would look usable. Nothing
+here lowers, disables or reinterprets any guard in ``ml/`` -- if the preflight
+says a capture cannot produce Mz, the answer is to re-record it, not to widen a
+tolerance.
+
+Offline only: imports no simulator client, opens no socket, launches nothing.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from ml.aerial_features.hercules_import import (  # noqa: E402
+    convert,
+    read_imu_txt,
+    write_pipeline_config,
+)
+
+POSE_FILE = 'pose_world_frame.txt'
+
+
+def read_ground_plane_z(capture_dir: Path, override: float | None) -> tuple[float, str]:
+    if override is not None:
+        return float(override), 'command line --ground-plane-z-ned'
+    meta_path = capture_dir / 'metadata.json'
+    if not meta_path.is_file():
+        raise SystemExit(f'{meta_path} not found; pass --ground-plane-z-ned explicitly')
+    meta = json.loads(meta_path.read_text())
+    if 'ground_ned_z' not in meta:
+        raise SystemExit(f'{meta_path} has no "ground_ned_z"; pass --ground-plane-z-ned explicitly')
+    return float(meta['ground_ned_z']), f'{meta_path}:ground_ned_z'
+
+
+def rebase_pose_file(src: Path, dst: Path, ground_z: float) -> int:
+    """Copy ``t px py pz qw qx qy qz`` rows, subtracting ``ground_z`` from pz only."""
+    rows = 0
+    with src.open() as fin, dst.open('w') as fout:
+        for lineno, line in enumerate(fin, 1):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            parts = stripped.split()
+            if len(parts) < 8:
+                raise SystemExit(f'{src}:{lineno}: expected 8 fields, got {len(parts)}')
+            parts[3] = f'{float(parts[3]) - ground_z:.6f}'
+            fout.write(' '.join(parts[:8]) + '\n')
+            rows += 1
+    if rows == 0:
+        raise SystemExit(f'{src}: no data rows')
+    return rows
+
+
+def link_through(src: Path, dst: Path) -> None:
+    if dst.exists() or dst.is_symlink():
+        dst.unlink()
+    dst.symlink_to(src.resolve())
+
+
+def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, drone: str,
+          image_subdir: str) -> dict:
+    if staging_dir.exists():
+        raise SystemExit(f'staging dir already exists (refusing to overwrite): {staging_dir}')
+    (staging_dir / husky).mkdir(parents=True)
+    (staging_dir / drone).mkdir(parents=True)
+    n_h = rebase_pose_file(capture_dir / husky / POSE_FILE, staging_dir / husky / POSE_FILE, ground_z)
+    n_d = rebase_pose_file(capture_dir / drone / POSE_FILE, staging_dir / drone / POSE_FILE, ground_z)
+    link_through(capture_dir / husky / 'imu.txt', staging_dir / husky / 'imu.txt')
+    link_through(capture_dir / drone / image_subdir, staging_dir / drone / image_subdir)
+    (staging_dir / 'ground_plane_rebase.txt').write_text(
+        'This directory is a STAGED VIEW of a HERCULES capture, not a capture.\n\n'
+        f'source capture      : {capture_dir.resolve()}\n'
+        f'ground_ned_z applied: {ground_z!r} m\n\n'
+        'Both vehicles\' pose_world_frame.txt files were rewritten with\n'
+        '    pz_staged = pz_source - ground_ned_z\n'
+        'and nothing else: t, px, py and the quaternion are byte-identical values,\n'
+        'and imu.txt plus the RGB frame directory are symlinks to the source capture.\n'
+        'The purpose is solely to put the drivable ground at the world z=0 plane that\n'
+        'ml.aerial_features.hercules_import assumption 1 requires. No calibration,\n'
+        'label or validation logic lives here.\n')
+    return {'staging_dir': str(staging_dir.resolve()), 'ground_ned_z': ground_z,
+            'husky_pose_rows': n_h, 'drone_pose_rows': n_d}
+
+
+def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int) -> dict:
+    """Report whether this capture's IMU can support the requested label band at all."""
+    imu = read_imu_txt(capture_dir / husky / 'imu.txt')
+    t = imu[:, 0]
+    dt = np.diff(t)
+    median = float(np.median(dt))
+    fs = 1.0 / median
+    jitter = float(np.max(np.abs(dt / median - 1.0)))
+    az = imu[:, 3]
+    gyro = imu[:, 4:7]
+    blockers = []
+    if not 0 < label_band_hz[0] < label_band_hz[1] < fs / 2.0:
+        blockers.append(
+            f'label band {tuple(label_band_hz)} Hz exceeds the sampling support of this capture '
+            f'(achieved IMU rate {fs:.2f} Hz, Nyquist {fs / 2.0:.2f} Hz). '
+            f'ml.aerial_features.pipeline.window_labels rejects every window. Re-record with the '
+            f'IMU polled in its own loop at >= {2.2 * label_band_hz[1]:.0f} Hz.')
+    if jitter > 0.5:
+        blockers.append(
+            f'IMU sampling jitter max|dt/median-1| = {jitter:.3f}; window_labels rejects '
+            f'irregular sampling and performs no implicit resampling.')
+    warnings = []
+    if float(np.std(gyro)) == 0.0:
+        warnings.append('gyroscope is identically zero (std 0) -- Momega will be exactly 0 for '
+                        'every sample. This capture is Mz-path only; do not report Momega.')
+    if float(np.std(az)) < 1e-2:
+        warnings.append(f'vertical acceleration std is {float(np.std(az)):.2e} m/s^2 -- effectively '
+                        'flat/uniform terrain; any Mz computed will be at the numerical noise floor '
+                        'and is not a terrain signal.')
+    return {'n_imu_rows': int(len(imu)), 'duration_s': float(t[-1] - t[0]),
+            'achieved_rate_hz': fs, 'nyquist_hz': fs / 2.0, 'max_jitter_fraction': jitter,
+            'az_mean': float(np.mean(az)), 'az_std': float(np.std(az)),
+            'gyro_std': float(np.std(gyro)), 'min_imu_samples_required': min_imu_samples,
+            'blockers': blockers, 'warnings': warnings}
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('capture_dir', type=Path, help='experiments/<stamp>_scripted_drive_capture')
+    p.add_argument('staging_dir', type=Path, help='fresh dir for the z-rebased staged view')
+    p.add_argument('output_dir', type=Path, help='fresh dir for poses.csv/imu.csv/manifest/config')
+    p.add_argument('--ground-plane-z-ned', type=float, default=None,
+                   help='override metadata.json ground_ned_z (metres, NED down-positive)')
+    p.add_argument('--husky-name', default='Husky1')
+    p.add_argument('--drone-name', default='Drone1')
+    p.add_argument('--drone-image-subdir', default='rgb')
+    p.add_argument('--drone-camera-key', default='3')
+    p.add_argument('--pilot-config', type=Path,
+                   default=REPO_ROOT / 'simulation/hercules/uav_husky/config/pilot_leader_follower.json')
+    p.add_argument('--gravity-sign', type=float, choices=[1.0, -1.0], default=-1.0)
+    p.add_argument('--max-pose-gap-s', type=float, default=0.2)
+    p.add_argument('--run-id', required=True)
+    p.add_argument('--site-id', required=True)
+    p.add_argument('--split', required=True, choices=['train', 'val', 'test'])
+    p.add_argument('--platform', default='CPHusky')
+    p.add_argument('--terrain', default='citymap_pavement')
+    p.add_argument('--domain', default='synthetic', choices=['real', 'synthetic'])
+    p.add_argument('--patch-size-m', type=float, default=2.0)
+    p.add_argument('--spacing-m', type=float, default=1.0)
+    p.add_argument('--image-pixels', type=int, default=64)
+    p.add_argument('--max-image-gap-s', type=float, default=0.25)
+    p.add_argument('--min-speed-m-s', type=float, default=0.3)
+    p.add_argument('--max-speed-m-s', type=float, default=1.5)
+    p.add_argument('--max-yaw-rate-rad-s', type=float, default=0.2)
+    p.add_argument('--label-band-hz', type=float, nargs=2, default=(1.0, 20.0))
+    p.add_argument('--preflight-only', action='store_true',
+                   help='print the IMU/gyro preflight report and exit; write nothing')
+    p.add_argument('--import-despite-blockers', action='store_true',
+                   help='stage and import even though the preflight found a blocker. The import '
+                        'will succeed and the LABEL STAGE WILL STILL REJECT EVERY WINDOW; use only '
+                        'to inspect homographies/patch geometry, never to claim a dataset.')
+    a = p.parse_args()
+
+    capture_dir = a.capture_dir.resolve()
+    report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32)
+    print(json.dumps({k: v for k, v in report.items() if not k.startswith('_')}, indent=2))
+    for w in report['warnings']:
+        print(f'WARNING: {w}')
+    for b in report['blockers']:
+        print(f'BLOCKER: {b}')
+    if a.preflight_only:
+        raise SystemExit(0 if not report['blockers'] else 3)
+    if report['blockers'] and not a.import_despite_blockers:
+        print('\nRefusing to import: this capture cannot produce Mz labels for the requested band. '
+              'Re-record it (see BLOCKER above) or pass --import-despite-blockers to inspect '
+              'geometry only.')
+        raise SystemExit(3)
+
+    ground_z, ground_src = read_ground_plane_z(capture_dir, a.ground_plane_z_ned)
+    staged = stage(capture_dir, a.staging_dir, ground_z, a.husky_name, a.drone_name,
+                   a.drone_image_subdir)
+    print(f'\nstaged (ground plane from {ground_src}): {json.dumps(staged, indent=2)}')
+
+    result = convert(a.staging_dir, a.output_dir, a.pilot_config,
+                     husky_name=a.husky_name, drone_name=a.drone_name,
+                     drone_camera_key=a.drone_camera_key,
+                     drone_image_dir=Path(a.staging_dir) / a.drone_name / a.drone_image_subdir,
+                     gravity_sign=a.gravity_sign, max_pose_gap_s=a.max_pose_gap_s)
+    config_path = write_pipeline_config(
+        a.output_dir, a.run_id, a.site_id, a.split, a.platform, a.terrain, domain=a.domain,
+        patch_size_m=a.patch_size_m, spacing_m=a.spacing_m, image_pixels=a.image_pixels,
+        max_pose_gap_s=a.max_pose_gap_s, max_image_gap_s=a.max_image_gap_s,
+        min_speed_m_s=a.min_speed_m_s, max_speed_m_s=a.max_speed_m_s,
+        max_yaw_rate_rad_s=a.max_yaw_rate_rad_s, label_band_hz=tuple(a.label_band_hz))
+    # Record the one adaptation this script makes, next to the importer's own provenance.
+    (Path(a.output_dir) / 'pose_reference.txt').open('a').write(
+        f'\nADAPTER NOTE (scripts/import_scripted_capture.py): the source capture\n'
+        f'{capture_dir}\nrecords poses on /Game/CityMap where the drivable ground is at\n'
+        f'z_ned = {ground_z!r} m (source: {ground_src}), not at the AirSim origin. Both vehicles\'\n'
+        f'pz were translated by -{ground_z!r} m before conversion so that the importer\'s\n'
+        f'world z=0 ground-plane assumption holds. x, y, quaternions, imu.txt and the RGB\n'
+        f'frames are unmodified. Terrain relief relative to that single plane is still\n'
+        f'unmodelled, exactly as in the importer\'s assumption 1.\n')
+    print(json.dumps({'converted': {k: v for k, v in result.items() if k != 'manifest_path'},
+                      'manifest': str(result['manifest_path']),
+                      'config': str(config_path)}, indent=2))
+    if result['gravity_warning']:
+        print(f'WARNING: {result["gravity_warning"]}')
+    print(f'\nNext: python -m ml.aerial_features.pipeline {config_path} <dataset_output_dir>')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+  husky1_visual.urdf.xacro
+
+  Visual-only Husky (Clearpath A200) body for RViz, so HERCULES's Husky1
+  renders as an actual robot model instead of just a TF/odometry arrow.
+
+  Reuses the installed clearpath_platform_description a200 macro as-is (same
+  meshes/dimensions as the real Jackal/Husky lab hardware description).
+  use_platform_controllers is forced off: this is a visualization aid only,
+  it never drives the simulated or real vehicle and carries no ros2_control
+  hardware plugin.
+
+  Root link is "base_link", matching the a200 macro. A separate static
+  transform_publisher (added in hercules_multi_robot.launch.py) publishes an
+  identity transform "Husky1" -> "base_link" so this model follows the
+  HERCULES bridge's live Husky1 TF.
+-->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="husky1_visual">
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a200/a200.urdf.xacro" />
+  <xacro:a200 />
+</robot>

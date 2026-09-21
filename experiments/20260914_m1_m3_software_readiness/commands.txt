@@ -1,0 +1,10 @@
+# Run from repository root. Outputs must not exist for a fresh replay.
+python3 -m ml.data_readiness.audit rosbags --output results/20260914_m1_m3_software_readiness/bag_inventory.json
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.aerial_features.fixture results/20260914_m1_m3_software_readiness/fixture_input
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.aerial_features.pipeline results/20260914_m1_m3_software_readiness/fixture_input/config.json results/20260914_m1_m3_software_readiness/fixture_dataset
+# Executed separately for Mz and Momega, with distinct directories:
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.traversability.baseline train results/20260914_m1_m3_software_readiness/fixture_dataset/dataset.json results/20260914_m1_m3_software_readiness/fixture_Mz_train --metric Mz --epochs 1 --batch-size 4 --pixels 64 --allow-fixture
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.traversability.baseline evaluate results/20260914_m1_m3_software_readiness/fixture_dataset/dataset.json results/20260914_m1_m3_software_readiness/fixture_Mz_eval --checkpoint results/20260914_m1_m3_software_readiness/fixture_Mz_train/best.pt --allow-fixture
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.traversability.baseline train results/20260914_m1_m3_software_readiness/fixture_dataset/dataset.json results/20260914_m1_m3_software_readiness/fixture_Momega_train --metric Momega --epochs 1 --batch-size 4 --pixels 64 --allow-fixture
+env -u PYTHONPATH .venv-terrain/bin/python -m ml.traversability.baseline evaluate results/20260914_m1_m3_software_readiness/fixture_dataset/dataset.json results/20260914_m1_m3_software_readiness/fixture_Momega_eval --checkpoint results/20260914_m1_m3_software_readiness/fixture_Momega_train/best.pt --allow-fixture
+env -u PYTHONPATH .venv-terrain/bin/python -m pytest ml/data_readiness/tests ml/aerial_features/tests ml/traversability/tests ml/terrain_costs/test_labels.py -q

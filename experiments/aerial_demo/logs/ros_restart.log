@@ -1,0 +1,75 @@
+[INFO] [launch]: All log files can be found below /home/holetown/.ros/log/2026-09-14-23-02-01-737735-holetown-desktop-373097
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [hercules_ros_bridge.py-1]: process started with pid [373145]
+[INFO] [octomap_server_node-2]: process started with pid [373147]
+[INFO] [static_transform_publisher-3]: process started with pid [373149]
+[INFO] [robot_state_publisher-4]: process started with pid [373151]
+[INFO] [joint_state_publisher-5]: process started with pid [373153]
+[INFO] [static_transform_publisher-6]: process started with pid [373155]
+[INFO] [rviz2-7]: process started with pid [373157]
+[static_transform_publisher-3] [WARN] [1789441321.837301239] []: Old-style arguments are deprecated; see --help for new-style arguments
+[static_transform_publisher-6] [WARN] [1789441321.838455795] []: Old-style arguments are deprecated; see --help for new-style arguments
+[octomap_server_node-2] [INFO] [1789441322.179969897] [octomap_server]: Publishing non-latched (topics are only prepared as needed, will only be re-published on map change
+[static_transform_publisher-3] [INFO] [1789441322.180605710] [map_to_world_ned]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'map' to 'world_ned'
+[static_transform_publisher-6] [INFO] [1789441322.181861304] [husky1_to_base_link]: Spinning until stopped - publishing transform
+[static_transform_publisher-6] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-6] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-6] from 'Husky1' to 'base_link'
+[octomap_server_node-2] [WARN] [1789441322.189356152] [octomap_server]: Nothing to publish, octree is empty
+[octomap_server_node-2] [WARN] [1789441322.189432281] [octomap_server]: Could not open file 
+[octomap_server_node-2] [WARN] [1789441322.189580980] [octomap_server]: Nothing to publish, octree is empty
+[octomap_server_node-2] [WARN] [1789441322.189730688] [octomap_server]: Nothing to publish, octree is empty
+[octomap_server_node-2] [WARN] [1789441322.189753118] [octomap_server]: Nothing to publish, octree is empty
+[robot_state_publisher-4] [INFO] [1789441322.194900014] [husky1_state_publisher]: got segment base_footprint
+[robot_state_publisher-4] [INFO] [1789441322.195000403] [husky1_state_publisher]: got segment base_link
+[robot_state_publisher-4] [INFO] [1789441322.195006733] [husky1_state_publisher]: got segment default_mount
+[robot_state_publisher-4] [INFO] [1789441322.195010313] [husky1_state_publisher]: got segment front_bumper_mount
+[robot_state_publisher-4] [INFO] [1789441322.195013213] [husky1_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-4] [INFO] [1789441322.195016603] [husky1_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-4] [INFO] [1789441322.195020113] [husky1_state_publisher]: got segment inertial_link
+[robot_state_publisher-4] [INFO] [1789441322.195023083] [husky1_state_publisher]: got segment rear_bumper_mount
+[robot_state_publisher-4] [INFO] [1789441322.195026293] [husky1_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-4] [INFO] [1789441322.195029493] [husky1_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-4] [INFO] [1789441322.195032553] [husky1_state_publisher]: got segment top_chassis_link
+[hercules_ros_bridge.py-1] [INFO] [1789441322.199405249] [hercules_ros_bridge]: Hercules ROS Bridge ready. Waiting for Unreal Engine Play...
+[joint_state_publisher-5] [INFO] [1789441322.200076081] [husky1_joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[rviz2-7] [INFO] [1789441322.652234686] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1789441322.652325905] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-7] [INFO] [1789441322.680616858] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1789441322.771053179] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1789441322.781012207] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1789441322.858272930] [rviz2]: Stereo is NOT SUPPORTED
+[hercules_ros_bridge.py-1] [INFO] [1789441323.193288182] [hercules_ros_bridge]: Husky1 left under Unreal keyboard control (W/A/S/D in the PIE window). Bridge still publishes its odom / TF / LiDAR.
+[hercules_ros_bridge.py-1] [INFO] [1789441323.193476409] [hercules_ros_bridge]: >>> CONNECTED TO HERCULES SIMULATION! <<<
+[hercules_ros_bridge.py-1] [INFO] [1789441323.193602498] [hercules_ros_bridge]: Both Husky1 and Drone1 clients confirmed.
+[rviz2-7] [INFO] [1789441323.903225756] [rviz2]: Trying to create a map of size 5 x 4 using 1 swatches
+[rviz2-7] [INFO] [1789441326.018005126] [rviz2]: Trying to create a map of size 6 x 6 using 1 swatches
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-7]: sending signal 'SIGINT' to process[rviz2-7]
+[INFO] [static_transform_publisher-6]: sending signal 'SIGINT' to process[static_transform_publisher-6]
+[INFO] [joint_state_publisher-5]: sending signal 'SIGINT' to process[joint_state_publisher-5]
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [octomap_server_node-2]: sending signal 'SIGINT' to process[octomap_server_node-2]
+[INFO] [hercules_ros_bridge.py-1]: sending signal 'SIGINT' to process[hercules_ros_bridge.py-1]
+[rviz2-7] [INFO] [1789441385.431729805] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-6] [INFO] [1789441385.431999772] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1789441385.432444476] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1789441385.432675374] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[octomap_server_node-2] [INFO] [1789441385.432889291] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[hercules_ros_bridge.py-1] Connected!
+[hercules_ros_bridge.py-1] Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+[hercules_ros_bridge.py-1] 
+[hercules_ros_bridge.py-1] Connected!
+[hercules_ros_bridge.py-1] Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+[hercules_ros_bridge.py-1] 
+[INFO] [static_transform_publisher-6]: process has finished cleanly [pid 373155]
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 373149]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 373151]
+[INFO] [octomap_server_node-2]: process has finished cleanly [pid 373147]
+[INFO] [joint_state_publisher-5]: process has finished cleanly [pid 373153]
+[INFO] [hercules_ros_bridge.py-1]: process has finished cleanly [pid 373145]
+[INFO] [rviz2-7]: process has finished cleanly [pid 373157]

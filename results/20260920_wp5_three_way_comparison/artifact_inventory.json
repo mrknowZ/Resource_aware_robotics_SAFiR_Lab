@@ -1,0 +1,28 @@
+{
+  "dataset_json_sha256": "acdc26bed1b23287697772017721e995583a3aa65a54ff160337735832c3ab73",
+  "patch_count": 125,
+  "source_captures": [
+    "experiments/20260920_202904_autonomous_avoid_capture",
+    "experiments/20260920_205044_autonomous_avoid_capture",
+    "experiments/20260920_210552_autonomous_avoid_capture"
+  ],
+  "splits": {
+    "train": 73,
+    "val": 17,
+    "test": 35
+  },
+  "drive_mode": "autonomous_lidar_obstacle_avoidance",
+  "human_teleop": false,
+  "deviation_from_paper": {
+    "max_speed_variation_fraction": {
+      "paper": 0.15,
+      "used": 0.25,
+      "reason": "At 0.15 these captures yield ~9 samples total; simulator pose noise over 0.2 s intervals exceeds that tolerance regardless of driving steadiness. max_speed_variation_fraction=0.15 and max_pose_gap_s=0.3 are mutually incompatible on this rig."
+    }
+  },
+  "guards_active": [
+    "zero_variance",
+    "fixture",
+    "quarantine"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "topic": "/drone/camera/downward/image_raw",
+  "frame_id": "Drone1",
+  "width": 1280,
+  "height": 1280,
+  "encoding": "rgb8",
+  "stamp": {
+    "sec": 1789459822,
+    "nanosec": 754534544
+  },
+  "received_wall_ns": 1789459823723205415,
+  "sha256": "dd29210eda4274147049b214e92fdc5ce949ceff3ba507b9cfc4511f54e0b88d",
+  "note": "Timestamp/frame reported by existing ROS bridge; no camera calibration or exposure-time synchronization claimed."
+}

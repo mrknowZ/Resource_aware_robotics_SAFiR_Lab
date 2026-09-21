@@ -10,13 +10,15 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
     pkg_bringup = get_package_share_directory('resource_aware_bringup')
     rviz_config_path = os.path.join(pkg_bringup, 'rviz', 'hercules_multi_robot.rviz')
+    husky_xacro_path = os.path.join(pkg_bringup, 'urdf', 'husky1_visual.urdf.xacro')
 
     # Arguments
     launch_rviz = DeclareLaunchArgument('launch_rviz', default_value='true', description='Launch RViz2 GUI')
@@ -35,7 +37,7 @@ def generate_launch_description():
         parameters=[{
             'husky_port': LaunchConfiguration('husky_port'),
             'drone_port': LaunchConfiguration('drone_port'),
-            'follow_altitude': 8.0,
+            'follow_altitude': 10.0,
             'auto_follow': False,
             'husky_api_control': LaunchConfiguration('husky_api_control')
         }]
@@ -71,6 +73,42 @@ def generate_launch_description():
         arguments=['0', '0', '0', '0', '0', '0', 'map', 'world_ned']
     )
 
+    # 3b. Husky1 visual body (RobotModel in RViz), so Husky1 renders as an
+    # actual Clearpath A200 mesh instead of just an odometry arrow. The
+    # bridge already publishes the moving "map" -> "Husky1" TF; this only
+    # adds a static "Husky1" -> "base_link" link so the URDF model rides on
+    # top of that live transform. Visualization only -- does not drive
+    # anything and carries no ros2_control hardware plugin.
+    husky_robot_description = ParameterValue(
+        Command(['xacro ', husky_xacro_path, ' use_platform_controllers:=false']),
+        value_type=str)
+
+    husky_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='husky1_state_publisher',
+        output='screen',
+        parameters=[{
+            'robot_description': husky_robot_description,
+            'frame_prefix': ''
+        }]
+    )
+
+    husky_joint_state_publisher = Node(
+        package='joint_state_publisher',
+        executable='joint_state_publisher',
+        name='husky1_joint_state_publisher',
+        output='screen',
+        parameters=[{'robot_description': husky_robot_description}]
+    )
+
+    static_tf_husky_base = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='husky1_to_base_link',
+        arguments=['0', '0', '0', '0', '0', '0', 'Husky1', 'base_link']
+    )
+
     # 4. RViz2 Visualization GUI
     rviz_node = Node(
         package='rviz2',
@@ -90,6 +128,9 @@ def generate_launch_description():
     ld.add_action(bridge_node)
     ld.add_action(octomap_server)
     ld.add_action(static_tf_map)
+    ld.add_action(husky_state_publisher)
+    ld.add_action(husky_joint_state_publisher)
+    ld.add_action(static_tf_husky_base)
     ld.add_action(rviz_node)
 
     return ld

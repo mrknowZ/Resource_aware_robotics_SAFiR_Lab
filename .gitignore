@@ -37,5 +37,31 @@ log/
 # OS
 .DS_Store
 
+# Agent scratch/worktree dirs
+.agents/
+.claude/
+
 # Track the dataset organization guide, not arbitrary bulk datasets.
 !datasets/README.md
+
+.venv-terrain/
+
+# --- Raw HERCULES captures -------------------------------------------------
+# Each capture is 200-500 MB of nadir PNGs; ~54 of them total >15 GB, far past
+# what GitHub can hold. They are reproducible from scripts/ (see
+# autonomous_avoid_capture.py / record_human_drive.py), so only the three that
+# back the published WP5 train/val/test splits are versioned, via Git LFS.
+experiments/*_autonomous_avoid_capture/
+experiments/*_human_teleop_capture/
+experiments/*_hercules_real_capture/
+experiments/*_scripted_drive_capture/
+experiments/_GENUINE_STUCK_HUSKY_CAPTURES/
+
+# Re-include only the three captures backing the dataset splits
+!experiments/20260920_202904_autonomous_avoid_capture/
+!experiments/20260920_205044_autonomous_avoid_capture/
+!experiments/20260920_210552_autonomous_avoid_capture/
+
+# Quarantined fabricated data (2026-09-17 incident): 656 MB kept locally as
+# evidence, deliberately NOT published to the repository.
+_QUARANTINE_FABRICATED_DATA_20260917/

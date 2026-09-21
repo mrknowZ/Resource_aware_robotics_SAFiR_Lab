@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-09-17T23:13:18.812219+00:00",
+  "git_commit": "551394005365c2924e0728545aa9bdc57d09a611",
+  "domain": "fixture",
+  "model": "dinov3",
+  "metric_evaluated": "Mz",
+  "grid_shape": [
+    14,
+    14
+  ],
+  "start_coordinate": [
+    13,
+    0
+  ],
+  "goal_coordinate": [
+    0,
+    13
+  ],
+  "terrain_penalty_beta": 4.0,
+  "resolution_m": 0.8248,
+  "uniform_route": {
+    "path_length": 15.1638,
+    "path_length_m": 15.1638,
+    "cumulative_terrain_cost": 4.5491,
+    "mean_unit_cost": 0.3,
+    "step_count": 14,
+    "path": [
+      [
+        13,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        0,
+        13
+      ]
+    ]
+  },
+  "dino_route": {
+    "path_length": 15.6469,
+    "path_length_m": 15.6469,
+    "cumulative_terrain_cost": 3.5759,
+    "mean_unit_cost": 0.2285,
+    "step_count": 15,
+    "path": [
+      [
+        13,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        0,
+        13
+      ]
+    ]
+  },
+  "comparison": {
+    "length_increase_percent": 3.19,
+    "cost_reduction_percent": 21.39,
+    "cost_saved_per_extra_length": 2.0145
+  }
+}

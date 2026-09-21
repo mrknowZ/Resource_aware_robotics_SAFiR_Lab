@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "patch_size_m": 2.0,
+ "spacing_m": 1.0,
+ "image_pixels": 64,
+ "max_pose_gap_s": 0.3,
+ "max_image_gap_s": 1.5,
+ "min_speed_m_s": 0.3,
+ "max_speed_m_s": 1.5,
+ "max_yaw_rate_rad_s": 0.2,
+ "label_band_hz": [
+  1.0,
+  20.0
+ ],
+ "max_imu_jitter_fraction": 0.02,
+ "min_imu_samples": 32,
+ "max_speed_variation_fraction": 0.25,
+ "smoothing_sigma_points": 0.5,
+ "runs": [
+  {
+   "run_id": "final_test",
+   "site_id": "site_test",
+   "domain": "real",
+   "split": "test",
+   "platform": "CPHusky",
+   "terrain": "citymap_mixed",
+   "manifest": "run_manifest.json"
+  }
+ ]
+}

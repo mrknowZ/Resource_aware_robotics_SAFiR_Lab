@@ -1,0 +1,97 @@
+flowchart TD
+    classDef current fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef partial fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef future fill:#e7e7e7,stroke:#6c757d,color:#343a40,stroke-dasharray: 5 5
+    classDef safety fill:#ffd6d6,stroke:#b02a37,color:#4a1016
+
+    subgraph SIM["SIMULATION"]
+        GZ["Gazebo Fortress<br/>warehouse world"]:::current
+        J100["Clearpath J100 model<br/>simulated wheels"]:::current
+        SIMSENS["VLP-16 LiDAR and odometry"]:::current
+        HERCULES["HERCULES photorealistic<br/>simulation integration"]:::future
+        GZ --> J100 --> SIMSENS
+    end
+
+    subgraph PER["PERCEPTION"]
+        SCAN["LaserScan<br/>current Phase 1 input"]:::current
+        POINTS["PointCloud2<br/>published, not yet consumed"]:::partial
+        CAM["D435 / camera perception<br/>proposed, not configured"]:::future
+        GEOM["Slope, roughness and<br/>geometric traversability"]:::future
+        VISTRAV["Visual features and<br/>visual traversability"]:::future
+    end
+
+    subgraph MAP["MAPPING"]
+        SLAM["SLAM Toolbox<br/>2D map and map-to-odom TF"]:::current
+        MAPTOPIC["/map"]:::current
+        COSTMAPS["Nav2 local and global costmaps"]:::current
+        ELEV["Elevation / 2.5D terrain map"]:::future
+        SLAM --> MAPTOPIC --> COSTMAPS
+    end
+
+    subgraph NAV["NAVIGATION"]
+        NAV2["Nav2 first-motion baseline"]:::current
+        DWB["DWB controller"]:::current
+        VSMOOTH["Velocity smoother"]:::current
+        PLATFORM["Platform controller"]:::current
+        FRONTIERS["Frontier detection<br/>and exploration"]:::future
+        RAPLANNER["Resource-aware planner"]:::future
+        DEGRADED["Degraded-mode manager"]:::future
+        NAV2 --> DWB --> VSMOOTH --> PLATFORM
+    end
+
+    subgraph SAFE["SAFETY"]
+        PROFILE["Conservative profiles<br/>and isolated command sources"]:::safety
+        WATCH["Independent watchdog<br/>detect, cancel, pause, verify stop"]:::safety
+        VIS["Gazebo plus RViz<br/>mandatory motion-test gate"]:::safety
+        GATE["Human-visible preflight<br/>and no-goal gate"]:::safety
+    end
+
+    subgraph RESEARCH["RESOURCE-AWARE RESEARCH — FUTURE"]
+        AERIAL["Aerial priors<br/>DINOv2 / JAFAR / DINOv3"]:::future
+        ENERGY["Terrain-dependent energy model"]:::future
+        RESMON["CPU, RAM, temperature,<br/>process timing and mission data"]:::future
+        UTILITY["Utility and feasibility evaluation"]:::future
+        LOGGING["Experiment protocol and log<br/>current docs; runtime logger future"]:::partial
+    end
+
+    subgraph REAL["REAL ROBOT — FUTURE VALIDATION"]
+        JACKAL["Clearpath Jackal"]:::future
+        HUSKY["Clearpath Husky"]:::future
+        HUMAN["Human approval and physical safety controls"]:::safety
+    end
+
+    SIMSENS --> SCAN
+    SIMSENS --> POINTS
+    SCAN --> SLAM
+    SCAN --> COSTMAPS
+    COSTMAPS --> NAV2
+    PROFILE --> NAV2
+    PLATFORM --> J100
+    NAV2 --> WATCH
+    VIS --> GATE
+    WATCH --> GATE
+    GATE -. authorizes one future test .-> NAV2
+    HERCULES -. future synthetic data .-> POINTS
+    HERCULES -. future synthetic data .-> CAM
+    POINTS -. future input .-> GEOM
+    CAM -. future input .-> VISTRAV
+    GEOM -.-> ELEV
+    GEOM -.-> ENERGY
+    VISTRAV -.-> UTILITY
+    ELEV -.-> FRONTIERS
+    FRONTIERS -.-> UTILITY
+    AERIAL -.-> UTILITY
+    ENERGY -.-> UTILITY
+    RESMON -.-> UTILITY
+    ELEV -.-> UTILITY
+    NAV2 --> LOGGING
+    UTILITY -. future metrics .-> LOGGING
+    UTILITY -.-> RAPLANNER
+    DEGRADED -. policy and mode constraints .-> RAPLANNER
+    RAPLANNER -. future Nav2 goals .-> NAV2
+    HUMAN -. required approval .-> JACKAL
+    HUMAN -. required approval .-> HUSKY
+    JACKAL -. later LiDAR input .-> SCAN
+    JACKAL -. later camera input .-> CAM
+    HUSKY -. later LiDAR input .-> SCAN
+    HUSKY -. later camera input .-> CAM

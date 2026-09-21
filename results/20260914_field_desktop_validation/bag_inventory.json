@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "root": "/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final",
+  "bags": [
+    {
+      "path": "/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final/20260914T185302Z_j100_0751_stationary_final_0.db3",
+      "bytes": 14569472,
+      "sha256": "6747fd74e630529ea1b1c7885e946bb4decc420652b84e0267a43b7ec9fe3f1a",
+      "topics": [
+        {
+          "name": "/j100_0751/platform/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 4352,
+            "duration_s": 87.020211417,
+            "rate_hz": 49.9963327689914,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021632122,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 4352,
+            "duration_s": 87.018943652,
+            "rate_hz": 50.00062250775022,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021952307,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": -0.010207783,
+            "max": -0.00723861
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 0.0,
+          "max_rotation_from_start_rad": 0.0,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0751/sensors/imu_0/data",
+          "type": "sensor_msgs/msg/Imu",
+          "storage_timing": {
+            "count": 4353,
+            "duration_s": 86.992005286,
+            "rate_hz": 49.789690835395824,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.035916313,
+            "gaps_over_1_5_median": 8,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 4353,
+            "duration_s": 86.998,
+            "rate_hz": 50.0,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "imu_0_link"
+          ],
+          "storage_minus_header_s": {
+            "min": 0.001417789,
+            "max": 0.021176826
+          },
+          "invalid_imu_messages": 0,
+          "acceleration_m_s2": {
+            "mean": [
+              -0.2866627888832316,
+              -0.2311685185322344,
+              9.693834949066556
+            ],
+            "std": [
+              0.04833868189432859,
+              0.024329275536326005,
+              0.02863112447390157
+            ]
+          },
+          "angular_velocity_rad_s": {
+            "mean": [
+              0.0028806289513748375,
+              -0.040810887839378994,
+              0.0022492384909898857
+            ],
+            "std": [
+              0.0004794466851358469,
+              0.0013408257164880572,
+              0.0005644161475738162
+            ]
+          }
+        },
+        {
+          "name": "/j100_0751/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 10154,
+            "duration_s": 87.009074858,
+            "rate_hz": 176.23719835020833,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021989655,
+            "gaps_over_1_5_median": 4477,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "chassis_link",
+              "front_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "front_right_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_right_wheel_link"
+            ],
+            [
+              "odom",
+              "base_link"
+            ],
+            [
+              "odom",
+              "imu_0_link"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "odom -> imu_0_link": {
+              "count": 4353,
+              "duration_s": 86.998,
+              "rate_hz": 50.0,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.021,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_left_wheel_link": {
+              "count": 1450,
+              "duration_s": 86.940194035,
+              "rate_hz": 16.666534167720034,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.060180782,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_right_wheel_link": {
+              "count": 1450,
+              "duration_s": 86.940194035,
+              "rate_hz": 16.666534167720034,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.060180782,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_left_wheel_link": {
+              "count": 1450,
+              "duration_s": 86.940194035,
+              "rate_hz": 16.666534167720034,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.060180782,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_right_wheel_link": {
+              "count": 1450,
+              "duration_s": 86.940194035,
+              "rate_hz": 16.666534167720034,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.060180782,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "odom -> base_link": {
+              "count": 4351,
+              "duration_s": 86.995218803,
+              "rate_hz": 50.00060875741162,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.021952307,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            }
+          }
+        },
+        {
+          "name": "/j100_0751/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 1,
+            "rate_hz": null
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "base_link",
+              "chassis_link"
+            ],
+            [
+              "base_link",
+              "front_fender_link"
+            ],
+            [
+              "base_link",
+              "lidar3d_0_link"
+            ],
+            [
+              "base_link",
+              "rear_fender_link"
+            ],
+            [
+              "chassis_link",
+              "default_mount"
+            ],
+            [
+              "chassis_link",
+              "gps_0_link"
+            ],
+            [
+              "chassis_link",
+              "imu_0_link"
+            ],
+            [
+              "default_mount",
+              "front_0_mount"
+            ],
+            [
+              "default_mount",
+              "rear_0_mount"
+            ],
+            [
+              "gps_1_link_center",
+              "gps_1_link"
+            ],
+            [
+              "lidar3d_0_link",
+              "lidar3d_0_laser"
+            ],
+            [
+              "rear_0_mount",
+              "gps_1_link_center"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "base_link -> chassis_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> default_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> front_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> front_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "rear_0_mount -> gps_1_link_center": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "gps_1_link_center -> gps_1_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> imu_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> lidar3d_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "lidar3d_0_link -> lidar3d_0_laser": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> gps_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> rear_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> rear_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            }
+          }
+        },
+        {
+          "name": "/j100_0751/platform/bms/state",
+          "type": "sensor_msgs/msg/BatteryState",
+          "storage_timing": {
+            "count": 87,
+            "duration_s": 85.999336611,
+            "rate_hz": 0.9999826673004277,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1.008000931,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 87,
+            "duration_s": 85.997,
+            "rate_hz": 1.0,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1.008,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "base_link"
+          ],
+          "storage_minus_header_s": {
+            "min": -0.007659592,
+            "max": -0.004807401
+          },
+          "battery_finite_counts_voltage_current_percentage": [
+            87,
+            87,
+            87
+          ],
+          "energy_validated": false
+        },
+        {
+          "name": "/j100_0751/sensors/gps_0/fix",
+          "type": "sensor_msgs/msg/NavSatFix",
+          "storage_timing": {
+            "count": 870,
+            "duration_s": 86.918636861,
+            "rate_hz": 10.001462213775653,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.125506469,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 870,
+            "duration_s": 86.898,
+            "rate_hz": 10.0,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "gps_0_link"
+          ],
+          "storage_minus_header_s": {
+            "min": -0.006798193,
+            "max": 0.023156519
+          },
+          "invalid_fix_messages": 870,
+          "rtk_accuracy": "not established by topic presence"
+        },
+        {
+          "name": "/j100_0751/sensors/lidar3d_0/scan",
+          "type": "sensor_msgs/msg/LaserScan",
+          "storage_timing": {
+            "count": 863,
+            "duration_s": 86.947803957,
+            "rate_hz": 9.914743222179906,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.106132926,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 863,
+            "duration_s": 86.940644608,
+            "rate_hz": 9.914956640704816,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101175808,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "lidar3d_0_laser"
+          ],
+          "storage_minus_header_s": {
+            "min": -0.007868528,
+            "max": -0.00016873
+          }
+        }
+      ]
+    }
+  ],
+  "field_baseline_present": true,
+  "readiness": "requires reviewed paired imagery/calibration; inventory is not a PASS"
+}

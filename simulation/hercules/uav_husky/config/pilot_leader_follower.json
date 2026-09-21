@@ -2,6 +2,7 @@
   "SeeDocsAt": "https://lunarlab-gatech.github.io/HERCULES/settings/",
   "SettingsVersion": 2.0,
   "SimMode": "Hero",
+  "ViewMode": "SpringArmChase",
   "ClockType": "SteppableClock",
   "LocalHostIp": "127.0.0.1",
   "EngineSound": false,
@@ -49,7 +50,8 @@
       "AutoCreate": true,
       "X": 0,
       "Y": 0,
-      "Z": 3.0,
+      "_comment_Z": "TESTED 2026-09-19: lowering the spawn to Z=54 (just above measured ground) did NOT stop the fall -- the Husky fell to z=3148->4118 m with speeds reaching 5.5e22 (numerical explosion). Spawn height is NOT the lever: at t=0 there is no streamed collision to land on at ANY height. Kept at 0; the fix is holding the vehicle until tiles exist.",
+      "Z": 0,
       "Yaw": 0,
       "Cameras": {
         "front_center": {
@@ -74,6 +76,10 @@
       "Sensors": {
         "imu": {
           "SensorType": 2,
+          "Enabled": true
+        },
+        "gps": {
+          "SensorType": 3,
           "Enabled": true
         },
         "lidar": {

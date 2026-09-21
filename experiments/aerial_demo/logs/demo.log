@@ -1,0 +1,14 @@
+{"topic": "/drone/camera/downward/image_raw", "frame_id": "Drone1", "width": 1280, "height": 1280, "encoding": "rgb8", "stamp": {"sec": 1789441336, "nanosec": 843855930}, "received_wall_ns": 1789441337428137609, "sha256": "c35cb453eacb902075df730930a239863b7e290b10aba316c376c00b76cad2be", "note": "Timestamp/frame reported by existing ROS bridge; no camera calibration or exposure-time synchronization claimed."}
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/holetown/.cache/aerial_demo/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+{"title": "DINOv2 visual terrain representation", "model": "dinov2_vits14", "frozen": true, "device": "cpu", "input_sha256": "c35cb453eacb902075df730930a239863b7e290b10aba316c376c00b76cad2be", "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9", "weights_path": "/home/holetown/.cache/aerial_demo/dinov2_vits14_pretrain.pth", "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8", "torch": "2.10.0+cu128", "numpy": "1.21.5", "image_size": [1280, 1280], "resized_size": [518, 518], "token_grid": [37, 37], "embedding_shape": [1369, 384], "seed": 42, "clusters": 6, "inference_and_load_seconds": 0.6627416069386527, "patch_note": "Contextual 14x14 ViT patch tokens; coordinates mapped to original image pixels.", "scientific_limit": "Visual groups are not traversability classes. Synthetic costs are not predictions."}

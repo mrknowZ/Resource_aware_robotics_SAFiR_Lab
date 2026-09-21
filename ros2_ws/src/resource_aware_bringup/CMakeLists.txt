@@ -19,7 +19,7 @@ ament_target_dependencies(
 )
 
 install(
-  DIRECTORY behavior_trees config launch rviz
+  DIRECTORY behavior_trees config launch rviz urdf
   DESTINATION share/${PROJECT_NAME}
   PATTERN "__pycache__" EXCLUDE
   PATTERN "*.pyc" EXCLUDE

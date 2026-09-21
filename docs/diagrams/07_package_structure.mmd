@@ -1,53 +1,20 @@
 flowchart TD
-    classDef current fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
-    classDef docs fill:#e8f1ff,stroke:#315d9c,color:#10284a
-    classDef scaffold fill:#f1f1f1,stroke:#777,color:#333,stroke-dasharray: 5 5
-    classDef external fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef verified fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef software fill:#dcecff,stroke:#315d9c,color:#10284a
+    classDef pending fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef future fill:#eeeeee,stroke:#777,color:#333,stroke-dasharray:5 5
 
-    ROOT["resource_aware_exploration/"]:::current
-    DOCS["docs/<br/>plans, protocol, status,<br/>decisions and experiment records"]:::docs
-    WS["ros2_ws/src/"]:::current
-    PKG["resource_aware_bringup<br/>only implemented ROS package"]:::current
-    LAUNCH["launch/<br/>simulation wrapper, Nav2,<br/>watchdog and RViz"]:::current
-    CONFIG["config/<br/>normal Nav2, first-motion Nav2,<br/>controller and watchdog"]:::current
-    BT["behavior_trees/<br/>two no-recovery BTs"]:::current
-    RVIZ["rviz/<br/>Phase 1 display config"]:::current
-    SCRIPTS["scripts/<br/>first-motion watchdog"]:::current
-    CPP["src/<br/>passive map freshness probe"]:::current
-    TESTS["test/<br/>watchdog lifecycle and cleanup"]:::current
-    BUILD["CMakeLists.txt and package.xml"]:::current
-
-    EXT["Installed dependencies<br/>Clearpath Gazebo, Nav2,<br/>SLAM Toolbox and ros_gz"]:::external
-    ROOTCONFIG["config/jackal and config/husky<br/>empty robot-config scaffolds"]:::scaffold
-    ROOTSCRIPTS["scripts/data, evaluation,<br/>visualization<br/>empty scaffolds"]:::scaffold
-    ML["ml/aerial_features, traversability,<br/>energy and legacy empty paths<br/>future scaffolds"]:::scaffold
-    SIM["simulation/clearpath and hercules<br/>empty scaffolds"]:::scaffold
-    DATA["datasets, rosbags, features,<br/>experiments and results<br/>empty repository scaffolds"]:::scaffold
-    FUTUREPKG["Planned ROS packages:<br/>resource_monitor, aerial_prior,<br/>traversability_mapper, energy_model,<br/>frontier_detector, resource_aware_planner,<br/>degraded_mode_manager"]:::scaffold
-
-    ROOT --> DOCS
-    ROOT --> WS --> PKG
-    PKG --> LAUNCH
-    PKG --> CONFIG
-    PKG --> BT
-    PKG --> RVIZ
-    PKG --> SCRIPTS
-    PKG --> CPP
-    PKG --> TESTS
-    PKG --> BUILD
-    LAUNCH -. loads .-> CONFIG
-    LAUNCH -. selects .-> BT
-    LAUNCH -. starts .-> SCRIPTS
-    LAUNCH -. opens .-> RVIZ
-    CONFIG -. parameterizes .-> SCRIPTS
-    TESTS -. validates .-> SCRIPTS
-    BUILD -. builds and installs .-> CPP
-    BUILD -. registers .-> TESTS
-    LAUNCH --> EXT
-    CONFIG --> EXT
-    ROOT --> ROOTCONFIG
-    ROOT --> ROOTSCRIPTS
-    ROOT --> ML
-    ROOT --> SIM
-    ROOT --> DATA
-    WS -. not created .-> FUTUREPKG
+    ROOT["Repository"]:::verified
+    ROOT --> DOCS["docs/<br/>Scope, milestones, evidence"]:::verified
+    ROOT --> ROS["ros2_ws/src/resource_aware_bringup/<br/>Existing ROS integration"]:::verified
+    ROOT --> ML["ml/"]:::verified
+    ML --> AUDIT["data_readiness/<br/>Offline bag audit"]:::software
+    ML --> PATCH["aerial_features/<br/>Calibrated planar patch pipeline"]:::software
+    ML --> LABEL["terrain_costs/<br/>Mz and Momega math"]:::software
+    ML --> BASE["traversability/<br/>Constant and ResNet18 baseline"]:::software
+    ML --> D2["dinov2/<br/>Planned feature adapter"]:::future
+    ML --> D3["dinov3/<br/>Planned feature adapter"]:::future
+    ROOT --> SIM["simulation/hercules/<br/>Partial simulator integration"]:::pending
+    ROOT --> EVIDENCE["experiments/ and results/<br/>Field validation and fixture evidence"]:::verified
+    ROOT --> RAW["rosbags/ and datasets/<br/>Raw provenance and future paired data"]:::pending
+    ROOT --> CONFIG["config/terrain_awareness/<br/>Versioned pipeline settings"]:::software

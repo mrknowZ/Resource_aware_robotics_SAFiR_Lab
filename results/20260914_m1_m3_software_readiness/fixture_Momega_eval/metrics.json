@@ -1,0 +1,50 @@
+{
+  "metric": "Momega",
+  "units": "rad/s",
+  "domain": "fixture",
+  "classification": "fixture_only",
+  "checkpoint_sha256": "0e61aafb5b187a1316aac6bee3bb2f76ab07923d2e6e8be91e61155905458c92",
+  "dataset_sha256": "0a999e1b5c7d0a0c889b46ea18dca81efea830a20cdf3a16fbed5797a7e0bab1",
+  "overall": {
+    "resnet18": {
+      "n": 6,
+      "rmse": 0.0160590573518192,
+      "mae": 0.014260287742213681
+    },
+    "constant": {
+      "n": 6,
+      "rmse": 0.01602709824620935,
+      "mae": 0.014268390815148376
+    }
+  },
+  "inference_including_io_ms_per_patch": 3.796313831117004,
+  "outside_training_label_range": 0,
+  "site_id": {
+    "fixture_test": {
+      "resnet18": {
+        "n": 6,
+        "rmse": 0.0160590573518192,
+        "mae": 0.014260287742213681
+      },
+      "constant": {
+        "n": 6,
+        "rmse": 0.01602709824620935,
+        "mae": 0.014268390815148376
+      }
+    }
+  },
+  "terrain": {
+    "analytic_pattern": {
+      "resnet18": {
+        "n": 6,
+        "rmse": 0.0160590573518192,
+        "mae": 0.014260287742213681
+      },
+      "constant": {
+        "n": 6,
+        "rmse": 0.01602709824620935,
+        "mae": 0.014268390815148376
+      }
+    }
+  }
+}

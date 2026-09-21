@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "status": "generated",
+  "domain": "fixture",
+  "config": {
+    "schema_version": 1,
+    "patch_size_m": 2.0,
+    "spacing_m": 1.0,
+    "image_pixels": 64,
+    "max_pose_gap_s": 0.21,
+    "max_image_gap_s": 0.11,
+    "min_speed_m_s": 0.5,
+    "max_speed_m_s": 1.5,
+    "max_yaw_rate_rad_s": 0.1,
+    "label_band_hz": [
+      1.0,
+      20.0
+    ],
+    "max_imu_jitter_fraction": 0.02,
+    "min_imu_samples": 32,
+    "max_speed_variation_fraction": 0.1,
+    "smoothing_sigma_points": 0.5,
+    "runs": [
+      {
+        "run_id": "train",
+        "site_id": "fixture_train",
+        "domain": "fixture",
+        "split": "train",
+        "platform": "analytic_test",
+        "terrain": "analytic_pattern",
+        "manifest": "train/run.json"
+      },
+      {
+        "run_id": "val",
+        "site_id": "fixture_val",
+        "domain": "fixture",
+        "split": "val",
+        "platform": "analytic_test",
+        "terrain": "analytic_pattern",
+        "manifest": "val/run.json"
+      },
+      {
+        "run_id": "test",
+        "site_id": "fixture_test",
+        "domain": "fixture",
+        "split": "test",
+        "platform": "analytic_test",
+        "terrain": "analytic_pattern",
+        "manifest": "test/run.json"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/config.json": "564c071d8e448a2978b80e5d0e4a8fcf80f64ae004d076d0ac89a6824e475740",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/run.json": "4351023714a0cb03cd22c7475e16edab51734788e5e7ad0a27b5e99d77f3e9a3",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/calibration.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/pose.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/clock.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/poses.csv": "dc8c8e27296db216b9c94f824b7f398aea77dd5ad65e09dcf2c344a4bb014803",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/imu.csv": "442892e4c14d90c22720898e0be5c0d17b1028b96addc59df3233d3eac628a3b",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/train/aerial.png": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/run.json": "4351023714a0cb03cd22c7475e16edab51734788e5e7ad0a27b5e99d77f3e9a3",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/calibration.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/pose.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/clock.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/poses.csv": "dc8c8e27296db216b9c94f824b7f398aea77dd5ad65e09dcf2c344a4bb014803",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/imu.csv": "442892e4c14d90c22720898e0be5c0d17b1028b96addc59df3233d3eac628a3b",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/val/aerial.png": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/run.json": "4351023714a0cb03cd22c7475e16edab51734788e5e7ad0a27b5e99d77f3e9a3",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/calibration.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/pose.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/clock.txt": "0c38ec3586666d73fba5aa1b008b9856740b7cc981e838251ba90c7669bcb61a",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/poses.csv": "dc8c8e27296db216b9c94f824b7f398aea77dd5ad65e09dcf2c344a4bb014803",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/imu.csv": "442892e4c14d90c22720898e0be5c0d17b1028b96addc59df3233d3eac628a3b",
+    "/home/holetown/resource_aware_exploration/results/20260914_m1_m3_software_readiness/fixture_input/test/aerial.png": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2"
+  },
+  "samples": [
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "2f65970c56bc17c75fc623c9",
+      "image": "patches/2f65970c56bc17c75fc623c9.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "a1aa0f16769aa28384a91874be8282f15fcb7ded03dee1d36ce7c8f2a25c4d68",
+      "t": 1.2000000000000002,
+      "image_time_mapped": 1.2000000000000002,
+      "xy_yaw": [
+        1.2000000000000002,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.6027681044840855,
+      "Momega": 0.11418954365627305,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "1d443561c57e40bc13ca1c10",
+      "image": "patches/1d443561c57e40bc13ca1c10.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "5f2c4184103fb86a31b0b130e303455f1b0548fd00436de611b79a0feba1833f",
+      "t": 2.2,
+      "image_time_mapped": 2.2,
+      "xy_yaw": [
+        2.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.7135493527584055,
+      "Momega": 0.12204994156980194,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "05ff8a639d7bfbf220b45a2f",
+      "image": "patches/05ff8a639d7bfbf220b45a2f.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "818875ad75e424c67e9ba4b1a16f4d82598e573383fb68a54a3b5fcb3a4349bf",
+      "t": 3.2,
+      "image_time_mapped": 3.2,
+      "xy_yaw": [
+        3.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.8534014495487632,
+      "Momega": 0.13200533573185283,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "ba723eb0a10a811883fa4b77",
+      "image": "patches/ba723eb0a10a811883fa4b77.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "4309e9743bfe14c3fa2bd9714c3badb2aca05d2662efe67c480759f3940ddc23",
+      "t": 4.2,
+      "image_time_mapped": 4.2,
+      "xy_yaw": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.9914600247312619,
+      "Momega": 0.14200001319325414,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "6ec09c4e12b1d7d507d7f6e8",
+      "image": "patches/6ec09c4e12b1d7d507d7f6e8.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "c0c7ed2b13b72a90f62ea002306c60a0d486e1c991474ad02337d4a3f71348e4",
+      "t": 5.2,
+      "image_time_mapped": 5.2,
+      "xy_yaw": [
+        5.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.1258230746588835,
+      "Momega": 0.15199472269834527,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_train",
+      "run_id": "train",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "a9795500366d8b97edc58e61",
+      "image": "patches/a9795500366d8b97edc58e61.png",
+      "source_image_sha256": "7f8185b74b409ab4104d64371da58fddce1e0f1cb968c1ddb2129e54b92892a5",
+      "patch_sha256": "bb28afc8d33c6ca38797fb5312a36dca71b2453d4e44619ec1d0b59605d2e179",
+      "t": 6.2,
+      "image_time_mapped": 6.2,
+      "xy_yaw": [
+        6.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.228556495616437,
+      "Momega": 0.15986042995721866,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "21e2cb60c1f1664b59b93a99",
+      "image": "patches/21e2cb60c1f1664b59b93a99.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "e38736d0717e7ad5afc9a30f70412d03a2e2ecaa74ea5ba61c330906d6f82987",
+      "t": 1.2000000000000002,
+      "image_time_mapped": 1.2000000000000002,
+      "xy_yaw": [
+        1.2000000000000002,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.6027681044840855,
+      "Momega": 0.11418954365627305,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "4574b3d0a5923eb8ca0e71ea",
+      "image": "patches/4574b3d0a5923eb8ca0e71ea.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "23939b4529d3f27fd389e23c1ba69cf8b4a434c84745ae7ea99caa6b017a1f94",
+      "t": 2.2,
+      "image_time_mapped": 2.2,
+      "xy_yaw": [
+        2.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.7135493527584055,
+      "Momega": 0.12204994156980194,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "ef5a8f105f90e02038e17b92",
+      "image": "patches/ef5a8f105f90e02038e17b92.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "4d3b88b9fac56cfcedc99ddfaf1a17a6f2169706339a881f06e01659ea45fe68",
+      "t": 3.2,
+      "image_time_mapped": 3.2,
+      "xy_yaw": [
+        3.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.8534014495487632,
+      "Momega": 0.13200533573185283,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "70237f1d59a9e1e981f3f3db",
+      "image": "patches/70237f1d59a9e1e981f3f3db.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "453fbd3fe7a1dc6f13fd7574de8f0a5fcfe85496cefc90caa58e511147537eae",
+      "t": 4.2,
+      "image_time_mapped": 4.2,
+      "xy_yaw": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.9914600247312619,
+      "Momega": 0.14200001319325414,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "790770d49196b8d9ce0ff004",
+      "image": "patches/790770d49196b8d9ce0ff004.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "1729543ce9dffecd179a2186fb32ca4531def8df9ed518b6fa700351d5c32f0a",
+      "t": 5.2,
+      "image_time_mapped": 5.2,
+      "xy_yaw": [
+        5.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.1258230746588835,
+      "Momega": 0.15199472269834527,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_val",
+      "run_id": "val",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "d6631b0a10df88b2c07ae1f5",
+      "image": "patches/d6631b0a10df88b2c07ae1f5.png",
+      "source_image_sha256": "f69f30cbb776a8e7d7025ef49ff185c4a17d5fe493f5da938ade1b6e2af304fc",
+      "patch_sha256": "261ddf6f62278972de4587fdb0ce907b0f5ec2fa49203f764693c4fae9dbaf23",
+      "t": 6.2,
+      "image_time_mapped": 6.2,
+      "xy_yaw": [
+        6.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.228556495616437,
+      "Momega": 0.15986042995721866,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "36f0ac5dc1b281bfbcff49cd",
+      "image": "patches/36f0ac5dc1b281bfbcff49cd.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "fe945620514ae54749d3797a6bfb5d9c20f1b2f7b2815fff9f1ce115ae1ede20",
+      "t": 1.2000000000000002,
+      "image_time_mapped": 1.2000000000000002,
+      "xy_yaw": [
+        1.2000000000000002,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.6027681044840855,
+      "Momega": 0.11418954365627305,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "f365a4fd0d07a9884efc5050",
+      "image": "patches/f365a4fd0d07a9884efc5050.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "55cc2d34035876618439e48aeb76f54640de524e86afac52112077ba78182782",
+      "t": 2.2,
+      "image_time_mapped": 2.2,
+      "xy_yaw": [
+        2.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.7135493527584055,
+      "Momega": 0.12204994156980194,
+      "sample_rate_hz": 99.99999999999991
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "d18bdd2e113cb14437957c67",
+      "image": "patches/d18bdd2e113cb14437957c67.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "942e47039968b49c47c70d44d7d6ad12b8bdee6152056f63e8a891356f4290b6",
+      "t": 3.2,
+      "image_time_mapped": 3.2,
+      "xy_yaw": [
+        3.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.8534014495487632,
+      "Momega": 0.13200533573185283,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "06da7fed0a8e3795522bad57",
+      "image": "patches/06da7fed0a8e3795522bad57.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "cc0fb21577b436a88a5fcac0682c3f79bdcc4f293af9ebc33b1892ddea01dfd7",
+      "t": 4.2,
+      "image_time_mapped": 4.2,
+      "xy_yaw": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 0.9914600247312619,
+      "Momega": 0.14200001319325414,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "1f322445c1eb079aa9f3089c",
+      "image": "patches/1f322445c1eb079aa9f3089c.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "68e2f2cb394f7fcb35855275fff59b77e9f2033e8ddc4e0d8d29b0c1199aa2a3",
+      "t": 5.2,
+      "image_time_mapped": 5.2,
+      "xy_yaw": [
+        5.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.1258230746588835,
+      "Momega": 0.15199472269834527,
+      "sample_rate_hz": 100.00000000000213
+    },
+    {
+      "domain": "fixture",
+      "site_id": "fixture_test",
+      "run_id": "test",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "patch_id": "336e24fc4d88ef50a5f6ed3e",
+      "image": "patches/336e24fc4d88ef50a5f6ed3e.png",
+      "source_image_sha256": "c3d8510af5115491b66863a7224c2ee4f1ae241321a0c3948f6b211dcfa5e3f2",
+      "patch_sha256": "daabd625b518793dca0db4bd6d9cebb647b70efc8a3bbc700654e37a221fd8cc",
+      "t": 6.2,
+      "image_time_mapped": 6.2,
+      "xy_yaw": [
+        6.2,
+        0.0,
+        0.0
+      ],
+      "patch_size_m": 2.0,
+      "alpha_s": 1.0,
+      "speed_m_s": 1.0,
+      "label_band_hz": [
+        1.0,
+        20.0
+      ],
+      "segment_id": 1,
+      "Mz": 1.228556495616437,
+      "Momega": 0.15986042995721866,
+      "sample_rate_hz": 100.00000000000213
+    }
+  ],
+  "rejected": [
+    {
+      "run_id": "train",
+      "t": 0.2,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "train",
+      "t": 7.2,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "val",
+      "t": 0.2,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "val",
+      "t": 7.2,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "test",
+      "t": 0.2,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "test",
+      "t": 7.2,
+      "reason": "incomplete pose travel window"
+    }
+  ],
+  "split_counts": {
+    "train": 6,
+    "val": 6,
+    "test": 6
+  },
+  "adaptations": [
+    "site holdout",
+    "nearest single aerial view",
+    "planar precomputed homography",
+    "mean Momega over travel window",
+    "two-low-band-cycle window minimum"
+  ],
+  "units": {
+    "Mz": "log1p acceleration band power",
+    "Momega": "rad/s"
+  }
+}

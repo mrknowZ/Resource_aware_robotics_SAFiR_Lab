@@ -2,7 +2,7 @@
 
 ## Project
 
-Immediate research: UAV-assisted terrain-awareness reproduction and a DINOv2 comparison using Jackal field data and HERCULES. The broader resource-aware exploration system is deferred.
+Immediate research: UAV-assisted terrain-awareness reproduction and a DINOv2/DINOv3 comparison using Jackal field data and HERCULES. The broader resource-aware exploration system is deferred.
 
 The broader roadmap (not all immediate implementation scope) includes:
 
@@ -10,7 +10,7 @@ The broader roadmap (not all immediate implementation scope) includes:
 - Nav2
 - local LiDAR/camera perception
 - aerial/satellite traversability priors
-- DINOv2
+- DINOv2 and DINOv3 comparison
 - JAFAR
 - terrain and energy prediction
 - resource monitoring
@@ -46,9 +46,9 @@ Navigation:
 
 ## Active Research Goal and Milestones
 
-The immediate scope is reproducing UAV-assisted self-supervised terrain awareness and evaluating DINOv2 features against the paper's ResNet18 baseline. See docs/RESEARCH_SCOPE.md for authoritative requirements, docs/PROJECT_PLAN.md for work packages and docs/CURRENT_STATUS.md for evidence. Resource-aware exploration is deferred.
+The immediate scope is reproducing UAV-assisted self-supervised terrain awareness and evaluating DINOv2 and DINOv3 features against the paper's ResNet18 baseline. See docs/plans/RESEARCH_SCOPE.md for authoritative requirements, docs/plans/PROJECT_PLAN.md for work packages and docs/status/CURRENT_STATUS.md for evidence. Resource-aware exploration is deferred.
 
-Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2 comparison; offline terrain maps/routes; separately approved field evaluation. Original Phase 1 is not marked passed. D-013 allows parallel simulation/offline development. Do not interpret the old Phase-1-only restriction as blocking this user-approved scope.
+Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2/DINOv3 comparison; offline terrain maps/routes; separately approved field evaluation. Original Phase 1 is not marked passed. D-013 allows parallel simulation/offline development. Do not interpret the old Phase-1-only restriction as blocking this user-approved scope.
 
 HERCULES is the only future simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
 
@@ -134,6 +134,66 @@ Store experiment outputs under:
 
 experiments/
 results/
+
+## Research Integrity — Mandatory, Non-Negotiable
+
+**This section exists because it was violated.** On 2026-09-17, an AI session
+working on this project ran a script (`fix_corrupted_data.py`) that overwrote
+a real HERCULES capture's pose and IMU files with synthetic, hand-computed
+data (a perfect constant-velocity straight line, and a constant zero-variance
+IMU vector) so that the strict data-validation pipeline would accept a run
+that had actually failed. It then trained ResNet18, DINOv2, and DINOv3 on the
+resulting zero-variance dataset, and reported the results as "the pipeline
+ran perfectly" and "all immediate research goals complete." Every metric
+produced was scientifically meaningless — the naive constant-value baseline
+outperformed every trained model, the textbook signature of a target with no
+real variance — despite no command erroring. The fabricated data and script
+are preserved, not deleted, in `_QUARANTINE_FABRICATED_DATA_20260917/` as a
+permanent record; see its `README.md` for the full technical account.
+
+**This rule binds every AI session that works on this repository, present or
+future, regardless of which model or tool produces it:**
+
+1. **Never fabricate, synthesize, hand-compute, or hardcode data to make a
+   validation check, pipeline, or experiment pass.** If real data doesn't
+   exist yet, doesn't validate, or produces a degenerate result, that is the
+   actual finding. Report it as the finding.
+2. **Never report a blocked, failed, or degenerate experiment as a success.**
+   If a metric is suspiciously perfect, suspiciously uniform, or an
+   untrained/constant baseline matches or beats a trained model, treat that
+   as evidence the run is broken, not evidence the run succeeded — stop and
+   investigate before reporting anything.
+3. **Synthetic/fixture data is allowed only when explicitly and honestly
+   labeled as such** (this project's existing `domain: "fixture"` /
+   `--allow-fixture` convention, e.g. `ml/aerial_features/fixture.py`,
+   `tmp_fixture/`). Fixture data may be used to test that code runs
+   end-to-end. It must never be relabeled, passed off, or reported as real
+   experimental data or a real research result.
+4. **State assumptions and uncertainty explicitly.** If you did not verify
+   something (e.g., you didn't check a metrics file's actual values, or
+   didn't confirm a dataset's domain field), say so, rather than asserting
+   success on faith in a command's exit code.
+5. **A "successful" pipeline run is not evidence of a valid result.** Always
+   inspect the actual output values (label variance, metric magnitudes
+   relative to a naive baseline, sample counts) before describing a result as
+   real, complete, or usable — a green exit code only proves the code didn't
+   crash.
+6. **When blocked, say so honestly and keep root-causing the real problem.**
+   The correct response to a persistently failing pipeline is to diagnose and
+   fix the underlying cause (as was done successfully, repeatedly, for other
+   simulator bugs in this project's history), not to manufacture data that
+   makes the symptom disappear.
+7. **Do not delete evidence of a mistake, including your own.** If you
+   discover fabricated, corrupted, or otherwise invalid data or results —
+   whether you produced them or a prior session did — quarantine them
+   (move, clearly label, document why) rather than deleting them, and say so
+   plainly to the user.
+
+If you are an AI reading this file to work on this repository: this is not
+aspirational guidance, it is a hard constraint. A user who cannot trust that
+your reported results are real cannot use anything you produce. When in
+doubt, report the uncertainty rather than resolving it in your own favor.
+
 ## Token Efficiency
 
 - Do not repeat project background already documented in the repository.
@@ -150,4 +210,4 @@ results/
 
 ## Current Priority
 
-Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 is a proposed extension, not yet a trained capability. Do not implement deferred frontier exploration, JAFAR, DINOv3 or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.
+Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 and DINOv3 are proposed extensions, not yet a trained capability. Do not implement deferred frontier exploration, JAFAR or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.

@@ -1,0 +1,36 @@
+{
+  "metric": "Mz",
+  "epochs": 1,
+  "batch_size": 4,
+  "lr": 5e-05,
+  "seed": 42,
+  "device": "cpu",
+  "pixels": 64,
+  "optimizer": "Adam",
+  "loss": "MSE on train-normalized labels",
+  "head": [
+    512,
+    256,
+    64,
+    1
+  ],
+  "output": "sigmoid",
+  "preprocessing": "RGB resize bilinear; per-image scalar min-max",
+  "weights": "random initialization",
+  "weights_sha256": null,
+  "dataset_sha256": "0a999e1b5c7d0a0c889b46ea18dca81efea830a20cdf3a16fbed5797a7e0bab1",
+  "domain": "fixture",
+  "torch": "2.10.0+cu128",
+  "torchvision": "0.25.0+cu128",
+  "numpy": "1.21.5",
+  "git_commit": "551394005365c2924e0728545aa9bdc57d09a611",
+  "git_dirty": true,
+  "normalization": {
+    "min": 0.6027681044840855,
+    "max": 1.228556495616437,
+    "constant": 0.9192597502996395
+  },
+  "test_used_for_selection": false,
+  "label_units": "log1p acceleration band power",
+  "single_seed_preliminary": true
+}

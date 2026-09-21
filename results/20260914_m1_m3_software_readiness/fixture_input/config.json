@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "patch_size_m": 2.0,
+  "spacing_m": 1.0,
+  "image_pixels": 64,
+  "max_pose_gap_s": 0.21,
+  "max_image_gap_s": 0.11,
+  "min_speed_m_s": 0.5,
+  "max_speed_m_s": 1.5,
+  "max_yaw_rate_rad_s": 0.1,
+  "label_band_hz": [
+    1.0,
+    20.0
+  ],
+  "max_imu_jitter_fraction": 0.02,
+  "min_imu_samples": 32,
+  "max_speed_variation_fraction": 0.1,
+  "smoothing_sigma_points": 0.5,
+  "runs": [
+    {
+      "run_id": "train",
+      "site_id": "fixture_train",
+      "domain": "fixture",
+      "split": "train",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "manifest": "train/run.json"
+    },
+    {
+      "run_id": "val",
+      "site_id": "fixture_val",
+      "domain": "fixture",
+      "split": "val",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "manifest": "val/run.json"
+    },
+    {
+      "run_id": "test",
+      "site_id": "fixture_test",
+      "domain": "fixture",
+      "split": "test",
+      "platform": "analytic_test",
+      "terrain": "analytic_pattern",
+      "manifest": "test/run.json"
+    }
+  ]
+}

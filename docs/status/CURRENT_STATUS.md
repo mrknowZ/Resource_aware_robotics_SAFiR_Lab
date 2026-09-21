@@ -1,0 +1,67 @@
+# Current status
+
+Updated: 2026-09-14. Scope: [UAV-assisted terrain awareness with a DINO extension](../plans/RESEARCH_SCOPE.md). Active work is M1 data readiness plus preparatory label code. Original Phase 1 remains unpassed; this is not a phase-completion announcement.
+
+## Evidence inventory
+
+| Area | Evidence and status |
+| --- | --- |
+| GitHub | Existing repository includes code, Graphify artifacts, generated assets and historical bags through LFS. Pre-alignment checkpoint: `835a57b`. |
+| Frozen Gazebo baseline | Historical stationary P1-A PASS; one 1 m Nav2 action succeeded but P1-B failed its stop-confirmation safety gate. No future Gazebo work per D-012. |
+| HERCULES | 2026-09-07 passive CPHusky RPC/ROS smoke test recorded `pass_with_limitations`. UAV/UGV bridge and capture configuration exist; complete stable synchronized terrain dataset not demonstrated. |
+| Cesium/vehicle physics | Rendering/load checks recorded; calibrated Drone1 placement improved, Husky instability remains unresolved. See historical status and Cesium plan. |
+| Labels | `ml/terrain_costs/labels.py` exists; previous record reports 23 passing synthetic tests. No field-label validation claimed. |
+| Dataset/models | No verified paired field aerial dataset or research model results here. M2 pipeline and M3 ResNet18/constant baseline software are now implemented and fixture-tested; DINO remains unimplemented. |
+| Field connection | User-supplied other-AI handover reports Humble/Fast DDS, laptop 192.168.131.100 → robot 192.168.131.1, domain 0, cpr-j100-0751 and namespace /j100_0751. This is reported evidence, not independently checked on this desktop. |
+| Field sensors/RViz | Handover reports IMU and odometry 50 Hz, scan 10 Hz; battery/GNSS/TF publishers active. RViz uses odom and real time; later handover reports visual confirmation, LiDAR queue drops persist, camera topics absent; GNSS has no valid fix. |
+| Field recording | Field commit `06c944c` fetched into a detached desktop checkout. All three supplied hashes, 20,680 messages and 87.023 s duration independently verified; no decode errors. TF/IMU/clock follow-up remains; no physical motion reported. |
+
+## Blockers and next actions
+
+1. Follow up desktop-verified field findings: conflicting IMU TF parents, stationary gyro offset and clock offsets; see the field validation report below. Recorded scans show no large header gaps under the stated check.
+2. Verify the actual IMU sampling band: a 50 Hz stream cannot support the paper's full 1–30 Hz label. Document a valid adaptation or obtain suitable sampling before labels.
+3. Establish aerial imagery and pose/calibration pairing; no camera or UAV source is yet verified for the field dataset.
+4. Resolve HERCULES vehicle physics and assess synthetic label validity before capture claims.
+5. Validate the implemented patch/ResNet18 tools on accepted research data, then compare with DINOv2 on the same held-out splits. Resource-aware exploration remains deferred.
+
+The complete earlier chronology is preserved in [archived status](CURRENT_STATUS.md). Earlier claims there that no HERCULES/ML work has started are superseded by later dated evidence. Source experiment files remain unchanged.
+
+## M1–M3 software preparation (2026-09-14)
+
+See [execution record](M1_M3_EXECUTION.md). Read-only inventory of three local historical simulation bags completed. Offline calibrated patch/label generation and separate ResNet18 training/evaluation are implemented with tests and fixture-only smoke outputs. These do not complete M1/M2/M3 research acceptance: field inputs, paired imagery/calibration and an accepted IMU band remain missing. No Git push, simulator launch, physical action or research training occurred.
+
+## Field artifacts independently validated on desktop
+
+[Validation report](../experiments/20260914_field_desktop_validation/report.md): branch `field/jackal-stationary-20260914` at `06c944c`, fetched without merging or changing main. Integrity/decode checks pass. `imu_0_link` appears under two parents; stationary pitch rate averages about -0.041 rad/s; some headers are ahead of storage timestamps. IMU is confirmed 50 Hz; all 870 GNSS fixes are invalid. These findings supersede the earlier “not locally verified” recording status, but not the missing paired dataset or M1–M3 acceptance blockers. No robot action or push occurred.
+
+## Latest user decisions
+
+M4 includes both DINOv2 and DINOv3 against ResNet18/constant baselines (D-015). Both feature adapters remain planned. GNSS is reportedly repaired; the robot is currently indoors. Defer outdoor fix/accuracy verification and leave GNSS configuration unchanged. The earlier bag's invalid fixes remain historical evidence. Next field data must include new human-approved outdoor moving segments paired with calibrated aerial imagery after sensor follow-up; the indoor bag remains useful for diagnostics.
+
+## Stepwise sensor diagnosis
+
+See [Jackal sensor fix plan](../plans/JACKAL_SENSOR_FIX_PLAN.md). Desktop cannot reach the robot on its current network; user confirms the field laptop is connected. Offline analysis found all 863 scan times within the recorded odometry-TF range, with storage-order bracketing wait at most 53.42 ms, and stable gyro offset across three recording segments. Live TF publisher/parameter, clock and device-model evidence is required before any fix is applied. Read-only field collector prepared and syntax checked; no remote changes made.
+
+## Presentation prototype — 2026-09-14
+
+[CPU aerial demo](../experiments/aerial_demo/README.md): **PARTIAL**. Frozen pretrained DINOv2 ViT-S/14, patch embeddings, PCA/K-means, clearly synthetic costs and illustrative image-grid A* pass software smoke checks. Six helper tests pass. Actual UAV capture is blocked: `/drone/camera/downward/image_raw` is advertised but supplied no frames; AirSim ports were not listening and Unreal logs show Play ended. Dimensions remain unknown; source assigns frame `Drone1`. No live UAV result or trained traversability model is claimed. Resume existing Play mode, then run `bash scripts/aerial_demo/run_demo.sh`. This demo made no simulation, Nav2 or GPU configuration changes and no Git push.
+
+## DINOv3 aerial representation prototype - 2026-09-15
+
+**PARTIAL / BLOCKED.** The active UAV nadir topic is `/drone/camera/downward/image_raw` (`sensor_msgs/msg/Image`, one publisher); the preserved input is 1280x1280 `rgb8`, frame `Drone1`, but visual/statistical inspection found a near-uniform blue/sky frame, not representative terrain. Official Transformers DINOv3 classes are installed (`transformers 5.17.0`, `torch 2.10.0+cu128`, CUDA available), but no checkpoint is cached and `facebook/dinov3-vits16-pretrain-lvd1689m` returned HTTP 401 Unauthorized from the Hugging Face resolver. No DINOv3 inference, PCA, clusters or terrain representation claim is made. A configurable frozen spatial-token extractor is ready at `scripts/dinov3_demo/extract_features.py`; simulation configuration was not modified. This is not traversability prediction. Audit: `experiments/dinov3_uav_demo/audit.json`.
+
+## HERCULES ROS rebuild — 2026-09-15
+
+[Local rebuild/startup evidence](../experiments/20260915_ros_rebuild/README.md): pending bringup changes built and installed; 76 existing package tests pass. ROS stack restarted using the HERCULES overlay. Bridge/RViz start, but AirSim ports are closed and the bridge waits for Unreal Play. Live sensor and UAV airborne claims from the handoff are not current verification. Source still includes UAV LiDAR and byte-depth requests; sensor narrowing is incomplete.
+
+## DINOv3 aerial demo — completed 2026-09-15
+
+**PASS.** The prior PARTIAL/BLOCKED entry above is superseded. Root causes for both blockers were found and fixed rather than worked around:
+
+- The HTTP 401 claim did not reproduce: `facebook/dinov3-vits16-pretrain-lvd1689m` loads successfully via `transformers.AutoModel.from_pretrained` in `.venv-terrain` using the desktop's already-accepted Hugging Face token; the 401 almost certainly came from a different environment lacking that cached token. `transformers` was installed and `Pillow` upgraded (9.0.1→12.3.0, pure-Python, required by `transformers`' image utilities) in `.venv-terrain` only; no CUDA/driver change.
+- The blank-sky capture was caused by two compounding simulation bugs, both root-caused and fixed: (1) Cesium streams tile detail/collision based on the editor's last-positioned viewport camera, not the AirSim vehicle spawn point — left aimed 361 m away from spawn, this caused unbounded freefall; fixed by `simulation/hercules/cesium/reposition_viewport_over_spawn.py`. (2) AirSim's `FastPhysicsEngine` (used by SimpleFlight/Drone1) latches a multirotor into a permanent frozen "grounded" state on any downward-velocity ground contact, checking only impact *direction*, never *magnitude* or whether a subsequent takeoff command was ever honored — confirmed via direct API calls producing zero position/velocity change under commanded thrust. Full engine fix needs an `AirLib` source patch and plugin rebuild (not done); the practical mitigation used here is commanding takeoff synchronously and immediately after Play, before the vehicle completes its own fall-and-land sequence — confirmed to work.
+- Separately, Husky1's LiDAR was found returning 8192/8192 exactly-zero-vector points despite the vehicle resting stably (a gap between simple physics collision, which worked, and the complex/per-triangle `ECC_Visibility` trace AirSim's `UnrealLidarSensor` requires). Fixed by setting the `CityMapCalibrated` Cesium tileset actor's collision profile to `BlockAll` via `simulation/hercules/cesium/check_and_fix_tileset_collision.py`; confirmed after the fix at 8176/8192 non-zero returns.
+
+Command used: `bash scripts/dinov3_demo/run_pipeline.sh experiments/dinov3_uav_demo/input/uav_rgb.png experiments/dinov3_uav_demo/results_live` (the script's own default `--device cuda`). Input: real ROS capture via `scripts/aerial_demo/capture_rgb.py` from `/drone/camera/downward/image_raw` while Drone1 was confirmed hovering stably at 10 m — a road/grass intersection with Husky1 visible in frame (`experiments/dinov3_uav_demo/input/metadata.json` has full provenance: topic, frame, timestamp, sha256). Output: 196 spatial patch tokens (14×14 grid, 384-dim, 4 register tokens correctly excluded via `model.config.num_register_tokens`) in `experiments/dinov3_uav_demo/results_live/`, including a PCA visualization showing spatially coherent, terrain-correlated feature regions (not random noise) and an optional K-means grouping. Device: CUDA (RTX PRO 6000 Blackwell).
+
+**Limitations, stated plainly:** DINOv3 features are a visual representation, not a traversability prediction — no Husky-derived labels have been associated with any patch yet. The AirSim ground-lock bug is mitigated by timing, not fixed at the source; a future session that lands and re-issues commands more than a few seconds later may need the same immediate-takeoff-after-Play workaround, or the actual `AirLib` patch identified but not applied tonight. UAV LiDAR removal and metric-depth conversion were applied to the ROS bridge source but not yet independently re-verified live after this session's restarts.

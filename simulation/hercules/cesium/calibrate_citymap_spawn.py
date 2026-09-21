@@ -30,7 +30,10 @@ SAVE_PATH = "/Game/CityMapCalibrated"
 HUSKY_XY_CM = (0.0, 0.0)      # settings.json Husky1 X,Y (metres -> already 0,0)
 DRONE_XY_CM = (300.0, 0.0)    # settings.json Drone1 X=3m,Y=0 -> 300,0 cm
 TRACE_START_Z_CM = 10_000_000.0
-BUDGET_SECONDS = 60.0
+BUDGET_SECONDS = 180.0
+LOAD_WAIT_SECONDS = 120.0   # max wait for real collision under the spawn point
+PLAUSIBLE_GROUND_CM = 100_000.0   # local ground must be within 1 km of origin
+STABLE_TOL_CM = 500.0             # two probes within 5 m = surface has settled
 
 
 def log(msg):
@@ -112,8 +115,34 @@ else:
         prog = get_progress(tileset)
 
         if state["phase"] == "loading":
-            if prog >= 99.0 or state["t"] > 20.0:
-                z = ground_trace_z(world, *HUSKY_XY_CM)
+            # get_load_progress() reports 100 when NOTHING is loading, so it fires
+            # at t=0.1s before a single tile has streamed and the trace then misses
+            # (observed 2026-09-19: "progress=100, t=0.1s, ground z = None"). The
+            # only trustworthy readiness signal is an actual ground hit, so probe
+            # for one and keep waiting until it lands or the budget runs out.
+            z_probe = ground_trace_z(world, *HUSKY_XY_CM)
+            # A hit alone is not enough. At progress=28% the trace hit geometry
+            # 12,968 m down (distant/coarse globe, not local terrain) and that
+            # produced OriginHeight=-12,768 m. Require the hit to be PLAUSIBLE
+            # (local ground is within ~1 km of the origin) and STABLE across two
+            # consecutive probes, so a coarse tile that is about to be replaced
+            # by a finer one cannot be mistaken for the surface.
+            plausible = z_probe is not None and abs(z_probe) < PLAUSIBLE_GROUND_CM
+            if plausible and state.get("last_probe") is not None \
+                    and abs(z_probe - state["last_probe"]) < STABLE_TOL_CM:
+                state["stable_hits"] = state.get("stable_hits", 0) + 1
+            else:
+                state["stable_hits"] = 0
+            state["last_probe"] = z_probe if plausible else None
+
+            if state.get("stable_hits", 0) < 2 and state["t"] < LOAD_WAIT_SECONDS:
+                if state["t"] % 5 < dt:
+                    log(f"waiting for stable local ground... t={state['t']:.1f}s "
+                        f"progress={prog:.0f} probe={z_probe} plausible={plausible}")
+                return
+
+            if True:
+                z = z_probe if plausible else None
                 log(f"initial load done (progress={prog:.0f}, t={state['t']:.1f}s); "
                     f"ground z under Husky1 spawn = {z}")
                 if z is None:

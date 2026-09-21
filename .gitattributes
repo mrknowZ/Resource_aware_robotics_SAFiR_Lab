@@ -1,2 +1,12 @@
 *.db3 filter=lfs diff=lfs merge=lfs -text
 *.mcap filter=lfs diff=lfs merge=lfs -text
+
+# Trained model checkpoints (tens of MB each)
+*.pt filter=lfs diff=lfs merge=lfs -text
+
+# Aerial frames of the three captures backing the WP5 dataset splits.
+# Only these three are versioned; the other ~51 capture directories are
+# gitignored (15+ GB) and are reproducible from scripts/autonomous_avoid_capture.py.
+experiments/20260920_202904_autonomous_avoid_capture/**/*.png filter=lfs diff=lfs merge=lfs -text
+experiments/20260920_205044_autonomous_avoid_capture/**/*.png filter=lfs diff=lfs merge=lfs -text
+experiments/20260920_210552_autonomous_avoid_capture/**/*.png filter=lfs diff=lfs merge=lfs -text

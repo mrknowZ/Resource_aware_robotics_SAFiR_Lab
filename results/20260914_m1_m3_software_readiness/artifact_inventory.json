@@ -1,0 +1,176 @@
+{
+  "scope": "bounded repository data/config/evidence roots",
+  "artifacts": [
+    {
+      "path": "rosbags/20260831T182123Z_j100_warehouse_p1b_r01/20260831T182123Z_j100_warehouse_p1b_r01_0.db3",
+      "bytes": 545804288,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "rosbags/20260831T182123Z_j100_warehouse_p1b_r01/metadata.yaml",
+      "bytes": 18435,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "rosbags/20260902T185229Z_j100_warehouse_p1b_r02/20260902T185229Z_j100_warehouse_p1b_r02_0.db3",
+      "bytes": 911433728,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "rosbags/20260902T185229Z_j100_warehouse_p1b_r02_recorder_option_preflight/20260902T185229Z_j100_warehouse_p1b_r02_0.db3",
+      "bytes": 24862720,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "rosbags/20260902T185229Z_j100_warehouse_p1b_r02_recorder_option_preflight/metadata.yaml",
+      "bytes": 18280,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/jackal_j100/config/j100_stationary.json",
+      "bytes": 1814,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/jackal_j100/generated/unreal_import_report.json",
+      "bytes": 1666,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/jackal_j100/generated/unreal_validation_map_report.json",
+      "bytes": 466,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/jackal_j100/generated/unreal_validation_report.json",
+      "bytes": 1714,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/uav_husky/config/pilot_leader_follower.json",
+      "bytes": 3211,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/uav_husky/config/rough_terrain_visual_demo.json",
+      "bytes": 171,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "simulation/hercules/uav_husky/config/uav_husky_stationary.json",
+      "bytes": 702,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260831T182123Z_j100_warehouse_p1b_r01/manifest.yaml",
+      "bytes": 3642,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260831T182123Z_j100_warehouse_p1b_r01/one_goal_result.json",
+      "bytes": 1492,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260831T182123Z_j100_warehouse_p1b_r01/one_goal_result_goal01.json",
+      "bytes": 4811,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260831T182123Z_j100_warehouse_p1b_r01/selected_goal.json",
+      "bytes": 3348,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/configuration/repository/config/j100_first_motion_control.yaml",
+      "bytes": 2154,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/configuration/repository/config/j100_first_motion_watchdog.yaml",
+      "bytes": 3259,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/configuration/repository/config/j100_nav2_first_motion.yaml",
+      "bytes": 9074,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/configuration/system_clearpath/robot.yaml",
+      "bytes": 777,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/gazebo_preflight.png",
+      "bytes": 666666,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/gazebo_stationary_confirmation.png",
+      "bytes": 1880318,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/gazebo_visible_robot.png",
+      "bytes": 1820008,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/params_behavior_server.yaml",
+      "bytes": 569,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/params_controller_server.yaml",
+      "bytes": 3291,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/params_platform_velocity_controller.yaml",
+      "bytes": 15286,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/params_velocity_smoother.yaml",
+      "bytes": 697,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/rviz_live_preapproval.png",
+      "bytes": 434216,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/rviz_preflight.png",
+      "bytes": 379735,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/evidence/stationary_preflight.json",
+      "bytes": 2375,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/manifest.yaml",
+      "bytes": 4225,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/selected_goal.json",
+      "bytes": 3893,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260902T185229Z_j100_warehouse_p1b_r02/selected_goal_attempt01_failed.json",
+      "bytes": 350,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    },
+    {
+      "path": "experiments/20260907T033732Z_hercules_entry_smoke_r01/manifest.yaml",
+      "bytes": 2030,
+      "classification": "historical_or_configuration_not_verified_paired_data"
+    }
+  ],
+  "usable_research_training_runs": []
+}

@@ -79,7 +79,27 @@ def ground_trace_z(world):
 
 
 log("=== build coexistence map: START ===")
-unreal.EditorLoadingAndSavingUtils.load_map("/Engine/Maps/Entry")
+# Loading /Engine/Maps/Entry then Save-As to a new package fails ("Graph is
+# linked to object Model /Engine/Maps/Entry.Model2 (Unknown property) in
+# external map" -- confirmed 2026-09-17, save silently produced no file on
+# disk despite the old code logging success unconditionally). Entry.umap
+# carries a BSP Model object that can't be re-parented into a new package.
+# Creating a brand-new empty level asset directly at SAVE_PATH avoids that
+# linkage entirely -- nothing is ever loaded from Entry.umap.
+# delete_asset() on an existing SAVE_PATH crashes with a "Failed to unload
+# all packages during ForceDeleteObjects" engine ensure (confirmed
+# 2026-09-17) -- the engine's own error message says to delete the .umap
+# from the filesystem instead of via the API, so if a stale build exists at
+# SAVE_PATH, remove it on disk (not from this script) before re-running.
+if unreal.EditorAssetLibrary.does_asset_exist(SAVE_PATH):
+    log(f"{SAVE_PATH} already exists -- delete its .umap from disk and re-run, aborting")
+    unreal.SystemLibrary.quit_editor()
+    raise SystemExit(1)
+
+if not unreal.EditorLevelLibrary.new_level(SAVE_PATH):
+    log(f"new_level FAILED for {SAVE_PATH} -- aborting")
+    unreal.SystemLibrary.quit_editor()
+    raise SystemExit(1)
 world = unreal.EditorLevelLibrary.get_editor_world()
 
 georef = spawn(unreal.CesiumGeoreference, label="CesiumGeoreference")
@@ -108,8 +128,14 @@ def finish():
     z = ground_trace_z(world)
     log(f"final ground trace z = {z}")
     try:
-        unreal.EditorLoadingAndSavingUtils.save_map(world, SAVE_PATH)
-        log(f"level_saved: {SAVE_PATH}")
+        # save_map returns a bool -- the old code ignored it and logged
+        # "level_saved" even when this returned False and wrote nothing to
+        # disk (confirmed 2026-09-17: no file existed after a "successful" run).
+        ok = unreal.EditorLoadingAndSavingUtils.save_map(world, SAVE_PATH)
+        if ok:
+            log(f"level_saved: {SAVE_PATH}")
+        else:
+            log(f"level_save_returned_false: {SAVE_PATH} -- check disk, do not trust this log line alone")
     except Exception as e:  # noqa: BLE001
         log(f"level_save_failed: {e}")
     log("=== build coexistence map: END ===")
@@ -133,7 +159,13 @@ def _on_tick_body(dt):
     prog = get_progress(tileset)
 
     if state["phase"] == "loading":
-        if prog >= 99.0 or state["t"] > 20.0:
+        # get_progress() can read back 100 before the tileset has actually
+        # started its first network request (confirmed 2026-09-17: progress=100
+        # at t=0.0s, ground trace under the origin found nothing at all --
+        # the tileset was never really loaded, just freshly spawned). Require
+        # a minimum real wait so a genuine load has time to begin, not just a
+        # default/no-op progress reading.
+        if (prog >= 99.0 and state["t"] > 5.0) or state["t"] > 20.0:
             z = ground_trace_z(world)
             log(f"initial load done (progress={prog:.0f}, t={state['t']:.1f}s); ground trace z={z}")
             if z is None:

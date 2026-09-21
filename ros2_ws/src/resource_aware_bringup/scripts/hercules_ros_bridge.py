@@ -20,7 +20,7 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist, TransformStamped
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import Image, PointCloud2
+from sensor_msgs.msg import Image, PointCloud2, NavSatFix
 from sensor_msgs_py import point_cloud2
 from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger, SetBool
@@ -46,7 +46,7 @@ class HerculesROSBridge(Node):
 
         self.declare_parameter('husky_port', 41452)
         self.declare_parameter('drone_port', 41451)
-        self.declare_parameter('follow_altitude', 8.0)
+        self.declare_parameter('follow_altitude', 10.0)
         self.declare_parameter('auto_follow', False)
         # When False, the bridge does NOT take API control of the Husky and does
         # NOT send it CarControls. The Husky is then driven with W/A/S/D directly
@@ -76,8 +76,13 @@ class HerculesROSBridge(Node):
         self.pub_octomap_in = self.create_publisher(PointCloud2, '/hercules/lidar/octomap_in', 10)
 
         self.pub_husky_cam = self.create_publisher(Image, '/husky/camera/front/image_raw', 10)
-        self.pub_drone_cam_fwd = self.create_publisher(Image, '/drone/camera/front/image_raw', 10)
         self.pub_drone_cam_down = self.create_publisher(Image, '/drone/camera/downward/image_raw', 10)
+        self.pub_husky_gps = self.create_publisher(NavSatFix, '/husky/gps/fix', 10)
+        self.pub_drone_gps = self.create_publisher(NavSatFix, '/drone/gps/fix', 10)
+        self.visual_mode_publishers = {
+            'husky_depth': self.create_publisher(Image, '/husky/camera/front/depth', 10),
+            'drone_depth': self.create_publisher(Image, '/drone/camera/downward/depth', 10),
+        }
         self.pub_drone_status = self.create_publisher(String, '/drone/status', 10)
 
         # TF Broadcaster
@@ -97,6 +102,8 @@ class HerculesROSBridge(Node):
         self.drone_client = None
         self.connected = False
         self.is_airborne = False
+        self.takeoff_commanded = False
+        self.ground_z = None
 
         self.target_linear = 0.0
         self.target_angular = 0.0
@@ -170,6 +177,7 @@ class HerculesROSBridge(Node):
             self.get_logger().info("Executing Drone Takeoff...")
             self.drone_client.enableApiControl(True, vehicle_name="Drone1")
             self.drone_client.armDisarm(True, vehicle_name="Drone1")
+            self.takeoff_commanded = True
             self.drone_client.takeoffAsync(vehicle_name="Drone1").join()
             self.drone_client.moveToZAsync(self.target_alt, 2.0, vehicle_name="Drone1").join()
             self.drone_client.hoverAsync(vehicle_name="Drone1").join()
@@ -193,6 +201,7 @@ class HerculesROSBridge(Node):
             self.drone_client.armDisarm(False, vehicle_name="Drone1")
             self.drone_client.enableApiControl(False, vehicle_name="Drone1")
             self.is_airborne = False
+            self.takeoff_commanded = False
             resp.success = True
             resp.message = "Drone1 landed safely."
         except Exception as e:
@@ -202,8 +211,23 @@ class HerculesROSBridge(Node):
 
     def follow_cb(self, req, resp):
         self.auto_follow = req.data
+        if self.auto_follow and self.connected and self.drone_client and not self.is_airborne:
+            try:
+                self.get_logger().info("Follow enabled: taking off Drone1 to 10.0 m above Husky1.")
+                self.drone_client.enableApiControl(True, vehicle_name="Drone1")
+                self.drone_client.armDisarm(True, vehicle_name="Drone1")
+                self.takeoff_commanded = True
+                self.drone_client.takeoffAsync(vehicle_name="Drone1").join()
+                self.drone_client.moveToZAsync(self.target_alt, 2.0, vehicle_name="Drone1").join()
+                self.drone_client.hoverAsync(vehicle_name="Drone1").join()
+                self.is_airborne = True
+            except Exception as exc:
+                self.auto_follow = False
+                resp.success = False
+                resp.message = f"Follow takeoff failed: {exc}"
+                return resp
         resp.success = True
-        resp.message = f"Auto-follow set to {self.auto_follow}"
+        resp.message = f"Auto-follow set to {self.auto_follow} at {-self.target_alt:.1f} m"
         return resp
 
     def telemetry_loop(self):
@@ -218,10 +242,19 @@ class HerculesROSBridge(Node):
             pos = h_pose.position
             ori = h_pose.orientation
 
-            # Convert NED to ROS (NWU): x -> x, y -> -y, z -> -z
+            if self.ground_z is None:
+                # If vehicle is falling (>0.2 m/s downward), wait for touchdown before latching ground_z
+                # Otherwise latch ground elevation (Husky base_link sits ~0.144m above ground plane).
+                car_state = self.husky_client.getCarState("Husky1")
+                if abs(car_state.speed) < 0.2 and abs(pos.z_val) < 100.0:
+                    self.ground_z = float(pos.z_val) + 0.144
+
+            effective_ground = self.ground_z if self.ground_z is not None else float(pos.z_val)
+
+            # Convert NED to ROS (NWU): x -> x, y -> -y, z -> -(z_ned - ground_z)
             ros_x = float(pos.x_val)
             ros_y = float(-pos.y_val)
-            ros_z = float(-pos.z_val)
+            ros_z = float(-(pos.z_val - effective_ground))
             ros_qx = float(ori.x_val)
             ros_qy = float(-ori.y_val)
             ros_qz = float(-ori.z_val)
@@ -242,6 +275,20 @@ class HerculesROSBridge(Node):
             odom_msg.pose.pose.orientation.z = ros_qz
             odom_msg.pose.pose.orientation.w = ros_qw
             self.pub_husky_odom.publish(odom_msg)
+
+            try:
+                h_gps = self.husky_client.getGpsData(vehicle_name="Husky1")
+                fix = NavSatFix()
+                fix.header.stamp = now
+                fix.header.frame_id = "Husky1"
+                fix.status.status = 0 if h_gps.is_valid else -1
+                fix.status.service = 1
+                fix.latitude = float(h_gps.gnss.geo_point.latitude)
+                fix.longitude = float(h_gps.gnss.geo_point.longitude)
+                fix.altitude = float(h_gps.gnss.geo_point.altitude)
+                self.pub_husky_gps.publish(fix)
+            except Exception:
+                pass
 
             # Broadcast Husky TF
             tf_h = TransformStamped()
@@ -288,12 +335,17 @@ class HerculesROSBridge(Node):
             d_pos = d_state.kinematics_estimated.position
             d_ori = d_state.kinematics_estimated.orientation
             # In AirSim: Landed=0, Flying=1
-            if d_state.landed_state == 1:
+            # Only trust landed_state==Flying once a takeoff has actually been
+            # commanded -- otherwise a drone that is merely freefalling after
+            # spawn can be misread as "successfully flying" and trigger
+            # uncommanded auto_follow movement mid-fall.
+            if d_state.landed_state == 1 and self.takeoff_commanded:
                 self.is_airborne = True
 
             d_ros_x = float(d_pos.x_val)
             d_ros_y = float(-d_pos.y_val)
-            d_ros_z = float(-d_pos.z_val)
+            ground_ref = self.ground_z if self.ground_z is not None else float(d_pos.z_val)
+            d_ros_z = float(-(d_pos.z_val - ground_ref))
             d_ros_qx = float(d_ori.x_val)
             d_ros_qy = float(-d_ori.y_val)
             d_ros_qz = float(-d_ori.z_val)
@@ -314,6 +366,20 @@ class HerculesROSBridge(Node):
             d_odom.pose.pose.orientation.z = d_ros_qz
             d_odom.pose.pose.orientation.w = d_ros_qw
             self.pub_drone_odom.publish(d_odom)
+
+            try:
+                d_gps = self.drone_client.getGpsData(vehicle_name="Drone1")
+                fix = NavSatFix()
+                fix.header.stamp = now
+                fix.header.frame_id = "Drone1"
+                fix.status.status = 0 if d_gps.is_valid else -1
+                fix.status.service = 1
+                fix.latitude = float(d_gps.gnss.geo_point.latitude)
+                fix.longitude = float(d_gps.gnss.geo_point.longitude)
+                fix.altitude = float(d_gps.gnss.geo_point.altitude)
+                self.pub_drone_gps.publish(fix)
+            except Exception:
+                pass
 
             tf_d = TransformStamped()
             tf_d.header.stamp = now
@@ -354,10 +420,10 @@ class HerculesROSBridge(Node):
                             dx = hp.x_val - d_pos.x_val
                             dy = hp.y_val - d_pos.y_val
                             dist = math.sqrt(dx**2 + dy**2)
-                            if dist > 1.5:
+                            if dist > 0.5:
                                 self.drone_client.moveToPositionAsync(
                                     hp.x_val, hp.y_val, self.target_alt,
-                                    2.5, vehicle_name="Drone1"
+                                    3.0, vehicle_name="Drone1"
                                 )
                                 self.last_auto_follow_time = now_time
                         except Exception:
@@ -371,66 +437,69 @@ class HerculesROSBridge(Node):
 
         now = self.get_clock().now().to_msg()
 
+        visual_modes = [
+            ('Scene', airsim.ImageType.Scene),
+            ('DepthPerspective', airsim.ImageType.DepthPerspective),
+        ]
+
+        def publish_visual(response, publisher, frame_id):
+            if response.width <= 0 or response.height <= 0:
+                return
+            message = Image()
+            message.header.stamp = now
+            message.header.frame_id = frame_id
+            message.height = response.height
+            message.width = response.width
+            if response.image_data_float:
+                values = np.asarray(response.image_data_float, dtype=np.float32)
+                if values.size != response.width * response.height:
+                    return
+                message.encoding = '32FC1'
+                message.step = response.width * 4
+                message.data = values.tobytes()
+            else:
+                data = bytes(response.image_data_uint8)
+                channels = 3 if len(data) == response.width * response.height * 3 else 1
+                message.encoding = 'rgb8' if channels == 3 else 'mono8'
+                message.step = response.width * channels
+                message.data = data
+            publisher.publish(message)
+
         # 1. Husky front camera
         try:
             h_imgs = self.husky_client.simGetImages([
-                airsim.ImageRequest("front_center", airsim.ImageType.Scene, False, False)
+                airsim.ImageRequest("front_center", image_type,
+                                     image_type == airsim.ImageType.DepthPerspective, False)
+                for _, image_type in visual_modes
             ], vehicle_name="Husky1")
-            if h_imgs and h_imgs[0].width > 0:
-                resp = h_imgs[0]
-                img_msg = Image()
-                img_msg.header.stamp = now
-                img_msg.header.frame_id = "Husky1"
-                img_msg.height = resp.height
-                img_msg.width = resp.width
-                img_msg.encoding = "rgb8"
-                img_msg.step = resp.width * 3
-                img_msg.data = bytes(resp.image_data_uint8)
-                self.pub_husky_cam.publish(img_msg)
+            for (mode, _), response in zip(visual_modes, h_imgs):
+                if mode == 'Scene':
+                    publish_visual(response, self.pub_husky_cam, 'Husky1')
+                else:
+                    publisher = self.visual_mode_publishers[f"husky_{mode.lower().replace('depthperspective', 'depth').replace('surfacenormals', 'normals').replace('disparitynormalized', 'disparity')}"]
+                    publish_visual(response, publisher, 'Husky1')
         except Exception:
             pass
 
-        # 2. Drone front camera
-        try:
-            d_imgs = self.drone_client.simGetImages([
-                airsim.ImageRequest("0", airsim.ImageType.Scene, False, False)
-            ], vehicle_name="Drone1")
-            if d_imgs and d_imgs[0].width > 0:
-                resp0 = d_imgs[0]
-                img0 = Image()
-                img0.header.stamp = now
-                img0.header.frame_id = "Drone1"
-                img0.height = resp0.height
-                img0.width = resp0.width
-                img0.encoding = "rgb8"
-                img0.step = resp0.width * 3
-                img0.data = bytes(resp0.image_data_uint8)
-                self.pub_drone_cam_fwd.publish(img0)
-        except Exception:
-            pass
-
-        # 3. Drone downward (nadir) camera -- AirSim camera "3" is bottom_center
+        # 2. Drone downward (nadir) camera -- AirSim camera "3" is bottom_center
         try:
             d_imgs_aux = self.drone_client.simGetImages([
-                airsim.ImageRequest("3", airsim.ImageType.Scene, False, False)
+                airsim.ImageRequest("3", image_type,
+                                     image_type == airsim.ImageType.DepthPerspective, False)
+                for _, image_type in visual_modes
             ], vehicle_name="Drone1")
-            if d_imgs_aux and d_imgs_aux[0].width > 0:
-                resp1 = d_imgs_aux[0]
-                img1 = Image()
-                img1.header.stamp = now
-                img1.header.frame_id = "Drone1"
-                img1.height = resp1.height
-                img1.width = resp1.width
-                img1.encoding = "rgb8"
-                img1.step = resp1.width * 3
-                img1.data = bytes(resp1.image_data_uint8)
-                self.pub_drone_cam_down.publish(img1)
+            for (mode, _), response in zip(visual_modes, d_imgs_aux):
+                if mode == 'Scene':
+                    publish_visual(response, self.pub_drone_cam_down, 'Drone1')
+                else:
+                    publisher = self.visual_mode_publishers[f"drone_{mode.lower().replace('depthperspective', 'depth').replace('surfacenormals', 'normals').replace('disparitynormalized', 'disparity')}"]
+                    publish_visual(response, publisher, 'Drone1')
         except Exception:
             pass
 
         merged_clouds = []
 
-        # 4. Husky LiDAR data (Fixed coordinate frame: Z down -> Z up)
+        # 3. Husky LiDAR data (Fixed coordinate frame: Z down -> Z up)
         try:
             lidar_data = self.husky_client.getLidarData(lidar_name="lidar", vehicle_name="Husky1")
             if len(lidar_data.point_cloud) >= 3:
@@ -459,32 +528,13 @@ class HerculesROSBridge(Node):
         except Exception:
             pass
 
-        # 5. Drone LiDAR data (Fixed coordinate frame: Z down -> Z up)
-        try:
-            d_lidar = self.drone_client.getLidarData(lidar_name="lidar", vehicle_name="Drone1")
-            if len(d_lidar.point_cloud) >= 3:
-                d_raw = np.array(d_lidar.point_cloud, dtype=np.float32).reshape(-1, 3)
-                d_mask = (d_raw[:, 0] != 0.0) | (d_raw[:, 1] != 0.0) | (d_raw[:, 2] != 0.0)
-                d_valid = d_raw[d_mask]
-                if len(d_valid) > 0:
-                    d_ros_pts = np.empty_like(d_valid)
-                    d_ros_pts[:, 0] = d_valid[:, 0]
-                    d_ros_pts[:, 1] = -d_valid[:, 1]
-                    d_ros_pts[:, 2] = -d_valid[:, 2]
-
-                    d_hdr = Header()
-                    d_hdr.stamp = now
-                    d_hdr.frame_id = "Drone1"
-                    d_cloud = point_cloud2.create_cloud_xyz32(d_hdr, d_ros_pts)
-                    self.pub_drone_lidar.publish(d_cloud)
-                    self.pub_octomap_in.publish(d_cloud)
-
-                    # Transform to map frame for merged OctoMap
-                    R_d = quat_to_rot_matrix(self.drone_rot)
-                    map_pts_d = d_ros_pts @ R_d.T + np.array(self.drone_pos, dtype=np.float32)
-                    merged_clouds.append(map_pts_d)
-        except Exception:
-            pass
+        # 5. (removed) Drone/UAV LiDAR is not part of the current sensor contract --
+        # HUSKY: RGB + depth + LiDAR + GPS, UAV: nadir RGB + nadir depth + GPS only.
+        # Publishing (self.pub_drone_lidar) and the AirSim-side sensor are left in
+        # place elsewhere; only this ROS publish path was removed here since it can
+        # take effect without a simulator restart. See simulation/hercules/uav_husky/
+        # config/pilot_leader_follower.json's Drone1.Sensors.lidar for the deeper,
+        # sim-restart-required removal.
 
         # 6. Publish merged PointCloud to feed OctoMap
         if merged_clouds:

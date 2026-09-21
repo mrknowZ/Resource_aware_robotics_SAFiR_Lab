@@ -1,0 +1,42 @@
+{
+  "status": "PASS: SOFTWARE SMOKE ONLY; LIVE UAV CAPTURE PENDING",
+  "fixture": "synthetic geometric RGB, not UAV evidence",
+  "fixture_path": "/tmp/aerial_demo_software_smoke/fixture.png",
+  "output_directory": "/tmp/aerial_demo_software_smoke/verified",
+  "helper_tests_passed": 6,
+  "image_outputs_verified": true,
+  "finite_embeddings": true,
+  "run": {
+    "title": "DINOv2 visual terrain representation",
+    "model": "dinov2_vits14",
+    "frozen": true,
+    "device": "cpu",
+    "input_sha256": "43f8aef32007c7a7f667f79a03312da97f7184316a936bcc031299fb126708c3",
+    "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "weights_path": "/home/holetown/.cache/aerial_demo/dinov2_vits14_pretrain.pth",
+    "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "torch": "2.10.0+cu128",
+    "numpy": "1.21.5",
+    "image_size": [
+      336,
+      224
+    ],
+    "resized_size": [
+      518,
+      350
+    ],
+    "token_grid": [
+      25,
+      37
+    ],
+    "embedding_shape": [
+      925,
+      384
+    ],
+    "seed": 42,
+    "clusters": 6,
+    "inference_and_load_seconds": 0.41478539002127945,
+    "patch_note": "Contextual 14x14 ViT patch tokens; coordinates mapped to original image pixels.",
+    "scientific_limit": "Visual groups are not traversability classes. Synthetic costs are not predictions."
+  }
+}

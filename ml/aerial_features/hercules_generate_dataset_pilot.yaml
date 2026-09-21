@@ -1,0 +1,114 @@
+# Preparation only -- NOT run, NOT validated against a live sim. This is a copy of
+# ~/hercules_ws/HERCULES/dataset_pipeline/configs/smalltown.yaml's structure, retargeted at
+# this project's Husky1/Drone1 pilot (simulation/hercules/uav_husky/config/
+# pilot_leader_follower.json) on the rough-terrain map /Game/Maps/HerculesHillyTerrainDemoV2
+# (chosen per docs/HERCULES_PILOT_PLAN.md and docs/AI_HANDOFF_STAGE_REPORT.md precisely
+# because it has pre-baked static-collision hills/bumps/a depression that produce nontrivial
+# Mz/Momega vibration, unlike a flat demo level).
+#
+# Usage once a human has completed the prerequisites below:
+#   cd ~/hercules_ws/HERCULES/dataset_pipeline
+#   python3 generate_dataset.py <path-to-this-file> --dry-run   # inspect the commands first
+#   python3 generate_dataset.py <path-to-this-file>
+# then convert the output with:
+#   python -m ml.aerial_features.hercules_import <output_root>/<sequence> <converted_dir> \
+#       --run-id <run_id> --site-id <site_id> --split train --domain real
+#
+# ---------------------------------------------------------------------------
+# PREREQUISITES THIS FILE DOES NOT SATISFY (do these by hand before running):
+# ---------------------------------------------------------------------------
+# 1. Open the Blocks UE project (~/hercules_ws/HERCULES/Unreal/Environments/Blocks),
+#    load /Game/Maps/HerculesHillyTerrainDemoV2, and press Play (AirSim active).
+# 2. Copy simulation/hercules/uav_husky/config/pilot_leader_follower.json to wherever
+#    `airsim_settings` below points (AirSim reads settings.json at editor startup, so this
+#    must happen BEFORE step 1's Play, not after).
+# 3. Record Husky1_trajectory.txt and Drone1_trajectory.txt into `trajectory_dir` below using
+#    the teleop recorders in ~/hercules_ws/HERCULES/PythonClient/hero/ -- none exist yet for
+#    this pilot. Keep the drone's planned path directly above (or gently leading/following,
+#    per the "leader_follower" pilot name) the Husky's path so nadir frames stay centered on
+#    it, and keep the drone's planned altitude comfortably above the tallest terrain feature
+#    it will fly over (the hilly map means a single constant altitude is not automatically
+#    safe everywhere).
+# 4. KNOWN INTEGRATION GAP, NOT RESOLVED HERE: hercules_multi_vehicle_data_collector.py takes
+#    ONE `--camera` name (used for the discarded-Scene/depth/seg capture) and ONE
+#    `--stereo-cameras` list, applied IDENTICALLY to every vehicle in `drones`+`ugvs`. This
+#    pilot's Husky1 only has a camera named "front_center"; Drone1's nadir camera is named
+#    "3" (see pilot_leader_follower.json). The `camera`/`stereo_cameras` values below assume
+#    AirSim's default numeric camera-index aliases (e.g. "3") also resolve on the Husky rig
+#    even though pilot_leader_follower.json never names them there -- THIS HAS NOT BEEN
+#    VERIFIED IN A RUNNING SIM. get_nonempty_images() retries forever on a camera that
+#    doesn't exist for a vehicle, so a wrong name here hangs the collector rather than
+#    erroring. Before a real recording, in a running Play session, manually call
+#    simGetImages for both ("Husky1", camera below) and ("Drone1", "3") and confirm both
+#    return nonempty images; if Husky1's lookup fails, either add a same-named dummy camera
+#    to Husky1 in pilot_leader_follower.json, or record Husky1 and Drone1 in two separate
+#    generate_dataset.py invocations (--drones/--ugvs are independently optional) and treat
+#    them as one dataset by directory convention afterwards.
+# 5. This pilot's LiDAR sensor key is "lidar" (not smalltown's "LidarSensor1") -- see
+#    pilot_leader_follower.json's Sensors block -- already reflected in `lidar` below.
+# 6. Pick `collection.duration` to comfortably exceed the recorded trajectories' playback
+#    time (sim time runs slower than wall time under simPause/simContinueForTime stepping;
+#    see the dataset_pipeline README's troubleshooting section).
+#
+# Nothing above was executed by the software-preparation task that produced this file: no
+# simulator, controller, or robot was launched.
+
+environment: hercules_hilly_terrain_v2
+sequence: hercules_hilly_terrain_pilot_r01     # CHANGE per recording attempt; must not already exist under output_root
+output_root: ~/hercules_datasets/raw_data_hercules   # CHANGE ME: pick a real disk with room for RGB/depth/seg/lidar
+trajectory_dir: ~/resource_aware_exploration/experiments/PLANNED_hercules_hillyterrain_pilot/trajectory_data  # record Husky1_trajectory.txt / Drone1_trajectory.txt here first (prerequisite 3)
+airsim_settings: ~/Documents/AirSim/settings.json    # must be a copy of pilot_leader_follower.json (prerequisite 2)
+
+drones:
+  - name: Drone1
+    velocity: 0.5                      # m/s; slower than smalltown's 0.75 for a steadier, more level nadir pass
+    altitude: -12.0                    # NED z; ~12 m AGL above the shared spawn plane -- raise this if the
+                                        # planned route crosses the map's taller hills (see prerequisite 3)
+    use_waypoint_z: false              # constant absolute altitude, matching hercules_import's single-plane
+                                        # height-AGL assumption (see its module docstring, assumption 1) --
+                                        # terrain-following would break that assumption differently, not fix it
+    no_return_home: false
+
+ugvs:
+  - name: Husky1
+    speed: 0.29                        # m/s; keep 0.29-0.35 for simpause-stepped physics (per smalltown.yaml)
+    ctrl_hz: 20
+
+ports:
+  drone: 41451
+  ugv: 41452
+
+collection:
+  duration: 400                        # sim seconds; CHANGE to exceed the recorded trajectories' playback time
+  imu_rate: 200
+  odom_hz: 20
+  cam_hz: 5                            # nadir frames every 0.2 s; matches ml.aerial_features.hercules_import's
+                                        # expectation of a max_image_gap_s comfortably larger than the cam period
+  lidar_hz: 20
+  camera: front_center                 # shared Scene(discarded)/depth/seg camera -- see prerequisite 4
+  stereo_cameras: ["3"]                # Drone1's nadir camera; the collector writes it into rgb_stereo_right/
+                                        # for BOTH vehicles regardless of this name (see hercules_import.py's
+                                        # find_drone_image_dir search order) -- see prerequisite 4
+  lidar: lidar                         # this pilot's Sensors key, not smalltown's "LidarSensor1" (prerequisite 5)
+  save_depth_png: false
+  warmup_s: 5
+  post_replay_grace_s: 10
+
+calibration:
+  enabled: true                        # cam-IMU calibration maneuvers; not read by ml.aerial_features.hercules_import,
+                                        # but keep for a real capture's own provenance record
+  duration: 120                        # shortened from smalltown's 300 s for a first short pilot; raise for a full capture
+  grace_s: 5
+
+post:
+  imu_rates: [200, 500]                # synthetic_imu_<rate>Hz_9axis.txt per vehicle; not used by hercules_import.py
+                                        # (which reads the raw imu.txt), harmless to also generate
+
+labels:
+  tag: hercules_hilly_terrain_v2
+  dump_timeout_s: 60                   # only relevant if you run the (optional, skippable) "labels" stage --
+                                        # ml.aerial_features.hercules_import needs only collect+post
+
+paths:
+  cosys_root: ~/hercules_ws/HERCULES
+  ue_saved_dir: ~/hercules_ws/HERCULES/Unreal/Environments/Blocks/Saved

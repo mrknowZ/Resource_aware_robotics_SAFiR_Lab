@@ -1,0 +1,2012 @@
+{
+  "schema_version": 1,
+  "root": "/home/holetown/resource_aware_exploration/rosbags",
+  "bags": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/rosbags/20260831T182123Z_j100_warehouse_p1b_r01/20260831T182123Z_j100_warehouse_p1b_r01_0.db3",
+      "bytes": 545804288,
+      "sha256": "3a18bd4b1d0e2e6b2970d3603dd569a9da373660c43f488960b4e1e789a4871e",
+      "topics": [
+        {
+          "name": "/j100_0000/sensors/lidar3d_0/scan",
+          "type": "sensor_msgs/msg/LaserScan",
+          "storage_timing": {
+            "count": 21211,
+            "duration_s": 1060.5,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.096,
+            "gaps_over_1_5_median": 12,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 21211,
+            "duration_s": 1060.5,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.051,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "lidar3d_0_laser"
+          ],
+          "storage_minus_header_s": {
+            "min": 0.0,
+            "max": 0.054
+          }
+        },
+        {
+          "name": "/j100_0000/platform_velocity_controller/cmd_vel_out",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 50485,
+            "duration_s": 1060.164,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.024,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/odom/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 53002,
+            "duration_s": 1060.17,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 8,
+            "max_gap_s": 0.345,
+            "gaps_over_1_5_median": 1,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 53002,
+            "duration_s": 1060.479,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.195,
+            "gaps_over_1_5_median": 5,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": 0.0,
+            "max": 0.33
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 0.7447374912350869,
+          "max_rotation_from_start_rad": 0.07139055593277648,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/platform/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 50485,
+            "duration_s": 1060.164,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.024,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 50485,
+            "duration_s": 1060.164,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": -0.003,
+            "max": 0.0
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 0.7440922989368203,
+          "max_rotation_from_start_rad": 0.07129389465349716,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/platform/cmd_vel_unstamped",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 86,
+            "duration_s": 4.251,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.051,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 1.056,
+            "rate_hz": 0.9469696969696969,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1.056,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "base_link",
+              "chassis_link"
+            ],
+            [
+              "base_link",
+              "front_fender_link"
+            ],
+            [
+              "base_link",
+              "rear_fender_link"
+            ],
+            [
+              "chassis_link",
+              "default_mount"
+            ],
+            [
+              "chassis_link",
+              "gps_0_link"
+            ],
+            [
+              "chassis_link",
+              "imu_0_link"
+            ],
+            [
+              "default_mount",
+              "front_0_mount"
+            ],
+            [
+              "default_mount",
+              "lidar3d_0_link"
+            ],
+            [
+              "default_mount",
+              "rear_0_mount"
+            ],
+            [
+              "lidar3d_0_link",
+              "j100_0000/robot/base_link/lidar3d_0"
+            ],
+            [
+              "lidar3d_0_link",
+              "lidar3d_0_laser"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "base_link -> chassis_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> default_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> front_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> front_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> imu_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> lidar3d_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "lidar3d_0_link -> lidar3d_0_laser": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> gps_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> rear_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> rear_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "lidar3d_0_link -> j100_0000/robot/base_link/lidar3d_0": {
+              "count": 1,
+              "rate_hz": null
+            }
+          }
+        },
+        {
+          "name": "/j100_0000/platform/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/plan",
+          "type": "nav_msgs/msg/Path",
+          "storage_timing": {
+            "count": 4,
+            "duration_s": 3.09,
+            "rate_hz": 0.9718172983479106,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1.032,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/marker_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 1325,
+            "duration_s": 794.04,
+            "rate_hz": 1.6666666666666667,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.603,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/bt_navigator/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.102,
+            "rate_hz": 9.803921568627452,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.102,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/rc_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/direct_model_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/smoother_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.102,
+            "rate_hz": 9.803921568627452,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.102,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/waypoint_follower/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.102,
+            "rate_hz": 9.803921568627452,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.102,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 122858,
+            "duration_s": 1060.488,
+            "rate_hz": 111.11111111111111,
+            "nonincreasing_intervals": 7396,
+            "max_gap_s": 0.021,
+            "gaps_over_1_5_median": 2656,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "chassis_link",
+              "front_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "front_right_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_right_wheel_link"
+            ],
+            [
+              "map",
+              "odom"
+            ],
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "map -> odom": {
+              "count": 53030,
+              "duration_s": 1060.5,
+              "rate_hz": 19.607843137254903,
+              "nonincreasing_intervals": 31834,
+              "max_gap_s": 0.399,
+              "gaps_over_1_5_median": 4,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_left_wheel_link": {
+              "count": 16830,
+              "duration_s": 1060.5,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.336,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_right_wheel_link": {
+              "count": 16830,
+              "duration_s": 1060.5,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.336,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_left_wheel_link": {
+              "count": 16830,
+              "duration_s": 1060.5,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.336,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_right_wheel_link": {
+              "count": 16830,
+              "duration_s": 1060.5,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.336,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "odom -> base_link": {
+              "count": 52998,
+              "duration_s": 1060.143,
+              "rate_hz": 47.61904761904761,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.189,
+              "gaps_over_1_5_median": 3,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            }
+          }
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/marker_source_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/velocity_smoother/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.102,
+            "rate_hz": 9.803921568627452,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.102,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/joy_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "storage_timing": {
+            "count": 353501,
+            "duration_s": 1060.5,
+            "rate_hz": 333.3333333333333,
+            "nonincreasing_intervals": 13671,
+            "max_gap_s": 0.006,
+            "gaps_over_1_5_median": 13671,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/local_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.117,
+            "rate_hz": 8.547008547008547,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.117,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 213,
+            "duration_s": 1057.014,
+            "rate_hz": 0.1999600079984003,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.001,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/behavior_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 86,
+            "duration_s": 4.251,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.051,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/planner_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.12,
+            "rate_hz": 8.333333333333334,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.12,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/joy_source_cmd_vel",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/controller_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.219,
+            "rate_hz": 4.566210045662101,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.219,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map_metadata",
+          "type": "nav_msgs/msg/MapMetaData",
+          "storage_timing": {
+            "count": 213,
+            "duration_s": 1057.011,
+            "rate_hz": 0.1999600079984003,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.001,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/cmd_vel_nav",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 69,
+            "duration_s": 5.172,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 1,
+            "max_gap_s": 1.872,
+            "gaps_over_1_5_median": 1,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/behavior_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.099,
+            "rate_hz": 10.1010101010101,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.099,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion_watchdog/event",
+          "type": "std_msgs/msg/String",
+          "storage_timing": {
+            "count": 8,
+            "duration_s": 794.571,
+            "rate_hz": 0.9775171065493647,
+            "nonincreasing_intervals": 2,
+            "max_gap_s": 789.237,
+            "gaps_over_1_5_median": 2,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 468,
+            "duration_s": 791.775,
+            "rate_hz": 0.5005005005005005,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 2.001,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/global_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.018,
+            "rate_hz": 55.55555555555556,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.018,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_through_poses/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/feedback",
+          "type": "nav2_msgs/action/NavigateToPose_FeedbackMessage",
+          "storage_timing": {
+            "count": 336,
+            "duration_s": 3.351,
+            "rate_hz": 111.11111111111111,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.012,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 3.36,
+            "rate_hz": 0.2976190476190476,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 3.36,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        }
+      ]
+    },
+    {
+      "path": "/home/holetown/resource_aware_exploration/rosbags/20260902T185229Z_j100_warehouse_p1b_r02/20260902T185229Z_j100_warehouse_p1b_r02_0.db3",
+      "bytes": 911433728,
+      "sha256": "4778441aa35aa1b763e9c2160d5f865411323e473ae6ccf1267ce93801316b48",
+      "topics": [
+        {
+          "name": "/j100_0000/smoother_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.101381951,
+            "rate_hz": 9.863688655981774,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101381951,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 187558,
+            "duration_s": 1626.987298955,
+            "rate_hz": 107.96276105260668,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.267206138,
+            "gaps_over_1_5_median": 5573,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "chassis_link",
+              "front_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "front_right_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_right_wheel_link"
+            ],
+            [
+              "map",
+              "odom"
+            ],
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "map -> odom": {
+              "count": 81338,
+              "duration_s": 1612.101,
+              "rate_hz": 19.607843137254903,
+              "nonincreasing_intervals": 49101,
+              "max_gap_s": 0.3,
+              "gaps_over_1_5_median": 2,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "odom -> base_link": {
+              "count": 80635,
+              "duration_s": 1612.968,
+              "rate_hz": 47.61904761904761,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.144,
+              "gaps_over_1_5_median": 7,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_left_wheel_link": {
+              "count": 25585,
+              "duration_s": 1612.044,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.315,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_right_wheel_link": {
+              "count": 25585,
+              "duration_s": 1612.044,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.315,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_left_wheel_link": {
+              "count": 25585,
+              "duration_s": 1612.044,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.315,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_right_wheel_link": {
+              "count": 25585,
+              "duration_s": 1612.044,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.315,
+              "gaps_over_1_5_median": 1,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            }
+          }
+        },
+        {
+          "name": "/j100_0000/sensors/lidar3d_0/scan",
+          "type": "sensor_msgs/msg/LaserScan",
+          "storage_timing": {
+            "count": 32242,
+            "duration_s": 1612.052908926,
+            "rate_hz": 19.764898508728525,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.263882815,
+            "gaps_over_1_5_median": 5,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 32242,
+            "duration_s": 1612.05,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.051,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "lidar3d_0_laser"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6700616,
+            "max": 1788375358.887139
+          }
+        },
+        {
+          "name": "/j100_0000/planner_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 1.061006578,
+            "rate_hz": 0.9425012254730809,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1.061006578,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 326,
+            "duration_s": 1623.420761615,
+            "rate_hz": 0.20000035240062092,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.001160779,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/behavior_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/marker_source_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/plan",
+          "type": "nav_msgs/msg/Path",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/marker_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/controller_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.220043862,
+            "rate_hz": 4.544548486428583,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.220043862,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 2688,
+            "duration_s": 1611.711634478,
+            "rate_hz": 1.6666816695794957,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.601164938,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/bt_navigator/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.101409508,
+            "rate_hz": 9.861008299142917,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101409508,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/rc_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/direct_model_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/waypoint_follower/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.101330309,
+            "rate_hz": 9.868715588343859,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101330309,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/disabled/joy_mux_input",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "storage_timing": {
+            "count": 537360,
+            "duration_s": 1612.080009894,
+            "rate_hz": 333.3592242330821,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.00740884,
+            "gaps_over_1_5_median": 8,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/local_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.118768687,
+            "rate_hz": 8.419727667781661,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.118768687,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/cmd_vel_nav",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 1,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map_metadata",
+          "type": "nav_msgs/msg/MapMetaData",
+          "storage_timing": {
+            "count": 326,
+            "duration_s": 1623.42110632,
+            "rate_hz": 0.20000026524035175,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.001148089,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/behavior_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.101430038,
+            "rate_hz": 9.859012376590059,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101430038,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 44,
+            "duration_s": 17.070640035,
+            "rate_hz": 32.65440791892903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 8.63330948,
+            "gaps_over_1_5_median": 11,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 76755,
+            "duration_s": 1612.071737679,
+            "rate_hz": 47.622169138848555,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.277108435,
+            "gaps_over_1_5_median": 1,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 76755,
+            "duration_s": 1612.086,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.273,
+            "gaps_over_1_5_median": 1,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6674297,
+            "max": 1788375358.9236078
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 3.9707985005131746e-15,
+          "max_rotation_from_start_rad": 0.0,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/first_motion_watchdog/event",
+          "type": "std_msgs/msg/String",
+          "storage_timing": {
+            "count": 7,
+            "duration_s": 1614.228617869,
+            "rate_hz": 1.9088538128750283,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 1612.366243213,
+            "gaps_over_1_5_median": 2,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 933,
+            "duration_s": 1612.769967591,
+            "rate_hz": 0.5001364319672081,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 2.001523109,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": true,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/global_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.959311734,
+            "rate_hz": 1.0424140188824167,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.959311734,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_through_poses/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/feedback",
+          "type": "nav2_msgs/action/NavigateToPose_FeedbackMessage",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform_velocity_controller/cmd_vel_out",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 76755,
+            "duration_s": 1612.071553695,
+            "rate_hz": 47.621967299185606,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.277113735,
+            "gaps_over_1_5_median": 1,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/odom/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 80589,
+            "duration_s": 1612.041329244,
+            "rate_hz": 47.75682150080874,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.269564661,
+            "gaps_over_1_5_median": 4,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 80589,
+            "duration_s": 1612.044,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.144,
+            "gaps_over_1_5_median": 7,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6673114,
+            "max": 1788375358.9098878
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 0.0007934259313118561,
+          "max_rotation_from_start_rad": 0.0,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/platform/cmd_vel_unstamped",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/joy_source_cmd_vel",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/velocity_smoother/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.101269571,
+            "rate_hz": 9.874634503981458,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.101269571,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        }
+      ]
+    },
+    {
+      "path": "/home/holetown/resource_aware_exploration/rosbags/20260902T185229Z_j100_warehouse_p1b_r02_recorder_option_preflight/20260902T185229Z_j100_warehouse_p1b_r02_0.db3",
+      "bytes": 24862720,
+      "sha256": "fff53ed10ba198166213c53ce31b7ae6e5df1370dd06f689146e8ab0b4466249",
+      "topics": [
+        {
+          "name": "/j100_0000/first_motion_watchdog/event",
+          "type": "std_msgs/msg/String",
+          "storage_timing": {
+            "count": 1,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_through_poses/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/global_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/local_costmap/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/local_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 74,
+            "duration_s": 43.211947663,
+            "rate_hz": 1.6667341555105137,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.600754161,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/bt_navigator/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/marker_source_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/behavior_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/joy_source_cmd_vel",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/controller_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/waypoint_follower/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/status",
+          "type": "action_msgs/msg/GoalStatusArray",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 5045,
+            "duration_s": 43.523534706,
+            "rate_hz": 266.1905405198568,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.018721009,
+            "gaps_over_1_5_median": 2397,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "chassis_link",
+              "front_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "front_right_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_left_wheel_link"
+            ],
+            [
+              "chassis_link",
+              "rear_right_wheel_link"
+            ],
+            [
+              "map",
+              "odom"
+            ],
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "odom -> base_link": {
+              "count": 2177,
+              "duration_s": 43.53,
+              "rate_hz": 47.61904761904761,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.021,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "map -> odom": {
+              "count": 2177,
+              "duration_s": 43.551,
+              "rate_hz": 19.607843137254903,
+              "nonincreasing_intervals": 1305,
+              "max_gap_s": 0.051,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_left_wheel_link": {
+              "count": 691,
+              "duration_s": 43.47,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.063,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> front_right_wheel_link": {
+              "count": 691,
+              "duration_s": 43.47,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.063,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_left_wheel_link": {
+              "count": 691,
+              "duration_s": 43.47,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.063,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            },
+            "chassis_link -> rear_right_wheel_link": {
+              "count": 691,
+              "duration_s": 43.47,
+              "rate_hz": 15.873015873015873,
+              "nonincreasing_intervals": 0,
+              "max_gap_s": 0.063,
+              "gaps_over_1_5_median": 0,
+              "note": "Gap counts are indicators, not proof of publisher or network loss."
+            }
+          }
+        },
+        {
+          "name": "/j100_0000/navigate_to_pose/_action/feedback",
+          "type": "nav2_msgs/action/NavigateToPose_FeedbackMessage",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform_velocity_controller/cmd_vel_out",
+          "type": "geometry_msgs/msg/TwistStamped",
+          "storage_timing": {
+            "count": 2074,
+            "duration_s": 43.522110979,
+            "rate_hz": 47.6278134047052,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.022685142,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/odom/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 2177,
+            "duration_s": 43.520942935,
+            "rate_hz": 47.7505891228933,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021380881,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 2177,
+            "duration_s": 43.53,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6702445,
+            "max": 1788375358.688504
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 1.72752459632673e-06,
+          "max_rotation_from_start_rad": 0.0,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/cmd_vel_nav",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/planner_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/platform/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "storage_timing": {
+            "count": 2074,
+            "duration_s": 43.522102949,
+            "rate_hz": 47.633537287437726,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021910806,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 2074,
+            "duration_s": 43.533,
+            "rate_hz": 47.61904761904761,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.021,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "odom"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6674366,
+            "max": 1788375358.6787019
+          },
+          "frame_pairs": [
+            [
+              "odom",
+              "base_link"
+            ]
+          ],
+          "max_translation_from_start_m": 1.0211898952330669e-16,
+          "max_rotation_from_start_rad": 0.0,
+          "stationarity_note": "Odometry alone cannot prove physical immobilization."
+        },
+        {
+          "name": "/j100_0000/platform/cmd_vel_unstamped",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/plan",
+          "type": "nav_msgs/msg/Path",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/behavior_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/global_costmap/costmap",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 25,
+            "duration_s": 42.66392028,
+            "rate_hz": 0.5000563432234023,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 2.001318093,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "storage_timing": {
+            "count": 2,
+            "duration_s": 0.002700109,
+            "rate_hz": 370.3554189849373,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.002700109,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "frame_pairs": [
+            [
+              "base_link",
+              "chassis_link"
+            ],
+            [
+              "base_link",
+              "front_fender_link"
+            ],
+            [
+              "base_link",
+              "rear_fender_link"
+            ],
+            [
+              "chassis_link",
+              "default_mount"
+            ],
+            [
+              "chassis_link",
+              "gps_0_link"
+            ],
+            [
+              "chassis_link",
+              "imu_0_link"
+            ],
+            [
+              "default_mount",
+              "front_0_mount"
+            ],
+            [
+              "default_mount",
+              "lidar3d_0_link"
+            ],
+            [
+              "default_mount",
+              "rear_0_mount"
+            ],
+            [
+              "lidar3d_0_link",
+              "j100_0000/robot/base_link/lidar3d_0"
+            ],
+            [
+              "lidar3d_0_link",
+              "lidar3d_0_laser"
+            ]
+          ],
+          "tf_timing_by_edge": {
+            "lidar3d_0_link -> j100_0000/robot/base_link/lidar3d_0": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> chassis_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> default_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> front_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> front_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> imu_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> lidar3d_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "lidar3d_0_link -> lidar3d_0_laser": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "chassis_link -> gps_0_link": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "default_mount -> rear_0_mount": {
+              "count": 1,
+              "rate_hz": null
+            },
+            "base_link -> rear_fender_link": {
+              "count": 1,
+              "rate_hz": null
+            }
+          }
+        },
+        {
+          "name": "/j100_0000/smoother_server/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/velocity_smoother/transition_event",
+          "type": "lifecycle_msgs/msg/TransitionEvent",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/clock",
+          "type": "rosgraph_msgs/msg/Clock",
+          "storage_timing": {
+            "count": 14504,
+            "duration_s": 43.509005809,
+            "rate_hz": 333.39512256271496,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.003786434,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/first_motion/isolated/gazebo_teleop_cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map_metadata",
+          "type": "nav_msgs/msg/MapMetaData",
+          "storage_timing": {
+            "count": 10,
+            "duration_s": 43.285121094,
+            "rate_hz": 0.20000190237809506,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.00060944,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/j100_0000/sensors/lidar3d_0/scan",
+          "type": "sensor_msgs/msg/LaserScan",
+          "storage_timing": {
+            "count": 870,
+            "duration_s": 43.449498985,
+            "rate_hz": 19.6432259795021,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.075850958,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": true,
+          "decode_errors": 0,
+          "header_timing": {
+            "count": 870,
+            "duration_s": 43.449,
+            "rate_hz": 19.607843137254903,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 0.051,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "frames": [
+            "lidar3d_0_laser"
+          ],
+          "storage_minus_header_s": {
+            "min": 1788375358.6699717,
+            "max": 1788375358.6989374
+          }
+        },
+        {
+          "name": "/j100_0000/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "storage_timing": {
+            "count": 0,
+            "rate_hz": null
+          },
+          "decoded": false,
+          "decode_errors": 0
+        },
+        {
+          "name": "/map",
+          "type": "nav_msgs/msg/OccupancyGrid",
+          "storage_timing": {
+            "count": 10,
+            "duration_s": 43.283179569,
+            "rate_hz": 0.199999527561116,
+            "nonincreasing_intervals": 0,
+            "max_gap_s": 5.00064488,
+            "gaps_over_1_5_median": 0,
+            "note": "Gap counts are indicators, not proof of publisher or network loss."
+          },
+          "decoded": false,
+          "decode_errors": 0
+        }
+      ]
+    }
+  ],
+  "field_baseline_present": false,
+  "readiness": "requires reviewed paired imagery/calibration; inventory is not a PASS"
+}

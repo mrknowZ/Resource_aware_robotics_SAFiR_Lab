@@ -1,0 +1,33 @@
+{
+  "title": "DINOv2 visual terrain representation",
+  "model": "dinov2_vits14",
+  "frozen": true,
+  "device": "cpu",
+  "input_sha256": "c35cb453eacb902075df730930a239863b7e290b10aba316c376c00b76cad2be",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "weights_path": "/home/holetown/.cache/aerial_demo/dinov2_vits14_pretrain.pth",
+  "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "torch": "2.10.0+cu128",
+  "numpy": "1.21.5",
+  "image_size": [
+    1280,
+    1280
+  ],
+  "resized_size": [
+    518,
+    518
+  ],
+  "token_grid": [
+    37,
+    37
+  ],
+  "embedding_shape": [
+    1369,
+    384
+  ],
+  "seed": 42,
+  "clusters": 6,
+  "inference_and_load_seconds": 0.6627416069386527,
+  "patch_note": "Contextual 14x14 ViT patch tokens; coordinates mapped to original image pixels.",
+  "scientific_limit": "Visual groups are not traversability classes. Synthetic costs are not predictions."
+}
