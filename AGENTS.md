@@ -69,6 +69,16 @@ Always:
 9. Record dependencies.
 10. Do not silently change system architecture.
 
+## Graphify and Git Workflow
+
+For every issue or code change:
+
+1. Consult `graphify-out/COMPASS.md` and the relevant graph nodes/functions before diagnosis. Verify against source: inferred graph edges are navigation aids, not proof.
+2. Check freshness with `/home/holetown/.local/share/graphify-venv/bin/python scripts/build_knowledge_graph.py --check`. If stale, rebuild before relying on it.
+3. Refresh after changes with `/home/holetown/.local/share/graphify-venv/bin/python scripts/build_knowledge_graph.py`. This performs a fresh offline AST build; historical/quarantined data is excluded. Report Graphify failures honestly.
+4. Validate the change, inspect the diff, and commit each completed, coherent change set together with refreshed graph artifacts. Do not include unrelated changes or untracked experiment outputs. Do not push unless requested.
+5. Run the freshness check before handing work back. Graph freshness does not establish correctness or field readiness.
+
 ## Physical Robot Safety
 
 Never automatically send commands that can move a physical robot.

@@ -2,35 +2,35 @@
   "hotspots": [
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.944,
+      "risk": 0.873,
       "type": "CLASS"
+    },
+    {
+      "label": "SpawnGuard",
+      "risk": 0.644,
+      "type": "CLASS"
+    },
+    {
+      "label": "build()",
+      "risk": 0.468,
+      "type": "FUNCTION"
     },
     {
       "label": "MapFreshnessProbe",
-      "risk": 0.466,
+      "risk": 0.454,
       "type": "CLASS"
     },
     {
-      "label": "LifecycleReadinessMonitor",
-      "risk": 0.422,
+      "label": "HerculesROSBridge",
+      "risk": 0.439,
       "type": "CLASS"
-    },
-    {
-      "label": "._monitor_stop_phase()",
-      "risk": 0.371,
-      "type": "FUNCTION"
-    },
-    {
-      "label": "._tick()",
-      "risk": 0.342,
-      "type": "FUNCTION"
     }
   ],
   "blast_radius": {
+    "save()": 30,
+    "plan_astar()": 28,
     "FirstMotionWatchdog": 28,
-    "Supervisor": 18,
-    "StopPhaseHarness": 18,
-    "GenerationError": 17,
-    "build_gltf()": 16
+    "load_dino_costmap()": 27,
+    "convert()": 26
   }
 }

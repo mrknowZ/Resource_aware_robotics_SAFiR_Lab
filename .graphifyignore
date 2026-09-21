@@ -13,3 +13,13 @@ results/
 rosbags/
 datasets/
 __pycache__/
+# Quarantined and temporary material is not active implementation.
+_QUARANTINE_FABRICATED_DATA_20260917/
+scratch/
+tmp_*/
+.agents/
+.venv/
+# Capture archives and logs are evidence, not source code.
+experiments/20*/
+experiments/_*/
+*.log
