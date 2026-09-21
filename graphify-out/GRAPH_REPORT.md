@@ -1,12 +1,12 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-09-21)
 
 ## Corpus Check
-- 108 files · ~943,885 words
+- 109 files · ~945,793 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1109 nodes · 2203 edges · 52 communities detected
-- Extraction: 77% EXTRACTED · 23% INFERRED · 0% AMBIGUOUS · INFERRED: 514 edges (avg confidence: 0.8)
+- 1112 nodes · 2208 edges · 52 communities detected
+- Extraction: 77% EXTRACTED · 23% INFERRED · 0% AMBIGUOUS · INFERRED: 516 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -95,17 +95,17 @@
 ### Community 0 - "Community 0"
 
 Cohesion: 0.04
-Nodes (88): annotate(), detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure() (+80 more)
+Nodes (68): Enum, capture_terminal_quiescence_evidence(), evaluate_stop_commands(), evaluate_stop_odometry(), FirstMotionWatchdog, format_blockers(), LifecycleNodeReadiness, LifecycleReadinessStatus (+60 more)
 
 ### Community 1 - "Community 1"
 
-Cohesion: 0.06
-Nodes (49): Enum, capture_terminal_quiescence_evidence(), FirstMotionWatchdog, format_blockers(), LifecycleNodeReadiness, LifecycleReadinessMonitor, LifecycleReadinessStatus, main() (+41 more)
+Cohesion: 0.05
+Nodes (71): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+63 more)
 
 ### Community 2 - "Community 2"
 
 Cohesion: 0.05
-Nodes (62): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+54 more)
+Nodes (53): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), Exception, Aborted, build_config(), _check_abort() (+45 more)
 
 ### Community 3 - "Community 3"
 
@@ -114,43 +114,43 @@ Nodes (61): main(), source_hashes(), Terrain-cost self-supervised labels (sim-ag
 
 ### Community 4 - "Community 4"
 
-Cohesion: 0.06
-Nodes (46): Exception, Aborted, build_config(), _check_abort(), classify_step(), Config, EnvError, geometric_steps() (+38 more)
-
-### Community 5 - "Community 5"
-
 Cohesion: 0.03
 Nodes (60): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), WP5 Costmap Ingestion, Projection, Stitching, and Integrity Validation.  Parses, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Loads spatial patch tokens or predictions and constructs a 2D terrain costmap., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+52 more)
 
-### Community 6 - "Community 6"
+### Community 5 - "Community 5"
 
 Cohesion: 0.04
-Nodes (26): HerculesCameraBridge, main(), generate_launch_description(), HerculesROSBridge, main(), quat_to_rot_matrix(), main(), Teleop (+18 more)
+Nodes (75): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+67 more)
 
-### Community 7 - "Community 7"
+### Community 6 - "Community 6"
 
 Cohesion: 0.07
 Nodes (52): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+44 more)
 
-### Community 8 - "Community 8"
+### Community 7 - "Community 7"
 
 Cohesion: 0.05
 Nodes (62): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), octile_distance(), plan_astar(), WP5 A* Path Planner for Uniform vs. DINO-Aware Terrain Routing.  Implements 8-co, Calculates admissible Octile metric distance for an 8-connected grid., Calculates admissible Manhattan metric distance for a 4-connected grid. (+54 more)
 
+### Community 8 - "Community 8"
+
+Cohesion: 0.05
+Nodes (15): HerculesCameraBridge, main(), generate_launch_description(), HerculesROSBridge, main(), quat_to_rot_matrix(), main(), Teleop (+7 more)
+
 ### Community 9 - "Community 9"
 
-Cohesion: 0.09
-Nodes (39): evaluate_stop_commands(), evaluate_stop_odometry(), Evaluate command-stop evidence without changing watchdog state.      A normal ac, Evaluate fresh, dual-odometry stationary evidence deterministically., command_evidence(), observe_stop_command(), odometry_evidence(), Replay one post-terminal command sample through production logic. (+31 more)
+Cohesion: 0.07
+Nodes (35): depth_clearance(), main(), Forward clearance (m) from the Husky's depth camera, or None.      Complements t, annotate(), kmeans(), main(), make_grid(), pca_rgb() (+27 more)
 
 ### Community 10 - "Community 10"
 
-Cohesion: 0.08
-Nodes (37): depth_clearance(), main(), Forward clearance (m) from the Husky's depth camera, or None.      Complements t, fig_bars(), fig_scatter(), main(), style(), choose_heading() (+29 more)
+Cohesion: 0.09
+Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
 
 ### Community 11 - "Community 11"
 
-Cohesion: 0.09
-Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
+Cohesion: 0.14
+Nodes (26): LifecycleReadinessMonitor, _mark_error(), Deterministically query the exact lifecycle nodes required for motion., Advance every service query without blocking the ROS executor., Use only monotonic wall time supplied by the caller., Return a JSON-safe aggregate with exact per-node blockers., clients_with_completed_active_responses(), completed_response() (+18 more)
 
 ### Community 12 - "Community 12"
 
@@ -159,48 +159,48 @@ Nodes (34): assess(), audit_bag(), digest(), finite(), live_probe(), load_config
 
 ### Community 13 - "Community 13"
 
-Cohesion: 0.12
-Nodes (29): make_fixture(), Generate geometry/signal test fixtures, never a research dataset., aligned_patch(), build(), finite_array(), interpolate_pose(), main(), Offline, calibrated planar patch generation. No ROS or simulator dependency. (+21 more)
+Cohesion: 0.11
+Nodes (25): grid_size(), load_backbone(), patch_tokens(), pooled_features(), preprocess(), Frozen DINOv2 (ViT-S/14) feature extraction. No fine-tuning; loads from a local, DINOv3 tiles the input into non-overlapping 16x16 patches; reject sizes that, rgb_uint8: (pixels,pixels,3) uint8 array, already resized by the caller.     App (+17 more)
 
 ### Community 14 - "Community 14"
 
-Cohesion: 0.18
-Nodes (13): decode_rgb(), main(), astar(), cluster(), font(), main(), pca_rgb(), test_astar_avoids_expensive_shortcut() (+5 more)
+Cohesion: 0.21
+Nodes (17): get_pose_and_state(), log(), main(), wait_for_port(), create_map(), mesh_actor(), Create a lightweight HERCULES-only rough-terrain demonstration map.  This is a p, require() (+9 more)
 
 ### Community 15 - "Community 15"
+
+Cohesion: 0.17
+Nodes (13): decode_rgb(), main(), astar(), cluster(), font(), main(), pca_rgb(), test_astar_avoids_expensive_shortcut() (+5 more)
+
+### Community 16 - "Community 16"
 
 Cohesion: 0.36
 Nodes (14): asset_class_name(), blueprint_subobjects(), collect_report(), configure_materials(), configure_pawn_blueprint(), configure_wheel_blueprint(), import_skeletal_source(), load_or_duplicate() (+6 more)
 
-### Community 16 - "Community 16"
+### Community 17 - "Community 17"
 
 Cohesion: 0.32
 Nodes (9): finish(), get_progress(), log(), on_tick(), sherbrooke_smoke_test.py  — Cesium for Unreal Step-3 smoke test (HERCULES/Blocks, Set the first property/setter that exists (Cesium API name drift)., set_viewport(), shot() (+1 more)
 
-### Community 17 - "Community 17"
+### Community 18 - "Community 18"
 
 Cohesion: 0.38
 Nodes (10): apply_tuning(), get_progress(), ground_trace_z(), log(), measure(), on_tick(), tune_tileset_streaming.py — make Cesium put COLLISION under the spawn point befo, ECC_Visibility (TraceTypeQuery1) downward trace -- same method as     calibrate_ (+2 more)
 
-### Community 18 - "Community 18"
+### Community 19 - "Community 19"
 
 Cohesion: 0.2
 Nodes (7): BaseHTTPRequestHandler, band_power(), Handler, poller(), Husky-local -> Drone-local translation (NED m) from settings.json.      simGetVe, log1p band power of vertical acceleration -- the Mz proxy.      Mirrors the labe, _spawn_off()
 
-### Community 19 - "Community 19"
+### Community 20 - "Community 20"
 
 Cohesion: 0.42
 Nodes (8): drive_distance_bounded(), log(), main(), Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver, HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl, snapshot(), wait_for_port(), _write_ppm()
 
-### Community 20 - "Community 20"
+### Community 21 - "Community 21"
 
 Cohesion: 0.47
 Nodes (7): finish(), get_progress(), ground_trace_z(), log(), on_tick(), _on_tick_body(), build_sherbrooke_coexist_map.py — Step 4 (coexistence) map builder.  Builds on t
-
-### Community 21 - "Community 21"
-
-Cohesion: 0.33
-Nodes (7): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), test_inventory_reads_sqlite_without_mutation(), test_lfs_pointer_detected(), test_timing_flags_and_counts()
 
 ### Community 22 - "Community 22"
 

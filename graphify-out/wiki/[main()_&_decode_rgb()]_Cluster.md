@@ -1,6 +1,6 @@
 # [main() & decode_rgb()] Cluster
 
-> 17 nodes · cohesion 0.18
+> 18 nodes · cohesion 0.17
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - [astar()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L45) (5 connections)
 - [cluster()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L18) (4 connections)
 - [pca_rgb()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L35) (3 connections)
+- [.forward_features()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py#L28) (3 connections)
 - [capture_rgb.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py#L1) (2 connections)
 - [font()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L68) (2 connections)
 - [test_astar_avoids_expensive_shortcut()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py#L28) (2 connections)
@@ -28,14 +29,15 @@
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py)
 
 ## Audit Trail
 
-- EXTRACTED: 38 (61%)
-- INFERRED: 24 (39%)
+- EXTRACTED: 39 (60%)
+- INFERRED: 26 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

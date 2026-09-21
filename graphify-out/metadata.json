@@ -1,28 +1,28 @@
 {
   "projectName": "resource_aware_exploration",
   "communityLabels": {
-    "0": "[save() & convert()] Cluster",
-    "1": "[ValueError & FirstMotionWatchdog] Cluster",
-    "2": "[sha256() & train()] Cluster",
+    "0": "[FirstMotionWatchdog & StopPhaseHarness] Cluster",
+    "1": "[ValueError & build()] Cluster",
+    "2": "[SpawnGuard & Vehicle] Cluster",
     "3": "[str & TestCLIErrorHandlingStress] Cluster",
-    "4": "[SpawnGuard & Vehicle] Cluster",
-    "5": "[load_dino_costmap() & stitch_costmap_patches()] Cluster",
-    "6": "[HerculesROSBridge & HerculesUAVController] Cluster",
-    "7": "[build_gltf() & GenerationError] Cluster",
-    "8": "[plan_astar() & _is_contiguous_path()] Cluster",
-    "9": "[StopPhaseHarness & command_evidence()] Cluster",
-    "10": "[close() & main()] Cluster",
-    "11": "[welch_psd() & compute_mz()] Cluster",
+    "4": "[load_dino_costmap() & stitch_costmap_patches()] Cluster",
+    "5": "[convert() & measure()] Cluster",
+    "6": "[build_gltf() & GenerationError] Cluster",
+    "7": "[plan_astar() & _is_contiguous_path()] Cluster",
+    "8": "[HerculesROSBridge & HerculesUAVController] Cluster",
+    "9": "[save() & close()] Cluster",
+    "10": "[welch_psd() & compute_mz()] Cluster",
+    "11": "[make_monitor() & FakeClient] Cluster",
     "12": "[audit_bag() & Samples] Cluster",
-    "13": "[build() & make_fixture()] Cluster",
-    "14": "[main() & decode_rgb()] Cluster",
-    "15": "[configure_pawn_blueprint() & main()] Cluster",
-    "16": "[log() & on_tick()] Cluster",
-    "17": "[on_tick() & log()] Cluster",
-    "18": "[Handler & band_power()] Cluster",
-    "19": "[main() & log()] Cluster",
-    "20": "[_on_tick_body() & finish()] Cluster",
-    "21": "[inspect_bag() & main()] Cluster",
+    "13": "[load_backbone() & grid_size()] Cluster",
+    "14": "[require() & main()] Cluster",
+    "15": "[main() & decode_rgb()] Cluster",
+    "16": "[configure_pawn_blueprint() & main()] Cluster",
+    "17": "[log() & on_tick()] Cluster",
+    "18": "[on_tick() & log()] Cluster",
+    "19": "[Handler & band_power()] Cluster",
+    "20": "[main() & log()] Cluster",
+    "21": "[_on_tick_body() & finish()] Cluster",
     "22": "[_tick() & finish()] Cluster",
     "23": "[finish() & on_tick()] Cluster",
     "24": "[finish() & tick()] Cluster",
@@ -113,111 +113,106 @@
       "3": 1
     },
     "3": {
-      "4": 2,
-      "2": 1,
-      "5": 1,
-      "1": 3,
-      "6": 2
-    },
-    "7": {
+      "2": 2,
       "1": 1,
-      "2": 3,
-      "10": 1
-    },
-    "1": {
-      "0": 8,
-      "12": 2,
-      "14": 4,
-      "8": 1,
-      "5": 2,
-      "3": 2,
-      "11": 3,
-      "2": 12,
-      "13": 7,
-      "9": 9,
-      "6": 1
-    },
-    "0": {
-      "3": 16,
       "4": 1,
-      "14": 2,
-      "5": 5,
-      "2": 4,
-      "13": 6,
-      "12": 1
-    },
-    "12": {
-      "2": 1,
-      "8": 3,
-      "21": 1,
-      "13": 2,
-      "6": 3,
-      "3": 5,
-      "1": 1
-    },
-    "14": {
-      "2": 3,
-      "6": 1,
+      "11": 2,
       "0": 1,
-      "3": 1
-    },
-    "8": {
-      "3": 3,
-      "5": 1
-    },
-    "5": {
-      "3": 9
-    },
-    "11": {
-      "3": 1,
-      "13": 3
-    },
-    "2": {
-      "3": 4,
-      "0": 3,
-      "13": 8,
-      "21": 1,
-      "6": 1
-    },
-    "13": {
-      "3": 1,
-      "0": 1
-    },
-    "10": {
-      "0": 3,
-      "3": 4,
-      "4": 2
-    },
-    "15": {
-      "3": 2
-    },
-    "4": {
-      "6": 1,
-      "12": 4,
-      "5": 1,
-      "2": 1,
-      "21": 3,
-      "13": 2,
-      "9": 3,
-      "1": 1,
-      "3": 7
+      "8": 2
     },
     "6": {
-      "1": 3,
-      "3": 2,
-      "9": 1
+      "1": 4,
+      "14": 1
     },
-    "18": {
-      "4": 1,
+    "1": {
+      "5": 10,
+      "12": 2,
+      "15": 5,
+      "7": 1,
+      "4": 2,
+      "3": 5,
+      "10": 3,
+      "13": 5,
+      "2": 1,
+      "0": 2,
+      "11": 1
+    },
+    "5": {
+      "3": 9,
+      "9": 2,
+      "1": 3
+    },
+    "12": {
+      "1": 3,
+      "7": 3,
+      "2": 1,
+      "0": 3,
+      "3": 5,
+      "11": 1
+    },
+    "15": {
+      "1": 2,
+      "0": 1,
+      "5": 1,
       "3": 1
     },
-    "21": {
-      "2": 1,
-      "3": 2
+    "7": {
+      "3": 3,
+      "4": 1
+    },
+    "4": {
+      "3": 9
+    },
+    "10": {
+      "3": 1,
+      "1": 3
+    },
+    "13": {
+      "1": 6,
+      "3": 1,
+      "15": 1
+    },
+    "14": {
+      "3": 1
     },
     "9": {
+      "14": 2,
+      "3": 11,
+      "2": 3,
+      "5": 5,
+      "15": 2,
+      "4": 5,
+      "1": 7,
+      "12": 1
+    },
+    "16": {
+      "3": 2
+    },
+    "2": {
+      "0": 4,
+      "12": 4,
+      "4": 1,
+      "1": 4,
+      "11": 1,
+      "3": 9
+    },
+    "8": {
+      "0": 7,
+      "11": 1,
+      "3": 2
+    },
+    "0": {
+      "11": 4,
+      "1": 7,
+      "3": 1
+    },
+    "11": {
       "1": 3,
-      "6": 2
+      "0": 8
+    },
+    "19": {
+      "2": 1,
+      "3": 1
     }
   }
 }

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **str** (69 connections)
+- **str** (70 connections)
 - [TestCLIErrorHandlingStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L539) (16 connections)
 - [.run_cli()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L542) (16 connections)
 - [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (12 connections)
@@ -72,7 +72,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 220 (66%)
-- INFERRED: 112 (34%)
+- INFERRED: 113 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---
