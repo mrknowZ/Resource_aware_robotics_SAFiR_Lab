@@ -256,6 +256,16 @@ def main() -> None:
     p.add_argument('--spacing-m', type=float, default=1.0)
     p.add_argument('--image-pixels', type=int, default=64)
     p.add_argument('--max-image-gap-s', type=float, default=0.25)
+    # Aerial view selection. The UAV must photograph the ground BEFORE the UGV
+    # reaches it -- at the label instant the robot is parked on the patch and
+    # occludes it. The clearance is centre-to-centre and was set empirically:
+    # 1.5 m and 2.5 m both still let the robot clip a patch corner, because it
+    # is a tall object whose image footprint exceeds its ground footprint. At
+    # 3.5 m no patch in the 9-run rebuild contains any part of it, at a cost of
+    # 7 samples out of 174. See results/20260921_corrected_geometry_capture.
+    p.add_argument('--min-image-lead-s', type=float, default=2.0)
+    p.add_argument('--max-image-lead-s', type=float, default=12.0)
+    p.add_argument('--min-robot-clearance-m', type=float, default=3.5)
     p.add_argument('--min-speed-m-s', type=float, default=0.3)
     p.add_argument('--max-speed-m-s', type=float, default=1.5)
     p.add_argument('--max-yaw-rate-rad-s', type=float, default=0.2)
@@ -297,6 +307,8 @@ def main() -> None:
         a.output_dir, a.run_id, a.site_id, a.split, a.platform, a.terrain, domain=a.domain,
         patch_size_m=a.patch_size_m, spacing_m=a.spacing_m, image_pixels=a.image_pixels,
         max_pose_gap_s=a.max_pose_gap_s, max_image_gap_s=a.max_image_gap_s,
+        min_image_lead_s=a.min_image_lead_s, max_image_lead_s=a.max_image_lead_s,
+        min_robot_clearance_m=a.min_robot_clearance_m,
         min_speed_m_s=a.min_speed_m_s, max_speed_m_s=a.max_speed_m_s,
         max_yaw_rate_rad_s=a.max_yaw_rate_rad_s, label_band_hz=tuple(a.label_band_hz))
     # Record the one adaptation this script makes, next to the importer's own provenance.

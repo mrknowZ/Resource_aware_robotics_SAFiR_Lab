@@ -105,3 +105,31 @@ def test_gap_during_travel_window_rejected(tmp_path):
         p.write_text('\n'.join([lines[0]]+[line for line in lines[1:] if not 2 < float(line.split(',')[0]) < 6])+'\n')
     data=build(cfg,tmp_path/'output')
     assert any('pose gap' in r['reason'] or 'travel window' in r['reason'] for r in data['rejected'])
+
+
+def test_view_ranking_projects_xy_not_yx(tmp_path):
+    """Analytic fixture: two views both cover the patch, only one is at nadir."""
+    config = make_fixture(tmp_path/'fixture_source')
+    cfg = json.loads(config.read_text())
+    cfg.update(max_image_lead_s=8., min_image_lead_s=0.)
+    cfg['runs'] = cfg['runs'][:1]  # Ranking fixture only, not a training/split test.
+    config.write_text(json.dumps(cfg))
+    for split in ['train', 'val', 'test']:
+        path = config.parent/split/'run.json'
+        manifest = json.loads(path.read_text())
+        # Robot is at (x,0) with x>0. The wrong view is centered at (0,4).
+        # All frames have identical pixel dimensions; colors identify the view.
+        Image.new('RGB', (128,128), (255,0,0)).save(path.parent/'wrong.png')
+        Image.new('RGB', (128,128), (0,255,0)).save(path.parent/'right.png')
+        manifest['images'] = [
+            {'t':0., 'path':'wrong.png', 'image_size_px':[128,128],
+             'world_to_pixel':[[5.,0.,64.],[0.,-5.,84.],[0.,0.,1.]]},
+            {'t':0., 'path':'right.png', 'image_size_px':[128,128],
+             'world_to_pixel':[[5.,0.,44.],[0.,-5.,64.],[0.,0.,1.]]}]
+        path.write_text(json.dumps(manifest))
+    output = tmp_path/'fixture_output'
+    data = build(config, output)
+    assert data['domain'] == 'fixture' and data['samples']
+    for row in data['samples']:
+        pixel = np.asarray(Image.open(output/row['image']))[32,32]
+        assert pixel[1] > 250 and pixel[0] == 0

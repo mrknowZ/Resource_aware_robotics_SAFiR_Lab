@@ -424,7 +424,9 @@ def write_pipeline_config(output_dir, run_id, site_id, split, platform, terrain,
                            max_image_gap_s=0.25, min_speed_m_s=0.3, max_speed_m_s=1.5,
                            max_yaw_rate_rad_s=0.2, label_band_hz=(1.0, 20.0),
                            max_imu_jitter_fraction=0.02, min_imu_samples=32,
-                           max_speed_variation_fraction=0.15, smoothing_sigma_points=0.5):
+                           max_speed_variation_fraction=0.15, smoothing_sigma_points=0.5,
+                           min_image_lead_s=2.0, max_image_lead_s=12.0,
+                           min_robot_clearance_m=3.5):
     if domain not in {'real', 'synthetic'}:
         raise ValueError("domain must be 'real' or 'synthetic' for an actual HERCULES import "
                           "('fixture' is reserved for ml.aerial_features.fixture output)")
@@ -436,6 +438,13 @@ def write_pipeline_config(output_dir, run_id, site_id, split, platform, terrain,
         'label_band_hz': list(label_band_hz), 'max_imu_jitter_fraction': max_imu_jitter_fraction,
         'min_imu_samples': min_imu_samples, 'max_speed_variation_fraction': max_speed_variation_fraction,
         'smoothing_sigma_points': smoothing_sigma_points,
+        # The aerial view must PRECEDE the label: at the label instant the robot
+        # sits on the patch. Clearance is centre-to-centre; 3.5 m was the smallest
+        # value at which no patch in the 9-run rebuild contained any part of the
+        # robot (1.5 m and 2.5 m still clipped corners -- it is a tall object, so
+        # its image footprint exceeds its ground footprint).
+        'min_image_lead_s': min_image_lead_s, 'max_image_lead_s': max_image_lead_s,
+        'min_robot_clearance_m': min_robot_clearance_m,
         'runs': [{'run_id': run_id, 'site_id': site_id, 'domain': domain, 'split': split,
                   'platform': platform, 'terrain': terrain, 'manifest': 'run_manifest.json'}],
     }

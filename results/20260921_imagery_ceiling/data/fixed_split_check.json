@@ -1,0 +1,70 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/results/20260921_dataset_rebuild_corrected/dataset/dataset.json",
+  "split_counts": {
+    "train": 112,
+    "val": 18,
+    "test": 37
+  },
+  "results": {
+    "colour7": {
+      "spearman": 0.30867709815078237,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "hsv": {
+      "spearman": 0.3878615457562826,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "lab": {
+      "spearman": 0.29943100995732574,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "gradient": {
+      "spearman": 0.0815552394499763,
+      "alpha": 100.0,
+      "n_test": 37
+    },
+    "lbp": {
+      "spearman": 0.5149359886201992,
+      "alpha": 10000.0,
+      "n_test": 37
+    },
+    "fft": {
+      "spearman": -0.16216216216216217,
+      "alpha": 10000.0,
+      "n_test": 37
+    },
+    "colour7+hsv": {
+      "spearman": 0.3622569938359412,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "colour7+lab": {
+      "spearman": 0.2370791844476055,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "colour7+gradient": {
+      "spearman": 0.3051209103840683,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "colour7+lbp": {
+      "spearman": 0.44073020388809864,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "colour7+fft": {
+      "spearman": 0.18207681365576103,
+      "alpha": 1000.0,
+      "n_test": 37
+    },
+    "all_families_combined": {
+      "spearman": 0.5267899478425794,
+      "alpha": 10000.0,
+      "n_test": 37
+    }
+  }
+}

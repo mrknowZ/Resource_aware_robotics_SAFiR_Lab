@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-21T17:40:54.298794+00:00",
+  "status": "blocked",
+  "errors": [
+    "imu: insufficient messages (0)",
+    "imu: rate below 40 Hz",
+    "odom: insufficient messages (0)",
+    "odom: rate below 20 Hz",
+    "points: insufficient messages (0)",
+    "points: rate below 5 Hz",
+    "rgb: insufficient messages (0)",
+    "rgb: rate below 5 Hz",
+    "rgb_info: insufficient messages (0)",
+    "depth: insufficient messages (0)",
+    "depth: rate below 5 Hz",
+    "depth_info: insufficient messages (0)",
+    "tf: insufficient messages (0)",
+    "tf: rate below 1 Hz",
+    "tf_static: insufficient messages (0)",
+    "battery: insufficient messages (0)",
+    "battery: rate below 0.2 Hz"
+  ],
+  "warnings": [
+    "gnss: insufficient messages (0)",
+    "scan: insufficient messages (0)",
+    "diagnostics: insufficient messages (0)",
+    "cmd_vel: insufficient messages (0)",
+    "IMU timing does not support [1.0, 30.0] Hz; do not generate that Mz label"
+  ],
+  "streams": {
+    "imu": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "odom": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "points": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "rgb": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "rgb_info": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "depth": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "depth_info": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "tf": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "tf_static": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "battery": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "gnss": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "scan": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "diagnostics": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "cmd_vel": {
+      "count": 0,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": null,
+      "receipt_last_s": null,
+      "frames": [],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    }
+  },
+  "imu_nyquist_check_only": false,
+  "research_ready": false,
+  "remaining_checks": [
+    "human safety/site/flight checks",
+    "IMU model/filtering/bias and label band",
+    "independent common-frame pose and calibrated transforms",
+    "UAV exposure clock mapping, original video and per-frame geometry",
+    "image/cloud content and complete paired label-window validation"
+  ],
+  "bag_sha256": {
+    "20260921T063839Z_j100_outdoor_field_trial_0.db3": "e1967d3a005c1dcf135641901397c48995904d8818740788dd3117c65a9b680a"
+  },
+  "metadata_sha256": "3a30dd65bf7a3780eef036423d0097aba2b672307192bd739ddcfa84f25783eb"
+}

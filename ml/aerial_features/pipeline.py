@@ -145,6 +145,13 @@ def build(config_path, output):
     # the nearest frame in time -- what this did until 2026-09-21 -- put the robot
     # inside 15 of 15 patches once the patches were correctly registered. See
     # results/20260921_corrected_geometry_capture/RESULTS.md.
+    # Image extent may exceed the labelled patch: at this tile resolution a 64x64
+    # crop of exactly 2 m is a nearly featureless blur, so the network is given a
+    # wider view CENTRED ON THE SAME GROUND while the label keeps using
+    # patch_size_m. Widening the image does not widen the label.
+    context_m = float(cfg.get('image_context_m', cfg['patch_size_m']))
+    if not math.isfinite(context_m) or context_m < cfg['patch_size_m']:
+        raise ValueError('image_context_m must be finite and >= patch_size_m')
     min_lead = float(cfg.get('min_image_lead_s', 0.0))
     max_lead = float(cfg.get('max_image_lead_s', cfg['max_image_gap_s']))
     clearance = float(cfg.get('min_robot_clearance_m', 0.0))
@@ -233,7 +240,8 @@ def build(config_path, output):
                     # is where ground resolution is best and where an error in the
                     # flat-ground assumption or in airframe tilt displaces it least.
                     h = finite_array(images[k]['world_to_pixel'], (3, 3))
-                    q = h @ np.array([pose[1], pose[0], 1.0])
+                    # interpolate_pose returns x,y,yaw, matching aligned_patch.
+                    q = h @ np.array([pose[0], pose[1], 1.0])
                     if abs(q[2]) < 1e-10:
                         continue
                     centre = np.array(images[k]['image_size_px'], dtype=float) / 2.0
@@ -251,7 +259,7 @@ def build(config_path, output):
                             raise ValueError('image dimensions disagree with calibration')
                         try:
                             patch = aligned_patch(im, cand['world_to_pixel'], pose,
-                                                  cfg['patch_size_m'], cfg['image_pixels'])
+                                                  context_m, cfg['image_pixels'])
                         except ValueError:
                             # Patch falls outside this frame's support; try the next.
                             continue
@@ -267,7 +275,8 @@ def build(config_path, output):
                              'patch_id': ident, 'image': str(target), 'source_image_sha256': digest,
                              'patch_sha256': sha256(output/target), 't': float(t),
                              'image_time_mapped': float(corrected[j]), 'xy_yaw': pose.tolist(),
-                             'patch_size_m': cfg['patch_size_m'], 'alpha_s': alpha,
+                             'patch_size_m': cfg['patch_size_m'],
+                             'image_context_m': context_m, 'alpha_s': alpha,
                              'image_lead_s': float(image_lead_s),
                              'robot_clearance_m': float(robot_clearance_m),
                              'speed_m_s': speed, 'label_band_hz': band.tolist(),
@@ -288,7 +297,7 @@ def build(config_path, output):
               'domain': cfg['runs'][0]['domain'], 'config': cfg, 'inputs_sha256': inputs,
               'samples': rows, 'rejected': rejected,
               'split_counts': {s: sum(r['split']==s for r in rows) for s in ['train','val','test']},
-              'adaptations': ['site holdout', 'nearest single aerial view', 'planar precomputed homography',
+              'adaptations': ['site holdout', 'single aerial view preceding the label, robot clear of the patch, nearest nadir', 'planar precomputed homography',
                               'mean Momega over travel window', 'two-low-band-cycle window minimum'],
               'units': {'Mz': 'log1p acceleration band power', 'Momega': 'rad/s'}}
     (output/'dataset.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')

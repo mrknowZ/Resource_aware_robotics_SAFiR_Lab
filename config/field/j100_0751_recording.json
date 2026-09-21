@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "namespace": "/j100_0751",
+  "equipment": {
+    "robot": "Jackal J100",
+    "lidar": "Velodyne VLP-16",
+    "camera": "Intel RealSense D435",
+    "uav": "DJI Mini 5 Pro",
+    "imu": "UNVERIFIED"
+  },
+  "label_band_hz": [
+    1.0,
+    30.0
+  ],
+  "topics": {
+    "imu": {
+      "candidates": [
+        "{ns}/sensors/imu_0/data"
+      ],
+      "type": "sensor_msgs/msg/Imu",
+      "required": true,
+      "min_hz": 40,
+      "max_gap_s": 0.1
+    },
+    "odom": {
+      "candidates": [
+        "{ns}/platform/odom"
+      ],
+      "type": "nav_msgs/msg/Odometry",
+      "required": true,
+      "min_hz": 20,
+      "max_gap_s": 0.1
+    },
+    "points": {
+      "candidates": [
+        "{ns}/sensors/lidar3d_0/points"
+      ],
+      "type": "sensor_msgs/msg/PointCloud2",
+      "required": true,
+      "min_hz": 5,
+      "max_gap_s": 0.5
+    },
+    "rgb": {
+      "candidates": [
+        "{ns}/sensors/camera_0/color/image_raw",
+        "{ns}/sensors/camera_0/camera/color/image_raw"
+      ],
+      "type": "sensor_msgs/msg/Image",
+      "required": true,
+      "min_hz": 5,
+      "max_gap_s": 0.5
+    },
+    "rgb_info": {
+      "candidates": [
+        "{ns}/sensors/camera_0/color/camera_info",
+        "{ns}/sensors/camera_0/camera/color/camera_info"
+      ],
+      "type": "sensor_msgs/msg/CameraInfo",
+      "required": true,
+      "min_hz": 0
+    },
+    "depth": {
+      "candidates": [
+        "{ns}/sensors/camera_0/depth/image_rect_raw",
+        "{ns}/sensors/camera_0/camera/depth/image_rect_raw"
+      ],
+      "type": "sensor_msgs/msg/Image",
+      "required": true,
+      "min_hz": 5,
+      "max_gap_s": 0.5
+    },
+    "depth_info": {
+      "candidates": [
+        "{ns}/sensors/camera_0/depth/camera_info",
+        "{ns}/sensors/camera_0/camera/depth/camera_info"
+      ],
+      "type": "sensor_msgs/msg/CameraInfo",
+      "required": true,
+      "min_hz": 0
+    },
+    "tf": {
+      "candidates": [
+        "{ns}/tf"
+      ],
+      "type": "tf2_msgs/msg/TFMessage",
+      "required": true,
+      "min_hz": 1,
+      "max_gap_s": 1
+    },
+    "tf_static": {
+      "candidates": [
+        "{ns}/tf_static"
+      ],
+      "type": "tf2_msgs/msg/TFMessage",
+      "required": true,
+      "min_hz": 0,
+      "transient_local": true
+    },
+    "battery": {
+      "candidates": [
+        "{ns}/platform/bms/state"
+      ],
+      "type": "sensor_msgs/msg/BatteryState",
+      "required": true,
+      "min_hz": 0.2,
+      "max_gap_s": 5
+    },
+    "gnss": {
+      "candidates": [
+        "{ns}/sensors/gps_0/fix"
+      ],
+      "type": "sensor_msgs/msg/NavSatFix",
+      "required": false,
+      "min_hz": 0
+    },
+    "scan": {
+      "candidates": [
+        "{ns}/sensors/lidar3d_0/scan"
+      ],
+      "type": "sensor_msgs/msg/LaserScan",
+      "required": false,
+      "min_hz": 0
+    },
+    "diagnostics": {
+      "candidates": [
+        "{ns}/diagnostics"
+      ],
+      "type": "diagnostic_msgs/msg/DiagnosticArray",
+      "required": false,
+      "min_hz": 0
+    },
+    "cmd_vel": {
+      "candidates": [
+        "{ns}/cmd_vel"
+      ],
+      "type": "geometry_msgs/msg/TwistStamped",
+      "required": false,
+      "min_hz": 0
+    }
+  }
+}

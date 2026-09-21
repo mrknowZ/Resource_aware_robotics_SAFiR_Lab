@@ -1,0 +1,41 @@
+{
+  "metric": "Mz",
+  "epochs": 40,
+  "batch_size": 16,
+  "lr": 5e-05,
+  "seed": 0,
+  "device": "cpu",
+  "pixels": 224,
+  "patch_grid": 14,
+  "optimizer": "Adam",
+  "loss": "MSE on train-normalized labels",
+  "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "backbone_frozen": true,
+  "feature_dim": 384,
+  "pooling": "mean over DINOv3 patch tokens (global average pooling)",
+  "head": [
+    384,
+    256,
+    64,
+    1
+  ],
+  "output": "sigmoid",
+  "preprocessing": "RGB resize bilinear to a multiple of 16; ImageNet mean/std normalization",
+  "backbone_stubbed": false,
+  "model_name": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "dataset_sha256": "82102e173cd481ed2ff5b17c3817659d0cfd1ed697ea5bce2d1e1fed1d1b397d",
+  "domain": "synthetic",
+  "torch": "2.10.0+cu128",
+  "torchvision": "0.25.0+cu128",
+  "numpy": "2.2.6",
+  "git_commit": "b632193495e2da60d2ff2b3e696bd17cbb779f10",
+  "git_dirty": true,
+  "normalization": {
+    "min": 5.259072701473413e-31,
+    "max": 1.335532531633237,
+    "constant": 0.05536366667524116
+  },
+  "test_used_for_selection": false,
+  "label_units": "log1p acceleration band power",
+  "single_seed_preliminary": true
+}

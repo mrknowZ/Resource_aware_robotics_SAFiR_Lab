@@ -21,4 +21,4 @@ echo "ROS 2 Wrapper built!"
 echo "=== Launching Unreal Engine (Blocks Environment) ==="
 echo "Unreal Editor will now open. When it loads, click the green 'Play' button in the toolbar to start the simulation."
 echo "Keep this terminal open."
-"$UE_EDITOR" "$BLOCKS_PROJECT"
+"$UE_EDITOR" "$BLOCKS_PROJECT" /Game/CityMapCalibrated

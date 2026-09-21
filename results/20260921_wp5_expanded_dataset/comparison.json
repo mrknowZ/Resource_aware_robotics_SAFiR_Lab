@@ -1,0 +1,91 @@
+{
+  "experiment_id": "20260921_wp5_expanded_dataset",
+  "metric": "Mz",
+  "generated_utc": "2026-09-21",
+  "dataset": {
+    "train": 104,
+    "val": 23,
+    "test": 40,
+    "max_speed_variation_fraction": 0.2,
+    "source_runs": 8,
+    "label_band_hz": [
+      1.0,
+      30.0
+    ],
+    "patch_size_m": 2.0
+  },
+  "protocol": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 40,
+    "device": "cpu",
+    "splits": "run-level holdout"
+  },
+  "constant": {
+    "rmse": 0.30167647238624123,
+    "mae": 0.14533970977064065,
+    "value": 0.05536366667524116
+  },
+  "target_test": {
+    "mean": 0.1439622420795474,
+    "std": 0.2883729987840991,
+    "max": 1.2122457697834603
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean": 0.3304536871141686,
+      "rmse_sd": 0.02683773588180864,
+      "mae_mean": 0.2088113563476651,
+      "mae_sd": 0.025621942034157227,
+      "rmse_per_seed": [
+        0.31589698170534464,
+        0.3140394077783818,
+        0.3614246718587794
+      ],
+      "spearman_mean": -0.051532207629768616,
+      "spearman_sd": 0.01844892464539567,
+      "pred_std_over_target_std": 0.3698141038841466,
+      "beats_constant_rmse_seeds": 0,
+      "t_vs_constant": 1.8572206772060447,
+      "rmse_vs_constant_pct": 9.539098127308865
+    },
+    "dinov2": {
+      "rmse_mean": 0.2878512598806413,
+      "rmse_sd": 0.005863824110257817,
+      "mae_mean": 0.16718146674770276,
+      "mae_sd": 0.014284407244094225,
+      "rmse_per_seed": [
+        0.2812999784277011,
+        0.29260844260425906,
+        0.2896453586099637
+      ],
+      "spearman_mean": 0.1735459662288931,
+      "spearman_sd": 0.10518269413759217,
+      "pred_std_over_target_std": 0.09206906934020662,
+      "beats_constant_rmse_seeds": 3,
+      "t_vs_constant": -4.083678165456237,
+      "rmse_vs_constant_pct": -4.582794407612697
+    },
+    "dinov3": {
+      "rmse_mean": 0.2914022386903388,
+      "rmse_sd": 0.0012806722904071188,
+      "mae_mean": 0.18364295182143983,
+      "mae_sd": 0.004420300228773207,
+      "rmse_per_seed": [
+        0.290288956588906,
+        0.2911159243819829,
+        0.29280183510012747
+      ],
+      "spearman_mean": -0.08524077548467794,
+      "spearman_sd": 0.0401502399277265,
+      "pred_std_over_target_std": 0.09026381239123099,
+      "beats_constant_rmse_seeds": 3,
+      "t_vs_constant": -13.89543203474954,
+      "rmse_vs_constant_pct": -3.405712621416544
+    }
+  },
+  "headline": "DINOv2 and DINOv3 beat the constant predictor on RMSE in 3/3 seeds, but this is a calibration artifact, not terrain awareness: predictions carry ~9% of the target spread, rank correlation is ~0 or negative, and no model reliably separates two test runs whose true mean Mz differs 5x."
+}

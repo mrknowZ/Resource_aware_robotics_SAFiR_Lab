@@ -1,0 +1,62 @@
+{
+  "metric": "Mz",
+  "units": "log1p acceleration band power",
+  "domain": "synthetic",
+  "classification": "single_seed_preliminary",
+  "checkpoint_sha256": "1f02f68a8f46aa8c005fece89261415502dca64a9006bf4356b653ce97c8f776",
+  "dataset_sha256": "82102e173cd481ed2ff5b17c3817659d0cfd1ed697ea5bce2d1e1fed1d1b397d",
+  "overall": {
+    "resnet18": {
+      "n": 40,
+      "rmse": 0.31589698170534464,
+      "mae": 0.1793146589978425
+    },
+    "constant": {
+      "n": 40,
+      "rmse": 0.30167647238624123,
+      "mae": 0.14533970977064065
+    }
+  },
+  "inference_including_io_ms_per_patch": 9.91488207509974,
+  "outside_training_label_range": 0,
+  "site_id": {
+    "site_20260920_203501": {
+      "resnet18": {
+        "n": 20,
+        "rmse": 0.4227159763415604,
+        "mae": 0.2577757646353721
+      },
+      "constant": {
+        "n": 20,
+        "rmse": 0.4127011498383437,
+        "mae": 0.22723913666583787
+      }
+    },
+    "site_20260920_210552": {
+      "resnet18": {
+        "n": 20,
+        "rmse": 0.14454414359182813,
+        "mae": 0.10085355336031294
+      },
+      "constant": {
+        "n": 20,
+        "rmse": 0.1081441117441082,
+        "mae": 0.06344028287544341
+      }
+    }
+  },
+  "terrain": {
+    "citymap_mixed": {
+      "resnet18": {
+        "n": 40,
+        "rmse": 0.31589698170534464,
+        "mae": 0.1793146589978425
+      },
+      "constant": {
+        "n": 40,
+        "rmse": 0.30167647238624123,
+        "mae": 0.14533970977064065
+      }
+    }
+  }
+}

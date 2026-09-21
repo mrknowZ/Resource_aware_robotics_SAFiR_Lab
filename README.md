@@ -13,6 +13,7 @@ Research implementation for Clearpath Jackal field data and HERCULES UAV–UGV s
 - [Experiments](docs/status/EXPERIMENT_PROTOCOL.md) and [data management](docs/guides/DATA_MANAGEMENT.md)
 - [Paper method and adaptation notes](docs/plans/reimpl_uav_terrain_awareness_PLAN.md)
 - [HERCULES capture pilot](docs/plans/HERCULES_PILOT_PLAN.md)
+- [Jackal + Mini 5 Pro outdoor recording](docs/guides/JACKAL_OUTDOOR_CAPTURE.md) — passive preflight, required sensor streams and post-recording audit
 - [Graphify code navigation](docs/reference/CODEBASE_KNOWLEDGE.md)
 
 ## Data flow

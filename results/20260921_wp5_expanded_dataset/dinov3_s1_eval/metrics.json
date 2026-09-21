@@ -1,0 +1,64 @@
+{
+  "metric": "Mz",
+  "units": "log1p acceleration band power",
+  "domain": "synthetic",
+  "classification": "single_seed_preliminary",
+  "checkpoint_sha256": "0345bfd0623bb8118bcc9e399d03a874aec1bbae958cb01bd3cf448e70be7bb0",
+  "dataset_sha256": "82102e173cd481ed2ff5b17c3817659d0cfd1ed697ea5bce2d1e1fed1d1b397d",
+  "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "backbone_stubbed": false,
+  "overall": {
+    "dinov3": {
+      "n": 40,
+      "rmse": 0.2911159243819829,
+      "mae": 0.183818288105007
+    },
+    "constant": {
+      "n": 40,
+      "rmse": 0.30167647238624123,
+      "mae": 0.14533970977064065
+    }
+  },
+  "inference_including_io_ms_per_patch": 32.41061604931019,
+  "outside_training_label_range": 0,
+  "site_id": {
+    "site_20260920_203501": {
+      "dinov3": {
+        "n": 20,
+        "rmse": 0.3881755113502518,
+        "mae": 0.24758428113306938
+      },
+      "constant": {
+        "n": 20,
+        "rmse": 0.4127011498383437,
+        "mae": 0.22723913666583787
+      }
+    },
+    "site_20260920_210552": {
+      "dinov3": {
+        "n": 20,
+        "rmse": 0.13717410559403442,
+        "mae": 0.12005229507694466
+      },
+      "constant": {
+        "n": 20,
+        "rmse": 0.1081441117441082,
+        "mae": 0.06344028287544341
+      }
+    }
+  },
+  "terrain": {
+    "citymap_mixed": {
+      "dinov3": {
+        "n": 40,
+        "rmse": 0.2911159243819829,
+        "mae": 0.183818288105007
+      },
+      "constant": {
+        "n": 40,
+        "rmse": 0.30167647238624123,
+        "mae": 0.14533970977064065
+      }
+    }
+  }
+}

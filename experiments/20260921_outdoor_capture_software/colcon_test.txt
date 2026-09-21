@@ -1,0 +1,91 @@
+Starting >>> resource_aware_bringup
+--- output: resource_aware_bringup
+UpdateCTestConfiguration  from :/tmp/outdoor_capture_colcon_build/resource_aware_bringup/CTestConfiguration.ini
+Parse Config file:/tmp/outdoor_capture_colcon_build/resource_aware_bringup/CTestConfiguration.ini
+   Site: holetown-desktop
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20260921-1742 - Experimental
+UpdateCTestConfiguration  from :/tmp/outdoor_capture_colcon_build/resource_aware_bringup/CTestConfiguration.ini
+Parse Config file:/tmp/outdoor_capture_colcon_build/resource_aware_bringup/CTestConfiguration.ini
+Test project /tmp/outdoor_capture_colcon_build/resource_aware_bringup
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_watchdog_cleanup
+
+1: Test command: /home/holetown/ros2_env/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_cleanup.xunit.xml" "--package-name" "resource_aware_bringup" "--output-file" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_cleanup.txt" "--command" "/home/holetown/ros2_env/bin/python3" "-u" "-m" "pytest" "/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py" "-o" "cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_cleanup/.cache" "--junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_cleanup.xunit.xml" "--junit-prefix=resource_aware_bringup"
+1: Test timeout computed to be: 30
+1: -- run_test.py: invoking following command in '/tmp/outdoor_capture_colcon_build/resource_aware_bringup':
+1:  - /home/holetown/ros2_env/bin/python3 -u -m pytest /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py -o cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_cleanup/.cache --junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_cleanup.xunit.xml --junit-prefix=resource_aware_bringup
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0
+1: cachedir: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_cleanup/.cache
+1: rootdir: /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test
+1: collected 6 items
+1: 
+1: ../../../home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py . [ 16%]
+1: .....                                                                    [100%]
+1: 
+1: - generated xml file: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_cleanup.xunit.xml -
+1: ============================== 6 passed in 0.26s ===============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_cleanup.xunit.xml'
+1/3 Test #1: test_watchdog_cleanup .............   Passed    0.54 sec
+test 2
+    Start 2: test_watchdog_lifecycle
+
+2: Test command: /home/holetown/ros2_env/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_lifecycle.xunit.xml" "--package-name" "resource_aware_bringup" "--output-file" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_lifecycle.txt" "--command" "/home/holetown/ros2_env/bin/python3" "-u" "-m" "pytest" "/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py" "-o" "cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_lifecycle/.cache" "--junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_lifecycle.xunit.xml" "--junit-prefix=resource_aware_bringup"
+2: Test timeout computed to be: 30
+2: -- run_test.py: invoking following command in '/tmp/outdoor_capture_colcon_build/resource_aware_bringup':
+2:  - /home/holetown/ros2_env/bin/python3 -u -m pytest /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py -o cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_lifecycle/.cache --junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_lifecycle.xunit.xml --junit-prefix=resource_aware_bringup
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0
+2: cachedir: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_lifecycle/.cache
+2: rootdir: /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test
+2: collected 15 items
+2: 
+2: ../../../home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py . [  6%]
+2: ..............                                                           [100%]
+2: 
+2: - generated xml file: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_lifecycle.xunit.xml -
+2: ============================== 15 passed in 0.20s ==============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_lifecycle.xunit.xml'
+2/3 Test #2: test_watchdog_lifecycle ...........   Passed    0.43 sec
+test 3
+    Start 3: test_watchdog_stop_confirmation
+
+3: Test command: /home/holetown/ros2_env/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_stop_confirmation.xunit.xml" "--package-name" "resource_aware_bringup" "--output-file" "/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_stop_confirmation.txt" "--command" "/home/holetown/ros2_env/bin/python3" "-u" "-m" "pytest" "/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py" "-o" "cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_stop_confirmation/.cache" "--junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_stop_confirmation.xunit.xml" "--junit-prefix=resource_aware_bringup"
+3: Test timeout computed to be: 30
+3: -- run_test.py: invoking following command in '/tmp/outdoor_capture_colcon_build/resource_aware_bringup':
+3:  - /home/holetown/ros2_env/bin/python3 -u -m pytest /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py -o cache_dir=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_stop_confirmation/.cache --junit-xml=/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_stop_confirmation.xunit.xml --junit-prefix=resource_aware_bringup
+3: ============================= test session starts ==============================
+3: platform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0
+3: cachedir: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/ament_cmake_pytest/test_watchdog_stop_confirmation/.cache
+3: rootdir: /home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test
+3: collected 52 items
+3: 
+3: ../../../home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py . [  1%]
+3: ...................................................                      [100%]
+3: 
+3: - generated xml file: /tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_stop_confirmation.xunit.xml -
+3: ============================== 52 passed in 0.21s ==============================
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/tmp/outdoor_capture_colcon_build/resource_aware_bringup/test_results/resource_aware_bringup/test_watchdog_stop_confirmation.xunit.xml'
+3/3 Test #3: test_watchdog_stop_confirmation ...   Passed    0.45 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Label Time Summary:
+pytest    =   1.42 sec*proc (3 tests)
+
+Total Test time (real) =   1.43 sec
+---
+Finished <<< resource_aware_bringup [1.45s]
+
+Summary: 1 package finished [1.73s]

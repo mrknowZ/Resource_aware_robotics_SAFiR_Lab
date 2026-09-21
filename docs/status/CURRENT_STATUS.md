@@ -1,5 +1,28 @@
 # Current status
 
+## Outdoor recording software preparation — 2026-09-21
+
+User-confirmed equipment: Jackal `/j100_0751`, VLP-16, D435 and DJI Mini 5 Pro.
+The passive recorder now requires actual sensor messages, saves exact topic/config/source
+snapshots, records static TF with appropriate QoS and audits closed SQLite bags.
+The old September 21 outdoor bag was checked read-only and contains only two global
+`/tf_static` messages; it is not a usable field recording and remains preserved.
+The aerial candidate-ranking X/Y error is corrected and regression-tested.
+
+Validation: 68 focused software tests pass; isolated `resource_aware_bringup` colcon
+build succeeds and its 76 tests pass. Tests use explicitly identified fixtures,
+offline decoding and a dummy non-ROS recorder process; no live robot/UAV test,
+driver changes, physical motion or training occurred.
+
+**Not field-approved or research-ready:** actual field topics/QoS, IMU model/filter/bias,
+50 Hz versus 1–30 Hz compatibility, pose/calibration, video synchronization and a real
+bag/video-to-patch adapter remain to verify/complete. First next action is a secured
+stationary preflight and 60-second smoke recording by the operator on the field laptop.
+See [runbook](../guides/JACKAL_OUTDOOR_CAPTURE.md) and
+[software evidence](../../experiments/20260921_outdoor_capture_software/README.md).
+
+Earlier dated entries below are retained as historical evidence.
+
 Updated: 2026-09-14. Scope: [UAV-assisted terrain awareness with a DINO extension](../plans/RESEARCH_SCOPE.md). Active work is M1 data readiness plus preparatory label code. Original Phase 1 remains unpassed; this is not a phase-completion announcement.
 
 ## Evidence inventory

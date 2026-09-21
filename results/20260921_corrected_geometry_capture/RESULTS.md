@@ -1,5 +1,20 @@
 # First corrected-geometry capture — registration fixed, and a second flaw exposed
 
+> **RETRACTED 2026-09-21 — the rank-correlation figures below are single-split
+> artefacts.** Every Spearman number in this document was measured on one
+> held-out run. Under leave-one-run-out cross-validation over all 9 runs
+> (`scripts/loro_cv.py`), the colour ridge scores pooled rho = **+0.012**, not
+> +0.347 or +0.417, and per-fold rho ranges from **-0.456 to +0.444** with a
+> standard deviation of 0.34 — larger than any effect claimed here. No model's
+> 95% confidence interval excludes zero. The +0.347 figure is reproducible as
+> **fold 2 alone**. Three independent computations agree on the pooled value
+> (+0.012, +0.012, +0.015).
+>
+> What survives: the geometric corrections, the registration verification, and
+> the descriptive observations about what the patches look like. What does not:
+> any ranking of models, and the claim that a colour baseline beats deep
+> features. See `results/20260921_SYNTHESIS.md`.
+
 **Date:** 2026-09-21 · **Capture:** `experiments/20260921_024528_autonomous_avoid_capture`
 **Started from the user's placement** at `(33.82, 33.73, 1.23)`.
 
