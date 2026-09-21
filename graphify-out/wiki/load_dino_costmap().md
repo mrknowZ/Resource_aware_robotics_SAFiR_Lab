@@ -39,9 +39,9 @@ sequenceDiagram
     participant P30 as train()
     participant P31 as train()
     participant P32 as .sample()
-    participant P33 as ._poll_entry()
-    participant P34 as export_evaluation_artifacts()
-    participant P35 as load_backbone()
+    participant P33 as load_backbone()
+    participant P34 as ._poll_entry()
+    participant P35 as export_evaluation_artifacts()
     participant P36 as .connect()
     participant P37 as inspect_bag()
     participant P38 as main()
@@ -91,28 +91,30 @@ sequenceDiagram
     participant P82 as run_all_adversarial_tests()
     participant P83 as main()
     participant P84 as .takeoff_callback()
-    participant P85 as .do_GET()
-    participant P86 as .takeoff_cb()
-    participant P87 as .land_cb()
-    participant P88 as .land_callback()
-    participant P89 as ValueError
-    participant P90 as .update()
-    participant P91 as .test_non_square_token_counts_raise_runtime_error()
-    participant P92 as .test_fixture_without_allow_fixture_prohibited()
-    participant P93 as test_zero_variance_costmap_rejection()
-    participant P94 as test_invalid_shape_tokens_rejected()
-    participant P95 as test_nan_tokens_rejected()
-    participant P96 as _build_mlp_head()
-    participant P97 as .test_strictly_flat_arrays_rejected()
-    participant P98 as .test_std_below_min_acceptable_variance_rejected()
-    participant P99 as .test_std_exactly_at_threshold_rejected()
-    participant P100 as .test_single_pixel_perturbation_rejected()
-    participant P101 as .test_out_of_bounds_clipping_to_constant_rejected()
-    participant P102 as .test_valid_variance_accepted()
-    participant P103 as .test_unsupported_tensor_dimensions()
-    participant P104 as .test_nan_and_inf_detection()
-    participant P105 as .test_out_of_range_costs_clipping()
-    participant P106 as .test_quarantine_path_strictly_prohibited()
+    participant P85 as generate_launch_description()
+    participant P86 as .do_GET()
+    participant P87 as .takeoff_cb()
+    participant P88 as .land_cb()
+    participant P89 as .land_callback()
+    participant P90 as .__init__()
+    participant P91 as ValueError
+    participant P92 as .update()
+    participant P93 as .test_non_square_token_counts_raise_runtime_error()
+    participant P94 as .test_fixture_without_allow_fixture_prohibited()
+    participant P95 as test_zero_variance_costmap_rejection()
+    participant P96 as test_invalid_shape_tokens_rejected()
+    participant P97 as test_nan_tokens_rejected()
+    participant P98 as _build_mlp_head()
+    participant P99 as .test_strictly_flat_arrays_rejected()
+    participant P100 as .test_std_below_min_acceptable_variance_rejected()
+    participant P101 as .test_std_exactly_at_threshold_rejected()
+    participant P102 as .test_single_pixel_perturbation_rejected()
+    participant P103 as .test_out_of_bounds_clipping_to_constant_rejected()
+    participant P104 as .test_valid_variance_accepted()
+    participant P105 as .test_unsupported_tensor_dimensions()
+    participant P106 as .test_nan_and_inf_detection()
+    participant P107 as .test_out_of_range_costs_clipping()
+    participant P108 as .test_quarantine_path_strictly_prohibited()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -185,10 +187,10 @@ sequenceDiagram
     P33-->>- P1: return
     P1->>+ P34: calls
     P34-->>- P1: return
-    P1->>+ P35: calls
-    P35-->>- P1: return
     P1->>+ P3: calls
     P3-->>- P1: return
+    P1->>+ P35: calls
+    P35-->>- P1: return
     P1->>+ P36: calls
     P36-->>- P1: return
     P1->>+ P37: calls
@@ -305,32 +307,32 @@ sequenceDiagram
     P87-->>- P1: return
     P1->>+ P88: calls
     P88-->>- P1: return
-    P0->>+ P89: calls
-    P89-->>- P0: return
-    P0->>+ P90: calls
-    P90-->>- P0: return
-    P0->>+ P47: calls
-    P47-->>- P0: return
+    P1->>+ P89: calls
+    P89-->>- P1: return
+    P1->>+ P90: calls
+    P90-->>- P1: return
     P0->>+ P91: calls
     P91-->>- P0: return
     P0->>+ P92: calls
     P92-->>- P0: return
+    P0->>+ P47: calls
+    P47-->>- P0: return
+    P0->>+ P93: calls
+    P93-->>- P0: return
+    P0->>+ P94: calls
+    P94-->>- P0: return
     P0->>+ P72: calls
     P72-->>- P0: return
     P0->>+ P73: calls
     P73-->>- P0: return
     P0->>+ P74: calls
     P74-->>- P0: return
-    P0->>+ P93: calls
-    P93-->>- P0: return
+    P0->>+ P95: calls
+    P95-->>- P0: return
     P0->>+ P75: calls
     P75-->>- P0: return
     P0->>+ P76: calls
     P76-->>- P0: return
-    P0->>+ P94: calls
-    P94-->>- P0: return
-    P0->>+ P95: calls
-    P95-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
     P0->>+ P97: calls
@@ -353,6 +355,10 @@ sequenceDiagram
     P105-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
+    P0->>+ P107: calls
+    P107-->>- P0: return
+    P0->>+ P108: calls
+    P108-->>- P0: return
 ```
 
 ## Connections by Relation

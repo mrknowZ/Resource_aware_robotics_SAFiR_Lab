@@ -1,5 +1,9 @@
 # Current status
 
+## Passive terrain geometry prototype — 2026-09-21
+
+User-requested slope/height/obstacle mapping is implemented in the separate `terrain_geometry` ROS package. Live simulator LiDAR and RViz were checked; ten fixture/ROS tests pass. It produces a 2.5D surface with 3D visualizations and a geometric cost projection. No physical motion or Nav2 integration; field accuracy, motion compensation and navigation acceptance remain unverified. See [usage and limitations](../guides/TERRAIN_GEOMETRY_RVIZ.md).
+
 ## Current findings and remediation — 2026-09-21
 
 Read [issue resolution](ISSUE_RESOLUTION_20260921.md) first. DINOv2/DINOv3 and context/earlier-frame selection are implemented; previous model rankings were retracted. Cross-validation failure handling, camera mounting projection and scripted-import provenance are now corrected. Clock alignment, terrain-plane validity and field sensor/paired-data acceptance remain open. Older dated sections below are historical and do not override this update.

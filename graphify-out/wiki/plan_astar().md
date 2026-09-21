@@ -38,11 +38,11 @@ sequenceDiagram
     participant P29 as train()
     participant P30 as evaluate()
     participant P31 as welch_psd()
-    participant P32 as export_evaluation_artifacts()
-    participant P33 as compute_mz()
-    participant P34 as load_backbone()
-    participant P35 as audit_bag()
-    participant P36 as main()
+    participant P32 as load_backbone()
+    participant P33 as main()
+    participant P34 as export_evaluation_artifacts()
+    participant P35 as compute_mz()
+    participant P36 as audit_bag()
     participant P37 as evaluate()
     participant P38 as load_nadir_camera_intrinsics()
     participant P39 as main()
@@ -54,55 +54,61 @@ sequenceDiagram
     participant P45 as load_manifest()
     participant P46 as validate_splits()
     participant P47 as build_images_manifest()
-    participant P48 as project()
-    participant P49 as normalization()
-    participant P50 as aligned_patch()
-    participant P51 as window_labels()
-    participant P52 as .__init__()
-    participant P53 as validate_predictions()
-    participant P54 as errors()
-    participant P55 as nadir_world_to_pixel()
-    participant P56 as write_pipeline_config()
-    participant P57 as time_series()
-    participant P58 as interpolate_pose()
-    participant P59 as .__init__()
-    participant P60 as validate_node_names()
-    participant P61 as decode_rgb()
-    participant P62 as astar()
-    participant P63 as .__getitem__()
-    participant P64 as _read_space_table()
-    participant P65 as finite_array()
-    participant P66 as normalize_namespace()
-    participant P67 as resolve_service_name()
-    participant P68 as ._validate_configuration()
-    participant P69 as load_config()
-    participant P70 as cluster()
-    participant P71 as .__getitem__()
-    participant P72 as interp_1d()
-    participant P73 as .add()
-    participant P74 as .test_artifact_export_with_varied_parameters()
-    participant P75 as test_astar_optimality_across_randomized_costmaps()
-    participant P76 as test_astar_uniform_cost_returns_valid_path()
-    participant P77 as test_astar_dino_terrain_cost_chooses_lower_cost_than_uniform()
-    participant P78 as test_astar_corner_cutting_prevention()
-    participant P79 as test_corner_cutting_diagonal_wall_quadrant_isolation()
-    participant P80 as _is_obstacle_cell()
-    participant P81 as test_astar_boundary_edges_and_corners()
-    participant P82 as test_astar_impassable_barrier_with_passage()
-    participant P83 as test_parameter_sweeps_beta()
-    participant P84 as test_4_connectivity_vs_8_connectivity()
-    participant P85 as test_corner_cutting_checkerboard_complete_isolation()
-    participant P86 as test_corner_cutting_checkerboard_with_perimeter_detour()
-    participant P87 as test_corner_cutting_anti_diagonal_wall()
-    participant P88 as test_corner_cutting_single_corner_policy_toggle()
-    participant P89 as test_edge_case_completely_closed_box()
-    participant P90 as test_edge_case_single_cell_maze_spiral()
-    participant P91 as test_edge_case_start_equals_goal_variations()
-    participant P92 as test_edge_case_start_and_goal_in_pockets()
-    participant P93 as test_edge_case_minimal_grids()
-    participant P94 as test_astar_start_equals_goal()
-    participant P95 as test_astar_impassable_barrier_completely_blocked()
-    participant P96 as test_astar_out_of_bounds_raises_error()
+    participant P48 as estimate()
+    participant P49 as project()
+    participant P50 as normalization()
+    participant P51 as aligned_patch()
+    participant P52 as window_labels()
+    participant P53 as .__init__()
+    participant P54 as validate_predictions()
+    participant P55 as errors()
+    participant P56 as nadir_world_to_pixel()
+    participant P57 as write_pipeline_config()
+    participant P58 as time_series()
+    participant P59 as interpolate_pose()
+    participant P60 as .__init__()
+    participant P61 as validate_node_names()
+    participant P62 as transform()
+    participant P63 as .receive()
+    participant P64 as decode_rgb()
+    participant P65 as astar()
+    participant P66 as .__getitem__()
+    participant P67 as _read_space_table()
+    participant P68 as finite_array()
+    participant P69 as normalize_namespace()
+    participant P70 as resolve_service_name()
+    participant P71 as ._validate_configuration()
+    participant P72 as load_config()
+    participant P73 as cluster()
+    participant P74 as .__getitem__()
+    participant P75 as interp_1d()
+    participant P76 as rotation()
+    participant P77 as .__init__()
+    participant P78 as .__post_init__()
+    participant P79 as .add()
+    participant P80 as .test_artifact_export_with_varied_parameters()
+    participant P81 as test_astar_optimality_across_randomized_costmaps()
+    participant P82 as test_astar_uniform_cost_returns_valid_path()
+    participant P83 as test_astar_dino_terrain_cost_chooses_lower_cost_than_uniform()
+    participant P84 as test_astar_corner_cutting_prevention()
+    participant P85 as test_corner_cutting_diagonal_wall_quadrant_isolation()
+    participant P86 as _is_obstacle_cell()
+    participant P87 as test_astar_boundary_edges_and_corners()
+    participant P88 as test_astar_impassable_barrier_with_passage()
+    participant P89 as test_parameter_sweeps_beta()
+    participant P90 as test_4_connectivity_vs_8_connectivity()
+    participant P91 as test_corner_cutting_checkerboard_complete_isolation()
+    participant P92 as test_corner_cutting_checkerboard_with_perimeter_detour()
+    participant P93 as test_corner_cutting_anti_diagonal_wall()
+    participant P94 as test_corner_cutting_single_corner_policy_toggle()
+    participant P95 as test_edge_case_completely_closed_box()
+    participant P96 as test_edge_case_single_cell_maze_spiral()
+    participant P97 as test_edge_case_start_equals_goal_variations()
+    participant P98 as test_edge_case_start_and_goal_in_pockets()
+    participant P99 as test_edge_case_minimal_grids()
+    participant P100 as test_astar_start_equals_goal()
+    participant P101 as test_astar_impassable_barrier_completely_blocked()
+    participant P102 as test_astar_out_of_bounds_raises_error()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -251,22 +257,22 @@ sequenceDiagram
     P71-->>- P1: return
     P1->>+ P72: calls
     P72-->>- P1: return
-    P0->>+ P73: calls
-    P73-->>- P0: return
-    P0->>+ P5: calls
-    P5-->>- P0: return
-    P0->>+ P74: calls
-    P74-->>- P0: return
-    P0->>+ P75: calls
-    P75-->>- P0: return
-    P0->>+ P76: calls
-    P76-->>- P0: return
-    P0->>+ P77: calls
-    P77-->>- P0: return
-    P0->>+ P78: calls
-    P78-->>- P0: return
+    P1->>+ P73: calls
+    P73-->>- P1: return
+    P1->>+ P74: calls
+    P74-->>- P1: return
+    P1->>+ P75: calls
+    P75-->>- P1: return
+    P1->>+ P76: calls
+    P76-->>- P1: return
+    P1->>+ P77: calls
+    P77-->>- P1: return
+    P1->>+ P78: calls
+    P78-->>- P1: return
     P0->>+ P79: calls
     P79-->>- P0: return
+    P0->>+ P5: calls
+    P5-->>- P0: return
     P0->>+ P80: calls
     P80-->>- P0: return
     P0->>+ P81: calls
@@ -301,6 +307,18 @@ sequenceDiagram
     P95-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
+    P0->>+ P97: calls
+    P97-->>- P0: return
+    P0->>+ P98: calls
+    P98-->>- P0: return
+    P0->>+ P99: calls
+    P99-->>- P0: return
+    P0->>+ P100: calls
+    P100-->>- P0: return
+    P0->>+ P101: calls
+    P101-->>- P0: return
+    P0->>+ P102: calls
+    P102-->>- P0: return
 ```
 
 ## Connections by Relation

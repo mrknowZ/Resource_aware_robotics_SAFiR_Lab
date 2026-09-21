@@ -2,27 +2,27 @@
   "hotspots": [
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.871,
+      "risk": 0.819,
       "type": "CLASS"
     },
     {
       "label": "SpawnGuard",
-      "risk": 0.642,
+      "risk": 0.624,
+      "type": "CLASS"
+    },
+    {
+      "label": "MapFreshnessProbe",
+      "risk": 0.437,
       "type": "CLASS"
     },
     {
       "label": "build()",
-      "risk": 0.469,
+      "risk": 0.417,
       "type": "FUNCTION"
     },
     {
-      "label": "MapFreshnessProbe",
-      "risk": 0.454,
-      "type": "CLASS"
-    },
-    {
       "label": "HerculesROSBridge",
-      "risk": 0.438,
+      "risk": 0.403,
       "type": "CLASS"
     }
   ],

@@ -1,0 +1,18 @@
+terrain_mapper:
+  ros__parameters:
+    input_topic: /terrain/input_points
+    fixed_frame: terrain_map
+    tracking_frame: terrain_sensor
+    resolution: 0.4
+    width_m: 24.0
+    min_points: 3
+    fit_radius_cells: 2
+    min_neighbors: 6
+    slope_limit_deg: 20.0
+    obstacle_height_m: 0.25
+    step_height_m: 0.20
+    max_plane_residual_m: 0.10
+    max_age_s: 2.0
+    update_hz: 2.0
+    max_points: 100000
+    max_frames: 20

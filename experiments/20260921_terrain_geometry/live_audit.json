@@ -1,0 +1,44 @@
+{
+  "status": {
+    "domain": "geometry_only",
+    "navigation_approved": false,
+    "state": "mapping",
+    "input_points": 53163,
+    "known_cells": 1272,
+    "hazard_cells": 831,
+    "received_clouds": 167,
+    "rejected_clouds": 0,
+    "note": "2.5D surface; no free-space ray tracing, negative-obstacle guarantee or overhang clearance"
+  },
+  "surface": {
+    "frame": "terrain_map",
+    "points": 1103,
+    "fields": {
+      "z": {
+        "min": -1.046104073524475,
+        "median": -0.485469251871109,
+        "max": 0.5833142399787903
+      },
+      "slope_deg": {
+        "min": 0.04522749036550522,
+        "median": 4.109969139099121,
+        "max": 65.0779037475586
+      },
+      "obstacle_height": {
+        "min": 0.0,
+        "median": 0.12184546887874603,
+        "max": 2.0503931045532227
+      },
+      "step_height": {
+        "min": 0.0007458448526449502,
+        "median": 0.22837473452091217,
+        "max": 1.5901639461517334
+      },
+      "cost": {
+        "min": 8.0,
+        "median": 100.0,
+        "max": 100.0
+      }
+    }
+  }
+}

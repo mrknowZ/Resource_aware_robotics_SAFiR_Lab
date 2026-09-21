@@ -1,16 +1,14 @@
-# [ValueError & sha256()] Cluster
+# [sha256() & train()] Cluster
 
-> 107 nodes · cohesion 0.04
+> 88 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- **ValueError** (49 connections)
 - [sha256()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L12) (21 connections)
-- [train()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L107) (15 connections)
+- [train()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L107) (16 connections)
+- [train()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L90) (15 connections)
 - [evaluate()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L149) (14 connections)
-- [train()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L90) (14 connections)
-- [load_backbone()](file:///home/holetown/resource_aware_exploration/ml/dinov2/features.py#L57) (12 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L73) (11 connections)
+- [load_backbone()](file:///home/holetown/resource_aware_exploration/ml/dinov2/features.py#L57) (13 connections)
 - [baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L1) (10 connections)
 - [evaluate()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L172) (10 connections)
 - [Patches](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L38) (10 connections)
@@ -29,7 +27,9 @@
 - [test_fixture_training_evaluation_and_integrity()](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py#L25) (8 connections)
 - [test_evaluate_rejects_backbone_stub_mismatch()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_regressor.py#L81) (8 connections)
 - [normalization()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L22) (7 connections)
-- *... and 82 more nodes in this community*
+- [test_features.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_features.py#L1) (7 connections)
+- [DinoV3Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py#L50) (7 connections)
+- *... and 63 more nodes in this community*
 
 ## Class Diagram
 
@@ -94,14 +94,11 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py)
-- [/home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py)
-- [/home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py)
-- [/home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py)
 
 ## Audit Trail
 
-- EXTRACTED: 295 (56%)
-- INFERRED: 233 (44%)
+- EXTRACTED: 255 (60%)
+- INFERRED: 169 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

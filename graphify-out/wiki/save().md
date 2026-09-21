@@ -16,10 +16,10 @@ sequenceDiagram
     participant P7 as train()
     participant P8 as train()
     participant P9 as .sample()
-    participant P10 as ._poll_entry()
-    participant P11 as export_evaluation_artifacts()
-    participant P12 as load_backbone()
-    participant P13 as main()
+    participant P10 as load_backbone()
+    participant P11 as ._poll_entry()
+    participant P12 as main()
+    participant P13 as export_evaluation_artifacts()
     participant P14 as .connect()
     participant P15 as inspect_bag()
     participant P16 as load_nadir_camera_intrinsics()
@@ -74,47 +74,49 @@ sequenceDiagram
     participant P65 as main()
     participant P66 as find_drone_image_dir()
     participant P67 as .takeoff_callback()
-    participant P68 as .do_GET()
-    participant P69 as .takeoff_cb()
-    participant P70 as .land_cb()
-    participant P71 as .land_callback()
-    participant P72 as ValueError
-    participant P73 as sha256()
-    participant P74 as test_fixture_training_evaluation_and_integrity()
-    participant P75 as validate_splits()
-    participant P76 as test_evaluate_rejects_backbone_stub_mismatch()
-    participant P77 as test_fixture_training_evaluation_and_integrity()
-    participant P78 as gaussian_smooth_1d()
-    participant P79 as window_labels()
-    participant P80 as aligned_patch()
-    participant P81 as interpolate_pose()
-    participant P82 as test_view_ranking_projects_xy_not_yx()
-    participant P83 as finite_array()
-    participant P84 as test_hercules_import_feeds_pipeline_build()
-    participant P85 as read_csv()
-    participant P86 as test_fixture_end_to_end_reproducible()
-    participant P87 as test_unverified_calibration_rejected()
-    participant P88 as test_stationary_data_cannot_generate_dataset()
-    participant P89 as test_clock_offset_and_stale_images_are_rejected()
-    participant P90 as test_gap_during_travel_window_rejected()
-    participant P91 as main()
-    participant P92 as make_fixture()
-    participant P93 as close()
-    participant P94 as measure()
-    participant P95 as make_hercules_fixture()
-    participant P96 as annotate()
-    participant P97 as main()
-    participant P98 as fig_bars()
+    participant P68 as generate_launch_description()
+    participant P69 as .do_GET()
+    participant P70 as .takeoff_cb()
+    participant P71 as .land_cb()
+    participant P72 as .land_callback()
+    participant P73 as .__init__()
+    participant P74 as ValueError
+    participant P75 as sha256()
+    participant P76 as test_fixture_training_evaluation_and_integrity()
+    participant P77 as validate_splits()
+    participant P78 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P79 as test_fixture_training_evaluation_and_integrity()
+    participant P80 as gaussian_smooth_1d()
+    participant P81 as window_labels()
+    participant P82 as aligned_patch()
+    participant P83 as interpolate_pose()
+    participant P84 as test_view_ranking_projects_xy_not_yx()
+    participant P85 as finite_array()
+    participant P86 as test_hercules_import_feeds_pipeline_build()
+    participant P87 as read_csv()
+    participant P88 as test_fixture_end_to_end_reproducible()
+    participant P89 as test_unverified_calibration_rejected()
+    participant P90 as test_stationary_data_cannot_generate_dataset()
+    participant P91 as test_clock_offset_and_stale_images_are_rejected()
+    participant P92 as test_gap_during_travel_window_rejected()
+    participant P93 as main()
+    participant P94 as make_fixture()
+    participant P95 as close()
+    participant P96 as measure()
+    participant P97 as make_hercules_fixture()
+    participant P98 as annotate()
     participant P99 as main()
-    participant P100 as fig_diagnostics()
-    participant P101 as .test_non_square_token_counts_raise_runtime_error()
-    participant P102 as .test_fixture_without_allow_fixture_prohibited()
-    participant P103 as test_zero_variance_costmap_rejection()
-    participant P104 as test_invalid_shape_tokens_rejected()
-    participant P105 as test_nan_tokens_rejected()
-    participant P106 as test_camera_mount_translation_changes_projection()
-    participant P107 as fig_scatter()
-    participant P108 as main()
+    participant P100 as fig_bars()
+    participant P101 as main()
+    participant P102 as fig_diagnostics()
+    participant P103 as .test_non_square_token_counts_raise_runtime_error()
+    participant P104 as .test_fixture_without_allow_fixture_prohibited()
+    participant P105 as test_zero_variance_costmap_rejection()
+    participant P106 as test_invalid_shape_tokens_rejected()
+    participant P107 as test_nan_tokens_rejected()
+    participant P108 as test_camera_mount_translation_changes_projection()
+    participant P109 as fig_scatter()
+    participant P110 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -259,14 +261,14 @@ sequenceDiagram
     P70-->>- P2: return
     P2->>+ P71: calls
     P71-->>- P2: return
-    P1->>+ P72: calls
-    P72-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
-    P1->>+ P73: calls
-    P73-->>- P1: return
+    P2->>+ P72: calls
+    P72-->>- P2: return
+    P2->>+ P73: calls
+    P73-->>- P2: return
     P1->>+ P74: calls
     P74-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
     P1->>+ P75: calls
     P75-->>- P1: return
     P1->>+ P76: calls
@@ -285,12 +287,12 @@ sequenceDiagram
     P82-->>- P1: return
     P1->>+ P83: calls
     P83-->>- P1: return
-    P1->>+ P36: calls
-    P36-->>- P1: return
     P1->>+ P84: calls
     P84-->>- P1: return
     P1->>+ P85: calls
     P85-->>- P1: return
+    P1->>+ P36: calls
+    P36-->>- P1: return
     P1->>+ P86: calls
     P86-->>- P1: return
     P1->>+ P87: calls
@@ -303,34 +305,38 @@ sequenceDiagram
     P90-->>- P1: return
     P1->>+ P91: calls
     P91-->>- P1: return
+    P1->>+ P92: calls
+    P92-->>- P1: return
+    P1->>+ P93: calls
+    P93-->>- P1: return
     P0->>+ P7: calls
     P7-->>- P0: return
     P0->>+ P8: calls
     P8-->>- P0: return
-    P0->>+ P11: calls
-    P11-->>- P0: return
+    P0->>+ P12: calls
+    P12-->>- P0: return
     P0->>+ P13: calls
     P13-->>- P0: return
-    P0->>+ P92: calls
-    P92-->>- P0: return
-    P0->>+ P93: calls
-    P93-->>- P0: return
     P0->>+ P94: calls
     P94-->>- P0: return
     P0->>+ P95: calls
     P95-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
-    P0->>+ P76: calls
-    P76-->>- P0: return
     P0->>+ P97: calls
     P97-->>- P0: return
-    P0->>+ P82: calls
-    P82-->>- P0: return
     P0->>+ P98: calls
     P98-->>- P0: return
+    P0->>+ P78: calls
+    P78-->>- P0: return
     P0->>+ P99: calls
     P99-->>- P0: return
+    P0->>+ P84: calls
+    P84-->>- P0: return
+    P0->>+ P100: calls
+    P100-->>- P0: return
+    P0->>+ P101: calls
+    P101-->>- P0: return
     P0->>+ P37: calls
     P37-->>- P0: return
     P0->>+ P38: calls
@@ -343,10 +349,6 @@ sequenceDiagram
     P41-->>- P0: return
     P0->>+ P42: calls
     P42-->>- P0: return
-    P0->>+ P100: calls
-    P100-->>- P0: return
-    P0->>+ P101: calls
-    P101-->>- P0: return
     P0->>+ P102: calls
     P102-->>- P0: return
     P0->>+ P103: calls
@@ -361,6 +363,10 @@ sequenceDiagram
     P107-->>- P0: return
     P0->>+ P108: calls
     P108-->>- P0: return
+    P0->>+ P109: calls
+    P109-->>- P0: return
+    P0->>+ P110: calls
+    P110-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -369,8 +375,8 @@ sequenceDiagram
 - [[build()]] `INFERRED`
 - [[train()]] `INFERRED`
 - [[train()]] `INFERRED`
-- [[export_evaluation_artifacts()]] `INFERRED`
 - [[main()]] `INFERRED`
+- [[export_evaluation_artifacts()]] `INFERRED`
 - [[make_fixture()]] `INFERRED`
 - [[close()]] `INFERRED`
 - [[measure()]] `INFERRED`

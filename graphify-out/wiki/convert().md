@@ -39,10 +39,10 @@ sequenceDiagram
     participant P30 as train()
     participant P31 as train()
     participant P32 as .sample()
-    participant P33 as ._poll_entry()
-    participant P34 as export_evaluation_artifacts()
-    participant P35 as load_backbone()
-    participant P36 as main()
+    participant P33 as load_backbone()
+    participant P34 as ._poll_entry()
+    participant P35 as main()
+    participant P36 as export_evaluation_artifacts()
     participant P37 as .connect()
     participant P38 as inspect_bag()
     participant P39 as load_nadir_camera_intrinsics()
@@ -91,28 +91,30 @@ sequenceDiagram
     participant P82 as main()
     participant P83 as find_drone_image_dir()
     participant P84 as .takeoff_callback()
-    participant P85 as .do_GET()
-    participant P86 as .takeoff_cb()
-    participant P87 as .land_cb()
-    participant P88 as .land_callback()
-    participant P89 as main()
-    participant P90 as aligned_patch()
-    participant P91 as read_pose_world_frame()
-    participant P92 as read_imu_txt()
-    participant P93 as .__getitem__()
-    participant P94 as test_hercules_import_feeds_pipeline_build()
-    participant P95 as convert_pose_table()
-    participant P96 as convert_imu_table()
-    participant P97 as .__getitem__()
-    participant P98 as test_fixture_domain_rejected_for_real_config()
-    participant P99 as grab()
-    participant P100 as get_image()
-    participant P101 as test_missing_husky_imu_raises()
-    participant P102 as test_missing_drone_images_raises()
-    participant P103 as test_gravity_sign_warning_flagged()
-    participant P104 as write_csv()
-    participant P105 as write_provenance_files()
-    participant P106 as patch_features()
+    participant P85 as generate_launch_description()
+    participant P86 as .do_GET()
+    participant P87 as .takeoff_cb()
+    participant P88 as .land_cb()
+    participant P89 as .land_callback()
+    participant P90 as .__init__()
+    participant P91 as main()
+    participant P92 as aligned_patch()
+    participant P93 as read_pose_world_frame()
+    participant P94 as read_imu_txt()
+    participant P95 as .__getitem__()
+    participant P96 as test_hercules_import_feeds_pipeline_build()
+    participant P97 as convert_pose_table()
+    participant P98 as convert_imu_table()
+    participant P99 as .__getitem__()
+    participant P100 as test_fixture_domain_rejected_for_real_config()
+    participant P101 as grab()
+    participant P102 as get_image()
+    participant P103 as test_missing_husky_imu_raises()
+    participant P104 as test_missing_drone_images_raises()
+    participant P105 as test_gravity_sign_warning_flagged()
+    participant P106 as write_csv()
+    participant P107 as write_provenance_files()
+    participant P108 as patch_features()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -305,18 +307,18 @@ sequenceDiagram
     P87-->>- P1: return
     P1->>+ P88: calls
     P88-->>- P1: return
-    P0->>+ P36: calls
-    P36-->>- P0: return
+    P1->>+ P89: calls
+    P89-->>- P1: return
+    P1->>+ P90: calls
+    P90-->>- P1: return
+    P0->>+ P35: calls
+    P35-->>- P0: return
     P0->>+ P39: calls
     P39-->>- P0: return
     P0->>+ P43: calls
     P43-->>- P0: return
     P0->>+ P41: calls
     P41-->>- P0: return
-    P0->>+ P89: calls
-    P89-->>- P0: return
-    P0->>+ P90: calls
-    P90-->>- P0: return
     P0->>+ P91: calls
     P91-->>- P0: return
     P0->>+ P92: calls
@@ -329,18 +331,18 @@ sequenceDiagram
     P95-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
-    P0->>+ P75: calls
-    P75-->>- P0: return
     P0->>+ P97: calls
     P97-->>- P0: return
     P0->>+ P98: calls
     P98-->>- P0: return
-    P0->>+ P83: calls
-    P83-->>- P0: return
+    P0->>+ P75: calls
+    P75-->>- P0: return
     P0->>+ P99: calls
     P99-->>- P0: return
     P0->>+ P100: calls
     P100-->>- P0: return
+    P0->>+ P83: calls
+    P83-->>- P0: return
     P0->>+ P101: calls
     P101-->>- P0: return
     P0->>+ P102: calls
@@ -353,6 +355,10 @@ sequenceDiagram
     P105-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
+    P0->>+ P107: calls
+    P107-->>- P0: return
+    P0->>+ P108: calls
+    P108-->>- P0: return
 ```
 
 ## Connections by Relation

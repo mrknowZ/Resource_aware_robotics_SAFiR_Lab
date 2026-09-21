@@ -39,10 +39,10 @@ sequenceDiagram
     participant P30 as train()
     participant P31 as train()
     participant P32 as .sample()
-    participant P33 as ._poll_entry()
-    participant P34 as export_evaluation_artifacts()
-    participant P35 as load_backbone()
-    participant P36 as main()
+    participant P33 as load_backbone()
+    participant P34 as ._poll_entry()
+    participant P35 as main()
+    participant P36 as export_evaluation_artifacts()
     participant P37 as .connect()
     participant P38 as inspect_bag()
     participant P39 as load_nadir_camera_intrinsics()
@@ -91,30 +91,32 @@ sequenceDiagram
     participant P82 as main()
     participant P83 as find_drone_image_dir()
     participant P84 as .takeoff_callback()
-    participant P85 as .do_GET()
-    participant P86 as .takeoff_cb()
-    participant P87 as .land_cb()
-    participant P88 as .land_callback()
-    participant P89 as save()
-    participant P90 as sha256()
-    participant P91 as test_fixture_training_evaluation_and_integrity()
-    participant P92 as validate_splits()
-    participant P93 as test_evaluate_rejects_backbone_stub_mismatch()
-    participant P94 as test_fixture_training_evaluation_and_integrity()
-    participant P95 as gaussian_smooth_1d()
-    participant P96 as window_labels()
-    participant P97 as aligned_patch()
-    participant P98 as interpolate_pose()
-    participant P99 as test_view_ranking_projects_xy_not_yx()
-    participant P100 as finite_array()
-    participant P101 as test_hercules_import_feeds_pipeline_build()
-    participant P102 as read_csv()
-    participant P103 as test_fixture_end_to_end_reproducible()
-    participant P104 as test_unverified_calibration_rejected()
-    participant P105 as test_stationary_data_cannot_generate_dataset()
-    participant P106 as test_clock_offset_and_stale_images_are_rejected()
-    participant P107 as test_gap_during_travel_window_rejected()
-    participant P108 as main()
+    participant P85 as generate_launch_description()
+    participant P86 as .do_GET()
+    participant P87 as .takeoff_cb()
+    participant P88 as .land_cb()
+    participant P89 as .land_callback()
+    participant P90 as .__init__()
+    participant P91 as save()
+    participant P92 as sha256()
+    participant P93 as test_fixture_training_evaluation_and_integrity()
+    participant P94 as validate_splits()
+    participant P95 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P96 as test_fixture_training_evaluation_and_integrity()
+    participant P97 as gaussian_smooth_1d()
+    participant P98 as window_labels()
+    participant P99 as aligned_patch()
+    participant P100 as interpolate_pose()
+    participant P101 as test_view_ranking_projects_xy_not_yx()
+    participant P102 as finite_array()
+    participant P103 as test_hercules_import_feeds_pipeline_build()
+    participant P104 as read_csv()
+    participant P105 as test_fixture_end_to_end_reproducible()
+    participant P106 as test_unverified_calibration_rejected()
+    participant P107 as test_stationary_data_cannot_generate_dataset()
+    participant P108 as test_clock_offset_and_stale_images_are_rejected()
+    participant P109 as test_gap_during_travel_window_rejected()
+    participant P110 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -307,12 +309,12 @@ sequenceDiagram
     P87-->>- P1: return
     P1->>+ P88: calls
     P88-->>- P1: return
+    P1->>+ P89: calls
+    P89-->>- P1: return
+    P1->>+ P90: calls
+    P90-->>- P1: return
     P0->>+ P3: calls
     P3-->>- P0: return
-    P0->>+ P89: calls
-    P89-->>- P0: return
-    P0->>+ P90: calls
-    P90-->>- P0: return
     P0->>+ P91: calls
     P91-->>- P0: return
     P0->>+ P92: calls
@@ -333,12 +335,12 @@ sequenceDiagram
     P99-->>- P0: return
     P0->>+ P100: calls
     P100-->>- P0: return
-    P0->>+ P58: calls
-    P58-->>- P0: return
     P0->>+ P101: calls
     P101-->>- P0: return
     P0->>+ P102: calls
     P102-->>- P0: return
+    P0->>+ P58: calls
+    P58-->>- P0: return
     P0->>+ P103: calls
     P103-->>- P0: return
     P0->>+ P104: calls
@@ -351,6 +353,10 @@ sequenceDiagram
     P107-->>- P0: return
     P0->>+ P108: calls
     P108-->>- P0: return
+    P0->>+ P109: calls
+    P109-->>- P0: return
+    P0->>+ P110: calls
+    P110-->>- P0: return
 ```
 
 ## Connections by Relation
