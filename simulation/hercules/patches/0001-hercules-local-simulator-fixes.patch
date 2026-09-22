@@ -1,0 +1,1139 @@
+From 802f33483b8267c992812235181b45e0a045f83e Mon Sep 17 00:00:00 2001
+From: mrknowZ <alisherhaderi5@gmail.com>
+Date: Tue, 22 Sep 2026 15:32:09 -0400
+Subject: [PATCH] Preserve local simulator fixes: kinematics, skid-steer
+ control, suspension, Cesium
+
+These changes existed only on the working disk and were not in any git history.
+Several are load-bearing: without them captured data is silently invalid, with
+no visible symptom at capture time. Committing so they survive a rebuild, an
+engine migration, or a machine change.
+
+PawnSimApi.cpp / .h -- THE CRITICAL ONE. Kinematics were computed twice per
+frame, which destroyed both the gyro and the accelerometer, making every capture
+label-invalid. Guarded with GFrameCounter so the update runs once per frame:
+
+    extern CORE_API uint64 GFrameCounter;
+    if (last_kinematics_frame_ == GFrameCounter) return;
+    last_kinematics_frame_ = GFrameCounter;
+
+Any rebuild that loses this produces data that looks healthy and is worthless.
+Verify it survives before trusting a capture.
+
+SkidVehiclePawnApi.cpp / .h -- HEAD control restored for the skid-steer vehicle.
+SkidWheel.cpp -- suspension tuning: SuspensionMaxRaise/Drop = 1.0f,
+SpringRate = 100.0f. Wheel behaviour feeds directly into the IMU, so this
+affects the roughness label.
+
+CameraDirector.cpp / .h, SimModeWorldHero.cpp, AirSimSettings.hpp,
+Blocks.Build.cs -- supporting changes for the multi-vehicle UAV/UGV setup.
+
+CesiumAirSimSubsystem.cpp / .h -- new: Cesium tileset streaming alongside AirSim.
+
+UnrealLidarSensor.cpp -- local modification. NOTE: this file currently
+segfaults on foliage-dense scenes, SIGSEGV at UnrealLidarSensor.cpp:309, a null
+dereference inside the parallel ray loop. It killed a forest-map session on
+2026-09-22. Autonomous capture drives on LiDAR avoidance and will hit it;
+passive manual capture does not touch LiDAR. Committed as-is so the crash is
+reproducible and the fix has a baseline to diff against.
+
+PythonClient/hero/drone_follow_husky.py -- UAV follower client.
+octomap_server/CMakeLists.txt -- build fix.
+
+Engine: Unreal Engine 5.2.1. The plugin has not been built against any other
+engine version.
+---
+ AirLib/include/common/AirSimSettings.hpp      |   2 +
+ PythonClient/hero/drone_follow_husky.py       |  69 +++++
+ Unreal/Environments/Blocks/.ignore            |   8 +-
+ .../Environments/Blocks/Blocks.code-workspace |   2 +-
+ .../Blocks/Config/DefaultEngine.ini           |  29 ++-
+ .../Blocks/Source/Blocks/Blocks.Build.cs      |   7 +-
+ .../Source/Blocks/CesiumAirSimSubsystem.cpp   | 125 +++++++++
+ .../Source/Blocks/CesiumAirSimSubsystem.h     |  31 +++
+ .../Plugins/AirSim/Source/CameraDirector.cpp  | 238 +++++++++++++++++-
+ Unreal/Plugins/AirSim/Source/CameraDirector.h |   9 +-
+ Unreal/Plugins/AirSim/Source/PawnSimApi.cpp   |  26 +-
+ Unreal/Plugins/AirSim/Source/PawnSimApi.h     |   4 +
+ .../UnrealSensors/UnrealLidarSensor.cpp       |   4 +-
+ .../Vehicles/Multirotor/SimModeWorldHero.cpp  |  46 +++-
+ .../Vehicles/SkidSteer/SkidVehiclePawnApi.cpp |  71 +++---
+ .../Vehicles/SkidSteer/SkidVehiclePawnApi.h   |   8 +-
+ .../Source/Vehicles/SkidSteer/SkidWheel.cpp   |   2 +-
+ .../octomap_server/CMakeLists.txt             |   3 +
+ 18 files changed, 625 insertions(+), 59 deletions(-)
+ create mode 100755 PythonClient/hero/drone_follow_husky.py
+ create mode 100644 Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.cpp
+ create mode 100644 Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.h
+
+diff --git a/AirLib/include/common/AirSimSettings.hpp b/AirLib/include/common/AirSimSettings.hpp
+index 8b765c8e..c7fb4a70 100644
+--- a/AirLib/include/common/AirSimSettings.hpp
++++ b/AirLib/include/common/AirSimSettings.hpp
+@@ -807,6 +807,8 @@ namespace airlib
+                 initial_view_mode = 6; // ECameraDirectorMode::CAMREA_DIRECTOR_MODE_NODISPLAY;
+             else if (view_mode_string == "Front")
+                 initial_view_mode = 7; // ECameraDirectorMode::CAMREA_DIRECTOR_MODE_FRONT;
++            else if (view_mode_string == "TopDown")
++                initial_view_mode = 8; // ECameraDirectorMode::CAMERA_DIRECTOR_MODE_TOP_DOWN;
+             else
+                 error_messages.push_back("ViewMode setting is not recognized: " + view_mode_string);
+         }
+diff --git a/PythonClient/hero/drone_follow_husky.py b/PythonClient/hero/drone_follow_husky.py
+new file mode 100755
+index 00000000..7c95dd9d
+--- /dev/null
++++ b/PythonClient/hero/drone_follow_husky.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++import time
++import sys
++import os
++
++# Ensure setup_path finds hercules_cosysairsim
++script_dir = os.path.dirname(os.path.abspath(__file__))
++sys.path.append(os.path.abspath(os.path.join(script_dir, "..")))
++import setup_path
++import hercules_cosysairsim as airsim
++
++print("==================================================")
++print(" HERCULES: Autonomous UAV-UGV Coordinated Flight ")
++print("==================================================")
++print("Connecting to Drone1 (port 41451) and Husky1 (port 41452)...")
++print("NOTE: Make sure you clicked 'Play' in Unreal Editor!")
++
++# Try to connect with retry
++drone_client = None
++husky_client = None
++
++while True:
++    try:
++        drone_client = airsim.MultirotorClient(port=41451)
++        drone_client.confirmConnection()
++        husky_client = airsim.CarClient(port=41452)
++        husky_client.confirmConnection()
++        break
++    except Exception as e:
++        print("Waiting for Unreal Engine simulation to start... (Click 'Play' in the editor)", flush=True)
++        time.sleep(2)
++
++print("\n Connected successfully to both Husky1 and Drone1!")
++
++# Enable API control for Drone
++drone_client.enableApiControl(True, "Drone1")
++drone_client.armDisarm(True, "Drone1")
++
++print(" Drone1 taking off...")
++drone_client.takeoffAsync(vehicle_name="Drone1").join()
++
++FOLLOW_HEIGHT = -5.0  # 5 meters altitude (NED coordinate: negative is up)
++FOLLOW_SPEED = 2.5    # meters per second
++
++print(f" Drone1 hovering at {-FOLLOW_HEIGHT}m altitude.")
++print("\n>>> ACTIVE: Drone1 is now tracking Husky1 in real-time! <<<")
++print(">>> Drive Husky1 using the Arrow Keys in Unreal Editor! <<<")
++print("Press Ctrl+C to safely land and exit.\n")
++
++try:
++    while True:
++        # Get Husky pose
++        husky_pose = husky_client.simGetVehiclePose("Husky1")
++        hx = husky_pose.position.x_val
++        hy = husky_pose.position.y_val
++
++        # Move Drone towards Husky's current location while maintaining altitude
++        drone_client.moveToPositionAsync(hx, hy, FOLLOW_HEIGHT, FOLLOW_SPEED, vehicle_name="Drone1")
++        time.sleep(0.1)
++
++except KeyboardInterrupt:
++    print("\nExiting. Landing Drone1 safely...")
++    try:
++        drone_client.landAsync(vehicle_name="Drone1").join()
++        drone_client.armDisarm(False, "Drone1")
++        drone_client.enableApiControl(False, "Drone1")
++    except Exception:
++        pass
++    print("Mission ended.")
+diff --git a/Unreal/Environments/Blocks/.ignore b/Unreal/Environments/Blocks/.ignore
+index 66a36bd5..92ffe4d2 100644
+--- a/Unreal/Environments/Blocks/.ignore
++++ b/Unreal/Environments/Blocks/.ignore
+@@ -1,4 +1,10 @@
++/Content
+ /Intermediate
+ /.vscode
+ /Saved
+-/Content
++/DerivedDataCache
++/Plugins/AirSim/Content
++/Plugins/AirSim/Intermediate
++/Plugins/CesiumForUnreal/CesiumForUnreal/Content
++/Plugins/CesiumForUnreal/CesiumForUnreal/Shaders
++/Plugins/CesiumForUnreal/CesiumForUnreal/Intermediate
+diff --git a/Unreal/Environments/Blocks/Blocks.code-workspace b/Unreal/Environments/Blocks/Blocks.code-workspace
+index 1ad158fe..b0444400 100644
+--- a/Unreal/Environments/Blocks/Blocks.code-workspace
++++ b/Unreal/Environments/Blocks/Blocks.code-workspace
+@@ -6,7 +6,7 @@
+ 		},
+ 		{
+ 			"name": "UE5",
+-			"path": "/home/sgarimella34/multi-robot-coordination/UnrealEngine"
++			"path": "/home/holetown/hercules_ws/UE_5.2"
+ 		}
+ 	],
+ 	"settings": {
+diff --git a/Unreal/Environments/Blocks/Config/DefaultEngine.ini b/Unreal/Environments/Blocks/Config/DefaultEngine.ini
+index 453bce1b..ea83769b 100644
+--- a/Unreal/Environments/Blocks/Config/DefaultEngine.ini
++++ b/Unreal/Environments/Blocks/Config/DefaultEngine.ini
+@@ -1,14 +1,14 @@
+ [/Script/EngineSettings.GameMapsSettings]
+-EditorStartupMap=/Game/FlyingCPP/Maps/FlyingExampleMap
++EditorStartupMap=/Game/CityMapCalibrated
+ LocalMapOptions=
+ TransitionMap=
+ bUseSplitscreen=True
+ TwoPlayerSplitscreenLayout=Horizontal
+ ThreePlayerSplitscreenLayout=FavorTop
+ GameInstanceClass=/Script/Engine.GameInstance
+-GameDefaultMap=/Game/FlyingCPP/Maps/FlyingExampleMap
+-ServerDefaultMap=/Engine/Maps/Entry
+-GlobalDefaultGameMode=/Script/Blocks.BlocksGameMode
++GameDefaultMap=/Game/CityMapCalibrated
++ServerDefaultMap=/Game/CityMapCalibrated
++GlobalDefaultGameMode=/Script/AirSim.AirSimGameMode
+ GlobalDefaultServerGameMode=None
+ 
+ [/Script/IOSRuntimeSettings.IOSRuntimeSettings]
+@@ -46,7 +46,7 @@ BounceThresholdVelocity=200.000000
+ FrictionCombineMode=Average
+ RestitutionCombineMode=Average
+ MaxAngularVelocity=3600.000000
+-MaxDepenetrationVelocity=0.000000
++MaxDepenetrationVelocity=100.000000
+ ContactOffsetMultiplier=0.010000
+ MinContactOffset=0.000100
+ MaxContactOffset=1.000000
+@@ -59,10 +59,10 @@ bDisableActiveActors=False
+ bDisableCCD=False
+ bEnableEnhancedDeterminism=False
+ MaxPhysicsDeltaTime=0.033333
+-bSubstepping=False
++bSubstepping=True
+ bSubsteppingAsync=False
+-MaxSubstepDeltaTime=0.016667
+-MaxSubsteps=6
++MaxSubstepDeltaTime=0.010000
++MaxSubsteps=10
+ SyncSceneSmoothingFactor=0.000000
+ AsyncSceneSmoothingFactor=0.990000
+ InitialAverageFrameRate=0.016667
+@@ -122,6 +122,8 @@ r.RayTracing.Skylight=True
+ r.RayTracing.Shadows=True
+ r.Lumen.HardwareRayTracing=True
+ r.Shadow.Virtual.Enable=1
++r.Shadow.Virtual.MaxPhysicalPages=8192
++r.Shadow.Virtual.MaxPhysicalPagesSceneCapture=2048
+ r.Nanite.ProjectEnabled=True
+ 
+ [/Script/LinuxTargetPlatform.LinuxTargetSettings]
+@@ -134,3 +136,14 @@ SoundCueCookQualityIndex=-1
+ +TargetedRHIs=SF_VULKAN_SM5
+ +TargetedRHIs=SF_VULKAN_SM6
+ 
++
++[/Script/CesiumRuntime.CesiumRuntimeSettings]
++; Disk guardrail for the Sherbrooke smoke test — cap the shared request cache
++; (~/.config/Epic/UnrealEngine/5.2/cesium-request-cache.sqlite). Defaults are
++; RequestsPerCachePrune=10000 / MaxCacheItems=4096 (~1 GB observed).
++; Raised back toward stock 2026-09-19: the 1500 cap was saturated (cache
++; measured 313 MB + 238 MB WAL), so tiles were evicted and re-downloaded every
++; run. Re-downloading dominates "tiles take too long to build", which is what
++; lets vehicles spawn before collision geometry exists and fall through.
++RequestsPerCachePrune=10000
++MaxCacheItems=4096
+diff --git a/Unreal/Environments/Blocks/Source/Blocks/Blocks.Build.cs b/Unreal/Environments/Blocks/Source/Blocks/Blocks.Build.cs
+index 46aba284..f4577085 100644
+--- a/Unreal/Environments/Blocks/Source/Blocks/Blocks.Build.cs
++++ b/Unreal/Environments/Blocks/Source/Blocks/Blocks.Build.cs
+@@ -7,9 +7,8 @@ public class Blocks : ModuleRules
+     public Blocks(ReadOnlyTargetRules Target) : base(Target)
+     {
+         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+-        bEnableExceptions = true; // win64
+-        if (Target.Platform == UnrealTargetPlatform.Linux)
+-            bEnableExceptions = false;
+-        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
++        CppStandard = CppStandardVersion.Cpp20;
++        bEnableExceptions = true;
++        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "CinematicCamera", "CesiumRuntime" });
+     }
+ }
+diff --git a/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.cpp b/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.cpp
+new file mode 100644
+index 00000000..1acac16c
+--- /dev/null
++++ b/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.cpp
+@@ -0,0 +1,125 @@
++#include "CesiumAirSimSubsystem.h"
++#include "Kismet/GameplayStatics.h"
++#include "CineCameraActor.h"
++#include "CineCameraComponent.h"
++#include "Camera/CameraComponent.h"
++
++void UCesiumAirSimSubsystem::Initialize(FSubsystemCollectionBase& Collection)
++{
++    Super::Initialize(Collection);
++    TrackedCameras.Empty();
++    TimeSinceLastUpdate = 0.0f;
++    UE_LOG(LogTemp, Log, TEXT("[CesiumAirSimSubsystem] Initialized for World: %s"), *GetWorld()->GetName());
++}
++
++void UCesiumAirSimSubsystem::Deinitialize()
++{
++    UWorld* World = GetWorld();
++    if (World)
++    {
++        ACesiumCameraManager* Manager = ACesiumCameraManager::GetDefaultCameraManager(World);
++        if (Manager)
++        {
++            for (auto& Pair : TrackedCameras)
++            {
++                Manager->RemoveCamera(Pair.Value);
++            }
++        }
++    }
++    TrackedCameras.Empty();
++    UE_LOG(LogTemp, Log, TEXT("[CesiumAirSimSubsystem] Deinitialized"));
++    Super::Deinitialize();
++}
++
++void UCesiumAirSimSubsystem::Tick(float DeltaTime)
++{
++    Super::Tick(DeltaTime);
++
++    TimeSinceLastUpdate += DeltaTime;
++    if (TimeSinceLastUpdate >= UpdateInterval)
++    {
++        TimeSinceLastUpdate = 0.0f;
++        RegisterOrUpdateCameras();
++    }
++}
++
++TStatId UCesiumAirSimSubsystem::GetStatId() const
++{
++    RETURN_QUICK_DECLARE_CYCLE_STAT(UCesiumAirSimSubsystem, STATGROUP_Tickables);
++}
++
++bool UCesiumAirSimSubsystem::DoesSupportWorldType(const EWorldType::Type WorldType) const
++{
++    return WorldType == EWorldType::PIE || WorldType == EWorldType::Game;
++}
++
++void UCesiumAirSimSubsystem::RegisterOrUpdateCameras()
++{
++    UWorld* World = GetWorld();
++    if (!World)
++    {
++        return;
++    }
++
++    ACesiumCameraManager* Manager = ACesiumCameraManager::GetDefaultCameraManager(World);
++    if (!Manager)
++    {
++        return;
++    }
++
++    TArray<AActor*> FoundActors;
++    UGameplayStatics::GetAllActorsOfClass(World, ACineCameraActor::StaticClass(), FoundActors);
++
++    // Clean up stale or destroyed camera actors
++    TArray<TWeakObjectPtr<AActor>> ToRemove;
++    for (auto& Pair : TrackedCameras)
++    {
++        if (!Pair.Key.IsValid())
++        {
++            Manager->RemoveCamera(Pair.Value);
++            ToRemove.Add(Pair.Key);
++        }
++    }
++    for (auto& Key : ToRemove)
++    {
++        TrackedCameras.Remove(Key);
++    }
++
++    // Register or update active camera actors
++    for (AActor* Actor : FoundActors)
++    {
++        if (!Actor || !IsValid(Actor))
++        {
++            continue;
++        }
++
++        UCameraComponent* CamComp = Actor->FindComponentByClass<UCineCameraComponent>();
++        if (!CamComp)
++        {
++            CamComp = Actor->FindComponentByClass<UCameraComponent>();
++        }
++
++        FVector Loc = CamComp ? CamComp->GetComponentLocation() : Actor->GetActorLocation();
++        FRotator Rot = CamComp ? CamComp->GetComponentRotation() : Actor->GetActorRotation();
++        float FOV = CamComp ? CamComp->FieldOfView : 90.0f;
++
++        FCesiumCamera CamStruct;
++        CamStruct.ViewportSize = FVector2D(1280.0f, 720.0f);
++        CamStruct.Location = Loc;
++        CamStruct.Rotation = Rot;
++        CamStruct.FieldOfViewDegrees = FOV;
++        CamStruct.OverrideAspectRatio = 1280.0f / 720.0f;
++
++        TWeakObjectPtr<AActor> WeakActor(Actor);
++        if (int32* ExistingId = TrackedCameras.Find(WeakActor))
++        {
++            Manager->UpdateCamera(*ExistingId, CamStruct);
++        }
++        else
++        {
++            int32 NewId = Manager->AddCamera(CamStruct);
++            TrackedCameras.Add(WeakActor, NewId);
++            UE_LOG(LogTemp, Log, TEXT("[CesiumAirSimSubsystem] Registered Camera Actor: %s -> ID %d"), *Actor->GetName(), NewId);
++        }
++    }
++}
+diff --git a/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.h b/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.h
+new file mode 100644
+index 00000000..7fb40490
+--- /dev/null
++++ b/Unreal/Environments/Blocks/Source/Blocks/CesiumAirSimSubsystem.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include "CoreMinimal.h"
++#include "Subsystems/WorldSubsystem.h"
++#include "CesiumCameraManager.h"
++#include "CesiumCamera.h"
++#include "CesiumAirSimSubsystem.generated.h"
++
++UCLASS()
++class BLOCKS_API UCesiumAirSimSubsystem : public UTickableWorldSubsystem
++{
++    GENERATED_BODY()
++
++public:
++    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
++    virtual void Deinitialize() override;
++
++    virtual void Tick(float DeltaTime) override;
++    virtual TStatId GetStatId() const override;
++
++    virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
++
++private:
++    void RegisterOrUpdateCameras();
++
++    UPROPERTY()
++    TMap<TWeakObjectPtr<AActor>, int32> TrackedCameras;
++
++    float UpdateInterval = 0.1f;
++    float TimeSinceLastUpdate = 0.0f;
++};
+diff --git a/Unreal/Plugins/AirSim/Source/CameraDirector.cpp b/Unreal/Plugins/AirSim/Source/CameraDirector.cpp
+index 1d34898f..6193899f 100644
+--- a/Unreal/Plugins/AirSim/Source/CameraDirector.cpp
++++ b/Unreal/Plugins/AirSim/Source/CameraDirector.cpp
+@@ -1,6 +1,7 @@
+ #include "CameraDirector.h"
+ #include "GameFramework/PlayerController.h"
+ #include "AirBlueprintLib.h"
++#include "SimMode/SimModeBase.h"
+ 
+ ACameraDirector::ACameraDirector()
+ {
+@@ -35,6 +36,9 @@ void ACameraDirector::Tick(float DeltaTime)
+     else if (mode_ == ECameraDirectorMode::CAMERA_DIRECTOR_MODE_SPRINGARM_CHASE) {
+         //do nothing, spring arm is pulling the camera with it
+     }
++    else if (mode_ == ECameraDirectorMode::CAMERA_DIRECTOR_MODE_TOP_DOWN) {
++        updateTopDownView(DeltaTime);
++    }
+     else if (mode_ == ECameraDirectorMode::CAMERA_DIRECTOR_MODE_NODISPLAY) {
+         //do nothing, we have camera turned off
+     }
+@@ -93,6 +97,9 @@ void ACameraDirector::initializeForBeginPlay(ECameraDirectorMode view_mode,
+     case ECameraDirectorMode::CAMERA_DIRECTOR_MODE_FRONT:
+         inputEventFrontView();
+         break;
++    case ECameraDirectorMode::CAMERA_DIRECTOR_MODE_TOP_DOWN:
++        inputEventTopDownView();
++        break;
+     default:
+         throw std::out_of_range("Unsupported view mode specified in CameraDirector::initializeForBeginPlay");
+     }
+@@ -188,6 +195,15 @@ void ACameraDirector::setupInputBindings()
+ {
+     UAirBlueprintLib::EnableInput(this);
+ 
++    // Primary simulation controls requested:
++    // U: Top-down view (bird's-eye view of UAV + UGV)
++    // I: UAV follow view (chase camera behind Drone1)
++    // O: UGV follow view (chase camera behind Husky1)
++    UAirBlueprintLib::BindActionToKey("inputEventTopDownView", EKeys::U, this, &ACameraDirector::inputEventTopDownView);
++    UAirBlueprintLib::BindActionToKey("inputEventUavFollowView", EKeys::I, this, &ACameraDirector::inputEventUavFollowView);
++    UAirBlueprintLib::BindActionToKey("inputEventUgvFollowView", EKeys::O, this, &ACameraDirector::inputEventUgvFollowView);
++
++    // Standard AirSim view modes
+     UAirBlueprintLib::BindActionToKey("inputEventFpvView", EKeys::F, this, &ACameraDirector::inputEventFpvView);
+     UAirBlueprintLib::BindActionToKey("inputEventFlyWithView", EKeys::B, this, &ACameraDirector::inputEventFlyWithView);
+     UAirBlueprintLib::BindActionToKey("inputEventGroundView", EKeys::Backslash, this, &ACameraDirector::inputEventGroundView);
+@@ -195,7 +211,7 @@ void ACameraDirector::setupInputBindings()
+     UAirBlueprintLib::BindActionToKey("inputEventSpringArmChaseView", EKeys::Slash, this, &ACameraDirector::inputEventSpringArmChaseView);
+     UAirBlueprintLib::BindActionToKey("inputEventBackupView", EKeys::K, this, &ACameraDirector::inputEventBackupView);
+     UAirBlueprintLib::BindActionToKey("inputEventNoDisplayView", EKeys::Hyphen, this, &ACameraDirector::inputEventNoDisplayView);
+-    UAirBlueprintLib::BindActionToKey("inputEventFrontView", EKeys::I, this, &ACameraDirector::inputEventFrontView);
++    UAirBlueprintLib::BindActionToKey("inputEventFrontView", EKeys::Nine, this, &ACameraDirector::inputEventFrontView);
+ }
+ 
+ void ACameraDirector::EndPlay(const EEndPlayReason::Type EndPlayReason)
+@@ -231,6 +247,12 @@ APIPCamera* ACameraDirector::getFrontCamera() const
+ 
+ void ACameraDirector::inputEventSpringArmChaseView()
+ {
++    AActor* target = findVehicleActor(false);
++    if (target) {
++        setFollowTarget(target, false);
++        return;
++    }
++
+     if (ExternalCamera) {
+         setMode(ECameraDirectorMode::CAMERA_DIRECTOR_MODE_SPRINGARM_CHASE);
+         ExternalCamera->showToScreen();
+@@ -356,3 +378,217 @@ void ACameraDirector::notifyViewModeChanged()
+     UGameViewportClient* gameViewport = world->GetGameViewport();
+     gameViewport->bDisableWorldRendering = nodisplay;
+ }
++
++AActor* ACameraDirector::findVehicleActor(bool find_uav)
++{
++    ASimModeBase* simmode = ASimModeBase::getSimMode();
++    if (!simmode || !simmode->getApiProvider()) {
++        return follow_actor_;
++    }
++
++    AActor* uav_actor = nullptr;
++    AActor* ugv_actor = nullptr;
++
++    // Check specific known names first
++    PawnSimApi* drone_api = simmode->getVehicleSimApi("Drone1");
++    if (drone_api && drone_api->getPawn()) {
++        uav_actor = drone_api->getPawn();
++    }
++    PawnSimApi* husky_api = simmode->getVehicleSimApi("Husky1");
++    if (husky_api && husky_api->getPawn()) {
++        ugv_actor = husky_api->getPawn();
++    }
++
++    // If not found by exact name, scan all registered vehicle APIs
++    if (!uav_actor || !ugv_actor) {
++        for (auto& sim_api : simmode->getApiProvider()->getVehicleSimApis()) {
++            PawnSimApi* pawn_sim_api = static_cast<PawnSimApi*>(sim_api);
++            if (!pawn_sim_api) continue;
++            APawn* pawn = pawn_sim_api->getPawn();
++            if (!pawn) continue;
++
++            FString name_str = FString(pawn_sim_api->getVehicleName().c_str()).ToLower();
++            if (!uav_actor && (name_str.Contains(TEXT("drone")) || name_str.Contains(TEXT("uav")) || name_str.Contains(TEXT("flight")) || name_str.Contains(TEXT("hero")))) {
++                uav_actor = pawn;
++            }
++            else if (!ugv_actor && (name_str.Contains(TEXT("husky")) || name_str.Contains(TEXT("ugv")) || name_str.Contains(TEXT("jackal")) || name_str.Contains(TEXT("car")) || name_str.Contains(TEXT("skid")))) {
++                ugv_actor = pawn;
++            }
++        }
++    }
++
++    if (find_uav) {
++        if (uav_actor) return uav_actor;
++        for (auto& sim_api : simmode->getApiProvider()->getVehicleSimApis()) {
++            PawnSimApi* pawn_sim_api = static_cast<PawnSimApi*>(sim_api);
++            if (pawn_sim_api && pawn_sim_api->getPawn() && pawn_sim_api->getPawn() != ugv_actor) {
++                return pawn_sim_api->getPawn();
++            }
++        }
++        return follow_actor_;
++    }
++    else {
++        if (ugv_actor) return ugv_actor;
++        for (auto& sim_api : simmode->getApiProvider()->getVehicleSimApis()) {
++            PawnSimApi* pawn_sim_api = static_cast<PawnSimApi*>(sim_api);
++            if (pawn_sim_api && pawn_sim_api->getPawn() && pawn_sim_api->getPawn() != uav_actor) {
++                return pawn_sim_api->getPawn();
++            }
++        }
++        return follow_actor_;
++    }
++}
++
++void ACameraDirector::setFollowTarget(AActor* new_target, bool is_uav)
++{
++    if (!new_target || !ExternalCamera || !SpringArm) {
++        return;
++    }
++
++    follow_actor_ = new_target;
++
++    // Detach SpringArm from previous parent to ensure clean re-parenting
++    SpringArm->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
++
++    // Attach SpringArm to new target
++    SpringArm->AttachToComponent(follow_actor_->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
++
++    if (is_uav) {
++        // UAV follow view: camera positioned behind and slightly above the drone
++        SpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 25.0f));
++        SpringArm->SetRelativeRotation(FRotator(-12.0f, 0.0f, 0.0f));
++        SpringArm->TargetArmLength = 220.0f;
++        SpringArm->bEnableCameraLag = false;
++        SpringArm->bEnableCameraRotationLag = false;
++    }
++    else {
++        // UGV follow view: camera positioned behind and above the rover
++        SpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 35.0f));
++        SpringArm->SetRelativeRotation(FRotator(-15.0f, 0.0f, 0.0f));
++        SpringArm->TargetArmLength = 280.0f;
++        SpringArm->bEnableCameraLag = true;
++        SpringArm->CameraLagSpeed = 10.0f;
++        SpringArm->bEnableCameraRotationLag = true;
++        SpringArm->CameraRotationLagSpeed = 10.0f;
++    }
++
++    // Attach ExternalCamera to SpringArm if not already attached
++    if (ExternalCamera->GetRootComponent()->GetAttachParent() != SpringArm) {
++        last_parent_ = ExternalCamera->GetRootComponent()->GetAttachParent();
++        ExternalCamera->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
++        ExternalCamera->AttachToComponent(SpringArm, FAttachmentTransformRules::KeepRelativeTransform);
++    }
++
++    ExternalCamera->SetActorRelativeLocation(FVector(is_uav ? -120.0f : -200.0f, 0.0f, is_uav ? 20.0f : 40.0f));
++    ExternalCamera->SetActorRelativeRotation(FRotator(is_uav ? 5.0f : 8.0f, 0.0f, 0.0f));
++
++    setMode(ECameraDirectorMode::CAMERA_DIRECTOR_MODE_SPRINGARM_CHASE);
++    ExternalCamera->showToScreen();
++    disableCameras(true, true, true);
++    notifyViewModeChanged();
++}
++
++void ACameraDirector::inputEventUavFollowView()
++{
++    AActor* target = findVehicleActor(true);
++    if (!target) {
++        UAirBlueprintLib::LogMessageString("Camera: ", "UAV vehicle not found", LogDebugLevel::Failure);
++        return;
++    }
++
++    setFollowTarget(target, true);
++    UAirBlueprintLib::LogMessageString("Camera View: ", "UAV Follow View (Drone)", LogDebugLevel::Informational);
++}
++
++void ACameraDirector::inputEventUgvFollowView()
++{
++    AActor* target = findVehicleActor(false);
++    if (!target) {
++        UAirBlueprintLib::LogMessageString("Camera: ", "UGV vehicle not found", LogDebugLevel::Failure);
++        return;
++    }
++
++    setFollowTarget(target, false);
++    UAirBlueprintLib::LogMessageString("Camera View: ", "UGV Follow View (Husky)", LogDebugLevel::Informational);
++}
++
++void ACameraDirector::inputEventTopDownView()
++{
++    if (!ExternalCamera) {
++        UAirBlueprintLib::LogMessageString("Camera is not available: ", "ExternalCamera", LogDebugLevel::Failure);
++        return;
++    }
++
++    setMode(ECameraDirectorMode::CAMERA_DIRECTOR_MODE_TOP_DOWN);
++    ExternalCamera->showToScreen();
++    disableCameras(true, true, true);
++
++    // Detach ExternalCamera from SpringArm so it can move freely overhead
++    if (ExternalCamera->GetRootComponent()->GetAttachParent() == SpringArm) {
++        ExternalCamera->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
++    }
++    SpringArm->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
++
++    AActor* uav_actor = findVehicleActor(true);
++    AActor* ugv_actor = findVehicleActor(false);
++
++    FVector focus_pos = FVector::ZeroVector;
++    float alt = 4000.0f;
++
++    if (uav_actor && ugv_actor && uav_actor != ugv_actor) {
++        FVector pos_uav = uav_actor->GetActorLocation();
++        FVector pos_ugv = ugv_actor->GetActorLocation();
++        focus_pos = (pos_uav + pos_ugv) * 0.5f;
++        float dist2d = FVector::Dist2D(pos_uav, pos_ugv);
++        alt = FMath::Clamp(dist2d * 1.8f, 3500.0f, 15000.0f);
++        focus_pos.Z = FMath::Max(pos_uav.Z, pos_ugv.Z) + alt;
++    }
++    else if (follow_actor_) {
++        focus_pos = follow_actor_->GetActorLocation();
++        focus_pos.Z += alt;
++    }
++    else {
++        focus_pos = ExternalCamera->GetActorLocation();
++        focus_pos.Z = FMath::Max(focus_pos.Z, 3500.0f);
++    }
++
++    focus_pos.X -= (alt * 0.7f);
++    ExternalCamera->SetActorLocation(focus_pos);
++    ExternalCamera->SetActorRotation(FRotator(-35.0f, 0.0f, 0.0f));
++
++    notifyViewModeChanged();
++    UAirBlueprintLib::LogMessageString("Camera View: ", "Angled Overview (UAV + UGV)", LogDebugLevel::Informational);
++}
++
++void ACameraDirector::updateTopDownView(float DeltaSeconds)
++{
++    if (!ExternalCamera) return;
++
++    AActor* uav_actor = findVehicleActor(true);
++    AActor* ugv_actor = findVehicleActor(false);
++
++    FVector target_pos = FVector::ZeroVector;
++    float alt = 4000.0f;
++
++    if (uav_actor && ugv_actor && uav_actor != ugv_actor) {
++        FVector pos_uav = uav_actor->GetActorLocation();
++        FVector pos_ugv = ugv_actor->GetActorLocation();
++        target_pos = (pos_uav + pos_ugv) * 0.5f;
++        float dist2d = FVector::Dist2D(pos_uav, pos_ugv);
++        alt = FMath::Clamp(dist2d * 1.8f, 3500.0f, 15000.0f);
++        target_pos.Z = FMath::Max(pos_uav.Z, pos_ugv.Z) + alt;
++    }
++    else if (follow_actor_) {
++        target_pos = follow_actor_->GetActorLocation();
++        target_pos.Z += alt;
++    }
++    else {
++        return;
++    }
++
++    target_pos.X -= (alt * 0.7f);
++    FVector current_pos = ExternalCamera->GetActorLocation();
++    FVector new_pos = FMath::VInterpTo(current_pos, target_pos, DeltaSeconds, 6.0f);
++    ExternalCamera->SetActorLocation(new_pos);
++    ExternalCamera->SetActorRotation(FRotator(-35.0f, 0.0f, 0.0f));
++}
+diff --git a/Unreal/Plugins/AirSim/Source/CameraDirector.h b/Unreal/Plugins/AirSim/Source/CameraDirector.h
+index 795d4309..da0c95c6 100644
+--- a/Unreal/Plugins/AirSim/Source/CameraDirector.h
++++ b/Unreal/Plugins/AirSim/Source/CameraDirector.h
+@@ -19,7 +19,8 @@ enum class ECameraDirectorMode : uint8
+     CAMERA_DIRECTOR_MODE_SPRINGARM_CHASE = 4 UMETA(DisplayName = "SpringArmChase"),
+     CAMERA_DIRECTOR_MODE_BACKUP = 5 UMETA(DisplayName = "Backup"),
+     CAMERA_DIRECTOR_MODE_NODISPLAY = 6 UMETA(DisplayName = "No Display"),
+-    CAMERA_DIRECTOR_MODE_FRONT = 7 UMETA(DisplayName = "Front")
++    CAMERA_DIRECTOR_MODE_FRONT = 7 UMETA(DisplayName = "Front"),
++    CAMERA_DIRECTOR_MODE_TOP_DOWN = 8 UMETA(DisplayName = "TopDown")
+ };
+ 
+ UCLASS()
+@@ -44,6 +45,9 @@ public:
+     void inputEventBackupView();
+     void inputEventNoDisplayView();
+     void inputEventFrontView();
++    void inputEventTopDownView();
++    void inputEventUavFollowView();
++    void inputEventUgvFollowView();
+ 
+ public:
+     ACameraDirector();
+@@ -71,6 +75,9 @@ private:
+     void attachSpringArm(bool attach);
+     void disableCameras(bool fpv, bool backup, bool front);
+     void notifyViewModeChanged();
++    AActor* findVehicleActor(bool find_uav);
++    void setFollowTarget(AActor* new_target, bool is_uav);
++    void updateTopDownView(float DeltaSeconds);
+ 
+ private:
+     typedef common_utils::Utils Utils;
+diff --git a/Unreal/Plugins/AirSim/Source/PawnSimApi.cpp b/Unreal/Plugins/AirSim/Source/PawnSimApi.cpp
+index f4b8a46d..4cfb0985 100755
+--- a/Unreal/Plugins/AirSim/Source/PawnSimApi.cpp
++++ b/Unreal/Plugins/AirSim/Source/PawnSimApi.cpp
+@@ -14,6 +14,10 @@
+ #include "Materials/MaterialParameterCollectionInstance.h"
+ #include "DrawDebugHelpers.h"
+ 
++//declared the same way as in SimModeWorldBase.h; used by updateKinematics() to run
++//at most once per rendered frame
++extern CORE_API uint64 GFrameCounter;
++
+ PawnSimApi::PawnSimApi(const Params& params)
+     : params_(params), ned_transform_(params.pawn, *params.global_transform)
+ {
+@@ -370,12 +374,12 @@ PawnSimApi::CollisionInfo PawnSimApi::getCollisionInfoAndReset()
+ 
+ FVector PawnSimApi::getUUPosition() const
+ {
+-    return params_.pawn->GetActorLocation(); // - state_.mesh_origin
++    return (params_.pawn && IsValid(params_.pawn)) ? params_.pawn->GetActorLocation() : FVector::ZeroVector;
+ }
+ 
+ FRotator PawnSimApi::getUUOrientation() const
+ {
+-    return params_.pawn->GetActorRotation();
++    return (params_.pawn && IsValid(params_.pawn)) ? params_.pawn->GetActorRotation() : FRotator::ZeroRotator;
+ }
+ 
+ void PawnSimApi::toggleTrace()
+@@ -537,6 +541,24 @@ bool PawnSimApi::canTeleportWhileMove() const
+ 
+ void PawnSimApi::updateKinematics(float dt)
+ {
++	if (!getPawn() || !IsValid(getPawn()))
++		return;
++
++	//This can be reached twice within the same rendered frame: once from the pawn's own
++	//tick (PawnSimApi::pawnTick) and once from ASimModeWorldBase::Tick, which calls
++	//updateRenderedState() on every vehicle sim api. That happens for pawn-driven ground
++	//vehicles (CPHusky/PhysXCar) whenever they run under a SimModeWorldBase-derived sim
++	//mode such as "Hero". The second invocation of a frame differences the pose against
++	//itself - the first invocation already stored the current pose in kinematics_ - so
++	//VectorMath::toAngularVelocity() sees two identical orientations and returns exactly
++	//(0,0,0), and accelerations collapse to exactly 0 for the same reason. pose and
++	//twist.linear survive because they are absolute reads rather than differences, which
++	//is why the symptom is an identically-zero gyro on an otherwise working IMU.
++	//Run at most once per frame so every finite difference spans a real time interval.
++	if (last_kinematics_frame_ == GFrameCounter)
++		return;
++	last_kinematics_frame_ = GFrameCounter;
++
+ 	//update kinematics from pawn's movement instead of physics engine
+ 
+ 	auto next_kinematics = kinematics_->getState();
+diff --git a/Unreal/Plugins/AirSim/Source/PawnSimApi.h b/Unreal/Plugins/AirSim/Source/PawnSimApi.h
+index 6cfbe4f7..26d9d631 100644
+--- a/Unreal/Plugins/AirSim/Source/PawnSimApi.h
++++ b/Unreal/Plugins/AirSim/Source/PawnSimApi.h
+@@ -171,6 +171,10 @@ private: //vars
+     mutable SimJoyStick joystick_;
+     mutable SimJoyStick::State joystick_state_;
+ 
++    //frame in which updateKinematics() last ran, so it runs at most once per frame
++    //(see PawnSimApi::updateKinematics)
++    uint64 last_kinematics_frame_ = TNumericLimits<uint64>::Max();
++
+     struct State
+     {
+         FVector start_location;
+diff --git a/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp b/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
+index dd2968d0..42517c4f 100755
+--- a/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
++++ b/Unreal/Plugins/AirSim/Source/UnrealSensors/UnrealLidarSensor.cpp
+@@ -291,7 +291,9 @@ bool UnrealLidarSensor::shootLaser(const msr::airlib::Pose &lidar_pose, const ms
+ 
+ 	FHitResult hit_result = FHitResult(ForceInit);
+ 	TArray<AActor *> actorArray;
+-	// actorArray.Add(actor_);
++	actorArray.Add(actor_); // exclude the sensor's own vehicle from its LiDAR raycast --
++	// previously commented out, causing every ray to self-intersect the vehicle's own
++	// body at near-zero range instead of the environment (found 2026-09-15).
+ 	bool is_hit;
+ 	if (params.external)
+ 	{
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldHero.cpp b/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldHero.cpp
+index 8971e16e..38507a46 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldHero.cpp
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/Multirotor/SimModeWorldHero.cpp
+@@ -10,6 +10,8 @@
+ #include "AirBlueprintLib.h"
+ #include "vehicles/multirotor/api/MultirotorApiBase.hpp"
+ #include "Vehicles/Car/CarPawnSimApi.h"
++#include "Vehicles/SkidSteer/SkidVehiclePawnSimApi.h"
++#include "Vehicles/SkidSteer/SkidVehiclePawn.h"
+ // #include "CarPawnSimApi.h"
+ #include "MultirotorPawnSimApi.h"
+ #include "physics/PhysicsBody.hpp"
+@@ -137,7 +139,8 @@ bool ASimModeWorldHero::isVehicleTypeSupported(const std::string &vehicle_type)
+     return ((vehicle_type == AirSimSettings::kVehicleTypeSimpleFlight) ||
+             (vehicle_type == AirSimSettings::kVehicleTypePhysXCar) ||
+             (vehicle_type == AirSimSettings::kVehicleTypePX4) ||
+-            (vehicle_type == AirSimSettings::kVehicleTypeArduCopterSolo));
++            (vehicle_type == AirSimSettings::kVehicleTypeArduCopterSolo) ||
++            (vehicle_type == AirSimSettings::kVehicleTypeCPHusky));
+ }
+ std::string ASimModeWorldHero::getVehiclePawnPathName(const AirSimSettings::VehicleSetting &vehicle_setting) const
+ {
+@@ -145,7 +148,11 @@ std::string ASimModeWorldHero::getVehiclePawnPathName(const AirSimSettings::Vehi
+     std::string pawn_path = vehicle_setting.pawn_path;
+     if (pawn_path == "")
+     {
+-        if (vehicle_setting.vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++        if (vehicle_setting.vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++        {
++            pawn_path = "DefaultSkidVehicle";
++        }
++        else if (vehicle_setting.vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+         {
+             pawn_path = "DefaultCar";
+         }
+@@ -159,7 +166,11 @@ std::string ASimModeWorldHero::getVehiclePawnPathName(const AirSimSettings::Vehi
+ PawnEvents *ASimModeWorldHero::getVehiclePawnEvents(APawn *pawn) const
+ {
+     std::string vehicle_type = getVehicleType(pawn);
+-    if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++    if (vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++    {
++        return static_cast<ASkidVehiclePawn *>(pawn)->getPawnEvents();
++    }
++    else if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+     {
+         return static_cast<TCarPawn *>(pawn)->getPawnEvents();
+     }
+@@ -172,7 +183,11 @@ const common_utils::UniqueValueMap<std::string, APIPCamera *> ASimModeWorldHero:
+     APawn *pawn) const
+ {
+     std::string vehicle_type = getVehicleType(pawn);
+-    if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++    if (vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++    {
++        return static_cast<const ASkidVehiclePawn *>(pawn)->getCameras();
++    }
++    else if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+     {
+         return (static_cast<const TCarPawn *>(pawn))->getCameras();
+     }
+@@ -184,7 +199,11 @@ const common_utils::UniqueValueMap<std::string, APIPCamera *> ASimModeWorldHero:
+ void ASimModeWorldHero::initializeVehiclePawn(APawn *pawn)
+ {
+     std::string vehicle_type = getVehicleType(pawn);
+-    if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++    if (vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++    {
++        static_cast<ASkidVehiclePawn *>(pawn)->initializeForBeginPlay(getSettings().engine_sound);
++    }
++    else if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+     {
+         static_cast<TCarPawn *>(pawn)->initializeForBeginPlay(getSettings().engine_sound);
+     }
+@@ -198,7 +217,15 @@ std::unique_ptr<PawnSimApi> ASimModeWorldHero::createVehicleSimApi(
+ {
+     APawn *pawn = pawn_sim_api_params.pawn;
+     std::string vehicle_type = getVehicleType(pawn);
+-    if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++    if (vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++    {
++        auto vehicle_pawn = static_cast<ASkidVehiclePawn *>(pawn_sim_api_params.pawn);
++        auto vehicle_sim_api = std::unique_ptr<PawnSimApi>(new SkidVehiclePawnSimApi(
++            pawn_sim_api_params, vehicle_pawn->getKeyBoardControls()));
++        vehicle_sim_api->initialize();
++        return vehicle_sim_api;
++    }
++    else if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+     {
+         auto vehicle_pawn = static_cast<TCarPawn *>(pawn_sim_api_params.pawn);
+         auto vehicle_sim_api = std::unique_ptr<PawnSimApi>(new CarPawnSimApi(pawn_sim_api_params, vehicle_pawn->getKeyBoardControls()));
+@@ -220,7 +247,12 @@ msr::airlib::VehicleApiBase *ASimModeWorldHero::getVehicleApi(const PawnSimApi::
+ {
+     APawn *pawn = pawn_sim_api_params.pawn;
+     std::string vehicle_type = getVehicleType(pawn);
+-    if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
++    if (vehicle_type == AirSimSettings::kVehicleTypeCPHusky)
++    {
++        const auto skid_sim_api = static_cast<const SkidVehiclePawnSimApi *>(sim_api);
++        return skid_sim_api->getVehicleApi();
++    }
++    else if (vehicle_type == AirSimSettings::kVehicleTypePhysXCar)
+     {
+         const auto car_sim_api = static_cast<const CarPawnSimApi *>(sim_api);
+         return car_sim_api->getVehicleApi();
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
+index a1e008c7..bff40f5a 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
+@@ -7,7 +7,16 @@
+ SkidVehiclePawnApi::SkidVehiclePawnApi(ASkidVehiclePawn* pawn, const msr::airlib::Kinematics::State* pawn_kinematics, msr::airlib::CarApiBase* vehicle_api)
+ 	: pawn_(pawn), pawn_kinematics_(pawn_kinematics), vehicle_api_(vehicle_api)
+ {
+-	movement_ = CastChecked<UChaosWheeledVehicleMovementComponent>(pawn->GetVehicleMovement());
++}
++
++UChaosWheeledVehicleMovementComponent* SkidVehiclePawnApi::getMovementComponent() const
++{
++	if (!pawn_.IsValid()) return nullptr;
++	ASkidVehiclePawn* pawn = pawn_.Get();
++	if (!pawn || !IsValid(pawn)) return nullptr;
++	UChaosVehicleMovementComponent* comp = pawn->getVehicleMovementComponent();
++	if (!comp || !IsValid(comp)) return nullptr;
++	return Cast<UChaosWheeledVehicleMovementComponent>(comp);
+ }
+ 
+ void SkidVehiclePawnApi::updateMovement(const msr::airlib::CarApiBase::CarControls& controls)
+@@ -59,13 +68,15 @@ void SkidVehiclePawnApi::updateMovement(const msr::airlib::CarApiBase::CarContro
+ 		if (turn_started_) {
+ 			if (controls.throttle == 0) {
+ 				// For some reason ChaosVehicles when setting Yaw input with negative value requires a velocity on the vehicle
+-				if((FMath::Abs(movement_->GetForwardSpeed() / 100)) < 0.02 && controls.steering > 0) {					
+-					to_set_controls_.throttle = pawn_->fixed_turn_rate_;	
++				UChaosWheeledVehicleMovementComponent* movement = getMovementComponent();
++				ASkidVehiclePawn* pawn = pawn_.Get();
++				if (movement && pawn && (FMath::Abs(movement->GetForwardSpeed() / 100)) < 0.02 && controls.steering > 0) {					
++					to_set_controls_.throttle = pawn->fixed_turn_rate_;	
+ 					set_throttle = true;
+ 				}
+ 			}
+ 		}			
+-		if (controls.steering != 0 && pawn_->stop_turn_) {
++		if (controls.steering != 0 && pawn_.IsValid() && pawn_->stop_turn_) {
+ 			to_set_controls_.steering = FMath::Lerp(controls.steering, 0, pawn_->fixed_turn_rate_);
+ 			set_steering = true;
+ 		}
+@@ -88,22 +99,27 @@ void SkidVehiclePawnApi::updateMovement(const msr::airlib::CarApiBase::CarContro
+ 			set_throttle = true;
+ 		}
+ 	}
++	UChaosWheeledVehicleMovementComponent* movement = getMovementComponent();
++	if (!movement) return;
+ 	if(set_throttle)
+-		movement_->SetThrottleInput(to_set_controls_.throttle);
++		movement->SetThrottleInput(to_set_controls_.throttle);
+ 	if(set_steering)
+-		movement_->SetYawInput(to_set_controls_.steering);
+-	movement_->SetBrakeInput(to_set_controls_.brake);
+-	movement_->SetHandbrakeInput(to_set_controls_.handbrake);
+-	//UE_LOG(LogTemp, Warning, TEXT("throttle: %f | steering:  %f | brake: %f | handbrake: %s"), to_set_controls_.throttle, to_set_controls_.steering, to_set_controls_.brake, to_set_controls_.handbrake ? TEXT("true") : TEXT("false"));
++		movement->SetYawInput(to_set_controls_.steering);
++	movement->SetBrakeInput(to_set_controls_.brake);
++	movement->SetHandbrakeInput(to_set_controls_.handbrake);
+ }
+ 
+ msr::airlib::CarApiBase::CarState SkidVehiclePawnApi::getCarState() const
+ {
++	UChaosWheeledVehicleMovementComponent* movement = getMovementComponent();
++	if (!movement) {
++		return msr::airlib::CarApiBase::CarState();
++	}
+ 	msr::airlib::CarApiBase::CarState state(
+-		movement_->GetForwardSpeed() / 100, //cm/s -> m/s
+-		movement_->GetCurrentGear(),
+-		movement_->GetEngineRotationSpeed(),
+-		movement_->GetEngineMaxRotationSpeed(),
++		movement->GetForwardSpeed() / 100, //cm/s -> m/s
++		movement->GetCurrentGear(),
++		movement->GetEngineRotationSpeed(),
++		movement->GetEngineMaxRotationSpeed(),
+ 		last_controls_.handbrake,
+ 		*pawn_kinematics_,
+ 		vehicle_api_->clock()->nowNanos());
+@@ -115,34 +131,29 @@ void SkidVehiclePawnApi::reset()
+ 	vehicle_api_->reset();
+ 
+ 	last_controls_ = msr::airlib::CarApiBase::CarControls();
+-	auto phys_comps = UAirBlueprintLib::getPhysicsComponents(pawn_);
++	if (!pawn_.IsValid()) return;
++	auto phys_comps = UAirBlueprintLib::getPhysicsComponents(pawn_.Get());
+ 	UAirBlueprintLib::RunCommandOnGameThread([this, &phys_comps]() {
+ 		for (auto* phys_comp : phys_comps) {
+-			phys_comp->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+-			phys_comp->SetPhysicsLinearVelocity(FVector::ZeroVector);
+-			//phys_comp->SetSimulatePhysics(false);
++			if (phys_comp && IsValid(phys_comp)) {
++				phys_comp->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
++				phys_comp->SetPhysicsLinearVelocity(FVector::ZeroVector);
++			}
+ 		}
+-		movement_->ResetMoveState();
+-        movement_->SetActive(false);
+-        movement_->SetActive(true, true);
++		UChaosWheeledVehicleMovementComponent* movement = getMovementComponent();
++		if (!movement) return;
++		movement->ResetMoveState();
++        movement->SetActive(false);
++        movement->SetActive(true, true);
+         vehicle_api_->setCarControls(msr::airlib::CarApiBase::CarControls());
+ 		updateMovement(msr::airlib::CarApiBase::CarControls());
+-
+-		//auto pv = movement_->PVehicle;
+-		//if (pv) {
+-		//	pv->mWheelsDynData.setToRestState();
+-		//}
+-		//auto pvd = movement_->PVehicleDrive;
+-		//if (pvd) {
+-		//	pvd->mDriveDynData.setToRestState();
+-		//}
+ 	}, true);
++}
+ 
+ 	//UAirBlueprintLib::RunCommandOnGameThread([this, &phys_comps]() {
+ 	//	for (auto* phys_comp : phys_comps)
+ 	//		phys_comp->SetSimulatePhysics(true);
+ 	//}, true);
+-}
+ 
+ void SkidVehiclePawnApi::update(float delta)
+ {
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
+index 23577578..f65ca2b2 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
+@@ -8,6 +8,9 @@
+ #include "SkidVehiclePawn.h"
+ 
+ 
++#include "CoreMinimal.h"
++#include "UObject/WeakObjectPtr.h"
++
+ class SkidVehiclePawnApi {
+ public:
+ 	typedef msr::airlib::ImageCaptureBase ImageCaptureBase;
+@@ -24,13 +27,14 @@ public:
+ 	virtual ~SkidVehiclePawnApi();
+ 
+ private:
+-	UChaosWheeledVehicleMovementComponent* movement_;
++	UChaosWheeledVehicleMovementComponent* getMovementComponent() const;
++
+ 	msr::airlib::CarApiBase::CarControls last_controls_;
+ 	bool turn_started_ = false;
+ 	bool move_started_ = false;
+ 	bool turn_completed_ = false;
+ 	bool move_completed_ = false;
+-	ASkidVehiclePawn* pawn_;
++	TWeakObjectPtr<ASkidVehiclePawn> pawn_;
+ 	const msr::airlib::Kinematics::State* pawn_kinematics_;
+ 	msr::airlib::CarApiBase* vehicle_api_;
+ };
+\ No newline at end of file
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidWheel.cpp b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidWheel.cpp
+index 9a4e355f..e5d53db1 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidWheel.cpp
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidWheel.cpp
+@@ -22,6 +22,6 @@ USkidWheel::USkidWheel()
+     SuspensionMaxRaise = 1.0f;
+     SuspensionMaxDrop = 1.0f;
+     SuspensionDampingRatio = 0.5f;
+-    SpringRate = 100;
++    SpringRate = 100.0f;
+     SuspensionSmoothing = 1;
+ }
+diff --git a/ros2/src/octomap_mapping/octomap_server/CMakeLists.txt b/ros2/src/octomap_mapping/octomap_server/CMakeLists.txt
+index 2657b6dc..ea38e4bf 100644
+--- a/ros2/src/octomap_mapping/octomap_server/CMakeLists.txt
++++ b/ros2/src/octomap_mapping/octomap_server/CMakeLists.txt
+@@ -20,6 +20,9 @@ find_package(nlohmann_json REQUIRED)
+ 
+ find_package(PCL REQUIRED)
+ include_directories(${PCL_INCLUDE_DIRS})
++find_package(pcl_ros REQUIRED)
++include_directories(/opt/ros/humble/include/pcl_ros)
++
+ 
+ find_package(ament_cmake_auto REQUIRED)
+ ament_auto_find_build_dependencies()
+-- 
+2.34.1
+
