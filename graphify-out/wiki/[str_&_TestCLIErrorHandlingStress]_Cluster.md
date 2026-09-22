@@ -1,13 +1,13 @@
 # [str & TestCLIErrorHandlingStress] Cluster
 
-> 82 nodes · cohesion 0.04
+> 87 nodes · cohesion 0.04
 
 ## Key Concepts
 
-- **str** (73 connections)
+- **str** (76 connections)
 - [TestCLIErrorHandlingStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L539) (16 connections)
 - [.run_cli()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L542) (16 connections)
-- [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (12 connections)
+- [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (13 connections)
 - [_run_cli()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L18) (8 connections)
 - [test_e2e_evaluation.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L1) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/run_evaluation.py#L130) (6 connections)
@@ -26,10 +26,10 @@
 - [visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L1) (4 connections)
 - [finish()](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/reposition_viewport_over_spawn.py#L64) (4 connections)
 - [on_tick()](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/reposition_viewport_over_spawn.py#L96) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/split_capture_clean_segments.py#L57) (4 connections)
 - [test_e2e_cli_live_evaluation_execution()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L36) (4 connections)
 - [test_e2e_cli_quarantine_path_rejected()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L113) (4 connections)
-- [test_visualize_start_equals_goal()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py#L122) (4 connections)
-- *... and 57 more nodes in this community*
+- *... and 62 more nodes in this community*
 
 ## Class Diagram
 
@@ -65,13 +65,14 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py)
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py](file:///home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py)
+- [/home/holetown/resource_aware_exploration/scripts/split_capture_clean_segments.py](file:///home/holetown/resource_aware_exploration/scripts/split_capture_clean_segments.py)
 - [/home/holetown/resource_aware_exploration/scripts/trim_to_clean_segment.py](file:///home/holetown/resource_aware_exploration/scripts/trim_to_clean_segment.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/cesium/reposition_viewport_over_spawn.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/reposition_viewport_over_spawn.py)
 
 ## Audit Trail
 
-- EXTRACTED: 208 (65%)
-- INFERRED: 114 (35%)
+- EXTRACTED: 220 (65%)
+- INFERRED: 119 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

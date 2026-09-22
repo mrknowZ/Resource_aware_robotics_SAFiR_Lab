@@ -32,6 +32,7 @@ No additional dependency installation was required on this machine.
 
 | Topic/display | Meaning |
 | --- | --- |
+| `/terrain/surface_mesh`, Smooth observed terrain | Display-only triangles over observed cells; does not fill unknown areas |
 | `/terrain/input_points`, 3D LiDAR height | Live simulator point returns, coloured by Z |
 | `/terrain/surface`, Surface slope | Observed cell centres at estimated elevation; `slope_deg` in degrees |
 | `/terrain/surface`, Obstacle height (toggle) | `obstacle_height` in metres above estimated lower surface/local plane |
@@ -39,7 +40,7 @@ No additional dependency installation was required on this machine.
 | `/terrain/costmap`, cost projection (toggle) | OccupancyGrid transport: -1 unknown, 0–99 increasing geometric risk, 100 hazard; not occupancy probabilities |
 | `/terrain/status` | Freshness, received/rejected clouds, known/hazard cells; navigation approval is always false |
 
-RViz displays slope and raw heights by default. Toggle obstacle height or cost
+RViz now displays a connected, display-only terrain mesh by default: green to amber for increasing slope, red for classified hazards. Shared corner heights are averaged only within supported neighboring cells with the same hazard class and height difference no greater than the step threshold. Unknown cells remain holes, and the numeric terrain/cost outputs are unchanged. Raw slope and LiDAR height displays remain available as toggles. Toggle obstacle height or cost
 projection in the Displays panel to inspect them. Selecting a surface point
 exposes its numeric fields: x/y/z, slope_deg, obstacle_height, step_height, cost.
 The grid is 24 m wide at 0.4 m resolution. Elevation Z is relative to the

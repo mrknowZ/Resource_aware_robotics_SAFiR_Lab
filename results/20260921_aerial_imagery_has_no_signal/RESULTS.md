@@ -42,9 +42,30 @@ Variance of the Laplacian over all 167 patches:
 | p90 | 2.7 × 10⁻⁴ |
 | max | 1.6 × 10⁻³ |
 
-Naturally textured imagery at this scale sits around 10⁻³–10⁻². The patches are
-**one to two orders of magnitude flatter than real texture**. Median RGB
-contrast (std) is 0.042.
+Median RGB contrast (std) is 0.042.
+
+#### Measured control (correcting an earlier asserted threshold)
+
+An earlier version of this document compared these numbers to a remembered
+range for "naturally textured imagery" (10⁻³–10⁻²). That was an **invented
+threshold** and is withdrawn. Replaced with an internal control from the same
+camera, same frame, same 2 m footprint.
+
+Tiling one real 1280×1280 nadir frame into 25 patch-footprint (221 px) tiles:
+
+| region (classified by greenness) | n | median Laplacian variance |
+|---|---|---|
+| vegetation | 13 | 5.85 × 10⁻⁵ |
+| pavement | 12 | **1.94 × 10⁻⁶** |
+| *dataset patches (what models see)* | *167* | *1.91 × 10⁻⁵* |
+
+Tiles within a single frame span 8.1 × 10⁻⁷ to 2.07 × 10⁻³ — a **2555× range**.
+So the pipeline resolves texture wherever texture exists; the flatness of the
+patches is a property of the imaged surface, not of the camera, the altitude or
+the resampling.
+
+**Vegetation carries ~30× more texture than pavement.** The captures in this
+dataset were driven on pavement — the untextured half of the map.
 
 ### 3. What detail exists points the wrong way
 
@@ -83,14 +104,45 @@ The three-way model comparison cannot succeed until the imagery carries terrain
 information. Every model result so far is a measurement of the input's
 emptiness, not of the models.
 
+## Revision after peer critique (2026-09-21)
+
+`docs/status/ISSUE_RESOLUTION_20260921.md` flagged "no invented blur threshold"
+against this document. **The criticism was correct** and §2 is amended above
+with a measured internal control. The conclusion strengthens rather than
+weakens: pavement is 30× flatter than vegetation in the same frame.
+
+Two further points from that critique are **accepted as open and not addressed
+here**:
+
+- **Clock mapping between the pose and image streams was assumed, not
+  verified.** If image and pose timestamps are not on a common clock, patches
+  may be cropped from the wrong ground location. That would be an independent
+  reason for the absence of signal, and it is unresolved. Note the
+  featurelessness measurement above is unaffected by alignment — a
+  mis-located crop of a textured map would still be textured.
+- **Body Z varies by ~2.9 m across a capture**, so a fixed-plane homography
+  needs a measured projection-error budget.
+
+One point from that critique does **not** overturn this finding: the corrected
+camera mount translation is 0.1 m at 10 m AGL, a ~1 % geometric change. It
+cannot turn textured ground into featureless blur.
+
 ## Recommended tests, cheapest first
+
+0. **Drive off-road, not on pavement.** *(New, and now the leading candidate.)*
+   Vegetation carries ~30× the texture of pavement in the same frame, and this
+   is an **off-road** navigation paper — the captures so far were driven on
+   city roads, which is both the untextured surface and the wrong domain.
+   Recollecting on the vegetated terrain costs one session and no code change.
+   Verify first by measuring patch sharpness on a short off-road capture before
+   committing to a full collection.
 
 1. **Altitude sweep.** Cesium LOD is screen-space-error driven, so it is
    *distance dependent*: flying lower should pull in higher-detail tiles.
    Hover the UAV over one fixed spot at 10 m, 5 m and 3 m, capture one frame
    each, and compare Laplacian variance of a 2 m centre crop. This is a
    few minutes and needs no driving. If sharpness rises materially, recollect
-   at the lower altitude.
+   at the lower altitude. Combines with (0).
 2. **Lower `maximumScreenSpaceError`.** Currently 32 in
    `simulation/hercules/cesium/tune_tileset_streaming.py` — coarse. Try 8 or 4
    and repeat test 1. Watch for the streaming stalls that originally motivated

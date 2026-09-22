@@ -11,7 +11,10 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2, PointField
 from sensor_msgs_py import point_cloud2
 from nav_msgs.msg import OccupancyGrid
-from std_msgs.msg import Header, String
+from std_msgs.msg import Header, String, ColorRGBA
+from geometry_msgs.msg import Point
+from visualization_msgs.msg import Marker
+from .visualization import surface_mesh
 from tf2_ros import Buffer, TransformListener, TransformException
 
 from .core import Parameters, estimate, transform
@@ -37,6 +40,7 @@ class TerrainMapper(Node):
         self.center = np.zeros(2); self.dropped = 0; self.received = 0
         self.last_header_ns = None
         self.create_subscription(PointCloud2, self.cfg['input_topic'], self.receive, qos_profile_sensor_data)
+        self.mesh_pub = self.create_publisher(Marker, '/terrain/surface_mesh', 2)
         self.surface_pub = self.create_publisher(PointCloud2, '/terrain/surface', 2)
         self.cost_pub = self.create_publisher(OccupancyGrid, '/terrain/costmap', 2)
         self.obstacle_pub = self.create_publisher(PointCloud2, '/terrain/obstacles', 2)
@@ -94,6 +98,16 @@ class TerrainMapper(Node):
         m.info.resolution = float(g['resolution']); m.info.width = g['cost'].shape[1]; m.info.height = g['cost'].shape[0]
         m.info.origin.position.x = float(g['origin'][0]); m.info.origin.position.y = float(g['origin'][1]); m.info.origin.orientation.w = 1.0
         m.data = g['cost'].ravel().tolist(); self.cost_pub.publish(m)
+        vertices, colors = surface_mesh(g, self.geometry.slope_limit_deg, self.geometry.step_height_m)
+        mesh = Marker(); mesh.header = header; mesh.ns = 'observed_terrain'; mesh.id = 0
+        mesh.type = Marker.TRIANGLE_LIST; mesh.action = Marker.ADD if len(vertices) else Marker.DELETE
+        mesh.pose.orientation.w = 1.0
+        mesh.scale.x = mesh.scale.y = mesh.scale.z = 1.0
+        mesh.color.a = 1.0
+        mesh.lifetime.sec = int(np.ceil(self.cfg['max_age_s']))
+        mesh.points = [Point(x=float(x),y=float(y),z=float(z)) for x,y,z in vertices]
+        mesh.colors = [ColorRGBA(r=float(r),g=float(g),b=float(b),a=float(a)) for r,g,b,a in colors]
+        self.mesh_pub.publish(mesh)
         yy, xx = np.where(g['cost'] >= 0)
         xyz = np.column_stack((g['origin'][0]+(xx+.5)*g['resolution'],
                                g['origin'][1]+(yy+.5)*g['resolution'], g['elevation'][yy,xx]))

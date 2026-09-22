@@ -1,6 +1,6 @@
 # [sha256() & train()] Cluster
 
-> 88 nodes · cohesion 0.05
+> 93 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [normalization()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L22) (7 connections)
 - [test_features.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_features.py#L1) (7 connections)
 - [DinoV3Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py#L50) (7 connections)
-- *... and 63 more nodes in this community*
+- *... and 68 more nodes in this community*
 
 ## Class Diagram
 
@@ -40,6 +40,10 @@ classDiagram
         +.__init__()
         +.__len__()
         +.__getitem__()
+    }
+    class MapFreshnessProbe {
+        +j100_map_freshness_probe.cpp()
+        +.MapFreshnessProbe()
     }
     class DinoV2Regressor {
         +regressor.py()
@@ -94,11 +98,12 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp)
 
 ## Audit Trail
 
-- EXTRACTED: 255 (60%)
-- INFERRED: 169 (40%)
+- EXTRACTED: 264 (61%)
+- INFERRED: 168 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

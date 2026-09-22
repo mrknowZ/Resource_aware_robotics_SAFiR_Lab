@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "patch_size_m": 3.0,
+  "spacing_m": 1.5,
+  "image_pixels": 64,
+  "max_pose_gap_s": 0.3,
+  "max_image_gap_s": 1.5,
+  "min_speed_m_s": 0.3,
+  "max_speed_m_s": 1.5,
+  "max_yaw_rate_rad_s": 0.2,
+  "label_band_hz": [
+    1.0,
+    30.0
+  ],
+  "max_imu_jitter_fraction": 0.02,
+  "min_imu_samples": 32,
+  "max_speed_variation_fraction": 0.2,
+  "smoothing_sigma_points": 0.5,
+  "runs": [
+    {
+      "run_id": "20260920_195541",
+      "site_id": "site_20260920_195541",
+      "domain": "synthetic",
+      "split": "val",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_195541/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_201216",
+      "site_id": "site_20260920_201216",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_201216/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_202904",
+      "site_id": "site_20260920_202904",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_202904/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_203501",
+      "site_id": "site_20260920_203501",
+      "domain": "synthetic",
+      "split": "test",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_203501/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_204311",
+      "site_id": "site_20260920_204311",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_204311/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_205044",
+      "site_id": "site_20260920_205044",
+      "domain": "synthetic",
+      "split": "val",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_205044/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_205724",
+      "site_id": "site_20260920_205724",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_205724/run_manifest.json"
+    },
+    {
+      "run_id": "20260920_210552",
+      "site_id": "site_20260920_210552",
+      "domain": "synthetic",
+      "split": "test",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260920_210552/run_manifest.json"
+    },
+    {
+      "run_id": "20260921_024528",
+      "site_id": "site_20260921_024528",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "citymap_mixed",
+      "manifest": "/tmp/claude-1000/-home-holetown-resource-aware-exploration/f2063714-ea86-445b-ade7-4432876d20a3/scratchpad/imp_20260921_024528/run_manifest.json"
+    }
+  ],
+  "min_image_lead_s": 2.0,
+  "max_image_lead_s": 12.0,
+  "min_robot_clearance_m": 4.22
+}

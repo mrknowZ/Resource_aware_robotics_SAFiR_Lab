@@ -22,22 +22,24 @@ sequenceDiagram
     participant P13 as test_view_ranking_projects_xy_not_yx()
     participant P14 as source_hashes()
     participant P15 as digest()
-    participant P16 as .__init__()
-    participant P17 as style()
+    participant P16 as state_worker()
+    participant P17 as .__init__()
     participant P18 as style()
-    participant P19 as poller()
-    participant P20 as ._monitor_stop_phase()
-    participant P21 as observe_stop_command()
-    participant P22 as test_exact_p1b_r01_timeline_confirms_stop_and_exits_zero()
-    participant P23 as test_later_upstream_nonzero_is_sticky_and_aborts()
-    participant P24 as test_downstream_deceleration_is_allowed_until_first_zero()
-    participant P25 as test_downstream_nonzero_after_qualifying_zero_is_sticky()
-    participant P26 as test_abort_stop_requires_fresh_upstream_zero_and_stays_abort()
-    participant P27 as test_complete_correlated_evidence_emits_formal_normal_confirmation()
-    participant P28 as test_nonzero_downstream_command_requests_fail_safe_abort()
-    participant P29 as test_stale_downstream_command_requests_fail_safe_abort()
-    participant P30 as test_stale_odometry_requests_fail_safe_abort()
-    participant P31 as test_stop_evidence_failure_remains_latched_for_human_shutdown()
+    participant P19 as style()
+    participant P20 as imu_worker()
+    participant P21 as poller()
+    participant P22 as ._monitor_stop_phase()
+    participant P23 as observe_stop_command()
+    participant P24 as test_exact_p1b_r01_timeline_confirms_stop_and_exits_zero()
+    participant P25 as test_later_upstream_nonzero_is_sticky_and_aborts()
+    participant P26 as test_downstream_deceleration_is_allowed_until_first_zero()
+    participant P27 as test_downstream_nonzero_after_qualifying_zero_is_sticky()
+    participant P28 as test_abort_stop_requires_fresh_upstream_zero_and_stays_abort()
+    participant P29 as test_complete_correlated_evidence_emits_formal_normal_confirmation()
+    participant P30 as test_nonzero_downstream_command_requests_fail_safe_abort()
+    participant P31 as test_stale_downstream_command_requests_fail_safe_abort()
+    participant P32 as test_stale_odometry_requests_fail_safe_abort()
+    participant P33 as test_stop_evidence_failure_remains_latched_for_human_shutdown()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -78,16 +80,16 @@ sequenceDiagram
     P18-->>- P2: return
     P2->>+ P19: calls
     P19-->>- P2: return
-    P1->>+ P20: calls
-    P20-->>- P1: return
+    P2->>+ P20: calls
+    P20-->>- P2: return
+    P2->>+ P21: calls
+    P21-->>- P2: return
+    P1->>+ P22: calls
+    P22-->>- P1: return
     P1->>+ P0: calls
     P0-->>- P1: return
-    P1->>+ P21: calls
-    P21-->>- P1: return
-    P0->>+ P22: calls
-    P22-->>- P0: return
-    P0->>+ P23: calls
-    P23-->>- P0: return
+    P1->>+ P23: calls
+    P23-->>- P1: return
     P0->>+ P24: calls
     P24-->>- P0: return
     P0->>+ P25: calls
@@ -104,6 +106,10 @@ sequenceDiagram
     P30-->>- P0: return
     P0->>+ P31: calls
     P31-->>- P0: return
+    P0->>+ P32: calls
+    P32-->>- P0: return
+    P0->>+ P33: calls
+    P33-->>- P0: return
 ```
 
 ## Connections by Relation

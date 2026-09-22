@@ -1,10 +1,11 @@
 # Community 42
 
-> 1 nodes · cohesion 1.00
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py#L1) (0 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py#L36) (1 connections)
+- [drone_follow.py](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py#L1) (1 connections)
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py)
+- [/home/holetown/resource_aware_exploration/scripts/drone_follow.py](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py)
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -10,6 +10,16 @@ Visualization Manager:
     Fixed Frame: terrain_map
     Frame Rate: 20
   Displays:
+    - Class: rviz_default_plugins/Marker
+      Name: Smooth observed terrain (green-amber, hazards red)
+      Enabled: true
+      Topic:
+        Value: /terrain/surface_mesh
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 2
+      Namespaces:
+        observed_terrain: true
     - Class: rviz_default_plugins/Grid
       Name: Metric grid
       Enabled: true
@@ -17,8 +27,8 @@ Visualization Manager:
       Plane Cell Count: 30
       Color: 90; 90; 90
     - Class: rviz_default_plugins/PointCloud2
-      Name: 3D LiDAR height
-      Enabled: true
+      Name: Raw LiDAR height (toggle)
+      Enabled: false
       Topic:
         Value: /terrain/input_points
         Reliability Policy: Best Effort
@@ -33,8 +43,8 @@ Visualization Manager:
       Autocompute Value Bounds: true
       Decay Time: 0
     - Class: rviz_default_plugins/PointCloud2
-      Name: Surface slope (degrees)
-      Enabled: true
+      Name: Raw surface slope (toggle)
+      Enabled: false
       Topic:
         Value: /terrain/surface
         Reliability Policy: Reliable
@@ -76,8 +86,9 @@ Visualization Manager:
         Reliability Policy: Reliable
         Durability Policy: Volatile
         Depth: 2
-      Size (m): 0.06
-      Style: Spheres
+      Size (m): 0.025
+      Size (Pixels): 2
+      Style: Points
       Position Transformer: XYZ
       Color Transformer: FlatColor
       Color: 255; 45; 35
