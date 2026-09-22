@@ -15,10 +15,29 @@ Timestamps come from the sensor (time_stamp, nanoseconds), never the wall
 clock: sensor dt is exactly 3.000 ms with jitter 0.000, whereas wall-clock
 observation time measured 487x jitter. Only new samples are written; repeated
 polls of an unchanged sample are skipped.
+
+ONE CLOCK FOR EVERY STREAM
+--------------------------
+Both streams are stamped with the SIMULATOR clock and rebased by a single
+origin, ``--t0-ns``, supplied by the capture process. Previously the IMU was
+rebased to its own first sample while pose used this process's wall clock and
+the capture process used its own -- three unrelated origins. The pose subprocess
+starts after its parent (interpreter start plus RPC connect, 1-2 s), so the
+streams were offset by an unmeasured amount; at 0.87 m/s that is up to 1.7 m of
+position error, comparable to the patch size itself. ml.aerial_features refuses
+to build a dataset without evidence of a shared origin, and it is right to.
+
+Pose is read from ``getCarState()``, which returns the pose in
+``kinematics_estimated`` AND a simulator timestamp in the same response, so
+there is no skew between the position and the time it is stamped with. A startup
+self-check compares that pose against ``simGetVehiclePose`` and aborts if they
+disagree, rather than assuming they are the same frame.
 """
 import argparse
+import math
 import sys
 import time
+from pathlib import Path
 
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
@@ -39,10 +58,46 @@ def main():
                          "since a label window needs ~11 consecutive good "
                          "intervals that dropped valid windows to 0.7%%.")
     ap.add_argument("--pose-hz", type=float, default=5.0)
+    ap.add_argument("--t0-ns", type=int, default=None,
+                    help="shared simulator-clock origin in nanoseconds, supplied "
+                         "by the capture process so every stream is rebased "
+                         "identically. If omitted, the first observed simulator "
+                         "timestamp is used and written to --t0-out.")
+    ap.add_argument("--t0-out", default=None,
+                    help="write the origin actually used here, so the caller can "
+                         "record it as clock evidence")
+    ap.add_argument("--pose-tolerance-m", type=float, default=1e-6,
+                    help="startup check: how far getCarState().kinematics_estimated "
+                         "may differ from simGetVehiclePose before aborting")
     args = ap.parse_args()
 
     client = airsim.CarClient(port=args.port)
     client.confirmConnection()
+
+    # Verify the pose source before using it. getCarState() gives pose and
+    # simulator timestamp in one response; simGetVehiclePose gives pose with no
+    # timestamp. They must agree, or the timestamped pose is not the pose the
+    # rest of the pipeline expects.
+    _st = client.getCarState(args.vehicle)
+    _vp = client.simGetVehiclePose(args.vehicle)
+    _k = _st.kinematics_estimated
+    _dp = math.dist((_vp.position.x_val, _vp.position.y_val, _vp.position.z_val),
+                    (_k.position.x_val, _k.position.y_val, _k.position.z_val))
+    _dq = max(abs(_vp.orientation.w_val - _k.orientation.w_val),
+              abs(_vp.orientation.x_val - _k.orientation.x_val),
+              abs(_vp.orientation.y_val - _k.orientation.y_val),
+              abs(_vp.orientation.z_val - _k.orientation.z_val))
+    if _dp > args.pose_tolerance_m or _dq > 1e-4:
+        raise SystemExit(
+            f"pose source mismatch: getCarState().kinematics_estimated differs "
+            f"from simGetVehiclePose by {_dp:.6f} m / {_dq:.6f} quat. Refusing to "
+            f"log a timestamped pose that is not the pipeline's pose.")
+
+    t0_ns = args.t0_ns if args.t0_ns is not None else int(_st.timestamp)
+    if args.t0_out:
+        Path(args.t0_out).write_text(str(t0_ns) + "\n")
+    print(f"imu_logger: simulator-clock origin t0_ns={t0_ns} "
+          f"(pose source verified to {_dp:.2e} m)")
 
     rows = []
     poses = []
@@ -55,10 +110,13 @@ def main():
         if args.pose_out and now >= next_pose:
             next_pose += pose_dt
             try:
-                pp = client.simGetVehiclePose(vehicle_name=args.vehicle)
-                q = pp.orientation
-                poses.append((now, pp.position.x_val, pp.position.y_val,
-                              pp.position.z_val, q.w_val, q.x_val, q.y_val, q.z_val))
+                cs = client.getCarState(args.vehicle)
+                kp = cs.kinematics_estimated
+                q = kp.orientation
+                # Simulator clock, rebased by the shared origin -- not wall time.
+                t_sim = (int(cs.timestamp) - t0_ns) * 1e-9
+                poses.append((t_sim, kp.position.x_val, kp.position.y_val,
+                              kp.position.z_val, q.w_val, q.x_val, q.y_val, q.z_val))
             except Exception:
                 pass
         try:
@@ -74,11 +132,12 @@ def main():
                      av.x_val, av.y_val, av.z_val))
 
     if rows:
-        ts0 = rows[0][0]
+        # Rebase by the SHARED origin, not this stream's first sample, so the IMU
+        # and pose timelines have the same zero as the imagery.
         with open(args.out_path, "w") as fh:
             for r in rows:
                 fh.write(" ".join(f"{v:.6f}" for v in
-                                  ((r[0] - ts0) / 1e9,) + r[1:]) + "\n")
+                                  ((r[0] - t0_ns) / 1e9,) + r[1:]) + "\n")
     if args.pose_out and poses:
         with open(args.pose_out, "w") as fh:
             for r in poses:
