@@ -1,7 +1,7 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-09-24)
 
 ## Corpus Check
-- 140 files · ~3,587,714 words
+- 140 files · ~3,523,030 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -85,7 +85,7 @@
 10. `StopPhaseHarness` - 18 edges
 
 ## Toxic Hotspots (high risk + high activity)
-1. `FirstMotionWatchdog` - Risk Score: 81% (CLASS)
+1. `FirstMotionWatchdog` - Risk Score: 78% (CLASS)
 
 ## Surprising Connections (you probably didn't know these)
 - `_safe_number()` --calls--> `evaluate()`  [INFERRED]

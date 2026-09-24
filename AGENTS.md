@@ -18,6 +18,11 @@ Standing rules from the user:
   `results/`, weights → `models/`.
 - Explain problems as **what happened → why (cause) → how it was found → how it
   was fixed → evidence**.
+- **Back up to git** after finishing work or fixing an important problem, so a
+  stable version can always be recovered. Big changes: commit on your own.
+  Small changes: ask first. Message = problem, cause, fix. Stage by path, never
+  large data (captures, datasets, checkpoints, weights), no AI attribution
+  lines, push only when the user asks.
 
 ## Project
 

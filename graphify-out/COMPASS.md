@@ -16,7 +16,7 @@
 10. `StopPhaseHarness` (18 edges)
 
 ## System Layers
-- **L0: Global/Entry**: `FirstMotionWatchdog`
+- **L0: Global/Entry**:
 - **L1: Strategic/Core**:
 - **L2: Implementation**:
 - **L3: Utility**:
