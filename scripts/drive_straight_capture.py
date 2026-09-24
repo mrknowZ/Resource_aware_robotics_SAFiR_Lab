@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--hover-agl", type=float, default=10.0)
     ap.add_argument("--lead", type=float, default=4.0)
     ap.add_argument("--settle-timeout", type=float, default=60.0,
-                    help="seconds allowed to put the drone on station (within 1 m, still, "
+                    help="seconds allowed to put the drone on station (within 1 m, < 0.35 m/s, "
                          "level) before the capture starts; the run aborts otherwise")
     ap.add_argument("--drone-update-s", type=float, default=0.0,
                     help="0 = per-tick velocity station-keeping (default). >0 = "
@@ -150,7 +150,7 @@ def main():
         tilt = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q.x_val ** 2 + q.y_val ** 2)))))
         err = math.dist((ds.position.x_val, ds.position.y_val, ds.position.z_val), (sx0, sy0, target_z))
         spd = math.hypot(ds.linear_velocity.x_val, ds.linear_velocity.y_val)
-        calm = calm + 1 if (err < 1.0 and spd < 0.2 and tilt < 3.0) else 0
+        calm = calm + 1 if (err < 1.0 and spd < 0.35 and tilt < 3.0) else 0   # 0.2 m/s was too strict: hover drift at 20 m sat at 0.21
         if calm >= 4:
             settled = True
             break
@@ -158,6 +158,11 @@ def main():
     print(f"drone on station: {'yes' if settled else 'NO'} (error {err:.2f} m, "
           f"speed {spd:.2f} m/s, tilt {tilt:.1f} deg, {time.time() - t_set:.1f} s)", flush=True)
     if not settled:
+        for d in (out / "Drone1" / "rgb", out / "Drone1", out / "Husky1", out):
+            try:
+                d.rmdir()             # only removes the still-empty capture folders
+            except OSError:
+                pass
         raise SystemExit(f"drone did not settle on station within {a.settle_timeout:.0f} s -- "
                          "nothing captured")
 
