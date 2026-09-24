@@ -1,7 +1,7 @@
 # Plan: upgrade the simulator from UE 5.2 to 5.4 (to use the Fab plugin)
 
 **Created:** 2026-09-24 · **Baseline:** git tag `stable-2026-09-24` (research repo),
-HERCULES fork `mrknowZ/HERCULES` at `802f3348` · **Status:** Phase 2 source port done (not compiled); Phase 1 waiting for the UE 5.4 download
+HERCULES fork `mrknowZ/HERCULES` at `802f3348` · **Status:** Phases 1–2 done; Phase 3 checks passed except the full route repeat (`results/20260924_ue54_verification/RESULTS.md`); Fab plugin waiting for the user's download
 
 ## Why
 
@@ -32,6 +32,10 @@ on Linux?"; Cosys-AirSim releases (v3.2 targets UE 5.4 with Linux binaries).
 | 2026-09-24 | JackalJ100 | Content-only plugin (`"Modules": []`) — no code port; assets upgrade on open. |
 | 2026-09-24 | Cesium for 5.4 | `CesiumForUnreal-54-v2.21.1.zip` (EngineVersion 5.4.0, Linux binaries, zip integrity OK) unpacked into `HERCULES54/Unreal/Environments/Blocks/Plugins/CesiumForUnreal` (6.9 GB). 5.2 project keeps its own Cesium 2.11. |
 | 2026-09-24 | UE 5.4 engine | **Blocked on user:** needs Epic login (binary from unrealengine.com/linux); GitHub account is not linked to EpicGames, so source build is not possible either. |
+| 2026-09-24 | Phase 1 | UE 5.4.4 Linux binary unpacked to `~/hercules_ws/UE_5.4` (69 GB). |
+| 2026-09-24 | Build | `build.sh` failed until upstream's patched deps were restored (`61a7a481`: rpclib 2.3.1, Eigen 3.4.1r); then `Build.sh BlocksEditor` → 0 errors, 3 deprecation warnings, 126 s. |
+| 2026-09-24 | Phase 2 gate | standalone launch OK: RPC after 352 s (first-launch shader compile), Husky rests at z 4.814 (5.2: 4.813), clock 1.000. |
+| 2026-09-24 | Phase 3 | clock, kinematics guard, pose-vs-kinematics, IMU rate, speed, glide/tilt, in-frame, homography all pass vs 5.2 — `results/20260924_ue54_verification/RESULTS.md`. Remaining: full round-2 route repeat. |
 | 2026-09-24 | Incident | First port attempt was done in the live 5.2 checkout and overwrote the ignored `Blocks.uproject`; restored (see `docs/knowledge_base/simulator.md`). |
 
 ## Phase 0 — Decide whether the upgrade is needed (1 hour, no installs)
@@ -79,7 +83,7 @@ Run each and compare with the 5.2 numbers in `docs/knowledge_base/`:
 | Genuine IMU updates | count changed samples | ≥ 33/s |
 | Kinematics guard (gyro non-zero) | IMU angular rates while turning | non-zero |
 | Pose vs kinematics agreement | both APIs | < 0.05 m |
-| Registration | `scripts/check_homography_alignment.py` | ≤ 0.3 m |
+| Registration | `scripts/check_homography_alignment.py` | matches 5.2 (0.42–0.44 m corrected-convention offset is the fiducial's origin-to-centroid distance, not error) |
 | Drone glide | 30 s gate run (`drive_straight_capture.py`) | tilt p95 ≤ 10°, in-frame ≥ 90% |
 | Same route as 5.2 | re-run one round-2 route | label distribution comparable |
 

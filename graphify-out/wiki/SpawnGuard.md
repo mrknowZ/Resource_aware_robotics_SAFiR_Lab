@@ -20,16 +20,17 @@ sequenceDiagram
     participant P11 as .connect()
     participant P12 as .check_budget()
     participant P13 as .final_verify()
-    participant P14 as _run_cli()
-    participant P15 as .release()
-    participant P16 as run_checked()
-    participant P17 as main()
+    participant P14 as main()
+    participant P15 as _run_cli()
+    participant P16 as .release()
+    participant P17 as run_checked()
     participant P18 as main()
-    participant P19 as _get_git_commit()
-    participant P20 as self_test()
-    participant P21 as build_config()
-    participant P22 as _install_signal_handlers()
-    participant P23 as print_plan()
+    participant P19 as main()
+    participant P20 as _get_git_commit()
+    participant P21 as self_test()
+    participant P22 as build_config()
+    participant P23 as _install_signal_handlers()
+    participant P24 as print_plan()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -60,10 +61,10 @@ sequenceDiagram
     P13-->>- P2: return
     P2->>+ P14: calls
     P14-->>- P2: return
-    P2->>+ P1: calls
-    P1-->>- P2: return
     P2->>+ P15: calls
     P15-->>- P2: return
+    P2->>+ P1: calls
+    P1-->>- P2: return
     P2->>+ P16: calls
     P16-->>- P2: return
     P2->>+ P17: calls
@@ -72,14 +73,16 @@ sequenceDiagram
     P18-->>- P2: return
     P2->>+ P19: calls
     P19-->>- P2: return
-    P1->>+ P20: calls
-    P20-->>- P1: return
+    P2->>+ P20: calls
+    P20-->>- P2: return
     P1->>+ P21: calls
     P21-->>- P1: return
     P1->>+ P22: calls
     P22-->>- P1: return
     P1->>+ P23: calls
     P23-->>- P1: return
+    P1->>+ P24: calls
+    P24-->>- P1: return
 ```
 
 ## Connections by Relation

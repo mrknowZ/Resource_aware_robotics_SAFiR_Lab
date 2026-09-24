@@ -37,3 +37,11 @@
 ### Route tools (in order)
 `scripts/survey_topview.py` → `scripts/plan_routes_from_topview.py --ground local` →
 `scripts/search_routes.py` → `scripts/run_route_session.py --placement teleport`.
+
+### IMU logger aborted on UE 5.4: "pose source mismatch … 0.000002 m" (2026-09-24)
+- **Cause:** the startup check compares `getCarState().kinematics_estimated` with `simGetVehiclePose` in two sequential calls; a physics tick between them moved the settling Husky 2e-6 m, above the old 1e-6 m tolerance.
+- **Fix:** `scripts/imu_logger.py --pose-tolerance-m` default 1e-3 m. Corrupted kinematics are metres off, so they are still caught.
+
+### Ground-speed gate read 0.25 m/s for a 0.9 m/s drive on UE 5.4 (2026-09-24)
+- **Cause:** `check_run` treated any pose change as motion; on 5.4 a parked Husky shifts ~1e-6 m per sample, so parked rows after the drive entered the speed average.
+- **Fix:** only steps > 1 mm count as motion (`scripts/run_route_session.py`). Evidence: 0.251 → 0.91 m/s against 0.88 reported.

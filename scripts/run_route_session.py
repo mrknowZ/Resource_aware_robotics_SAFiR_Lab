@@ -352,7 +352,9 @@ def check_run(run_dir, stdout):
     rep = np.array([float(x) for x in re.findall(r"spd=\s*([0-9.]+)", stdout)])
     rep = rep[rep > 0.5]
     h = np.loadtxt(run_dir / "Husky1" / "pose_world_frame.txt", ndmin=2)
-    keep = np.r_[True, np.any(np.diff(h[:, 1:3], axis=0) != 0, axis=1)]
+    # steps under 1 mm are not motion: on UE 5.4 a parked Husky still shifts by
+    # ~1e-6 m, which kept post-drive rows and diluted ground speed (0.25 vs 0.94 m/s)
+    keep = np.r_[True, np.hypot(*np.diff(h[:, 1:3], axis=0).T) > 1e-3]
     u = h[keep]; xy = u[:, 1:3]; t = u[:, 0]
     mv = np.where(np.hypot(*(xy - xy[0]).T) > 0.05)[0]
     if len(mv) and rep.size:

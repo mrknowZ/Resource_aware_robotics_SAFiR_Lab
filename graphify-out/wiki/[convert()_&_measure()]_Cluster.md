@@ -1,6 +1,6 @@
 # [convert() & measure()] Cluster
 
-> 99 nodes · cohesion 0.03
+> 93 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - [load_nadir_camera_intrinsics()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L225) (10 connections)
 - [build_images_manifest()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L295) (9 connections)
 - [stage()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L202) (9 connections)
-- [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L179) (8 connections)
 - [import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L1) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L305) (8 connections)
 - [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L93) (7 connections)
@@ -29,7 +28,8 @@
 - [test_hercules_import_feeds_pipeline_build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L64) (5 connections)
 - [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L131) (4 connections)
 - [goto_lead()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L197) (4 connections)
-- *... and 74 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py#L67) (4 connections)
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
@@ -44,14 +44,12 @@
 - [/home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
-- [/home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py)
-- [/home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py](file:///home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
 
 ## Audit Trail
 
-- EXTRACTED: 263 (69%)
-- INFERRED: 116 (31%)
+- EXTRACTED: 252 (70%)
+- INFERRED: 106 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

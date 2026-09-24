@@ -71,9 +71,12 @@ def main():
                          "~17k RPC calls/s and cut the game's frame rate -- and with it the "
                          "CPHusky's genuine IMU updates -- during captures (2026-09-24). The "
                          "IMU produces a sample every 3 ms, so 0.001 still sees each one.")
-    ap.add_argument("--pose-tolerance-m", type=float, default=1e-6,
+    ap.add_argument("--pose-tolerance-m", type=float, default=1e-3,
                     help="startup check: how far getCarState().kinematics_estimated "
-                         "may differ from simGetVehiclePose before aborting")
+                         "may differ from simGetVehiclePose before aborting. The two "
+                         "calls are sequential, so a physics tick between them moves a "
+                         "settling Husky by micrometres (UE 5.4: 2e-6 m aborted the old "
+                         "1e-6 default, 2026-09-24). Corrupted kinematics are off by metres.")
     args = ap.parse_args()
 
     client = airsim.CarClient(port=args.port)

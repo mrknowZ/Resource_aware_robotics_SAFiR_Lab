@@ -28,97 +28,99 @@ sequenceDiagram
     participant P19 as stage()
     participant P20 as build_images_manifest()
     participant P21 as main()
-    participant P22 as _run_cli()
-    participant P23 as main()
+    participant P22 as main()
+    participant P23 as _run_cli()
     participant P24 as main()
-    participant P25 as ._check_velocity()
-    participant P26 as import_skeletal_source()
-    participant P27 as collect_report()
-    participant P28 as main()
-    participant P29 as main()
-    participant P30 as build_backbone_metadata()
-    participant P31 as ._consume_response()
-    participant P32 as finish()
-    participant P33 as source_hashes()
-    participant P34 as main()
-    participant P35 as .lidar_ground_estimate()
-    participant P36 as test_argv_preserves_spaces_without_shell_eval()
-    participant P37 as test_blocked_preflight_cannot_start_recorder()
-    participant P38 as test_scripted_import_does_not_certify_unknown_clock()
-    participant P39 as test_e2e_cli_zero_variance_rejected()
-    participant P40 as .test_zero_variance_input_exit_code_2()
-    participant P41 as .test_non_finite_input_exit_code_1()
-    participant P42 as .test_start_inside_obstacle_exit_code_3()
-    participant P43 as .test_unreachable_goal_exit_code_3()
-    participant P44 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P45 as test_export_evaluation_artifacts_generates_all_files()
-    participant P46 as test_visualize_invalid_costmap_raises()
-    participant P47 as finish()
-    participant P48 as main()
-    participant P49 as main()
+    participant P25 as main()
+    participant P26 as ._check_velocity()
+    participant P27 as import_skeletal_source()
+    participant P28 as collect_report()
+    participant P29 as write_report()
+    participant P30 as main()
+    participant P31 as main()
+    participant P32 as build_backbone_metadata()
+    participant P33 as ._consume_response()
+    participant P34 as finish()
+    participant P35 as source_hashes()
+    participant P36 as main()
+    participant P37 as .lidar_ground_estimate()
+    participant P38 as test_argv_preserves_spaces_without_shell_eval()
+    participant P39 as test_blocked_preflight_cannot_start_recorder()
+    participant P40 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P41 as test_e2e_cli_zero_variance_rejected()
+    participant P42 as .test_zero_variance_input_exit_code_2()
+    participant P43 as .test_non_finite_input_exit_code_1()
+    participant P44 as .test_start_inside_obstacle_exit_code_3()
+    participant P45 as .test_unreachable_goal_exit_code_3()
+    participant P46 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P47 as test_export_evaluation_artifacts_generates_all_files()
+    participant P48 as test_visualize_invalid_costmap_raises()
+    participant P49 as finish()
     participant P50 as main()
     participant P51 as main()
-    participant P52 as state_worker()
+    participant P52 as main()
     participant P53 as main()
-    participant P54 as main()
-    participant P55 as recorder_command()
-    participant P56 as source_provenance()
-    participant P57 as test_e2e_cli_live_evaluation_execution()
-    participant P58 as test_e2e_cli_quarantine_path_rejected()
-    participant P59 as test_visualize_start_equals_goal()
-    participant P60 as test_load_dino_costmap_from_live_tokens()
-    participant P61 as test_load_dino_costmap_from_directory()
-    participant P62 as test_load_dino_costmap_with_fixture_weights()
-    participant P63 as test_fixture_without_allow_fixture_rejected()
-    participant P64 as test_quarantine_data_strictly_rejected()
-    participant P65 as main()
-    participant P66 as run()
-    participant P67 as main()
+    participant P54 as state_worker()
+    participant P55 as main()
+    participant P56 as main()
+    participant P57 as check_run()
+    participant P58 as recorder_command()
+    participant P59 as source_provenance()
+    participant P60 as test_e2e_cli_live_evaluation_execution()
+    participant P61 as test_e2e_cli_quarantine_path_rejected()
+    participant P62 as test_visualize_start_equals_goal()
+    participant P63 as test_load_dino_costmap_from_live_tokens()
+    participant P64 as test_load_dino_costmap_from_directory()
+    participant P65 as test_load_dino_costmap_with_fixture_weights()
+    participant P66 as test_fixture_without_allow_fixture_rejected()
+    participant P67 as test_quarantine_data_strictly_rejected()
     participant P68 as main()
-    participant P69 as get_pose_and_state()
-    participant P70 as .do_GET()
-    participant P71 as check_run()
-    participant P72 as test_recorder_gracefully_stops_only_its_child()
-    participant P73 as tick()
-    participant P74 as run_all_adversarial_tests()
-    participant P75 as main()
-    participant P76 as find_drone_image_dir()
-    participant P77 as .takeoff_callback()
-    participant P78 as generate_launch_description()
-    participant P79 as main()
-    participant P80 as .do_GET()
-    participant P81 as .takeoff_cb()
-    participant P82 as .land_cb()
-    participant P83 as .land_callback()
-    participant P84 as .__init__()
-    participant P85 as ValueError
-    participant P86 as save()
-    participant P87 as sha256()
-    participant P88 as Patches
-    participant P89 as grid_size()
-    participant P90 as load_manifest()
-    participant P91 as build_model()
-    participant P92 as normalization()
-    participant P93 as errors()
-    participant P94 as predictions()
-    participant P95 as main()
-    participant P96 as TerrainMapper
-    participant P97 as test_model_scalar_output_and_frozen_backbone()
-    participant P98 as test_real_model_loading_and_features()
-    participant P99 as test_real_pinned_checkpoint_loads_and_produces_expected_feature_shape()
-    participant P100 as .__init__()
-    participant P101 as test_surface_mesh_generation()
+    participant P69 as run()
+    participant P70 as main()
+    participant P71 as main()
+    participant P72 as get_pose_and_state()
+    participant P73 as .do_GET()
+    participant P74 as test_recorder_gracefully_stops_only_its_child()
+    participant P75 as tick()
+    participant P76 as run_all_adversarial_tests()
+    participant P77 as main()
+    participant P78 as find_drone_image_dir()
+    participant P79 as .takeoff_callback()
+    participant P80 as generate_launch_description()
+    participant P81 as main()
+    participant P82 as .do_GET()
+    participant P83 as .takeoff_cb()
+    participant P84 as .land_cb()
+    participant P85 as .land_callback()
+    participant P86 as .__init__()
+    participant P87 as ValueError
+    participant P88 as save()
+    participant P89 as sha256()
+    participant P90 as Patches
+    participant P91 as grid_size()
+    participant P92 as load_manifest()
+    participant P93 as build_model()
+    participant P94 as normalization()
+    participant P95 as errors()
+    participant P96 as predictions()
+    participant P97 as main()
+    participant P98 as TerrainMapper
+    participant P99 as test_model_scalar_output_and_frozen_backbone()
+    participant P100 as test_real_model_loading_and_features()
+    participant P101 as test_real_pinned_checkpoint_loads_and_produces_expected_feature_shape()
     participant P102 as .__init__()
-    participant P103 as test_invalid_parameters_and_bounds()
-    participant P104 as test_estimate_flat_ground()
-    participant P105 as test_estimate_steep_slope_obstacle()
-    participant P106 as test_estimate_step_discontinuity()
-    participant P107 as Passive PointCloud2 -> geometric layers. Never publishes control commands.
-    participant P108 as Explicit analytic fixtures; these are not field or simulator results.
-    participant P109 as Unit tests for terrain_geometry.core and terrain_geometry.visualization.
-    participant P110 as .__init__()
-    participant P111 as .__init__()
-    participant P112 as test_parameters_validation()
+    participant P103 as test_surface_mesh_generation()
+    participant P104 as .__init__()
+    participant P105 as test_invalid_parameters_and_bounds()
+    participant P106 as test_estimate_flat_ground()
+    participant P107 as test_estimate_steep_slope_obstacle()
+    participant P108 as test_estimate_step_discontinuity()
+    participant P109 as Passive PointCloud2 -> geometric layers. Never publishes control commands.
+    participant P110 as Explicit analytic fixtures; these are not field or simulator results.
+    participant P111 as Unit tests for terrain_geometry.core and terrain_geometry.visualization.
+    participant P112 as .__init__()
+    participant P113 as .__init__()
+    participant P114 as test_parameters_validation()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -289,16 +291,16 @@ sequenceDiagram
     P83-->>- P2: return
     P2->>+ P84: calls
     P84-->>- P2: return
-    P1->>+ P85: calls
-    P85-->>- P1: return
-    P1->>+ P86: calls
-    P86-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
+    P2->>+ P85: calls
+    P85-->>- P2: return
+    P2->>+ P86: calls
+    P86-->>- P2: return
     P1->>+ P87: calls
     P87-->>- P1: return
     P1->>+ P88: calls
     P88-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
     P1->>+ P89: calls
     P89-->>- P1: return
     P1->>+ P90: calls
@@ -307,25 +309,25 @@ sequenceDiagram
     P91-->>- P1: return
     P1->>+ P92: calls
     P92-->>- P1: return
-    P1->>+ P30: calls
-    P30-->>- P1: return
     P1->>+ P93: calls
     P93-->>- P1: return
     P1->>+ P94: calls
     P94-->>- P1: return
+    P1->>+ P32: calls
+    P32-->>- P1: return
     P1->>+ P95: calls
     P95-->>- P1: return
+    P1->>+ P96: calls
+    P96-->>- P1: return
+    P1->>+ P97: calls
+    P97-->>- P1: return
     P0->>+ P8: calls
     P8-->>- P0: return
     P0->>+ P12: calls
     P12-->>- P0: return
     P0->>+ P14: calls
     P14-->>- P0: return
-    P0->>+ P96: uses
-    P96-->>- P0: return
-    P0->>+ P97: calls
-    P97-->>- P0: return
-    P0->>+ P98: calls
+    P0->>+ P98: uses
     P98-->>- P0: return
     P0->>+ P99: calls
     P99-->>- P0: return
@@ -343,18 +345,22 @@ sequenceDiagram
     P105-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
-    P0->>+ P107: uses
+    P0->>+ P107: calls
     P107-->>- P0: return
-    P0->>+ P108: uses
+    P0->>+ P108: calls
     P108-->>- P0: return
     P0->>+ P109: uses
     P109-->>- P0: return
-    P0->>+ P110: calls
+    P0->>+ P110: uses
     P110-->>- P0: return
-    P0->>+ P111: calls
+    P0->>+ P111: uses
     P111-->>- P0: return
     P0->>+ P112: calls
     P112-->>- P0: return
+    P0->>+ P113: calls
+    P113-->>- P0: return
+    P0->>+ P114: calls
+    P114-->>- P0: return
 ```
 
 ## Connections by Relation

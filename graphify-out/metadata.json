@@ -1,24 +1,24 @@
 {
   "projectName": "resource_aware_exploration",
   "communityLabels": {
-    "0": "[convert() & measure()] Cluster",
-    "1": "[sha256() & train()] Cluster",
-    "2": "[str & save()] Cluster",
-    "3": "[SpawnGuard & Vehicle] Cluster",
-    "4": "[load_dino_costmap() & stitch_costmap_patches()] Cluster",
-    "5": "[FirstMotionWatchdog & StopPhaseHarness] Cluster",
-    "6": "[HerculesROSBridge & Node] Cluster",
-    "7": "[build_gltf() & GenerationError] Cluster",
+    "0": "[str & load_dino_costmap()] Cluster",
+    "1": "[Parameters & estimate()] Cluster",
+    "2": "[SpawnGuard & Vehicle] Cluster",
+    "3": "[sha256() & train()] Cluster",
+    "4": "[ValueError & FirstMotionWatchdog] Cluster",
+    "5": "[convert() & measure()] Cluster",
+    "6": "[build_gltf() & GenerationError] Cluster",
+    "7": "[save() & close()] Cluster",
     "8": "[plan_astar() & _is_contiguous_path()] Cluster",
-    "9": "[ValueError & make_monitor()] Cluster",
-    "10": "[close() & grid()] Cluster",
-    "11": "[build() & make_fixture()] Cluster",
-    "12": "[Parameters & estimate()] Cluster",
-    "13": "[welch_psd() & compute_mz()] Cluster",
-    "14": "[audit_bag() & Samples] Cluster",
-    "15": "[main() & Rig] Cluster",
-    "16": "[build_forest() & configure_pawn_blueprint()] Cluster",
-    "17": "[Handler & H] Cluster",
+    "9": "[build() & make_fixture()] Cluster",
+    "10": "[StopPhaseHarness & command_evidence()] Cluster",
+    "11": "[welch_psd() & compute_mz()] Cluster",
+    "12": "[main() & Rig] Cluster",
+    "13": "[audit_bag() & Samples] Cluster",
+    "14": "[stitch_costmap_patches() & TestMultiPatchStitchingStress] Cluster",
+    "15": "[build_forest() & configure_pawn_blueprint()] Cluster",
+    "16": "[Handler & H] Cluster",
+    "17": "[main() & decode_rgb()] Cluster",
     "18": "[log() & on_tick()] Cluster",
     "19": "[on_tick() & log()] Cluster",
     "20": "[main() & choose_heading()] Cluster",
@@ -28,21 +28,21 @@
     "24": "[_tick() & finish()] Cluster",
     "25": "[finish() & on_tick()] Cluster",
     "26": "[finish() & tick()] Cluster",
-    "27": "[finish() & on_tick()] Cluster",
-    "28": "[check_forest_pack() & main()] Cluster",
-    "29": "[log() & probe_property()] Cluster",
-    "30": "[read_slice() & main()] Cluster",
-    "31": "[forward_clearance() & main()] Cluster",
-    "32": "[clear_vehicle() & main()] Cluster",
-    "33": "[tick() & read_active_settings()] Cluster",
-    "34": "Simulation-only Clearpath wrapper for the controlled J100 motion profile.  The i",
-    "35": "main() & rpy()",
+    "27": "[check_forest_pack() & main()] Cluster",
+    "28": "[log() & probe_property()] Cluster",
+    "29": "[read_slice() & main()] Cluster",
+    "30": "[forward_clearance() & main()] Cluster",
+    "31": "[clear_vehicle() & main()] Cluster",
+    "32": "[tick() & read_active_settings()] Cluster",
+    "33": "Simulation-only Clearpath wrapper for the controlled J100 motion profile.  The i",
+    "34": "main() & rpy()",
+    "35": "tick() & trace()",
     "36": "tick() & trace()",
     "37": "tick() & trace()",
-    "38": "tick() & trace()",
+    "38": "Community 38",
     "39": "Community 39",
-    "40": "Community 40",
-    "41": "Test and create procedural forest materials in Unreal Engine.",
+    "40": "Test and create procedural forest materials in Unreal Engine.",
+    "41": "Community 41",
     "42": "Community 42",
     "43": "Community 43",
     "44": "Community 44",
@@ -55,13 +55,12 @@
     "51": "Community 51",
     "52": "Community 52",
     "53": "Community 53",
-    "54": "Community 54",
-    "55": "Return one canonical absolute ROS namespace.",
-    "56": "Require the canonical nine nodes and exclude the manager process.",
-    "57": "Resolve a relative lifecycle node to its absolute GetState service.",
-    "58": "Format exact lifecycle blockers for transition-only logging.",
-    "59": "Community 59",
-    "60": "Community 60"
+    "54": "Return one canonical absolute ROS namespace.",
+    "55": "Require the canonical nine nodes and exclude the manager process.",
+    "56": "Resolve a relative lifecycle node to its absolute GetState service.",
+    "57": "Format exact lifecycle blockers for transition-only logging.",
+    "58": "Community 58",
+    "59": "Community 59"
   },
   "communitySummaries": {
     "0": "",
@@ -123,139 +122,134 @@
     "56": "",
     "57": "",
     "58": "",
-    "59": "",
-    "60": ""
+    "59": ""
   },
   "communityLinks": {
     "25": {
-      "2": 1
-    },
-    "2": {
-      "3": 5,
-      "1": 5,
-      "10": 4,
-      "0": 7,
-      "12": 2,
-      "4": 6,
-      "11": 3,
-      "9": 3,
-      "5": 1,
-      "6": 3
-    },
-    "27": {
-      "2": 1
-    },
-    "7": {
-      "9": 1,
-      "1": 3,
-      "15": 1
-    },
-    "9": {
-      "11": 9,
-      "0": 7,
-      "14": 2,
-      "12": 10,
-      "8": 1,
-      "4": 2,
-      "2": 2,
-      "13": 3,
-      "1": 13,
-      "6": 3,
-      "5": 19
-    },
-    "11": {
-      "3": 1,
-      "1": 1,
-      "2": 3,
-      "0": 4,
-      "6": 1
+      "0": 1
     },
     "0": {
-      "2": 9,
-      "3": 1,
-      "11": 4,
-      "1": 1
-    },
-    "14": {
-      "1": 1,
-      "8": 3,
-      "3": 1,
-      "11": 2,
-      "6": 3,
-      "2": 5,
-      "9": 1
-    },
-    "12": {
-      "1": 3,
-      "6": 7,
-      "0": 1,
-      "2": 1
-    },
-    "8": {
       "2": 3,
-      "4": 1
-    },
-    "4": {
-      "2": 9
-    },
-    "13": {
-      "2": 1,
-      "11": 3
-    },
-    "1": {
-      "0": 3,
-      "12": 9,
-      "2": 4,
-      "11": 8,
-      "3": 1
+      "3": 1,
+      "7": 1,
+      "14": 2,
+      "4": 3,
+      "1": 4
     },
     "6": {
-      "5": 2,
-      "9": 3,
-      "2": 2
-    },
-    "15": {
-      "2": 3
-    },
-    "10": {
-      "15": 2,
-      "2": 6,
-      "20": 1,
-      "3": 2,
-      "0": 4,
-      "14": 1,
-      "9": 1,
-      "6": 2,
+      "4": 1,
+      "3": 3,
       "12": 1
     },
-    "20": {
+    "4": {
+      "9": 9,
+      "5": 7,
+      "13": 2,
+      "17": 4,
+      "8": 1,
+      "14": 1,
+      "0": 4,
+      "11": 3,
+      "3": 13,
+      "1": 10,
+      "10": 8
+    },
+    "9": {
+      "2": 1,
       "3": 1,
-      "2": 1
+      "0": 3,
+      "5": 4,
+      "1": 1
     },
-    "23": {
-      "15": 1
+    "5": {
+      "0": 9,
+      "7": 2,
+      "9": 4,
+      "3": 1
     },
-    "16": {
-      "2": 2
-    },
-    "3": {
+    "13": {
+      "3": 1,
+      "8": 3,
+      "2": 1,
+      "9": 2,
       "1": 3,
-      "15": 2,
-      "14": 4,
-      "4": 1,
-      "11": 2,
-      "5": 3,
-      "9": 1,
-      "6": 1,
-      "2": 9
+      "0": 5,
+      "4": 1
     },
     "17": {
       "3": 3,
-      "2": 3
+      "1": 2,
+      "5": 1,
+      "0": 1
     },
-    "5": {
+    "8": {
+      "14": 1,
+      "0": 3
+    },
+    "14": {
+      "0": 4
+    },
+    "11": {
+      "14": 1,
+      "9": 3
+    },
+    "3": {
+      "1": 9,
+      "0": 4,
+      "5": 2,
+      "9": 8,
+      "2": 1
+    },
+    "1": {
+      "4": 6,
+      "0": 2,
+      "7": 1
+    },
+    "12": {
+      "0": 5,
+      "2": 2
+    },
+    "7": {
+      "12": 2,
+      "4": 1,
+      "20": 1,
+      "0": 15,
+      "2": 3,
+      "5": 8,
+      "17": 2,
+      "3": 4,
       "9": 3,
-      "6": 5
+      "13": 1,
+      "1": 2
+    },
+    "20": {
+      "2": 1,
+      "0": 1
+    },
+    "23": {
+      "12": 1
+    },
+    "15": {
+      "0": 2
+    },
+    "2": {
+      "0": 10,
+      "3": 3,
+      "12": 2,
+      "13": 4,
+      "9": 2,
+      "10": 3,
+      "4": 1,
+      "1": 1,
+      "14": 1
+    },
+    "16": {
+      "2": 3,
+      "0": 3
+    },
+    "10": {
+      "4": 5,
+      "1": 3
     }
   }
 }

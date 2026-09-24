@@ -70,17 +70,21 @@ def main():
     ap.add_argument("--dilation", type=float, default=0.02)
     ap.add_argument("--max-wait", type=float, default=240.0)
     ap.add_argument("--agl", type=float, default=10.0)
+    ap.add_argument("--ue", default=UE, help="UnrealEditor binary (UE 5.4: ~/hercules_ws/UE_5.4/...)")
+    ap.add_argument("--project", default=PROJECT, help="Blocks.uproject (UE 5.4: ~/hercules_ws/HERCULES54/...)")
+    ap.add_argument("--rpc-timeout", type=float, default=180.0,
+                    help="seconds to wait for RPC; a first launch on a new engine compiles shaders for much longer")
     a = ap.parse_args()
 
     if port_open(41452):
         print("a simulator is already serving RPC -- stop it first"); sys.exit(1)
-    subprocess.Popen([UE, PROJECT, a.map, "-game", "-windowed", "-ResX=960", "-ResY=540",
+    subprocess.Popen([a.ue, a.project, a.map, "-game", "-windowed", "-ResX=960", "-ResY=540",
                       "-stdout", "-FullStdOutLogOutput"],
                      stdout=a.log.open("w"), stderr=subprocess.STDOUT,
                      stdin=subprocess.DEVNULL, start_new_session=True)
     t0 = time.time()
     while not port_open(41452):
-        if time.time() - t0 > 180:
+        if time.time() - t0 > a.rpc_timeout:
             print("RPC never came up"); sys.exit(1)
         time.sleep(0.1)
     car = airsim.CarClient(port=41452, timeout_value=15); car.confirmConnection()
