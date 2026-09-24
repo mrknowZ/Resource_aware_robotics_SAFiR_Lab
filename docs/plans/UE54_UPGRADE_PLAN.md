@@ -30,7 +30,7 @@ on Linux?"; Cosys-AirSim releases (v3.2 targets UE 5.4 with Linux binaries).
 | 2026-09-24 | Phase 0 | **User decision:** upgrade to 5.4 regardless of HERCULES being untested there; fix issues as they arise. |
 | 2026-09-24 | Phase 2 source port | Worktree `~/hercules_ws/HERCULES54`, branch `ue54` (pushed to `mine`), merge commit `76aa31e1` = HERCULES `main` + Cosys-AirSim `5.4-v3.2`, merge base = fork point `5.2-v3.2`. `ue54` differs from HERCULES `main` in exactly the 14 files upstream changed for 5.4; our 18-file local-fixes patch (incl. GFrameCounter guard) is contained in `main` and carried over. **Not yet compiled.** |
 | 2026-09-24 | JackalJ100 | Content-only plugin (`"Modules": []`) — no code port; assets upgrade on open. |
-| 2026-09-24 | Cesium for 5.4 | `CesiumForUnreal-54-v2.21.1.zip` downloaded to `~/Downloads` (public GitHub release). |
+| 2026-09-24 | Cesium for 5.4 | `CesiumForUnreal-54-v2.21.1.zip` (EngineVersion 5.4.0, Linux binaries, zip integrity OK) unpacked into `HERCULES54/Unreal/Environments/Blocks/Plugins/CesiumForUnreal` (6.9 GB). 5.2 project keeps its own Cesium 2.11. |
 | 2026-09-24 | UE 5.4 engine | **Blocked on user:** needs Epic login (binary from unrealengine.com/linux); GitHub account is not linked to EpicGames, so source build is not possible either. |
 | 2026-09-24 | Incident | First port attempt was done in the live 5.2 checkout and overwrote the ignored `Blocks.uproject`; restored (see `docs/knowledge_base/simulator.md`). |
 
