@@ -39,3 +39,9 @@
 
 ### Tileset count matters
 - Three tilesets (incl. OSM buildings) → 660% CPU. Valid captures used `Cesium3DTileset_0` only (Google Photorealistic, ion 2275207).
+
+### Fab assets and engine versions (researched 2026-09-24)
+- Fab plugin: UE 5.3/5.4 via launcher or unrealengine.com, built into 5.5+. On Linux it is downloaded uncompiled — build it with `RunUAT BuildPlugin`.
+- Cosys-AirSim 3.2 targets UE 5.4 (Linux binaries); HERCULES is a fork for 5.2, so an upgrade means porting HERCULES changes + `simulation/hercules/patches/` onto it.
+- Assets saved in a newer engine cannot be opened in an older one. If a Fab listing supports 5.2, a Windows machine with the launcher can add it to a 5.2 project and the `Content/` folder can be copied here — no upgrade.
+- Plan: `docs/plans/UE54_UPGRADE_PLAN.md`.

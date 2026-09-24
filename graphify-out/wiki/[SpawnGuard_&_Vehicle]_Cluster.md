@@ -1,6 +1,6 @@
 # [SpawnGuard & Vehicle] Cluster
 
-> 97 nodes · cohesion 0.05
+> 95 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
-- *... and 72 more nodes in this community*
+- *... and 70 more nodes in this community*
 
 ## Class Diagram
 
@@ -98,13 +98,12 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
-- [/home/holetown/resource_aware_exploration/scripts/run_corridor_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_corridor_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 
 ## Audit Trail
 
-- EXTRACTED: 428 (89%)
-- INFERRED: 54 (11%)
+- EXTRACTED: 426 (89%)
+- INFERRED: 51 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

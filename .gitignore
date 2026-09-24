@@ -69,3 +69,18 @@ experiments/_GENUINE_STUCK_HUSKY_CAPTURES/
 # Quarantined fabricated data (2026-09-17 incident): 656 MB kept locally as
 # evidence, deliberately NOT published to the repository.
 _QUARANTINE_FABRICATED_DATA_20260917/
+
+# Generated evaluation/dataset payloads (regenerable, large). Summaries such as
+# RESULTS.md, BOOTSTRAP.md, *_summary.json, protocol.json, acceptance.json stay tracked.
+results/*/fold_*/
+results/*_dataset*/dataset/
+results/*_dataset*/imports/
+results/*_dataset*/staging/
+results/*_dataset*/logs/
+results/*_INVALID_*/
+results/*_attempt*/
+results/*_dataset_by_area/patches/
+# Large regenerable inputs: CC0 photoscan textures (re-download) and heightmaps
+# (regenerate with simulation/hercules/validation_env/make_landscape_heightmap.py).
+simulation/hercules/assets_cc0/
+simulation/hercules/validation_env/*.png

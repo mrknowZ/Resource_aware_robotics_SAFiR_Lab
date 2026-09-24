@@ -1,6 +1,6 @@
 # [convert() & measure()] Cluster
 
-> 103 nodes · cohesion 0.03
+> 99 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -13,10 +13,10 @@
 - [load_nadir_camera_intrinsics()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L225) (10 connections)
 - [build_images_manifest()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L295) (9 connections)
 - [stage()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L202) (9 connections)
+- [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L179) (8 connections)
 - [import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L1) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L305) (8 connections)
 - [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L93) (7 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py#L45) (7 connections)
 - [preflight()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L249) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L285) (6 connections)
 - [nadir_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L263) (6 connections)
@@ -29,7 +29,7 @@
 - [test_hercules_import_feeds_pipeline_build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L64) (5 connections)
 - [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L131) (4 connections)
 - [goto_lead()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L197) (4 connections)
-- *... and 78 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
@@ -42,7 +42,6 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
 - [/home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py)
-- [/home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py](file:///home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
 - [/home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py)
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 274 (71%)
-- INFERRED: 114 (29%)
+- EXTRACTED: 263 (69%)
+- INFERRED: 116 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

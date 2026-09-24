@@ -1,0 +1,106 @@
+# Plan: upgrade the simulator from UE 5.2 to 5.4 (to use the Fab plugin)
+
+**Created:** 2026-09-24 · **Baseline:** git tag `stable-2026-09-24` (research repo),
+HERCULES fork `mrknowZ/HERCULES` at `802f3348` · **Status:** not started
+
+## Why
+
+Fab environments in Unreal format come only through the Epic launcher or the
+in-editor Fab plugin. The plugin exists for **UE 5.3 and 5.4** (built into 5.5+);
+on Linux it is downloaded uncompiled and must be built as a plugin. Our simulator
+runs on **UE 5.2.1**.
+
+Sources: Epic forums "How to install and access Fab for UE 5.3+", "[Solved] Fab
+on Linux?"; Cosys-AirSim releases (v3.2 targets UE 5.4 with Linux binaries).
+
+## Facts that shape the plan
+
+| Fact | Consequence |
+|---|---|
+| HERCULES is a **fork** of Cosys-AirSim for UE 5.2 with its own changes, plus our local fixes (kinematics guard, skid-steer, suspension, Cesium) | moving to 5.4 means **porting** those changes onto Cosys-AirSim 3.2, not just installing |
+| Unreal assets saved in a newer engine **cannot be opened in an older one** | we cannot download in 5.4 and use in 5.2 |
+| Many Fab listings still ship a 5.2 version | if the wanted environment supports 5.2, a borrowed **Windows laptop** + launcher is enough — no upgrade |
+| A Fab environment's grass/gravel is usually only texture on a smooth landscape | it may repeat the Cesium problem; check for physical rock/rubble geometry with collision |
+| Disk: 238 GB free; UE 5.2 = 57 GB | 5.4 side-by-side fits (~60–70 GB + caches) |
+
+## Phase 0 — Decide whether the upgrade is needed (1 hour, no installs)
+
+1. Pick the Fab environment(s). For each, record: supported engine versions,
+   whether roughness is **physical geometry with collision** (rocks, roots,
+   rubble) or only textures, size, and licence.
+2. If a suitable environment supports **5.2** → skip the upgrade; use the Windows
+   laptop route (launcher → add to a 5.2 project → copy its `Content/` folder into
+   `Blocks/Content/`).
+3. Otherwise → continue to Phase 1.
+
+**Gate:** a written choice in this file.
+
+## Phase 1 — Install UE 5.4 side by side (keep 5.2 untouched)
+
+- Linux UE 5.4 binary from unrealengine.com (or source build) into
+  `~/hercules_ws/UE_5.4/`. Never modify `UE_5.2`.
+- Build the Fab plugin for 5.4 (`RunUAT.sh BuildPlugin`) and place it under
+  `UE_5.4/Engine/Plugins/Marketplace/`. Verify **Window → Fab** opens and logs in.
+
+**Gate:** empty 5.4 project opens; Fab plugin lists your library.
+
+## Phase 2 — Port the simulator plugin
+
+- New branch `ue54` in the HERCULES fork.
+- Start from **Cosys-AirSim 3.2** (UE 5.4). Diff HERCULES's plugin against the
+  upstream Cosys-AirSim version it forked from; re-apply HERCULES changes, then our
+  fixes from `simulation/hercules/patches/0001-hercules-local-simulator-fixes.patch`
+  (18 files) — especially the **GFrameCounter kinematics guard**.
+- Port the `JackalJ100` project plugin.
+- Install Cesium for Unreal built for 5.4.
+- Copy `Blocks` to `Blocks54`; convert the copy only.
+
+**Gate:** `Blocks54` builds and launches `-game`; RPC ports 41451/41452 open.
+
+## Phase 3 — Re-verify the simulator (reuse our checks; do not trust a clean build)
+
+Run each and compare with the 5.2 numbers in `docs/knowledge_base/`:
+
+| Check | Tool | Pass |
+|---|---|---|
+| Real-time clock | clock/wall probe | 1.00 ± 0.02 |
+| Physics frame rate under capture | pose-change count | ≥ 50 fps |
+| Genuine IMU updates | count changed samples | ≥ 33/s |
+| Kinematics guard (gyro non-zero) | IMU angular rates while turning | non-zero |
+| Pose vs kinematics agreement | both APIs | < 0.05 m |
+| Registration | `scripts/check_homography_alignment.py` | ≤ 0.3 m |
+| Drone glide | 30 s gate run (`drive_straight_capture.py`) | tilt p95 ≤ 10°, in-frame ≥ 90% |
+| Same route as 5.2 | re-run one round-2 route | label distribution comparable |
+
+**Gate:** all pass. Any failure → log in the knowledge base, fix or roll back.
+
+## Phase 4 — Import the Fab environment and test it before capturing
+
+1. Import through the Fab plugin into `Blocks54`.
+2. Survey and plan routes with the existing tools (`survey_topview.py`,
+   `plan_routes_from_topview.py --ground local`, `search_routes.py`).
+3. **Positive-control check first:** 3–4 short runs over visibly different
+   surfaces, then the surface-type oracle test. If surface type does not predict
+   vibration, the environment has the Cesium problem — stop and report.
+
+## Phase 5 — Full test round
+
+Same protocol as round 2 (`docs/plans/TESTING_PLAN_ROUND2.md`): ≥ 10 routes,
+dataset in `datasets/`, leave-one-run-out + area holdout + bootstrap in `results/`.
+
+## Rollback
+
+UE 5.2 and `Blocks` stay untouched; research repo at `stable-2026-09-24`;
+HERCULES `main` untouched (work on branch `ue54`). Switching back = launch the
+5.2 project as before.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| HERCULES fork diverges from Cosys-AirSim 3.2 | diff first, port file by file; budget days, not hours |
+| Kinematics guard lost in the port → healthy-looking, worthless captures | Phase 3 gyro check is mandatory |
+| Chaos vehicle / CPHusky physics behaves differently in 5.4 | same-route comparison in Phase 3 |
+| Fab plugin fails to build on Linux | fall back to the Windows-laptop route |
+| Environment roughness is texture-only | Phase 4 oracle check before any full round |
+| Disk fills (~150 GB left) | clear old DDC/caches; keep captures off the system disk if needed |

@@ -345,12 +345,12 @@ sequenceDiagram
     P103-->>- P1: return
     P1->>+ P104: calls
     P104-->>- P1: return
+    P0->>+ P105: calls
+    P105-->>- P0: return
     P0->>+ P7: calls
     P7-->>- P0: return
     P0->>+ P8: calls
     P8-->>- P0: return
-    P0->>+ P105: calls
-    P105-->>- P0: return
     P0->>+ P11: calls
     P11-->>- P0: return
     P0->>+ P14: calls
@@ -415,9 +415,9 @@ sequenceDiagram
 
 ### calls
 - [[build()]] `INFERRED`
-- [[train()]] `INFERRED`
-- [[train()]] `INFERRED`
 - [[close()]] `INFERRED`
+- [[train()]] `INFERRED`
+- [[train()]] `INFERRED`
 - [[export_evaluation_artifacts()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[make_fixture()]] `INFERRED`

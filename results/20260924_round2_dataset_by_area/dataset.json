@@ -1,0 +1,5281 @@
+{
+  "schema_version": 1,
+  "status": "generated",
+  "domain": "synthetic",
+  "config": {
+    "schema_version": 1,
+    "patch_size_m": 5.0,
+    "spacing_m": 1.0,
+    "image_pixels": 64,
+    "max_pose_gap_s": 0.3,
+    "max_image_gap_s": 1.5,
+    "min_speed_m_s": 0.3,
+    "max_speed_m_s": 1.5,
+    "max_yaw_rate_rad_s": 0.2,
+    "label_band_hz": [
+      1.0,
+      15.0
+    ],
+    "max_imu_jitter_fraction": 0.02,
+    "min_imu_samples": 32,
+    "max_speed_variation_fraction": 0.2,
+    "smoothing_sigma_points": 0.5,
+    "min_image_lead_s": 2.0,
+    "max_image_lead_s": 12.0,
+    "min_robot_clearance_m": 5.0,
+    "runs": [
+      {
+        "run_id": "YD2",
+        "site_id": "site_YD2",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "gravel_yard",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/run_manifest.json"
+      },
+      {
+        "run_id": "YD3",
+        "site_id": "site_YD3",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "gravel_yard",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/run_manifest.json"
+      },
+      {
+        "run_id": "YD4",
+        "site_id": "site_YD4",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "gravel_yard",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/run_manifest.json"
+      },
+      {
+        "run_id": "NO2",
+        "site_id": "site_NO2",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "paved_lot",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/run_manifest.json"
+      },
+      {
+        "run_id": "NO4",
+        "site_id": "site_NO4",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "grass_strip",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/run_manifest.json"
+      },
+      {
+        "run_id": "SE2",
+        "site_id": "site_SE2",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "grass_field",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/run_manifest.json"
+      },
+      {
+        "run_id": "SE1",
+        "site_id": "site_SE1",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "grass_field",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/run_manifest.json"
+      },
+      {
+        "run_id": "SW2",
+        "site_id": "site_SW2",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "paved_road",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/run_manifest.json"
+      },
+      {
+        "run_id": "SW5",
+        "site_id": "site_SW5",
+        "domain": "synthetic",
+        "split": "train",
+        "platform": "CPHusky",
+        "terrain": "paved_road",
+        "manifest": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/run_manifest.json"
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/build_config.json": "92b141d2cd71f5bc224e5ed490d04a438b9681efb8efae9b0d6da7b5e963406c",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/run_manifest.json": "1a0361b4ffc486c9773c78dfe759760bd2d6464390e94dd61e510d06f8bb0600",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/calibration_reference.txt": "e460af8a7bbd2064c2141f56bfd82662dabad671009a55e9e70a1cba830b4951",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/pose_reference.txt": "d9c801fd07aa6e2c35ab949f24e8b629492b1c9ee952def6fff22dc940e81847",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/clock_reference.txt": "0b1eb404d33e85814fae7e005bd338408e69f63f440185e04390223d6b298863",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/poses.csv": "1c3ca67fcdffd85b537929fbbdcef693fa9fa89c4d7eccc156ecc1bf6b4c43f8",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD2/imu.csv": "e8f934f52b9631dc4ac83512ca4ea37fce38e792a0733a09d632f758512e9198",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/12.257208.png": "5cf50cbc01ddbae37f639056776ff9afbbf30f998b2ad3afdb9b4c9806f51a26",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/17.783523.png": "4ce53cc367a35491f446620e447f829e07f1f5f92967c306cfd8727454546f47",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/18.873437.png": "fb951e7fd83c2ec87fa502b46c3f3f31c7aad467cd999fda86e10d5025a80b1e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/19.963526.png": "ebe7f0f837bf8234908c8b30e733e44d902a70f85b8e8be37ffd1affa7c846f9",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/21.046446.png": "504c5da7c85e6bcb13df74ed11b12a01ec7659181fbd4a0b9515324f9aa14bc5",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/23.224456.png": "148dc1e8d415eb089f816b8e7b9a573264e0eaaacf7f603d1ed5adf553779ccd",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/24.311797.png": "8900e24ab288674311f98656a542864226320e465e4d53f5a744f38601ed01e9",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/33.053576.png": "0e80fd02ca14773ec93b13c978b792fa93ac599e4c2e37536a749d59da2e2620",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/34.141645.png": "af944d5618fef60703035419932dfc13af059d3cf4fa0fdae47857e77b876a24",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/35.227229.png": "7f0327d11a89254c5842f78d126f4666fc63ec28cde5c003da485faf6354a0f7",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/36.320750.png": "7d58078f29f33091555d7cfd61bafa1130bf01b4dc313aa98b41f40dd3d1a7a3",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/37.419019.png": "a510a0a9d76cc5866e4fd18bfc3b794d6dcb69a7afb8cf2a6cdb95a4aea583bd",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/38.521584.png": "4aeb2f6b2bb910c6be0f477863a2579cf2f63d4717ff147731179e386f4c7f45",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/39.621290.png": "fe794233430ba8c8e27ff438b11b1fd246977ae021a167e9e63b3170eeb94810",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/40.725281.png": "1e2114d8c2fbb00c022c8ae137bd9518ff9e93d203a26681112440ef6263f378",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/41.823493.png": "33a5ce4f4aafa232534f45b128de638e13b08593ba2486bd6c5ebb3e0fbca1e6",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013324_20260924_round2_01_YD2_a1_capture/Drone1/rgb/42.924615.png": "36f59369d7c9e362c6b38e1ec78ce2aacc5b31fde79b5b5730fa19468eb27a9c",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/run_manifest.json": "3fc57233334f38ba4b9860efd53aaf6e6335f90ff03c19f70b59535f68e7fb94",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/calibration_reference.txt": "350b5a72752e6297eee5458c0b070dc4d17aa7f66fb5e84c8477163249261ccb",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/pose_reference.txt": "e5e0f1d3702925f65b55d002df680bc7e8c0b1bd12b726baac5577fb9728d84b",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/clock_reference.txt": "a09d6c840b5ad3a01afb1da0210ea1d071bcf0af4889c08d73774e695a12897a",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/poses.csv": "e64e1e6d5c8a1dc2489157659c45af68625a50263fef16b8d0408d6815c98a0c",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD3/imu.csv": "7fcf3ca1a93307f44fd8e500ce4f2c50b9cb31365cece6585d869bc93be4844f",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/9.205310.png": "95f013828c57f87ae581a4a9cdbebac6bde0c15420957a994c47449e958b002e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/10.333546.png": "953823320f2339f7123b929c5feb6798503e4ae24819b9ede64b5b1b3af26e91",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/11.443495.png": "e0aecaafdffd15a69b7006d853e939c1d5061d6f93dec0c5191e532973f652ef",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/12.533456.png": "385fc78519a19ee215f6c890e59ce0ca7b1ff59ac63c833886263fba744fa9f0",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/14.751090.png": "b17e1dca8d568433f48d0068fe75769bdbb4b614f982756f42af0c03ecc289c3",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/15.838060.png": "fa88ad9b78179fe7d93ebfb2ac8e968f8510fe9ba04b8052a7ffeba0465e005c",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/16.925623.png": "ef5cf8d016d6ca89fab2dcb66f79bfd1990eee261e32fb0b105a7966c509d03c",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/33.455794.png": "1461c9a02c316fc82e0605de87b51df6b9b272b1772f22ae3229dc4b95148f92",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/35.664555.png": "44c30f59b177dda029fbc894bf057e390f35441422ab3e984a4bf5fb30459737",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/36.752190.png": "b64c4cc85dbb9228720c2785ac61ce3c20acc408166788aae3b9c2145a0cbebe",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/40.028292.png": "09dee2dc2771c9df7005f95f4d0ab048ba428f5a9080a98b61524154134d8ae6",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013455_20260924_round2_02_YD3_a1_capture/Drone1/rgb/42.220761.png": "6475fffcfb95a9fbf762c60efd4039135d883aeb0398892f2e1e50531ad96502",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/run_manifest.json": "9ba572cdb086239861307b1cb19937d4805ef2b5098a288878925f5ceada6269",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/calibration_reference.txt": "f1fa5cb0544caa7e648fdff0811c07d0b03d08d97b60962bed31efadb3a767ae",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/pose_reference.txt": "9ce5dd33425febdf72a85600f0f32a4edadb1ac830b47d660939a277bbce1eb8",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/clock_reference.txt": "fff86c27452cbd5290125456b1a2de7ee28f6462a3649591ee5b625f22271d9c",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/poses.csv": "36761b31759e85ec85cdb41d99515058bcfd660d176f483d7bcd74abd10404e3",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/YD4/imu.csv": "93ab23f5a2ef3cfa8f45cc696455b449aad817cbd031b2d417e135d264282f40",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/17.348928.png": "4e29175f09bd768096aaf607f44280ac3e3e874856ed7ef9b73dbb7adca52ad2",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/20.674479.png": "b755d8fb54739e96e99252d06586b95ba8897a9e0afb9d42e96d06d1447f2ca7",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/22.889596.png": "a1bc3112561167706fea0a090b4639186957ad6532a92e3d832caa0da048dba0",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/24.009873.png": "5ed80c72f6e85a7d36d9b8159228141690be042f8ae910c73a5ab8b2f0cffc75",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/25.128475.png": "02db645496addbb559b1fae63f9f330d99a5efc1cf4ac3000804854ee95062fa",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/26.286831.png": "8d5bda7d606758df9988892c439e77adc2574c91795574cd32c2ec2e64c3cf6d",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/27.410422.png": "1ab050633b22a8b15cc463aa0022537592d20cf9f5b623b039871fa69c924822",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/28.529392.png": "fa925c5914301c89f238ce3f0c9ce9ea8a384547c418dbd664a7c09c1b4ddb55",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/29.656990.png": "6de9391f37cdad3733fce42d40547740d96828206191bcaf32e6e46995064570",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013619_20260924_round2_03_YD4_a1_capture/Drone1/rgb/30.794428.png": "6d5389f4b11115252b2af2e7dbdbe54d693e200815cee2e9a172eb9647675f77",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/run_manifest.json": "7631abf7c93bba42c4a6e1198bb20e9dbf6d8f5b6a17fa310a08fbf5e69accce",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/calibration_reference.txt": "47a8aaedf419969882d71115ef404063487df58158d01ae5f39c1b0900410adf",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/pose_reference.txt": "57f876f01d42d410318eb133fa2cb85ba491d813e728d1c71cbc2ee3aa233229",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/clock_reference.txt": "d340fe1e90f58deb2aa564ac6f7ef79596dec50712a2b0fe1447ed99e26e04b2",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/poses.csv": "7c5bb86c46030e6e6ab1e028cc6cfe79910bb795c7c2f7610c6f6c12c10a3ed6",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO2/imu.csv": "37b1df433a14f0d3ec986e94a97a7122f88a971e9f7623ff845bcfb089f59855",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/17.606118.png": "60a005fb18e38b9d24186ff6f8f4a4c2874ab730439b750d2080345b5d8b3501",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/18.691522.png": "54aa70eaa6f8a3d77d140d9ef4fc6c083610f8f9ea3b63ad1d7df363d8825c01",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/20.858983.png": "45d756b6d5a325f7e1fa015d9ae432f822b40f3974d3f1422593a1ad3b767017",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/21.950879.png": "46f0330673af97621660522c3f38a0263c0033d3d284eb2a59363e8f14bbef4a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/24.131950.png": "fc7253fffa4f8ff6c5be44063a2e11cebd504bb6cf77a4c160387afb8ed56309",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/25.205953.png": "ec1dc0790877f4d49e1ea86cf31ebe581b9b05e3c18a016d40f597632599e1a4",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/26.308755.png": "75f5021ea18cee7cf0d11da555dd18c7845f0f69aca6671e8addcd3ab07f054a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/29.578207.png": "ff10e283b9d6209a738baaf4f0c0f6aeb9e6d887350636b52040dbb829ef1831",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/30.659882.png": "ed7a5d2832cdce8342c0bca919be4d5060bd247b6f963dad22e817a0e5715d2b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/31.740933.png": "358ad6240cd58ec783550f155b963b351a1c750f8c2f2941f97f06f919da7004",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/32.827567.png": "1ced6ff76dc50b270fc9088ad9321a6951b79eea923fee4f7be893fb72c9c3f0",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/33.919247.png": "101c36ea1dcc6151f69e7dca0e8e16eb5d1f5c7891a7c792b523335759fd2af4",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/34.998162.png": "6ab15ad24211ccfbca598fd8ad64fbd1f904b78bb1ed6b46f911c94141e4b1ea",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/37.161629.png": "9ae64f68b3b30e2f9332a3d754e923707fe53a10d67f6a76593df36718d22d01",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/38.247417.png": "5db5e2ba2920925dc527a27a388de31e6b62abc764d42093292fcdb7108bb275",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/40.449242.png": "83ff2d8a6b5cd6624241d88dcd94f804c4166302cc7ce7483ee4a2a02511ab34",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/41.544596.png": "d098c34841a5815b10413cb2dbe34c9a02b106da7820a1b7d64c046f57eeee2e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_013743_20260924_round2_04_NO2_a1_capture/Drone1/rgb/42.633168.png": "21b8580ff45c3c77a11099b02af5e8c6b024e08162fce5e7d920af60d09dceb7",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/run_manifest.json": "9fc89fe98d905fa8bee75767fbd022ba23951b76fcb066d5e0ad96781f7b56dd",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/calibration_reference.txt": "999a5465794557f3f0b60fd3f709997cac326c417e4017529e4fe2514f40a4c0",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/pose_reference.txt": "97c9f1bc28d92d4caee3beda0b2be9d118c64c54b3d330854aabe3a2ea399ea5",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/clock_reference.txt": "b59b7810291e9b65dd7dc7fc0dd6daea53b81211c1d80b6551ca773cdbe371af",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/poses.csv": "a03bde46def39c2ad4c270bf451ea226da3ca19e51034a85d2b82da567bcc7d0",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/NO4/imu.csv": "f540937238200e425b29504879c8a0c82df37efc2e8977536ed1926c3b4527cb",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/9.265942.png": "538ef64c9c22657ddb3091721f0c4482f090ce855527dd44faea082002058864",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/11.687529.png": "9e0482b6c69338f19a1b4cdd9e06404500c37b3a7900032a61e0e1ea20c5782e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/12.891954.png": "7f2aae93fee6ab6eea8a78edb85b27b10190371c189fd67179628a4f3696d239",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/14.109848.png": "27ecf0ed8248dd7b4eb523e1929fffc2b9ed9a865f49c6993c944d4237539315",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/15.326923.png": "04d8e9456cf9c0e2192e5ef448dc835e02b50a825509bdb0ba3cd97210ead29a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/16.543858.png": "9f24b1500dc1d3051fc89eab22b73a31c55a5448e749bd3de8bc23f72480fbd0",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/17.763840.png": "9aee43575c0d8a7aa791b4fd3b276b346d62603359f34bd442f361455ceca3c3",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/18.981904.png": "2febd5b23348d746b8bfd7b26958f827e65585ff820795f5c49d533a3f20fcf3",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/20.189378.png": "621872411e5030ac1ef302037cafee3d5ee504158b27b99e53ab11d0075daa27",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/21.402215.png": "7b84cb31913a6b05cb751810edfaf13ca10e413692dcc6490859e263f413db6b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/22.610835.png": "10e9a0fd5ae6de89a5d6270f2382b31837fa38ca63084fc785ec49696176c0dd",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/25.054655.png": "c0ad2e6d6a45ccd1ae189e072bf861923386b5297a685d684997322d7fd118dc",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/26.256502.png": "106c6ed735e0d4092379a1292b102b10c0cfb69d68a6772dc66a0285aee3346a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/29.926439.png": "bf971da7ba4d5c336e6648e6a6cebf8921b548acc9dc00275872f0a39180a0b6",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_014355_20260924_round2b_01_NO4_a1_capture/Drone1/rgb/33.590526.png": "7aa84f629929682ba1855e86e6f49bf185a2e0d9471850446d345da5afc14d69",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/run_manifest.json": "4586db0e404fbdb942bca2f12ffacd69af3caa7cbe8845d23f775bc3d39e79ec",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/calibration_reference.txt": "35384b2b20e2cbd43b39ebe2f949161eefea7b3e976ef6fadfcc2f51fe11412e",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/pose_reference.txt": "10aa481339e84f65da3e99c09d8f3fddef8872f4acbc72db1586e3f96d6f8956",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/clock_reference.txt": "fb28a38ea2f285542aae6fa119fcdc361cf673a8eafc2606aec87155dd409e6e",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/poses.csv": "98a7a4291ce1272c02343dfaaee6ee7441f48158d2ec66320cb6cd1b7b31ba05",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE2/imu.csv": "a0052d3667866eedfaf966fa7bd664eb33b89a67d798ca6323d0641bd4681363",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/4.428867.png": "61ba549abdc490836f34b70d626be2cb1e7b5da4e7299de55625a542891e2425",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/6.840826.png": "c7bd4ae780dab9c802e69b68f2065f77e926b5425b8d323ef652d31cc94d2c09",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/11.655529.png": "65a35d1d2e00c7c21a368f5c591c36cadb5c64a545e72741d17aec3cda1ffe83",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/12.847851.png": "f377657efa5f555a0a3cd4ddca937b5c7e56862f784a0eb74ad5b97b895a89fa",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/14.038164.png": "34cd33610c148ebda6053ec03aca993781329598ee3e3aba46aa7e10701bbcd8",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/15.232266.png": "e9f8765f3f62592987021fc01a45ca87bc2635f75810225976f9c7bb57a11a30",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/16.413930.png": "5c6a4f9bafc9d6fdab307d15e0d57786019084478db8b8a01751dc5bcc365d7e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/17.597053.png": "f5f2d0252c7443e679ce2776db2ec119b55d8abc21fbe96f093809039c2e900a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_020925_20260924_round2c_02_SE2_a1_capture/Drone1/rgb/18.786393.png": "71930065bdcb5cd6010f7a77e333fce0785244272bb7d442e2ad20720f100b87",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/run_manifest.json": "c1995cb19498b03bc04fb887f8f18698ff2f85922278ae6d8439e0bad8eef348",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/calibration_reference.txt": "890ae7164cdb01459f48974821639baa310cb94d354a08a949fe775e9b759ec2",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/pose_reference.txt": "2ffcd816954616464fcfa7cdde3c458c05aa041bbbcb5a645b244d36a020a295",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/clock_reference.txt": "11ea8ac0da89e3a4b2eb7629a730e0931ba32cb70cf5168df68cd5458dac20d2",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/poses.csv": "e0747fae34788e983f102d7dda9258dd0996b5034e9884ba5e9e196dff8c7b4b",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SE1/imu.csv": "3ce8bae2585c954cc922154550a8259f98f20bcd965463eaceb06351588f0b09",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/4.409702.png": "bdb18a3443439beea55d4cc2e3c8f5edf483feda29114e3737e4180898d55d0b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/5.611824.png": "58dfc3938f49bee3c9138d8c0d15c4d7d5b69a63a287b6e1da135e3ddf9aa625",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/6.814723.png": "3b2dbeaf56a151951e192161b345be0e6a3a4f157f66525612ba61c406e572c6",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/8.011550.png": "e9a90255caf283f6a60d62b18fa3972813d4d9e5a87aa3d02d6d62219d4ad912",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/9.262863.png": "24b1b8d1f426d34746b939b2df0f1217363761107fe46ea7c48ddbeba1a95483",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/10.476011.png": "b5938f11aab6790acf1e025cdeb4e2ceea1724d5ddb26cf1a6848e9f0772c777",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/11.675401.png": "bcec4f07f2e3e1f6610edcddefe0ad340bee0a84f9f542acd383ea4af45d6af2",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/12.866074.png": "fa8d33d6cc9da862e5ce2791a100c6a4075ae18f253c2983a0f7b31c1319dadc",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/14.069397.png": "e959b7412f794f7a5c1057ec2a90f18ea55b284618cc84a487a9028fcc494b0b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/15.262572.png": "2cb3cf96664b2f09028dfd0bcd5f860c4038ea48b9847cde996a8f9142feb3ad",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/16.459889.png": "da688e5bacae1bc772a8e48107a5683f41870e53970cefba3d912129c2987e3b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/17.642418.png": "f6f122a825a9b638e19110cb48104765b5a7049ca63cd513ed890bccd652c13d",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/18.839130.png": "378606b7923cc978149b61998bc53833b5197c477ee7a61bb2f9388307afc7c9",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/20.027962.png": "755e153f04bcdf75d6557d0f2adbe89882462b6f96fe9fadc11b99abbc7ec129",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/21.208806.png": "179f86945344e463ff363b7281815769bbde119833ffd35fc9f5c6c68876a54a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/22.398784.png": "0a2c12cb8c84cf40b62280ff3d147e9a454f9ab324dc406eb5f4a117a811dbe9",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/23.589809.png": "8065d9e4cd888780cb3d50b500b1d96cfbf873538efc5fc454027ae3415f0aa1",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/24.775001.png": "dce08c82b64a2c032173745026bb751764120f0714644b928c66d4147b59e520",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture/Drone1/rgb/25.964617.png": "ce00aa563e5ed71cb74bc3bdfb8b82498cde87f192437607a4cf098768957981",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/run_manifest.json": "2d5e4c70479eea5e4349d25f2c693e1339873bfdda4947b5fc68433945418c6d",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/calibration_reference.txt": "e7cd42bea04430e78c64bd9af49e6a426b8b1b12ea89ec970060263d61ef71e6",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/pose_reference.txt": "3dce407eeca3203118bf01f8286555948457e512dc57d4a1b954b151f7feacf3",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/clock_reference.txt": "f2d793938242faa3e2d46de4f7f61175380c2c7aea61d4e340802903a629698e",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/poses.csv": "b2314afad9c10de2ec065970c1325120251a2c4d21324ca829585b61f99cc99d",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW2/imu.csv": "b9a6f63e03bb48dc157cdf7d647c638a9cd688a972a5fcc0495835219ddc1b9b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/24.977148.png": "b27aad98940c3ff89357b5237a2373e61da374deb3369c49f03756eae833112f",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/26.067345.png": "77b05bc8a7996229c755743425ae5773ce04ab8d18a903b62837e2dda020886a",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/34.779647.png": "70f92600eae5eb339ea70212e2b9c898f90c22150b5a567207079145960bfab9",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/36.961663.png": "5442d83a7998da7b6d30c74e1ca5e3f5a408c5a16cb880e801574a80faaf849e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/38.049300.png": "59537ef6027270e2602a58a9ec250db578286c63bf4f7b8a52ae600fe232509e",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/40.250673.png": "e8920df9116f4671cf08d9dba097475381552ee23932005dbb5f64b5e1cb3711",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/41.343588.png": "922bbef862415cbfba11dc1f181f1f5a2e73e13b47604ec64cb538b946eb561c",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/43.565873.png": "7a5ca2963d6f70afa185f98f1d3af3d001bdbe67e2a14f25286c6bed508429b3",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture/Drone1/rgb/44.674131.png": "c8f5bc8edcd721126489bc198b9c4068065fd1a3d7817759dfbe4e511e7d6cdd",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/run_manifest.json": "98c4d7205ff8a6cf6888b437f6d8a45f24d3361e120e0156d9efcf88d3c3062e",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/calibration_reference.txt": "3b228c93786bb68f66dc3a494d357a762abea9dc98e8df030ca88f2e96aec5d7",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/pose_reference.txt": "dcd94d78e2d4186fc977509764fd30e3d896136a859e5b7991c2042489a06c1a",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/clock_reference.txt": "2e400d6ed04302fc7f47638f9723b84200385be53808fce7959c15fd0bd61294",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/poses.csv": "814a4ca2a488f6dd28f722da77e428bee548aa6693a5563cd2aecc17737edbf1",
+    "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset/imports/SW5/imu.csv": "424ba4a767da9be20cb51e50e9637c30b9f79550e2476edfc9da624ae47d3dfb",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/17.856885.png": "a26eb5148e726e624b69340691182fdeead63a307b4ace438d679bc93d790f9f",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/19.010256.png": "90f4496faf0dd3bb5b25319b2363dbb0c2e35625632bd885249dbb43ea1301ae",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/20.141058.png": "b66674f16a6832044a375af2816521821fa35b4282bb53ca7fcae6c45e199679",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/21.266410.png": "862e15d4adad45f3832b6273b9325c9e59838e19fd680bffba45f771b701332b",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/23.541626.png": "a09e2c2039ba3b4388ede59ee53a5b0eb25a85105eb16391721abde980f0b464",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/24.684761.png": "7bcacf1feb4d30c012a64468694b07cb11bf48222f271def9f242dd8d7436873",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/25.815447.png": "ddd48561eecb97f72ae5d508a70861145b14b36a1ee2233e665b6d1db4620552",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/32.621428.png": "7cf87480f05f5b2af6ae2917ed412f16db067468c4028d5d1d4c1426bb8b0ec0",
+    "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture/Drone1/rgb/34.891257.png": "8e54ae66f1bd163cee6a725ffe714357349b4fc53033e65dc92a27ae22e58772"
+  },
+  "samples": [
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "ce60823f0782c7f71c545c5b",
+      "image": "patches/ce60823f0782c7f71c545c5b.png",
+      "source_image_sha256": "5cf50cbc01ddbae37f639056776ff9afbbf30f998b2ad3afdb9b4c9806f51a26",
+      "patch_sha256": "3de9b2fb953d2070de88fe5cdbc80c6e68fc0f09d2bad6da8277be3806ce6a6f",
+      "t": 17.644834,
+      "image_time_mapped": 12.257208,
+      "xy_yaw": [
+        6.505842,
+        0.197156,
+        -2.426777027
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.09730913142606,
+      "image_lead_s": 5.387625999999999,
+      "robot_clearance_m": 5.369102960134039,
+      "speed_m_s": 1.1920035833249492,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.0026522332704740905,
+      "Momega": 0.0240232686906938,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "54aa2ea3ed814ed12f768d19",
+      "image": "patches/54aa2ea3ed814ed12f768d19.png",
+      "source_image_sha256": "4ce53cc367a35491f446620e447f829e07f1f5f92967c306cfd8727454546f47",
+      "patch_sha256": "2d16104159de86b9f642d7751935a0623c7f928853f09e0efb08f2c9dd58b34d",
+      "t": 23.045393,
+      "image_time_mapped": 17.783523,
+      "xy_yaw": [
+        2.313321,
+        -3.441119,
+        -2.431601452
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7752787899989304,
+      "image_lead_s": 5.261870000000002,
+      "robot_clearance_m": 5.382142919632097,
+      "speed_m_s": 0.900810401106032,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.000734329288051807,
+      "Momega": 0.011964512622378716,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "abb557a85334e6c578ed3dc4",
+      "image": "patches/abb557a85334e6c578ed3dc4.png",
+      "source_image_sha256": "fb951e7fd83c2ec87fa502b46c3f3f31c7aad467cd999fda86e10d5025a80b1e",
+      "patch_sha256": "34a696346abb5536e0c0b6aa90996e95c06ee929c9f1e5f8d28813a8dda38959",
+      "t": 24.244913,
+      "image_time_mapped": 18.873437,
+      "xy_yaw": [
+        1.536206,
+        -4.107749,
+        -2.433562755
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.0304709275430657,
+      "image_lead_s": 5.371476000000001,
+      "robot_clearance_m": 5.083901375383122,
+      "speed_m_s": 0.8249542925088736,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.000546180190078105,
+      "Momega": 0.0032848614649666485,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "cdd2ce8f99e46e4e0048a97a",
+      "image": "patches/cdd2ce8f99e46e4e0048a97a.png",
+      "source_image_sha256": "fb951e7fd83c2ec87fa502b46c3f3f31c7aad467cd999fda86e10d5025a80b1e",
+      "patch_sha256": "eea929725d56546cd90c06b75973ce6d1c08a51c019b0b4b8335973d65d448fb",
+      "t": 25.442491,
+      "image_time_mapped": 18.873437,
+      "xy_yaw": [
+        0.764111,
+        -4.76848,
+        -2.434265942
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.872774351932693,
+      "image_lead_s": 6.569054000000001,
+      "robot_clearance_m": 6.100108383017346,
+      "speed_m_s": 0.8702389027937734,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.0005256261017731484,
+      "Momega": 0.0031986944057266725,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "28bf3c97174fd7f28dfb9c0f",
+      "image": "patches/28bf3c97174fd7f28dfb9c0f.png",
+      "source_image_sha256": "ebe7f0f837bf8234908c8b30e733e44d902a70f85b8e8be37ffd1affa7c846f9",
+      "patch_sha256": "6863f897c57749aed7cb4293340c844a5c80fec803eb6ea257be7b23f92a2e8b",
+      "t": 26.644976,
+      "image_time_mapped": 19.963526,
+      "xy_yaw": [
+        -0.034135,
+        -5.45164,
+        -2.434200424
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.940540801622751,
+      "image_lead_s": 6.681449999999998,
+      "robot_clearance_m": 5.919970782187916,
+      "speed_m_s": 0.8501837480440207,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.0008353276496290575,
+      "Momega": 0.0033191197188300273,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "7480bd0fb4dfaa95e6ceeb41",
+      "image": "patches/7480bd0fb4dfaa95e6ceeb41.png",
+      "source_image_sha256": "504c5da7c85e6bcb13df74ed11b12a01ec7659181fbd4a0b9515324f9aa14bc5",
+      "patch_sha256": "50a161bcd3ad69791accd0215dd90caf0dd4cddeaa887dc6eb5528c9fbdb0967",
+      "t": 27.84382,
+      "image_time_mapped": 21.046446,
+      "xy_yaw": [
+        -0.808096,
+        -6.11412,
+        -2.434131689
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.975108474127687,
+      "image_lead_s": 6.797374000000001,
+      "robot_clearance_m": 5.857404865097403,
+      "speed_m_s": 0.8403054953258501,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.0005793434231891372,
+      "Momega": 0.003764103477256981,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "d81e6c88661b3070c517814d",
+      "image": "patches/d81e6c88661b3070c517814d.png",
+      "source_image_sha256": "148dc1e8d415eb089f816b8e7b9a573264e0eaaacf7f603d1ed5adf553779ccd",
+      "patch_sha256": "1e9e4bda808d3e79adc8848253c7de79681c85cced48a71396222fcb89a6c33a",
+      "t": 29.044142,
+      "image_time_mapped": 23.224456,
+      "xy_yaw": [
+        -1.607132,
+        -6.79812,
+        -2.434084538
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7828097388534254,
+      "image_lead_s": 5.819686000000001,
+      "robot_clearance_m": 5.011643226431865,
+      "speed_m_s": 0.8983725926696128,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.0007163806563028617,
+      "Momega": 0.008483855086477874,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "10ed15d12d4f9719c17d9edc",
+      "image": "patches/10ed15d12d4f9719c17d9edc.png",
+      "source_image_sha256": "8900e24ab288674311f98656a542864226320e465e4d53f5a744f38601ed01e9",
+      "patch_sha256": "0c12d23c32d81f7887b3c6a87c9e7452c536c32f71f47aba0cb7a701075d8dcf",
+      "t": 30.244772,
+      "image_time_mapped": 24.311797,
+      "xy_yaw": [
+        -2.389714,
+        -7.468112,
+        -2.434030328
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8314351218267624,
+      "image_lead_s": 5.9329750000000026,
+      "robot_clearance_m": 5.11791708049225,
+      "speed_m_s": 0.882944476010833,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 14,
+      "Mz": 0.0010019409822043302,
+      "Momega": 0.011881811458921998,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "9b35d9263a0f913d769c0434",
+      "image": "patches/9b35d9263a0f913d769c0434.png",
+      "source_image_sha256": "0e80fd02ca14773ec93b13c978b792fa93ac599e4c2e37536a749d59da2e2620",
+      "patch_sha256": "1755232355f3dce5a8e26069ad30542c6c796d03c52276400f63c1bdc7108420",
+      "t": 38.44194,
+      "image_time_mapped": 33.053576,
+      "xy_yaw": [
+        -8.201151,
+        -12.493989,
+        -2.426156206
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6868574044804605,
+      "image_lead_s": 5.388364000000003,
+      "robot_clearance_m": 5.183305281574832,
+      "speed_m_s": 0.9304550348787148,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.0006284077500793101,
+      "Momega": 0.018240295797143164,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "0b055b8491e0c3b35ac810ba",
+      "image": "patches/0b055b8491e0c3b35ac810ba.png",
+      "source_image_sha256": "af944d5618fef60703035419932dfc13af059d3cf4fa0fdae47857e77b876a24",
+      "patch_sha256": "610ae5ac59501ab191fccbfad0dbaace4799a57d04e9944d753774c3ed235b5c",
+      "t": 39.638703,
+      "image_time_mapped": 34.141645,
+      "xy_yaw": [
+        -9.08633,
+        -13.259985,
+        -2.426516096
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.5887819354654673,
+      "image_lead_s": 5.497058000000003,
+      "robot_clearance_m": 5.261188677601649,
+      "speed_m_s": 0.965705131726553,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.0006100227580176471,
+      "Momega": 0.014788633446529139,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "8ba6ca3bd4a14e50b385698d",
+      "image": "patches/8ba6ca3bd4a14e50b385698d.png",
+      "source_image_sha256": "7f0327d11a89254c5842f78d126f4666fc63ec28cde5c003da485faf6354a0f7",
+      "patch_sha256": "f81a4615d2026a29ca7857710324364d5d94e9850bddc31e0bac670a92c517da",
+      "t": 40.844016,
+      "image_time_mapped": 35.227229,
+      "xy_yaw": [
+        -9.980052,
+        -14.034317,
+        -2.428828866
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.536187777922461,
+      "image_lead_s": 5.616787000000002,
+      "robot_clearance_m": 5.258370322507645,
+      "speed_m_s": 0.985731427996982,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.0005813117812138201,
+      "Momega": 0.014498106277790461,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "21ea1639ae519595cffaf2f9",
+      "image": "patches/21ea1639ae519595cffaf2f9.png",
+      "source_image_sha256": "7d58078f29f33091555d7cfd61bafa1130bf01b4dc313aa98b41f40dd3d1a7a3",
+      "patch_sha256": "d1be5a592b631cae54c90aee6abd80d8ee80ba939cc63bc24902e0f3ad98d4e9",
+      "t": 42.042555,
+      "image_time_mapped": 36.32075,
+      "xy_yaw": [
+        -10.848901,
+        -14.783685,
+        -2.430950591
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6269124781906603,
+      "image_lead_s": 5.721805000000003,
+      "robot_clearance_m": 5.4597479865651355,
+      "speed_m_s": 0.9516875879024055,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.006960015343107015,
+      "Momega": 0.018170259098767502,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "2222c23538f25f4e7342d094",
+      "image": "patches/2222c23538f25f4e7342d094.png",
+      "source_image_sha256": "a510a0a9d76cc5866e4fd18bfc3b794d6dcb69a7afb8cf2a6cdb95a4aea583bd",
+      "patch_sha256": "c2e18626ce192ca313e2375196c55223f11968422eeb3976beba9d67c66feca4",
+      "t": 43.24394,
+      "image_time_mapped": 37.419019,
+      "xy_yaw": [
+        -11.705799,
+        -15.519719,
+        -2.432925021
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.5978832156546057,
+      "image_lead_s": 5.824921000000003,
+      "robot_clearance_m": 5.592691409929208,
+      "speed_m_s": 0.9623219338479997,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.054766537470938396,
+      "Momega": 0.023378106265643062,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "54ce73c929d41723b4439b3a",
+      "image": "patches/54ce73c929d41723b4439b3a.png",
+      "source_image_sha256": "4aeb2f6b2bb910c6be0f477863a2579cf2f63d4717ff147731179e386f4c7f45",
+      "patch_sha256": "1f68693a1cb71652bcf6630efcea765833c5bee4c729cea1a5d048c3f6e88206",
+      "t": 44.443507,
+      "image_time_mapped": 38.521584,
+      "xy_yaw": [
+        -12.563147,
+        -16.253685,
+        -2.43430296
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9190678532303127,
+      "image_lead_s": 5.921923,
+      "robot_clearance_m": 5.682109882669693,
+      "speed_m_s": 0.8564377827783065,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.04631219634849979,
+      "Momega": 0.053588605635433516,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "82b236992640f0b01c309ef4",
+      "image": "patches/82b236992640f0b01c309ef4.png",
+      "source_image_sha256": "fe794233430ba8c8e27ff438b11b1fd246977ae021a167e9e63b3170eeb94810",
+      "patch_sha256": "6ca20bb3c58ff18197b573506e891621e36910842a4927d95823b039fa7e0ad8",
+      "t": 45.638524,
+      "image_time_mapped": 39.62129,
+      "xy_yaw": [
+        -13.344695,
+        -16.922398,
+        -2.43429386
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9239579108439826,
+      "image_lead_s": 6.017233999999995,
+      "robot_clearance_m": 5.633482147821909,
+      "speed_m_s": 0.8550054673250718,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.045869653487236754,
+      "Momega": 0.11072478389386087,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "b713c4e096b4f4071ec4037f",
+      "image": "patches/b713c4e096b4f4071ec4037f.png",
+      "source_image_sha256": "1e2114d8c2fbb00c022c8ae137bd9518ff9e93d203a26681112440ef6263f378",
+      "patch_sha256": "31070474fab452cff258169bdab491ee5ece5fe3bd8011c4337da167cb9bf2c3",
+      "t": 46.842586,
+      "image_time_mapped": 40.725281,
+      "xy_yaw": [
+        -14.122741,
+        -17.596678,
+        -2.43488057
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9632920020559235,
+      "image_lead_s": 6.117304999999995,
+      "robot_clearance_m": 5.580765131910524,
+      "speed_m_s": 0.8436563113812298,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.08490136482038659,
+      "Momega": 0.1801862016349598,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "b4c805a4cc26d81d5b1948b0",
+      "image": "patches/b4c805a4cc26d81d5b1948b0.png",
+      "source_image_sha256": "33a5ce4f4aafa232534f45b128de638e13b08593ba2486bd6c5ebb3e0fbca1e6",
+      "patch_sha256": "c177fdfaacb8d6ec7679fb38a41a2996d43686d36c00a57fd1f51ab4ce6bfcb5",
+      "t": 48.044585,
+      "image_time_mapped": 41.823493,
+      "xy_yaw": [
+        -14.953239,
+        -18.33246,
+        -2.454855923
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7321172180595577,
+      "image_lead_s": 6.221091999999999,
+      "robot_clearance_m": 5.634378938592192,
+      "speed_m_s": 0.9150412667050885,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.18207573416741868,
+      "Momega": 0.1849057942118637,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "303f925a1155c86d473184e0",
+      "image": "patches/303f925a1155c86d473184e0.png",
+      "source_image_sha256": "36f59369d7c9e362c6b38e1ec78ce2aacc5b31fde79b5b5730fa19468eb27a9c",
+      "patch_sha256": "d1a295e90fc3053a2e57311e6e766625fcee258d374324f850a76a481bba3983",
+      "t": 49.24501,
+      "image_time_mapped": 42.924615,
+      "xy_yaw": [
+        -15.80894,
+        -19.032219,
+        -2.449282896
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9844794362833142,
+      "image_lead_s": 6.320394999999998,
+      "robot_clearance_m": 5.691480379616374,
+      "speed_m_s": 0.8376670214599786,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.19062470098157816,
+      "Momega": 0.17464209836069008,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "b7de3488f3200347bb903fca",
+      "image": "patches/b7de3488f3200347bb903fca.png",
+      "source_image_sha256": "95f013828c57f87ae581a4a9cdbebac6bde0c15420957a994c47449e958b002e",
+      "patch_sha256": "636a1ae8a679b962a6fcc40fd633e446e4a69db62d51b6fb31077019e3b6ef55",
+      "t": 15.435285,
+      "image_time_mapped": 9.20531,
+      "xy_yaw": [
+        -16.238462,
+        6.787284,
+        0.726762519
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.044448806009649,
+      "image_lead_s": 6.229975,
+      "robot_clearance_m": 5.38018512333266,
+      "speed_m_s": 0.8211667067828753,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.15513468032694858,
+      "Momega": 0.11284077540883353,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "d317364ddce9c457ebbe0af3",
+      "image": "patches/d317364ddce9c457ebbe0af3.png",
+      "source_image_sha256": "953823320f2339f7123b929c5feb6798503e4ae24819b9ede64b5b1b3af26e91",
+      "patch_sha256": "ba386c1ec94279e3e3b110010623065d4156a976591b6f8ca11ed5c41c3c6982",
+      "t": 16.637014,
+      "image_time_mapped": 10.333546,
+      "xy_yaw": [
+        -15.45606,
+        7.464294,
+        0.722562076
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.855303107382943,
+      "image_lead_s": 6.3034680000000005,
+      "robot_clearance_m": 5.4455407650556555,
+      "speed_m_s": 0.8755637863930321,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.6148909909186326,
+      "Momega": 0.125708387532904,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "afaa88cee87727f7b039c747",
+      "image": "patches/afaa88cee87727f7b039c747.png",
+      "source_image_sha256": "e0aecaafdffd15a69b7006d853e939c1d5061d6f93dec0c5191e532973f652ef",
+      "patch_sha256": "a5a2fc288f5b2589205795c2ed08f4ee8bf3f7a6cbba7af0444c7536e6edde20",
+      "t": 17.836917,
+      "image_time_mapped": 11.443495,
+      "xy_yaw": [
+        -14.654893,
+        8.154771,
+        0.718825843
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.810835195425964,
+      "image_lead_s": 6.393421999999999,
+      "robot_clearance_m": 5.537309970378135,
+      "speed_m_s": 0.889415360981753,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.7260208540529758,
+      "Momega": 0.13520892857665076,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "9ee17c500acc06c4e58750e0",
+      "image": "patches/9ee17c500acc06c4e58750e0.png",
+      "source_image_sha256": "385fc78519a19ee215f6c890e59ce0ca7b1ff59ac63c833886263fba744fa9f0",
+      "patch_sha256": "8b77574521882c6d0cd10591c8c4b3a8035ed2884cded9ec0b7c23ecea6a6a5d",
+      "t": 19.037315,
+      "image_time_mapped": 12.533456,
+      "xy_yaw": [
+        -13.813394,
+        8.882575,
+        0.729463899
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.515777057553841,
+      "image_lead_s": 6.503859,
+      "robot_clearance_m": 5.718673100257205,
+      "speed_m_s": 0.9937287537039623,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.7772543416588545,
+      "Momega": 0.1255466273247943,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "074ea259c206ed5ce65e0652",
+      "image": "patches/074ea259c206ed5ce65e0652.png",
+      "source_image_sha256": "b17e1dca8d568433f48d0068fe75769bdbb4b614f982756f42af0c03ecc289c3",
+      "patch_sha256": "fe8ca3c79e66791ea0a241a41965d32fd7efbd419efa4d44b125c861473c020d",
+      "t": 20.235898,
+      "image_time_mapped": 14.75109,
+      "xy_yaw": [
+        -12.905093,
+        9.671565,
+        0.718675973
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.398487457908108,
+      "image_lead_s": 5.484807999999999,
+      "robot_clearance_m": 5.000773233691381,
+      "speed_m_s": 1.0423235659445258,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.12430564259156895,
+      "Momega": 0.07757633457645476,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "fa5d7b72902c45b9cd1bd670",
+      "image": "patches/fa5d7b72902c45b9cd1bd670.png",
+      "source_image_sha256": "fa88ad9b78179fe7d93ebfb2ac8e968f8510fe9ba04b8052a7ffeba0465e005c",
+      "patch_sha256": "71d31039584e60558b5660790b40d84c923f69c9984f53326381884265d20dd8",
+      "t": 21.236876,
+      "image_time_mapped": 15.83806,
+      "xy_yaw": [
+        -12.120037,
+        10.352331,
+        0.714314003
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.39658734769215,
+      "image_lead_s": 5.398815999999998,
+      "robot_clearance_m": 5.1088140250574865,
+      "speed_m_s": 1.043149961718455,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.0052455949679633355,
+      "Momega": 0.03502635680719647,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "fcc3e2b691acdd00f33cc96a",
+      "image": "patches/fcc3e2b691acdd00f33cc96a.png",
+      "source_image_sha256": "ef5cf8d016d6ca89fab2dcb66f79bfd1990eee261e32fb0b105a7966c509d03c",
+      "patch_sha256": "6af2c500a7241191974eeb4510e47cc37932cbcbade06ab076cfeb8b9c7ee3c1",
+      "t": 22.237585,
+      "image_time_mapped": 16.925623,
+      "xy_yaw": [
+        -11.320721,
+        11.039505,
+        0.713089194
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.3444123068156912,
+      "image_lead_s": 5.311961999999998,
+      "robot_clearance_m": 5.21486388887656,
+      "speed_m_s": 1.0663653286292616,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 8,
+      "Mz": 0.0007794791580226934,
+      "Momega": 0.02650781692062214,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "ce7531b0ef556aef9e66c1ad",
+      "image": "patches/ce7531b0ef556aef9e66c1ad.png",
+      "source_image_sha256": "1461c9a02c316fc82e0605de87b51df6b9b272b1772f22ae3229dc4b95148f92",
+      "patch_sha256": "66d1ac1620b93310d58e361e884097adc41228decc89924fba00676b5321f48d",
+      "t": 39.837831,
+      "image_time_mapped": 33.455794,
+      "xy_yaw": [
+        -5.567427,
+        22.404097,
+        1.222220839
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.879578550340426,
+      "image_lead_s": 6.382037000000004,
+      "robot_clearance_m": 5.553592959668375,
+      "speed_m_s": 0.8681826025216253,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 20,
+      "Mz": 0.0007099299784627972,
+      "Momega": 0.004388270288082711,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "2724b43d46180505d8d2630e",
+      "image": "patches/2724b43d46180505d8d2630e.png",
+      "source_image_sha256": "44c30f59b177dda029fbc894bf057e390f35441422ab3e984a4bf5fb30459737",
+      "patch_sha256": "3d92ab4d2ef6f1e9c345122935e0eaf5529495b08e7e7d6eabfabb21fe66f989",
+      "t": 42.238049,
+      "image_time_mapped": 35.664555,
+      "xy_yaw": [
+        -4.720887,
+        24.335302,
+        1.098266741
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.905687710686219,
+      "image_lead_s": 6.573493999999997,
+      "robot_clearance_m": 5.755766475513323,
+      "speed_m_s": 0.8603815168456591,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 21,
+      "Mz": 0.006451092082364082,
+      "Momega": 0.03230436147627929,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "b72db5baff1d7e7f84e8e328",
+      "image": "patches/b72db5baff1d7e7f84e8e328.png",
+      "source_image_sha256": "b64c4cc85dbb9228720c2785ac61ce3c20acc408166788aae3b9c2145a0cbebe",
+      "patch_sha256": "db03c414a29ded3edab58bf6f2edd891221bf9b6cd610d4eaf0a8bd3b8258ed1",
+      "t": 43.438419,
+      "image_time_mapped": 36.75219,
+      "xy_yaw": [
+        -4.221952,
+        25.249619,
+        1.048624842
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8523391227149766,
+      "image_lead_s": 6.686229000000004,
+      "robot_clearance_m": 5.851066668855687,
+      "speed_m_s": 0.8764736212783825,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 21,
+      "Mz": 0.010674945688378283,
+      "Momega": 0.040426023566615385,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "359093e753601572f910b06b",
+      "image": "patches/359093e753601572f910b06b.png",
+      "source_image_sha256": "09dee2dc2771c9df7005f95f4d0ab048ba428f5a9080a98b61524154134d8ae6",
+      "patch_sha256": "49bbd3ed07bcc60798313e4d4fe6b302730247b6f9958a4a895384c493cbb9a7",
+      "t": 45.837624,
+      "image_time_mapped": 40.028292,
+      "xy_yaw": [
+        -3.087902,
+        26.992846,
+        0.957933682
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8500957704810808,
+      "image_lead_s": 5.809331999999998,
+      "robot_clearance_m": 5.059476635121663,
+      "speed_m_s": 0.8771635065364887,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 22,
+      "Mz": 0.017626340312274894,
+      "Momega": 0.04786744785999789,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "ad4d6a7ba353d04c01db2856",
+      "image": "patches/ad4d6a7ba353d04c01db2856.png",
+      "source_image_sha256": "6475fffcfb95a9fbf762c60efd4039135d883aeb0398892f2e1e50531ad96502",
+      "patch_sha256": "ac8604db9dfb29d92512a4775c561af63ac800d5136ee17c2d9da2d313da7368",
+      "t": 48.238417,
+      "image_time_mapped": 42.220761,
+      "xy_yaw": [
+        -1.835234,
+        28.656096,
+        0.896743166
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8324770317253063,
+      "image_lead_s": 6.017655999999995,
+      "robot_clearance_m": 5.210557576510828,
+      "speed_m_s": 0.8826196901152666,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.0033486799661502195,
+      "Momega": 0.023339333208704544,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD3"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "781ecd4be6c03efe0e74462a",
+      "image": "patches/781ecd4be6c03efe0e74462a.png",
+      "source_image_sha256": "4e29175f09bd768096aaf607f44280ac3e3e874856ed7ef9b73dbb7adca52ad2",
+      "patch_sha256": "b2ea1bbf2e61c2221a7e1b3b29927d919e8b9a92377fc8f35d51532e74fc51f8",
+      "t": 22.793276,
+      "image_time_mapped": 17.348928,
+      "xy_yaw": [
+        24.688457,
+        16.257618,
+        -1.730396494
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.4966988358929814,
+      "image_lead_s": 5.444347999999998,
+      "robot_clearance_m": 6.155392145699837,
+      "speed_m_s": 1.0013222115777685,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.017796532296285902,
+      "Momega": 0.032036981998250974,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "e018de203160903f1542887f",
+      "image": "patches/e018de203160903f1542887f.png",
+      "source_image_sha256": "b755d8fb54739e96e99252d06586b95ba8897a9e0afb9d42e96d06d1447f2ca7",
+      "patch_sha256": "b7ed21035252182f74716e53555687005ed470e12c9f6d3d2736af73a9b4459c",
+      "t": 26.393912,
+      "image_time_mapped": 20.674479,
+      "xy_yaw": [
+        24.154655,
+        12.976561,
+        -1.731815487
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.468118352772632,
+      "image_lead_s": 5.719432999999999,
+      "robot_clearance_m": 5.471022107559871,
+      "speed_m_s": 1.0129173899588537,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 17,
+      "Mz": 0.001199931437531979,
+      "Momega": 0.018392501178024337,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "8935287cc6f4038cf640f810",
+      "image": "patches/8935287cc6f4038cf640f810.png",
+      "source_image_sha256": "a1bc3112561167706fea0a090b4639186957ad6532a92e3d832caa0da048dba0",
+      "patch_sha256": "aa879a64fedb6dd1a573e588b286ace581165c2cfa272c4703c592b65ce169f4",
+      "t": 28.792817,
+      "image_time_mapped": 22.889596,
+      "xy_yaw": [
+        23.806847,
+        10.904524,
+        -1.735575706
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8757161603490133,
+      "image_lead_s": 5.9032209999999985,
+      "robot_clearance_m": 5.325862554300143,
+      "speed_m_s": 0.8693486632896988,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.05950473756185892,
+      "Momega": 0.08684371068054518,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "309cdf0e2e4fa185b3f69a99",
+      "image": "patches/309cdf0e2e4fa185b3f69a99.png",
+      "source_image_sha256": "5ed80c72f6e85a7d36d9b8159228141690be042f8ae910c73a5ab8b2f0cffc75",
+      "patch_sha256": "5bdf78630c2218c58d435d622bb71d13cf0d52847f319cd7f35e00a856c8f05d",
+      "t": 29.99411,
+      "image_time_mapped": 24.009873,
+      "xy_yaw": [
+        23.634642,
+        9.89114,
+        -1.736916919
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9118851662697307,
+      "image_lead_s": 5.984237,
+      "robot_clearance_m": 5.283683239269425,
+      "speed_m_s": 0.8585503401573434,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.26127441280307334,
+      "Momega": 0.12625665135635655,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "869eea2065979e99b55cebd5",
+      "image": "patches/869eea2065979e99b55cebd5.png",
+      "source_image_sha256": "02db645496addbb559b1fae63f9f330d99a5efc1cf4ac3000804854ee95062fa",
+      "patch_sha256": "3b66ef9e2144660b501aab93b0609a4b7e8613c27525c1c714b6bc0dc0536f30",
+      "t": 31.193424,
+      "image_time_mapped": 25.128475,
+      "xy_yaw": [
+        23.453276,
+        8.858715,
+        -1.736710339
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.871183437997901,
+      "image_lead_s": 6.064948999999999,
+      "robot_clearance_m": 5.335375835285211,
+      "speed_m_s": 0.8707210995000967,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.4673508506786686,
+      "Momega": 0.137151424624905,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "6c6907e8be3beae77f8fed14",
+      "image": "patches/6c6907e8be3beae77f8fed14.png",
+      "source_image_sha256": "8d5bda7d606758df9988892c439e77adc2574c91795574cd32c2ec2e64c3cf6d",
+      "patch_sha256": "d6cc183d3a47878c10619de968a40d6ed324015202193ac2546f57e2556a01fa",
+      "t": 32.3923,
+      "image_time_mapped": 26.286831,
+      "xy_yaw": [
+        23.28359,
+        7.817837,
+        -1.728949786
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.814285512557286,
+      "image_lead_s": 6.105468999999999,
+      "robot_clearance_m": 5.340212171502594,
+      "speed_m_s": 0.8883249367717134,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.47188979334389664,
+      "Momega": 0.13853024991061655,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "6a0090bbf6ac9d7adafc38c1",
+      "image": "patches/6a0090bbf6ac9d7adafc38c1.png",
+      "source_image_sha256": "1ab050633b22a8b15cc463aa0022537592d20cf9f5b623b039871fa69c924822",
+      "patch_sha256": "375e11e173da0d2f5fd3970e0e7dd00834ac36d6cf56ae9fa78d3367a1851757",
+      "t": 33.592059,
+      "image_time_mapped": 27.410422,
+      "xy_yaw": [
+        23.108154,
+        6.739204,
+        -1.730547963
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.738970215108737,
+      "image_lead_s": 6.1816369999999985,
+      "robot_clearance_m": 5.416047695750581,
+      "speed_m_s": 0.9127518021953919,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.30618434914153847,
+      "Momega": 0.12879458410110234,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "0224a438d5238fecd5d52394",
+      "image": "patches/0224a438d5238fecd5d52394.png",
+      "source_image_sha256": "fa925c5914301c89f238ce3f0c9ce9ea8a384547c418dbd664a7c09c1b4ddb55",
+      "patch_sha256": "d0c98bd75400592ea1b6d2f7826f4bcf08d4e73a038730c163f1550b303f7c9a",
+      "t": 34.79246,
+      "image_time_mapped": 28.529392,
+      "xy_yaw": [
+        22.922535,
+        5.626924,
+        -1.733375988
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8060822972614963,
+      "image_lead_s": 6.263067999999997,
+      "robot_clearance_m": 5.581451931099645,
+      "speed_m_s": 0.8909218387642418,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.037193745531301926,
+      "Momega": 0.05106369139791462,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "f8a78b839f5280e73bb42f48",
+      "image": "patches/f8a78b839f5280e73bb42f48.png",
+      "source_image_sha256": "6de9391f37cdad3733fce42d40547740d96828206191bcaf32e6e46995064570",
+      "patch_sha256": "248187d8cccf8fdd3f050341c67e34b6654edcf9dd201bf332c7daa4774c4010",
+      "t": 35.993183,
+      "image_time_mapped": 29.65699,
+      "xy_yaw": [
+        22.736404,
+        4.524879,
+        -1.735661282
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.713205690917214,
+      "image_lead_s": 6.3361930000000015,
+      "robot_clearance_m": 5.7270760976733825,
+      "speed_m_s": 0.9214192673887771,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.0010078857127250474,
+      "Momega": 0.018730264504854027,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_yard",
+      "run_id": "yard",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "patch_id": "18c3af80febd4b39fe474c64",
+      "image": "patches/18c3af80febd4b39fe474c64.png",
+      "source_image_sha256": "6d5389f4b11115252b2af2e7dbdbe54d693e200815cee2e9a172eb9647675f77",
+      "patch_sha256": "ee4385ae7f084269ae3dc33f712a76876814363a02408d7753f4a70edaaeaf61",
+      "t": 37.192376,
+      "image_time_mapped": 30.794428,
+      "xy_yaw": [
+        22.552036,
+        3.446025,
+        -1.737483766
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.74372372564049,
+      "image_lead_s": 6.397948000000003,
+      "robot_clearance_m": 5.840675681792317,
+      "speed_m_s": 0.9111704566451582,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 18,
+      "Mz": 0.002227992868666573,
+      "Momega": 0.018828492049288038,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "YD4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "ad24428d6ce42306529c3406",
+      "image": "patches/ad24428d6ce42306529c3406.png",
+      "source_image_sha256": "60a005fb18e38b9d24186ff6f8f4a4c2874ab730439b750d2080345b5d8b3501",
+      "patch_sha256": "a982d9d0165b4dde220c1e9d01d038920303b45149e58598df6eed7ff2ddc7b0",
+      "t": 24.336896,
+      "image_time_mapped": 17.606118,
+      "xy_yaw": [
+        8.516062,
+        37.569649,
+        2.215840268
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8384165837796504,
+      "image_lead_s": 6.730778000000001,
+      "robot_clearance_m": 5.773441002884945,
+      "speed_m_s": 0.8807727569964332,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 9,
+      "Mz": 0.010160323271753254,
+      "Momega": 0.036159433663688095,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "ed375a79b8a7824834dbd46c",
+      "image": "patches/ed375a79b8a7824834dbd46c.png",
+      "source_image_sha256": "54aa70eaa6f8a3d77d140d9ef4fc6c083610f8f9ea3b63ad1d7df363d8825c01",
+      "patch_sha256": "bff893d0158dbefd105f2bc25274b692cc39b258e7fd4e3b0da183d4cdd1a62e",
+      "t": 25.543916,
+      "image_time_mapped": 18.691522,
+      "xy_yaw": [
+        7.888897,
+        38.407116,
+        2.211842784
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.0098233771809735,
+      "image_lead_s": 6.852394,
+      "robot_clearance_m": 5.888861811673286,
+      "speed_m_s": 0.8306135233561517,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 9,
+      "Mz": 0.008841427767734035,
+      "Momega": 0.03446163871668806,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "287c84f86067bd54c2c8e21d",
+      "image": "patches/287c84f86067bd54c2c8e21d.png",
+      "source_image_sha256": "45d756b6d5a325f7e1fa015d9ae432f822b40f3974d3f1422593a1ad3b767017",
+      "patch_sha256": "e470e7050ae910bff195acc5ee4d2c9b43b69c273447f20992704b0e42a5a6b0",
+      "t": 26.742765,
+      "image_time_mapped": 20.858983,
+      "xy_yaw": [
+        7.271339,
+        39.238712,
+        2.208311482
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8770666722750087,
+      "image_lead_s": 5.883782,
+      "robot_clearance_m": 5.05125192947501,
+      "speed_m_s": 0.8689405859417059,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 9,
+      "Mz": 0.008687723460679107,
+      "Momega": 0.02747933594762048,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "15c142c6f2fbed310aa8594e",
+      "image": "patches/15c142c6f2fbed310aa8594e.png",
+      "source_image_sha256": "46f0330673af97621660522c3f38a0263c0033d3d284eb2a59363e8f14bbef4a",
+      "patch_sha256": "348ab142dad30eb078ee4344fe90ff70ff7e1ae6c5a6e48d363359346f1d9492",
+      "t": 27.94159,
+      "image_time_mapped": 21.950879,
+      "xy_yaw": [
+        6.659774,
+        40.067169,
+        2.204942849
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8760319692647984,
+      "image_lead_s": 5.990711000000001,
+      "robot_clearance_m": 5.146352501599563,
+      "speed_m_s": 0.869253202577952,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 9,
+      "Mz": 0.0068106480608498094,
+      "Momega": 0.022699099987665505,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "86051ef66a4a8ee8d635907d",
+      "image": "patches/86051ef66a4a8ee8d635907d.png",
+      "source_image_sha256": "fc7253fffa4f8ff6c5be44063a2e11cebd504bb6cf77a4c160387afb8ed56309",
+      "patch_sha256": "6fb8d5f1fa491715c68806b0b2092b5be30b6c7ba48f0b1bb45715064f9e1ddf",
+      "t": 30.332194,
+      "image_time_mapped": 24.13195,
+      "xy_yaw": [
+        5.416696,
+        41.762886,
+        2.200543866
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6255715375004094,
+      "image_lead_s": 6.200244000000001,
+      "robot_clearance_m": 5.394742039582351,
+      "speed_m_s": 0.9521736369750733,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.00029925200584167313,
+      "Momega": 0.014641024790809837,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "87c218e2748b4a5202ba409d",
+      "image": "patches/87c218e2748b4a5202ba409d.png",
+      "source_image_sha256": "ec1dc0790877f4d49e1ea86cf31ebe581b9b05e3c18a016d40f597632599e1a4",
+      "patch_sha256": "6cf6711eb5f87627ae3009b31a36dbce8504caffd117eb4da33ded0f901a2f88",
+      "t": 31.541939,
+      "image_time_mapped": 25.205953,
+      "xy_yaw": [
+        4.763392,
+        42.661633,
+        2.198242926
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7077057127650477,
+      "image_lead_s": 6.335985999999998,
+      "robot_clearance_m": 5.561187845257594,
+      "speed_m_s": 0.9232908835750311,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.0002322175669558594,
+      "Momega": 0.006528377680912449,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "dba8f1dc01ddbdf50b7ab432",
+      "image": "patches/dba8f1dc01ddbdf50b7ab432.png",
+      "source_image_sha256": "75f5021ea18cee7cf0d11da555dd18c7845f0f69aca6671e8addcd3ab07f054a",
+      "patch_sha256": "37e7ca7404bedb08b646a8b0aeee1789ff6f16687e975ada676eab926fc374cf",
+      "t": 32.742685,
+      "image_time_mapped": 26.308755,
+      "xy_yaw": [
+        4.107987,
+        43.570553,
+        2.196969232
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7086061493747957,
+      "image_lead_s": 6.43393,
+      "robot_clearance_m": 5.732875513571823,
+      "speed_m_s": 0.9229839489868445,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.00020339192431343558,
+      "Momega": 0.005236330999654793,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "c80ccfd1b1349676055c1d2f",
+      "image": "patches/c80ccfd1b1349676055c1d2f.png",
+      "source_image_sha256": "ff10e283b9d6209a738baaf4f0c0f6aeb9e6d887350636b52040dbb829ef1831",
+      "patch_sha256": "d41938f7780c8c2120272269a77e03585f77170ca984f3561b30c3d016323245",
+      "t": 35.142242,
+      "image_time_mapped": 29.578207,
+      "xy_yaw": [
+        2.803714,
+        45.381874,
+        2.195218723
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7033363974799465,
+      "image_lead_s": 5.564035000000004,
+      "robot_clearance_m": 5.143375586380237,
+      "speed_m_s": 0.9247831688022634,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 5.217251276053091e-05,
+      "Momega": 0.0014078830592619386,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "fe8e7ffb5e097feda527e760",
+      "image": "patches/fe8e7ffb5e097feda527e760.png",
+      "source_image_sha256": "ed7a5d2832cdce8342c0bca919be4d5060bd247b6f963dad22e817a0e5715d2b",
+      "patch_sha256": "36b1c6bf4f3f36549644df2e40bb8b978aa17d907e4851704d725931610e3419",
+      "t": 36.343729,
+      "image_time_mapped": 30.659882,
+      "xy_yaw": [
+        2.137907,
+        46.308773,
+        2.194535742
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.5389238396359626,
+      "image_lead_s": 5.683847000000004,
+      "robot_clearance_m": 5.305861454176441,
+      "speed_m_s": 0.9846691582361354,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 5.4221536926374104e-05,
+      "Momega": 0.0008273896260211768,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "9e8d95c8918afa1b1a207aea",
+      "image": "patches/9e8d95c8918afa1b1a207aea.png",
+      "source_image_sha256": "358ad6240cd58ec783550f155b963b351a1c750f8c2f2941f97f06f919da7004",
+      "patch_sha256": "ae55396a9d3156589b5c358532df38de2cb1d1bee6130818f58df28880680ded",
+      "t": 37.543734,
+      "image_time_mapped": 31.740933,
+      "xy_yaw": [
+        1.486805,
+        47.216541,
+        2.193867853
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.624995368734756,
+      "image_lead_s": 5.802801000000002,
+      "robot_clearance_m": 5.423378453026152,
+      "speed_m_s": 0.9523826326615564,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 7.749786737143582e-05,
+      "Momega": 0.0007304237210332853,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "c25348c79eea51813c46cba9",
+      "image": "patches/c25348c79eea51813c46cba9.png",
+      "source_image_sha256": "1ced6ff76dc50b270fc9088ad9321a6951b79eea923fee4f7be893fb72c9c3f0",
+      "patch_sha256": "aee4df37e52dc016c369b5c0c24e99b0118f313cf18c1dafe07dda116b51a213",
+      "t": 38.743481,
+      "image_time_mapped": 32.827567,
+      "xy_yaw": [
+        0.844947,
+        48.113033,
+        2.193148084
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.680767830736724,
+      "image_lead_s": 5.915914000000001,
+      "robot_clearance_m": 5.510681342256683,
+      "speed_m_s": 0.9325686362451441,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.00014519758282715287,
+      "Momega": 0.0018065611295615218,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "0b3274d1c4a587cd6872c1f1",
+      "image": "patches/0b3274d1c4a587cd6872c1f1.png",
+      "source_image_sha256": "101c36ea1dcc6151f69e7dca0e8e16eb5d1f5c7891a7c792b523335759fd2af4",
+      "patch_sha256": "ca1c02e646dfd8a2c98e37500d9078b939a129dcf62d7f8f827e97283c28bf49",
+      "t": 39.94249,
+      "image_time_mapped": 33.919247,
+      "xy_yaw": [
+        0.204521,
+        49.008545,
+        2.192581221
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8301100587016625,
+      "image_lead_s": 6.023243000000001,
+      "robot_clearance_m": 5.605272047707564,
+      "speed_m_s": 0.8833578723602349,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0002900896157057306,
+      "Momega": 0.009790602317170367,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "8beb913a99686506d6bad69b",
+      "image": "patches/8beb913a99686506d6bad69b.png",
+      "source_image_sha256": "6ab15ad24211ccfbca598fd8ad64fbd1f904b78bb1ed6b46f911c94141e4b1ea",
+      "patch_sha256": "6b87c485346f6e6062b01427cfcf441124f278b58a779048820904d5bf5cbee7",
+      "t": 41.142107,
+      "image_time_mapped": 34.998162,
+      "xy_yaw": [
+        -0.423577,
+        49.887875,
+        2.192043861
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6135727580340844,
+      "image_lead_s": 6.143945000000002,
+      "robot_clearance_m": 5.675755717821101,
+      "speed_m_s": 0.9565450176640526,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0011402997588624436,
+      "Momega": 0.011485015168123253,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "3ef6001d703017194644a371",
+      "image": "patches/3ef6001d703017194644a371.png",
+      "source_image_sha256": "9ae64f68b3b30e2f9332a3d754e923707fe53a10d67f6a76593df36718d22d01",
+      "patch_sha256": "8dd5720688aaf7cacb13b9a4d9b4f7c208e831489c1b3634161685135e83c94b",
+      "t": 43.543964,
+      "image_time_mapped": 37.161629,
+      "xy_yaw": [
+        -1.738519,
+        51.726036,
+        2.192037299
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.4414582344300952,
+      "image_lead_s": 6.382335000000005,
+      "robot_clearance_m": 5.906958782758245,
+      "speed_m_s": 1.023978196613947,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.007058606107291161,
+      "Momega": 0.024378307682112656,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "33cb4f162d55012c2f1e7175",
+      "image": "patches/33cb4f162d55012c2f1e7175.png",
+      "source_image_sha256": "5db5e2ba2920925dc527a27a388de31e6b62abc764d42093292fcdb7108bb275",
+      "patch_sha256": "290b42a089f5901c541ad022672f36d80a7ec95534f82011e0af844bf76854cc",
+      "t": 44.542831,
+      "image_time_mapped": 38.247417,
+      "xy_yaw": [
+        -2.367606,
+        52.6059,
+        2.191923814
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.204109356599871,
+      "image_lead_s": 6.295414000000001,
+      "robot_clearance_m": 5.9859964641108725,
+      "speed_m_s": 1.1342449922070017,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.011013443215154855,
+      "Momega": 0.021798983057364562,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "d2c8861539c343f38b12cb98",
+      "image": "patches/d2c8861539c343f38b12cb98.png",
+      "source_image_sha256": "83ff2d8a6b5cd6624241d88dcd94f804c4166302cc7ce7483ee4a2a02511ab34",
+      "patch_sha256": "5713577f58f7f9fa9d25ad5656c621e2d90000ef6fee48ed3047c7cfdde0deb6",
+      "t": 45.54289,
+      "image_time_mapped": 40.449242,
+      "xy_yaw": [
+        -3.028311,
+        53.529739,
+        2.191608573
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.1513453402088576,
+      "image_lead_s": 5.093648000000002,
+      "robot_clearance_m": 5.105194595159896,
+      "speed_m_s": 1.1620635484572153,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.009074663832696887,
+      "Momega": 0.015186278210747282,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "4a025b43a23c4d8aa12a94ba",
+      "image": "patches/4a025b43a23c4d8aa12a94ba.png",
+      "source_image_sha256": "d098c34841a5815b10413cb2dbe34c9a02b106da7820a1b7d64c046f57eeee2e",
+      "patch_sha256": "870e69548236ce2ef01b8542f0e37202b83a124220c3deaf5d0d743753b5f58b",
+      "t": 46.543149,
+      "image_time_mapped": 41.544596,
+      "xy_yaw": [
+        -3.684536,
+        54.448177,
+        2.191521444
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.3230079463912316,
+      "image_lead_s": 4.998553000000001,
+      "robot_clearance_m": 5.240431281850674,
+      "speed_m_s": 1.076190894604439,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.0025224216490376903,
+      "Momega": 0.01266746673925252,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_lot",
+      "patch_id": "2cecd40fc4af0d586f1f4240",
+      "image": "patches/2cecd40fc4af0d586f1f4240.png",
+      "source_image_sha256": "21b8580ff45c3c77a11099b02af5e8c6b024e08162fce5e7d920af60d09dceb7",
+      "patch_sha256": "d5bb45b5f28ecebc6d768d3ce56c67e75997038871ec3c2522ee4ff96b8b0099",
+      "t": 47.54242,
+      "image_time_mapped": 42.633168,
+      "xy_yaw": [
+        -4.345578,
+        55.373531,
+        2.191449925
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.1678684608697965,
+      "image_lead_s": 4.909252000000002,
+      "robot_clearance_m": 5.375996830225984,
+      "speed_m_s": 1.153206499898497,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.0005998018634827102,
+      "Momega": 0.008160846018563346,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "4496e0bdcddd3716d650a804",
+      "image": "patches/4496e0bdcddd3716d650a804.png",
+      "source_image_sha256": "538ef64c9c22657ddb3091721f0c4482f090ce855527dd44faea082002058864",
+      "patch_sha256": "66f72ec3ad9b254e7cbaab0eb4cb91bd7c85da4a0a4f71ffbd7a4a39c053afc2",
+      "t": 15.514714,
+      "image_time_mapped": 9.265942,
+      "xy_yaw": [
+        38.754486,
+        84.027565,
+        -2.154288475
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.686236055619384,
+      "image_lead_s": 6.248771999999999,
+      "robot_clearance_m": 5.60136629727755,
+      "speed_m_s": 0.9306702569084375,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.15735410677693049,
+      "Momega": 0.13164251292489268,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "f75ea5a1a8ea68819dccdba7",
+      "image": "patches/f75ea5a1a8ea68819dccdba7.png",
+      "source_image_sha256": "9e0482b6c69338f19a1b4cdd9e06404500c37b3a7900032a61e0e1ea20c5782e",
+      "patch_sha256": "b7743aa9042f5414c21413e3a5fdcbd1dbdeb5f7ef6faeebaa982792deff358e",
+      "t": 17.912675,
+      "image_time_mapped": 11.687529,
+      "xy_yaw": [
+        37.54232,
+        82.262894,
+        -2.162911609
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8870788584251863,
+      "image_lead_s": 6.2251460000000005,
+      "robot_clearance_m": 5.620575038464061,
+      "speed_m_s": 0.8659271611873026,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.06068250285346626,
+      "Momega": 0.08394171367483849,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "56d8bccd36395bff13373da8",
+      "image": "patches/56d8bccd36395bff13373da8.png",
+      "source_image_sha256": "7f2aae93fee6ab6eea8a78edb85b27b10190371c189fd67179628a4f3696d239",
+      "patch_sha256": "a589bb692419580bc62e66aa3ccda0d5b7dca2b66b862da00da5d68b87e7e03e",
+      "t": 19.105847,
+      "image_time_mapped": 12.891954,
+      "xy_yaw": [
+        36.947269,
+        81.398087,
+        -2.159360495
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.776859986125519,
+      "image_lead_s": 6.2138930000000006,
+      "robot_clearance_m": 5.576554465973745,
+      "speed_m_s": 0.9002974627785196,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.05892745545419915,
+      "Momega": 0.09305189782627021,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "b5568abdade29778e9603eba",
+      "image": "patches/b5568abdade29778e9603eba.png",
+      "source_image_sha256": "27ecf0ed8248dd7b4eb523e1929fffc2b9ed9a865f49c6993c944d4237539315",
+      "patch_sha256": "602d2bdce27ceba77f1bfd19d11c30442206ec101978b0262e1eb8f4d09cea1c",
+      "t": 20.313062,
+      "image_time_mapped": 14.109848,
+      "xy_yaw": [
+        36.328133,
+        80.483765,
+        -2.152915825
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.92344282340762,
+      "image_lead_s": 6.203213999999999,
+      "robot_clearance_m": 5.59573744589398,
+      "speed_m_s": 0.855156112506402,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.04836189778538298,
+      "Momega": 0.13238429539978316,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "4247c9be95d6d909a467fd95",
+      "image": "patches/4247c9be95d6d909a467fd95.png",
+      "source_image_sha256": "04d8e9456cf9c0e2192e5ef448dc835e02b50a825509bdb0ba3cd97210ead29a",
+      "patch_sha256": "17b1f2af0082f433a12c93aab94170e7af95ed9701d32dd80d823322ea23ccf9",
+      "t": 21.512576,
+      "image_time_mapped": 15.326923,
+      "xy_yaw": [
+        35.76487,
+        79.610252,
+        -2.140004906
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8861483172545643,
+      "image_lead_s": 6.1856529999999985,
+      "robot_clearance_m": 5.508664509349884,
+      "speed_m_s": 0.8662063501913561,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.06864071078238285,
+      "Momega": 0.1681611626590386,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "7601a6fe151a329ac381b74d",
+      "image": "patches/7601a6fe151a329ac381b74d.png",
+      "source_image_sha256": "9f24b1500dc1d3051fc89eab22b73a31c55a5448e749bd3de8bc23f72480fbd0",
+      "patch_sha256": "c8817543df5988006bc5e82daa082b744f262aaac225d0eb453e6b24b2a285b8",
+      "t": 22.713343,
+      "image_time_mapped": 16.543858,
+      "xy_yaw": [
+        35.240963,
+        78.719833,
+        -2.139714404
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.740156566419651,
+      "image_lead_s": 6.169484999999998,
+      "robot_clearance_m": 5.445334883821153,
+      "speed_m_s": 0.9123566261275922,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.10802858073025179,
+      "Momega": 0.19088577280382726,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "043f67c856da5791769810c1",
+      "image": "patches/043f67c856da5791769810c1.png",
+      "source_image_sha256": "9aee43575c0d8a7aa791b4fd3b276b346d62603359f34bd442f361455ceca3c3",
+      "patch_sha256": "ecb1e1b736ee3e2feab5e6e6270eda81349d68f556f6e0b8ff3da655373072d7",
+      "t": 23.913727,
+      "image_time_mapped": 17.76384,
+      "xy_yaw": [
+        34.696896,
+        77.769005,
+        -2.090509561
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6579862002916386,
+      "image_lead_s": 6.149887000000003,
+      "robot_clearance_m": 5.447763646720724,
+      "speed_m_s": 0.9405616928055142,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.09830512089528812,
+      "Momega": 0.1795294717445118,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "231c6ba65d232c2c2b6fc725",
+      "image": "patches/231c6ba65d232c2c2b6fc725.png",
+      "source_image_sha256": "2febd5b23348d746b8bfd7b26958f827e65585ff820795f5c49d533a3f20fcf3",
+      "patch_sha256": "116e213b6b93df3da11f78e268ac391ef7576ae2060b77cb541d968ce992b26a",
+      "t": 25.310845,
+      "image_time_mapped": 18.981904,
+      "xy_yaw": [
+        34.166313,
+        76.721619,
+        -2.032247116
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.847650287694241,
+      "image_lead_s": 6.328941,
+      "robot_clearance_m": 5.552220876385625,
+      "speed_m_s": 0.8779167901351624,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.08065593904508114,
+      "Momega": 0.1257463163747867,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "59b75596933fc733cb29b0f4",
+      "image": "patches/59b75596933fc733cb29b0f4.png",
+      "source_image_sha256": "621872411e5030ac1ef302037cafee3d5ee504158b27b99e53ab11d0075daa27",
+      "patch_sha256": "cfbfa6c42f8df2076def95f040b9ecaeba295ffcb9ad0596949e7e3a68c8b64f",
+      "t": 26.514017,
+      "image_time_mapped": 20.189378,
+      "xy_yaw": [
+        33.724701,
+        75.784363,
+        -2.02420984
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8497991338742628,
+      "image_lead_s": 6.324638999999998,
+      "robot_clearance_m": 5.477784346373869,
+      "speed_m_s": 0.877254810798291,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.028802914106964488,
+      "Momega": 0.0852369834113538,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "5197429a6146ecd00cf08f1d",
+      "image": "patches/5197429a6146ecd00cf08f1d.png",
+      "source_image_sha256": "7b84cb31913a6b05cb751810edfaf13ca10e413692dcc6490859e263f413db6b",
+      "patch_sha256": "766af4d2d780651ded841b16eca21798b4fa4dec7ba513233520f5742946f2b5",
+      "t": 27.71449,
+      "image_time_mapped": 21.402215,
+      "xy_yaw": [
+        33.292332,
+        74.853333,
+        -2.017763129
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.967961987790567,
+      "image_lead_s": 6.312275,
+      "robot_clearance_m": 5.456452786745995,
+      "speed_m_s": 0.8423288472980307,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.02610032916279862,
+      "Momega": 0.0661696936711957,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "a09528ce774ec82c9f7bb7f3",
+      "image": "patches/a09528ce774ec82c9f7bb7f3.png",
+      "source_image_sha256": "10e9a0fd5ae6de89a5d6270f2382b31837fa38ca63084fc785ec49696176c0dd",
+      "patch_sha256": "7064a3760181df6f51f03f569895fd578a0550aac733e0bd29d2856003d5fdac",
+      "t": 28.914034,
+      "image_time_mapped": 22.610835,
+      "xy_yaw": [
+        32.863152,
+        73.913834,
+        -2.009508272
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.655680781357485,
+      "image_lead_s": 6.303198999999999,
+      "robot_clearance_m": 5.455328604133552,
+      "speed_m_s": 0.9413782023613896,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 12,
+      "Mz": 0.02621084053689706,
+      "Momega": 0.07594422925933747,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "7ef184f856f2591571197632",
+      "image": "patches/7ef184f856f2591571197632.png",
+      "source_image_sha256": "c0ad2e6d6a45ccd1ae189e072bf861923386b5297a685d684997322d7fd118dc",
+      "patch_sha256": "839ffe11a7d70b796df728fb4d34e85cf9b6db7a57ec3d74a5df626fd780a547",
+      "t": 31.308942,
+      "image_time_mapped": 25.054655,
+      "xy_yaw": [
+        31.972227,
+        72.000259,
+        -2.042508861
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.72113162202255,
+      "image_lead_s": 6.254286999999998,
+      "robot_clearance_m": 5.425104685645362,
+      "speed_m_s": 0.9187354186644642,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 13,
+      "Mz": 0.023926609343960098,
+      "Momega": 0.15974802732865756,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "03561db1387333f1a105d008",
+      "image": "patches/03561db1387333f1a105d008.png",
+      "source_image_sha256": "106c6ed735e0d4092379a1292b102b10c0cfb69d68a6772dc66a0285aee3346a",
+      "patch_sha256": "bf8bbe174103e8727810e3425243971182a13fd0e334bf84ac582206d702c048",
+      "t": 32.513225,
+      "image_time_mapped": 26.256502,
+      "xy_yaw": [
+        31.50766,
+        70.942902,
+        -1.996879332
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.717225907453026,
+      "image_lead_s": 6.256722999999997,
+      "robot_clearance_m": 5.5479966511802274,
+      "speed_m_s": 0.9200560001812137,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 13,
+      "Mz": 0.03232403444536167,
+      "Momega": 0.1832527687314567,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "f48c426d21e9d18940416830",
+      "image": "patches/f48c426d21e9d18940416830.png",
+      "source_image_sha256": "bf971da7ba4d5c336e6648e6a6cebf8921b548acc9dc00275872f0a39180a0b6",
+      "patch_sha256": "dac8d63c0c4222220f7286f6d0188b25f45d42d633a94e98cbbfa5e5822a33b5",
+      "t": 36.114712,
+      "image_time_mapped": 29.926439,
+      "xy_yaw": [
+        30.334734,
+        68.005569,
+        -1.969724892
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.879477263935214,
+      "image_lead_s": 6.188272999999999,
+      "robot_clearance_m": 5.537449054832126,
+      "speed_m_s": 0.8682131410835991,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.02072760410496507,
+      "Momega": 0.13913229951033865,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_north",
+      "run_id": "north",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_strip",
+      "patch_id": "9122dbca63920f405c3e9fb2",
+      "image": "patches/9122dbca63920f405c3e9fb2.png",
+      "source_image_sha256": "7aa84f629929682ba1855e86e6f49bf185a2e0d9471850446d345da5afc14d69",
+      "patch_sha256": "d64cdb924a341c600563625338c45fe6d278a2e5e9b467b3dae275404590e937",
+      "t": 39.712346,
+      "image_time_mapped": 33.590526,
+      "xy_yaw": [
+        29.149942,
+        65.079811,
+        -1.988380566
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.5235457411652953,
+      "image_lead_s": 6.12182,
+      "robot_clearance_m": 5.384244094704317,
+      "speed_m_s": 0.9906695801937704,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 17,
+      "Mz": 0.00668289917196741,
+      "Momega": 0.0950724344407191,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "NO4"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "978702b7bfe7861a40a560e9",
+      "image": "patches/978702b7bfe7861a40a560e9.png",
+      "source_image_sha256": "61ba549abdc490836f34b70d626be2cb1e7b5da4e7299de55625a542891e2425",
+      "patch_sha256": "84772c77b644507fe711651f9d88eeba50a0a71d14ff4b9c3e1cb6a3d26264c5",
+      "t": 10.325439,
+      "image_time_mapped": 4.428867,
+      "xy_yaw": [
+        70.768364,
+        2.916013,
+        -1.721805318
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.35232553568123,
+      "image_lead_s": 5.896571999999999,
+      "robot_clearance_m": 5.767542122503316,
+      "speed_m_s": 1.0627780730510175,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.002283451496336934,
+      "Momega": 0.02748486881254,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "41494726a850204d73abad0a",
+      "image": "patches/41494726a850204d73abad0a.png",
+      "source_image_sha256": "c7bd4ae780dab9c802e69b68f2065f77e926b5425b8d323ef652d31cc94d2c09",
+      "patch_sha256": "8bb72b13884d92bd1b90b9b126d09faefa966f4887ef06990f5cdcea4b6d4de6",
+      "t": 12.323565,
+      "image_time_mapped": 6.840826,
+      "xy_yaw": [
+        70.439232,
+        0.752213,
+        -1.721527375
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.1638854421267792,
+      "image_lead_s": 5.4827390000000005,
+      "robot_clearance_m": 5.659709633372987,
+      "speed_m_s": 1.1553291830194439,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 7,
+      "Mz": 0.05452204319455634,
+      "Momega": 0.16129401088064352,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "c949ad116ed98b337fa46851",
+      "image": "patches/c949ad116ed98b337fa46851.png",
+      "source_image_sha256": "65a35d1d2e00c7c21a368f5c591c36cadb5c64a545e72741d17aec3cda1ffe83",
+      "patch_sha256": "cddef01d7f41e3b88cd49f441ac94e345740092cc4a39c382449f4e2f8b351aa",
+      "t": 17.925023,
+      "image_time_mapped": 11.655529,
+      "xy_yaw": [
+        69.596825,
+        -4.549469,
+        -1.723212013
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7043581459931794,
+      "image_lead_s": 6.269494,
+      "robot_clearance_m": 6.091346908055225,
+      "speed_m_s": 0.9244337713568154,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.00032774808635578997,
+      "Momega": 0.022247867633860344,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "31344690e733f9778e859826",
+      "image": "patches/31344690e733f9778e859826.png",
+      "source_image_sha256": "f377657efa5f555a0a3cd4ddca937b5c7e56862f784a0eb74ad5b97b895a89fa",
+      "patch_sha256": "1ac19ce3f92da6eb0f2cc522c96e91d8455f15ef4f3da8d6d113c8367749e80b",
+      "t": 19.125431,
+      "image_time_mapped": 12.847851,
+      "xy_yaw": [
+        69.434326,
+        -5.616516,
+        -1.721337134
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.762616822274498,
+      "image_lead_s": 6.277579999999999,
+      "robot_clearance_m": 5.87011627805278,
+      "speed_m_s": 0.9049391069521245,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0004431751883165793,
+      "Momega": 0.021612067341814475,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "91600a0070067b721ac76faf",
+      "image": "patches/91600a0070067b721ac76faf.png",
+      "source_image_sha256": "34cd33610c148ebda6053ec03aca993781329598ee3e3aba46aa7e10701bbcd8",
+      "patch_sha256": "88952b158174d9434a360d92e6d46dc434f877015031ee969903811abc3c41e9",
+      "t": 20.325113,
+      "image_time_mapped": 14.038164,
+      "xy_yaw": [
+        69.276642,
+        -6.663226,
+        -1.719318731
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.85167036925354,
+      "image_lead_s": 6.286949000000002,
+      "robot_clearance_m": 5.6703615561074825,
+      "speed_m_s": 0.8766791656408752,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0007119726060427168,
+      "Momega": 0.020569694238350297,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "f0e93d62e491c0ecd60d9348",
+      "image": "patches/f0e93d62e491c0ecd60d9348.png",
+      "source_image_sha256": "e9f8765f3f62592987021fc01a45ca87bc2635f75810225976f9c7bb57a11a30",
+      "patch_sha256": "3bb5a8553249230bcf0da597677d29ba0dc8f6068eca61c06b5c925dca66073a",
+      "t": 21.526011,
+      "image_time_mapped": 15.232266,
+      "xy_yaw": [
+        69.115738,
+        -7.714866,
+        -1.719045711
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8685579880160574,
+      "image_lead_s": 6.293745000000001,
+      "robot_clearance_m": 5.587910754087388,
+      "speed_m_s": 0.8715180276794898,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0011980969619207217,
+      "Momega": 0.028512639390850338,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "0cb1f0cf2100ecf024a07eb9",
+      "image": "patches/0cb1f0cf2100ecf024a07eb9.png",
+      "source_image_sha256": "5c6a4f9bafc9d6fdab307d15e0d57786019084478db8b8a01751dc5bcc365d7e",
+      "patch_sha256": "995650b6c5451cb903945f1381a6e346a0c7f9dfb10edb1c2fba482903f44723",
+      "t": 22.724623,
+      "image_time_mapped": 16.41393,
+      "xy_yaw": [
+        68.944572,
+        -8.832465,
+        -1.720886681
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.406069202018196,
+      "image_lead_s": 6.3106930000000006,
+      "robot_clearance_m": 5.697001333055049,
+      "speed_m_s": 1.039039109059297,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.007447581578008346,
+      "Momega": 0.03716094541226067,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "dfbfde36ec91233b2e819003",
+      "image": "patches/dfbfde36ec91233b2e819003.png",
+      "source_image_sha256": "f5f2d0252c7443e679ce2776db2ec119b55d8abc21fbe96f093809039c2e900a",
+      "patch_sha256": "b9f2498bd59972d66932ae0079f3d4cb35e68b90933ef1621bb8ef3d427709b7",
+      "t": 23.924576,
+      "image_time_mapped": 17.597053,
+      "xy_yaw": [
+        68.758301,
+        -10.00913,
+        -1.723828175
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.423070629036382,
+      "image_lead_s": 6.327522999999999,
+      "robot_clearance_m": 5.818600206274838,
+      "speed_m_s": 1.0317487117551383,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.048028065146233256,
+      "Momega": 0.04029593568585836,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "5a25098b44b6d60e0c51b09a",
+      "image": "patches/5a25098b44b6d60e0c51b09a.png",
+      "source_image_sha256": "71930065bdcb5cd6010f7a77e333fce0785244272bb7d442e2ad20720f100b87",
+      "patch_sha256": "945f9a53ac9b0d4644b3466e9f27b85acadf1df95b63e6a20127315d3e7f0d7a",
+      "t": 25.124759,
+      "image_time_mapped": 18.786393,
+      "xy_yaw": [
+        68.591011,
+        -11.060999,
+        -1.725542977
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8283153040500792,
+      "image_lead_s": 6.338366000000001,
+      "robot_clearance_m": 5.817600769055639,
+      "speed_m_s": 0.883918421832269,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.03536756315951079,
+      "Momega": 0.05443321730720866,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "8e1ca426d951e2b06f90b4cb",
+      "image": "patches/8e1ca426d951e2b06f90b4cb.png",
+      "source_image_sha256": "bdb18a3443439beea55d4cc2e3c8f5edf483feda29114e3737e4180898d55d0b",
+      "patch_sha256": "9ecc1a4d04637419621658cc600c7666136482e5cd175ddc50ddca9a3a83a5cf",
+      "t": 10.940213,
+      "image_time_mapped": 4.409702,
+      "xy_yaw": [
+        79.248268,
+        -38.290146,
+        1.668065124
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.101913366590593,
+      "image_lead_s": 6.530511,
+      "robot_clearance_m": 5.620115333060755,
+      "speed_m_s": 0.8059541658791798,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.003982490747751076,
+      "Momega": 0.02038720399867773,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "441e41d0123cf63c40e0f793",
+      "image": "patches/441e41d0123cf63c40e0f793.png",
+      "source_image_sha256": "58dfc3938f49bee3c9138d8c0d15c4d7d5b69a63a287b6e1da135e3ddf9aa625",
+      "patch_sha256": "be683bec8343969f140e7e286165040e082fc8e51b88b9c1cafc962545ec7c6b",
+      "t": 12.138974,
+      "image_time_mapped": 5.611824,
+      "xy_yaw": [
+        79.146492,
+        -37.241219,
+        1.667953191
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8675152946676996,
+      "image_lead_s": 6.527149999999999,
+      "robot_clearance_m": 5.629658912220102,
+      "speed_m_s": 0.8718349313249997,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.000973245639228419,
+      "Momega": 0.01414734612334733,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "0da4d668e7e26b3c87fed0dc",
+      "image": "patches/0da4d668e7e26b3c87fed0dc.png",
+      "source_image_sha256": "3b2dbeaf56a151951e192161b345be0e6a3a4f157f66525612ba61c406e572c6",
+      "patch_sha256": "f913d119508204949f71df587df70bdb10690524ce70cdff8582bcb6dd524f48",
+      "t": 13.340905,
+      "image_time_mapped": 6.814723,
+      "xy_yaw": [
+        79.047852,
+        -36.223476,
+        1.667838904
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.910728423168862,
+      "image_lead_s": 6.5261819999999995,
+      "robot_clearance_m": 5.6270172368201266,
+      "speed_m_s": 0.8588915338512726,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0005514134136257236,
+      "Momega": 0.0033529542907141463,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "58b41cf020b06255d29c9664",
+      "image": "patches/58b41cf020b06255d29c9664.png",
+      "source_image_sha256": "e9a90255caf283f6a60d62b18fa3972813d4d9e5a87aa3d02d6d62219d4ad912",
+      "patch_sha256": "bf0458ac457decc6f8d7e2b42cd66c7b526223494fec1d31c88ac42879e8f843",
+      "t": 14.539115,
+      "image_time_mapped": 8.01155,
+      "xy_yaw": [
+        78.94873,
+        -35.199711,
+        1.667746977
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.932327530202465,
+      "image_lead_s": 6.527565000000001,
+      "robot_clearance_m": 5.637367391650064,
+      "speed_m_s": 0.852565061116275,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0006354313102657353,
+      "Momega": 0.0029185673632928563,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "d14416201b094d55ab59553a",
+      "image": "patches/d14416201b094d55ab59553a.png",
+      "source_image_sha256": "24b1b8d1f426d34746b939b2df0f1217363761107fe46ea7c48ddbeba1a95483",
+      "patch_sha256": "deb25f003608a6e6768b373be38e26fefdf5fcfd734b5f779deb4b090d35e3ae",
+      "t": 15.741629,
+      "image_time_mapped": 9.262863,
+      "xy_yaw": [
+        78.847786,
+        -34.15575,
+        1.66763909
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8751015720110322,
+      "image_lead_s": 6.478766,
+      "robot_clearance_m": 5.6117589287813265,
+      "speed_m_s": 0.8695344972634612,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0008112550332189699,
+      "Momega": 0.0031022891012570985,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "56f9c00007853cc148284064",
+      "image": "patches/56f9c00007853cc148284064.png",
+      "source_image_sha256": "b5938f11aab6790acf1e025cdeb4e2ceea1724d5ddb26cf1a6848e9f0772c777",
+      "patch_sha256": "40598afea9bae8fca62238a0e814ca33e072f3a193ad4be765a54bcfaefb1917",
+      "t": 16.941982,
+      "image_time_mapped": 10.476011,
+      "xy_yaw": [
+        78.750282,
+        -33.147221,
+        1.667653107
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.887062143089006,
+      "image_lead_s": 6.465971,
+      "robot_clearance_m": 5.563858407781385,
+      "speed_m_s": 0.8659321746795274,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0006475179931227813,
+      "Momega": 0.0030897947676769718,
+      "sample_rate_hz": 100.00000000000213,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "9d46f3f48dfbb6e6c5d6cc9a",
+      "image": "patches/9d46f3f48dfbb6e6c5d6cc9a.png",
+      "source_image_sha256": "bcec4f07f2e3e1f6610edcddefe0ad340bee0a84f9f542acd383ea4af45d6af2",
+      "patch_sha256": "da0ddee765665716da5fb1aa58315f9662f656fbfc4bd2908520173efc3d5e8b",
+      "t": 18.139583,
+      "image_time_mapped": 11.675401,
+      "xy_yaw": [
+        78.649628,
+        -32.106438,
+        1.667667157
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7744905633164034,
+      "image_lead_s": 6.464181999999997,
+      "robot_clearance_m": 5.560077911563511,
+      "speed_m_s": 0.9010663193648425,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.000867704646910196,
+      "Momega": 0.0032126845418339587,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "fabe0c538ab33103b613a8c7",
+      "image": "patches/fabe0c538ab33103b613a8c7.png",
+      "source_image_sha256": "fa8d33d6cc9da862e5ce2791a100c6a4075ae18f253c2983a0f7b31c1319dadc",
+      "patch_sha256": "de07a3bf5d88df97e4892f89cca25c58b1e5bd968a619de3418fb5b966f0af84",
+      "t": 19.340261,
+      "image_time_mapped": 12.866074,
+      "xy_yaw": [
+        78.551506,
+        -31.091776,
+        1.667672624
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9802500678285018,
+      "image_lead_s": 6.474187000000002,
+      "robot_clearance_m": 5.5617510615937364,
+      "speed_m_s": 0.8388557815960638,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0006336054776249059,
+      "Momega": 0.004085078120873899,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "c50d5159650ee3b3f9475a4d",
+      "image": "patches/c50d5159650ee3b3f9475a4d.png",
+      "source_image_sha256": "e959b7412f794f7a5c1057ec2a90f18ea55b284618cc84a487a9028fcc494b0b",
+      "patch_sha256": "2ecc62c8d866256e5ba6e43dfcece29560ba743ce28bf8861ddb95c7589b7760",
+      "t": 20.539444,
+      "image_time_mapped": 14.069397,
+      "xy_yaw": [
+        78.453209,
+        -30.075264,
+        1.667659145
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.2210647731130515,
+      "image_lead_s": 6.470046999999999,
+      "robot_clearance_m": 5.544921212000259,
+      "speed_m_s": 0.776140865240606,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0007655075138306965,
+      "Momega": 0.007868167022514166,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "96fb3bb855ca8158f2649242",
+      "image": "patches/96fb3bb855ca8158f2649242.png",
+      "source_image_sha256": "2cb3cf96664b2f09028dfd0bcd5f860c4038ea48b9847cde996a8f9142feb3ad",
+      "patch_sha256": "b812f4f51fde5ef8d2694052eeb94cd0a3781767b86c3f7df54010a650c873f9",
+      "t": 21.739947,
+      "image_time_mapped": 15.262572,
+      "xy_yaw": [
+        78.353615,
+        -29.045195,
+        1.667641589
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9660545058612757,
+      "image_lead_s": 6.477375,
+      "robot_clearance_m": 5.552742846175005,
+      "speed_m_s": 0.8428705524661476,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0011476786032098886,
+      "Momega": 0.01942096195180431,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "b8fa77ecd413764d2138410a",
+      "image": "patches/b8fa77ecd413764d2138410a.png",
+      "source_image_sha256": "da688e5bacae1bc772a8e48107a5683f41870e53970cefba3d912129c2987e3b",
+      "patch_sha256": "237eeca7c4d9f23635b4b6ebf749261de7938d8e7cb6e3b848734526f50bf686",
+      "t": 22.938434,
+      "image_time_mapped": 16.459889,
+      "xy_yaw": [
+        78.253593,
+        -28.010279,
+        1.667607487
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.913863289284768,
+      "image_lead_s": 6.478545,
+      "robot_clearance_m": 5.561580152304068,
+      "speed_m_s": 0.8579674994339374,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.00493454174233088,
+      "Momega": 0.040972747631713616,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "f17cda36df8c530604462662",
+      "image": "patches/f17cda36df8c530604462662.png",
+      "source_image_sha256": "f6f122a825a9b638e19110cb48104765b5a7049ca63cd513ed890bccd652c13d",
+      "patch_sha256": "32991266660c213c0255c28cb35a2c78a187d1915c5f3b4b37b263955ed65c13",
+      "t": 24.139053,
+      "image_time_mapped": 17.642418,
+      "xy_yaw": [
+        78.152412,
+        -26.983496,
+        1.667829102
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.878215409656419,
+      "image_lead_s": 6.496635000000001,
+      "robot_clearance_m": 5.5822460735362585,
+      "speed_m_s": 0.8685937791912636,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.01029838251456462,
+      "Momega": 0.05819842833718966,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "50a8e37d257ab096e8bd3918",
+      "image": "patches/50a8e37d257ab096e8bd3918.png",
+      "source_image_sha256": "378606b7923cc978149b61998bc53833b5197c477ee7a61bb2f9388307afc7c9",
+      "patch_sha256": "4dd22358779f5ca3da8089ebbd3c35a95fa156eb4cfe6f9894218e3af5e79cbd",
+      "t": 25.341518,
+      "image_time_mapped": 18.83913,
+      "xy_yaw": [
+        78.054932,
+        -25.95208,
+        1.669287356
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.803240851730309,
+      "image_lead_s": 6.502388,
+      "robot_clearance_m": 5.591260872625607,
+      "speed_m_s": 0.8918249027574164,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.012523517837221521,
+      "Momega": 0.07528621416057933,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "1d59b2921f8bee4f33794dbb",
+      "image": "patches/1d59b2921f8bee4f33794dbb.png",
+      "source_image_sha256": "755e153f04bcdf75d6557d0f2adbe89882462b6f96fe9fadc11b99abbc7ec129",
+      "patch_sha256": "43c02f3e0012e20c96585ef32d0d0baa048586b002c1ed5b974517f1df7853a4",
+      "t": 26.541337,
+      "image_time_mapped": 20.027962,
+      "xy_yaw": [
+        77.959305,
+        -24.880373,
+        1.669004271
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6955710114790605,
+      "image_lead_s": 6.513375,
+      "robot_clearance_m": 5.6457648976269885,
+      "speed_m_s": 0.9274472790194643,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.01031454691346516,
+      "Momega": 0.07275331181047835,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "8ac4fd35028681d7317b3050",
+      "image": "patches/8ac4fd35028681d7317b3050.png",
+      "source_image_sha256": "179f86945344e463ff363b7281815769bbde119833ffd35fc9f5c6c68876a54a",
+      "patch_sha256": "30b9a14943a83506e3119569cb2a269ae18b6d9f8b4b4e494624e71c86d782b1",
+      "t": 27.734541,
+      "image_time_mapped": 21.208806,
+      "xy_yaw": [
+        77.842827,
+        -23.737774,
+        1.665891557
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6570241573573523,
+      "image_lead_s": 6.525735000000001,
+      "robot_clearance_m": 5.778946834852015,
+      "speed_m_s": 0.940902247003457,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.005760982356190099,
+      "Momega": 0.05814734237036439,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "9e04309901442f604a78de72",
+      "image": "patches/9e04309901442f604a78de72.png",
+      "source_image_sha256": "0a2c12cb8c84cf40b62280ff3d147e9a454f9ab324dc406eb5f4a117a811dbe9",
+      "patch_sha256": "dc2a11c7b9781d28f6ed04cb94f3483fe19a6893ee2b557086ba0c46de9ed5a0",
+      "t": 28.936156,
+      "image_time_mapped": 22.398784,
+      "xy_yaw": [
+        77.729515,
+        -22.610046,
+        1.668622265
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.794042351636611,
+      "image_lead_s": 6.537372000000001,
+      "robot_clearance_m": 5.893492858662305,
+      "speed_m_s": 0.8947609539761,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.004343797092349528,
+      "Momega": 0.0387111340178352,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "717bc6de08c0601da38f456c",
+      "image": "patches/717bc6de08c0601da38f456c.png",
+      "source_image_sha256": "8065d9e4cd888780cb3d50b500b1d96cfbf873538efc5fc454027ae3415f0aa1",
+      "patch_sha256": "a1377f6a2f6818e715993a4e840f17a85798230038c4b3b2562713346149819a",
+      "t": 30.140295,
+      "image_time_mapped": 23.589809,
+      "xy_yaw": [
+        77.622299,
+        -21.551777,
+        1.670179943
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8387779816719583,
+      "image_lead_s": 6.550485999999999,
+      "robot_clearance_m": 5.931452895421404,
+      "speed_m_s": 0.8806606279676624,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.0064343989761504895,
+      "Momega": 0.039447561720761096,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "c0798ddc07a0b3e8744aceea",
+      "image": "patches/c0798ddc07a0b3e8744aceea.png",
+      "source_image_sha256": "dce08c82b64a2c032173745026bb751764120f0714644b928c66d4147b59e520",
+      "patch_sha256": "3900476fff80af1cbb77c0b8a435cca5df5f743565bf6349c991ec51af5d3141",
+      "t": 31.339106,
+      "image_time_mapped": 24.775001,
+      "xy_yaw": [
+        77.51844,
+        -20.538044,
+        1.671321689
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.935132074308354,
+      "image_lead_s": 6.564105000000001,
+      "robot_clearance_m": 5.933498744890205,
+      "speed_m_s": 0.8517504278198826,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.016014280891260356,
+      "Momega": 0.04662124236573008,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_se",
+      "run_id": "se",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "grass_field",
+      "patch_id": "5aecd044fd80237d6d83ea7f",
+      "image": "patches/5aecd044fd80237d6d83ea7f.png",
+      "source_image_sha256": "ce00aa563e5ed71cb74bc3bdfb8b82498cde87f192437607a4cf098768957981",
+      "patch_sha256": "af5dfdd3b577b3febba9be6026c1a9a3a5d8f25f78bf765372f04bb30a33915c",
+      "t": 32.541091,
+      "image_time_mapped": 25.964617,
+      "xy_yaw": [
+        77.414055,
+        -19.513653,
+        1.67459261
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.862146723031665,
+      "image_lead_s": 6.576474000000001,
+      "robot_clearance_m": 5.925947783131931,
+      "speed_m_s": 0.8734702452122828,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 6,
+      "Mz": 0.025325955531924137,
+      "Momega": 0.04837934434816063,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SE1"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "87175b930ba63a482b687d9a",
+      "image": "patches/87175b930ba63a482b687d9a.png",
+      "source_image_sha256": "b27aad98940c3ff89357b5237a2373e61da374deb3369c49f03756eae833112f",
+      "patch_sha256": "73abdce648466c86d0f2bcbd38681ccc2e0746149569810f7a3812e44ca89dfa",
+      "t": 30.339871,
+      "image_time_mapped": 24.977148,
+      "xy_yaw": [
+        -12.132249,
+        -14.740456,
+        -2.489397712
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.733006661424968,
+      "image_lead_s": 5.362722999999999,
+      "robot_clearance_m": 5.221201891062461,
+      "speed_m_s": 0.9147434710958662,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.0011645009451054474,
+      "Momega": 0.002960112561897537,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "2481a8d85d46900b022ad962",
+      "image": "patches/2481a8d85d46900b022ad962.png",
+      "source_image_sha256": "b27aad98940c3ff89357b5237a2373e61da374deb3369c49f03756eae833112f",
+      "patch_sha256": "cedd8333639ad7bc20c66c5305301efe8185d5fc7718a03c2fc4b4e4b8342cb0",
+      "t": 31.536999,
+      "image_time_mapped": 24.977148,
+      "xy_yaw": [
+        -12.939838,
+        -15.357777,
+        -2.489388194
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9053213056388727,
+      "image_lead_s": 6.559851000000002,
+      "robot_clearance_m": 6.2377032625369555,
+      "speed_m_s": 0.8604900239941814,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.0010226299124224828,
+      "Momega": 0.002675329899405234,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "04ada6dd24e33d1d28a6290f",
+      "image": "patches/04ada6dd24e33d1d28a6290f.png",
+      "source_image_sha256": "77b05bc8a7996229c755743425ae5773ce04ab8d18a903b62837e2dda020886a",
+      "patch_sha256": "21151a2604a49cae7d294828c09d5980c04f347b6755a56b8cefbcb33321192c",
+      "t": 32.737901,
+      "image_time_mapped": 26.067345,
+      "xy_yaw": [
+        -13.78503,
+        -16.003935,
+        -2.48932256
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8204568369780283,
+      "image_lead_s": 6.670556000000001,
+      "robot_clearance_m": 6.0093756025597385,
+      "speed_m_s": 0.8863812298856589,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.0009976302856558586,
+      "Momega": 0.002678551530123579,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "131d869068b0d28e53a9e280",
+      "image": "patches/131d869068b0d28e53a9e280.png",
+      "source_image_sha256": "70f92600eae5eb339ea70212e2b9c898f90c22150b5a567207079145960bfab9",
+      "patch_sha256": "57d3545eb56a9fa62f14a9c44920ef47809a6db6b42fb833c6efa8d10f03aed7",
+      "t": 40.740393,
+      "image_time_mapped": 34.779647,
+      "xy_yaw": [
+        -19.784172,
+        -20.544167,
+        -2.503806906
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.71062181325752,
+      "image_lead_s": 5.960746,
+      "robot_clearance_m": 5.763583286289555,
+      "speed_m_s": 0.9222976026285264,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 21,
+      "Mz": 0.01849614382522675,
+      "Momega": 0.02829769674923384,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "6b7a60db8e54ce33de0188fd",
+      "image": "patches/6b7a60db8e54ce33de0188fd.png",
+      "source_image_sha256": "5442d83a7998da7b6d30c74e1ca5e3f5a408c5a16cb880e801574a80faaf849e",
+      "patch_sha256": "767e4a4f4881d435287256554d480d38bb43bff3b0c6e633b9daae9a7cb336cb",
+      "t": 43.138359,
+      "image_time_mapped": 36.961663,
+      "xy_yaw": [
+        -21.611612,
+        -21.896811,
+        -2.501516555
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.616062359611996,
+      "image_lead_s": 6.176696,
+      "robot_clearance_m": 6.0744031593497505,
+      "speed_m_s": 0.9556347121521943,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 22,
+      "Mz": 0.04355317861437093,
+      "Momega": 0.0450653087168499,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "6d022a4f91752601be8389ef",
+      "image": "patches/6d022a4f91752601be8389ef.png",
+      "source_image_sha256": "59537ef6027270e2602a58a9ec250db578286c63bf4f7b8a52ae600fe232509e",
+      "patch_sha256": "f5859ba50f9bcd5e6948307f02f91016c5c641c5cced45c1cb6ae89d670b37e9",
+      "t": 44.340156,
+      "image_time_mapped": 38.0493,
+      "xy_yaw": [
+        -22.472736,
+        -22.53643,
+        -2.500879338
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8144964219473434,
+      "image_lead_s": 6.290855999999998,
+      "robot_clearance_m": 5.933700855381875,
+      "speed_m_s": 0.8882583685326756,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 22,
+      "Mz": 0.0419839608990807,
+      "Momega": 0.046582329956308045,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "6d4303afd51f6f2dfba5c54e",
+      "image": "patches/6d4303afd51f6f2dfba5c54e.png",
+      "source_image_sha256": "e8920df9116f4671cf08d9dba097475381552ee23932005dbb5f64b5e1cb3711",
+      "patch_sha256": "d216e4efc6efd21aad65fe6c075a9e12e0ae5327419fccbb6a10209b935e2cf6",
+      "t": 46.740546,
+      "image_time_mapped": 40.250673,
+      "xy_yaw": [
+        -24.243587,
+        -23.854118,
+        -2.499635442
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.675809500457906,
+      "image_lead_s": 6.489873000000003,
+      "robot_clearance_m": 5.995521823627719,
+      "speed_m_s": 0.9342967051922717,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.045497619253911714,
+      "Momega": 0.05284838899845608,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "0666428f6bb3a5c226a11a5a",
+      "image": "patches/0666428f6bb3a5c226a11a5a.png",
+      "source_image_sha256": "922bbef862415cbfba11dc1f181f1f5a2e73e13b47604ec64cb538b946eb561c",
+      "patch_sha256": "59d68a458f028fb7348be20d6f79d6f46f712795018b0e64bf4eeea77135f6a8",
+      "t": 47.937991,
+      "image_time_mapped": 41.343588,
+      "xy_yaw": [
+        -25.083847,
+        -24.485149,
+        -2.498431017
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.787343718190367,
+      "image_lead_s": 6.594403,
+      "robot_clearance_m": 5.999124811751752,
+      "speed_m_s": 0.8969112720777329,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.031518387483225725,
+      "Momega": 0.059120984332308155,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "93cb705939c7100d757e9679",
+      "image": "patches/93cb705939c7100d757e9679.png",
+      "source_image_sha256": "7a5ca2963d6f70afa185f98f1d3af3d001bdbe67e2a14f25286c6bed508429b3",
+      "patch_sha256": "76f82864821622bfbfd7d5a31d27e8090d68c513838153d0c4c48196275509fb",
+      "t": 49.140021,
+      "image_time_mapped": 43.565873,
+      "xy_yaw": [
+        -25.936279,
+        -25.122202,
+        -2.496602519
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.673039483879935,
+      "image_lead_s": 5.574147999999994,
+      "robot_clearance_m": 5.007708230848656,
+      "speed_m_s": 0.9352648979098629,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.028768490224226347,
+      "Momega": 0.06065821529034903,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "7a07c27fc99c099f8689d29c",
+      "image": "patches/7a07c27fc99c099f8689d29c.png",
+      "source_image_sha256": "c8f5bc8edcd721126489bc198b9c4068065fd1a3d7817759dfbe4e511e7d6cdd",
+      "patch_sha256": "d960502a8248766a435a23bb8ec1e461f1ad269fde783c4bd34ff26d87c3b5ef",
+      "t": 50.339233,
+      "image_time_mapped": 44.674131,
+      "xy_yaw": [
+        -26.807041,
+        -25.772125,
+        -2.497330272
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.830928372476559,
+      "image_lead_s": 5.665101999999997,
+      "robot_clearance_m": 5.101688046223447,
+      "speed_m_s": 0.8831025271801365,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 23,
+      "Mz": 0.04155685933202029,
+      "Momega": 0.055458299356627,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW2"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "0b4db4e9239f0cff4e3ee333",
+      "image": "patches/0b4db4e9239f0cff4e3ee333.png",
+      "source_image_sha256": "a26eb5148e726e624b69340691182fdeead63a307b4ace438d679bc93d790f9f",
+      "patch_sha256": "9f6836776b84bddc518daf94d99ce110faae92f39f4ecd47e5bd4bf7c9b1fe2c",
+      "t": 24.170448,
+      "image_time_mapped": 17.856885,
+      "xy_yaw": [
+        -48.467789,
+        -43.143795,
+        -1.91505021
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.0512722730361013,
+      "image_lead_s": 6.313563000000002,
+      "robot_clearance_m": 5.744444778769271,
+      "speed_m_s": 0.819330356747361,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.000769092592015107,
+      "Momega": 0.0023053055518411796,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "efcd08fe1826958bf9555760",
+      "image": "patches/efcd08fe1826958bf9555760.png",
+      "source_image_sha256": "90f4496faf0dd3bb5b25319b2363dbb0c2e35625632bd885249dbb43ea1301ae",
+      "patch_sha256": "ab51d408381fa455bfc59cf91ecd8d4a5fa225fe9c81389da3ba3b6f4fed3879",
+      "t": 25.360735,
+      "image_time_mapped": 19.010256,
+      "xy_yaw": [
+        -48.823257,
+        -44.139484,
+        -1.912338133
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.6028702560189214,
+      "image_lead_s": 6.350479,
+      "robot_clearance_m": 5.68033921397456,
+      "speed_m_s": 0.9604781468530587,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.0008442085855123855,
+      "Momega": 0.002528804383420389,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "93d5a80ed56d33720cc0ae47",
+      "image": "patches/93d5a80ed56d33720cc0ae47.png",
+      "source_image_sha256": "b66674f16a6832044a375af2816521821fa35b4282bb53ca7fcae6c45e199679",
+      "patch_sha256": "f201e0c09f33b25f04d832c7cdcb8c5e071a6197cde460a9bff300cfae278c93",
+      "t": 26.570068,
+      "image_time_mapped": 20.141058,
+      "xy_yaw": [
+        -49.171104,
+        -45.122032,
+        -1.909736501
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.9142792870085032,
+      "image_lead_s": 6.429009999999998,
+      "robot_clearance_m": 5.593017920282641,
+      "speed_m_s": 0.8578450291791493,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.00041306674745365194,
+      "Momega": 0.003191988330818054,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "d5d81e03b537a7deffbcf9ad",
+      "image": "patches/d5d81e03b537a7deffbcf9ad.png",
+      "source_image_sha256": "862e15d4adad45f3832b6273b9325c9e59838e19fd680bffba45f771b701332b",
+      "patch_sha256": "bf629f37771ee324d0e06f8b2440a53e592185f113d5eacfdfb958049cd1d411",
+      "t": 27.769834,
+      "image_time_mapped": 21.26641,
+      "xy_yaw": [
+        -49.511723,
+        -46.0919,
+        -1.907299533
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 3.0341352514562336,
+      "image_lead_s": 6.503423999999999,
+      "robot_clearance_m": 5.608935569829666,
+      "speed_m_s": 0.823957995544241,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 10,
+      "Mz": 0.0005456877217928169,
+      "Momega": 0.0019600460911539472,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "3e717e498373788b06f7c171",
+      "image": "patches/3e717e498373788b06f7c171.png",
+      "source_image_sha256": "a09e2c2039ba3b4388ede59ee53a5b0eb25a85105eb16391721abde980f0b464",
+      "patch_sha256": "acadc7bf00f6c4d291e18a45a5f177f65b3a60fb44848e34cd94a69d77b5fee6",
+      "t": 30.168852,
+      "image_time_mapped": 23.541626,
+      "xy_yaw": [
+        -50.188637,
+        -48.0411,
+        -1.902878818
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.82375102109537,
+      "image_lead_s": 6.627226,
+      "robot_clearance_m": 5.720290813086899,
+      "speed_m_s": 0.8853471787431944,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.0021307375464254806,
+      "Momega": 0.030960642724703554,
+      "sample_rate_hz": 99.99999999998437,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "fedb5d10be0951439e3a081a",
+      "image": "patches/fedb5d10be0951439e3a081a.png",
+      "source_image_sha256": "7bcacf1feb4d30c012a64468694b07cb11bf48222f271def9f242dd8d7436873",
+      "patch_sha256": "a360ec35a0ced09797bdb2be9f2e119b21844e1f352ebc9b360cee8761f7b30f",
+      "t": 31.367982,
+      "image_time_mapped": 24.684761,
+      "xy_yaw": [
+        -50.525326,
+        -49.01189,
+        -1.901247081
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.8747084051502556,
+      "image_lead_s": 6.683221,
+      "robot_clearance_m": 5.756708865903936,
+      "speed_m_s": 0.8696534213769517,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.002803227190046475,
+      "Momega": 0.041470389223994805,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "2eb6263060cb1910dccbccc3",
+      "image": "patches/2eb6263060cb1910dccbccc3.png",
+      "source_image_sha256": "ddd48561eecb97f72ae5d508a70861145b14b36a1ee2233e665b6d1db4620552",
+      "patch_sha256": "90799afe3d4b01c532ac9ff1e63f359a285a1cca80236b8d25fcd864600dfb29",
+      "t": 32.571472,
+      "image_time_mapped": 25.815447,
+      "xy_yaw": [
+        -50.88224,
+        -50.017975,
+        -1.904657085
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.7220984681276064,
+      "image_lead_s": 6.756025000000001,
+      "robot_clearance_m": 5.8356739869743235,
+      "speed_m_s": 0.9184090984480893,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 11,
+      "Mz": 0.00371730680119682,
+      "Momega": 0.06157166788464088,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "0a3e01291eb65d6737b06087",
+      "image": "patches/0a3e01291eb65d6737b06087.png",
+      "source_image_sha256": "7cf87480f05f5b2af6ae2917ed412f16db067468c4028d5d1d4c1426bb8b0ec0",
+      "patch_sha256": "b1f5e86b3cceaa757d6db281abde137859a596b6c91eaab7b4cb1e586939587f",
+      "t": 38.371024,
+      "image_time_mapped": 32.621428,
+      "xy_yaw": [
+        -52.663673,
+        -55.230587,
+        -1.892704178
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.5134808003873763,
+      "image_lead_s": 5.749595999999997,
+      "robot_clearance_m": 5.464183452814978,
+      "speed_m_s": 0.9946366010095249,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 15,
+      "Mz": 0.09072304097782827,
+      "Momega": 0.09081916601781842,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW5"
+    },
+    {
+      "domain": "synthetic",
+      "site_id": "area_sw",
+      "run_id": "sw",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "paved_road",
+      "patch_id": "ab096fe5849b4a45ad3e0e72",
+      "image": "patches/ab096fe5849b4a45ad3e0e72.png",
+      "source_image_sha256": "8e54ae66f1bd163cee6a725ffe714357349b4fc53033e65dc92a27ae22e58772",
+      "patch_sha256": "91f9c4a541a79a11150d64fe99f80e06ec593dbb0d6761189db1cd63878bfc4e",
+      "t": 40.768774,
+      "image_time_mapped": 34.891257,
+      "xy_yaw": [
+        -53.372532,
+        -57.375301,
+        -1.892041576
+      ],
+      "patch_size_m": 5.0,
+      "image_context_m": 5.0,
+      "alpha_s": 2.4876044789732594,
+      "image_lead_s": 5.877516999999997,
+      "robot_clearance_m": 5.775112708848316,
+      "speed_m_s": 1.0049829147404723,
+      "label_band_hz": [
+        1.0,
+        15.0
+      ],
+      "segment_id": 16,
+      "Mz": 0.0669842136701014,
+      "Momega": 0.06595565103318207,
+      "sample_rate_hz": 100.0000000000199,
+      "original_run_id": "SW5"
+    }
+  ],
+  "rejected": [
+    {
+      "run_id": "YD2",
+      "t": 5.844428,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "YD2",
+      "t": 7.242986,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "YD2",
+      "t": 8.444848,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD2",
+      "t": 9.642686,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD2",
+      "t": 10.84344,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD2",
+      "t": 12.044981,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD2",
+      "t": 13.245183,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 14.444687,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 15.643821,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 16.643945,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 18.644692,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 19.638166,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 20.644156,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 21.845521,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 31.445141,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 32.643721,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 33.845454,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 34.84441,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 36.044541,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 37.243811,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 50.431877,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD2",
+      "t": 51.640708,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD2",
+      "t": 52.844099,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 5.837658,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "YD3",
+      "t": 7.037942,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 8.236848,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 9.437077,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD3",
+      "t": 10.637918,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD3",
+      "t": 11.838242,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD3",
+      "t": 13.036623,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "YD3",
+      "t": 14.225852,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 23.236099,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 24.237842,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 25.238408,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 26.235828,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 27.238579,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 28.437949,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 32.432638,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "YD3",
+      "t": 33.837921,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 35.03743,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 36.237594,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "YD3",
+      "t": 37.426962,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 38.638411,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "YD3",
+      "t": 41.038752,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "YD3",
+      "t": 44.631824,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "YD3",
+      "t": 47.038055,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 49.438504,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 50.637529,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD3",
+      "t": 51.836795,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD3",
+      "t": 53.036714,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD4",
+      "t": 6.392248,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "YD4",
+      "t": 7.793024,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "YD4",
+      "t": 8.992178,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "YD4",
+      "t": 10.192445,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD4",
+      "t": 11.394205,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD4",
+      "t": 12.592679,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "YD4",
+      "t": 13.793564,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 14.991739,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 16.192114,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 17.193361,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 18.192683,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 18.993171,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 19.793749,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 20.793035,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 21.791491,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 23.993479,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 25.191551,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 27.589912,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 38.392192,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "YD4",
+      "t": 39.594203,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD4",
+      "t": 40.791846,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "YD4",
+      "t": 41.991637,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO2",
+      "t": 13.343188,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "NO2",
+      "t": 14.742202,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "NO2",
+      "t": 15.943053,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "NO2",
+      "t": 17.144063,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "NO2",
+      "t": 18.343237,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "NO2",
+      "t": 19.539469,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "NO2",
+      "t": 20.74302,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO2",
+      "t": 21.942736,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO2",
+      "t": 23.143135,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO2",
+      "t": 29.142738,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 33.943952,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 42.332341,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 48.543803,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 49.543413,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 50.74358,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 51.942287,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO2",
+      "t": 53.143772,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO2",
+      "t": 54.344075,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 3.314616,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "NO4",
+      "t": 4.514805,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 5.312902,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 6.314839,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 7.312038,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 8.31294,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 9.51434,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 10.712103,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO4",
+      "t": 11.913956,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO4",
+      "t": 13.106792,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "NO4",
+      "t": 14.314808,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 16.714314,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 30.113919,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 33.712877,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 34.913087,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 37.30673,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 38.514824,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 40.712461,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "NO4",
+      "t": 41.912436,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "NO4",
+      "t": 43.113179,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE2",
+      "t": 3.326008,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "SE2",
+      "t": 4.525726,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "SE2",
+      "t": 5.715606,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE2",
+      "t": 6.917042,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 8.125805,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SE2",
+      "t": 9.325576,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SE2",
+      "t": 11.326502,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "SE2",
+      "t": 13.326144,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 14.3244,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 15.524575,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 16.723635,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 26.324549,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE2",
+      "t": 27.526435,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE2",
+      "t": 28.725634,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE1",
+      "t": 3.335685,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "SE1",
+      "t": 4.941431,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "SE1",
+      "t": 6.141056,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE1",
+      "t": 7.339942,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SE1",
+      "t": 8.527604,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SE1",
+      "t": 9.741396,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SE1",
+      "t": 33.740398,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE1",
+      "t": 34.928086,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SE1",
+      "t": 36.140592,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SE1",
+      "t": 37.341028,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW2",
+      "t": 13.338998,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "SW2",
+      "t": 14.539736,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "SW2",
+      "t": 15.740623,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "SW2",
+      "t": 16.940577,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SW2",
+      "t": 18.13803,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 19.338589,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 20.53829,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 21.740732,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SW2",
+      "t": 22.739219,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SW2",
+      "t": 23.736161,
+      "reason": "image association: no aerial view precedes this label within the lead window with the robot clear of the patch"
+    },
+    {
+      "run_id": "SW2",
+      "t": 24.73956,
+      "reason": "image association: patch outside the support of every candidate aerial view"
+    },
+    {
+      "run_id": "SW2",
+      "t": 25.740473,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 26.739406,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 27.939833,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 29.138923,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 33.938859,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 35.138293,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 36.33996,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 37.340519,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 38.339326,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 39.540711,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 41.936742,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 45.538596,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW2",
+      "t": 51.539877,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW2",
+      "t": 52.738475,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW2",
+      "t": 53.929624,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW5",
+      "t": 13.369183,
+      "reason": "stationary, turning, speed outlier or pose gap"
+    },
+    {
+      "run_id": "SW5",
+      "t": 14.569289,
+      "reason": "incomplete pose travel window"
+    },
+    {
+      "run_id": "SW5",
+      "t": 15.371245,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 16.170078,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 17.171016,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 18.364517,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 19.370943,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 20.56881,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 21.769576,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 22.969969,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 28.971251,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 33.771423,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 34.971424,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 36.168589,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 37.171217,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 39.571213,
+      "reason": "speed variation exceeds window assumption"
+    },
+    {
+      "run_id": "SW5",
+      "t": 41.969984,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW5",
+      "t": 43.171309,
+      "reason": "invalid motion inside label window"
+    },
+    {
+      "run_id": "SW5",
+      "t": 44.369262,
+      "reason": "invalid motion inside label window"
+    }
+  ],
+  "split_counts": {
+    "train": 120,
+    "val": 0,
+    "test": 0
+  },
+  "adaptations": [
+    "site holdout",
+    "single aerial view preceding the label, robot clear of the patch, nearest nadir",
+    "planar precomputed homography",
+    "mean Momega over travel window",
+    "two-low-band-cycle window minimum",
+    "run_id relabelled to area for leave-one-area-out; mapping area_map.json"
+  ],
+  "units": {
+    "Mz": "log1p acceleration band power",
+    "Momega": "rad/s"
+  }
+}
