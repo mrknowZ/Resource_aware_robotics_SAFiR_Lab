@@ -1,0 +1,141 @@
+{
+  "heightmap": "simulation/hercules/validation_env/landscape_final.png",
+  "size_px": 2017,
+  "quad_m": 0.05,
+  "extent_m": 100.85,
+  "height_range_m": [
+    -0.3373,
+    0.2072
+  ],
+  "import_scale_xy": 5.0,
+  "import_scale_z": 0.10636,
+  "detail_amp_m": 0.012,
+  "relief_amp_m": 0.15,
+  "separation": 1.6,
+  "zone_m": 8.0,
+  "roughness_order_smoothest_first": [
+    "Ground",
+    "Grass",
+    "Gravel",
+    "Rock"
+  ],
+  "zones": [
+    {
+      "zone": 0,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": -50.425,
+      "y_end_m": -42.425,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0057
+    },
+    {
+      "zone": 1,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": -42.425,
+      "y_end_m": -34.425,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0107
+    },
+    {
+      "zone": 2,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": -34.425,
+      "y_end_m": -26.425,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0115
+    },
+    {
+      "zone": 3,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": -26.425,
+      "y_end_m": -18.425,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0202
+    },
+    {
+      "zone": 4,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": -18.425,
+      "y_end_m": -10.425,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0057
+    },
+    {
+      "zone": 5,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": -10.425,
+      "y_end_m": -2.425,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0107
+    },
+    {
+      "zone": 6,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": -2.425,
+      "y_end_m": 5.575,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0115
+    },
+    {
+      "zone": 7,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": 5.575,
+      "y_end_m": 13.575,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0202
+    },
+    {
+      "zone": 8,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": 13.575,
+      "y_end_m": 21.575,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0057
+    },
+    {
+      "zone": 9,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": 21.575,
+      "y_end_m": 29.575,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0107
+    },
+    {
+      "zone": 10,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": 29.575,
+      "y_end_m": 37.575,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0115
+    },
+    {
+      "zone": 11,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": 37.575,
+      "y_end_m": 45.575,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0202
+    },
+    {
+      "zone": 12,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": 45.575,
+      "y_end_m": 50.425,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0057
+    }
+  ]
+}

@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--steer-kp", type=float, default=0.9)
     ap.add_argument("--throttle-kp", type=float, default=0.55)
     ap.add_argument("--max-throttle", type=float, default=0.85)
+    ap.add_argument("--throttle-ki", type=float, default=0.0,
+                    help="integral gain on speed error (0 = proportional only, as before)")
     ap.add_argument("--reverse-at-m", type=float, default=0.0,
                     help="drive out this far then turn around and repeat; 0 = "
                          "straight only. Turns are outside the label window, so "
@@ -66,6 +68,17 @@ def main():
     ap.add_argument("--control-hz", type=float, default=20.0)
     ap.add_argument("--hover-agl", type=float, default=10.0)
     ap.add_argument("--lead", type=float, default=4.0)
+    ap.add_argument("--drone-update-s", type=float, default=0.0,
+                    help="0 = per-tick velocity station-keeping (default). >0 = "
+                         "glide: one smooth moveToPosition every N s. On Cesium "
+                         "with extra tilesets (0.77x real time, 2026-09-24) the "
+                         "per-tick loop drove SimpleFlight into a 35-45 deg orbit; "
+                         "a single moveToPosition peaked at 4.8 deg.")
+    ap.add_argument("--drone-vmax", type=float, default=2.0,
+                    help="glide-mode speed cap, m/s")
+    ap.add_argument("--max-distance", type=float, default=0.0,
+                    help="stop after this straight-line distance from the start (m); "
+                         "0 = run for --duration. Routes are planned to an end point.")
     ap.add_argument("--car-port", type=int, default=41452)
     ap.add_argument("--tag", default="straight")
     a = ap.parse_args()
@@ -92,6 +105,7 @@ def main():
     half_fov = a.hover_agl * math.tan(math.radians(30.0))
     hold = math.radians(a.heading_deg) if a.heading_deg is not None else yaw_of(hp0.orientation)
     start_xy = (hp0.position.x_val, hp0.position.y_val)
+    origin_xy = start_xy
     print(f"ground={ground:.3f}  drone target z={target_z:.3f}  "
           f"holding heading {math.degrees(hold):.1f} deg  footprint +/-{half_fov:.2f} m")
 
@@ -119,12 +133,30 @@ def main():
     t0_ns = int(st0.timestamp)
     print(f"simulator-clock origin t0_ns={t0_ns}")
     imu_proc = subprocess.Popen(
-        [sys.executable, str(Path(__file__).with_name("imu_logger.py")),
+        [sys.executable, "-u", str(Path(__file__).with_name("imu_logger.py")),
          str(out / "Husky1" / "imu.txt"), "--duration", str(a.duration + 4.0),
          "--port", str(a.car_port),
          "--pose-out", str(out / "Husky1" / "pose_world_frame.txt"),
          "--pose-hz", str(a.pose_hz), "--t0-ns", str(t0_ns)],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    # Do not move until the logger has passed its pose-source self-check. That
+    # check compares two RPC reads taken a fraction of a millisecond apart; on
+    # a moving vehicle at 56 fps they differ by ~1 mm and the logger aborts
+    # (2026-09-24: a whole run captured with imu_rows=0). Parked, they agree.
+    import select
+    ready, deadline, seen_lines = False, time.time() + 20.0, []
+    while time.time() < deadline and not ready:
+        if imu_proc.poll() is not None:
+            break
+        r, _, _ = select.select([imu_proc.stdout], [], [], 0.5)
+        if r:
+            line = imu_proc.stdout.readline()
+            seen_lines.append(line.rstrip())
+            ready = "simulator-clock origin" in line
+    if not ready:
+        imu_proc.kill()
+        raise SystemExit("IMU logger did not start: " + " | ".join(seen_lines[-5:]))
+    print("imu_logger ready: " + seen_lines[-1], flush=True)
 
     car.enableApiControl(True, "Husky1")
     ctl = airsim.CarControls()
@@ -132,6 +164,10 @@ def main():
     dt = 1.0 / a.control_hz
     img_every = max(1, int(round(a.control_hz / a.image_hz)))
     dvx = dvy = 0.0
+    last_glide = 0.0
+    speed_int = 0.0
+    stuck_ref = [time.time(), start_xy[0], start_xy[1]]
+    stuck_reason = None
     nimg = seen = 0
     direction = 1.0
     valid_s = 0.0
@@ -149,14 +185,38 @@ def main():
             want = hold if direction > 0 else hold + math.pi
             err = math.atan2(math.sin(want - hyaw), math.cos(want - hyaw))
             ctl.steering = max(-1.0, min(1.0, a.steer_kp * err))
+            e_v = a.target_speed - spd
+            if a.throttle_ki > 0:
+                # integral with anti-windup: proportional-only drifted 0.84-1.10 m/s at a
+                # 0.9 target; 29 of 96 label windows were rejected for > +-20% change
+                speed_int = max(-0.5 / a.throttle_ki, min(0.5 / a.throttle_ki, speed_int + e_v * dt))
             ctl.throttle = max(0.0, min(a.max_throttle,
-                                        a.throttle_kp * (a.target_speed - spd) + 0.35))
+                                        a.throttle_kp * e_v + a.throttle_ki * speed_int + 0.35))
             ctl.brake = 0.0
             ctl.handbrake = False
             car.setCarControls(ctl, "Husky1")
 
             if 0.3 <= spd <= 1.5 and abs(err) < 0.2:
                 valid_s += dt
+
+            # Stuck detection: a Husky high-centred on the median-strip berm
+            # (2026-09-24) sat at 500 rpm, speed 0, roll 15 deg. End the run
+            # rather than log wheel-spin as terrain.
+            now = time.time()
+            if now - stuck_ref[0] >= 3.0:
+                moved = math.hypot(hp.position.x_val - stuck_ref[1],
+                                   hp.position.y_val - stuck_ref[2])
+                if now - t_start > 5.0 and ctl.throttle > 0.3 and moved < 0.15:
+                    stuck_reason = (f"no progress: {moved:.2f} m in 3 s at throttle "
+                                    f"{ctl.throttle:.2f}, t={now - t_start:.1f}s")
+                    print(f"STUCK -- {stuck_reason}", flush=True)
+                    break
+                stuck_ref[:] = [now, hp.position.x_val, hp.position.y_val]
+
+            if a.max_distance > 0 and math.hypot(hp.position.x_val - origin_xy[0],
+                                                 hp.position.y_val - origin_xy[1]) >= a.max_distance:
+                print(f"reached planned distance {a.max_distance:.1f} m", flush=True)
+                break
 
             if a.reverse_at_m > 0:
                 travelled = math.hypot(hp.position.x_val - start_xy[0],
@@ -168,19 +228,35 @@ def main():
             dp = drone.simGetVehiclePose("Drone1")
             sx = hp.position.x_val + off[0] + a.lead * math.cos(hyaw)
             sy = hp.position.y_val + off[1] + a.lead * math.sin(hyaw)
-            ex, ey = sx - dp.position.x_val, sy - dp.position.y_val
-            e = math.hypot(ex, ey)
-            if e < DRONE_DEADBAND:
-                tx = ty = 0.0
+            if a.drone_update_s > 0:
+                # Glide: one smooth position command every drone_update_s,
+                # aimed where the station point will be when it arrives.
+                if time.time() - last_glide >= a.drone_update_s:
+                    hv = cs.kinematics_estimated.linear_velocity
+                    px = sx + hv.x_val * a.drone_update_s
+                    py = sy + hv.y_val * a.drone_update_s
+                    dist = math.hypot(px - dp.position.x_val, py - dp.position.y_val)
+                    v = max(0.2, min(a.drone_vmax, dist / a.drone_update_s))
+                    drone.moveToPositionAsync(
+                        px, py, target_z, v,
+                        drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                        yaw_mode=airsim.YawMode(False, math.degrees(hyaw)),
+                        vehicle_name="Drone1")
+                    last_glide = time.time()
             else:
-                g = min(DRONE_KP * e, DRONE_VMAX) / e
-                tx, ty = ex * g, ey * g
-            dvx += DRONE_SMOOTH * (tx - dvx); dvy += DRONE_SMOOTH * (ty - dvy)
-            drone.moveByVelocityZAsync(
-                dvx, dvy, target_z, dt * 2.0,
-                drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
-                yaw_mode=airsim.YawMode(False, math.degrees(hyaw)),
-                vehicle_name="Drone1")
+                ex, ey = sx - dp.position.x_val, sy - dp.position.y_val
+                e = math.hypot(ex, ey)
+                if e < DRONE_DEADBAND:
+                    tx = ty = 0.0
+                else:
+                    g = min(DRONE_KP * e, DRONE_VMAX) / e
+                    tx, ty = ex * g, ey * g
+                dvx += DRONE_SMOOTH * (tx - dvx); dvy += DRONE_SMOOTH * (ty - dvy)
+                drone.moveByVelocityZAsync(
+                    dvx, dvy, target_z, dt * 2.0,
+                    drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                    yaw_mode=airsim.YawMode(False, math.degrees(hyaw)),
+                    vehicle_name="Drone1")
 
             if i % img_every == 0:
                 r = drone.simGetImages(
@@ -253,6 +329,13 @@ def main():
             "clock_reference": "clock_reference.txt",
             "hover_agl_m": a.hover_agl, "lead_m": a.lead,
             "target_speed_m_s": a.target_speed,
+            "drone_control": ("glide_moveToPosition" if a.drone_update_s > 0
+                              else "per_tick_velocity"),
+            "drone_update_s": a.drone_update_s, "drone_vmax_m_s": a.drone_vmax,
+            "reverse_at_m": a.reverse_at_m,
+            "throttle_kp": a.throttle_kp, "throttle_ki": a.throttle_ki,
+            "stuck": stuck_reason,
+            "max_distance_m": a.max_distance,
             "heading_hold_deg": math.degrees(hold),
             "spawn_offsets_ned": spawn, "duration_s": elapsed,
             "frames": nimg, "frames_with_husky_in_footprint": seen,

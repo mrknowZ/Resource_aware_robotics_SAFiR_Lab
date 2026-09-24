@@ -1,0 +1,177 @@
+{
+  "heightmap": "/home/holetown/resource_aware_exploration/simulation/hercules/validation_env/landscape_heightmap.png",
+  "size_px": 1009,
+  "quad_m": 0.25,
+  "extent_m": 252.25,
+  "height_range_m": [
+    -1.7529,
+    1.103
+  ],
+  "import_scale_xy": 25.0,
+  "import_scale_z": 0.557778,
+  "detail_amp_m": 0.045,
+  "relief_amp_m": 0.55,
+  "separation": 1.0,
+  "zone_m": 15.0,
+  "roughness_order_smoothest_first": [
+    "Ground",
+    "Grass",
+    "Gravel",
+    "Rock"
+  ],
+  "zones": [
+    {
+      "zone": 0,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": -126.125,
+      "y_end_m": -111.125,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0303
+    },
+    {
+      "zone": 1,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": -111.125,
+      "y_end_m": -96.125,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0419
+    },
+    {
+      "zone": 2,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": -96.125,
+      "y_end_m": -81.125,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0437
+    },
+    {
+      "zone": 3,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": -81.125,
+      "y_end_m": -66.125,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0641
+    },
+    {
+      "zone": 4,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": -66.125,
+      "y_end_m": -51.125,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0303
+    },
+    {
+      "zone": 5,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": -51.125,
+      "y_end_m": -36.125,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0419
+    },
+    {
+      "zone": 6,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": -36.125,
+      "y_end_m": -21.125,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0437
+    },
+    {
+      "zone": 7,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": -21.125,
+      "y_end_m": -6.125,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0641
+    },
+    {
+      "zone": 8,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": -6.125,
+      "y_end_m": 8.875,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0303
+    },
+    {
+      "zone": 9,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": 8.875,
+      "y_end_m": 23.875,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0419
+    },
+    {
+      "zone": 10,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": 23.875,
+      "y_end_m": 38.875,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0437
+    },
+    {
+      "zone": 11,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": 38.875,
+      "y_end_m": 53.875,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0641
+    },
+    {
+      "zone": 12,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": 53.875,
+      "y_end_m": 68.875,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0303
+    },
+    {
+      "zone": 13,
+      "surface": "Grass",
+      "asset": "Grass004",
+      "y_start_m": 68.875,
+      "y_end_m": 83.875,
+      "scan_displacement_std": 0.144,
+      "applied_amplitude_m": 0.0419
+    },
+    {
+      "zone": 14,
+      "surface": "Gravel",
+      "asset": "Gravel023",
+      "y_start_m": 83.875,
+      "y_end_m": 98.875,
+      "scan_displacement_std": 0.1502,
+      "applied_amplitude_m": 0.0437
+    },
+    {
+      "zone": 15,
+      "surface": "Rock",
+      "asset": "Rock030",
+      "y_start_m": 98.875,
+      "y_end_m": 113.875,
+      "scan_displacement_std": 0.2203,
+      "applied_amplitude_m": 0.0641
+    },
+    {
+      "zone": 16,
+      "surface": "Ground",
+      "asset": "Ground054",
+      "y_start_m": 113.875,
+      "y_end_m": 126.125,
+      "scan_displacement_std": 0.104,
+      "applied_amplitude_m": 0.0303
+    }
+  ]
+}

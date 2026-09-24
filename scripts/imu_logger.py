@@ -66,6 +66,11 @@ def main():
     ap.add_argument("--t0-out", default=None,
                     help="write the origin actually used here, so the caller can "
                          "record it as clock evidence")
+    ap.add_argument("--poll-interval-s", type=float, default=0.0,
+                    help="sleep between IMU polls. 0 = tight loop. A tight loop issues "
+                         "~17k RPC calls/s and cut the game's frame rate -- and with it the "
+                         "CPHusky's genuine IMU updates -- during captures (2026-09-24). The "
+                         "IMU produces a sample every 3 ms, so 0.001 still sees each one.")
     ap.add_argument("--pose-tolerance-m", type=float, default=1e-6,
                     help="startup check: how far getCarState().kinematics_estimated "
                          "may differ from simGetVehiclePose before aborting")
@@ -119,6 +124,8 @@ def main():
                               kp.position.z_val, q.w_val, q.x_val, q.y_val, q.z_val))
             except Exception:
                 pass
+        if args.poll_interval_s > 0:
+            time.sleep(args.poll_interval_s)
         try:
             s = client.getImuData(imu_name=args.imu_name, vehicle_name=args.vehicle)
         except Exception:
