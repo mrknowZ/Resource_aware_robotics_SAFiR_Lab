@@ -12,4 +12,5 @@
 | Telemetry dashboard polls in a tight loop (one UE thread at 100%) | don't run it during captures |
 | A long `sleep` in a Bash call is blocked | background command with an `until` loop, or Monitor |
 | System `matplotlib` crashes on import (compiled against NumPy 1.x, system NumPy is 2.2.6) | plot with the project venv: `.venv-terrain/bin/python scripts/plot_round_results.py results/<dir>` |
+| `git switch`/`checkout` in `~/hercules_ws/HERCULES` silently **overwrites git-ignored files** (e.g. `Blocks.uproject`) — broke the 5.2 project on 2026-09-24 | never switch branches in the simulator's checkout; use `git worktree add` for other branches |
 | Shared y-axes in matplotlib: calling `invert_yaxis()` on every subplot flips the shared axis back and forth; blanking tick labels on one blanks them on all | don't share y for categorical rows; set `ylim` explicitly per panel |

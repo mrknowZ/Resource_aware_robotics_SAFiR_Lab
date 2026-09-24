@@ -1,7 +1,7 @@
 # Plan: upgrade the simulator from UE 5.2 to 5.4 (to use the Fab plugin)
 
 **Created:** 2026-09-24 · **Baseline:** git tag `stable-2026-09-24` (research repo),
-HERCULES fork `mrknowZ/HERCULES` at `802f3348` · **Status:** not started
+HERCULES fork `mrknowZ/HERCULES` at `802f3348` · **Status:** Phase 2 source port done (not compiled); Phase 1 waiting for the UE 5.4 download
 
 ## Why
 
@@ -22,6 +22,17 @@ on Linux?"; Cosys-AirSim releases (v3.2 targets UE 5.4 with Linux binaries).
 | Many Fab listings still ship a 5.2 version | if the wanted environment supports 5.2, a borrowed **Windows laptop** + launcher is enough — no upgrade |
 | A Fab environment's grass/gravel is usually only texture on a smooth landscape | it may repeat the Cesium problem; check for physical rock/rubble geometry with collision |
 | Disk: 238 GB free; UE 5.2 = 57 GB | 5.4 side-by-side fits (~60–70 GB + caches) |
+
+## Progress log
+
+| Date | Step | Result |
+|---|---|---|
+| 2026-09-24 | Phase 0 | **User decision:** upgrade to 5.4 regardless of HERCULES being untested there; fix issues as they arise. |
+| 2026-09-24 | Phase 2 source port | Worktree `~/hercules_ws/HERCULES54`, branch `ue54` (pushed to `mine`), merge commit `76aa31e1` = HERCULES `main` + Cosys-AirSim `5.4-v3.2`, merge base = fork point `5.2-v3.2`. `ue54` differs from HERCULES `main` in exactly the 14 files upstream changed for 5.4; our 18-file local-fixes patch (incl. GFrameCounter guard) is contained in `main` and carried over. **Not yet compiled.** |
+| 2026-09-24 | JackalJ100 | Content-only plugin (`"Modules": []`) — no code port; assets upgrade on open. |
+| 2026-09-24 | Cesium for 5.4 | `CesiumForUnreal-54-v2.21.1.zip` downloaded to `~/Downloads` (public GitHub release). |
+| 2026-09-24 | UE 5.4 engine | **Blocked on user:** needs Epic login (binary from unrealengine.com/linux); GitHub account is not linked to EpicGames, so source build is not possible either. |
+| 2026-09-24 | Incident | First port attempt was done in the live 5.2 checkout and overwrote the ignored `Blocks.uproject`; restored (see `docs/knowledge_base/simulator.md`). |
 
 ## Phase 0 — Decide whether the upgrade is needed (1 hour, no installs)
 
