@@ -1,0 +1,12 @@
+
+=== 1/5 R12 attempt 1: (-4.0,3.0) -> (-14.0,-7.0), 14.1 m, heading -135 deg; Husky at (-9.9,-3.4)
+    transfer via 0 waypoint(s): (-9.9,-3.4) -> (-4.0,3.0)
+    TRANSFER FAILED: stuck near (-9.9,-3.4) -- lifting Husky to route start
+
+=== 1/5 R12 attempt 2: (-4.0,3.0) -> (-14.0,-7.0), 14.1 m, heading -135 deg; Husky at (-4.0,3.0)
+    transfer via -1 waypoint(s): (-4.0,3.0)
+    arrived (-4.01,2.99) heading -135.0 deg
+    travel 14.44 m, frames 24, in-frame 100%, tilt p95 6.44, ground/reported speed 0.944/0.9, IMU 32.6 real updates/s -> FAIL ['imu genuine updates 32.6/s']
+    FIRST RUN FAILED A GATE -- stopping (systematic until shown otherwise)
+
+SESSION STOPPED: R12 attempt 2 FAIL again (32.6 genuine IMU updates/s < 33); location-dependent. Frame-rate probes: quiet 84-98 fps, IMU logger tight loop costs ~4 fps (not the cause), r.ScreenPercentage no effect. Suspect image renders (~0.16 s each at 2 Hz). Continued as 20260924_cesium10f with --image-hz 1.

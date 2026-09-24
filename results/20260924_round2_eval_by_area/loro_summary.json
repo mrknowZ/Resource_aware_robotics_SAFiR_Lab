@@ -1,0 +1,130 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/results/20260924_round2_dataset_by_area/dataset.json",
+  "runs": [
+    "north",
+    "se",
+    "sw",
+    "yard"
+  ],
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_run": "north",
+      "counts": {
+        "train": 59,
+        "val": 28,
+        "test": 33
+      },
+      "colour ridge": 0.03977272727272727,
+      "resnet18": 0.6370320855614974,
+      "dinov2": 0.4514260249554367,
+      "dinov3": 0.7387477718360071
+    },
+    {
+      "fold": 1,
+      "test_run": "se",
+      "counts": {
+        "train": 73,
+        "val": 19,
+        "test": 28
+      },
+      "colour ridge": -0.25068418171866447,
+      "resnet18": -0.40229885057471265,
+      "dinov2": -0.5139573070607554,
+      "dinov3": -0.6424010217113665
+    },
+    {
+      "fold": 2,
+      "test_run": "sw",
+      "counts": {
+        "train": 61,
+        "val": 40,
+        "test": 19
+      },
+      "colour ridge": 0.7491228070175439,
+      "resnet18": -0.16959064327485382,
+      "dinov2": -0.3298245614035088,
+      "dinov3": -0.5672514619883041
+    },
+    {
+      "fold": 3,
+      "test_run": "yard",
+      "counts": {
+        "train": 47,
+        "val": 33,
+        "test": 40
+      },
+      "colour ridge": 0.0001876172607879925,
+      "resnet18": 0.09806128830519074,
+      "dinov2": -0.13314571607254533,
+      "dinov3": 0.049530956848030015
+    }
+  ],
+  "pooled": {
+    "resnet18": {
+      "spearman": -0.015630715095955736,
+      "spearman_std": 0.016586922300261413,
+      "rmse": 0.14678176161995057,
+      "mae": 0.09035348399354261,
+      "n": 120
+    },
+    "dinov2": {
+      "spearman": -0.1150126166168947,
+      "spearman_std": 0.021354857572591483,
+      "rmse": 0.1481527677200666,
+      "mae": 0.09439756022631458,
+      "n": 120
+    },
+    "dinov3": {
+      "spearman": -0.10137972544389656,
+      "spearman_std": 0.0030333477538909883,
+      "rmse": 0.15712694286305415,
+      "mae": 0.10814647244089837,
+      "n": 120
+    },
+    "colour ridge": {
+      "spearman": -0.09944440586151816,
+      "spearman_std": 0.0,
+      "rmse": 0.13811499848482908,
+      "mae": 0.07050563670886222,
+      "n": 120
+    },
+    "constant": {
+      "spearman": -0.12862848286738185,
+      "spearman_std": 0.0,
+      "rmse": 0.14206794168215578,
+      "mae": 0.07568809537460175,
+      "n": 120
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "status": "evaluation_complete_not_evidence_of_model_skill",
+  "protocol": {
+    "dataset": "results/20260924_round2_dataset_by_area/dataset.json",
+    "workdir": "results/20260924_round2_eval_by_area",
+    "metric": "Mz",
+    "epochs": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "models": [
+      "resnet18",
+      "dinov2",
+      "dinov3"
+    ],
+    "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+    "ridge": true,
+    "dataset_sha256": "0b01e4d765ff673f9cd88dacc22995865d2a92af21e3ea3167b0dc3b55187da0",
+    "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+    "evaluation_source_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c",
+    "resnet_initialization": "local pretrained weights"
+  }
+}

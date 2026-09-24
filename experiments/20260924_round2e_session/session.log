@@ -1,0 +1,21 @@
+
+=== 1/5 SW2 attempt 1: (-4.8,0.7) -> (-27.9,-29.5), 38.0 m, heading -127 deg; Husky at (-33.0,-44.9)
+    placed (-4.85,0.72,4.85) heading -127.3 deg; ground under drone 9.1 m; resting
+    travel 38.16 m, frames 38, in-frame 100%, tilt p95 2.81, ground/reported speed 0.925/0.88, IMU 48.5 real updates/s -> PASS 
+
+=== 2/5 SW5 attempt 1: (-33.0,-44.9) -> (-60.4,-54.2), 28.9 m, heading -161 deg; Husky at (-27.9,-29.7)
+    placed (-33.01,-44.89,6.08) heading -160.5 deg; ground under drone 11.1 m; resting
+    travel 29.14 m, frames 28, in-frame 100%, tilt p95 5.93, ground/reported speed 0.898/0.89, IMU 47.4 real updates/s -> PASS 
+
+=== 3/5 SW1 attempt 1: (-47.5,10.1) -> (-60.0,-16.4), 29.3 m, heading -115 deg; Husky at (-60.5,-54.4)
+    PLACEMENT FAILED: no stable ground under the drone at the destination
+
+=== 4/5 SW4 attempt 1: (-52.4,-17.1) -> (-71.7,-38.1), 28.5 m, heading -133 deg; Husky at (-60.5,-54.4)
+    placed (-52.41,-17.12,7.51) heading -132.6 deg; ground under drone 12.7 m; resting
+    travel 28.68 m, frames 27, in-frame 100%, tilt p95 4.55, ground/reported speed 0.907/0.94, IMU 44.7 real updates/s -> PASS 
+
+=== 5/5 SE1 attempt 1: (-44.5,79.9) -> (-14.6,76.9), 30.0 m, heading -6 deg; Husky at (-71.8,-38.2)
+    placed (-44.54,79.86,3.66) heading -5.6 deg; ground under drone 9.5 m; resting
+    travel 30.22 m, frames 30, in-frame 100%, tilt p95 5.86, ground/reported speed 0.856/0.86, IMU 52.7 real updates/s -> PASS 
+
+=== session done: 4 passing runs; record /home/holetown/resource_aware_exploration/experiments/20260924_round2e_session/session.json

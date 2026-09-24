@@ -1,0 +1,58 @@
+{
+  "session": "20260924_cesium10c",
+  "started": "2026-09-24T00:14:16",
+  "git_commit": "ab582cc",
+  "map": "/Game/CityMapCalibrated, Cesium3DTileset_0 only",
+  "launch": "standalone -game via scripts/start_cesium_sim.py (slomo landing)",
+  "clock": "ScalableClock 1.0",
+  "gates": {
+    "in_frame_min": 0.9,
+    "tilt_p95_max": 10.0,
+    "speed_ratio_tol": 0.1,
+    "imu_hz": 333.0,
+    "imu_irregular_max": 0.02
+  },
+  "berm_no_go": [
+    [
+      7.5,
+      -3.5
+    ],
+    [
+      29.5,
+      18.5
+    ],
+    3.0
+  ],
+  "runs": [
+    {
+      "route": "R05",
+      "attempt": 1,
+      "start": [
+        19,
+        17
+      ],
+      "end": [
+        33,
+        3
+      ],
+      "length_m": 19.8,
+      "heading_deg": -45.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_001421_20260924_cesium10c_01_R05_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.909,
+      "reported_speed": 0.94,
+      "tilt_p95": 7.84,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_irregular": 0.3893,
+      "frames": 34,
+      "imu_rows": 14859,
+      "travel_m": 19.96,
+      "gate_failures": [
+        "imu 333.6 Hz irregular 0.3893"
+      ],
+      "result": "fail"
+    }
+  ]
+}

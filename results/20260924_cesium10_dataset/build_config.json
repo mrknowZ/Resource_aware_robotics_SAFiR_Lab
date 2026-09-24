@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "patch_size_m": 5.0,
+  "spacing_m": 1.0,
+  "image_pixels": 64,
+  "max_pose_gap_s": 0.3,
+  "max_image_gap_s": 1.5,
+  "min_speed_m_s": 0.3,
+  "max_speed_m_s": 1.5,
+  "max_yaw_rate_rad_s": 0.2,
+  "label_band_hz": [
+    1.0,
+    15.0
+  ],
+  "max_imu_jitter_fraction": 0.02,
+  "min_imu_samples": 32,
+  "max_speed_variation_fraction": 0.2,
+  "smoothing_sigma_points": 0.5,
+  "min_image_lead_s": 2.0,
+  "max_image_lead_s": 12.0,
+  "min_robot_clearance_m": 5.0,
+  "runs": [
+    {
+      "run_id": "R05",
+      "site_id": "site_R05",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_strip_crossing",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R05/run_manifest.json"
+    },
+    {
+      "run_id": "R07",
+      "site_id": "site_R07",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R07/run_manifest.json"
+    },
+    {
+      "run_id": "R03",
+      "site_id": "site_R03",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R03/run_manifest.json"
+    },
+    {
+      "run_id": "R04",
+      "site_id": "site_R04",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_strip_crossing",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R04/run_manifest.json"
+    },
+    {
+      "run_id": "R09",
+      "site_id": "site_R09",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_to_road_edge",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R09/run_manifest.json"
+    },
+    {
+      "run_id": "R17",
+      "site_id": "site_R17",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R17/run_manifest.json"
+    },
+    {
+      "run_id": "R11",
+      "site_id": "site_R11",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R11/run_manifest.json"
+    },
+    {
+      "run_id": "R01",
+      "site_id": "site_R01",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_yard",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R01/run_manifest.json"
+    },
+    {
+      "run_id": "R14",
+      "site_id": "site_R14",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_to_veg_margin",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R14/run_manifest.json"
+    },
+    {
+      "run_id": "R08",
+      "site_id": "site_R08",
+      "domain": "synthetic",
+      "split": "train",
+      "platform": "CPHusky",
+      "terrain": "gravel_to_veg_margin",
+      "manifest": "/home/holetown/resource_aware_exploration/results/20260924_cesium10_dataset/imports/R08/run_manifest.json"
+    }
+  ]
+}

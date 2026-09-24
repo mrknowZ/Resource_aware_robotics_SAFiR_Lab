@@ -1,0 +1,138 @@
+{
+  "SeeDocsAt": "https://lunarlab-gatech.github.io/HERCULES/settings/",
+  "SettingsVersion": 2.0,
+  "SimMode": "Hero",
+  "ViewMode": "SpringArmChase",
+  "ClockType": "ScalableClock",
+  "ClockSpeed": 1.0,
+  "_comment_clock": "2026-09-24: SteppableClock advanced 3 ms per tick = 0.80x real time while Unreal physics ran at 1.0x, so every timestamp (IMU, poses, images) ran 20% slow vs the motion. ScalableClock follows real time. SteppableClock is only needed for hercules_multi_vehicle_data_collector.py, which this project does not use.",
+  "LocalHostIp": "127.0.0.1",
+  "EngineSound": false,
+  "_comment": "HERCULES UAV-UGV data-collection pilot (Fortin et al. arXiv:2409.18253). SteppableClock is REQUIRED for hercules_multi_vehicle_data_collector.py's simPause/simContinueForTime loop. Husky1: forward RGB (front_center) + IMU + 16ch LiDAR. Drone1: forward RGB (camera 0) + nadir RGB (camera 3, Pitch -90) + 16ch LiDAR. Camera keys 0/3/front_center are kept because hercules_ros_bridge.py / hercules_camera_bridge.py read those exact names.",
+  "SubWindows": [
+    {
+      "WindowID": 0,
+      "VehicleName": "Husky1",
+      "CameraName": "front_center",
+      "ImageType": 0,
+      "Visible": true
+    },
+    {
+      "WindowID": 1,
+      "VehicleName": "Drone1",
+      "CameraName": "0",
+      "ImageType": 0,
+      "Visible": true
+    },
+    {
+      "WindowID": 2,
+      "VehicleName": "Drone1",
+      "CameraName": "3",
+      "ImageType": 0,
+      "Visible": true
+    }
+  ],
+  "CameraDefaults": {
+    "CaptureSettings": [
+      {
+        "ImageType": 0,
+        "Width": 1280,
+        "Height": 720,
+        "FOV_Degrees": 90,
+        "AutoExposureSpeed": 100,
+        "MotionBlurAmount": 0,
+        "TargetGamma": 1.0
+      }
+    ]
+  },
+  "Vehicles": {
+    "Husky1": {
+      "VehicleType": "CPHusky",
+      "IsFpvVehicle": true,
+      "AutoCreate": true,
+      "X": 0,
+      "Y": 0,
+      "_comment_Z": "TESTED 2026-09-19: lowering the spawn to Z=54 (just above measured ground) did NOT stop the fall -- the Husky fell to z=3148->4118 m with speeds reaching 5.5e22 (numerical explosion). Spawn height is NOT the lever: at t=0 there is no streamed collision to land on at ANY height. Kept at 0; the fix is holding the vehicle until tiles exist.",
+      "Z": 0,
+      "Yaw": 0,
+      "Cameras": {
+        "front_center": {
+          "X": 0.3,
+          "Y": 0.0,
+          "Z": -0.4,
+          "Roll": 0.0,
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "DrawSensor": false,
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 1280,
+              "Height": 720,
+              "FOV_Degrees": 90,
+              "MotionBlurAmount": 0
+            }
+          ]
+        }
+      },
+      "Sensors": {
+        "imu": {
+          "SensorType": 2,
+          "Enabled": true
+        },
+        "gps": {
+          "SensorType": 3,
+          "Enabled": true
+        },
+        "lidar": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "Range": 50,
+          "PointsPerSecond": 50000,
+          "RotationsPerSecond": 10,
+          "DrawSensor": false
+        }
+      }
+    },
+    "Drone1": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "X": 3,
+      "Y": 0,
+      "Z": -1.0,
+      "Yaw": 0,
+      "Cameras": {
+        "3": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.1,
+          "Roll": 0.0,
+          "Pitch": -90.0,
+          "Yaw": 0.0,
+          "DrawSensor": false,
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 1280,
+              "Height": 1280,
+              "FOV_Degrees": 60,
+              "MotionBlurAmount": 0
+            }
+          ]
+        }
+      },
+      "Sensors": {
+        "lidar": {
+          "SensorType": 6,
+          "Enabled": true,
+          "NumberOfChannels": 16,
+          "Range": 50,
+          "PointsPerSecond": 50000,
+          "RotationsPerSecond": 10,
+          "DrawSensor": false
+        }
+      }
+    }
+  }
+}

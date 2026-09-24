@@ -1,0 +1,43 @@
+
+=== 1/5 R17 attempt 1: (-3.5,6.5) -> (12.5,22.5), 22.6 m, heading 45 deg; Husky at (-14.9,-7.1)
+    transfer via 0 waypoint(s): (-14.9,-7.1) -> (-3.5,6.5)
+    TRANSFER FAILED: stuck near (-14.9,-7.1) -- lifting Husky to route start
+
+=== 1/5 R17 attempt 2: (-3.5,6.5) -> (12.5,22.5), 22.6 m, heading 45 deg; Husky at (-3.5,6.5)
+    transfer via -1 waypoint(s): (-3.5,6.5)
+    arrived (-3.50,6.51) heading 45.0 deg
+    travel 22.78 m, frames 24, in-frame 100%, tilt p95 5.22, ground/reported speed 0.842/0.86, IMU 43.9 real updates/s -> PASS 
+
+=== 2/5 R11 attempt 1: (20.0,25.0) -> (34.0,21.0), 14.6 m, heading -16 deg; Husky at (12.6,22.7)
+    transfer via 0 waypoint(s): (12.6,22.7) -> (20.0,25.0)
+    TRANSFER FAILED: stuck near (12.6,22.7) -- lifting Husky to route start
+
+=== 2/5 R11 attempt 2: (20.0,25.0) -> (34.0,21.0), 14.6 m, heading -16 deg; Husky at (20.0,25.0)
+    transfer via -1 waypoint(s): (20.0,25.0)
+    arrived (20.01,25.00) heading -15.9 deg
+    travel 14.85 m, frames 13, in-frame 100%, tilt p95 5.88, ground/reported speed 1.014/1.05, IMU 33.9 real updates/s -> PASS 
+
+=== 3/5 R01:rev attempt 1: (16.0,19.0) -> (0.0,3.0), 22.6 m, heading -135 deg; Husky at (34.3,20.9)
+    transfer via 2 waypoint(s): (34.3,20.9) -> (30.5,22.1) -> (18.5,21.1) -> (16.0,19.0)
+    TRANSFER FAILED: could not line up: -13.5 deg off route heading -- lifting Husky to route start
+
+=== 3/5 R01:rev attempt 2: (16.0,19.0) -> (0.0,3.0), 22.6 m, heading -135 deg; Husky at (16.0,19.0)
+    transfer via -1 waypoint(s): (16.0,19.0)
+    arrived (15.99,18.99) heading -135.0 deg
+    travel 22.93 m, frames 22, in-frame 100%, tilt p95 6.57, ground/reported speed 0.952/0.97, IMU 40.4 real updates/s -> PASS 
+
+=== 4/5 R14 attempt 1: (-2.0,13.0) -> (4.0,25.0), 13.4 m, heading 63 deg; Husky at (-0.3,2.8)
+    transfer via 0 waypoint(s): (-0.3,2.8) -> (-2.0,13.0)
+    TRANSFER FAILED: stuck near (-0.3,2.8) -- lifting Husky to route start
+
+=== 4/5 R14 attempt 2: (-2.0,13.0) -> (4.0,25.0), 13.4 m, heading 63 deg; Husky at (-2.0,13.0)
+    transfer via -1 waypoint(s): (-2.0,13.0)
+    arrived (-2.00,13.01) heading 63.4 deg
+    travel 13.6 m, frames 14, in-frame 100%, tilt p95 6.39, ground/reported speed 0.833/0.86, IMU 35.2 real updates/s -> PASS 
+
+=== 5/5 R08:rev attempt 1: (-4.0,22.0) -> (4.0,10.0), 14.4 m, heading -56 deg; Husky at (4.1,25.2)
+    transfer via 0 waypoint(s): (4.1,25.2) -> (-4.0,22.0)
+    arrived (-4.06,22.47) heading -59.9 deg
+    travel 14.61 m, frames 15, in-frame 100%, tilt p95 7.01, ground/reported speed 0.834/0.89, IMU 36.9 real updates/s -> PASS 
+
+=== session done: 5 passing runs; record /home/holetown/resource_aware_exploration/experiments/20260924_cesium10g_session/session.json

@@ -1,0 +1,19 @@
+
+=== 1/6 SE1 attempt 1: (-44.5,79.9) -> (-14.6,76.9), 30.0 m, heading -6 deg; Husky at (1.0,-0.2)
+    placed (-44.54,79.86,3.59) heading -5.6 deg; ground under drone 9.6 m; resting
+    CAPTURE FAILED (exit 1)
+
+=== 1/6 SE1 attempt 2: (-44.5,79.9) -> (-14.6,76.9), 30.0 m, heading -6 deg; Husky at (-44.5,79.9)
+    PLACEMENT FAILED: no stable ground under the drone at the destination
+
+=== 2/6 SE2 attempt 1: (9.5,71.8) -> (-15.1,68.2), 24.9 m, heading -172 deg; Husky at (-44.5,79.9)
+    placed (9.54,71.78,3.59) heading -171.6 deg; ground under drone 9.7 m; resting
+    travel 25.04 m, frames 23, in-frame 100%, tilt p95 6.46, ground/reported speed 0.931/0.935, IMU 43.4 real updates/s -> PASS 
+
+=== 3/6 SW2 attempt 1: (-4.8,0.7) -> (-27.9,-29.5), 38.0 m, heading -127 deg; Husky at (-15.2,67.9)
+    placed (-4.85,0.72,190.80) heading -127.3 deg; ground under drone 9.4 m; NOT resting -- NOT at the area ground height
+    PLACEMENT FAILED: Husky not resting at the area ground height after placement
+
+=== 4/6 SW5 attempt 1: (-33.0,-44.9) -> (-60.4,-54.2), 28.9 m, heading -161 deg; Husky at (-4.8,0.7)
+
+SESSION STOPPED at SW2: its run-up start lay in the yard (ground 1.6 m above the SW survey value); area ground height put the Husky under the surface; it fell to z>3000 m; simulation reset. Placement now uses ground measured under the drone at each destination. SE1: a1 capture failed before driving (logger start), a2 placement refused (no stable ground). Resumed as 20260924_round2d: SW2 SW5 SW1 SW4 SE1.

@@ -1,0 +1,10 @@
+
+=== 1/10 R01 attempt 1: (0.0,3.0) -> (16.0,19.0), 22.6 m, heading 45 deg; Husky at (-0.0,-0.0)
+    transfer via 0 waypoint(s): (-0.0,-0.0) -> (0.0,3.0)
+    TRANSFER FAILED: timeout on leg to (0.0,3.0) -- lifting Husky to route start
+
+=== 1/10 R01 attempt 2: (0.0,3.0) -> (16.0,19.0), 22.6 m, heading 45 deg; Husky at (-0.0,3.0)
+    transfer via -1 waypoint(s): (0.0,3.0)
+    arrived (-0.00,3.00) heading 45.0 deg
+
+SESSION ABORTED by a harness crash: run 1 (R01 a2) captured 46 frames but imu_rows=0 -- the IMU logger aborted its pose self-check because the Husky was already moving (fixed: driver now waits for the logger). Capture kept at experiments/20260924_001015_20260924_cesium10_01_R01_a2_capture, NOT usable. Continued as session 20260924_cesium10b.

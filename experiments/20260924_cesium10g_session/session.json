@@ -1,0 +1,234 @@
+{
+  "session": "20260924_cesium10g",
+  "started": "2026-09-24T00:35:49",
+  "git_commit": "ab582cc",
+  "map": "/Game/CityMapCalibrated, Cesium3DTileset_0 only",
+  "launch": "standalone -game via scripts/start_cesium_sim.py (slomo landing)",
+  "clock": "ScalableClock 1.0",
+  "gates": {
+    "in_frame_min": 0.9,
+    "tilt_p95_max": 10.0,
+    "speed_ratio_tol": 0.1,
+    "imu_updates_per_s_min": 33.0,
+    "label_band_hz": [
+      1.0,
+      15.0
+    ]
+  },
+  "berm_no_go": [
+    [
+      7.5,
+      -3.5
+    ],
+    [
+      29.5,
+      18.5
+    ],
+    3.5
+  ],
+  "image_hz": 1.0,
+  "runs": [
+    {
+      "route": "R17",
+      "attempt": 1,
+      "start": [
+        -3.5,
+        6.5
+      ],
+      "end": [
+        12.5,
+        22.5
+      ],
+      "length_m": 22.63,
+      "heading_deg": 45.0,
+      "result": "transfer failed: stuck near (-14.9,-7.1)"
+    },
+    {
+      "route": "R17",
+      "attempt": 2,
+      "start": [
+        -3.5,
+        6.5
+      ],
+      "end": [
+        12.5,
+        22.5
+      ],
+      "length_m": 22.63,
+      "heading_deg": 45.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_003613_20260924_cesium10g_01_R17_a2_capture",
+      "stuck": null,
+      "ground_speed": 0.842,
+      "reported_speed": 0.86,
+      "tilt_p95": 5.22,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_updates_per_s": 43.9,
+      "frames": 24,
+      "imu_rows": 16083,
+      "travel_m": 22.78,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "R11",
+      "attempt": 1,
+      "start": [
+        20,
+        25
+      ],
+      "end": [
+        34,
+        21
+      ],
+      "length_m": 14.56,
+      "heading_deg": -15.9,
+      "result": "transfer failed: stuck near (12.6,22.7)"
+    },
+    {
+      "route": "R11",
+      "attempt": 2,
+      "start": [
+        20,
+        25
+      ],
+      "end": [
+        34,
+        21
+      ],
+      "length_m": 14.56,
+      "heading_deg": -15.9,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_003724_20260924_cesium10g_02_R11_a2_capture",
+      "stuck": null,
+      "ground_speed": 1.014,
+      "reported_speed": 1.05,
+      "tilt_p95": 5.88,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_updates_per_s": 33.9,
+      "frames": 13,
+      "imu_rows": 13019,
+      "travel_m": 14.85,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "R01:rev",
+      "attempt": 1,
+      "start": [
+        16,
+        19
+      ],
+      "end": [
+        0,
+        3
+      ],
+      "length_m": 22.63,
+      "heading_deg": -135.0,
+      "result": "transfer failed: could not line up: -13.5 deg off route heading"
+    },
+    {
+      "route": "R01:rev",
+      "attempt": 2,
+      "start": [
+        16,
+        19
+      ],
+      "end": [
+        0,
+        3
+      ],
+      "length_m": 22.63,
+      "heading_deg": -135.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_004114_20260924_cesium10g_03_R01_rev_a2_capture",
+      "stuck": null,
+      "ground_speed": 0.952,
+      "reported_speed": 0.97,
+      "tilt_p95": 6.57,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_updates_per_s": 40.4,
+      "frames": 22,
+      "imu_rows": 16368,
+      "travel_m": 22.93,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "R14",
+      "attempt": 1,
+      "start": [
+        -2,
+        13
+      ],
+      "end": [
+        4,
+        25
+      ],
+      "length_m": 13.42,
+      "heading_deg": 63.4,
+      "result": "transfer failed: stuck near (-0.3,2.8)"
+    },
+    {
+      "route": "R14",
+      "attempt": 2,
+      "start": [
+        -2,
+        13
+      ],
+      "end": [
+        4,
+        25
+      ],
+      "length_m": 13.42,
+      "heading_deg": 63.4,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_004225_20260924_cesium10g_04_R14_a2_capture",
+      "stuck": null,
+      "ground_speed": 0.833,
+      "reported_speed": 0.86,
+      "tilt_p95": 6.39,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_updates_per_s": 35.2,
+      "frames": 14,
+      "imu_rows": 12551,
+      "travel_m": 13.6,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "R08:rev",
+      "attempt": 1,
+      "start": [
+        -4,
+        22
+      ],
+      "end": [
+        4,
+        10
+      ],
+      "length_m": 14.42,
+      "heading_deg": -56.3,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_004349_20260924_cesium10g_05_R08_rev_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.834,
+      "reported_speed": 0.89,
+      "tilt_p95": 7.01,
+      "in_frame": 1.0,
+      "imu_hz": 333.6,
+      "imu_updates_per_s": 36.9,
+      "frames": 15,
+      "imu_rows": 12906,
+      "travel_m": 14.61,
+      "gate_failures": [],
+      "result": "pass"
+    }
+  ],
+  "finished": "2026-09-24T00:44:29",
+  "passed_runs": 5
+}

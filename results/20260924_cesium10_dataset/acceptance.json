@@ -1,0 +1,26 @@
+{
+  "samples": 57,
+  "per_run": {
+    "R05": 4,
+    "R07": 7,
+    "R03": 8,
+    "R04": 6,
+    "R09": 3,
+    "R17": 8,
+    "R11": 4,
+    "R01": 8,
+    "R14": 5,
+    "R08": 4
+  },
+  "mz_mean": 0.004357746794415511,
+  "mz_std": 0.00709451546714447,
+  "mz_min": 7.228241132190209e-05,
+  "mz_max": 0.04658768230365853,
+  "spearman_mz_vs_speed": -0.1759787399533316,
+  "checks": {
+    "at_least_10_per_run": false,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+  },
+  "accepted": false
+}

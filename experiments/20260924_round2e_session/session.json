@@ -1,0 +1,174 @@
+{
+  "session": "20260924_round2e",
+  "started": "2026-09-24T02:14:09",
+  "git_commit": "ab582cc",
+  "map": "/Game/CityMapCalibrated, Cesium3DTileset_0 only",
+  "launch": "standalone -game via scripts/start_cesium_sim.py (slomo landing)",
+  "clock": "ScalableClock 1.0",
+  "gates": {
+    "in_frame_min": 0.9,
+    "tilt_p95_max": 10.0,
+    "speed_ratio_tol": 0.1,
+    "imu_updates_per_s_min": 33.0,
+    "label_band_hz": [
+      1.0,
+      15.0
+    ]
+  },
+  "berm_no_go": [
+    [
+      7.5,
+      -3.5
+    ],
+    [
+      29.5,
+      18.5
+    ],
+    3.5
+  ],
+  "image_hz": 1.0,
+  "placement": "teleport",
+  "run_up_m": 0.0,
+  "throttle_ki": 0.3,
+  "runs": [
+    {
+      "route": "SW2",
+      "attempt": 1,
+      "start": [
+        -4.85,
+        0.72
+      ],
+      "end": [
+        -27.89,
+        -29.48
+      ],
+      "length_m": 37.99,
+      "heading_deg": -127.3,
+      "placement": "teleport",
+      "run_up_m": 0.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_021502_20260924_round2e_01_SW2_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.925,
+      "reported_speed": 0.88,
+      "tilt_p95": 2.81,
+      "in_frame": 1.0,
+      "imu_hz": 333.7,
+      "imu_updates_per_s": 48.5,
+      "frames": 38,
+      "imu_rows": 22367,
+      "travel_m": 38.16,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "SW5",
+      "attempt": 1,
+      "start": [
+        -33.0,
+        -44.9
+      ],
+      "end": [
+        -60.35,
+        -54.22
+      ],
+      "length_m": 28.89,
+      "heading_deg": -161.2,
+      "placement": "teleport",
+      "run_up_m": 0.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_021647_20260924_round2e_02_SW5_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.898,
+      "reported_speed": 0.89,
+      "tilt_p95": 5.93,
+      "in_frame": 1.0,
+      "imu_hz": 333.7,
+      "imu_updates_per_s": 47.4,
+      "frames": 28,
+      "imu_rows": 19078,
+      "travel_m": 29.14,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "SW1",
+      "attempt": 1,
+      "start": [
+        -47.52,
+        10.06
+      ],
+      "end": [
+        -60.04,
+        -16.45
+      ],
+      "length_m": 29.32,
+      "heading_deg": -115.3,
+      "placement": "teleport",
+      "run_up_m": 0.0,
+      "result": "placement failed: no stable ground under the drone at the destination"
+    },
+    {
+      "route": "SW4",
+      "attempt": 1,
+      "start": [
+        -52.41,
+        -17.12
+      ],
+      "end": [
+        -71.71,
+        -38.1
+      ],
+      "length_m": 28.51,
+      "heading_deg": -132.6,
+      "placement": "teleport",
+      "run_up_m": 0.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_021957_20260924_round2e_04_SW4_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.907,
+      "reported_speed": 0.94,
+      "tilt_p95": 4.55,
+      "in_frame": 1.0,
+      "imu_hz": 333.7,
+      "imu_updates_per_s": 44.7,
+      "frames": 27,
+      "imu_rows": 18826,
+      "travel_m": 28.68,
+      "gate_failures": [],
+      "result": "pass"
+    },
+    {
+      "route": "SE1",
+      "attempt": 1,
+      "start": [
+        -44.54,
+        79.86
+      ],
+      "end": [
+        -14.64,
+        76.94
+      ],
+      "length_m": 30.04,
+      "heading_deg": -5.6,
+      "placement": "teleport",
+      "run_up_m": 0.0,
+      "exit": 0,
+      "capture": "/home/holetown/resource_aware_exploration/experiments/20260924_022158_20260924_round2e_05_SE1_a1_capture",
+      "stuck": null,
+      "ground_speed": 0.856,
+      "reported_speed": 0.86,
+      "tilt_p95": 5.86,
+      "in_frame": 1.0,
+      "imu_hz": 333.7,
+      "imu_updates_per_s": 52.7,
+      "frames": 30,
+      "imu_rows": 19114,
+      "travel_m": 30.22,
+      "gate_failures": [],
+      "result": "pass"
+    }
+  ],
+  "finished": "2026-09-24T02:22:53",
+  "passed_runs": 4
+}

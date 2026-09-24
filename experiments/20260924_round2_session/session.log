@@ -1,0 +1,26 @@
+
+=== 1/12 YD2 attempt 1: (7.3,14.8) -> (-20.9,-18.3), 43.4 m, heading -130 deg; Husky at (2.5,2.7)
+    placed (7.29,14.75) heading -130.5 deg; drone 0.25 m from station
+    travel 43.65 m, frames 44, in-frame 96%, tilt p95 6.7, ground/reported speed 0.921/0.88, IMU 50.4 real updates/s -> PASS 
+
+=== 2/12 YD3 attempt 1: (1.3,-22.5) -> (27.3,6.3), 38.8 m, heading 48 deg; Husky at (-21.2,-18.4)
+    placed (1.32,-22.50) heading 48.5 deg; drone 0.47 m from station
+    travel 39.01 m, frames 44, in-frame 100%, tilt p95 7.32, ground/reported speed 0.797/0.87, IMU 57.1 real updates/s -> PASS 
+
+=== 3/12 YD4 attempt 1: (31.9,27.3) -> (-0.8,22.0), 33.1 m, heading -171 deg; Husky at (32.2,1.3)
+    placed (31.89,27.25) heading -170.5 deg; drone 0.79 m from station
+    travel 33.27 m, frames 32, in-frame 97%, tilt p95 5.75, ground/reported speed 0.93/0.91, IMU 48.3 real updates/s -> PASS 
+
+=== 4/12 NO2 attempt 1: (30.2,14.4) -> (61.1,-7.8), 38.0 m, heading -36 deg; Husky at (-0.9,21.8)
+    placed (30.19,14.35) heading -35.6 deg; drone 0.58 m from station
+    travel 38.15 m, frames 38, in-frame 95%, tilt p95 7.22, ground/reported speed 0.922/0.91, IMU 51.1 real updates/s -> PASS 
+
+=== 5/12 NO1 attempt 1: (93.8,-15.9) -> (69.3,2.0), 30.3 m, heading 144 deg; Husky at (60.9,-8.3)
+    placed (-48.69,331.28) heading 0.0 deg; drone 22.71 m from station
+    CAPTURE FAILED (exit 1)
+
+=== 5/12 NO1 attempt 2: (93.8,-15.9) -> (69.3,2.0), 30.3 m, heading 144 deg; Husky at (-48.7,331.3)
+
+SESSION STOPPED by operator after 4/12 passes (YD2, YD3, YD4, NO2). NO1 placement at (93.8,-15.9) -- the far north edge of the survey -- left the Husky falling through the world: pose (-48.69,331.28,36.90), kinematics (0,0,0) at 4.5 m/s (E3 signature), RPC timeouts. NO1 attempt-1 capture failed (exit 1).
+
+Resumed as 20260924_round2b after simulator restart (Signal 11). Placement now: drone over destination until stable ground, Husky placed under slomo 0.05, landing verified.

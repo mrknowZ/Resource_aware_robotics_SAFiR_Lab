@@ -1,0 +1,25 @@
+{
+  "samples": 120,
+  "per_run": {
+    "YD2": 18,
+    "YD3": 12,
+    "YD4": 10,
+    "NO2": 18,
+    "NO4": 15,
+    "SE2": 9,
+    "SE1": 19,
+    "SW2": 10,
+    "SW5": 9
+  },
+  "mz_mean": 0.052356458238363414,
+  "mz_std": 0.1295760611244347,
+  "mz_min": 5.217251276053091e-05,
+  "mz_max": 0.7772543416588545,
+  "spearman_mz_vs_speed": 0.01329953468990902,
+  "checks": {
+    "at_least_10_per_run": false,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+  },
+  "accepted": false
+}

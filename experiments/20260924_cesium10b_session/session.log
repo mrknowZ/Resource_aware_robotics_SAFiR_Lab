@@ -1,0 +1,15 @@
+
+=== 1/10 R11 attempt 1: (20.0,25.0) -> (34.0,21.0), 14.6 m, heading -16 deg; Husky at (16.8,24.0)
+    transfer via 0 waypoint(s): (16.8,24.0) -> (20.0,25.0)
+    TRANSFER FAILED: stuck near (16.8,24.0) -- lifting Husky to route start
+
+=== 1/10 R11 attempt 2: (20.0,25.0) -> (34.0,21.0), 14.6 m, heading -16 deg; Husky at (20.0,25.0)
+    transfer via -1 waypoint(s): (20.0,25.0)
+    arrived (20.01,25.00) heading -15.9 deg
+    CAPTURE FAILED (exit 1)
+
+=== 2/10 R05 attempt 1: (19.0,17.0) -> (33.0,3.0), 19.8 m, heading -45 deg; Husky at (20.0,25.0)
+    transfer via 0 waypoint(s): (20.0,25.0) -> (19.0,17.0)
+    TRANSFER FAILED: stuck near (20.0,25.0) -- lifting Husky to route start
+
+SESSION STOPPED by operator: R11 a2 capture exited before driving -- the IMU logger ready line was block-buffered through the pipe and never arrived (fixed: logger run with -u). Transfers also raised false "stuck" on zero-throttle pivots (fixed: yaw progress counts). Continued as 20260924_cesium10c.
