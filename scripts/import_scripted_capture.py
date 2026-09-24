@@ -159,8 +159,48 @@ def link_through(src: Path, dst: Path) -> None:
     dst.symlink_to(src.resolve())
 
 
+def derive_imu_from_updates(raw: np.ndarray, rate_hz: float, max_gap_s: float = 0.05):
+    """Rebuild the Husky IMU from its genuine updates onto a uniform grid.
+
+    Why: the CPHusky's kinematics update once per RENDERED FRAME, so a 333 Hz
+    IMU stream is mostly repeats (2026-09-24: 11.6% of samples carried a new
+    value, ~42 real updates/s, update interval median 12.9 ms, p95 23.9 ms).
+    With a real-time clock the sample times are also irregular, which
+    window_labels rejects. Keep only rows whose value changed (the real
+    samples), then linearly interpolate each channel onto a uniform grid at
+    ``rate_hz``. Never interpolate across a gap longer than ``max_gap_s``:
+    each gap-free stretch is resampled separately, so a window spanning a gap
+    still fails the jitter check downstream. The source file is not modified.
+    """
+    t = raw[:, 0]
+    changed = np.r_[True, np.any(np.diff(raw[:, 1:], axis=0) != 0, axis=1)]
+    upd = raw[changed]
+    if len(upd) < 4:
+        raise SystemExit(f'only {len(upd)} genuine IMU updates -- nothing to resample')
+    gaps = np.flatnonzero(np.diff(upd[:, 0]) > max_gap_s)
+    bounds = np.r_[0, gaps + 1, len(upd)]
+    step = 1.0 / rate_hz
+    out = []
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        seg = upd[a:b]
+        if len(seg) < 2:
+            continue
+        grid = np.arange(seg[0, 0], seg[-1, 0] + 1e-9, step)
+        out.append(np.column_stack([grid] + [np.interp(grid, seg[:, 0], seg[:, c])
+                                             for c in range(1, raw.shape[1])]))
+    res = np.vstack(out)
+    info = {'raw_rows': int(len(raw)), 'genuine_updates': int(len(upd)),
+            'update_fraction': float(changed.mean()),
+            'updates_per_s': float(len(upd) / (t[-1] - t[0])),
+            'update_interval_median_ms': float(np.median(np.diff(upd[:, 0])) * 1e3),
+            'update_interval_p95_ms': float(np.percentile(np.diff(upd[:, 0]), 95) * 1e3),
+            'resample_hz': rate_hz, 'max_gap_s': max_gap_s, 'gaps_not_bridged': int(len(gaps)),
+            'resampled_rows': int(len(res))}
+    return res, info
+
+
 def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, drone: str,
-          image_subdir: str, settings_path: Path) -> dict:
+          image_subdir: str, settings_path: Path, imu_resample_hz: float = None) -> dict:
     if staging_dir.exists():
         raise SystemExit(f'staging dir already exists (refusing to overwrite): {staging_dir}')
     spawn = read_spawn_offsets((husky, drone), settings_path)
@@ -175,7 +215,14 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
                            ground_z_global, spawn[husky])
     n_d = rebase_pose_file(capture_dir / drone / POSE_FILE, staging_dir / drone / POSE_FILE,
                            ground_z_global, spawn[drone])
-    link_through(capture_dir / husky / 'imu.txt', staging_dir / husky / 'imu.txt')
+    imu_info = None
+    if imu_resample_hz:
+        derived, imu_info = derive_imu_from_updates(read_imu_txt(capture_dir / husky / 'imu.txt'),
+                                                    imu_resample_hz)
+        np.savetxt(staging_dir / husky / 'imu.txt', derived, fmt='%.9f')
+        (staging_dir / husky / 'imu_derivation.json').write_text(json.dumps(imu_info, indent=2))
+    else:
+        link_through(capture_dir / husky / 'imu.txt', staging_dir / husky / 'imu.txt')
     link_through(capture_dir / drone / image_subdir, staging_dir / drone / image_subdir)
     (staging_dir / 'ground_plane_rebase.txt').write_text(
         'This directory is a STAGED VIEW of a HERCULES capture, not a capture.\n\n'
@@ -187,19 +234,24 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
         '    py_staged = py_source + spawn_y\n'
         '    pz_staged = pz_source + spawn_z - ground_ned_z_global\n'
         'and nothing else: t and the quaternion are byte-identical values,\n'
-        'and imu.txt plus the RGB frame directory are symlinks to the source capture.\n'
+        + ('imu.txt is DERIVED (genuine updates resampled; see imu_derivation.json);\n'
+           'the RGB frame directory is a symlink to the source capture.\n' if imu_resample_hz else
+           'and imu.txt plus the RGB frame directory are symlinks to the source capture.\n') +
         'The purpose is solely to put the drivable ground at the world z=0 plane that\n'
         'ml.aerial_features.hercules_import assumption 1 requires. No calibration,\n'
         'label or validation logic lives here.\n')
     return {'staging_dir': str(staging_dir.resolve()), 'ground_ned_z': ground_z,
             'ground_ned_z_global': ground_z_global,
             'spawn_offsets_ned': {k: list(v) for k, v in spawn.items()},
-            'husky_pose_rows': n_h, 'drone_pose_rows': n_d}
+            'husky_pose_rows': n_h, 'drone_pose_rows': n_d, 'imu_derivation': imu_info}
 
 
-def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int, max_pose_gap_s=0.3) -> dict:
+def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int, max_pose_gap_s=0.3,
+              imu_resample_hz: float = None) -> dict:
     """Report whether this capture's IMU can support the requested label band at all."""
     imu = read_imu_txt(capture_dir / husky / 'imu.txt')
+    if imu_resample_hz:
+        imu, _ = derive_imu_from_updates(imu, imu_resample_hz)
     t = imu[:, 0]
     dt = np.diff(t)
     median = float(np.median(dt))
@@ -269,6 +321,13 @@ def main() -> None:
                         'default is unverified, which blocks dataset generation')
     p.add_argument('--gravity-sign', type=float, choices=[1.0, -1.0], default=-1.0)
     p.add_argument('--max-pose-gap-s', type=float, default=0.2)
+    p.add_argument('--drone-max-pose-gap-s', type=float, default=None,
+                   help='separate bracket limit for DRONE poses only (default: --max-pose-gap-s). '
+                        'drive_straight_capture logs the drone pose in the same tick as each image '
+                        '(2 Hz), so drone poses are ~0.5 s apart but pinned at image time.')
+    p.add_argument('--drone-height-band', type=float, nargs=2, default=None,
+                   help='skip frames whose drone height above the ground plane is outside '
+                        'this band (m); requires --drone-max-pose-gap-s (skip list enabled)')
     p.add_argument('--run-id', required=True)
     p.add_argument('--site-id', required=True)
     p.add_argument('--split', required=True, choices=['train', 'val', 'test'])
@@ -294,6 +353,10 @@ def main() -> None:
     p.add_argument('--max-speed-m-s', type=float, default=1.5)
     p.add_argument('--max-yaw-rate-rad-s', type=float, default=0.2)
     p.add_argument('--label-band-hz', type=float, nargs=2, default=(1.0, 20.0))
+    p.add_argument('--imu-updates-resample-hz', type=float, default=None,
+                   help='rebuild the IMU from its genuine (changed-value) updates on a uniform grid '
+                        'at this rate before staging; needed with a real-time clock, where the '
+                        'CPHusky IMU updates once per rendered frame. Raw imu.txt is untouched.')
     p.add_argument('--preflight-only', action='store_true',
                    help='print the IMU/gyro preflight report and exit; write nothing')
     p.add_argument('--import-despite-blockers', action='store_true',
@@ -303,7 +366,8 @@ def main() -> None:
     a = p.parse_args()
 
     capture_dir = a.capture_dir.resolve()
-    report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32, a.max_pose_gap_s)
+    report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32, a.max_pose_gap_s,
+                       a.imu_updates_resample_hz)
     print(json.dumps({k: v for k, v in report.items() if not k.startswith('_')}, indent=2))
     for w in report['warnings']:
         print(f'WARNING: {w}')
@@ -325,7 +389,7 @@ def main() -> None:
         raise SystemExit('Clock reference is empty')
     ground_z, ground_src = read_ground_plane_z(capture_dir, a.ground_plane_z_ned)
     staged = stage(capture_dir, a.staging_dir, ground_z, a.husky_name, a.drone_name,
-                   a.drone_image_subdir, settings)
+                   a.drone_image_subdir, settings, a.imu_updates_resample_hz)
     print(f'\nstaged (ground plane from {ground_src}): {json.dumps(staged, indent=2)}')
 
     result = convert(a.staging_dir, a.output_dir, Path(a.staging_dir) / 'capture_settings.json',
@@ -333,7 +397,9 @@ def main() -> None:
                      drone_camera_key=a.drone_camera_key,
                      drone_image_dir=Path(a.staging_dir) / a.drone_name / a.drone_image_subdir,
                      gravity_sign=a.gravity_sign, max_pose_gap_s=a.max_pose_gap_s,
-                     clock_mapping_verified=bool(clock_text))
+                     clock_mapping_verified=bool(clock_text),
+                     drone_max_pose_gap_s=a.drone_max_pose_gap_s,
+                     drone_height_band=tuple(a.drone_height_band) if a.drone_height_band else None)
     config_path = write_pipeline_config(
         a.output_dir, a.run_id, a.site_id, a.split, a.platform, a.terrain, domain=a.domain,
         patch_size_m=a.patch_size_m, spacing_m=a.spacing_m, image_pixels=a.image_pixels,

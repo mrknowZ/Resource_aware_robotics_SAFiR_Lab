@@ -292,15 +292,32 @@ def find_drone_image_dir(drone_dir, override=None):
         f'the generated generate_dataset.py YAML about camera-name mismatches).')
 
 
-def build_images_manifest(drone_image_dir, drone_poses_enu, drone_heights, intr, max_pose_gap_s):
+def build_images_manifest(drone_image_dir, drone_poses_enu, drone_heights, intr, max_pose_gap_s,
+                          skipped=None, height_band=None):
+    """``skipped``: if a list, frames with no bracketing drone pose are recorded
+    there and left out instead of aborting the whole import (default: raise)."""
     images = []
     for path in sorted(Path(drone_image_dir).glob('*.png')):
         try:
             t_img = float(path.stem)
         except ValueError:
             raise ValueError(f'{path}: filename is not a sim-time float (expected "<t:.6f>.png")')
-        x0, y0, yaw = interpolate_pose(drone_poses_enu, t_img, max_pose_gap_s)
-        height = interp_1d(drone_heights[:, 0], drone_heights[:, 1], t_img, max_pose_gap_s)
+        try:
+            x0, y0, yaw = interpolate_pose(drone_poses_enu, t_img, max_pose_gap_s)
+            height = interp_1d(drone_heights[:, 0], drone_heights[:, 1], t_img, max_pose_gap_s)
+        except ValueError as exc:
+            if skipped is None:
+                raise
+            skipped.append({'path': str(path.resolve()), 't': t_img, 'reason': str(exc)})
+            continue
+        # Per-frame altitude check: in two 2026-09-24 runs the drone started the
+        # capture on the ground and climbed for ~5 s; frames taken then are not
+        # 10 m nadir views and must not become patches.
+        if height_band is not None and skipped is not None and not (
+                height_band[0] <= height <= height_band[1]):
+            skipped.append({'path': str(path.resolve()), 't': t_img,
+                            'reason': f'drone height {height:.2f} m outside {list(height_band)}'})
+            continue
         with Image.open(path) as im:
             size = list(im.size)
         if size != [intr['width'], intr['height']]:
@@ -374,7 +391,11 @@ def write_csv(path, header, rows):
 def convert(hercules_dir, output_dir, pilot_config_path, husky_name='Husky1', drone_name='Drone1',
             drone_camera_key='3', drone_image_dir=None, gravity_sign=-1.0, max_pose_gap_s=0.2,
             calibration_verified=True, rectified_images=True, clock_mapping_verified=True,
-            imu_alignment_verified=True):
+            imu_alignment_verified=True, drone_max_pose_gap_s=None, drone_height_band=None):
+    # drone_max_pose_gap_s: scripted captures log the drone pose in the same tick
+    # as each image (2 Hz), a few ms after it, so drone poses are ~0.5 s apart
+    # while the pose AT image time is pinned by the adjacent sample. None keeps
+    # the single shared limit.
     hercules_dir, output_dir = Path(hercules_dir), Path(output_dir)
     husky_dir, drone_dir = hercules_dir / husky_name, hercules_dir / drone_name
     output_dir.mkdir(parents=True, exist_ok=False)
@@ -402,7 +423,14 @@ def convert(hercules_dir, output_dir, pilot_config_path, husky_name='Husky1', dr
 
     intr = load_nadir_camera_intrinsics(pilot_config_path, drone_name, drone_camera_key)
     image_dir = find_drone_image_dir(drone_dir, override=drone_image_dir)
-    images = build_images_manifest(image_dir, drone_poses_enu, drone_heights, intr, max_pose_gap_s)
+    skipped = [] if drone_max_pose_gap_s else None
+    images = build_images_manifest(image_dir, drone_poses_enu, drone_heights, intr,
+                                   drone_max_pose_gap_s or max_pose_gap_s, skipped=skipped,
+                                   height_band=drone_height_band)
+    if skipped is not None:
+        (output_dir / 'images_skipped.json').write_text(json.dumps(
+            {'drone_max_pose_gap_s': drone_max_pose_gap_s, 'drone_height_band': drone_height_band,
+             'skipped': skipped}, indent=2) + '\n')
 
     write_provenance_files(output_dir, intr)
 
