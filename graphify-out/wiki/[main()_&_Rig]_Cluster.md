@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L395) (14 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L396) (14 connections)
 - [Rig](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L124) (12 connections)
 - [log()](file:///home/holetown/resource_aware_exploration/scripts/test_husky_physics.py#L37) (10 connections)
 - [.husky()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L131) (8 connections)

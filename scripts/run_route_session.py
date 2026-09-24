@@ -369,7 +369,8 @@ def check_run(run_dir, stdout):
     # with the drone on the ground, and "in frame" (horizontal gap only) missed it
     hz = np.interp(d[:, 0], h[:, 0], h[:, 3])
     agl = hz - (d[:, 3] + DRONE_OFF[2])
-    res["drone_agl_in_band"] = round(float(np.mean((agl >= 7.0) & (agl <= 13.0))), 3)
+    h_cmd = float(m.get("hover_agl_m", 10.0))     # band = commanded height ±30 % (7-13 m at 10 m)
+    res["drone_agl_in_band"] = round(float(np.mean((agl >= 0.7 * h_cmd) & (agl <= 1.3 * h_cmd))), 3)
     res["in_frame"] = round(m["frames_with_husky_in_footprint"] / max(1, m["frames"]), 3)
     imu = np.loadtxt(run_dir / "Husky1" / "imu.txt", ndmin=2); dt = np.diff(imu[:, 0]); med = np.median(dt)
     res["imu_hz"] = round(1 / med, 1)
@@ -381,7 +382,7 @@ def check_run(run_dir, stdout):
     if res["stuck"]: fails.append(f"stuck: {res['stuck']}")
     if res["in_frame"] < GATES["in_frame_min"]: fails.append(f"in-frame {res['in_frame']:.0%}")
     if res["tilt_p95"] > GATES["tilt_p95_max"]: fails.append(f"tilt p95 {res['tilt_p95']}")
-    if res["drone_agl_in_band"] < 0.9: fails.append(f"drone at 7-13 m AGL in only {res['drone_agl_in_band']:.0%} of frames")
+    if res["drone_agl_in_band"] < 0.9: fails.append(f"drone within ±30% of {h_cmd:g} m AGL in only {res['drone_agl_in_band']:.0%} of frames")
     if "ground_speed" not in res:
         fails.append("no ground speed")
     elif abs(res["ground_speed"] / res["reported_speed"] - 1) > GATES["speed_ratio_tol"]:

@@ -1,6 +1,6 @@
 # [ValueError & FirstMotionWatchdog] Cluster
 
-> 94 nodes · cohesion 0.05
+> 91 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_temporarily_unavailable_service_is_discovering_not_error()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L162) (7 connections)
 - [._check_velocity()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1170) (6 connections)
 - [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L102) (6 connections)
-- *... and 69 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Class Diagram
 
@@ -89,14 +89,12 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py)
-- [/home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py)
 
 ## Audit Trail
 
-- EXTRACTED: 393 (73%)
-- INFERRED: 143 (27%)
+- EXTRACTED: 388 (73%)
+- INFERRED: 140 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

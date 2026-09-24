@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (26 connections)
+- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (27 connections)
 - [SpawnGuard](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L698) (22 connections)
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
 - [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (20 connections)
@@ -104,7 +104,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 428 (88%)
-- INFERRED: 56 (12%)
+- INFERRED: 57 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

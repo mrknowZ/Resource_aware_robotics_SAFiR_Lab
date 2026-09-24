@@ -60,51 +60,51 @@ sequenceDiagram
     participant P51 as collect_report()
     participant P52 as write_report()
     participant P53 as main()
-    participant P54 as build_backbone_metadata()
-    participant P55 as ._consume_response()
-    participant P56 as finish()
-    participant P57 as source_hashes()
-    participant P58 as main()
-    participant P59 as .lidar_ground_estimate()
-    participant P60 as test_argv_preserves_spaces_without_shell_eval()
-    participant P61 as test_blocked_preflight_cannot_start_recorder()
-    participant P62 as test_scripted_import_does_not_certify_unknown_clock()
-    participant P63 as test_e2e_cli_zero_variance_rejected()
-    participant P64 as .test_zero_variance_input_exit_code_2()
-    participant P65 as .test_non_finite_input_exit_code_1()
-    participant P66 as .test_start_inside_obstacle_exit_code_3()
-    participant P67 as .test_unreachable_goal_exit_code_3()
-    participant P68 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P69 as test_export_evaluation_artifacts_generates_all_files()
-    participant P70 as test_visualize_invalid_costmap_raises()
-    participant P71 as finish()
-    participant P72 as main()
+    participant P54 as main()
+    participant P55 as build_backbone_metadata()
+    participant P56 as ._consume_response()
+    participant P57 as finish()
+    participant P58 as source_hashes()
+    participant P59 as main()
+    participant P60 as .lidar_ground_estimate()
+    participant P61 as test_argv_preserves_spaces_without_shell_eval()
+    participant P62 as test_blocked_preflight_cannot_start_recorder()
+    participant P63 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P64 as test_e2e_cli_zero_variance_rejected()
+    participant P65 as .test_zero_variance_input_exit_code_2()
+    participant P66 as .test_non_finite_input_exit_code_1()
+    participant P67 as .test_start_inside_obstacle_exit_code_3()
+    participant P68 as .test_unreachable_goal_exit_code_3()
+    participant P69 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P70 as test_export_evaluation_artifacts_generates_all_files()
+    participant P71 as test_visualize_invalid_costmap_raises()
+    participant P72 as finish()
     participant P73 as main()
     participant P74 as main()
     participant P75 as main()
-    participant P76 as state_worker()
-    participant P77 as main()
+    participant P76 as main()
+    participant P77 as state_worker()
     participant P78 as main()
-    participant P79 as check_run()
-    participant P80 as recorder_command()
-    participant P81 as source_provenance()
-    participant P82 as test_e2e_cli_live_evaluation_execution()
-    participant P83 as test_e2e_cli_quarantine_path_rejected()
-    participant P84 as test_visualize_start_equals_goal()
-    participant P85 as main()
-    participant P86 as run()
-    participant P87 as main()
+    participant P79 as main()
+    participant P80 as check_run()
+    participant P81 as recorder_command()
+    participant P82 as source_provenance()
+    participant P83 as test_e2e_cli_live_evaluation_execution()
+    participant P84 as test_e2e_cli_quarantine_path_rejected()
+    participant P85 as test_visualize_start_equals_goal()
+    participant P86 as main()
+    participant P87 as run()
     participant P88 as main()
-    participant P89 as get_pose_and_state()
-    participant P90 as .do_GET()
-    participant P91 as test_recorder_gracefully_stops_only_its_child()
-    participant P92 as tick()
-    participant P93 as run_all_adversarial_tests()
-    participant P94 as main()
-    participant P95 as find_drone_image_dir()
-    participant P96 as .takeoff_callback()
-    participant P97 as generate_launch_description()
-    participant P98 as main()
+    participant P89 as main()
+    participant P90 as get_pose_and_state()
+    participant P91 as .do_GET()
+    participant P92 as test_recorder_gracefully_stops_only_its_child()
+    participant P93 as tick()
+    participant P94 as run_all_adversarial_tests()
+    participant P95 as main()
+    participant P96 as find_drone_image_dir()
+    participant P97 as .takeoff_callback()
+    participant P98 as generate_launch_description()
     participant P99 as .do_GET()
     participant P100 as .takeoff_cb()
     participant P101 as .land_cb()
@@ -240,10 +240,10 @@ sequenceDiagram
     P52-->>- P1: return
     P1->>+ P53: calls
     P53-->>- P1: return
-    P1->>+ P5: calls
-    P5-->>- P1: return
     P1->>+ P54: calls
     P54-->>- P1: return
+    P1->>+ P5: calls
+    P5-->>- P1: return
     P1->>+ P55: calls
     P55-->>- P1: return
     P1->>+ P56: calls
@@ -304,6 +304,8 @@ sequenceDiagram
     P83-->>- P1: return
     P1->>+ P84: calls
     P84-->>- P1: return
+    P1->>+ P85: calls
+    P85-->>- P1: return
     P1->>+ P8: calls
     P8-->>- P1: return
     P1->>+ P9: calls
@@ -314,8 +316,6 @@ sequenceDiagram
     P12-->>- P1: return
     P1->>+ P13: calls
     P13-->>- P1: return
-    P1->>+ P85: calls
-    P85-->>- P1: return
     P1->>+ P86: calls
     P86-->>- P1: return
     P1->>+ P87: calls
@@ -378,16 +378,16 @@ sequenceDiagram
     P111-->>- P0: return
     P0->>+ P112: calls
     P112-->>- P0: return
-    P0->>+ P85: calls
-    P85-->>- P0: return
+    P0->>+ P86: calls
+    P86-->>- P0: return
     P0->>+ P113: calls
     P113-->>- P0: return
     P0->>+ P114: calls
     P114-->>- P0: return
     P0->>+ P115: calls
     P115-->>- P0: return
-    P0->>+ P95: calls
-    P95-->>- P0: return
+    P0->>+ P96: calls
+    P96-->>- P0: return
     P0->>+ P116: calls
     P116-->>- P0: return
     P0->>+ P117: calls

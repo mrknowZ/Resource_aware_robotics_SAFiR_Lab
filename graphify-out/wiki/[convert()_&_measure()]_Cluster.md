@@ -1,6 +1,6 @@
 # [convert() & measure()] Cluster
 
-> 93 nodes · cohesion 0.04
+> 91 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -24,12 +24,12 @@
 - [write_pipeline_config()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L466) (6 connections)
 - [read_pose_world_frame()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L171) (5 connections)
 - [_read_space_table()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L152) (5 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py#L38) (5 connections)
 - [test_hercules_import_feeds_pipeline_build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L64) (5 connections)
 - [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L131) (4 connections)
 - [goto_lead()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L197) (4 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py#L67) (4 connections)
-- *... and 68 more nodes in this community*
+- [convert_imu_table()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L201) (4 connections)
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
@@ -43,12 +43,12 @@
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
 - [/home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
-- [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
+- [/home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py](file:///home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
 
 ## Audit Trail
 
-- EXTRACTED: 252 (70%)
+- EXTRACTED: 246 (70%)
 - INFERRED: 106 (30%)
 - AMBIGUOUS: 0 (0%)
 

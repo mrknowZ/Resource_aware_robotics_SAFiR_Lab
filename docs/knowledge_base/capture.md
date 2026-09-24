@@ -45,3 +45,15 @@
 ### Ground-speed gate read 0.25 m/s for a 0.9 m/s drive on UE 5.4 (2026-09-24)
 - **Cause:** `check_run` treated any pose change as motion; on 5.4 a parked Husky shifts ~1e-6 m per sample, so parked rows after the drive entered the speed average.
 - **Fix:** only steps > 1 mm count as motion (`scripts/run_route_session.py`). Evidence: 0.251 → 0.91 m/s against 0.88 reported.
+
+### Drone now goes on station automatically at capture start (2026-09-24)
+- **Request:** tests should start with the drone already following; no separate drone step.
+- **Change:** `drive_straight_capture.py` flies the drone to its station (lead along the route heading, commanded AGL, camera yaw = route heading) and waits until it is within 1 m, < 0.2 m/s and < 3° tilt for 2 s before logging anything; aborts with nothing captured after `--settle-timeout` (60 s).
+- **Evidence:** Rural Australia at 20 m AGL: on station in 4.0 s (0.56 m, tilt 0.2°); Husky in 12/12 frames with a ±11.55 m footprint.
+- **Higher drone ("bigger perspective"):** `--hover-agl 20` doubles the footprint (±11.5 m) at 18 mm/px (a 5 m patch is still ~277 px). The drone-height gate in `check_run` and the importer band in `build_route_dataset.py` now follow each capture's `hover_agl_m` (±30 %; unchanged 7–13 m at 10 m).
+
+### IMU logger lost a whole run when Play was stopped (2026-09-24)
+- **What:** `imu_rows=0` although the drive completed; the logger was still running 75 s later.
+- **Why:** the logger kept everything in memory, wrote only after the full `--duration` (44 s for a 14 s drive), and its RPC client used the default 3600 s timeout — when the user stopped Play during the parked tail, a call hung and the write was never reached.
+- **Fix:** `imu_logger.py`: 5 s RPC timeout; stop after 3 s without a reply; always write what was recorded (`try/finally`); stop cleanly on SIGTERM. `drive_straight_capture.py` sends SIGTERM 2 s after the drive ends.
+- **Evidence:** offline fake-client test — normal 1421 rows; simulator dying → stops after 3 s and writes 950; SIGTERM → stops at once and writes 950. Live re-test pending. Failed run kept as `experiments/20260924_165818_ra03_test02_agl20_INVALID_no_imu_capture/`.

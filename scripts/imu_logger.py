@@ -35,6 +35,7 @@ disagree, rather than assuming they are the same frame.
 """
 import argparse
 import math
+import signal
 import sys
 import time
 from pathlib import Path
@@ -79,7 +80,10 @@ def main():
                          "1e-6 default, 2026-09-24). Corrupted kinematics are off by metres.")
     args = ap.parse_args()
 
-    client = airsim.CarClient(port=args.port)
+    # 5 s RPC timeout: the default (3600 s) made a stopped simulator hang the
+    # logger inside a call, so it never reached the write and a whole run's IMU
+    # was lost (2026-09-24, Play stopped 20 s after the drive ended).
+    client = airsim.CarClient(port=args.port, timeout_value=5)
     client.confirmConnection()
 
     # Verify the pose source before using it. getCarState() gives pose and
@@ -109,11 +113,24 @@ def main():
 
     rows = []
     poses = []
-    last_ts = None
     t0 = time.time()
-    next_pose = 0.0
-    pose_dt = 1.0 / args.pose_hz
-    while time.time() - t0 < args.duration:
+    # SIGTERM = "the drive is over": stop and write what we have. The capture
+    # script sends it after the drive instead of waiting out --duration.
+    stop = {"why": None}
+    signal.signal(signal.SIGTERM, lambda *_: stop.update(why="SIGTERM"))
+    try:
+        _record(args, client, t0_ns, rows, poses, t0, stop)
+    finally:
+        _write(args, rows, poses, t0_ns, stop["why"])
+    return 0
+
+
+def _record(args, client, t0_ns, rows, poses, t0, stop):
+    last_ts, next_pose, pose_dt, last_ok = None, 0.0, 1.0 / args.pose_hz, time.time()
+    while time.time() - t0 < args.duration and stop["why"] is None:
+        if time.time() - last_ok > 3.0:
+            stop["why"] = "simulator unreachable for 3 s"
+            break
         now = time.time() - t0
         if args.pose_out and now >= next_pose:
             next_pose += pose_dt
@@ -133,6 +150,7 @@ def main():
             s = client.getImuData(imu_name=args.imu_name, vehicle_name=args.vehicle)
         except Exception:
             continue
+        last_ok = time.time()
         ts = int(s.time_stamp)
         if ts == last_ts:
             continue
@@ -141,6 +159,10 @@ def main():
         rows.append((ts, la.x_val, la.y_val, la.z_val,
                      av.x_val, av.y_val, av.z_val))
 
+
+def _write(args, rows, poses, t0_ns, why):
+    if why:
+        print(f"imu_logger: stopped early ({why})")
     if rows:
         # Rebase by the SHARED origin, not this stream's first sample, so the IMU
         # and pose timelines have the same zero as the imagery.
@@ -154,7 +176,6 @@ def main():
                 fh.write(" ".join(f"{v:.6f}" for v in r) + "\n")
         print(f"imu_logger: wrote {len(poses)} poses to {args.pose_out}")
     print(f"imu_logger: wrote {len(rows)} samples to {args.out_path}")
-    return 0
 
 
 if __name__ == "__main__":

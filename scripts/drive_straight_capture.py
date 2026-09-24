@@ -68,6 +68,9 @@ def main():
     ap.add_argument("--control-hz", type=float, default=20.0)
     ap.add_argument("--hover-agl", type=float, default=10.0)
     ap.add_argument("--lead", type=float, default=4.0)
+    ap.add_argument("--settle-timeout", type=float, default=60.0,
+                    help="seconds allowed to put the drone on station (within 1 m, still, "
+                         "level) before the capture starts; the run aborts otherwise")
     ap.add_argument("--drone-update-s", type=float, default=0.0,
                     help="0 = per-tick velocity station-keeping (default). >0 = "
                          "glide: one smooth moveToPosition every N s. On Cesium "
@@ -129,6 +132,34 @@ def main():
             time.sleep(0.5)
     except Exception as exc:
         print(f"takeoff/moveToZ: {exc}")
+
+    # Put the drone on station before anything is logged, so every test starts
+    # with the drone already following and no separate drone step is needed
+    # (user request 2026-09-24). Refuse to capture if it cannot get there: a run
+    # that starts with the drone off station yields frames without the Husky.
+    sx0 = hp0.position.x_val + off[0] + a.lead * math.cos(hold)
+    sy0 = hp0.position.y_val + off[1] + a.lead * math.sin(hold)
+    drone.moveToPositionAsync(sx0, sy0, target_z, 2.0,
+                              drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                              yaw_mode=airsim.YawMode(False, math.degrees(hold)),
+                              vehicle_name="Drone1")
+    settled, calm, t_set = False, 0, time.time()
+    while time.time() - t_set < a.settle_timeout:
+        ds = drone.getMultirotorState("Drone1").kinematics_estimated
+        q = ds.orientation
+        tilt = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q.x_val ** 2 + q.y_val ** 2)))))
+        err = math.dist((ds.position.x_val, ds.position.y_val, ds.position.z_val), (sx0, sy0, target_z))
+        spd = math.hypot(ds.linear_velocity.x_val, ds.linear_velocity.y_val)
+        calm = calm + 1 if (err < 1.0 and spd < 0.2 and tilt < 3.0) else 0
+        if calm >= 4:
+            settled = True
+            break
+        time.sleep(0.5)
+    print(f"drone on station: {'yes' if settled else 'NO'} (error {err:.2f} m, "
+          f"speed {spd:.2f} m/s, tilt {tilt:.1f} deg, {time.time() - t_set:.1f} s)", flush=True)
+    if not settled:
+        raise SystemExit(f"drone did not settle on station within {a.settle_timeout:.0f} s -- "
+                         "nothing captured")
 
     t0_ns = int(st0.timestamp)
     print(f"simulator-clock origin t0_ns={t0_ns}")
@@ -315,10 +346,17 @@ def main():
             "No wall clocks; no stream rebased to its own first sample.\n")
         elapsed = time.time() - t_start
         imu_path = out / "Husky1" / "imu.txt"
+        # The drive is over: end the logger now (it writes on SIGTERM) rather than
+        # waiting out --duration. Parked tail data is useless, and a simulator
+        # stopped during that tail used to lose the whole run's IMU (2026-09-24).
+        time.sleep(2.0)
+        if imu_proc.poll() is None:
+            imu_proc.terminate()
         try:
-            imu_proc.wait(timeout=max(10.0, a.duration + 10.0))
+            imu_proc.wait(timeout=15.0)
         except Exception as exc:
             print(f"imu_logger wait: {exc}")
+            imu_proc.kill()
         n_imu = sum(1 for _ in imu_path.open()) if imu_path.exists() else 0
         (out / "metadata.json").write_text(json.dumps({
             "created": stamp, "drive_mode": "autonomous_straight_no_lidar",

@@ -18,7 +18,6 @@
 - [test_downstream_deceleration_is_allowed_until_first_zero()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L274) (4 connections)
 - [test_downstream_nonzero_after_qualifying_zero_is_sticky()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L294) (4 connections)
 - [test_later_upstream_nonzero_is_sticky_and_aborts()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L261) (4 connections)
-- [._refresh_endpoint_state()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1479) (3 connections)
 - [.get_publishers_info_by_topic()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L579) (3 connections)
 - [test_complete_correlated_evidence_emits_formal_normal_confirmation()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L678) (3 connections)
 - [test_nonzero_downstream_command_requests_fail_safe_abort()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L695) (3 connections)
@@ -29,6 +28,7 @@
 - [test_delayed_stationary_evidence_requires_full_continuous_hold()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L485) (2 connections)
 - [test_downstream_preterminal_zero_is_not_accepted()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L361) (2 connections)
 - [test_downstream_zero_deadline_boundary()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L380) (2 connections)
+- [test_late_upstream_zero_does_not_erase_quiescence_snapshot()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L412) (2 connections)
 - *... and 22 more nodes in this community*
 
 ## Class Diagram
@@ -57,7 +57,7 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 168 (82%)
+- EXTRACTED: 167 (82%)
 - INFERRED: 37 (18%)
 - AMBIGUOUS: 0 (0%)
 

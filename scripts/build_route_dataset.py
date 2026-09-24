@@ -67,13 +67,15 @@ def main():
         cap, run_id, terrain = parts[:3]
         settings = Path(parts[3]) if len(parts) > 3 else a.settings   # per-capture snapshot
         cap = Path(cap).resolve()
+        h_cmd = float(json.loads((cap / "metadata.json").read_text()).get("hover_agl_m", 10.0))
+        band = (round(0.7 * h_cmd, 3), round(1.3 * h_cmd, 3))      # 7-13 m at the old 10 m
         stage, imp = a.out / "staging" / run_id, a.out / "imports" / run_id
         base = [sys.executable, "scripts/import_scripted_capture.py", str(cap), str(stage), str(imp),
                 "--run-id", run_id, "--site-id", f"site_{run_id}", "--split", "train",
                 "--terrain", terrain, "--max-pose-gap-s", str(cfg["max_pose_gap_s"]),
                 "--max-image-gap-s", str(cfg["max_image_gap_s"]),
                 "--drone-max-pose-gap-s", str(DRONE_GAP_S),
-                "--drone-height-band", "7", "13",
+                "--drone-height-band", str(band[0]), str(band[1]),
                 "--label-band-hz", str(BAND[0]), str(BAND[1]),
                 "--patch-size-m", str(PATCH_M), "--image-pixels", str(cfg["image_pixels"]),
                 "--imu-updates-resample-hz", str(IMU_HZ),

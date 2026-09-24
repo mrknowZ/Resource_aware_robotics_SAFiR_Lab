@@ -1,12 +1,12 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-09-24)
 
 ## Corpus Check
-- 142 files · ~3,527,772 words
+- 142 files · ~3,528,573 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1306 nodes · 2611 edges · 60 communities detected
-- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 666 edges (avg confidence: 0.8)
+- 1308 nodes · 2617 edges · 60 communities detected
+- Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 668 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -102,13 +102,13 @@
 
 ### Community 0 - "Community 0"
 
-Cohesion: 0.02
-Nodes (107): main(), source_hashes(), main(), run(), main(), place(), Put the Husky at a start pose and let it settle before the run begins.      simS, load_dino_costmap() (+99 more)
+Cohesion: 0.03
+Nodes (63): estimate(), Parameters, ROS-independent, conservative 2.5D surface estimates from gravity-aligned XYZ., Quaternion xyzw -> rotation; normalize and reject invalid transforms., rotation(), transform(), HerculesCameraBridge, main() (+55 more)
 
 ### Community 1 - "Community 1"
 
-Cohesion: 0.03
-Nodes (63): estimate(), Parameters, ROS-independent, conservative 2.5D surface estimates from gravity-aligned XYZ., Quaternion xyzw -> rotation; normalize and reject invalid transforms., rotation(), transform(), HerculesCameraBridge, main() (+55 more)
+Cohesion: 0.04
+Nodes (68): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+60 more)
 
 ### Community 2 - "Community 2"
 
@@ -117,63 +117,63 @@ Nodes (54): inspect_bag(), main(), Read-only SQLite rosbag inventory; never crea
 
 ### Community 3 - "Community 3"
 
-Cohesion: 0.04
-Nodes (64): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+56 more)
+Cohesion: 0.03
+Nodes (67): main(), source_hashes(), main(), run(), main(), place(), Put the Husky at a start pose and let it settle before the run begins.      simS, finish() (+59 more)
 
 ### Community 4 - "Community 4"
 
-Cohesion: 0.05
-Nodes (52): main(), yaw_of(), Enum, capture_terminal_quiescence_evidence(), FirstMotionWatchdog, format_blockers(), LifecycleNodeReadiness, LifecycleReadinessMonitor (+44 more)
+Cohesion: 0.04
+Nodes (84): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+76 more)
 
 ### Community 5 - "Community 5"
 
-Cohesion: 0.04
-Nodes (86): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+78 more)
+Cohesion: 0.05
+Nodes (49): Enum, capture_terminal_quiescence_evidence(), FirstMotionWatchdog, format_blockers(), LifecycleNodeReadiness, LifecycleReadinessMonitor, LifecycleReadinessStatus, main() (+41 more)
 
 ### Community 6 - "Community 6"
+
+Cohesion: 0.03
+Nodes (60): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), WP5 Costmap Ingestion, Projection, Stitching, and Integrity Validation.  Parses, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Loads spatial patch tokens or predictions and constructs a 2D terrain costmap., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+52 more)
+
+### Community 7 - "Community 7"
 
 Cohesion: 0.07
 Nodes (52): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+44 more)
 
-### Community 7 - "Community 7"
+### Community 8 - "Community 8"
 
 Cohesion: 0.05
-Nodes (51): collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., annotate(), kmeans(), main(), make_grid(), pca_rgb() (+43 more)
+Nodes (51): collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., annotate(), main(), yaw_of(), ground_depth(), main() (+43 more)
 
-### Community 8 - "Community 8"
+### Community 9 - "Community 9"
 
 Cohesion: 0.05
 Nodes (62): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), octile_distance(), plan_astar(), WP5 A* Path Planner for Uniform vs. DINO-Aware Terrain Routing.  Implements 8-co, Calculates admissible Octile metric distance for an 8-connected grid., Calculates admissible Manhattan metric distance for a 4-connected grid. (+54 more)
 
-### Community 9 - "Community 9"
-
-Cohesion: 0.07
-Nodes (45): make_fixture(), Generate geometry/signal test fixtures, never a research dataset., main(), Copy the dataset, reassigning splits so test_run is held out., Preserve subprocess evidence; a failed fold can never become a result., Require exact test membership, finite values and unchanged targets., run_checked(), spearman() (+37 more)
-
 ### Community 10 - "Community 10"
 
-Cohesion: 0.09
-Nodes (38): evaluate_stop_commands(), evaluate_stop_odometry(), Evaluate command-stop evidence without changing watchdog state.      A normal ac, Evaluate fresh, dual-odometry stationary evidence deterministically., command_evidence(), observe_stop_command(), odometry_evidence(), Replay one post-terminal command sample through production logic. (+30 more)
+Cohesion: 0.06
+Nodes (48): make_fixture(), Generate geometry/signal test fixtures, never a research dataset., main(), _record(), _write(), main(), Copy the dataset, reassigning splits so test_run is held out., Preserve subprocess evidence; a failed fold can never become a result. (+40 more)
 
 ### Community 11 - "Community 11"
 
 Cohesion: 0.09
-Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
+Nodes (39): evaluate_stop_commands(), evaluate_stop_odometry(), Evaluate command-stop evidence without changing watchdog state.      A normal ac, Evaluate fresh, dual-odometry stationary evidence deterministically., command_evidence(), observe_stop_command(), odometry_evidence(), Replay one post-terminal command sample through production logic. (+31 more)
 
 ### Community 12 - "Community 12"
+
+Cohesion: 0.09
+Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
+
+### Community 13 - "Community 13"
 
 Cohesion: 0.11
 Nodes (21): check_run(), main(), Planner, Simulation only: lift a stuck Husky back to a known-clear pose.         ``z`` (N, Get the drone off the ground. takeoffAsync is a no-op on this map and a, Simulation only: put the Husky at a start pose without driving.          2026-09, Rig, seg_dist() (+13 more)
 
-### Community 13 - "Community 13"
+### Community 14 - "Community 14"
 
 Cohesion: 0.12
 Nodes (34): assess(), audit_bag(), digest(), finite(), live_probe(), load_config(), main(), Read-only SQLite decoding, including all split files. No replay, no ROS node. (+26 more)
-
-### Community 14 - "Community 14"
-
-Cohesion: 0.08
-Nodes (20): _build_mlp_head(), costmap_to_world_coords(), WP5 Costmap Ingestion, Projection, Stitching, and Integrity Validation.  Parses, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa, stitch_costmap_patches(), Terrain-cost self-supervised labels (sim-agnostic).  Shared by the HERCULES UAV- (+12 more)
 
 ### Community 15 - "Community 15"
 
@@ -227,13 +227,13 @@ Nodes (7): finish(), get_progress(), ground_trace_z(), log(), on_tick(), calibra
 
 ### Community 25 - "Community 25"
 
-Cohesion: 0.52
-Nodes (6): finish(), get_progress(), ground_trace_z(), log(), on_tick(), check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U
+Cohesion: 0.67
+Nodes (5): finish(), log(), Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn., tick(), trace()
 
 ### Community 26 - "Community 26"
 
-Cohesion: 0.67
-Nodes (5): finish(), log(), Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn., tick(), trace()
+Cohesion: 0.6
+Nodes (5): finish(), get_progress(), log(), on_tick(), reposition_viewport_over_spawn.py  Fix for tonight's "starts from below" symptom
 
 ### Community 27 - "Community 27"
 
