@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 49 nodes · cohesion 0.07
+> 50 nodes · cohesion 0.07
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_gap_during_travel_window_rejected()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L100) (3 connections)
 - [test_label_scale_and_nyquist_rejection()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L40) (3 connections)
 - [test_reject_missing_irregular_and_short_windows()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L47) (3 connections)
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 122 (58%)
-- INFERRED: 90 (42%)
+- EXTRACTED: 123 (57%)
+- INFERRED: 92 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

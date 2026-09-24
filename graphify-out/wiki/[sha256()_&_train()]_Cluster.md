@@ -1,6 +1,6 @@
 # [sha256() & train()] Cluster
 
-> 93 nodes · cohesion 0.04
+> 95 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [normalization()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L22) (7 connections)
 - [test_features.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_features.py#L1) (7 connections)
 - [DinoV3Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py#L50) (7 connections)
-- *... and 68 more nodes in this community*
+- *... and 70 more nodes in this community*
 
 ## Class Diagram
 
@@ -102,8 +102,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 264 (61%)
-- INFERRED: 168 (39%)
+- EXTRACTED: 266 (61%)
+- INFERRED: 172 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

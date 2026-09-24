@@ -1,5 +1,24 @@
 # UAV-Assisted Terrain Awareness with DINO Features
 
+## Start here (every person and agent)
+
+1. **`docs/CODEBASE_MAP.md`** — the pipeline, which scripts are current and which
+   are legacy traps, where outputs go, how to use Graphify.
+2. **`docs/knowledge_base/`** — every problem already solved (symptom → cause →
+   fix → where → evidence). **Check it before diagnosing anything.**
+3. **Graphify** (`graphify-out/COMPASS.md`, `graph.compact.txt`) — navigate the
+   code; rules in "Graphify and Git Workflow" below.
+4. **Multiple agents:** roles in `.claude/agents/`, rules for parallel work in
+   `docs/agents/MULTI_AGENT_PLAYBOOK.md`. Only one agent may drive the simulator.
+
+Standing rules from the user:
+- **Log every discovery or fix** in `docs/knowledge_base/` in the same session.
+- **Always state the output folder** of anything produced. Captures →
+  `experiments/`, datasets → `datasets/`, evaluations and `RESULTS.md` →
+  `results/`, weights → `models/`.
+- Explain problems as **what happened → why (cause) → how it was found → how it
+  was fixed → evidence**.
+
 ## Project
 
 Immediate research: UAV-assisted terrain-awareness reproduction and a DINOv2/DINOv3 comparison using Jackal field data and HERCULES. The broader resource-aware exploration system is deferred.

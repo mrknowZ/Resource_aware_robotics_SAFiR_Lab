@@ -1,14 +1,14 @@
-# Architectural Compass - /home/holetown/resource_aware_exploration (2026-09-22)
+# Architectural Compass - /home/holetown/resource_aware_exploration (2026-09-24)
 
 > [!NOTE]
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `save()` (32 edges)
+1. `save()` (34 edges)
 2. `plan_astar()` (28 edges)
-3. `FirstMotionWatchdog` (28 edges)
-4. `load_dino_costmap()` (27 edges)
-5. `convert()` (27 edges)
+3. `convert()` (28 edges)
+4. `FirstMotionWatchdog` (28 edges)
+5. `load_dino_costmap()` (27 edges)
 6. `build()` (24 edges)
 7. `Parameters` (23 edges)
 8. `SpawnGuard` (22 edges)

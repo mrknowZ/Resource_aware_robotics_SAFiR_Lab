@@ -1,14 +1,14 @@
 # [SpawnGuard & Vehicle] Cluster
 
-> 95 nodes · cohesion 0.05
+> 97 nodes · cohesion 0.05
 
 ## Key Concepts
 
+- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (25 connections)
 - [SpawnGuard](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L698) (22 connections)
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (21 connections)
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
+- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (19 connections)
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
-- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (16 connections)
 - [.measure_ground()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L945) (14 connections)
 - [Vehicle](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L508) (13 connections)
 - [.sample()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L527) (13 connections)
@@ -29,7 +29,7 @@
 - [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
-- *... and 70 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Class Diagram
 
@@ -98,12 +98,13 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
+- [/home/holetown/resource_aware_exploration/scripts/run_corridor_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_corridor_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 
 ## Audit Trail
 
-- EXTRACTED: 426 (91%)
-- INFERRED: 44 (9%)
+- EXTRACTED: 428 (89%)
+- INFERRED: 54 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

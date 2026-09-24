@@ -39,7 +39,8 @@ log/
 
 # Agent scratch/worktree dirs
 .agents/
-.claude/
+.claude/*
+!.claude/agents/
 
 # Track the dataset organization guide, not arbitrary bulk datasets.
 !datasets/README.md

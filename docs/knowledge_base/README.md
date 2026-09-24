@@ -1,0 +1,32 @@
+# Knowledge base
+
+Every problem met in this project, how it was diagnosed, and how it was fixed.
+**Check here before diagnosing anything** — most failures have happened before.
+
+Each entry: **Symptom → Cause → Fix → Where → Evidence.**
+
+| File | Covers |
+|---|---|
+| [simulator.md](simulator.md) | Unreal / Cesium / AirSim behaviour: throttling, clocks, falling through the world, sleeping physics, crashes |
+| [capture.md](capture.md) | Drone, Husky driving, placement, loggers, gates |
+| [data_pipeline.md](data_pipeline.md) | Import, IMU derivation, labels, patches, dataset building |
+| [evaluation.md](evaluation.md) | Cross-validation, statistics, what the results mean |
+| [tooling.md](tooling.md) | Shell / process pitfalls that recur |
+| [WHAT_WHY_HOW_2026-09-24.md](WHAT_WHY_HOW_2026-09-24.md) | Researcher record: what happened, why, how found, fix, evidence |
+
+Older, presentation-oriented defect record (2026-09-21 to 09-23):
+[`docs/status/PROBLEM_SOLUTION_LOG.md`](../status/PROBLEM_SOLUTION_LOG.md).
+
+## Where outputs go (repo structure)
+
+| Output | Folder |
+|---|---|
+| Raw captures, session logs | `experiments/<stamp>_<tag>_capture/`, `experiments/<session>_session/` |
+| Datasets | `datasets/` (2026-09-24 datasets were built under `results/` by mistake — see below) |
+| Evaluations, write-ups | `results/<date>_<name>/` with a `RESULTS.md` |
+| Model weights | `models/` |
+| Plans | `docs/plans/` |
+
+Datasets built under `results/` on 2026-09-24 (kept there; moving them would
+break absolute manifest paths): `results/20260924_cesium10_dataset`,
+`results/20260924_round2_dataset`, `results/20260924_round2_dataset_by_area`.
