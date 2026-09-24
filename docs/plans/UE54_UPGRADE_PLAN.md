@@ -36,6 +36,7 @@ on Linux?"; Cosys-AirSim releases (v3.2 targets UE 5.4 with Linux binaries).
 | 2026-09-24 | Build | `build.sh` failed until upstream's patched deps were restored (`61a7a481`: rpclib 2.3.1, Eigen 3.4.1r); then `Build.sh BlocksEditor` → 0 errors, 3 deprecation warnings, 126 s. |
 | 2026-09-24 | Phase 2 gate | standalone launch OK: RPC after 352 s (first-launch shader compile), Husky rests at z 4.814 (5.2: 4.813), clock 1.000. |
 | 2026-09-24 | Phase 3 | clock, kinematics guard, pose-vs-kinematics, IMU rate, speed, glide/tilt, in-frame, homography all pass vs 5.2 — `results/20260924_ue54_verification/RESULTS.md`. Remaining: full round-2 route repeat. |
+| 2026-09-24 | Fab plugin | `Linux_Fab_5.4.0_0.0.1.zip` (prebuilt, BuildId matches UE 5.4.4) installed to `UE_5.4/Engine/Plugins/Fab`; loads in the 5.4 editor; user logged in; Fab downloaded `PN_interactiveSpruceForest` (tree pack, texture-only ground — not a terrain environment). Fab-on-Linux works end to end. |
 | 2026-09-24 | Incident | First port attempt was done in the live 5.2 checkout and overwrote the ignored `Blocks.uproject`; restored (see `docs/knowledge_base/simulator.md`). |
 
 ## Phase 0 — Decide whether the upgrade is needed (1 hour, no installs)
