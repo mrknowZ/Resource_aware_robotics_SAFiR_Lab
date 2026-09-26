@@ -38,3 +38,4 @@ it does nothing.)
   had the Husky inside the patch edge, all on rough strips (shortcut) -> removed label-blind; northbound routes
   start 1.5 m before strip S1 (route-design issue).
 - 2026-09-26 11:25: E resumed (Opus 5.5) for E2-E4; GPU free (captures finished).
+- 2026-09-26 ~11:40: user asked for GPU training. Training was already on the GPU (cuda), but the idle simulator took 80-95 % of it; simulator stopped (`rae sim stop`) — no step left needs it (tracks are rebuildable: `scripts/build_test_track.py --seed 0` / `--seed 1 --order coarse_rock,fine_gravel,smooth`).

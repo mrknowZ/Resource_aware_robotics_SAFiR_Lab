@@ -4,6 +4,7 @@
 |---|---|
 | `pgrep -f` / `pkill -f "pattern"` matches **your own shell** and kills it (exit 144) — happened again 2026-09-24 | `ps -eo pid,comm \| awk '$2=="UnrealEditor"'`, then `kill <PID>` |
 | `ps -eo … -p PID` — `-e` overrides `-p` | `ps -o … -p PID` |
+| Stopping a real Jackal field recording from an agent shell: `pkill -f` would match the agent's own shell, and Ctrl+C cannot reach a background job (added 2026-09-26) | `kill -TERM $(pgrep -f '^python3 .*record_outdoor\.py record')`: the `^python3` anchor skips the bash line; `record_outdoor.py` turns SIGTERM into its Ctrl+C path (finishes the bag, runs the audit). Match and stop tested on a dummy process 2026-09-26, not yet on the robot. Plan: `docs/plans/JACKAL_OUTDOOR_SESSION1_PLAN_2026-09-26.md` |
 | Counting processes with `grep` counts the grep/bash line itself | filter `!/awk/ && !/bash -c/` |
 | `nohup setsid … &` reports "Done" at once; the launcher PID is not the python PID | find the python PID explicitly |
 | Piped child output is block-buffered | `python -u` |
@@ -29,3 +30,6 @@
 
 ### `rae` — the everyday command (added 2026-09-25)
 `rae help` lists everything; guide: `docs/USER_GUIDE.md`; implementation: `tools/rae` (symlinked in `~/.local/bin`). Motion sub-commands (`drone up`, `husky turn`, `survey`, `capture`) only act on the simulator and refuse if the simulator does not answer. `rae check` never overwrites an existing `check.json` (a test run once rewrote a cited, tracked one) — re-checks go to `check_<stamp>.json`.
+
+### An idle standalone simulator takes most of the GPU (2026-09-26)
+The UE 5.4 standalone simulator keeps rendering at full rate when nothing is happening: `nvidia-smi pmon` showed it at 80–95 % SM while model training got 15–31 %. **Rule:** once captures are finished, stop it (`rae sim stop`) before GPU training; conversely, never train during captures (the simulated IMU updates once per rendered frame, so GPU load changes the labels). After stopping it, training ran alone; utilisation stays moderate (16–44 %) because the positive-control datasets are small (a few hundred patches), so steps are data-loading bound.
