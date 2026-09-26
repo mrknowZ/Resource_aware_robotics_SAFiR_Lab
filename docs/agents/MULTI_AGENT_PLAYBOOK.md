@@ -12,6 +12,10 @@ other. Role definitions: `.claude/agents/*.md` (Claude Code subagents).
 | `evaluator` | cross-validation, intervals, diagnostics, `RESULTS.md` | `results/` | yes, one output folder each |
 | `code-reviewer` | read-only review + tests | nothing | yes |
 | `kb-curator` | knowledge base, codebase map, Graphify | `docs/`, `graphify-out/` | yes, once per session end |
+| `repo-auditor` | read-only inventory of scripts/folders + anomaly list | `docs/audit/` | yes |
+| `toolkit-builder` | `tools/rae` user command, `docs/USER_GUIDE.md`, new helper scripts | `tools/`, new `scripts/` files | yes, one at a time |
+| `docs-writer` | accurate README.md per folder (reads source first) | `README.md` files | yes, on disjoint folders |
+| `repo-cleaner` | `.gitignore`, moving untracked clutter, decision list — never deletes | `.gitignore`, `docs/audit/` | one at a time |
 
 ## Hard rules for parallel work
 
@@ -50,3 +54,9 @@ base and rebuilds Graphify.
 - "Use the evaluator agent to run leave-one-area-out on datasets/X into results/X_by_area."
 - "Run the code-reviewer agent on the changes to scripts/run_route_session.py."
 - "In parallel: data-builder on the round-3 captures, and evaluator on round 2 with the oracle diagnostic."
+
+## Example: repository organisation (2026-09-25)
+Wave 1: `repo-auditor` + `toolkit-builder` + `docs-writer` (data folders) in parallel on disjoint paths;
+wave 2: `docs-writer` (code folders, using the audit) + `repo-cleaner`; wave 3: `code-reviewer`; the main
+session restored anything an agent changed by accident, integrated and committed. Lesson: give every agent an
+explicit write-scope, and forbid overwriting tracked records (a test run rewrote a cited `check.json`).

@@ -1,0 +1,282 @@
+# scripts/ — every script, grouped by job
+
+This folder holds the command-line scripts of the project: start the HERCULES simulator, survey the
+ground with the drone, plan routes, capture drives, check captures, build datasets, evaluate models and
+draw figures. It also holds older scripts that are kept as a record but must not be used for new work.
+
+Scripts are **not moved or renamed**, because they import each other by path and the knowledge base,
+results and git history cite those paths.
+
+**Everyday use:** the command `tools/rae` wraps the current scripts with the right interpreter and
+safety checks, and prints the exact command it runs. See [`tools/README.md`](../tools/README.md) and
+[`docs/USER_GUIDE.md`](../docs/USER_GUIDE.md) (recipes and troubleshooting).
+
+Written 2026-09-25 from [`docs/audit/REPO_AUDIT_2026-09-25.md`](../docs/audit/REPO_AUDIT_2026-09-25.md)
+(source-verified), with spot checks of the source. Also read
+[`docs/CODEBASE_MAP.md`](../docs/CODEBASE_MAP.md) and [`docs/knowledge_base/`](../docs/knowledge_base/README.md).
+
+---
+
+## Read this first: dangerous old scripts
+
+> **WARNING.** The scripts below are legacy. Do **not** run them unless you have read the source and
+> know why you need them. `tools/rae` does not wrap any of them.
+
+| # | Script | What goes wrong |
+|---|---|---|
+| A1 | `../start_hercules.sh` (the "HERCULES Unreal Engine 5" menu entry), `../start_forest_simulation.sh`, `run_uav_husky_simulation.sh` (modes `unreal`, `all`), `clean_start_hercules.sh` | Each **copies** `simulation/hercules/uav_husky/config/pilot_leader_follower.json` **over** the live `~/Documents/AirSim/settings.json`. Until 2026-09-25 this silently undid the 2026-09-24 clock fix, so timestamps ran 20 % slow. **Fixed in commit `45f8cc4`:** the template now equals the live file, so the clock is no longer reverted. It is still an overwrite: any later change made only in the live file would be lost. |
+| A2 | `run_uav_husky_simulation.sh clean` / `restart`, `clean_all_hercules.sh` | **Kill processes.** `run_uav_husky_simulation.sh` runs `pkill -9 -f "UnrealEditor"` (every editor, SIGKILL, unsaved work lost) and `pkill -9 -f "ros2 launch"`. `clean_all_hercules.sh` matches `UnrealEditor.*Blocks\.uproject`, which is **both** the 5.2 and the 5.4 project. |
+| A3 | `../run_final_capture.sh`, `hercules_teleop.py` | **Publish `/cmd_vel`.** `run_final_capture.sh` sends `Twist x=1.0` continuously on the default ROS domain; `hercules_teleop.py` publishes `/cmd_vel` and `/drone/cmd_vel`. They cannot know whether a physical robot is listening. Never run them with a robot on the network. |
+| A4 | `../setup/install_hercules.sh` | Runs **`git add .`** and commits. About 1.1 GB of untracked capture streams would be staged. |
+| A5 | `../setup/build_hercules.sh` | **Rebuilds HERCULES.** A rebuild can drop the GFrameCounter kinematics guard; captures then look healthy and are worthless. After any build, verify the patch (see [`simulation/hercules/patches/README.md`](../simulation/hercules/patches/README.md)). |
+| A13 | `clean_start_hercules.sh` | Also **broken**: it takes the "backup" of `settings.json` *after* overwriting it, and points to `scripts/create_player_start.py` and `scripts/monitor_spawn_agent.py`, which are in `hercules_diagnostics/`. |
+| A15 | `sync_to_jackal.sh` | `rsync` of the **whole repository** to the Jackal (`administrator@192.168.131.1`). Its excludes are stale, so it would copy about 22 GB: `experiments/` (18 GB), `results/` (3.5 GB), the quarantine folder, `.venv-terrain/`, `models/` and `.git/`. Fix the excludes before any field use. |
+
+Other scripts that **move vehicles in the simulator** (fine in simulation, but never while another
+script drives): `drone_up.py`, `husky_turn.py`, `survey_topview.py`, `run_route_session.py`,
+`drive_straight_capture.py`, `start_cesium_sim.py`, `ue54_parity_probe.py`,
+`check_homography_alignment.py` (moves the drone), `test_husky_physics.py` (drives the Husky 30 s),
+`run_cesium_cold_test.py` (teleports the drone), and every legacy capture tool. **Only one script may
+drive the simulator at a time.**
+
+---
+
+## Interpreters
+
+The interpreters are not interchangeable (import probes: audit §1, re-checked 2026-09-25).
+
+| Code | Interpreter | Has | Lacks |
+|---|---|---|---|
+| **H** | `/home/holetown/hercules_ws/herculesvenv/bin/python` | `msgpackrpc` (the AirSim client), numpy 2.2.6, Pillow | scipy, torch, matplotlib |
+| **T** | `.venv-terrain/bin/python` (repo root) | torch 2.10, torchvision, transformers 5.17, scipy 1.8, matplotlib 3.5, numpy 1.21.5 | `msgpackrpc` |
+| **S** | system `/usr/bin/python3` | numpy 1.21.5, scipy, matplotlib, torch | transformers, torchvision, `msgpackrpc` |
+| **P** | `python3` in a normal terminal = `~/ros2_env/bin/python3` (`~/.bashrc` activates it) | numpy 2.2.6, scipy 1.15, torch, torchvision, transformers 5.17 | matplotlib (import fails), `msgpackrpc` |
+| any | any of the above | standard library, numpy, Pillow | — |
+| G | `/home/holetown/.local/share/graphify-venv/bin/python` | Graphify | — |
+| UE | Unreal editor Python (`py <file>` in the editor console, or `-ExecutePythonScript`) | `import unreal` | — |
+| ROS | system python3 with `/opt/ros/humble/setup.bash` sourced | `rclpy` and ROS messages | — |
+
+Rules of thumb:
+- Anything that talks to the simulator → **H**.
+- Figures (matplotlib) → **T**.
+- Datasets and evaluation (`build_route_dataset.py`, `loro_cv.py`, `bootstrap_eval.py`) → **P**, the
+  terminal's `python3` from `~/ros2_env`. The 2026-09-24 evaluations ran under it: their `config.json`
+  files record numpy 2.2.6, which of the ML-capable interpreters only P has. `tools/rae` uses P for
+  dataset, evaluation and bootstrap (override with `RAE_ML_PYTHON=...`). T also has torch and
+  `transformers` but numpy 1.21.5; keep T for plotting.
+- `ml/` modules are run from the repository root (`python -m ml.<package>.<module>`), often with
+  `env -u PYTHONPATH` so the ROS `PYTHONPATH` does not leak in.
+
+---
+
+## 1. Capture and simulator — current
+
+| File | What it does | Status | Interp. | Main output |
+|---|---|---|---|---|
+| `start_cesium_sim.py` | Starts Unreal **standalone** (`-game`) on a Cesium map. Uses slow motion (`slomo`) so the Husky lands on streamed ground, then recovers the drone. `--ue` and `--project` pick UE 5.2 (default) or 5.4. | current (pipeline step 1) | H | a running simulator; Unreal log at `--log` (required; its folder must exist) |
+| `survey_topview.py` | Flies the drone to about 60 m over each `--point NAME:X:Y` and saves a nadir photo, depth and metadata. **Does not take off by itself**: run `drone_up.py` first. | current (step 2) | H | `OUT/<name>/top_scene.png`, `top_depth.npy`, `top_meta.json` |
+| `plan_routes_from_topview.py` | Turns one survey into a 0.25 m planning grid: obstacles, clearance, height, a colour-heuristic surface class. With `--routes` it checks candidate routes. | current (step 3) | T (or S/P). **Not H**: always imports scipy | `plan_map.png`, `plan_grid.npz`, `routes_checked.json` in the survey folder |
+| `search_routes.py` | Samples 30 000 straight lines on `plan_grid.npz` and keeps clear, well-separated ones. | current (step 3) | any | routes JSON on stdout or `--out` |
+| `run_route_session.py` | Session driver: for each route, place (`--placement teleport`) or drive to the start, turn, capture, check the gates, retry once. Holds the `Rig` class (`ensure_airborne`, `glide`, `rescue`) and `check_run` (the gates) that other tools reuse. | current (step 4) | H (children hard-coded to H) | `experiments/<session>_session/` (`session.json`, `session.log`, grid and routes copies) and one capture folder per run |
+| `drive_straight_capture.py` | Drives the Husky straight with closed-loop throttle (no LiDAR); the drone glides ahead; starts `imu_logger.py`. | current | H | `experiments/<stamp>_<tag>_capture/` |
+| `imu_logger.py` | IMU and pose logger in its **own process**, on the simulator clock, with a shared `--t0-ns` origin; safe on SIGTERM. | current (child) | H | files named by its arguments, inside the capture |
+| `ue54_parity_probe.py` | Repeats a 5.2 reference run on 5.4 and compares the kinematics guard, gates and gyro. | current (UE 5.4 port check) | H | `parity.json` next to the new capture |
+
+## 2. User tools (wrapped by `tools/rae`)
+
+The first five were added on 2026-09-25 by the toolkit builder. Each is built from existing functions,
+not new logic.
+
+| File | What it does | Status | Interp. | Main output | `rae` command |
+|---|---|---|---|---|---|
+| `sim_status.py` | **Read-only** snapshot: running Unreal processes (editor or standalone), RPC ports 41451/41452, vehicle list, Husky pose, heading and speed, drone pose, tilt and height above the Husky. Getter calls only, 5 s timeout. `--json` for machines. | current (new) | H | stdout | `rae status` |
+| `drone_up.py` | **Simulation only; moves the drone.** Gets the drone airborne (`Rig.ensure_airborne`) and glides it to `--agl` m (5–60, default 10) above and `--lead` m ahead of the Husky. | current (new) | H | none | `rae drone up` |
+| `husky_turn.py` | **Simulation only; moves the Husky.** Turns the Husky in place to a heading by re-placing it 0.3 m higher at the same position (`Rig.rescue`), then checks that it rests and did not fall through the world. Refuses if the Husky is moving. Heading: degrees, north 0, east 90. Negative headings need `--`: `husky_turn.py -- -48.2`. | current (new) | H | none | `rae husky turn` |
+| `check_capture.py` | **Offline.** Checks one capture: the same gates as the route sessions (`run_route_session.check_run`), gyro statistics, and optionally Mz per distance segment (`--segments 1:7,9:21`, `--window-m 2`). | current (new) | H (imports `run_route_session`, which needs `msgpackrpc`; no connection is opened) | inside the capture: `check.json` if none exists yet; otherwise **`check_<YYYYmmdd_HHMMSS>.json`** — an existing `check.json` is a record and is never overwritten unless `--overwrite` is given. `--no-write` prints only | `rae check` |
+| `index_records.py` | Rebuilds the Markdown indexes of `experiments/` and `results/` from files on disk. Deterministic; unknown values shown as "unknown". | current (new) | S (standard library) | `experiments/INDEX.md`, `results/INDEX.md` (`--dry-run` prints) | `rae index` |
+| `unreal_launcher.sh` | Menu to open the UE 5.4 or 5.2 editor on our project, or a project browser. Refuses a project that is already open; warns if RPC is live. App menu entry "Unreal Launcher". | current (2026-09-24) | bash | `~/hercules_ws/launcher_logs/` | `rae unreal` |
+| `build_knowledge_graph.py` | Offline Graphify build of the code graph; `--check` reports whether it is current. | current | G | `graphify-out/` | `rae graph` |
+| `ask_local.py` | Asks the local Ollama model (`127.0.0.1:11434`) a question, optionally about files or logs. | current helper | any (stdlib) | stdout | — |
+
+## 3. Data pipeline
+
+| File | What it does | Status | Interp. | Main output |
+|---|---|---|---|---|
+| `build_route_dataset.py` | Preflight and import of each capture (IMU rebuilt from genuine updates at 100 Hz), one combined build (5 m patches, 1–15 Hz band), then acceptance checks. Template config hard-coded: `results/20260921_dataset_rebuild_corrected/build_config.json`. Nothing here trains. | current (step 5) | **P** (what `rae` uses; children run with `sys.executable`). T or S also import it (numpy, Pillow) | `OUT/{staging,imports,dataset,logs}/`, `build_config.json`, `acceptance.json`; `OUT` should be `datasets/<name>/` |
+| `import_scripted_capture.py` | Adapter that stages a capture for the unmodified `ml.aerial_features.hercules_import`: adds each vehicle's spawn offset and rebases the ground plane. `--domain synthetic` only. | current (child of the above) | P (inherits the parent's `sys.executable`) | staged folder and import folder (`poses.csv`, `imu.csv`, `run_manifest.json`) |
+| `make_area_holdout_dataset.py` | Copies a dataset and relabels `run_id`/`site_id` with area ids, so `loro_cv.py` holds out whole areas. Refuses to overwrite. | current | any | a new dataset folder |
+
+Older IMU clean-up scripts are listed under Legacy (section 7).
+
+## 4. Evaluation and figures
+
+| File | What it does | Status | Interp. | Main output |
+|---|---|---|---|---|
+| `loro_cv.py` | Leave-one-run-out cross-validation of ResNet18, DINOv2 and DINOv3 (`--models`), with `--ridge` for the colour baseline, a frozen `protocol.json` and complete-coverage checks. Needs a fresh output folder. | current (step 6) | **P** (used for the 2026-09-24 runs; what `rae` uses). T also works; S lacks `transformers` | `results/<name>/fold_*`, `loro_summary.json`, `protocol.json` |
+| `colour_ridge_baseline.py` | Ridge regression on 7 colour statistics: the floor a deep model must beat. Called by `loro_cv.py --ridge`. | current | any | one JSON per fold |
+| `bootstrap_eval.py` | Cluster bootstrap by run: each model's RMSE/MAE minus the constant predictor's, with 95 % intervals. | current | **P** (what `rae` uses; numpy only) | `bootstrap_summary.json`, `BOOTSTRAP.md` in the evaluation folder |
+| `plot_round_results.py` | Three figures for the 2026-09-24 Cesium rounds. Input paths are **hard-coded** to `results/20260924_*`. | current (for those results) | **T** (matplotlib) | 3 PNGs in the given folder (used: `results/20260924_figures/`) |
+| `plot_wp5_comparison.py` | Figures for the 2026-09-20 WP5 three-way comparison. | one-off (historical) | T | `results/20260920_wp5_three_way_comparison/figures/` |
+| `plot_wp5_expanded.py` | Figures for the 2026-09-21 expanded WP5 comparison (167 samples, 3 seeds). | one-off (historical) | T | `results/20260921_wp5_expanded_dataset/figures/` |
+
+## 5. Verification and diagnostics
+
+| File | What it does | Status | Interp. | Main output |
+|---|---|---|---|---|
+| `check_homography_alignment.py` | Uses the Husky as a fiducial to check the aerial-patch homography. **Moves the drone** (`--goto-lead`). | current verification tool | H | `--out` (default `results/20260921_homography_alignment_check/`) |
+| `overlay_labels_on_frames.py` | Draws the measured roughness (Mz) onto aerial frames for a human to inspect. | current verification tool | any | `outdir/*.png` |
+| `drive_coach.py` | Read-only live feedback: does the current human driving produce valid samples? | dormant (manual-drive era, 2026-09-20) | H | stdout |
+| `resource_dashboard.py` | Local web dashboard on port 8760. Polls RPC at 20 Hz by default; its own docstring warns of IMU contention. Do not run during captures. | dormant (2026-09-21) | H | web page |
+| `check_states.py` | Prints both vehicles' poses and collision state (read-only; no arguments). | one-off | H | stdout |
+
+## 6. Field (Jackal) and ROS
+
+Field evaluation needs separate approval (AGENTS.md). These tools are passive unless stated.
+
+| File | What it does | Status | Interp. | Main output |
+|---|---|---|---|---|
+| `field/record_outdoor.py` | Passive ROS 2 recorder: `describe`, `preflight`, `record`, `audit`. Never commands motion. See [`field/README.md`](field/README.md). | current for field work (dormant) | ROS | `rosbags/<stamp>_<scenario>/` and a JSON report |
+| `record_jackal_outdoor.sh` | Wrapper: `record_outdoor.py record --scenario SCENARIO --output-base OUTPUT_BASE`. | current (field) | bash, then ROS | same |
+| `field/collect_stationary_diagnostics.sh` | Read-only `ros2` CLI snapshots, 8 s timeout each, into a new folder. | current (field) | bash + ROS | `NEW_OUTPUT_DIRECTORY/*.txt` |
+| `sync_to_jackal.sh` | `rsync` of the repository to the Jackal. **Hazard A15** (see top). | dormant | bash | remote copy |
+| `hercules_teleop.py` | ROS keyboard teleop for the old ROS-bridge path. **Publishes `/cmd_vel`** (A3). | legacy | ROS | ROS topics |
+
+## 7. Legacy — do not use for new captures
+
+Kept as a record. The reason for each comes from `docs/CODEBASE_MAP.md` and the audit.
+
+| File | What it did | Why not now | Interp. |
+|---|---|---|---|
+| `run_uav_husky_simulation.sh` | Modes `all`, `unreal`, `ros`, `teleop`, `clean`, `restart` for the ROS-bridge setup | **Hazard A1, A2** | bash |
+| `clean_all_hercules.sh` | TERM then KILL of HERCULES, AirSim and ROS processes | **Hazard A2** (matches both 5.2 and 5.4 editors) | bash |
+| `clean_start_hercules.sh` | Copies the settings template and restarts | **Hazard A1**, broken (A13) | bash |
+| `hold_until_cesium_ground.py` | Pauses physics until Cesium ground exists | pausing stops Cesium streaming; use `start_cesium_sim.py` | H |
+| `pin_until_ground.py` | Re-applies the pose at 5 Hz until ground exists | same | H |
+| `drone_follow.py` | Per-tick velocity follower | orbits the drone at 35–45° tilt | H |
+| `autonomous_avoid_capture.py` | LiDAR-avoiding drive plus nadir capture | LiDAR segfaults on foliage. Still the documented reproduction path of the 3 LFS captures | H |
+| `hercules_obstacle_avoid_drive.py` | LiDAR forward-corridor avoider | same | H |
+| `reactive_nav.py` | VFH-style sector steering (library for the above) | same | any |
+| `run_corridor_session.py` | Back-and-forth runs on one corridor | superseded by `run_route_session.py` | H |
+| `capture_landscape_runs.py` | Traverse set on the validation landscape | superseded | H |
+| `telemetry_dashboard.py` | Web telemetry board | tight RPC polling slows the sim; "Refresh Map" teleports the drone and overwrites `simulation/hercules/forest/hercules_forest_orthomap_full.png` | H |
+| `record_human_drive.py` | Human-drive recorder, IMU in a thread | the GIL starves the IMU thread | H |
+| `record_manual_drive_capture.py` | Human-drive recorder, IMU in a subprocess | fine for human driving, not the route pipeline | H |
+| `capture_recorder.py` | Original 2026-09-17 recorder; hard-codes `moveToZAsync(-10)`, teleports the Husky | altitude defect; called only by the legacy root scripts `run_capture.sh`, `run_final_capture.sh` | H |
+| `spawn_guard.py` | 1,724-line CityMap underground-spawn guard (`--dry-run`, `--self-test`) | CityMap era; replaced by `start_cesium_sim.py` | H |
+| `hercules_preflight_clear_spawn.py` | Nudges vehicles out of Cesium tile collision | 2026-09-17 era | H |
+| `trim_to_clean_segment.py` | Keeps the longest gap-free IMU segment; **edits the capture in place** (originals saved as `.fulltake`) | pre-resampling IMU clean-up | any |
+| `split_capture_clean_segments.py` | One staged view per clean IMU segment (symlinked frames) | same | any |
+| `dedupe_imu.py` | Collapses repeated IMU polls; **rewrites `Husky1/imu.txt` in place** (backup `imu_raw_polled.txt`) | same (thread-poller era) | any |
+
+## 8. One-off experiments and environment builders
+
+| File | What it does | Status | Interp. | Output / note |
+|---|---|---|---|---|
+| `test_husky_physics.py` | Issue-1 physics test. **Drives the Husky** for 30 s. | one-off (2026-09-18) | H | writes into `docs/status/logs/` (A16) |
+| `run_cesium_cold_test.py` | Cesium camera-registration experiment; teleports the drone. | one-off; **broken**: needs `/tmp/cesium_deregister.py`, which does not exist | H | writes PNGs into `docs/status/logs/` (A16) |
+| `setup_forest_environment.py` | Checks whether the Fab "Chestnuts_Pack" is installed. | one-off (forest, 2026-09-22) | any | stdout |
+| `build_forest_map.sh` | Headless UE 5.2 run of `simulation/hercules/forest/build_forest_map.py`. | one-off (forest) | bash (runs Unreal) | `HerculesForestMap.umap` in the HERCULES project |
+| `hercules_diagnostics/` | 9 Unreal-editor scripts from the CityMap spawn investigation. Some **write `settings.json` or save the level**. See [its README](hercules_diagnostics/README.md). | one-off / legacy | UE | — |
+| `aerial_demo/` | One ROS frame → frozen DINOv2 tokens → PCA, k-means, synthetic costs. See [its README](aerial_demo/README.md). | one-off demo | ROS + T | `experiments/aerial_demo/` |
+| `dinov3_demo/` | Frozen DINOv3 tokens and PCA on one UAV image. See [its README](dinov3_demo/README.md). | one-off demo | T | `experiments/dinov3_uav_demo/results/` |
+
+## 9. Tests
+
+| Folder | What it tests | Command (from the repository root) |
+|---|---|---|
+| [`tests/`](tests/README.md) | Research-integrity guards of `loro_cv.py` and `import_scripted_capture.py` (fixtures only) | `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /usr/bin/python3 -m pytest -q scripts/tests` |
+| [`field/tests/`](field/tests/README.md) | Passive field recorder logic (synthetic fixtures) | `... -m pytest -q scripts/field/tests` |
+| [`aerial_demo/tests/`](aerial_demo/tests/README.md) | Demo helpers (image decoding, clustering, A*) | `... -m pytest -q scripts/aerial_demo/tests` |
+
+All three together: 36 passed on 2026-09-25 (`/usr/bin/python3`, run by the docs writer).
+
+---
+
+## Typical pipeline (simulation)
+
+Replace names in `<...>`. `H` and `T` are the interpreters above. Run from the repository root.
+The `rae` form does the same with checks; see `docs/USER_GUIDE.md`.
+
+```bash
+cd /home/holetown/resource_aware_exploration
+H=/home/holetown/hercules_ws/herculesvenv/bin/python
+T=.venv-terrain/bin/python
+
+# 0. What is running?                                      (rae status)
+$H scripts/sim_status.py
+
+# 1. Launch the simulator standalone on the Cesium map     (rae sim start --ue 52)
+#    UE 5.4: add --ue ~/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor
+#            --project ~/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject --rpc-timeout 600
+mkdir -p experiments/<stamp>_sim_start
+$H -u scripts/start_cesium_sim.py --log experiments/<stamp>_sim_start/unreal.log
+
+# 2. Survey: drone up first, then photo + depth from 60 m  (rae survey <name> --point C:0:0)
+$H -u scripts/drone_up.py --agl 10
+$H -u scripts/survey_topview.py experiments/<date>_<name>_survey --point C:0:0 --alt 60
+
+# 3. Plan: planning grid, route search, route check
+$T scripts/plan_routes_from_topview.py experiments/<date>_<name>_survey/C --ground local
+python3 scripts/search_routes.py experiments/<date>_<name>_survey/C/plan_grid.npz --prefix R --out experiments/<date>_<name>_survey/C/routes.json
+$T scripts/plan_routes_from_topview.py experiments/<date>_<name>_survey/C --ground local --routes experiments/<date>_<name>_survey/C/routes.json
+
+# 4. Capture: a whole session of routes ...
+$H -u scripts/run_route_session.py --grid experiments/<date>_<name>_survey/C/plan_grid.npz \
+    --routes experiments/<date>_<name>_survey/C/routes_checked.json --order R0 R1 R2 \
+    --placement teleport --image-hz 1.0 --throttle-ki 0.3 --session <date>_<name>
+#    ... or one straight drive                              (rae husky turn <deg>; rae capture ...)
+$H -u scripts/husky_turn.py -- <heading_deg>
+$H -u scripts/drive_straight_capture.py --heading-deg <heading_deg> --max-distance 30 --target-speed 0.9 \
+    --hover-agl 10 --lead 4 --drone-update-s 2 --drone-vmax 2 --duration 60 --tag <tag>
+
+# 5. Check each capture                                     (rae check <capture>)
+$H scripts/check_capture.py experiments/<stamp>_<tag>_capture
+
+# 6. Build a dataset                                        (rae dataset ...)
+#    --settings = a copy of ~/Documents/AirSim/settings.json as it was during the captures
+python3 scripts/build_route_dataset.py datasets/<name> --settings <settings_snapshot.json> \
+    --capture experiments/<stamp>_<tag>_capture:<RUN_ID>:<terrain> [--capture ...]
+
+# 7. Evaluate, then intervals                               (rae eval ...; rae bootstrap <dir>)
+python3 scripts/loro_cv.py datasets/<name>/dataset/dataset.json results/<date>_<name>_eval \
+    --seeds 0 1 2 --resnet-weights models/pretrained/resnet18_imagenet1k_v1.pth --ridge
+python3 scripts/bootstrap_eval.py results/<date>_<name>_eval
+
+# 8. Figures (2026-09-24 rounds only; inputs hard-coded)    (rae figures <dir>)
+$T scripts/plot_round_results.py results/<date>_figures
+
+# 9. Refresh the record indexes                             (rae index)
+/usr/bin/python3 scripts/index_records.py
+```
+
+Notes:
+- `python3` above is the terminal's `python3` (**P**, `/home/holetown/ros2_env/bin/python3`), the one the
+  2026-09-24 datasets and evaluations used and the one `tools/rae` uses. `.venv-terrain` is for figures
+  (step 8) and also runs step 3.
+- Step 5 never overwrites an existing `check.json`; a re-check goes to `check_<stamp>.json`
+  (`--overwrite` to replace).
+- The `session.json` of 2026-09-24 round 2 records `placement teleport`, `image_hz 1.0` and
+  `throttle_ki 0.3`; other values in the example are argument defaults or illustrations.
+- Settings snapshot: the 2026-09-24 session folders keep a `capture_settings.json`; whether the
+  2026-09-24 dataset builds passed exactly that file is unverified. (`import_scripted_capture.py`, when
+  run directly without `--capture-settings`, falls back to `<capture>/capture_settings.json`.)
+- The 2026-09-24 datasets were built under `results/` by mistake; new datasets go to `datasets/`
+  ([knowledge base README](../docs/knowledge_base/README.md)).
+- **A pipeline that runs is not a valid result.** Read `acceptance.json`, the label variance and the
+  model-minus-constant intervals before calling anything a result (AGENTS.md, research integrity).
+
+## Where outputs go
+
+| Output | Folder |
+|---|---|
+| Captures, surveys, session logs | `experiments/` |
+| Datasets | `datasets/` |
+| Evaluations, figures, `RESULTS.md` | `results/` |
+| Weights | `models/` |
+
+## Related documents
+
+- [`docs/CODEBASE_MAP.md`](../docs/CODEBASE_MAP.md) — pipeline map and legacy list.
+- [`docs/audit/REPO_AUDIT_2026-09-25.md`](../docs/audit/REPO_AUDIT_2026-09-25.md) — per-script purpose, callers, anomalies A1–A24.
+- [`docs/knowledge_base/`](../docs/knowledge_base/README.md) — every solved problem; `capture.md` and `simulator.md` for these scripts.
+- [`docs/plans/`](../docs/plans/README.md) — plans, including `CESIUM_10RUN_TEST_PLAN.md` (the capture gates).

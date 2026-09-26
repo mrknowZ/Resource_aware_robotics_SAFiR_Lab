@@ -5,13 +5,13 @@
 ## Key Concepts
 
 - [test_labels.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L1) (25 connections)
-- [welch_psd()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L66) (13 connections)
+- [welch_psd()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L66) (14 connections)
 - [compute_mz()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L164) (12 connections)
 - [labels.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L1) (9 connections)
 - [compute_momega()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L245) (9 connections)
 - [gaussian_smooth_1d()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L143) (8 connections)
+- [band_power()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L130) (6 connections)
 - [_sine()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L31) (6 connections)
-- [band_power()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L130) (5 connections)
 - [test_band_power_sine_in_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L88) (4 connections)
 - [test_band_power_sine_out_of_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L95) (4 connections)
 - [_periodic_hann()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L52) (3 connections)
@@ -43,7 +43,7 @@
 ## Audit Trail
 
 - EXTRACTED: 97 (63%)
-- INFERRED: 56 (37%)
+- INFERRED: 58 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

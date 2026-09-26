@@ -1,7 +1,11 @@
 # Codebase map — start here
 
 For any person or AI agent arriving at this repository. Read this, then
-`docs/knowledge_base/README.md`, before touching code. Updated 2026-09-24.
+`docs/knowledge_base/README.md`, before touching code. Updated 2026-09-25.
+
+**Every script** (71+, current and legacy, with interpreter and outputs) is indexed in
+[`scripts/README.md`](../scripts/README.md); this map covers only the main path. The full inventory and
+anomaly list is [`docs/audit/REPO_AUDIT_2026-09-25.md`](audit/REPO_AUDIT_2026-09-25.md).
 
 ## What the project does, in one line
 
@@ -32,6 +36,23 @@ Reproduction of Fortin et al., ICRA 2025, in the HERCULES simulator.
                    scripts/bootstrap_eval.py            (intervals; write BOOTSTRAP.md)
 ```
 
+## User command — `tools/rae` (added 2026-09-25)
+
+`rae` wraps the scripts below with the right interpreter; see [`docs/USER_GUIDE.md`](USER_GUIDE.md).
+New helpers it uses (all in `scripts/`): `sim_status.py` (read-only status, crash detection), `drone_up.py`,
+`husky_turn.py` (simulation only), `check_capture.py` (gates + per-segment vibration; never overwrites an
+existing `check.json`), `index_records.py` (regenerates `experiments/INDEX.md`, `results/INDEX.md`).
+Also current: `unreal_launcher.sh` (open UE 5.4/5.2), `ue54_parity_probe.py` (5.4 vs 5.2 check).
+
+## Which Python
+
+| Work | Interpreter |
+|---|---|
+| simulator / RPC (capture, survey, status, check) | `/home/holetown/hercules_ws/herculesvenv/bin/python` |
+| datasets, `loro_cv.py`, `bootstrap_eval.py` | `/home/holetown/ros2_env/bin/python3` (default `python3`; recorded numpy 2.2.6) |
+| plots | `.venv-terrain/bin/python` |
+| Graphify | `/home/holetown/.local/share/graphify-venv/bin/python` |
+
 ## Verification tools
 
 | Script | Use |
@@ -51,6 +72,8 @@ Reproduction of Fortin et al., ICRA 2025, in the HERCULES simulator.
 | `autonomous_avoid_capture.py`, `hercules_obstacle_avoid_drive.py`, `reactive_nav.py` | LiDAR segfaults on foliage |
 | `run_corridor_session.py`, `capture_landscape_runs.py` | superseded by `run_route_session.py` |
 | `telemetry_dashboard.py` | tight RPC polling slows the sim; "Refresh Map" teleports the drone |
+| `start_hercules.sh`, `start_forest_simulation.sh`, `run_uav_husky_simulation.sh`, `clean_start_hercules.sh` | overwrite `~/Documents/AirSim/settings.json` from the template (template fixed 2026-09-25); some kill every editor — see `scripts/README.md` hazards |
+| `run_capture.sh`, `run_final_capture.sh` | publish `/cmd_vel` on the default ROS domain — never near a physical robot |
 | `record_human_drive.py`, `record_manual_drive_capture.py` | manual-drive recorders; fine for human driving, not the route pipeline |
 
 ## Outputs — where everything goes

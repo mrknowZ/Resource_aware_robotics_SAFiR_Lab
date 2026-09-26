@@ -33,3 +33,29 @@ env -u PYTHONPATH .venv-terrain/bin/python -m ml.aerial_features.pipeline /tmp/n
 ```
 
 Fixtures contain analytic signals and gradients; they are not collected terrain data or research evidence.
+
+## Added 2026-09-25
+
+The text above documents `pipeline.py` only. The folder's files, from the code:
+
+| File | What it does | Status |
+|---|---|---|
+| `pipeline.py` | The patch/label builder described above (`build`, `interpolate_pose`, `time_series`); CLI `python -m ml.aerial_features.pipeline CONFIG OUTPUT` | current |
+| `hercules_import.py` | Converts one HERCULES capture (Husky IMU and pose, drone pose and nadir frames) into `poses.csv`, `imu.csv`, `run_manifest.json` with one `world_to_pixel` homography per frame, provenance notes and a pipeline `config.json`. Its docstring lists the coordinate and IMU assumptions (NED → ENU, FRD → FLU, nadir camera). The sentence there "No real HERCULES capture has been recorded yet" is out of date. | current |
+| `fixture.py` | Synthetic pipeline fixtures (`domain: fixture`) for tests and `run_fixture.py` | test support |
+| `hercules_fixture.py` | Synthetic HERCULES raw-capture layout for testing `hercules_import.py` | test support |
+| `hercules_generate_dataset_pilot.yaml` | "Preparation only — NOT run" config for the upstream HERCULES `generate_dataset.py`; its header cites `docs/HERCULES_PILOT_PLAN.md` and `docs/AI_HANDOFF_STAGE_REPORT.md`, now at `docs/plans/` and `docs/handoffs/` | unused |
+| `tests/` | 24 fixture tests; see [tests/README.md](tests/README.md) | test |
+
+**How it is used now.** The route pipeline does not call these modules by hand:
+`scripts/build_route_dataset.py` stages each capture with `scripts/import_scripted_capture.py` (which adds
+each vehicle's spawn offset and levels the ground plane, then calls the unmodified `hercules_import`), and
+runs `python -m ml.aerial_features.pipeline` once on the combined config. Its settings differ from the
+paper contract in `config/terrain_awareness/paper_baseline.json`: 5 m patches and a 1–15 Hz label band,
+because the simulated IMU carries only about 40–55 genuine updates per second.
+
+Interpreter: the terminal's `python3` (`~/ros2_env`, used by `tools/rae dataset`), `.venv-terrain` or
+`/usr/bin/python3` — numpy and Pillow are enough. Outputs go to `datasets/<name>/`.
+
+Related: [`../README.md`](../README.md) · [`scripts/README.md`](../../scripts/README.md) (data pipeline section) ·
+[`docs/knowledge_base/data_pipeline.md`](../../docs/knowledge_base/data_pipeline.md)

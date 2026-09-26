@@ -25,3 +25,14 @@ Per the user's explicit direction (2026-09-16 conversation), this project is not
 ## Pending review (carried over from `docs/reference/LITERATURE_REVIEW.md`)
 
 Aerial terrain regression literature beyond Fortin et al., and site-separated evaluation methodology for off-road traversability datasets, have not been reviewed. Add files here following the same format (citation, method summary, why-it-matters-here, explicit differences, open items) rather than a single running list.
+
+## Added 2026-09-25
+
+Status update to point 2 above: DINOv2 and DINOv3 are no longer fixture-only. Both were run, next to
+ResNet18 and a colour-only ridge baseline, in leave-one-run-out and leave-one-area-out evaluations on
+simulated HERCULES/Cesium data (2026-09-21 to 2026-09-24). **All results are null**: no model beats a
+constant predictor, because in that simulator the vibration does not depend on what the ground looks like
+([`docs/status/PROJECT_STATUS_2026-09-24.md`](../docs/status/PROJECT_STATUS_2026-09-24.md)). Nothing is yet known
+about DINO features on real terrain. The footprint-diffusion idea (point 3) is still not implemented.
+
+A dataset request to the Fortin et al. authors is drafted in [`docs/outreach/`](../docs/outreach/README.md) (not sent).

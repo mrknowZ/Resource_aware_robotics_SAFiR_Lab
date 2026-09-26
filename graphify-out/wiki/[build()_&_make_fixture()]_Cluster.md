@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 54 nodes · cohesion 0.06
+> 50 nodes · cohesion 0.07
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - [validate_splits()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L101) (9 connections)
 - [aligned_patch()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L45) (7 connections)
 - [window_labels()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L72) (7 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/imu_logger.py#L47) (6 connections)
 - [validate_predictions()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L72) (6 connections)
 - [write_fold()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L42) (6 connections)
 - [interpolate_pose()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L30) (6 connections)
@@ -24,12 +23,13 @@
 - [run_checked()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L64) (5 connections)
 - [finite_array()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L16) (5 connections)
 - [test_scripted_import_does_not_certify_unknown_clock()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L79) (5 connections)
-- [imu_logger.py](file:///home/holetown/resource_aware_exploration/scripts/imu_logger.py#L1) (3 connections)
 - [read_csv()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L118) (3 connections)
 - [test_clock_offset_and_stale_images_are_rejected()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L89) (3 connections)
 - [test_fixture_end_to_end_reproducible()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L63) (3 connections)
 - [test_gap_during_travel_window_rejected()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L100) (3 connections)
-- *... and 29 more nodes in this community*
+- [test_label_scale_and_nyquist_rejection()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L40) (3 connections)
+- [test_reject_missing_irregular_and_short_windows()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L47) (3 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
@@ -40,14 +40,13 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
-- [/home/holetown/resource_aware_exploration/scripts/imu_logger.py](file:///home/holetown/resource_aware_exploration/scripts/imu_logger.py)
 - [/home/holetown/resource_aware_exploration/scripts/loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
 
 ## Audit Trail
 
-- EXTRACTED: 133 (58%)
-- INFERRED: 96 (42%)
+- EXTRACTED: 123 (57%)
+- INFERRED: 93 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

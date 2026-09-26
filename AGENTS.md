@@ -3,7 +3,12 @@
 ## Start here (every person and agent)
 
 1. **`docs/CODEBASE_MAP.md`** — the pipeline, which scripts are current and which
-   are legacy traps, where outputs go, how to use Graphify.
+   are legacy traps, where outputs go, how to use Graphify. Every script is indexed
+   in `scripts/README.md`; every folder has a README; captures and results are
+   indexed in `experiments/INDEX.md` and `results/INDEX.md` (`rae index` regenerates).
+   The user runs everyday tasks with `rae` (`docs/USER_GUIDE.md`) — prefer extending
+   it over one-off commands. Repository audit and open clean-up decisions:
+   `docs/audit/`.
 2. **`docs/knowledge_base/`** — every problem already solved (symptom → cause →
    fix → where → evidence). **Check it before diagnosing anything.**
 3. **Graphify** (`graphify-out/COMPASS.md`, `graph.compact.txt`) — navigate the
@@ -23,6 +28,8 @@ Standing rules from the user:
   Small changes: ask first. Message = problem, cause, fix. Stage by path, never
   large data (captures, datasets, checkpoints, weights), no AI attribution
   lines, push only when the user asks.
+- `rae backup` is the user's backup command. AI agents never run it unless the
+  user explicitly asks for a backup; agents commit by path as described above.
 
 ## Project
 

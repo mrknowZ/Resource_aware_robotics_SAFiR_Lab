@@ -1,42 +1,91 @@
 # UAV-Assisted Terrain Awareness with DINO Features
 
-Research implementation for Clearpath Jackal field data and HERCULES UAV–UGV simulation. The immediate goal is a reproduction of the [UAV-assisted terrain-awareness paper](https://arxiv.org/html/2409.18253v2), followed by a DINOv2/DINOv3 feature comparison against its ResNet18 baseline. Resource-aware exploration remains the longer-term objective.
+A drone photographs the ground ahead of a ground robot. The robot's IMU measures how rough that ground was: the
+photo is the input and the vibration is the label. Models (ResNet18, DINOv2, DINOv3) learn to predict roughness
+from the photo alone. This repository reproduces Fortin et al., *UAV-Assisted Self-Supervised Terrain Awareness
+for Off-Road Navigation* (ICRA 2025, [arXiv:2409.18253](https://arxiv.org/abs/2409.18253)) in the HERCULES
+simulator (Unreal Engine + Cosys-AirSim) and compares its ResNet18 with frozen DINOv2/DINOv3 features.
+Resource-aware exploration is the longer-term goal.
 
-**Current state:** data/integration groundwork, with label utilities, an offline patch pipeline, and a fixture-tested ResNet18 baseline implemented. No trained DINO predictor, complete paired aerial dataset, or validated autonomous field system is claimed. Original Phase 1 has not passed.
+**Status (2026-09-25):**
+- The capture → label → train → evaluate pipeline works end to end and has been verified step by step.
+- Every Cesium test is a **null result**: no model beats guessing the average, because the simulated vibration
+  does not follow visible surface type.
+- On UE 5.4 with the Fab environment *Rural Australia*, a first single run showed gravel road ≈ 3.8× the
+  vibration of asphalt. This is promising and needs repeats.
+- No model superiority and no field capability are claimed.
+- Details: [docs/status/PROJECT_STATUS_2026-09-24.md](docs/status/PROJECT_STATUS_2026-09-24.md) and
+  [results/INDEX.md](results/INDEX.md).
 
 ## Start here
 
-- [Active requirements and scope](docs/plans/RESEARCH_SCOPE.md)
-- [Current evidence and blockers](docs/status/CURRENT_STATUS.md)
-- [Implementation plan](docs/plans/PROJECT_PLAN.md) and [milestones](docs/plans/PHASES.md)
-- [Architecture](docs/reference/ARCHITECTURE.md) and [repository map](docs/reference/REPOSITORY_MAP.md)
-- [Experiments](docs/status/EXPERIMENT_PROTOCOL.md) and [data management](docs/guides/DATA_MANAGEMENT.md)
-- [Paper method and adaptation notes](docs/plans/reimpl_uav_terrain_awareness_PLAN.md)
-- [HERCULES capture pilot](docs/plans/HERCULES_PILOT_PLAN.md)
-- [Jackal + Mini 5 Pro outdoor recording](docs/guides/JACKAL_OUTDOOR_CAPTURE.md) — passive preflight, required sensor streams and post-recording audit
-- [Graphify code navigation](docs/reference/CODEBASE_KNOWLEDGE.md)
+| If you want to … | Read |
+|---|---|
+| **run things** (simulator, drone, captures, checks, backups) | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — the `rae` command |
+| understand the code and pipeline | [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md), then [scripts/README.md](scripts/README.md) |
+| avoid re-solving a solved problem | [docs/knowledge_base/](docs/knowledge_base/README.md) |
+| see what has been captured / concluded | [experiments/INDEX.md](experiments/INDEX.md), [results/INDEX.md](results/INDEX.md) |
+| see plans and decisions | [docs/plans/](docs/plans/), [docs/audit/](docs/audit/) (repository audit and clean-up decisions) |
+| work as an AI agent | [AGENTS.md](AGENTS.md) (binding rules, including Research Integrity) and [.claude/agents/](.claude/agents/) |
 
-## Data flow
+## Quick start (`rae`)
 
-Aerial images + robot pose/IMU → aligned patches and terrain labels → ResNet18 / DINOv2 / DINOv3 regressors → terrain-cost map → offline route evaluation → approved robot validation.
+`rae` is one command for everyday tasks. It prints every underlying command before running it.
 
-## Computer roles and checkout
+```bash
+rae help                     # all commands
+rae status                   # is Unreal running? are the simulator ports open? where are the robots?
+rae unreal 54                # open the UE 5.4 editor on our project (Fab, Rural Australia)
+rae drone up --agl 20        # simulation only
+rae survey road --alt 60     # 60 m top-down photo of the area → experiments/<date>_road_survey/
+rae capture --heading -48 --distance 22 --agl 20 --tag ra01_run   # drive + drone + IMU → experiments/
+rae check experiments/<capture> --segments asphalt=1:7,gravel=9:21
+rae index                    # regenerate experiments/INDEX.md and results/INDEX.md
+rae backup "what changed and why"   # commit tracked changes + small capture records; push
+rae backup "msg" -- path/to/new_file  # new code/docs files must be named explicitly
+```
 
-Desktop: simulation and ML. Field laptop: RViz and recordings. Jackal onboard: robot drivers and sensor publishing. ROS target is Ubuntu 22.04, ROS 2 Humble, Python 3.10; inspect each machine before installing dependencies.
+## Repository layout
 
-With Git and Git LFS installed, clone code without historical recording downloads:
+| Folder | Holds |
+|---|---|
+| [scripts/](scripts/README.md) | every runnable script, grouped by purpose (current vs legacy marked) |
+| [tools/](tools/README.md) | `rae`, the user command |
+| [ml/](ml/README.md) | Python packages: labels, aerial patches, ResNet18 baseline, DINOv2/DINOv3 regressors |
+| [simulation/](simulation/README.md) | HERCULES settings, level scripts, patches, the Jackal plugin |
+| [ros2_ws/](ros2_ws/README.md) | ROS 2 packages (field robot integration) |
+| [experiments/](experiments/README.md) | captures and sessions; raw streams stay local, record files are tracked |
+| [results/](results/README.md) | datasets, evaluations, `RESULTS.md` write-ups, figures |
+| [datasets/](datasets/README.md), [models/](models/README.md) | datasets and weights (not in git) |
+| [rosbags/](rosbags/README.md) | field recordings (Git LFS) |
+| [docs/](docs/README.md) | guide, codebase map, knowledge base, plans, status, audit |
+| [literature/](literature/README.md) | the target paper and related-work notes |
+| `_QUARANTINE_FABRICATED_DATA_20260917/` | permanent record of fabricated data from a past AI session; **never use or delete** |
+
+**Outside the repository:**
+- engines: `~/hercules_ws/UE_5.2`, `~/hercules_ws/UE_5.4`;
+- simulator code: `~/hercules_ws/HERCULES` (UE 5.2, branch `main`) and `~/hercules_ws/HERCULES54` (UE 5.4
+  worktree, branch `ue54`). Never switch branches inside the 5.2 checkout: it overwrites git-ignored project files;
+- live simulator settings: `~/Documents/AirSim/settings.json`. It equals
+  `simulation/hercules/uav_husky/config/pilot_leader_follower.json`; change both together.
+
+## Checkout
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mrknowZ/Resource_aware_robotics_SAFiR_Lab.git
-cd Resource_aware_robotics_SAFiR_Lab
+cd Resource_aware_robotics_SAFiR_Lab      # run `git lfs pull` only if historical recordings are needed
 ```
 
-On the desktop, run `git lfs pull` when the historical recordings are needed. Build only required ROS packages in a compatible clean environment; cloning is not hardware setup. Existing simulation launch files are not field launch instructions.
+Target: Ubuntu 22.04, ROS 2 Humble, Python 3.10. Which Python runs what is listed in
+[docs/knowledge_base/tooling.md](docs/knowledge_base/tooling.md).
 
-## Implemented and planned folders
+## Safety and integrity
 
-`ros2_ws/src/resource_aware_bringup/` contains existing ROS integration. `ml/terrain_costs/` contains label utilities. `ml/aerial_features/` implements offline patch generation and `ml/traversability/` implements the ResNet18/constant baseline; these have fixture tests, not research dataset results. `ml/dinov2/` remains planned. See [M1–M3 evidence](docs/status/M1_M3_EXECUTION.md). `simulation/hercules/`, `experiments/`, `results/` and `rosbags/` retain their existing paths.
+Read [AGENTS.md](AGENTS.md):
+- Never automatically command a physical robot. The simulator may be controlled automatically.
+- Never fabricate data, and never report a null or invalid result as a success.
+- Keep simulated and real data separate.
 
-## Safety and reproducibility
-
-Read [AGENTS.md](AGENTS.md). Never automatically command physical motion or change motor safety settings. HERCULES is the future simulator; Gazebo evidence is frozen. Record datasets, splits, model versions, commands, commits and failures. Keep synthetic and real data separate. See [historical documentation](docs/archive/pre_dino_alignment_20260914/README.md) for the former broader roadmap.
+Some legacy scripts are hazardous: they kill every editor, publish `/cmd_vel`, run `git add .`, or sync 22 GB to
+the robot. They are listed with warnings in [scripts/README.md](scripts/README.md) and
+[docs/audit/CLEANUP_REPORT_2026-09-25.md](docs/audit/CLEANUP_REPORT_2026-09-25.md).

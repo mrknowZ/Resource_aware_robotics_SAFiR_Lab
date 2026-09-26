@@ -1,4 +1,4 @@
-# Architectural Compass - /home/holetown/resource_aware_exploration (2026-09-24)
+# Architectural Compass - /home/holetown/resource_aware_exploration (2026-09-26)
 
 > [!NOTE]
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
@@ -12,8 +12,8 @@
 6. `build()` (24 edges)
 7. `Parameters` (23 edges)
 8. `SpawnGuard` (22 edges)
-9. `sha256()` (21 edges)
-10. `StopPhaseHarness` (18 edges)
+9. `build_experiments_index()` (21 edges)
+10. `sha256()` (21 edges)
 
 ## System Layers
 - **L0: Global/Entry**:

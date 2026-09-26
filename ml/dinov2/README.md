@@ -141,3 +141,18 @@ project policy. What is real versus stubbed:
   rather than redefining them.
 
 Active requirements: [research scope](../../docs/plans/RESEARCH_SCOPE.md).
+
+## Added 2026-09-25
+
+Two statements above are out of date:
+- "No research training run has been executed": DINOv2 has since been trained and evaluated inside
+  `scripts/loro_cv.py` on the simulated HERCULES/Cesium datasets of 2026-09-21 to 2026-09-24. All of
+  those results are **null** (no model beats the constant predictor; DINOv2 is worse than the constant
+  on MAE in round 2) — see [`docs/status/PROJECT_STATUS_2026-09-24.md`](../../docs/status/PROJECT_STATUS_2026-09-24.md).
+  There is still no evidence about DINOv2 on real terrain.
+- "DINOv3 remains untouched and unimplemented": `ml/dinov3/` is implemented (see its README).
+
+Interpreter: the terminal's `python3` (`/home/holetown/ros2_env/bin/python3`) — the 2026-09-24 runs used it
+(their `config.json` records numpy 2.2.6) and `tools/rae` uses it. `.venv-terrain/bin/python` also works. Tests: 10 passed on 2026-09-25 with
+`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 env -u PYTHONPATH .venv-terrain/bin/python -m pytest -q ml/dinov2/tests`
+(run this folder on its own; see [tests/README.md](tests/README.md)).
