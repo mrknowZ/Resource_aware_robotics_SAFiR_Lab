@@ -55,3 +55,21 @@ and `AGENTS.md`. Refresh Graphify. Commit each coherent step and push.
   Nothing that moves a vehicle, and no editor or simulator is started or stopped.
 - No agent commits or pushes. The main session reviews the diff and commits.
 - No physical robot is involved.
+
+## Outcome (2026-09-26) — done
+| Phase | Result | Commit |
+|---|---|---|
+| 0 Backup | capture records + 5.4 config tracked | `7a892d0`, HERCULES `62d6dbbc` |
+| 1 Audit | `docs/audit/REPO_AUDIT_2026-09-25.md`; found launchers reverting the clock fix → fixed | `45f8cc4` |
+| 2 Toolkit | `tools/rae` + 5 helpers + `docs/USER_GUIDE.md` | `063e7ad` |
+| 2 Clean-up | ignore rules (raw streams only), 86 older capture records tracked, stray logs moved | `65aa031` |
+| 2 Docs | README in every folder, `experiments/INDEX.md`, `results/INDEX.md`, new root/docs README | `2ea9845` |
+| 3 Review | safety passed; fixed: index "real" label, backup scope/deletions/record list, JSON output, drone control, Welch setting | above |
+| — | RA01 claim corrected: gravel/asphalt 3.8× (label method), not 6× | `95f415c` |
+
+**Open decisions for the user** (details: `docs/audit/CLEANUP_REPORT_2026-09-25.md`): guard or retire the hazardous
+legacy scripts (kill-all launchers, `/cmd_vel` publishers, `setup/install_hercules.sh` `git add .`,
+`sync_to_jackal.sh` 22 GB incl. quarantine); dangling tracked symlinks in `log/`; stale start documents in
+`docs/reference/`; requirements file vs installed versions. Known tool limits (review L3, L4, L5, L15, L16):
+partial captures not auto-marked, IMU gaps interpolated in `rae check`, `--overwrite` merges old keys, spawn
+offset hard-coded, no tests for the new helpers yet.
