@@ -21,20 +21,23 @@ sequenceDiagram
     participant P12 as .check_budget()
     participant P13 as .final_verify()
     participant P14 as main()
-    participant P15 as _run_cli()
-    participant P16 as .release()
-    participant P17 as first_git_date()
-    participant P18 as git_tracked_counts()
-    participant P19 as unreal_processes()
-    participant P20 as run_checked()
-    participant P21 as main()
-    participant P22 as port_owners()
+    participant P15 as main()
+    participant P16 as _run_cli()
+    participant P17 as sh()
+    participant P18 as .release()
+    participant P19 as first_git_date()
+    participant P20 as git_tracked_counts()
+    participant P21 as unreal_processes()
+    participant P22 as run_checked()
     participant P23 as main()
-    participant P24 as _get_git_commit()
-    participant P25 as self_test()
-    participant P26 as build_config()
-    participant P27 as _install_signal_handlers()
-    participant P28 as print_plan()
+    participant P24 as port_owners()
+    participant P25 as main()
+    participant P26 as git_commit()
+    participant P27 as _get_git_commit()
+    participant P28 as self_test()
+    participant P29 as build_config()
+    participant P30 as _install_signal_handlers()
+    participant P31 as print_plan()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -65,10 +68,10 @@ sequenceDiagram
     P14-->>- P2: return
     P2->>+ P15: calls
     P15-->>- P2: return
-    P2->>+ P1: calls
-    P1-->>- P2: return
     P2->>+ P16: calls
     P16-->>- P2: return
+    P2->>+ P1: calls
+    P1-->>- P2: return
     P2->>+ P17: calls
     P17-->>- P2: return
     P2->>+ P18: calls
@@ -85,16 +88,22 @@ sequenceDiagram
     P23-->>- P2: return
     P2->>+ P24: calls
     P24-->>- P2: return
+    P2->>+ P25: calls
+    P25-->>- P2: return
+    P2->>+ P26: calls
+    P26-->>- P2: return
+    P2->>+ P27: calls
+    P27-->>- P2: return
     P1->>+ P0: calls
     P0-->>- P1: return
-    P1->>+ P25: calls
-    P25-->>- P1: return
-    P1->>+ P26: calls
-    P26-->>- P1: return
-    P1->>+ P27: calls
-    P27-->>- P1: return
     P1->>+ P28: calls
     P28-->>- P1: return
+    P1->>+ P29: calls
+    P29-->>- P1: return
+    P1->>+ P30: calls
+    P30-->>- P1: return
+    P1->>+ P31: calls
+    P31-->>- P1: return
 ```
 
 ## Connections by Relation

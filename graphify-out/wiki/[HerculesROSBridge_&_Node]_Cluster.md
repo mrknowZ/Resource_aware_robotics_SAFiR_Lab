@@ -1,6 +1,6 @@
 # [HerculesROSBridge & Node] Cluster
 
-> 77 nodes · cohesion 0.04
+> 78 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L132) (6 connections)
 - [HerculesTwistToCarCmd](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py#L14) (6 connections)
 - [.receive()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L51) (6 connections)
+- [test_scripted_import_does_not_certify_unknown_clock()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L79) (5 connections)
 - [._call()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L95) (4 connections)
 - [.connect_sim()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py#L90) (4 connections)
 - [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L24) (4 connections)
@@ -28,8 +29,7 @@
 - [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_ros_bridge.py#L552) (3 connections)
 - [.set_from_key()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L67) (3 connections)
 - [.tick()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L101) (3 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py#L110) (3 connections)
-- *... and 52 more nodes in this community*
+- *... and 53 more nodes in this community*
 
 ## Class Diagram
 
@@ -105,11 +105,12 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_teleop.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py)
+- [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
 
 ## Audit Trail
 
-- EXTRACTED: 173 (66%)
-- INFERRED: 90 (34%)
+- EXTRACTED: 174 (65%)
+- INFERRED: 94 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

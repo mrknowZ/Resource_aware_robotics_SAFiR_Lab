@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py#L26) (1 connections)
-- [drive_coach.py](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py#L1) (1 connections)
+- [trace_ground_z()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py#L17) (1 connections)
+- [create_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py#L1) (1 connections)
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/drive_coach.py](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py)
+- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py)
 
 ## Audit Trail
 

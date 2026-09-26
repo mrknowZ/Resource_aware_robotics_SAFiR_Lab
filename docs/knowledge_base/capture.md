@@ -59,3 +59,16 @@
 - **Evidence:** offline fake-client test — normal 1421 rows; simulator dying → stops after 3 s and writes 950; SIGTERM → stops at once and writes 950. Live re-test pending. Failed run kept as `experiments/20260924_165818_ra03_test02_agl20_INVALID_no_imu_capture/`.
 - **Settle rule tuned (2026-09-24):** hover drift at 20 m AGL sat at 0.21 m/s, just above the first 0.2 m/s limit, so a run aborted after 60 s. Limit is now 0.35 m/s (then on station in 1.5 s). An aborted start removes its own empty capture folders.
 - **`survey_topview.py` does not take off:** with the drone on the ground it "surveys" from 0.2 m. Run `Rig.ensure_airborne` first (bad 0.2 m survey output was deleted, it held only a ground-level image).
+
+### Test-track pitfalls (2026-09-26, positive control)
+- **IMU `time_stamp` changes on every RPC read:** counting distinct time stamps gave 387 "updates"/s for a parked
+  Husky. Count genuine updates as reads where any acceleration/gyro value changed (as `check_capture.py` does): 78.6/s.
+  Fixed in `scripts/build_test_track.py` (`imu_rate`) before any result used it.
+- **Drone ignored a 2.7 m move** (`tt_probe.py photo` from E 8.3 to E 11 at 20 m): the photos duplicated the
+  previous position. Always read the drone position from the photo's JSON; 3 duplicate frames were excluded
+  (`results/20260926_test_track/frames/_excluded_drone_did_not_move/`).
+- **Lateral drift in rock strips:** the capture holds heading, not the lane; rocks push the Husky ~1 m sideways over
+  31 m (run01: E 8.0 -> 9.0). `route.json` records actual start/end; strips are 12 m wide so runs stay inside.
+- **`rae check` printed the wrong Welch setting:** the segment table header said "Welch Hann 128" while
+  `check_capture.py` computes with the label default (`welch_psd`, periodic Hann, nperseg = min(256, n), 50 %),
+  as its own `segments_method` in check JSON records. Fixed the printed text only (2026-09-26); numbers unchanged.

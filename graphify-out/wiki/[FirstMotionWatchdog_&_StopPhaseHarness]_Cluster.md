@@ -1,6 +1,6 @@
 # [FirstMotionWatchdog & StopPhaseHarness] Cluster
 
-> 87 nodes · cohesion 0.05
+> 85 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [._goal_status_callback()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1334) (4 connections)
 - [._stop_failure()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1686) (4 connections)
 - [LifecycleReadinessStatus](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L71) (4 connections)
-- *... and 62 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Class Diagram
 
@@ -46,9 +46,6 @@ classDiagram
         +._twist_callback()
         +._twist_stamped_callback()
         +._check_velocity()
-    }
-    class LifecycleNodeReadiness {
-        +j100_first_motion_watchdog.py()
     }
     class LifecycleReadinessStatus {
         +j100_first_motion_watchdog.py()
@@ -76,7 +73,7 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 328 (85%)
+- EXTRACTED: 324 (85%)
 - INFERRED: 56 (15%)
 - AMBIGUOUS: 0 (0%)
 

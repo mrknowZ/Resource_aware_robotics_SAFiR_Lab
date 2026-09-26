@@ -148,3 +148,16 @@ experiments/*_locate_road/*.png
 # Per-fold dataset copies written by loro_cv.py under a results/<run>/models/ step
 # folder (the results/*/fold_*/ rule above covers only one level). Regenerable.
 results/*/models/fold_*/
+
+# 2026-09-26: raw streams and images in ANY experiments/ folder (probe and test
+# folders such as experiments/*_tt_h1/ are not named *_capture). Already-tracked
+# files (the three LFS captures) are unaffected; record files (json/md/txt logs)
+# stay visible.
+experiments/**/imu.txt
+experiments/**/pose_world_frame.txt
+experiments/**/*.png
+experiments/**/*.jpg
+experiments/**/*.npy
+experiments/**/*.npz
+# full-size frames of the test track (4 MB PNGs); 800 px JPEG copies are tracked
+results/20260926_test_track/frames/**/*.png

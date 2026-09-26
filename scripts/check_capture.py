@@ -216,7 +216,7 @@ def main():
     if segs:
         print(f"\nVibration by distance along the track (track length {res['track_length_m']} m)")
         print("  genuine IMU updates; az resampled to 100 Hz; Mz = ln(1 + 1-15 Hz band power),"
-              " Welch Hann 128, 50 % overlap")
+              " Welch = label default (periodic Hann, nperseg = min(256, n), 50 % overlap)")
         print(f"  {'segment':<24}{'n':>6}{'dur s':>7}{'m/s':>6}{'acc-z std':>11}{'Mz':>10}"
               f"{'roll-rate':>11}{'pitch-rate':>12}")
         for name, s in segs.items():

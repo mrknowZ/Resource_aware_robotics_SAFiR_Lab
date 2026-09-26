@@ -1,0 +1,141 @@
+{
+ "generated": "2026-09-26T06:48:45",
+ "script": "scripts/build_test_track.py",
+ "spec": {
+  "name": "scatter_collision_test_lane_E7",
+  "strips": [],
+  "single_objects": [
+   {
+    "asset": "SM_Scatter_05",
+    "n": 17.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0
+   },
+   {
+    "asset": "SM_Scatter_03_A",
+    "n": 22.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0
+   },
+   {
+    "asset": "SM_Scatter_03_B",
+    "n": 29.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0
+   },
+   {
+    "asset": "SM_Scatter_04_B",
+    "n": 34.5,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0
+   },
+   {
+    "asset": "SM_Rock_S_02",
+    "n": 38.0,
+    "e": 7.28,
+    "scale": 0.06,
+    "sink_m": 0.0
+   },
+   {
+    "asset": "SM_Rock_S_01",
+    "n": 41.5,
+    "e": 7.28,
+    "scale": 0.06,
+    "sink_m": 0.0
+   }
+  ]
+ },
+ "seed": 0,
+ "dry_run": false,
+ "ground_cache": "scatter_test/ground_grid.npz",
+ "ground_bbox": [
+  15.5,
+  43.0,
+  5.5,
+  8.780000000000001
+ ],
+ "ground_survey_agl": 10.0,
+ "spawn_seconds": 0.03835272789001465,
+ "tt_objects_in_scene": 6,
+ "parked_imu_updates_per_s": 386.75830745445637,
+ "objects": {
+  "_single": [
+   {
+    "asset": "SM_Scatter_05",
+    "n": 17.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 0.4859186172485348,
+    "z": 0.4859186172485348,
+    "name": "TT_X_00000x",
+    "spawned_name": "TT_X_00000x"
+   },
+   {
+    "asset": "SM_Scatter_03_A",
+    "n": 22.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 0.5171686172485348,
+    "z": 0.5171686172485348,
+    "name": "TT_X_00001x",
+    "spawned_name": "TT_X_00001x"
+   },
+   {
+    "asset": "SM_Scatter_03_B",
+    "n": 29.0,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 0.7727571487426754,
+    "z": 0.7727571487426754,
+    "name": "TT_X_00002x",
+    "spawned_name": "TT_X_00002x"
+   },
+   {
+    "asset": "SM_Scatter_04_B",
+    "n": 34.5,
+    "e": 7.0,
+    "scale": 1.0,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 0.8743196487426754,
+    "z": 0.8743196487426754,
+    "name": "TT_X_00003x",
+    "spawned_name": "TT_X_00003x"
+   },
+   {
+    "asset": "SM_Rock_S_02",
+    "n": 38.0,
+    "e": 7.28,
+    "scale": 0.06,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 0.9543453216552731,
+    "z": 0.9543453216552731,
+    "name": "TT_X_00004x",
+    "spawned_name": "TT_X_00004x"
+   },
+   {
+    "asset": "SM_Rock_S_01",
+    "n": 41.5,
+    "e": 7.28,
+    "scale": 0.06,
+    "sink_m": 0.0,
+    "yaw_deg": 0.0,
+    "ground_z": 1.055907821655273,
+    "z": 1.055907821655273,
+    "name": "TT_X_00005x",
+    "spawned_name": "TT_X_00005x"
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 50 nodes · cohesion 0.07
+> 49 nodes · cohesion 0.07
 
 ## Key Concepts
 
@@ -22,14 +22,14 @@
 - [loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L1) (5 connections)
 - [run_checked()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L64) (5 connections)
 - [finite_array()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L16) (5 connections)
-- [test_scripted_import_does_not_certify_unknown_clock()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L79) (5 connections)
 - [read_csv()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L118) (3 connections)
 - [test_clock_offset_and_stale_images_are_rejected()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L89) (3 connections)
 - [test_fixture_end_to_end_reproducible()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L63) (3 connections)
 - [test_gap_during_travel_window_rejected()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L100) (3 connections)
 - [test_label_scale_and_nyquist_rejection()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L40) (3 connections)
 - [test_reject_missing_irregular_and_short_windows()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L47) (3 connections)
-- *... and 25 more nodes in this community*
+- [test_stationary_data_cannot_generate_dataset()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L79) (3 connections)
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 123 (57%)
-- INFERRED: 93 (43%)
+- EXTRACTED: 122 (58%)
+- INFERRED: 89 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

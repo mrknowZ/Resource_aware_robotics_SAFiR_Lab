@@ -98,3 +98,48 @@
 - A teleported drone keeps an arbitrary yaw (it was 156°), so nadir photos are rotated. Command `YawMode(False, 0)`
   for north-up images and read the yaw back.
 - **UE 5.4 ray-tracing crash also in standalone (2026-09-26):** the standalone RA01 simulator crashed after ~20 min idle with the same `FVulkanRayTracingScene` assertion (`experiments/20260926_021756_sim_start/unreal.log`). **Fix:** launch with `-noraytracing` (VulkanRHI switch): `start_cesium_sim.py --ue-arg=-noraytracing`; `rae sim start --ue 54` now adds it by default (`--raytracing` to keep it). The relaunched simulator ran 3 h 46 min+ without a crash. Images differ slightly from ray-traced ones (lighting/shadows), so keep one setting within a dataset — all test-track captures use `-noraytracing`.
+
+### Runtime-spawned props on RA01: what has collision and where to put it (2026-09-26, test track, workstream S)
+- **Spawn API pitfall (from source, not triggered):** `WorldSimApi::spawnObject` does `asset_map.Find(name)` and then
+  `load_asset->IsValid()` with no null check, so an asset name that is not in `simListAssets()` would crash Unreal.
+  Only spawn names from that list (`scripts/build_test_track.py` checks every asset first). The asset map holds short
+  names (e.g. `SM_Rock_S_01`), 105 entries on RA01. Spawned objects use session NED; `simGetObjectPose` returns the
+  requested pose exactly.
+- **Rocks collide, scatter does not:** `SM_Rock_S_01` (3-rock cluster, tallest 0.875 m at scale 1) at scale 0.12
+  in a wheel track gives a clear, repeatable bump (acc-z std rock zone / bare 4.65 and 4.53, roll-rate std 12.8x; two
+  passes, `experiments/20260926_tt_h1/drive02_rockC`, `drive03_rockC_repeat`). `SM_Scatter_05/03_A/03_B/04_B` at scale 1
+  gave **no** response at all (per-metre acc-z/roll-rate std identical to the bare baseline, `drive05_scatter_test_E7`).
+- **Symptom (v2 track):** 1440 small rocks (6-9 cm) in a strip were not felt at all (acc-z std 0.11 vs 0.15 on bare
+  ground); 384 coarse rocks (11-13 cm) were felt only in patches (`drive06_v2_screen_E8`).
+- **Cause:** the landscape **collision** surface lies **5-9 cm (median 7 cm) above the rendered ground** over the track
+  (Region A). Rocks were placed on the visible ground (drone depth), i.e. buried 4-8 cm below the surface the Husky
+  drives on. The single H1 rock worked only because its tallest part (10.5 cm) was centred on the wheel line.
+- **How found:** exact repeat of the H1 rock still worked (`drive09`, so the simulator was fine); two test rocks placed
+  from the depth grid gave nothing (`drive07`/`drive08`, also in a clean scene); rock z minus Husky z differed by 12 cm
+  between the working and failing spots; physics-enabled probes fell **through** the landscape (see next bullet), so a
+  line-trace probe was used: `simTestLineOfSightBetweenPoints` + binary search (`experiments/20260926_tt_h1/
+  collision_probe/los_probe.py`), validated on a spawned cylinder (centred to 1 mm, top within 1.5 cm of its render).
+- **Fix:** `scripts/build_test_track.py --ground-source collision` (default): 0.5 m grid of vertical traces (32 s for
+  63x31 points), 3x3 median, bilinear lookup; rocks stand on that surface (+1 cm sink). They float ~7 cm above the
+  visible dirt (invisible from 20 m, except that their shadows make them easier to see).
+- **Evidence:** v3 screening drive: acc-z std fine 1.34 / smooth 0.17 / coarse 2.35 m/s^2 (`drive10_v3_screen_E8`);
+  first capture `experiments/20260926_071932_tt_run01_capture`: Mz fine 0.823 / smooth 0.031 / coarse 1.866.
+- **Physics-enabled spawned objects fall through the landscape:** `simSpawnObject(..., physics_enabled=True)` cylinders
+  dropped from 3-30 cm above the ground fell straight through it (z +92 m after 4 s;
+  `experiments/20260926_tt_h1/collision_probe/drop_test*.txt`). Do not use falling props to find the ground.
+- **Line traces use the Unreal world origin, not the PlayerStart:** `testLineOfSightBetweenPoints` converts GeoPoints
+  with the settings origin (default 47.641468, -122.140165, 122 m) to NED relative to the Unreal world origin; session
+  NED = world NED - (-133.96, -118.16, -1.60) on RA01 (PlayerStart). Conversion code in `build_test_track.py`.
+- **Density vs visibility at 20 m:** 5 clusters/m2 (v1) was barely visible (smooth vs coarse Cohen's d <= 0.65);
+  v3 (18/m2 fine, 4/m2 coarse, 2112 objects) separable (d 2.3-3.2, 2 m tiles; `results/20260926_test_track/frames/`).
+  2112 static props cost ~25 % of the frame rate (parked IMU 78.6 -> 59.8 genuine updates/s; driving 65/s).
+
+### RA01 Region A: an invisible roadside fence stops the Husky (2026-09-26)
+- **Symptom:** a drive north from (7, 7) stopped dead at N 8.84 (speed 0.83 -> 0.15 m/s in 0.2 s), pushing for 3 s.
+- **Cause:** a wire fence (`Spline_Fence` actor) parallel to the road, ~11 m from its centreline. From 20-60 m the
+  wires are invisible and the posts look like small logs. Posts (1.2-1.4 m) found in 20 m depth at about
+  (7.5, 9.1), (10.3, 6.1), (12.9, 3.1), (15.3, -0.1), (17.7, -3.3), (20.1, -6.3); line heading ~ -51 deg;
+  fence N at lane E: N_f(E) = 7.5 - 0.8085 (E - 9.1).
+- **How found:** the Husky's front camera (`experiments/20260926_tt_h1/stuck_front_cam.png`).
+- **Fix:** test-track lanes start at N >= N_f(E) + 2.5 (N 13.5 for E 5-11). Kept as
+  `experiments/20260926_tt_h1/drive01_rockB_INVALID_blocked_by_fence`.

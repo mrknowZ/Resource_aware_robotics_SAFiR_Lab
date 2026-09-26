@@ -1,0 +1,63 @@
+    placed (13.50,6.98,0.33) heading -0.3 deg; ground under drone 20.3 m; resting
+Husky at (13.50,6.98) heading -0.3 (off -0.3)
+running: /home/holetown/resource_aware_exploration/tools/rae capture --heading 0 --distance 31 --agl 20 --tag tt_run11 -- --throttle-ki 0.3
+N frames=4
+t=   5.2s spd= 0.89 hdg_err=  +0.5deg usable=   4.0s husky= 3.22/11.5m SEEN frames=5
+t=   6.4s spd= 0.86 hdg_err=  -0.4deg usable=   5.0s husky= 3.96/11.5m SEEN frames=6
+t=   7.7s spd= 0.89 hdg_err=  -1.2deg usable=   6.0s husky= 4.04/11.5m SEEN frames=7
+t=   8.9s spd= 0.87 hdg_err=  +0.1deg usable=   7.0s husky= 3.74/11.5m SEEN frames=8
+t=  10.1s spd= 0.89 hdg_err=  +1.3deg usable=   8.0s husky= 3.60/11.5m SEEN frames=9
+t=  11.4s spd= 0.92 hdg_err=  +0.5deg usable=   9.0s husky= 3.53/11.5m SEEN frames=10
+t=  12.6s spd= 0.98 hdg_err=  +0.3deg usable=  10.0s husky= 3.65/11.5m SEEN frames=11
+t=  13.9s spd= 1.12 hdg_err=  +0.2deg usable=  11.0s husky= 3.59/11.5m SEEN frames=12
+t=  15.1s spd= 1.22 hdg_err=  +0.1deg usable=  12.0s husky= 3.40/11.5m SEEN frames=13
+t=  16.4s spd= 1.08 hdg_err=  +0.1deg usable=  13.0s husky= 3.41/11.5m SEEN frames=14
+t=  17.6s spd= 1.04 hdg_err=  -0.1deg usable=  14.0s husky= 3.62/11.5m SEEN frames=15
+t=  18.8s spd= 1.09 hdg_err=  -0.2deg usable=  15.0s husky= 3.83/11.5m SEEN frames=16
+t=  20.1s spd= 0.92 hdg_err=  -0.2deg usable=  16.0s husky= 3.94/11.5m SEEN frames=17
+t=  21.3s spd= 1.00 hdg_err=  -0.2deg usable=  17.0s husky= 3.94/11.5m SEEN frames=18
+t=  22.5s spd= 0.88 hdg_err=  -0.3deg usable=  18.0s husky= 3.86/11.5m SEEN frames=19
+t=  23.8s spd= 0.89 hdg_err=  -2.0deg usable=  19.0s husky= 3.64/11.5m SEEN frames=20
+t=  25.0s spd= 0.88 hdg_err=  -0.9deg usable=  20.0s husky= 3.57/11.5m SEEN frames=21
+t=  26.2s spd= 0.86 hdg_err=  -9.1deg usable=  21.0s husky= 3.73/11.5m SEEN frames=22
+t=  27.5s spd= 0.91 hdg_err=  -8.1deg usable=  22.0s husky= 3.78/11.5m SEEN frames=23
+t=  28.7s spd= 0.94 hdg_err=  -4.4deg usable=  23.0s husky= 3.67/11.5m SEEN frames=24
+t=  29.9s spd= 0.92 hdg_err=  -3.3deg usable=  24.0s husky= 3.46/11.5m SEEN frames=25
+t=  31.1s spd= 0.88 hdg_err=  -1.7deg usable=  25.0s husky= 3.57/11.5m SEEN frames=26
+t=  32.4s spd= 0.91 hdg_err=  -2.3deg usable=  26.0s husky= 3.75/11.5m SEEN frames=27
+t=  33.6s spd= 0.91 hdg_err=  -2.0deg usable=  27.0s husky= 3.77/11.5m SEEN frames=28
+reached planned distance 31.0 m
+DONE frames=28 (28 with the Husky in frame) imu_rows=13668 usable=27.1s -> /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture
+Capture folder: experiments/20260926_073157_tt_run11_capture   (terminal output saved there as capture_stdout.txt)
+Capture: /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture
+Gates (scripts/run_route_session.py check_run)
+  travel 31.22 m, frames 28, Husky in frame 100%, drone tilt p95 5.0 deg, drone in height band 100%
+  ground/reported speed 0.928/0.91 m/s, IMU 66.2 genuine updates/s (13668 rows at 333.4 Hz)
+  RESULT: PASS
+IMU (whole capture, all rows)
+  acc-z std 1.3597 m/s^2; gyro std x/y/z 0.18788/0.19789/0.06419 rad/s
+wrote /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture/check.json
+Output folder: experiments/20260926_073157_tt_run11_capture
+[rae] in /home/holetown/resource_aware_exploration, running:
+  /home/holetown/hercules_ws/herculesvenv/bin/python -u scripts/drive_straight_capture.py --hover-agl 20 --lead 4 --drone-update-s 2 --drone-vmax 2 --max-distance 31 --heading-deg 0 --target-speed 0.9 --duration 59 --tag tt_run11 --throttle-ki 0.3
+[rae] in /home/holetown/resource_aware_exploration, running:
+  cp -- /home/holetown/Documents/AirSim/settings.json experiments/20260926_073157_tt_run11_capture/airsim_settings.json
+[rae] in /home/holetown/resource_aware_exploration, running:
+  /home/holetown/hercules_ws/herculesvenv/bin/python scripts/check_capture.py experiments/20260926_073157_tt_run11_capture
+route.json -> /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture/route.json; strips crossed: ['S1', 'S2', 'S3']
+Capture: /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture
+Gates (scripts/run_route_session.py check_run)
+  travel 31.22 m, frames 28, Husky in frame 100%, drone tilt p95 5.0 deg, drone in height band 100%
+  ground/reported speed 0.928/0.91 m/s, IMU 66.2 genuine updates/s (13668 rows at 333.4 Hz)
+  RESULT: PASS
+IMU (whole capture, all rows)
+  acc-z std 1.3597 m/s^2; gyro std x/y/z 0.18788/0.19789/0.06419 rad/s
+Vibration by distance along the track (track length 31.24 m)
+  genuine IMU updates; az resampled to 100 Hz; Mz = ln(1 + 1-15 Hz band power), Welch = label default (periodic Hann, nperseg = min(256, n), 50 % overlap)
+  segment                      n  dur s   m/s  acc-z std        Mz  roll-rate  pitch-rate
+  fine_gravel_2p5_8p4m       419    6.7  0.87     1.2015   0.72840     0.1374      0.1493  
+  smooth_12p5_18p3m          355    5.2  1.11     0.1619   0.01404     0.0343      0.0741  
+  coarse_rock_22p5_28p5m     461    6.8  0.89     2.5176   1.92500     0.3540      0.3793  
+  (std columns: m/s^2 for acc-z, rad/s for roll/pitch rate)
+wrote /home/holetown/resource_aware_exploration/experiments/20260926_073157_tt_run11_capture/check_20260926_073250.json
+CAPTURE_DIR experiments/20260926_073157_tt_run11_capture

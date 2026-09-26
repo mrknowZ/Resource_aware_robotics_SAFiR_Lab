@@ -2,12 +2,12 @@
   "hotspots": [
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.773,
+      "risk": 0.765,
       "type": "CLASS"
     },
     {
       "label": "SpawnGuard",
-      "risk": 0.601,
+      "risk": 0.595,
       "type": "CLASS"
     },
     {
@@ -17,20 +17,20 @@
     },
     {
       "label": "main()",
-      "risk": 0.389,
+      "risk": 0.387,
       "type": "FUNCTION"
     },
     {
       "label": "HerculesROSBridge",
-      "risk": 0.377,
+      "risk": 0.373,
       "type": "CLASS"
     }
   ],
   "blast_radius": {
-    "save()": 34,
+    "save()": 35,
+    "convert()": 29,
     "plan_astar()": 28,
-    "convert()": 28,
-    "FirstMotionWatchdog": 28,
-    "load_dino_costmap()": 27
+    "load_dino_costmap()": 28,
+    "FirstMotionWatchdog": 28
   }
 }

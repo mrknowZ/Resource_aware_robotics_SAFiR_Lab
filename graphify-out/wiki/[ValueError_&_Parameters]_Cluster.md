@@ -1,20 +1,20 @@
 # [ValueError & Parameters] Cluster
 
-> 142 nodes · cohesion 0.03
+> 144 nodes · cohesion 0.03
 
 ## Key Concepts
 
 - **ValueError** (55 connections)
 - [Parameters](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/core.py#L13) (23 connections)
-- [sha256()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L12) (21 connections)
+- [sha256()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L12) (22 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L107) (16 connections)
+- [evaluate()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L149) (15 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L90) (15 connections)
-- [evaluate()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L149) (14 connections)
-- [load_backbone()](file:///home/holetown/resource_aware_exploration/ml/dinov2/features.py#L57) (13 connections)
+- [load_backbone()](file:///home/holetown/resource_aware_exploration/ml/dinov2/features.py#L57) (14 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L73) (13 connections)
 - [estimate()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/core.py#L53) (12 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py#L73) (12 connections)
+- [evaluate()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L172) (11 connections)
 - [baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L1) (10 connections)
-- [evaluate()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L172) (10 connections)
 - [Patches](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L38) (10 connections)
 - [StubBackbone](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py#L16) (10 connections)
 - [test_fixture_training_evaluation_and_integrity()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_regressor.py#L41) (10 connections)
@@ -29,7 +29,7 @@
 - [test_geometry.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_geometry.py#L1) (8 connections)
 - [build_model()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L97) (8 connections)
 - [DinoV2Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L64) (8 connections)
-- *... and 117 more nodes in this community*
+- *... and 119 more nodes in this community*
 
 ## Class Diagram
 
@@ -44,6 +44,9 @@ classDiagram
     class Parameters {
         +core.py()
         +.__post_init__()
+    }
+    class LifecycleNodeReadiness {
+        +j100_first_motion_watchdog.py()
     }
     class DinoV2Regressor {
         +regressor.py()
@@ -108,8 +111,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 383 (54%)
-- INFERRED: 321 (46%)
+- EXTRACTED: 387 (54%)
+- INFERRED: 327 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

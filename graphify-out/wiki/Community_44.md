@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- [search_routes.py](file:///home/holetown/resource_aware_exploration/scripts/search_routes.py#L1) (1 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/search_routes.py#L26) (1 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py#L36) (1 connections)
+- [drone_follow.py](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py#L1) (1 connections)
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/search_routes.py](file:///home/holetown/resource_aware_exploration/scripts/search_routes.py)
+- [/home/holetown/resource_aware_exploration/scripts/drone_follow.py](file:///home/holetown/resource_aware_exploration/scripts/drone_follow.py)
 
 ## Audit Trail
 

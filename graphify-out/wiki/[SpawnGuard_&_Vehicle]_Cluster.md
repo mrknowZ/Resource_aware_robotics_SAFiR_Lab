@@ -1,10 +1,10 @@
 # [SpawnGuard & Vehicle] Cluster
 
-> 81 nodes · cohesion 0.06
+> 91 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (24 connections)
+- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (27 connections)
 - [SpawnGuard](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L698) (22 connections)
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
@@ -24,17 +24,21 @@
 - [.final_verify()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1323) (8 connections)
 - [.advance()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L491) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1645) (7 connections)
+- [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
+- [.reset()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L317) (6 connections)
 - [.hold()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L926) (6 connections)
-- [Stepper](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L470) (6 connections)
-- [quat_to_rpy()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L340) (5 connections)
-- *... and 56 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
+    class MapFreshnessProbe {
+        +j100_map_freshness_probe.cpp()
+        +.MapFreshnessProbe()
+    }
     class Aborted {
         +spawn_guard.py()
     }
@@ -48,6 +52,12 @@ classDiagram
     class Sample {
         +spawn_guard.py()
         +.contact_age()
+    }
+    class SettleTracker {
+        +spawn_guard.py()
+        +.__init__()
+        +.reset()
+        +.update()
     }
     class SpawnGuard {
         +spawn_guard.py()
@@ -90,12 +100,13 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 
 ## Audit Trail
 
-- EXTRACTED: 388 (95%)
-- INFERRED: 21 (5%)
+- EXTRACTED: 412 (94%)
+- INFERRED: 28 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

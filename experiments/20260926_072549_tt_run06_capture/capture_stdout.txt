@@ -1,0 +1,48 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=0.709  drone target z=-18.291  holding heading 180.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.29 m, speed 0.00 m/s, tilt 0.0 deg, 1.5 s)
+simulator-clock origin t0_ns=1790421949228656000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790421949228656000 (pose source verified to 4.61e-05 m)
+
+*** DRIVING 59s at 0.90 m/s -- no LiDAR ***
+
+t=   0.3s spd=-0.00 hdg_err=  -0.1deg usable=   0.0s husky= 4.23/11.5m SEEN frames=1
+t=   1.5s spd= 0.92 hdg_err=  +0.0deg usable=   1.0s husky= 3.38/11.5m SEEN frames=2
+t=   2.8s spd= 0.93 hdg_err=  -0.3deg usable=   2.0s husky= 2.31/11.5m SEEN frames=3
+t=   4.0s spd= 0.86 hdg_err=  -0.8deg usable=   3.0s husky= 2.51/11.5m SEEN frames=4
+t=   5.2s spd= 0.85 hdg_err=  +0.8deg usable=   4.0s husky= 3.25/11.5m SEEN frames=5
+t=   6.4s spd= 0.11 hdg_err= -19.7deg usable=   4.3s husky= 4.51/11.5m SEEN frames=6
+t=   7.7s spd= 0.88 hdg_err= -28.5deg usable=   4.3s husky= 4.67/11.5m SEEN frames=7
+t=   8.9s spd= 0.85 hdg_err=  -9.1deg usable=   4.7s husky= 3.69/11.5m SEEN frames=8
+t=  10.1s spd= 0.81 hdg_err=  -7.8deg usable=   5.7s husky= 2.66/11.5m SEEN frames=9
+t=  11.4s spd= 0.85 hdg_err=  -5.9deg usable=   6.7s husky= 2.14/11.5m SEEN frames=10
+t=  12.6s spd= 0.75 hdg_err=  -8.5deg usable=   7.7s husky= 2.76/11.5m SEEN frames=11
+t=  13.9s spd= 0.87 hdg_err=  -6.4deg usable=   8.7s husky= 3.60/11.5m SEEN frames=12
+t=  15.1s spd= 0.87 hdg_err=  -5.2deg usable=   9.7s husky= 4.14/11.5m SEEN frames=13
+t=  16.3s spd= 0.90 hdg_err=  -4.2deg usable=  10.7s husky= 4.10/11.5m SEEN frames=14
+t=  17.6s spd= 0.89 hdg_err=  -2.9deg usable=  11.7s husky= 3.58/11.5m SEEN frames=15
+t=  18.8s spd= 0.86 hdg_err=  -2.1deg usable=  12.7s husky= 3.47/11.5m SEEN frames=16
+t=  20.1s spd= 0.87 hdg_err=  -0.9deg usable=  13.7s husky= 3.57/11.5m SEEN frames=17
+t=  21.3s spd= 0.88 hdg_err=  -0.6deg usable=  14.7s husky= 3.78/11.5m SEEN frames=18
+t=  22.5s spd= 0.88 hdg_err=  -0.6deg usable=  15.7s husky= 3.86/11.5m SEEN frames=19
+t=  23.8s spd= 0.87 hdg_err=  -0.4deg usable=  16.7s husky= 3.62/11.5m SEEN frames=20
+t=  25.0s spd= 0.85 hdg_err=  -0.4deg usable=  17.7s husky= 3.53/11.5m SEEN frames=21
+t=  26.3s spd= 0.87 hdg_err=  -0.3deg usable=  18.7s husky= 3.60/11.5m SEEN frames=22
+t=  27.5s spd= 0.86 hdg_err=  -0.0deg usable=  19.7s husky= 3.72/11.5m SEEN frames=23
+t=  28.7s spd= 0.86 hdg_err=  +0.5deg usable=  20.7s husky= 3.83/11.5m SEEN frames=24
+t=  30.0s spd= 0.87 hdg_err=  +2.2deg usable=  21.7s husky= 3.70/11.5m SEEN frames=25
+t=  31.2s spd= 0.88 hdg_err=  +2.3deg usable=  22.7s husky= 3.62/11.5m SEEN frames=26
+t=  32.4s spd= 0.87 hdg_err=  +2.0deg usable=  23.7s husky= 3.54/11.5m SEEN frames=27
+t=  33.6s spd= 0.87 hdg_err=  +3.1deg usable=  24.7s husky= 3.65/11.5m SEEN frames=28
+t=  34.9s spd= 0.85 hdg_err=  +4.7deg usable=  25.7s husky= 3.84/11.5m SEEN frames=29
+t=  36.1s spd= 0.86 hdg_err=  +1.7deg usable=  26.7s husky= 3.78/11.5m SEEN frames=30
+t=  37.3s spd= 0.89 hdg_err=  +1.8deg usable=  27.7s husky= 3.62/11.5m SEEN frames=31
+reached planned distance 31.0 m
+
+DONE frames=31 (31 with the Husky in frame) imu_rows=14956 usable=28.2s -> /home/holetown/resource_aware_exploration/experiments/20260926_072549_tt_run06_capture

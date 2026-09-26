@@ -6,9 +6,9 @@ Status: RUNNING
 it does nothing.)
 
 ## Workstreams
-- [ ] S1 spawn feasibility (H1): assets listed, one object spawned, visible at 20 m, drive-over response
-- [ ] S2 track built + calibrated (H2, H3): `scripts/build_test_track.py`, layout.json, per-strip vibration and images
-- [ ] S3 captures: ≥ 12 valid runs across the strips
+- [x] S1 H1 PASS — spawned SM_Rock_S_01 felt (acc-z std 4.5-4.7x, roll 12.8x); scatter meshes have no collision; rocks must sit on the landscape COLLISION surface (5-9 cm above rendered ground)
+- [x] S2 H2+H3 PASS — track seed 0: S1 fine gravel N15-23, S2 smooth N25-33, S3 coarse rock N35-43 (E2-14, 2112 objects); median Mz smooth 0.015 / fine 0.73 / coarse 1.85; strips visually separable at 20 m (Cohen d 2.65-3.24)
+- [x] S3 14 valid runs (tt_run01-14, 31 m, 7 N + 7 S, 20 m AGL, all gates pass); per-strip Mz independently re-verified by main session
 - [x] P1 pipeline script + dry run — `scripts/positive_control_pipeline.py`, 16 new tests; dry run reproduced the documented round-2 oracle null (d RMSE +0.00146, CI [-0.017,+0.040]); DINOv3 needs a network fetch (untested offline)
 - [x] R1 real-data readiness checklist — `docs/plans/REAL_DATA_READINESS_CHECKLIST.md` (3c52eb1; reviewed, 3 errors corrected)
 - [ ] E1 dataset + surface labels
@@ -17,7 +17,7 @@ it does nothing.)
 - [ ] main: knowledge base, commits, summary for the user
 
 ## Agents running (updated by main)
-- S sim-engineer (Opus 5.5) — 1st agent cut off by the usage limit (~06:10) after the site survey; **resumed 06:30** (2nd agent); status file: results/20260926_test_track/STATUS.md
+- S sim-engineer (Opus 5.5) — DONE (2nd agent, 06:30-07:50)
 - P pipeline-builder (Sonnet 5) — DONE
 - R real-data checklist (Haiku 4.5) — DONE
 

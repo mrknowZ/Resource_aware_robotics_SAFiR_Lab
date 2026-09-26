@@ -1,0 +1,39 @@
+{
+  "created": "20260926_072701",
+  "drive_mode": "autonomous_straight_no_lidar",
+  "human_teleop": false,
+  "note": "Heading-hold driving with closed-loop speed. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
+  "ground_ned_z": 0.5873838067054749,
+  "clock": "simulator",
+  "t0_ns": 1790422021757430000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.9,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "stuck": null,
+  "max_distance_m": 31.0,
+  "heading_hold_deg": 0.0,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 36.10647797584534,
+  "frames": 29,
+  "frames_with_husky_in_footprint": 29,
+  "imu_rows": 14192,
+  "usable_motion_s": 25.6
+}
