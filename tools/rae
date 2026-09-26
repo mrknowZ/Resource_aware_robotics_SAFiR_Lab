@@ -1,0 +1,825 @@
+#!/usr/bin/env bash
+# rae -- one command for the everyday tasks of the UAV terrain-awareness project.
+#
+#   rae help               list of commands
+#   rae <command> --help   what one command does, with an example
+#
+# Every command prints the exact command it runs (interpreter, script, arguments)
+# before running it, so you can copy it and run it yourself. rae wraps existing
+# scripts in scripts/; it does not contain research logic of its own.
+# Full guide with recipes: docs/USER_GUIDE.md. How rae is built: tools/README.md.
+#
+# Safety: simulator only. Nothing here talks to a physical robot. Motion happens
+# only on the commands that say so (drone up, husky turn, survey, capture).
+# `rae sim stop` stops only a standalone simulator (-game), found by exact PID;
+# it never touches an editor window.
+set -u
+set -o pipefail
+
+SELF=$(readlink -f "${BASH_SOURCE[0]}")
+REPO=$(cd "$(dirname "$SELF")/.." && pwd)
+CALLER_PWD=$PWD
+
+# Interpreters (docs/CODEBASE_MAP.md; tools/README.md says why each one)
+HPY=/home/holetown/hercules_ws/herculesvenv/bin/python            # simulator / RPC scripts, capture checks
+MLPY=${RAE_ML_PYTHON:-/home/holetown/ros2_env/bin/python3}         # dataset, evaluation, bootstrap
+PLOTPY=$REPO/.venv-terrain/bin/python                               # figures (system matplotlib is broken)
+GPY=/home/holetown/.local/share/graphify-venv/bin/python            # Graphify
+SYSPY=/usr/bin/python3                                              # standard-library-only scripts
+
+UE54=/home/holetown/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor
+PROJ54=/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject
+UE52=/home/holetown/hercules_ws/UE_5.2/Engine/Binaries/Linux/UnrealEditor
+PROJ52=/home/holetown/hercules_ws/HERCULES/Unreal/Environments/Blocks/Blocks.uproject
+
+# Record files `rae backup` adds from untracked capture folders (small text/JSON only)
+RECORD_FILES="metadata.json clock_reference.txt routes.json check.json parity.json gate_result.json top_meta.json capture_stdout.txt session.json session.log start_stdout.txt airsim_settings.json events.txt capture_settings.json search.json routes_found.json imu_derivation.json"
+BACKUP_MAX_BYTES=5242880   # 5 MB
+
+cd "$REPO" || { echo "rae: cannot enter $REPO" >&2; exit 1; }
+
+# --------------------------------------------------------------------------- helpers
+say()  { printf '%s\n' "$*"; }
+die()  { printf 'rae: %s\n' "$*" >&2; exit 1; }
+quote() {  # shell-quote only when needed, so printed commands stay readable and copy-pasteable
+    if [[ $1 =~ ^[A-Za-z0-9_./:=,@%+-]+$ ]]; then printf '%s' "$1"
+    else printf "'%s'" "${1//\'/\'\\\'\'}"; fi
+}
+show() {   # to stderr, so a command's own stdout (e.g. `rae status --json`) stays clean
+    local a
+    {
+        printf '\n[rae] in %s, running:\n ' "$REPO"
+        for a in "$@"; do printf ' '; quote "$a"; done
+        printf '\n\n'
+    } >&2
+}
+run()  { show "$@"; "$@"; }
+is_num() { [[ ${1:-} =~ ^-?[0-9]+([.][0-9]+)?$ ]]; }
+between() { awk -v x="$1" -v lo="$2" -v hi="$3" 'BEGIN { exit !(x >= lo && x <= hi) }'; }
+wants_help() { local a; for a in "$@"; do case $a in -h|--help) return 0 ;; esac; done; return 1; }
+
+# A path the user typed: relative to where rae was started if it exists there,
+# else relative to the repository. Printed relative to the repository when inside it.
+userpath() {
+    local p=$1 abs
+    if [[ $p = /* ]]; then abs=$p
+    elif [ -e "$CALLER_PWD/$p" ]; then abs=$(readlink -f -- "$CALLER_PWD/$p")
+    else abs=$REPO/$p; fi
+    abs=${abs%/}
+    if [[ $abs == "$REPO"/* ]]; then printf '%s' "${abs#"$REPO"/}"; else printf '%s' "$abs"; fi
+}
+
+rpc_open() { ss -ltn 2>/dev/null | grep -qE "127\.0\.0\.1:$1\b"; }
+require_sim() {
+    rpc_open 41452 && rpc_open 41451 ||
+        die "no simulation is running (RPC ports 41451/41452 closed). Start one first: 'rae sim start' or 'rae unreal 54' + Play. Check with 'rae status'."
+    local ok
+    ok=$("$HPY" scripts/sim_status.py --json 2>/dev/null |
+         "$HPY" -c 'import json,sys; print("yes" if json.load(sys.stdin).get("sim", {}).get("answered") else "no")' 2>/dev/null)
+    [ "$ok" = yes ] ||
+        die "the RPC ports are open but the simulation does not answer (crashed, frozen or Play stopped?). Run 'rae status' for details."
+}
+
+# Python processes running a script that drives the simulator. Matching is on the
+# script file name of a python process only, so this shell, awk and grep never match.
+drivers_running() {
+    ps -eo pid=,args= | awk '
+        { n = split($2, a, "/"); if (a[n] !~ /^python/) next
+          for (i = 3; i <= NF; i++) { m = split($i, b, "/"); s = b[m]
+            if (s ~ /^(drive_straight_capture|run_route_session|survey_topview|drone_up|husky_turn|start_cesium_sim|imu_logger|ue54_parity_probe|drone_follow|run_corridor_session|capture_landscape_runs|autonomous_avoid_capture|hercules_teleop|record_human_drive|record_manual_drive_capture)[.]py$/) {
+                print "  PID " $1 "  " s; break } } }'
+}
+require_idle() {
+    local busy; busy=$(drivers_running)
+    [ -z "$busy" ] && return 0
+    say "Another script is already driving the simulator:"
+    say "$busy"
+    die "only one thing may drive the simulator at a time. Wait for it to finish (or stop it) first."
+}
+
+# PIDs of standalone simulators: argv[0] is .../UnrealEditor and one argument is -game.
+standalone_pids() {
+    ps -eo pid=,args= | awk '{ n = split($2, a, "/"); if (a[n] != "UnrealEditor") next
+                               for (i = 3; i <= NF; i++) if (tolower($i) == "-game") { print $1; break } }'
+}
+
+# --------------------------------------------------------------------------- help
+help_main() { cat <<'EOF'
+rae -- everyday commands for the UAV terrain-awareness project (simulator only)
+
+  Look
+    rae status                         what is running: Unreal, RPC ports, Husky and drone
+  Unreal / simulator
+    rae unreal [54|54-browser|52|52-browser]   open the Unreal editor (menu if no choice)
+    rae sim start [--ue 54|52] [--map /Game/...]   start the standalone simulator
+    rae sim stop [--force]             stop the standalone simulator (never an editor)
+  Move things (simulation only)
+    rae drone up [--agl 10]            get the drone airborne above the Husky
+    rae husky turn <heading_deg>       turn the Husky in place (north 0, east 90)
+    rae survey <name> [--alt 60]       drone photo + depth from above -> experiments/
+    rae capture --heading D --distance M --tag NAME [--agl 10] [--speed 0.9]
+                                       drive straight and record -> experiments/
+  Check and analyse
+    rae check <capture_dir> [--segments 1:7,9:21] [--window-m 2]   gates + vibration
+    rae dataset ...                    build a dataset (scripts/build_route_dataset.py)
+    rae eval ...                       leave-one-run-out evaluation (scripts/loro_cv.py)
+    rae bootstrap <eval_dir>           confidence intervals (scripts/bootstrap_eval.py)
+    rae figures <out_dir>              the 2026-09-24 round figures (plot_round_results.py)
+  Records and code
+    rae index                          rebuild experiments/INDEX.md and results/INDEX.md
+    rae graph [check]                  rebuild / check the Graphify code graph
+    rae backup "<message>" [--dry-run] commit record files + tracked changes, push
+
+  rae <command> --help    details and an example for one command
+  Guide with recipes and troubleshooting: docs/USER_GUIDE.md
+EOF
+}
+
+help_status() { cat <<'EOF'
+rae status [--json]
+  Read-only. Shows running UnrealEditor processes (editor or standalone -game),
+  whether RPC ports 41451 (drone) / 41452 (Husky) are open, and if a simulation
+  answers: vehicle list, Husky position / heading / speed, drone position, tilt
+  and height above the Husky. Only getter calls; 5 s timeout. Safe at any time.
+  Runs: herculesvenv python scripts/sim_status.py
+  Example:  rae status
+EOF
+}
+help_unreal() { cat <<'EOF'
+rae unreal [54 | 54-browser | 52 | 52-browser]
+  Open the Unreal editor via scripts/unreal_launcher.sh.
+    54          UE 5.4 editor, our 5.4 project (Fab, Rural Australia)
+    54-browser  UE 5.4 project browser
+    52          UE 5.2 editor, the 5.2 project
+    52-browser  UE 5.2 project browser
+  No choice: a menu window. Refuses to open a project that is already open.
+  Editor log: ~/hercules_ws/launcher_logs/.
+  Example:  rae unreal 54
+EOF
+}
+help_sim() { cat <<'EOF'
+rae sim start [--ue 54|52] [--map /Game/...] [--rpc-timeout SECONDS]
+  Start the standalone simulator (-game) with scripts/start_cesium_sim.py: the
+  world is slowed (slomo) until the ground has loaded under the Husky, then the
+  Husky lands and the drone is taken off. Prints READY when usable.
+    --ue           54 (default) or 52
+    --map          default /Game/CityMapCalibrated. Rural Australia (5.4 only):
+                   /Game/RuralAustralia/Maps/RuralAustralia_Example_01 (asphalt/gravel road)
+    --rpc-timeout  default 600 s for 5.4 (a first launch compiles shaders), 180 s for 5.2
+  Output: experiments/<YYYYmmdd_HHMMSS>_sim_start/ (unreal.log, start_stdout.txt)
+  Refuses if a simulation already serves RPC.
+  Example:  rae sim start --ue 54 --map /Game/RuralAustralia/Maps/RuralAustralia_Example_01
+
+rae sim stop [--force]
+  Stop the standalone simulator: the one UnrealEditor process started with -game,
+  found by exact PID. Refuses if there is none or more than one. Never stops an
+  editor (an editor may hold unsaved work -- close it from its window). Sends
+  SIGTERM and waits 30 s; --force sends SIGKILL instead.
+  Example:  rae sim stop
+EOF
+}
+help_drone() { cat <<'EOF'
+rae drone up [--agl METRES]
+  SIMULATION ONLY. Get the drone airborne and on station above the Husky
+  (4 m ahead of it, --agl metres up; default 10, allowed 5-60). Uses the proven
+  route-session code (Rig.ensure_airborne, then smooth glide moves).
+  Needed before a survey. Not needed before a capture (capture lifts it itself).
+  Runs: herculesvenv python scripts/drone_up.py
+  Example:  rae drone up --agl 20
+EOF
+}
+help_husky() { cat <<'EOF'
+rae husky turn <heading_deg> [--agl METRES]
+  SIMULATION ONLY. Turn the Husky in place to a heading (degrees from north
+  towards east: north 0, east 90, west -90; |heading| <= 360). It is lifted
+  0.3 m at the same spot with the new heading, dropped, and checked to be
+  resting. The drone follows back onto station (keeps its height unless --agl).
+  Do this before 'rae capture' so the Husky already faces the capture heading.
+  Runs: herculesvenv python scripts/husky_turn.py
+  Example:  rae husky turn -48.2
+EOF
+}
+help_survey() { cat <<'EOF'
+rae survey <name> [--alt METRES] [--point NAME:X:Y ...]
+  SIMULATION ONLY. Take the drone up (rae drone up --agl 10 -- the survey tool
+  does not take off by itself), then fly it to --alt metres (default 60) above
+  the survey point and save a top-down photo and depth map for route planning.
+    --point  NAME:X:Y in simulator metres (NED, X north, Y east). Default C:0:0 =
+             the Husky's spawn point, NOT where the Husky is now. To survey around
+             the Husky, read x/y from 'rae status' and pass --point C:<x>:<y>.
+             Repeat --point for several pictures.
+  At 60 m one picture covers about +-35 m.
+  Output: experiments/<YYYYmmdd>_<name>_survey/<point>/ top_scene.png, top_depth.npy, top_meta.json
+  Example:  rae survey ra01 --alt 60
+EOF
+}
+help_capture() { cat <<'EOF'
+rae capture --heading DEG --distance METRES --tag NAME [--agl 10] [--speed 0.9] [--force] [-- extra args]
+  SIMULATION ONLY. Drive the Husky straight on a heading for a distance while the
+  drone glides above it and photographs the ground; the IMU and poses are logged.
+  The drone is put on station automatically before logging starts.
+  Wraps scripts/drive_straight_capture.py with the settings of the 2026-09-24
+  captures: --lead 4 --drone-update-s 2 --drone-vmax 2, duration = distance/speed + 25 s.
+    --heading   degrees from north towards east (the Husky should already face it:
+                rae refuses if it is more than 10 deg off; turn it with 'rae husky turn';
+                --force skips this check)
+    --distance  metres to drive (1-300)
+    --tag       short name, letters/digits/_/- only (becomes part of the folder name)
+    --agl       drone height above the Husky, m (5-40; 20 doubles the picture footprint)
+    --speed     m/s (0.3-1.5; 0.9 is what past captures used)
+    -- ...      anything after -- goes to drive_straight_capture.py unchanged
+                (e.g. -- --throttle-ki 0.3 to hold speed tighter)
+  Afterwards the terminal output is saved as capture_stdout.txt in the capture
+  folder, ~/Documents/AirSim/settings.json is copied there as airsim_settings.json
+  (the settings snapshot 'rae dataset' needs), and 'rae check' runs on it.
+  Output: experiments/<YYYYmmdd_HHMMSS>_<tag>_capture/
+          (if no capture folder was made, the log is kept in experiments/rae_logs/)
+  Example:  rae capture --heading -48.2 --distance 22 --agl 20 --tag ra01_test04
+EOF
+}
+help_check() { cat <<'EOF'
+rae check <capture_dir> [--segments LIST] [--window-m METRES] [--no-write] [--overwrite]
+  Offline. Scores a capture with the session gates (Husky in frame, drone tilt,
+  drone height band, ground vs reported speed, genuine IMU rate, not stuck) and
+  IMU statistics. Optional vibration per distance along the track:
+    --segments  1:7,9:21  or named  asphalt=1:7,gravel=9:21  (metres from the start)
+    --window-m  2         also cut the whole drive into 2 m windows
+  Per segment: IMU updates, acc-z std, Mz = ln(1 + 1-15 Hz band power), roll/pitch-rate std.
+  Writes check.json in the capture folder if none exists; an existing check.json is a
+  record and is never replaced -- the new result goes to check_<stamp>.json instead
+  (--overwrite replaces it, keeping keys it does not compute).
+  Exit code 1 when a gate fails.
+  Runs: herculesvenv python scripts/check_capture.py
+  Example:  rae check experiments/20260924_173730_ra01_test03_asphalt_to_gravel_capture --segments asphalt=1:7,gravel=9:21
+EOF
+}
+help_dataset() { cat <<'EOF'
+rae dataset OUT --settings SNAPSHOT.json --capture DIR:RUN_ID:TERRAIN[:SETTINGS] [--capture ...]
+  Build one dataset from route captures (scripts/build_route_dataset.py): import,
+  labels (1-15 Hz Mz), 5 m patches, acceptance checks in acceptance.json.
+  Put OUT under datasets/ (e.g. datasets/20260925_ra01). It refuses an existing OUT.
+  Paths are relative to the repository folder.
+  SNAPSHOT = the AirSim settings.json as it was during the captures; 'rae capture'
+  saves one in each capture folder (airsim_settings.json). A 4th field per capture
+  overrides it for that capture.
+  Example:  rae dataset datasets/20260925_ra01 \
+              --settings experiments/<stamp>_ra01_a_capture/airsim_settings.json \
+              --capture experiments/<stamp>_ra01_a_capture:RA1:gravel \
+              --capture experiments/<stamp>_ra01_b_capture:RA2:asphalt
+EOF
+}
+help_eval() { cat <<'EOF'
+rae eval DATASET_JSON WORKDIR [--models resnet18 dinov2 dinov3] [--seeds 0 1 2] [--epochs 40] [--ridge]
+  Leave-one-run-out cross-validation (scripts/loro_cv.py). WORKDIR must be new;
+  put it under results/ (e.g. results/20260925_ra01_eval). Never run two
+  evaluations into one folder. Then run 'rae bootstrap WORKDIR'.
+  Example:  rae eval datasets/20260925_ra01/dataset/dataset.json results/20260925_ra01_eval --seeds 0 1 2 --ridge
+EOF
+}
+help_bootstrap() { cat <<'EOF'
+rae bootstrap EVAL_DIR [--n-boot 5000] [--seed 0]
+  95 % intervals by run (cluster bootstrap) for a finished 'rae eval'
+  (scripts/bootstrap_eval.py). Writes BOOTSTRAP.md and bootstrap_summary.json
+  in EVAL_DIR. A model has learned something only if its RMSE/MAE minus the
+  constant's is below zero with the whole interval below zero.
+  Example:  rae bootstrap results/20260925_ra01_eval
+EOF
+}
+help_figures() { cat <<'EOF'
+rae figures <out_dir>
+  Draw the three summary figures of the 2026-09-24 Cesium rounds
+  (scripts/plot_round_results.py, with .venv-terrain python). It always reads
+  the 2026-09-24 results; <out_dir> is only where the PNGs go.
+  Example:  rae figures results/20260924_figures
+EOF
+}
+help_index() { cat <<'EOF'
+rae index [--dry-run]
+  Rebuild experiments/INDEX.md and results/INDEX.md from the files on disk
+  (scripts/index_records.py, standard-library python).
+  Example:  rae index
+EOF
+}
+help_graph() { cat <<'EOF'
+rae graph           rebuild the Graphify code graph (graphify-out/) after code changes
+rae graph check     only check whether it is current
+  Example:  rae graph check
+EOF
+}
+help_backup() { cat <<'EOF'
+rae backup "<message>" [--dry-run] [--yes] [--allow-delete] [-- PATH...]
+  Safe git backup of your work:
+    1. shows git status
+    2. stages changes to files git already tracks (git add -u) and new small record
+       files in capture folders under experiments/ (metadata.json, clock_reference.txt,
+       routes.json, check.json, check_*.json, parity.json, gate_result.json, top_meta.json,
+       capture_stdout.txt, session.json, session.log, start_stdout.txt, airsim_settings.json,
+       events.txt, capture_settings.json, search.json, routes_found.json,
+       imu_derivation.json, *.md notes). NEW code or docs files are not added -- give
+       them explicitly:  rae backup "msg" -- path/to/file_or_folder ...
+       With -- PATH..., ONLY those paths are staged (tracked changes + new files there).
+    3. refuses if any file is > 5 MB, is an image or .npy/.npz array, or lies in
+       datasets/ or models/ (their README/.md files are allowed) -- raw data never goes to git
+    4. asks for confirmation, commits with your message, pushes to origin
+  Deleted tracked files are refused unless --allow-delete (never delete evidence).
+  Before pushing it also lists commits that are on this branch but not yet on GitHub.
+  --dry-run  show what would be committed; change nothing
+  --yes      do not ask (needed when not run from a terminal)
+  AI agents: never run this unless the user asked for a backup.
+  Message: say what changed and why (problem, cause, fix). No AI attribution lines.
+  If you changed code, run 'rae graph' first so the code graph is committed too.
+  Example:  rae backup --dry-run "Record RA01 reverse run"
+            rae backup "Add RA01 reverse-run notes" -- docs/knowledge_base/simulator.md
+EOF
+}
+
+# --------------------------------------------------------------------------- commands
+cmd_status() {
+    wants_help "$@" && { help_status; return 0; }
+    run "$HPY" scripts/sim_status.py "$@"
+}
+
+cmd_unreal() {
+    wants_help "$@" && { help_unreal; return 0; }
+    local choice=${1:-}
+    case $choice in
+        "") run bash scripts/unreal_launcher.sh ;;
+        54|54-browser|52|52-browser) run bash scripts/unreal_launcher.sh "$choice" ;;
+        *) die "unknown choice '$choice' (use 54, 54-browser, 52 or 52-browser)" ;;
+    esac
+}
+
+cmd_sim() {
+    local sub=${1:-}; shift || true
+    case $sub in
+        start) sim_start "$@" ;;
+        stop)  sim_stop "$@" ;;
+        ""|-h|--help|help) help_sim ;;
+        *) die "unknown: rae sim $sub (use start or stop)" ;;
+    esac
+}
+
+sim_start() {
+    wants_help "$@" && { help_sim; return 0; }
+    local ue=54 map=/Game/CityMapCalibrated tmo=""
+    while [ $# -gt 0 ]; do
+        case $1 in
+            --ue) ue=${2:-}; shift ;;
+            --map) map=${2:-}; shift ;;
+            --rpc-timeout) tmo=${2:-}; shift ;;
+            *) die "unknown option '$1' (see rae sim --help)" ;;
+        esac
+        shift
+    done
+    local bin proj
+    case $ue in
+        54) bin=$UE54; proj=$PROJ54; tmo=${tmo:-600} ;;
+        52) bin=$UE52; proj=$PROJ52; tmo=${tmo:-180} ;;
+        *) die "--ue must be 54 or 52" ;;
+    esac
+    is_num "$tmo" || die "--rpc-timeout must be a number of seconds"
+    [[ $map == /Game/* ]] || die "--map must look like /Game/..., e.g. /Game/CityMapCalibrated"
+    [ -x "$bin" ] || die "engine not found: $bin"
+    local umap; umap=$(dirname "$proj")/Content/${map#/Game/}.umap
+    [ -f "$umap" ] || die "map $map is not in the UE $ue project (no $umap)"
+    if rpc_open 41452 || rpc_open 41451; then
+        die "a simulation already serves RPC (ports 41451/41452). Stop it first: 'rae status' shows what it is."
+    fi
+    if ps -eo args= | awk -v p="$proj" '{ n = split($1, a, "/"); if (a[n] != "UnrealEditor") next
+            for (i = 2; i <= NF; i++) if ($i == p) f = 1 } END { exit !f }'; then
+        say "NOTE: an editor has this project open. Do not press Play there while the standalone"
+        say "      simulator runs -- both use the same RPC ports."
+    fi
+    local out; out=experiments/$(date +%Y%m%d_%H%M%S)_sim_start
+    mkdir -p "$out" || die "cannot create $out"
+    local cmd=("$HPY" -u scripts/start_cesium_sim.py --ue "$bin" --project "$proj" --map "$map"
+               --log "$out/unreal.log" --rpc-timeout "$tmo")
+    show "${cmd[@]}"
+    say "  (terminal output also saved to $out/start_stdout.txt; Unreal's log to $out/unreal.log)"
+    "${cmd[@]}" 2>&1 | (trap '' INT; exec tee "$out/start_stdout.txt")
+    local rc=${PIPESTATUS[0]}
+    case $rc in
+        0) say ""; say "Simulator is READY. Output folder: $out" ;;
+        1) say ""; say "FAILED (exit 1): RPC never came up, or a simulation was already running. See $out/unreal.log" ;;
+        2) say ""; say "FAILED (exit 2): the ground never streamed in; the world is LEFT IN SLOW MOTION."
+           say "Stop it with 'rae sim stop' and try again. See $out/" ;;
+        3) say ""; say "WARNING (exit 3): the Husky is not resting after landing. Check 'rae status' before use." ;;
+        *) say ""; say "FAILED (exit $rc). See $out/" ;;
+    esac
+    return "$rc"
+}
+
+sim_stop() {
+    wants_help "$@" && { help_sim; return 0; }
+    local force=0
+    while [ $# -gt 0 ]; do
+        case $1 in --force) force=1 ;; *) die "unknown option '$1'" ;; esac
+        shift
+    done
+    local pids; mapfile -t pids < <(standalone_pids)
+    if [ ${#pids[@]} -eq 0 ]; then
+        say "No standalone simulator (UnrealEditor ... -game) is running. Nothing to stop."
+        say "Editors are never stopped by rae: stop Play / close the editor from its window (save first)."
+        return 1
+    fi
+    if [ ${#pids[@]} -gt 1 ]; then
+        say "More than one standalone simulator is running:"
+        local p; for p in "${pids[@]}"; do ps -o pid=,args= -p "$p" | cut -c1-200; done
+        die "refusing to guess. Stop the right one yourself with: kill <PID>"
+    fi
+    local pid=${pids[0]}
+    local args; args=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || die "PID $pid vanished"
+    [[ $args == *UnrealEditor* && " ${args,,} " == *" -game "* ]] || die "PID $pid is no longer a standalone simulator; not touching it"
+    say "Standalone simulator: PID $pid"
+    say "  ${args:0:220}"
+    if [ $force -eq 1 ]; then
+        run kill -KILL "$pid"
+        return $?
+    fi
+    run kill "$pid" || die "kill failed"
+    local i
+    for i in $(seq 1 30); do
+        kill -0 "$pid" 2>/dev/null || { say "Stopped after ${i} s."; return 0; }
+        sleep 1
+    done
+    say "PID $pid is still running after 30 s. Force it with: rae sim stop --force"
+    return 1
+}
+
+cmd_drone() {
+    local sub=${1:-}; shift || true
+    case $sub in
+        up) ;;
+        ""|-h|--help|help) help_drone; return 0 ;;
+        *) die "unknown: rae drone $sub (use: rae drone up)" ;;
+    esac
+    wants_help "$@" && { help_drone; return 0; }
+    local agl=10
+    while [ $# -gt 0 ]; do
+        case $1 in --agl) agl=${2:-}; shift ;; *) die "unknown option '$1'" ;; esac
+        shift
+    done
+    is_num "$agl" && between "$agl" 5 60 || die "--agl must be a number between 5 and 60"
+    require_sim; require_idle
+    run "$HPY" -u scripts/drone_up.py --agl "$agl"
+}
+
+cmd_husky() {
+    local sub=${1:-}; shift || true
+    case $sub in
+        turn) ;;
+        ""|-h|--help|help) help_husky; return 0 ;;
+        *) die "unknown: rae husky $sub (use: rae husky turn <heading_deg>)" ;;
+    esac
+    local heading="" agl=""
+    while [ $# -gt 0 ]; do
+        case $1 in
+            -h|--help) help_husky; return 0 ;;
+            --agl) agl=${2:-}; shift ;;
+            *) [ -z "$heading" ] || die "one heading only"; heading=$1 ;;
+        esac
+        shift
+    done
+    is_num "$heading" || die "give the heading in degrees, e.g. rae husky turn -48.2"
+    between "$heading" -360 360 || die "heading must be between -360 and 360 degrees"
+    local extra=()
+    if [ -n "$agl" ]; then
+        is_num "$agl" && between "$agl" 5 60 || die "--agl must be between 5 and 60"
+        extra=(--agl "$agl")
+    fi
+    require_sim; require_idle
+    run "$HPY" -u scripts/husky_turn.py "${extra[@]}" -- "$heading"
+}
+
+cmd_survey() {
+    wants_help "$@" && { help_survey; return 0; }
+    local name="" alt=60 points=()
+    while [ $# -gt 0 ]; do
+        case $1 in
+            --alt) alt=${2:-}; shift ;;
+            --point) points+=(--point "${2:-}"); shift ;;
+            -*) die "unknown option '$1'" ;;
+            *) [ -z "$name" ] || die "one name only"; name=$1 ;;
+        esac
+        shift
+    done
+    [[ $name =~ ^[A-Za-z0-9_-]+$ ]] || die "give a survey name (letters, digits, _ or -), e.g. rae survey ra01"
+    is_num "$alt" && between "$alt" 20 150 || die "--alt must be between 20 and 150 m"
+    local p
+    for p in "${points[@]}"; do
+        [ "$p" = --point ] && continue
+        [[ $p =~ ^[A-Za-z0-9_-]+:-?[0-9.]+:-?[0-9.]+$ ]] || die "bad --point '$p' (use NAME:X:Y, e.g. C:12.5:-3)"
+    done
+    [ ${#points[@]} -gt 0 ] || points=(--point C:0:0)
+    local out; out=experiments/$(date +%Y%m%d)_${name}_survey
+    for p in "${points[@]}"; do
+        [ "$p" = --point ] && continue
+        [ -e "$out/${p%%:*}" ] && die "$out/${p%%:*} already exists; pick another survey name"
+    done
+    require_sim; require_idle
+    say "Step 1/2: drone up (the survey tool does not take off by itself)"
+    run "$HPY" -u scripts/drone_up.py --agl 10 --timeout 120 || die "the drone is not on station; survey not started"
+    say "Step 2/2: survey at $alt m"
+    run "$HPY" -u scripts/survey_topview.py "$out" "${points[@]}" --alt "$alt" || die "survey failed"
+    say ""
+    say "Output folder: $out"
+    ls -1 "$out"/*/ 2>/dev/null | sed 's/^/  /'
+}
+
+cmd_capture() {
+    wants_help "$@" && { help_capture; return 0; }
+    local heading="" dist="" tag="" agl=10 speed=0.9 force=0 extra=()
+    while [ $# -gt 0 ]; do
+        case $1 in
+            --heading) heading=${2:-}; shift ;;
+            --distance) dist=${2:-}; shift ;;
+            --tag) tag=${2:-}; shift ;;
+            --agl) agl=${2:-}; shift ;;
+            --speed) speed=${2:-}; shift ;;
+            --force) force=1 ;;
+            --) shift; extra=("$@"); break ;;
+            *) die "unknown option '$1' (see rae capture --help)" ;;
+        esac
+        shift
+    done
+    is_num "$heading" && between "$heading" -360 360 || die "--heading DEG is required (-360..360)"
+    is_num "$dist" && between "$dist" 1 300 || die "--distance METRES is required (1..300)"
+    [[ $tag =~ ^[A-Za-z0-9_-]+$ ]] || die "--tag NAME is required (letters, digits, _ or -)"
+    is_num "$agl" && between "$agl" 5 40 || die "--agl must be between 5 and 40"
+    is_num "$speed" && between "$speed" 0.3 1.5 || die "--speed must be between 0.3 and 1.5 m/s"
+    require_sim; require_idle
+
+    local cur
+    cur=$("$HPY" scripts/sim_status.py --json 2>/dev/null |
+          "$HPY" -c 'import json,sys; print(json.load(sys.stdin)["sim"]["husky"]["heading_deg"])' 2>/dev/null)
+    if [ -z "$cur" ]; then
+        [ $force -eq 1 ] || die "could not read the Husky heading (see 'rae status'); --force skips this check"
+        say "WARNING: could not read the Husky heading; continuing because of --force"
+    else
+        local off; off=$(awk -v a="$cur" -v b="$heading" 'BEGIN { d = a - b; while (d > 180) d -= 360; while (d < -180) d += 360; printf "%.1f", (d < 0 ? -d : d) }')
+        say "Husky heading now $cur deg; capture heading $heading deg (off by $off deg)"
+        if ! between "$off" 0 10; then
+            [ $force -eq 1 ] || die "the Husky faces more than 10 deg away from the capture heading. Turn it first: rae husky turn $heading   (or add --force)"
+            say "WARNING: continuing because of --force"
+        fi
+    fi
+
+    local dur; dur=$(awk -v d="$dist" -v s="$speed" 'BEGIN { printf "%.0f", d / s + 25 }')
+    local stamp; stamp=$(date +%Y%m%d_%H%M%S)
+    mkdir -p experiments/rae_logs
+    local log=experiments/rae_logs/${stamp}_${tag}_capture_stdout.txt
+    local cmd=("$HPY" -u scripts/drive_straight_capture.py --hover-agl "$agl" --lead 4
+               --drone-update-s 2 --drone-vmax 2 --max-distance "$dist" --heading-deg "$heading"
+               --target-speed "$speed" --duration "$dur" --tag "$tag" "${extra[@]}")
+    show "${cmd[@]}"
+    say "  (about $dur s at most; Ctrl+C stops the drive cleanly and keeps what was recorded)"
+    "${cmd[@]}" 2>&1 | (trap '' INT; exec tee "$log")
+    local rc=${PIPESTATUS[0]}
+    local capdir; capdir=$(sed -n 's/^DONE .* -> \(.*_capture\)[[:space:]]*$/\1/p' "$log" | tail -1)
+    if [ -z "$capdir" ] || [ ! -d "$capdir" ]; then
+        say ""
+        say "CAPTURE FAILED (exit $rc): no capture folder was reported. Terminal output kept in $log"
+        return 1
+    fi
+    mv -- "$log" "$capdir/capture_stdout.txt"
+    local rel=${capdir#"$REPO"/}
+    say ""
+    say "Capture folder: $rel   (terminal output saved there as capture_stdout.txt)"
+    # settings snapshot for 'rae dataset --capture DIR:RUN:TERRAIN:DIR/airsim_settings.json'
+    [ -f "$HOME/Documents/AirSim/settings.json" ] &&
+        run cp -- "$HOME/Documents/AirSim/settings.json" "$rel/airsim_settings.json"
+    run "$HPY" scripts/check_capture.py "$rel"
+    local crc=$?
+    say ""
+    say "Output folder: $rel"
+    [ $rc -eq 0 ] || say "NOTE: the capture script exited with code $rc -- read capture_stdout.txt."
+    return $(( rc != 0 ? rc : crc ))
+}
+
+cmd_check() {
+    wants_help "$@" && { help_check; return 0; }
+    [ $# -ge 1 ] || { help_check; return 1; }
+    local dir; dir=$(userpath "$1"); shift
+    [ -f "$dir/metadata.json" ] || die "$dir is not a capture folder (no metadata.json)"
+    run "$HPY" scripts/check_capture.py "$dir" "$@"
+}
+
+passthrough() {  # passthrough SCRIPT PYTHON HELPFN ARGS...
+    local script=$1 py=$2 hf=$3; shift 3
+    if [ $# -eq 0 ] || wants_help "$@"; then
+        "$hf"
+        say ""
+        say "---- $script --help ----"
+        run "$py" "$script" --help
+        return 0
+    fi
+    run "$py" "$script" "$@"
+}
+
+cmd_dataset() {
+    if [ $# -gt 0 ] && ! wants_help "$@" && [[ $1 != -* && $1 != datasets/* ]]; then
+        say "NOTE: datasets belong under datasets/ (you gave '$1')."
+    fi
+    passthrough scripts/build_route_dataset.py "$MLPY" help_dataset "$@"
+}
+cmd_eval()      { passthrough scripts/loro_cv.py "$MLPY" help_eval "$@"; }
+cmd_bootstrap() { passthrough scripts/bootstrap_eval.py "$MLPY" help_bootstrap "$@"; }
+
+cmd_figures() {
+    wants_help "$@" && { help_figures; return 0; }
+    [ $# -eq 1 ] || { help_figures; return 1; }
+    [ -x "$PLOTPY" ] || die "$PLOTPY not found (.venv-terrain)"
+    run "$PLOTPY" scripts/plot_round_results.py "$(userpath "$1")"
+}
+
+cmd_index() {
+    wants_help "$@" && { help_index; [ -f scripts/index_records.py ] && run "$SYSPY" scripts/index_records.py --help; return 0; }
+    if [ ! -f scripts/index_records.py ]; then
+        say "scripts/index_records.py is not available yet."
+        return 1
+    fi
+    run "$SYSPY" scripts/index_records.py "$@"
+}
+
+cmd_graph() {
+    case ${1:-} in
+        "") run "$GPY" scripts/build_knowledge_graph.py ;;
+        check|--check) run "$GPY" scripts/build_knowledge_graph.py --check ;;
+        -h|--help|help) help_graph ;;
+        *) die "unknown: rae graph $1 (use: rae graph  or  rae graph check)" ;;
+    esac
+}
+
+cmd_backup() {
+    local dry=0 yes=0 msg="" allow_del=0 paths=()
+    while [ $# -gt 0 ]; do
+        case $1 in
+            --dry-run) dry=1 ;;
+            --yes|-y) yes=1 ;;
+            --allow-delete) allow_del=1 ;;
+            --) shift; paths=("$@"); break ;;
+            -h|--help) help_backup; return 0 ;;
+            -*) die "unknown option '$1'" ;;
+            *) [ -z "$msg" ] || die "give one message, in quotes"; msg=$1 ;;
+        esac
+        shift
+    done
+    [ -n "$msg" ] || die 'give a message in quotes, e.g. rae backup "Record RA01 reverse run"'
+    if printf '%s' "$msg" | grep -qiE 'co-authored-by|generated with'; then
+        die "no AI attribution lines in commit messages (project rule)"
+    fi
+    local branch; branch=$(git symbolic-ref --short -q HEAD) || die "not on a branch (detached HEAD); ask for help before committing"
+
+    show git status --short --branch
+    local total; total=$(git status --porcelain | wc -l)
+    git status --short --branch | head -n 30
+    [ "$total" -gt 29 ] && say "  ... ($total entries in total; untracked raw capture folders are never added)"
+
+    local changed staged untracked f
+    if [ ${#paths[@]} -gt 0 ]; then
+        # explicit paths: only these (tracked changes + new files under them); nothing else
+        mapfile -d '' -t changed < <(git diff --name-only -z -- "${paths[@]}")
+        mapfile -d '' -t untracked < <(git ls-files --others --exclude-standard -z -- "${paths[@]}")
+    else
+        mapfile -d '' -t changed < <(git diff --name-only -z)
+        mapfile -d '' -t untracked < <(git ls-files --others --exclude-standard -z -- experiments)
+    fi
+    mapfile -d '' -t staged < <(git diff --cached --name-only -z)
+    [ ${#staged[@]} -gt 0 ] && say "NOTE: ${#staged[@]} file(s) were already staged before this command; they are included and marked 'staged'."
+    local records=()
+    for f in "${untracked[@]}"; do
+        if [ ${#paths[@]} -gt 0 ]; then records+=("$f"); continue; fi
+        [[ " $RECORD_FILES " == *" ${f##*/} "* || "${f##*/}" == check_*.json || "$f" == *.md ]] && records+=("$f")
+    done
+    declare -A seen=() isnew=() isstaged=()
+    local list=()
+    for f in "${staged[@]}"; do isstaged[$f]=1; done
+    for f in "${records[@]}"; do isnew[$f]=1; done
+    for f in "${staged[@]}" "${changed[@]}" "${records[@]}"; do
+        [ -n "${seen[$f]:-}" ] && continue
+        seen[$f]=1; list+=("$f")
+    done
+    if [ ${#list[@]} -eq 0 ]; then
+        say ""; say "Nothing to back up: no tracked changes and no new record files."
+        return 0
+    fi
+
+    local problems=() size kind lc
+    say ""
+    say "Would commit on branch '$branch' and push to origin (${#list[@]} files):"
+    for f in "${list[@]}"; do
+        if [ ! -e "$f" ]; then
+            say "  deleted   $f"
+            continue
+        fi
+        size=$(stat -c %s -- "$f" 2>/dev/null || echo 0)
+        if [ -n "${isstaged[$f]:-}" ]; then
+            local isz; isz=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+            [ "$isz" -gt "$size" ] && size=$isz
+        fi
+        kind=changed; [ -n "${isnew[$f]:-}" ] && kind=new; [ -n "${isstaged[$f]:-}" ] && kind=staged
+        say "  $(printf '%-9s' "$kind") $f  ($(numfmt --to=iec "$size")B)"
+        lc=${f,,}
+        case $lc in
+            datasets/*.md|models/*.md|datasets/.gitkeep|models/.gitkeep) ;;
+            datasets/*|models/*) problems+=("$f: datasets/ and models/ hold data; it never goes into git") ;;
+        esac
+        case $lc in
+            *.png|*.jpg|*.jpeg|*.bmp|*.gif|*.tif|*.tiff|*.webp|*.exr|*.hdr|*.npy|*.npz)
+                problems+=("$f: image or array file") ;;
+        esac
+        [ "$size" -gt $BACKUP_MAX_BYTES ] && problems+=("$f: $(numfmt --to=iec "$size")B is over 5 MB")
+    done
+    local ndel=0; for f in "${list[@]}"; do [ -e "$f" ] || ndel=$((ndel + 1)); done
+    if [ $ndel -gt 0 ] && [ $allow_del -eq 0 ]; then
+        problems+=("$ndel tracked file(s) deleted on disk -- deletions are never committed by default (evidence rule); restore them (git restore <file>) or re-run with --allow-delete if the deletion is intended")
+    fi
+
+    if [ ${#problems[@]} -gt 0 ]; then
+        say ""
+        say "REFUSED -- nothing was staged or committed:"
+        for f in "${problems[@]}"; do say "  $f"; done
+        say "If a file really belongs in git, commit it by hand; otherwise undo the change"
+        say "(git restore <file>) or unstage it (git restore --staged <file>)."
+        return 1
+    fi
+
+    local cmds=()
+    if [ ${#paths[@]} -gt 0 ]; then cmds+=("git add -u -- <the paths you gave>"); else cmds+=("git add -u"); fi
+    [ ${#records[@]} -gt 0 ] && cmds+=("git add -- <${#records[@]} new record files listed above>")
+    cmds+=("git commit -m $(printf '%q' "$msg")" "git push origin $branch")
+    local ahead; ahead=$(git log --oneline '@{u}..HEAD' 2>/dev/null)
+    if [ -n "$ahead" ]; then
+        say ""
+        say "Also pushed: commits already on this branch but not yet on GitHub:"
+        printf '%s\n' "$ahead" | sed 's/^/  /'
+    fi
+    if [ $dry -eq 1 ]; then
+        say ""
+        say "DRY RUN -- would run:"
+        for f in "${cmds[@]}"; do say "  $f"; done
+        say "Nothing was changed."
+        return 0
+    fi
+
+    if [ $yes -eq 0 ]; then
+        [ -t 0 ] || die "not running in a terminal: add --yes to confirm"
+        local ans; read -r -p "Commit these ${#list[@]} files and push to GitHub? [y/N] " ans
+        [[ $ans =~ ^([yY]|[yY][eE][sS])$ ]] || { say "Cancelled. Nothing was changed."; return 1; }
+    fi
+    if [ ${#paths[@]} -gt 0 ]; then
+        run git add -u -- "${paths[@]}" || die "git add -u failed"
+    else
+        run git add -u || die "git add -u failed"
+    fi
+    if [ ${#records[@]} -gt 0 ]; then run git add -- "${records[@]}" || die "git add failed"; fi
+
+    # re-check exactly what is staged now
+    local final; mapfile -d '' -t final < <(git diff --cached --name-only -z --diff-filter=d)
+    problems=()
+    for f in "${final[@]}"; do
+        size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+        [ "$size" -gt $BACKUP_MAX_BYTES ] && problems+=("$f: over 5 MB")
+        lc=${f,,}
+        case $lc in
+            datasets/*.md|models/*.md|datasets/.gitkeep|models/.gitkeep) ;;
+            datasets/*|models/*) problems+=("$f: in datasets/ or models/") ;;
+        esac
+        case $lc in *.png|*.jpg|*.jpeg|*.bmp|*.gif|*.tif|*.tiff|*.webp|*.exr|*.hdr|*.npy|*.npz) problems+=("$f: image or array") ;; esac
+    done
+    if [ ${#problems[@]} -gt 0 ]; then
+        say "REFUSED after staging (not committed):"
+        for f in "${problems[@]}"; do say "  $f"; done
+        say "Unstage with: git restore --staged <file>"
+        return 1
+    fi
+    run git commit -m "$msg" || die "commit failed"
+    run git push origin "$branch" || die "push failed. The commit is saved locally; retry later with: git push origin $branch"
+    say "Backed up to origin/$branch."
+}
+
+# --------------------------------------------------------------------------- dispatch
+main() {
+    local c=${1:-help}; shift || true
+    case $c in
+        help|-h|--help)
+            if [ $# -gt 0 ] && declare -F "help_$1" >/dev/null; then "help_$1"; else help_main; fi ;;
+        status)    cmd_status "$@" ;;
+        unreal)    cmd_unreal "$@" ;;
+        sim)       cmd_sim "$@" ;;
+        drone)     cmd_drone "$@" ;;
+        husky)     cmd_husky "$@" ;;
+        survey)    cmd_survey "$@" ;;
+        capture)   cmd_capture "$@" ;;
+        check)     cmd_check "$@" ;;
+        dataset)   cmd_dataset "$@" ;;
+        eval)      cmd_eval "$@" ;;
+        bootstrap) cmd_bootstrap "$@" ;;
+        figures)   cmd_figures "$@" ;;
+        index)     cmd_index "$@" ;;
+        graph)     cmd_graph "$@" ;;
+        backup)    cmd_backup "$@" ;;
+        *) printf 'rae: unknown command "%s"\n\n' "$c" >&2; help_main; exit 1 ;;
+    esac
+}
+main "$@"
