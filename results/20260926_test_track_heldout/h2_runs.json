@@ -1,0 +1,628 @@
+[
+ {
+  "capture": "experiments/20260926_075818_tth_run01_capture",
+  "run": "tth_run01",
+  "direction": "north",
+  "lane_e_m": 8.0,
+  "start_ne_actual": [
+   13.493,
+   7.997
+  ],
+  "end_ne_actual": [
+   44.62,
+   5.466
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 4.99,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.931,
+   "reported_speed": 0.92,
+   "imu_updates_per_s": 60.9,
+   "travel_m": 31.23,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_075818_tth_run01_capture/check_20260926_075934.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 2.155,
+    "acc_z_std": 3.0,
+    "roll_rate_std": 0.4894,
+    "n_imu": 375,
+    "m": [
+     2.5,
+     8.6
+    ],
+    "speed": 0.854
+   },
+   "fine_gravel": {
+    "Mz": 0.6348,
+    "acc_z_std": 1.2432,
+    "roll_rate_std": 0.1721,
+    "n_imu": 384,
+    "m": [
+     12.9,
+     18.7
+    ],
+    "speed": 0.91
+   },
+   "smooth": {
+    "Mz": 0.005697,
+    "acc_z_std": 0.1353,
+    "roll_rate_std": 0.0196,
+    "n_imu": 375,
+    "m": [
+     22.9,
+     28.7
+    ],
+    "speed": 1.071
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 378.26926452518865,
+   "fine_gravel": 111.42706687730386
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080011_tth_run02_capture",
+  "run": "tth_run02",
+  "direction": "south",
+  "lane_e_m": 7.0,
+  "start_ne_actual": [
+   44.498,
+   6.999
+  ],
+  "end_ne_actual": [
+   13.247,
+   7.088
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 4.84,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.86,
+   "reported_speed": 0.87,
+   "imu_updates_per_s": 60.7,
+   "travel_m": 31.25,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080011_tth_run02_capture/check_20260926_080056.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 1.142,
+    "acc_z_std": 1.6164,
+    "roll_rate_std": 0.2153,
+    "n_imu": 427,
+    "m": [
+     22.5,
+     28.4
+    ],
+    "speed": 0.875
+   },
+   "fine_gravel": {
+    "Mz": 0.6527,
+    "acc_z_std": 1.3209,
+    "roll_rate_std": 0.1763,
+    "n_imu": 408,
+    "m": [
+     12.5,
+     18.5
+    ],
+    "speed": 0.863
+   },
+   "smooth": {
+    "Mz": 0.005092,
+    "acc_z_std": 0.0822,
+    "roll_rate_std": 0.0147,
+    "n_imu": 399,
+    "m": [
+     2.5,
+     8.4
+    ],
+    "speed": 0.861
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 224.27336999214452,
+   "fine_gravel": 128.18146111547523
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080129_tth_run03_capture",
+  "run": "tth_run03",
+  "direction": "north",
+  "lane_e_m": 6.0,
+  "start_ne_actual": [
+   13.487,
+   5.979
+  ],
+  "end_ne_actual": [
+   44.663,
+   5.146
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 5.34,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.927,
+   "reported_speed": 0.9,
+   "imu_updates_per_s": 63.5,
+   "travel_m": 31.19,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080129_tth_run03_capture/check_20260926_080211.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 1.16,
+    "acc_z_std": 1.8618,
+    "roll_rate_std": 0.263,
+    "n_imu": 373,
+    "m": [
+     2.5,
+     8.4
+    ],
+    "speed": 0.878
+   },
+   "fine_gravel": {
+    "Mz": 0.5814,
+    "acc_z_std": 1.2515,
+    "roll_rate_std": 0.1615,
+    "n_imu": 421,
+    "m": [
+     12.6,
+     18.4
+    ],
+    "speed": 0.872
+   },
+   "smooth": {
+    "Mz": 0.002833,
+    "acc_z_std": 0.0843,
+    "roll_rate_std": 0.0142,
+    "n_imu": 380,
+    "m": [
+     22.7,
+     28.5
+    ],
+    "speed": 1.06
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 409.45993646311325,
+   "fine_gravel": 205.22414401694317
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080244_tth_run04_capture",
+  "run": "tth_run04",
+  "direction": "south",
+  "lane_e_m": 10.0,
+  "start_ne_actual": [
+   44.497,
+   10.001
+  ],
+  "end_ne_actual": [
+   13.242,
+   10.668
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 5.17,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.84,
+   "reported_speed": 0.86,
+   "imu_updates_per_s": 61.0,
+   "travel_m": 31.26,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080244_tth_run04_capture/check_20260926_080329.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 2.046,
+    "acc_z_std": 2.5942,
+    "roll_rate_std": 0.4727,
+    "n_imu": 461,
+    "m": [
+     22.7,
+     28.6
+    ],
+    "speed": 0.816
+   },
+   "fine_gravel": {
+    "Mz": 0.4265,
+    "acc_z_std": 0.9638,
+    "roll_rate_std": 0.116,
+    "n_imu": 389,
+    "m": [
+     12.7,
+     18.4
+    ],
+    "speed": 0.861
+   },
+   "smooth": {
+    "Mz": 0.004247,
+    "acc_z_std": 0.0722,
+    "roll_rate_std": 0.0234,
+    "n_imu": 398,
+    "m": [
+     2.5,
+     8.4
+    ],
+    "speed": 0.861
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 481.75182481751824,
+   "fine_gravel": 100.42382858488345
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080402_tth_run05_capture_INVALID_stuck_in_coarse_strip_E11",
+  "run": "tth_run05",
+  "direction": "north",
+  "lane_e_m": 11.0,
+  "start_ne_actual": [
+   13.497,
+   11.003
+  ],
+  "end_ne_actual": [
+   17.442,
+   10.985
+  ],
+  "strips_crossed": [
+   "S1"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 8.21,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.261,
+   "reported_speed": 0.96,
+   "imu_updates_per_s": 57.0,
+   "travel_m": 3.95,
+   "stuck": "no progress: 0.01 m in 3 s at throttle 0.85, t=9.0s",
+   "gate_failures": [
+    "stuck: no progress: 0.01 m in 3 s at throttle 0.85, t=9.0s",
+    "speed 0.261 vs 0.96"
+   ]
+  },
+  "segment_check": null,
+  "surfaces": {},
+  "ratio_to_smooth": {},
+  "h2_pass": false,
+  "valid": false,
+  "invalid_reasons": [
+   "folder marked stuck_in_coarse_strip_E11",
+   "gates failed: stuck: no progress: 0.01 m in 3 s at throttle 0.85, t=9.0s; speed 0.261 vs 0.96",
+   "stuck: no progress: 0.01 m in 3 s at throttle 0.85, t=9.0s",
+   "crossed ['S1']"
+  ]
+ },
+ {
+  "capture": "experiments/20260926_080511_tth_run05_capture",
+  "run": "tth_run05",
+  "direction": "north",
+  "lane_e_m": 11.0,
+  "start_ne_actual": [
+   13.496,
+   11.003
+  ],
+  "end_ne_actual": [
+   44.581,
+   11.824
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 6.46,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.917,
+   "reported_speed": 0.915,
+   "imu_updates_per_s": 63.5,
+   "travel_m": 31.1,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080511_tth_run05_capture/check_20260926_080554.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 1.986,
+    "acc_z_std": 2.6371,
+    "roll_rate_std": 0.455,
+    "n_imu": 384,
+    "m": [
+     2.5,
+     8.4
+    ],
+    "speed": 0.845
+   },
+   "fine_gravel": {
+    "Mz": 1.022,
+    "acc_z_std": 1.554,
+    "roll_rate_std": 0.2174,
+    "n_imu": 404,
+    "m": [
+     12.7,
+     18.4
+    ],
+    "speed": 0.871
+   },
+   "smooth": {
+    "Mz": 0.008213,
+    "acc_z_std": 0.1072,
+    "roll_rate_std": 0.0252,
+    "n_imu": 368,
+    "m": [
+     22.7,
+     28.5
+    ],
+    "speed": 1.11
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 241.81176184098382,
+   "fine_gravel": 124.43686837939852
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080627_tth_run06_capture",
+  "run": "tth_run06",
+  "direction": "south",
+  "lane_e_m": 9.0,
+  "start_ne_actual": [
+   44.497,
+   9.001
+  ],
+  "end_ne_actual": [
+   13.189,
+   9.494
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 5.12,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.862,
+   "reported_speed": 0.87,
+   "imu_updates_per_s": 60.6,
+   "travel_m": 31.31,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080627_tth_run06_capture/check_20260926_080712.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 1.918,
+    "acc_z_std": 2.6638,
+    "roll_rate_std": 0.3969,
+    "n_imu": 432,
+    "m": [
+     22.7,
+     28.5
+    ],
+    "speed": 0.861
+   },
+   "fine_gravel": {
+    "Mz": 1.043,
+    "acc_z_std": 1.6186,
+    "roll_rate_std": 0.2461,
+    "n_imu": 402,
+    "m": [
+     12.5,
+     18.4
+    ],
+    "speed": 0.86
+   },
+   "smooth": {
+    "Mz": 0.004827,
+    "acc_z_std": 0.0792,
+    "roll_rate_std": 0.0151,
+    "n_imu": 379,
+    "m": [
+     2.7,
+     8.4
+    ],
+    "speed": 0.862
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 397.348249430288,
+   "fine_gravel": 216.07623782887921
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080742_tth_run07_capture",
+  "run": "tth_run07",
+  "direction": "north",
+  "lane_e_m": 5.0,
+  "start_ne_actual": [
+   13.48,
+   4.98
+  ],
+  "end_ne_actual": [
+   44.737,
+   4.157
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 7.31,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.849,
+   "reported_speed": 0.88,
+   "imu_updates_per_s": 62.7,
+   "travel_m": 31.27,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080742_tth_run07_capture/check_20260926_080827.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 2.22,
+    "acc_z_std": 3.0511,
+    "roll_rate_std": 0.4768,
+    "n_imu": 550,
+    "m": [
+     2.5,
+     8.8
+    ],
+    "speed": 0.641
+   },
+   "fine_gravel": {
+    "Mz": 0.3875,
+    "acc_z_std": 0.897,
+    "roll_rate_std": 0.123,
+    "n_imu": 405,
+    "m": [
+     13.0,
+     18.8
+    ],
+    "speed": 0.893
+   },
+   "smooth": {
+    "Mz": 0.004173,
+    "acc_z_std": 0.0818,
+    "roll_rate_std": 0.0109,
+    "n_imu": 379,
+    "m": [
+     23.1,
+     28.7
+    ],
+    "speed": 1.033
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 531.9913731128686,
+   "fine_gravel": 92.85885454109754
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ },
+ {
+  "capture": "experiments/20260926_080859_tth_run08_capture",
+  "run": "tth_run08",
+  "direction": "south",
+  "lane_e_m": 6.0,
+  "start_ne_actual": [
+   44.498,
+   6.0
+  ],
+  "end_ne_actual": [
+   12.837,
+   5.953
+  ],
+  "strips_crossed": [
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "gates": {
+   "in_frame": 1.0,
+   "tilt_p95": 4.94,
+   "drone_agl_in_band": 1.0,
+   "ground_speed": 0.866,
+   "reported_speed": 0.86,
+   "imu_updates_per_s": 61.3,
+   "travel_m": 31.66,
+   "stuck": null,
+   "gate_failures": []
+  },
+  "segment_check": "experiments/20260926_080859_tth_run08_capture/check_20260926_080944.json",
+  "surfaces": {
+   "coarse_rock": {
+    "Mz": 1.489,
+    "acc_z_std": 2.2707,
+    "roll_rate_std": 0.341,
+    "n_imu": 414,
+    "m": [
+     22.7,
+     28.4
+    ],
+    "speed": 0.881
+   },
+   "fine_gravel": {
+    "Mz": 0.8958,
+    "acc_z_std": 1.3678,
+    "roll_rate_std": 0.1695,
+    "n_imu": 410,
+    "m": [
+     12.5,
+     18.5
+    ],
+    "speed": 0.862
+   },
+   "smooth": {
+    "Mz": 0.005366,
+    "acc_z_std": 0.0813,
+    "roll_rate_std": 0.0157,
+    "n_imu": 411,
+    "m": [
+     2.5,
+     8.5
+    ],
+    "speed": 0.86
+   }
+  },
+  "ratio_to_smooth": {
+   "coarse_rock": 277.48788669399926,
+   "fine_gravel": 166.93999254565784
+  },
+  "h2_pass": true,
+  "valid": true,
+  "invalid_reasons": []
+ }
+]
