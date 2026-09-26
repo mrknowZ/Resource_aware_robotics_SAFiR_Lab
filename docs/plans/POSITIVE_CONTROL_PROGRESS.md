@@ -17,7 +17,9 @@ it does nothing.)
 - [ ] main: knowledge base, commits, summary for the user
 
 ## Agents running (updated by main)
-- (none yet)
+- S sim-engineer (Opus 5.5, sim-operator role) — started 2026-09-26; status file: results/20260926_test_track/STATUS.md
+- P pipeline-builder (Sonnet 5, data-builder role) — started 2026-09-26; output: scripts/positive_control_pipeline.py, results/20260926_pipeline_dryrun/
+- R real-data checklist (Haiku 4.5, docs-writer role) — started 2026-09-26; output: docs/plans/REAL_DATA_READINESS_CHECKLIST.md
 
 ## Log
 - 2026-09-26: programme written; previous plan superseded (premise failed). Simulator running: UE 5.4 standalone,
