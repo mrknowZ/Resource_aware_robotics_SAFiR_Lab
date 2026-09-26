@@ -20,6 +20,8 @@ it does nothing.)
 
 ## Agents running (updated by main)
 - S sim-engineer (Opus 5.5) — DONE (2nd agent, 06:30-07:50)
+- S4 held-out track (Sonnet 5, sim-operator) — started ~08:00; status: results/20260926_test_track_heldout/STATUS.md
+- E evaluator (Opus 5.5) — started ~08:00; status: results/20260926_positive_control_eval/STATUS.md; rule: no GPU training while S4 captures (IMU rate depends on sim frame rate)
 - P pipeline-builder (Sonnet 5) — DONE
 - R real-data checklist (Haiku 4.5) — DONE
 
