@@ -11,9 +11,11 @@ it does nothing.)
 - [x] S3 14 valid runs (tt_run01-14, 31 m, 7 N + 7 S, 20 m AGL, all gates pass); per-strip Mz independently re-verified by main session
 - [x] P1 pipeline script + dry run — `scripts/positive_control_pipeline.py`, 16 new tests; dry run reproduced the documented round-2 oracle null (d RMSE +0.00146, CI [-0.017,+0.040]); DINOv3 needs a network fetch (untested offline)
 - [x] R1 real-data readiness checklist — `docs/plans/REAL_DATA_READINESS_CHECKLIST.md` (3c52eb1; reviewed, 3 errors corrected)
+- [ ] S4 held-out track: seed 1, permuted strip order (coarse N15-23, fine N25-33, smooth N35-43), >= 8 runs
 - [ ] E1 dataset + surface labels
 - [ ] E2 oracle (H4)
 - [ ] E3 models + bootstrap (H5) → RESULTS.md
+- [ ] E4 transfer: train seed-0 track, test held-out seed-1 track (H6)
 - [ ] main: knowledge base, commits, summary for the user
 
 ## Agents running (updated by main)

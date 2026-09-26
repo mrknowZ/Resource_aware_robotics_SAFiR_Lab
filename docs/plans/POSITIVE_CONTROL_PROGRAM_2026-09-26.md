@@ -23,6 +23,12 @@ simulator, we need a case where a signal certainly exists.
 | H4 | surface type predicts Mz | surface-type oracle vs constant, leave-one-run-out, cluster bootstrap | CI of RMSE difference excludes 0 |
 | H5 | image models learn it | constant, colour ridge, ResNet18, DINOv2, DINOv3 (`loro_cv.py`) + bootstrap | report as found; compare backbones only if H4 passes |
 
+| H6 | models read the roughness itself, not soil colour, position or speed | train on track seed 0; test on a **new realisation**: seed 1 with the **strip order permuted** (coarse rock on the redder soil where fine gravel was), same site | transfer RMSE vs constant and vs within-track LORO; oracle as reference |
+
+**Confounds found in the seed-0 track (2026-09-26, sim agent):** the fine-gravel strip lies on naturally redder
+soil (colour confound); lanes are 1 m apart with 5 m patches, so leave-one-run-out has spatial leakage; northbound
+runs were faster on the smooth strip. H6 is the control for all three.
+
 **Stop rules:**
 - If H1 fails, try spawned *Blueprints*, simple-collision variants, or a different scale. If all of those fail,
   report it and switch to editing a map copy.
