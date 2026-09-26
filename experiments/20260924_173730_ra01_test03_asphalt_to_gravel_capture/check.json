@@ -1,0 +1,119 @@
+{
+  "stuck": null,
+  "ground_speed": 0.852,
+  "reported_speed": 0.86,
+  "tilt_p95": 3.91,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 60.1,
+  "frames": 22,
+  "imu_rows": 10726,
+  "travel_m": 22.28,
+  "gate_failures": [],
+  "gyro_abs_max": [
+    0.1765,
+    0.858,
+    0.0081
+  ],
+  "gyro_std": [
+    0.00905,
+    0.04488,
+    0.00112
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 0.0899,
+  "segments": {
+    "asphalt_1_7m": {
+      "n": 417,
+      "acc_z_std": 0.0223,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0072,
+      "Mz": 0.00039
+    },
+    "gravel_9_21m": {
+      "n": 834,
+      "acc_z_std": 0.0858,
+      "roll_rate_std": 0.0126,
+      "pitch_rate_std": 0.0245,
+      "Mz": 0.00249
+    },
+    "win_00_02m": {
+      "n": 156,
+      "acc_z_std": 0.1003,
+      "roll_rate_std": 0.0006,
+      "pitch_rate_std": 0.0695,
+      "Mz": 0.00681
+    },
+    "win_02_04m": {
+      "n": 141,
+      "acc_z_std": 0.0161,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0014,
+      "Mz": 6e-05
+    },
+    "win_04_06m": {
+      "n": 137,
+      "acc_z_std": 0.0326,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0125,
+      "Mz": 0.00026
+    },
+    "win_06_08m": {
+      "n": 140,
+      "acc_z_std": 0.0146,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0002,
+      "Mz": 6e-05
+    },
+    "win_08_10m": {
+      "n": 139,
+      "acc_z_std": 0.0346,
+      "roll_rate_std": 0.0004,
+      "pitch_rate_std": 0.0121,
+      "Mz": 0.00163
+    },
+    "win_10_12m": {
+      "n": 139,
+      "acc_z_std": 0.0475,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.016,
+      "Mz": 0.00142
+    },
+    "win_12_14m": {
+      "n": 139,
+      "acc_z_std": 0.0318,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0119,
+      "Mz": 0.00012
+    },
+    "win_14_16m": {
+      "n": 139,
+      "acc_z_std": 0.06,
+      "roll_rate_std": 0.0012,
+      "pitch_rate_std": 0.0218,
+      "Mz": 0.00177
+    },
+    "win_16_18m": {
+      "n": 139,
+      "acc_z_std": 0.0623,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0191,
+      "Mz": 0.00274
+    },
+    "win_18_20m": {
+      "n": 139,
+      "acc_z_std": 0.0541,
+      "roll_rate_std": 0.0011,
+      "pitch_rate_std": 0.0189,
+      "Mz": 0.00212
+    },
+    "win_20_22m": {
+      "n": 140,
+      "acc_z_std": 0.1817,
+      "roll_rate_std": 0.0276,
+      "pitch_rate_std": 0.0488,
+      "Mz": 0.02989
+    }
+  }
+}

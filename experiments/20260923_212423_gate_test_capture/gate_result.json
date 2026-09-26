@@ -1,0 +1,30 @@
+{
+ "Logged ground speed vs reported": {
+  "measured": "0.319 vs 0.895 m/s (-64%)",
+  "pass": false
+ },
+ "Log end -> actual position right after stop": {
+  "measured": "0.00 m",
+  "pass": true
+ },
+ "Movement in 10 s after stop": {
+  "measured": "0.000 m",
+  "pass": true
+ },
+ "Pose vs kinematics (after stop)": {
+  "measured": "0.0000 m",
+  "pass": true
+ },
+ "Drone tilt p95": {
+  "measured": "2.9 deg (median 0.5, max 5.4)",
+  "pass": true
+ },
+ "Husky in footprint": {
+  "measured": "44/44",
+  "pass": true
+ },
+ "IMU rate / irregular steps / gaps": {
+  "measured": "333 Hz, 0.0%, 0 gaps",
+  "pass": true
+ }
+}

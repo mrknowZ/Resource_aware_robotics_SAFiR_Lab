@@ -1,0 +1,62 @@
+{
+  "reference_5_2": "experiments/20260924_001735_imu_rate_probe_capture",
+  "run_5_4": "experiments/20260924_154449_ue54_parity_capture",
+  "capture_exit_code": null,
+  "ue_5_2": {
+    "stuck": null,
+    "tilt_p95": 3.76,
+    "drone_agl_in_band": 1.0,
+    "in_frame": 1.0,
+    "imu_hz": 333.6,
+    "imu_updates_per_s": 42.1,
+    "frames": 21,
+    "imu_rows": 8687,
+    "travel_m": 12.21,
+    "gate_failures": [
+      "no ground speed"
+    ],
+    "gyro_abs_max": [
+      1.5802,
+      2.0783,
+      0.0799
+    ],
+    "gyro_std": [
+      0.15375,
+      0.19586,
+      0.00804
+    ],
+    "gyro_all_zero": false,
+    "accel_z_std": 0.5349
+  },
+  "ue_5_4": {
+    "stuck": null,
+    "tilt_p95": 6.68,
+    "drone_agl_in_band": 1.0,
+    "in_frame": 1.0,
+    "imu_hz": 333.6,
+    "imu_updates_per_s": 73.6,
+    "frames": 12,
+    "imu_rows": 16252,
+    "travel_m": 12.14,
+    "gate_failures": [
+      "no ground speed"
+    ],
+    "gyro_abs_max": [
+      1.867,
+      2.1313,
+      0.1807
+    ],
+    "gyro_std": [
+      0.12125,
+      0.14537,
+      0.00763
+    ],
+    "gyro_all_zero": false,
+    "accel_z_std": 0.4095,
+    "pose_vs_kinematics_m": {
+      "median": null,
+      "max": null,
+      "n": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=1.898  drone target z=-17.102  holding heading 0.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.56 m, speed 0.06 m/s, tilt 0.2 deg, 4.0 s)
+simulator-clock origin t0_ns=1790283498922168000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790283498922168000 (pose source verified to 0.00e+00 m)
+
+*** DRIVING 40s at 0.90 m/s -- no LiDAR ***
+
+t=   0.3s spd=-0.00 hdg_err=  +4.9deg usable=   0.0s husky= 3.70/11.5m SEEN frames=1
+t=   1.5s spd= 0.90 hdg_err=  +4.0deg usable=   1.0s husky= 2.89/11.5m SEEN frames=2
+t=   2.7s spd= 0.89 hdg_err=  +3.3deg usable=   2.0s husky= 2.02/11.5m SEEN frames=3
+t=   3.9s spd= 0.88 hdg_err=  +2.7deg usable=   3.0s husky= 2.39/11.5m SEEN frames=4
+t=   5.1s spd= 0.86 hdg_err=  +2.2deg usable=   4.0s husky= 3.27/11.5m SEEN frames=5
+t=   6.3s spd= 0.85 hdg_err=  +1.9deg usable=   5.0s husky= 4.01/11.5m SEEN frames=6
+t=   7.5s spd= 0.88 hdg_err=  +1.5deg usable=   6.0s husky= 4.12/11.5m SEEN frames=7
+t=   8.7s spd= 0.87 hdg_err=  +1.3deg usable=   7.0s husky= 3.76/11.5m SEEN frames=8
+t=   9.9s spd= 0.86 hdg_err=  +1.0deg usable=   8.0s husky= 3.53/11.5m SEEN frames=9
+t=  11.1s spd= 0.88 hdg_err=  +0.9deg usable=   9.0s husky= 3.54/11.5m SEEN frames=10
+t=  12.3s spd= 0.87 hdg_err=  +0.7deg usable=  10.0s husky= 3.71/11.5m SEEN frames=11
+t=  13.5s spd= 0.86 hdg_err=  +0.5deg usable=  11.0s husky= 3.60/11.5m SEEN frames=12
+reached planned distance 12.0 m
+imu_logger wait: Command '['/home/holetown/hercules_ws/herculesvenv/bin/python', '-u', '/home/holetown/resource_aware_exploration/scripts/imu_logger.py', '/home/holetown/resource_aware_exploration/experiments/20260924_165818_ra03_test02_agl20_capture/Husky1/imu.txt', '--duration', '44.0', '--port', '41452', '--pose-out', '/home/holetown/resource_aware_exploration/experiments/20260924_165818_ra03_test02_agl20_capture/Husky1/pose_world_frame.txt', '--pose-hz', '5.0', '--t0-ns', '1790283498922168000']' timed out after 50.0 seconds
+
+DONE frames=12 (12 with the Husky in frame) imu_rows=0 usable=11.6s -> /home/holetown/resource_aware_exploration/experiments/20260924_165818_ra03_test02_agl20_capture

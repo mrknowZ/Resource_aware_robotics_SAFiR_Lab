@@ -1,0 +1,63 @@
+{
+  "reference_5_2": "experiments/20260924_001735_imu_rate_probe_capture",
+  "run_5_4": "experiments/20260924_154617_ue54_parity2_capture",
+  "capture_exit_code": null,
+  "ue_5_2": {
+    "stuck": null,
+    "tilt_p95": 3.76,
+    "drone_agl_in_band": 1.0,
+    "in_frame": 1.0,
+    "imu_hz": 333.6,
+    "imu_updates_per_s": 42.1,
+    "frames": 21,
+    "imu_rows": 8687,
+    "travel_m": 12.21,
+    "gate_failures": [
+      "no ground speed"
+    ],
+    "gyro_abs_max": [
+      1.5802,
+      2.0783,
+      0.0799
+    ],
+    "gyro_std": [
+      0.15375,
+      0.19586,
+      0.00804
+    ],
+    "gyro_all_zero": false,
+    "accel_z_std": 0.5349
+  },
+  "ue_5_4": {
+    "stuck": null,
+    "ground_speed": 0.91,
+    "reported_speed": 0.88,
+    "tilt_p95": 6.31,
+    "drone_agl_in_band": 1.0,
+    "in_frame": 1.0,
+    "imu_hz": 333.6,
+    "imu_updates_per_s": 75.5,
+    "frames": 12,
+    "imu_rows": 16353,
+    "travel_m": 12.16,
+    "gate_failures": [],
+    "gyro_abs_max": [
+      0.308,
+      0.4121,
+      0.0149
+    ],
+    "gyro_std": [
+      0.02762,
+      0.04402,
+      0.00216
+    ],
+    "gyro_all_zero": false,
+    "accel_z_std": 0.0979,
+    "pose_vs_kinematics_m": {
+      "median": 0.0,
+      "max": 0.0223,
+      "n": 236,
+      "source": "measured live by the probe run at 15:46; restored from that run's console output after a --score-only re-score overwrote this file (bug fixed in the script)"
+    }
+  }
+}
