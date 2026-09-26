@@ -10,7 +10,7 @@ it does nothing.)
 - [ ] S2 track built + calibrated (H2, H3): `scripts/build_test_track.py`, layout.json, per-strip vibration and images
 - [ ] S3 captures: ≥ 12 valid runs across the strips
 - [ ] P1 pipeline script + dry run on existing data
-- [ ] R1 real-data readiness checklist
+- [x] R1 real-data readiness checklist — `docs/plans/REAL_DATA_READINESS_CHECKLIST.md` (3c52eb1; reviewed, 3 errors corrected)
 - [ ] E1 dataset + surface labels
 - [ ] E2 oracle (H4)
 - [ ] E3 models + bootstrap (H5) → RESULTS.md
@@ -19,7 +19,7 @@ it does nothing.)
 ## Agents running (updated by main)
 - S sim-engineer (Opus 5.5, sim-operator role) — started 2026-09-26; status file: results/20260926_test_track/STATUS.md
 - P pipeline-builder (Sonnet 5, data-builder role) — started 2026-09-26; output: scripts/positive_control_pipeline.py, results/20260926_pipeline_dryrun/
-- R real-data checklist (Haiku 4.5, docs-writer role) — started 2026-09-26; output: docs/plans/REAL_DATA_READINESS_CHECKLIST.md
+- R real-data checklist (Haiku 4.5) — DONE
 
 ## Log
 - 2026-09-26: programme written; previous plan superseded (premise failed). Simulator running: UE 5.4 standalone,
