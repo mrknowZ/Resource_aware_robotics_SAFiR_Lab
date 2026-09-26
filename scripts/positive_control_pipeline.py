@@ -290,6 +290,8 @@ def step_dataset(args, dataset_dir, results_dir, log_md):
            '--settings', str(args.settings)]
     for c in args.capture:
         cmd += ['--capture', c]
+    for g in args.gate_override:
+        cmd += ['--gate-override', g]
     r = sh(cmd, results_dir / 'logs' / 'dataset_build.log', log_md, 'dataset (build_route_dataset.py)')
     if r.returncode != 0 or not acc.exists():
         sys.exit(f'dataset build failed (exit {r.returncode}); see {results_dir}/logs/dataset_build.log')
@@ -487,6 +489,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('name', help='dataset/results name; used as datasets/<name> and results/<name>')
+    ap.add_argument('--results-name', default=None,
+                    help='results folder name (results/<results-name>); default: same as name')
     ap.add_argument('--capture', action='append', default=[],
                     help='DIR:RUN_ID:TERRAIN[:SETTINGS], forwarded to build_route_dataset.py '
                          '(repeatable)')
@@ -494,6 +498,8 @@ def main():
                     help='default capture-settings snapshot for build_route_dataset.py '
                          '(overridden per-capture by the 4th ":" field)')
     ap.add_argument('--layout', type=Path, help='track layout.json (results/.../layout.json)')
+    ap.add_argument('--gate-override', action='append', default=[], metavar='KEY=VALUE',
+                    help='forwarded to build_route_dataset.py --gate-override (motion gates only)')
     ap.add_argument('--surface-source', choices=['layout', 'terrain'], default='layout',
                     help="'terrain' uses each sample's own recorded terrain field instead of "
                          'layout geometry -- for exercising the oracle/model code path on '
@@ -524,7 +530,7 @@ def main():
         sys.exit(f'unknown step(s): {sorted(unknown)}; choose from {sorted(STEPS)}')
 
     dataset_dir = REPO / 'datasets' / args.name
-    results_dir = REPO / 'results' / args.name
+    results_dir = REPO / 'results' / (args.results_name or args.name)
     results_dir.mkdir(parents=True, exist_ok=True)
     log_md = results_dir / 'pipeline_log.md'
     if not log_md.exists():

@@ -1,0 +1,138 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_positive_control_wingates_clean/dataset/dataset.json",
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "test_west",
+      "counts": {
+        "train": 68,
+        "val": 15,
+        "test": 104
+      },
+      "constant": 0.5765887433645284,
+      "colour ridge": 0.7114157686973221,
+      "resnet18": 0.8731747217184109,
+      "dinov2": 0.8720900458764537,
+      "dinov3": 0.8300117358369786
+    },
+    {
+      "fold": 1,
+      "name": "test_east",
+      "counts": {
+        "train": 85,
+        "val": 19,
+        "test": 83
+      },
+      "constant": 0.4648577513199301,
+      "colour ridge": 0.2510599890852609,
+      "resnet18": 0.8252942081916516,
+      "dinov2": 0.8593397982172594,
+      "dinov3": 0.8421840672795713
+    }
+  ],
+  "pooled": {
+    "resnet18": {
+      "spearman": 0.8400309771378446,
+      "rmse": 0.2690989236336853,
+      "mae": 0.192745266080007,
+      "n": 187
+    },
+    "dinov2": {
+      "spearman": 0.8563068204757412,
+      "rmse": 0.2892694767290697,
+      "mae": 0.22754145907631973,
+      "n": 187
+    },
+    "dinov3": {
+      "spearman": 0.800555924622298,
+      "rmse": 0.43531443573045703,
+      "mae": 0.3660031553737179,
+      "n": 187
+    },
+    "colour ridge": {
+      "spearman": 0.5009506017419134,
+      "rmse": 0.5112510750001334,
+      "mae": 0.40916350421936665,
+      "n": 187
+    },
+    "constant": {
+      "spearman": -0.09889656034074437,
+      "rmse": 0.5691159433357026,
+      "mae": 0.4667908632223623,
+      "n": 187
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "status": "evaluation_complete_not_evidence_of_model_skill",
+  "protocol": {
+    "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_positive_control_wingates_clean/dataset/dataset.json",
+    "workdir": "/home/holetown/resource_aware_exploration/results/20260926_positive_control_eval/B_window_gates_clean/split_lane_block",
+    "folds": [
+      {
+        "name": "test_west",
+        "test": [
+          "tt_run02",
+          "tt_run05",
+          "tt_run07",
+          "tt_run11",
+          "tt_run12",
+          "tt_run14"
+        ],
+        "train": [
+          "tt_run03",
+          "tt_run04",
+          "tt_run06",
+          "tt_run08"
+        ],
+        "val": [
+          "tt_run09"
+        ]
+      },
+      {
+        "name": "test_east",
+        "test": [
+          "tt_run03",
+          "tt_run04",
+          "tt_run06",
+          "tt_run08",
+          "tt_run09"
+        ],
+        "train": [
+          "tt_run02",
+          "tt_run05",
+          "tt_run07",
+          "tt_run11",
+          "tt_run12"
+        ],
+        "val": [
+          "tt_run14"
+        ]
+      }
+    ],
+    "metric": "Mz",
+    "epochs": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "models": [
+      "resnet18",
+      "dinov2",
+      "dinov3"
+    ],
+    "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+    "ridge": true,
+    "folds_file": "results/20260926_positive_control_eval/splits/lane_block_folds.json",
+    "dataset_sha256": "293768b2cb31593f1f2262e0db141941f575e7af5c1162c92ddd59107bd07dd3",
+    "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+    "evaluation_source_sha256": "07e1ad0c57b786cc3fdd42f62c9f1d373b61c4f89ba31cbf949e8f38429098b7",
+    "loro_cv_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c"
+  }
+}

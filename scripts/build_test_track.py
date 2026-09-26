@@ -32,6 +32,8 @@ global NED and ``simGetObjectPose`` returned exactly the requested pose, 2026-09
 
 Usage (herculesvenv python):
     build_test_track.py --seed 0                        # default spec (the track), writes results/.../layout.json
+    build_test_track.py --seed 1 --order coarse_rock,fine_gravel,smooth --out DIR   # H6 held-out realisation:
+                                                          # same 3 positions/object params, surfaces permuted
     build_test_track.py --spec my_spec.json --out DIR   # any other spec (tests)
     build_test_track.py --destroy-only                  # remove all TT_* objects
 Never talks to a physical robot.
@@ -64,21 +66,40 @@ FRAME = "AirSim NED of the current session (origin = PlayerStart on RA01; Husky 
 # collision surface. v3: rocks stand on the collision surface (--ground-source collision), fine gravel 18/m2.
 # fill.mix: per-asset scale range (height = tallest * scale) and weight; "fill": null = bare ground (control).
 # Lanes E 5..11 run north from N 13.5 (fence: N_f(E) = 7.5 - 0.8085 (E - 9.1); starts >= N_f + 2.5).
-DEFAULT_SPEC = {
-    "name": "tt_v3",
-    "strips": [
-        {"name": "S1", "surface": "fine_gravel", "polygon_ne_m": [[15.0, 2.0], [15.0, 14.0], [23.0, 14.0], [23.0, 2.0]],
-         "fill": {"mix": [{"asset": "SM_Rock_S_02", "scale": [0.15, 0.19], "weight": 0.5},
-                          {"asset": "SM_Rock_S_01", "scale": [0.06, 0.075], "weight": 0.5}],
-                  "density_per_m2": 18.0, "min_spacing_m": 0.12, "sink_m": 0.01}},
-        {"name": "S2", "surface": "smooth", "polygon_ne_m": [[25.0, 2.0], [25.0, 14.0], [33.0, 14.0], [33.0, 2.0]],
-         "fill": None},
-        {"name": "S3", "surface": "coarse_rock", "polygon_ne_m": [[35.0, 2.0], [35.0, 14.0], [43.0, 14.0], [43.0, 2.0]],
-         "fill": {"mix": [{"asset": "SM_Rock_S_02", "scale": [0.32, 0.36], "weight": 0.5},
-                          {"asset": "SM_Rock_S_01", "scale": [0.13, 0.145], "weight": 0.5}],
-                  "density_per_m2": 4.0, "min_spacing_m": 0.3, "sink_m": 0.01}},
-    ],
+#
+# 2026-09-26 (H6 held-out control, workstream S4, docs/plans/POSITIVE_CONTROL_PROGRAM_2026-09-26.md): the three
+# strip *positions* (polygons, N15-23/25-33/35-43, all E 2-14) are fixed; which surface fills which position is
+# selectable with --order so a new realisation (e.g. seed 1 with the strips permuted, to control for the soil-colour
+# confound found under S1) can reuse the identical per-surface object parameters. Default order (no --order given)
+# is exactly the seed-0 assignment below, so old commands (`--seed 0`) are unaffected.
+POLY_SLOTS = [[[15.0, 2.0], [15.0, 14.0], [23.0, 14.0], [23.0, 2.0]],
+              [[25.0, 2.0], [25.0, 14.0], [33.0, 14.0], [33.0, 2.0]],
+              [[35.0, 2.0], [35.0, 14.0], [43.0, 14.0], [43.0, 2.0]]]
+SURFACE_FILLS = {
+    "fine_gravel": {"mix": [{"asset": "SM_Rock_S_02", "scale": [0.15, 0.19], "weight": 0.5},
+                            {"asset": "SM_Rock_S_01", "scale": [0.06, 0.075], "weight": 0.5}],
+                    "density_per_m2": 18.0, "min_spacing_m": 0.12, "sink_m": 0.01},
+    "smooth": None,
+    "coarse_rock": {"mix": [{"asset": "SM_Rock_S_02", "scale": [0.32, 0.36], "weight": 0.5},
+                            {"asset": "SM_Rock_S_01", "scale": [0.13, 0.145], "weight": 0.5}],
+                    "density_per_m2": 4.0, "min_spacing_m": 0.3, "sink_m": 0.01},
 }
+DEFAULT_ORDER = ["fine_gravel", "smooth", "coarse_rock"]        # seed-0 assignment (N15-23, N25-33, N35-43)
+
+
+def make_spec(order):
+    if len(order) != len(POLY_SLOTS):
+        raise SystemExit(f"--order needs exactly {len(POLY_SLOTS)} surfaces, got {order}")
+    for s in order:
+        if s not in SURFACE_FILLS:
+            raise SystemExit(f"--order: unknown surface {s!r}; known: {sorted(SURFACE_FILLS)}")
+    name = "tt_v3" if order == DEFAULT_ORDER else "tt_v3_order_" + "-".join(order)
+    return {"name": name,
+            "strips": [{"name": f"S{i + 1}", "surface": s, "polygon_ne_m": POLY_SLOTS[i], "fill": SURFACE_FILLS[s]}
+                      for i, s in enumerate(order)]}
+
+
+DEFAULT_SPEC = make_spec(DEFAULT_ORDER)
 
 
 def yaw_of(q):
@@ -375,6 +396,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--spec", type=Path, default=None, help="JSON spec (default: the built-in track spec)")
+    ap.add_argument("--order", default=None,
+                    help="comma-separated surface names for the 3 fixed strip positions N15-23,N25-33,N35-43 "
+                         f"(default {','.join(DEFAULT_ORDER)}, the seed-0 assignment; known surfaces: "
+                         f"{','.join(sorted(SURFACE_FILLS))}). Ignored if --spec is given. e.g. for the H6 held-out "
+                         "control: --order coarse_rock,fine_gravel,smooth")
     ap.add_argument("--out", type=Path, default=REPO / "results/20260926_test_track",
                     help="folder for layout.json / layout_objects.json / ground cache")
     ap.add_argument("--ground-source", choices=["collision", "rendered"], default="collision",
@@ -389,7 +415,12 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="place and write files, spawn nothing")
     a = ap.parse_args()
 
-    spec = json.loads(a.spec.read_text()) if a.spec else DEFAULT_SPEC
+    if a.spec:
+        spec = json.loads(a.spec.read_text())
+    elif a.order:
+        spec = make_spec([s.strip() for s in a.order.split(",")])
+    else:
+        spec = DEFAULT_SPEC
     car, dr = clients()
     if not destroy_all(car):
         raise SystemExit("could not destroy all TT_* objects")
@@ -461,7 +492,7 @@ def main():
     n_scene = len(car.simListSceneObjects("TT_.*"))
     rate = imu_rate(car)
 
-    layout = {"frame": FRAME, "map": MAP, "seed": a.seed,
+    layout = {"frame": FRAME, "map": MAP, "seed": a.seed, "order": [s["surface"] for s in spec["strips"]],
               "strips": [{"name": s["name"], "surface": s["surface"], "polygon_ne_m": s["polygon_ne_m"],
                           "objects": spawned[s["name"]]} for s in spec["strips"]]}
     extra = {"generated": datetime.now().isoformat(timespec="seconds"), "script": "scripts/build_test_track.py",

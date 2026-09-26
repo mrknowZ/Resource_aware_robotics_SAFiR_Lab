@@ -39,6 +39,9 @@ DRONE_GAP_S = 1.3   # 1 Hz loop measured 1.21-1.25 s; covered by the 1.26 s held
 # patches that is 2.5 + 2.5 = 5.0 m. With 3.5 m the Husky appeared in 4 of 24
 # spot-checked 5 m patches (2026-09-24, dataset attempt 2, kept as INVALID).
 CLEARANCE_M = PATCH_M / 2.0 + 2.5
+# Per-window motion gates that --gate-override may change (2026-09-26: at 5 Hz poses the
+# per-step yaw-rate/speed gates reject rock-induced wobble on rough strips, not turning).
+GATE_KEYS = {"max_yaw_rate_rad_s", "max_speed_variation_fraction", "min_speed_m_s", "max_speed_m_s"}
 
 
 def run(cmd, log):
@@ -53,7 +56,17 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--settings", type=Path, required=True)
     ap.add_argument("--capture", action="append", required=True)
+    ap.add_argument("--gate-override", action="append", default=[], metavar="KEY=VALUE",
+                    help="override one motion gate of the pipeline config (only keys in "
+                         "GATE_KEYS); recorded in gate_overrides.json and acceptance.json. "
+                         "Default: none (the 2026-09-21 template gates).")
     a = ap.parse_args()
+    overrides = {}
+    for spec in a.gate_override:
+        key, _, value = spec.partition("=")
+        if key not in GATE_KEYS:
+            sys.exit(f"--gate-override: {key!r} is not one of {sorted(GATE_KEYS)}")
+        overrides[key] = float(value)
     if a.out.exists():
         sys.exit(f"refusing to overwrite {a.out}")
     (a.out / "logs").mkdir(parents=True)
@@ -61,6 +74,10 @@ def main():
     cfg = json.loads(TEMPLATE.read_text())
     cfg.pop("runs", None)
     cfg.update(patch_size_m=PATCH_M, label_band_hz=BAND, min_robot_clearance_m=CLEARANCE_M)
+    if overrides:
+        (a.out / "gate_overrides.json").write_text(json.dumps(
+            {"overrides": overrides, "template_values": {k: cfg[k] for k in overrides}}, indent=2))
+        cfg.update(overrides)
     runs, imports = [], []
     for spec in a.capture:
         parts = spec.split(":")
@@ -129,6 +146,7 @@ def main():
               "label_variance_nonzero": bool(mz.size and mz.std() > 1e-4),
               "mz_not_speed_driven": abs(acc.get("spearman_mz_vs_speed", 0.0)) < 0.3}
     acc["checks"] = checks
+    acc["gate_overrides"] = overrides
     acc["accepted"] = all(checks.values())
     (a.out / "acceptance.json").write_text(json.dumps(acc, indent=2))
     print(json.dumps(acc, indent=2))

@@ -1,0 +1,6 @@
+[
+ {"name": "test_south", "test": ["tt_run02", "tt_run04", "tt_run06", "tt_run08", "tt_run10", "tt_run12", "tt_run14"],
+  "train": ["tt_run01", "tt_run03", "tt_run05", "tt_run07", "tt_run09", "tt_run11"], "val": ["tt_run13"]},
+ {"name": "test_north", "test": ["tt_run01", "tt_run03", "tt_run05", "tt_run07", "tt_run09", "tt_run11", "tt_run13"],
+  "train": ["tt_run02", "tt_run04", "tt_run06", "tt_run08", "tt_run10", "tt_run12"], "val": ["tt_run14"]}
+]

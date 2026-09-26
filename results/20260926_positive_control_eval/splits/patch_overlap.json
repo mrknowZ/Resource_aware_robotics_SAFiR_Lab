@@ -1,0 +1,42 @@
+{
+  "B_clean_loro": {
+    "dataset": "20260926_positive_control_wingates_clean",
+    "folds": "loro",
+    "n_test": 237,
+    "max_overlap_median": 0.8684807256235828,
+    "max_overlap_p10": 0.7346938775510204,
+    "max_overlap_p90": 0.9682539682539684,
+    "frac_ge_0p8": 0.810126582278481,
+    "frac_le_0p5": 0.008438818565400843
+  },
+  "B_clean_lane_block": {
+    "dataset": "20260926_positive_control_wingates_clean",
+    "folds": "lane_block_folds.json",
+    "n_test": 187,
+    "max_overlap_median": 0.3877551020408163,
+    "max_overlap_p10": 0.0,
+    "max_overlap_p90": 0.4988662131519274,
+    "frac_ge_0p8": 0.0,
+    "frac_le_0p5": 0.9732620320855615
+  },
+  "B_clean_direction": {
+    "dataset": "20260926_positive_control_wingates_clean",
+    "folds": "direction_folds.json",
+    "n_test": 237,
+    "max_overlap_median": 0.7959183673469388,
+    "max_overlap_p10": 0.5573696145124717,
+    "max_overlap_p90": 0.9138321995464853,
+    "frac_ge_0p8": 0.4978902953586498,
+    "frac_le_0p5": 0.07172995780590717
+  },
+  "transfer_geometric_only": {
+    "dataset": "20260926_positive_control_transfer_wingates_clean",
+    "folds": "transfer_folds.json",
+    "n_test": 135,
+    "max_overlap_median": 0.9070294784580499,
+    "max_overlap_p10": 0.8145124716553288,
+    "max_overlap_p90": 0.9523809523809523,
+    "frac_ge_0p8": 0.9037037037037037,
+    "frac_le_0p5": 0.014814814814814815
+  }
+}

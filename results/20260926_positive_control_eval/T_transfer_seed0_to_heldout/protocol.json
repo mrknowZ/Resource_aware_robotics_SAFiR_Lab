@@ -1,0 +1,56 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_positive_control_transfer_wingates_clean/dataset/dataset.json",
+  "workdir": "/home/holetown/resource_aware_exploration/results/20260926_positive_control_eval/T_transfer_seed0_to_heldout",
+  "folds": [
+    {
+      "name": "seed0_to_heldout",
+      "train": [
+        "tt_run01",
+        "tt_run02",
+        "tt_run03",
+        "tt_run04",
+        "tt_run05",
+        "tt_run06",
+        "tt_run07",
+        "tt_run08",
+        "tt_run09",
+        "tt_run10",
+        "tt_run11",
+        "tt_run12"
+      ],
+      "val": [
+        "tt_run13",
+        "tt_run14"
+      ],
+      "test": [
+        "tth_run02",
+        "tth_run03",
+        "tth_run04",
+        "tth_run05",
+        "tth_run06",
+        "tth_run07",
+        "tth_run08"
+      ]
+    }
+  ],
+  "metric": "Mz",
+  "epochs": 40,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "device": "cuda",
+  "models": [
+    "resnet18",
+    "dinov2",
+    "dinov3"
+  ],
+  "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+  "ridge": true,
+  "folds_file": "results/20260926_positive_control_eval/splits/transfer_folds.json",
+  "dataset_sha256": "e77ffa19c9cab1fe0b0d136962bfc3ed516d170c047b3fc31ca9fe6c56eb5ba1",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "evaluation_source_sha256": "07e1ad0c57b786cc3fdd42f62c9f1d373b61c4f89ba31cbf949e8f38429098b7",
+  "loro_cv_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c"
+}

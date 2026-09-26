@@ -33,8 +33,11 @@ def spearman(p, a):
     return float(np.corrcoef(rp, ra)[0, 1])
 
 
-def collect(eval_dir):
-    """patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}."""
+def collect(eval_dir, run_of=None):
+    """patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}.
+
+    ``run_of`` (patch_id -> run_id, from the dataset) overrides the run parsed from the
+    fold name -- needed when a fold tests several runs (scripts/split_cv.py)."""
     rows = {}
     seeds = defaultdict(lambda: defaultdict(list))
     for fold in sorted(eval_dir.glob("fold_*")):
@@ -55,6 +58,9 @@ def collect(eval_dir):
     for pid, per in seeds.items():
         for m, v in per.items():
             rows[pid][m] = float(np.mean(v))
+    if run_of is not None:
+        for pid, r in rows.items():
+            r["run"] = run_of[pid]
     return rows
 
 
@@ -64,9 +70,14 @@ def main():
     ap.add_argument("eval_dir", type=Path)
     ap.add_argument("--n-boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dataset", type=Path,
+                    help="dataset.json whose run_id defines the bootstrap clusters (default: "
+                         "the run in each fold directory's name, as written by loro_cv.py)")
     a = ap.parse_args()
 
-    rows = collect(a.eval_dir)
+    run_of = ({s["patch_id"]: s["run_id"] for s in json.loads(a.dataset.read_text())["samples"]}
+              if a.dataset else None)
+    rows = collect(a.eval_dir, run_of)
     runs = sorted({r["run"] for r in rows.values()})
     models = [m for m in (*MODELS, "colour ridge") if all(m in r for r in rows.values())]
     by_run = {u: [r for r in rows.values() if r["run"] == u] for u in runs}
@@ -96,7 +107,11 @@ def main():
         boot["constant"]["rho"].append(s["constant"]["rho"])
 
     def ci(v):
+        # A constant predictor has no rank order: with a single fold (one constant, e.g. a
+        # scripts/split_cv.py transfer split) its rho is NaN in every resample -> no interval.
         v = np.asarray(v, float); v = v[np.isfinite(v)]
+        if v.size == 0:
+            return [float("nan"), float("nan")]
         return [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
 
     summary = {"n_samples": len(rows), "n_runs": len(runs), "n_boot": a.n_boot,

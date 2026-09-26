@@ -1,0 +1,23 @@
+{
+  "dataset": "datasets/20260926_positive_control_clean/dataset/dataset.json",
+  "workdir": "results/20260926_positive_control_eval/A_default_gates_clean/loro_models",
+  "metric": "Mz",
+  "epochs": 40,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "device": "cuda",
+  "models": [
+    "resnet18",
+    "dinov2",
+    "dinov3"
+  ],
+  "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+  "ridge": true,
+  "dataset_sha256": "86962a75eb501636166240af00a84bc1fcd733757ac536616fb9fbb9cbadba8a",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "evaluation_source_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c",
+  "resnet_initialization": "local pretrained weights"
+}

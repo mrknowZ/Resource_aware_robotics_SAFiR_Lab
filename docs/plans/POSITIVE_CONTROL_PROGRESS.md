@@ -12,16 +12,16 @@ it does nothing.)
 - [x] P1 pipeline script + dry run — `scripts/positive_control_pipeline.py`, 16 new tests; dry run reproduced the documented round-2 oracle null (d RMSE +0.00146, CI [-0.017,+0.040]); DINOv3 needs a network fetch (untested offline)
 - [x] R1 real-data readiness checklist — `docs/plans/REAL_DATA_READINESS_CHECKLIST.md` (3c52eb1; reviewed, 3 errors corrected)
 - [x] S4 held-out track (seed 1, permuted: coarse N15-23, fine N25-33, smooth N35-43): 8 valid runs + 1 INVALID (stuck in coarse); per-strip Mz fine 0.39-1.04, smooth 0.003-0.008, coarse 1.14-2.22 (seed-0 track NOT restored; example frames not done — not needed for evaluation)
-- [ ] E1 dataset + surface labels
-- [ ] E2 oracle (H4)
-- [ ] E3 models + bootstrap (H5) → RESULTS.md
-- [ ] E4 transfer: train seed-0 track, test held-out seed-1 track (H6)
+- [x] E1 datasets: primary B_clean (237 samples, 14 runs; label-blind widened gates; Husky-in-patch samples removed); registration median 0.37 m
+- [x] E2 H4 PASS — oracle d_RMSE -0.253 [-0.324,-0.191] (all variants pass; held-out track -0.205)
+- [x] E3 H5 PASS — LORO d_RMSE: ResNet18 -0.355 [-0.429,-0.290], DINOv2 -0.339 [-0.408,-0.274], DINOv3 -0.314 [-0.379,-0.251], colour ridge -0.123 (constant RMSE 0.580); no robust backbone ranking (DINOv3 under-trained by the fixed protocol; linear probe equalises)
+- [x] E4 H6 PASS for image models — transfer d_RMSE: ResNet18 -0.161 [-0.239,-0.059], DINOv2 -0.187 [-0.269,-0.079], DINOv3 -0.199 [-0.278,-0.102]; colour ridge +0.057 (fails); position-only +0.431 (fails as designed)
 - [ ] main: knowledge base, commits, summary for the user
 
 ## Agents running (updated by main)
 - S sim-engineer (Opus 5.5) — DONE (2nd agent, 06:30-07:50)
 - S4 held-out track (Sonnet 5) — captures DONE; cut off by the usage limit (~10:10) before its write-up
-- E evaluator (Opus 5.5) — 1st agent did E1 then hit the usage limit (resets 11:20); **resumed 11:25** for E2-E4; status: results/20260926_positive_control_eval/STATUS.md
+- E evaluator (Opus 5.5) — DONE (results/20260926_positive_control_eval/RESULTS.md; numbers re-checked against bootstrap files by main)
 - P pipeline-builder (Sonnet 5) — DONE
 - R real-data checklist (Haiku 4.5) — DONE
 

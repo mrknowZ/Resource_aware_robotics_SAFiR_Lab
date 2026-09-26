@@ -162,3 +162,9 @@ experiments/**/*.npz
 # full-size frames and depth arrays of the test tracks (4 MB PNGs); 800 px JPEG copies are tracked
 results/*test_track*/frames/**/*.png
 results/*test_track*/frames/**/*.npy
+
+# 2026-09-26: model checkpoints / per-fold copies at ANY depth under results/ (the
+# positive-control evaluation nests them under <variant>/<split>/fold_*: 5.3 GB)
+results/**/fold_*/
+results/**/*.pt
+results/**/*.pth

@@ -29,3 +29,32 @@
 - `results/20260924_cesium10_dataset_attempt1_dronegap0.8` used the same 3.5 m robot clearance as the INVALID attempt 2 but is not marked INVALID; whether its 5 m patches contain the robot was never checked — do not use it.
 - 15 legacy captures (2026-09-19/20) moved < 0.5 m and `20260917_185425_hercules_real_capture` has Husky x ≈ −3.4e26 (physics blow-up); `experiments/INDEX.md` flags them.
 - Recorders write the map name as a fixed string (e.g. `/Game/CityMap`), so a capture's recorded map is unverified unless the log shows it.
+
+### Motion gates discard rough-terrain windows (2026-09-26, workstream E)
+- **Symptom:** the seed-0 test-track dataset (`datasets/20260926_positive_control/`, template gates) kept only 6 of ~78 coarse-rock candidate windows; northbound runs had 2–7 samples, so `at_least_10_per_run` failed.
+- **Cause:** `ml/aerial_features/pipeline.py` gates every 5 Hz pose step inside the ±2.8 s label window (`max_yaw_rate_rad_s` 0.2, `max_speed_variation_fraction` 0.2). On rocks the Husky wobbles: per-step |yaw rate| > 0.2 rad/s on 3–16 % of steps while the mean yaw rate is ~0 (no turning), and per-step speed jitters > 20 %. With ~14 steps per window almost every rough window fails. Northbound runs also overshoot speed on the smooth strip (1.0–1.13 m/s vs 0.9 target).
+- **How found:** rejection reasons mapped to strips (`dataset.json` `rejected` + `imports/<run>/poses.csv` + `layout.json`).
+- **Fix (variant, not a default change):** `scripts/build_route_dataset.py --gate-override KEY=VALUE` (also forwarded by `scripts/positive_control_pipeline.py`). Chosen label-blind: relax only as far as every accepted window still travels 5 m ± 20 % with < 10° net heading change → yaw 1.0 rad/s, speed variation 0.35 (every accepted window travelled 0.86–1.16 × 5 m, heading change ≤ 8.6°; speed variation 0.5 would allow 1.26× and 14°). Result: 249 samples, 32 coarse (`datasets/20260926_positive_control_wingates/`).
+- **Lesson:** a gate meant to reject turning/stopping also rejects roughness itself — it would do the same on real rough ground. Always tabulate rejections by surface before modelling.
+
+### Route start too close to the first strip (2026-09-26)
+- **Symptom:** northbound runs lose the first half of the fine-gravel strip (19 "image association" rejections); southbound runs lose coarse rock the same way.
+- **Cause:** a patch needs an earlier frame in which the robot is ≥ 5 m (clearance) from the patch centre; routes start 1.5 m before the first strip, so the first ~5 m of travel has no usable frame.
+- **Fix (for future captures):** start routes ≥ 7 m before the first strip.
+
+### Drone tilt misregisters patches by up to ~3 m at 20 m AGL; the Husky enters patches (2026-09-26)
+- **Symptom:** a dark blob at the trailing edge of several patches; in the source frame the Husky sits at the patch edge although its pose is ≥ 5.04 m from the patch centre.
+- **Cause:** the nadir homography (`ml/aerial_features/hercules_import.py`, assumption 3) assumes level flight. The glide-controlled drone pitches up to ~7° when it accelerates (mainly the second frame of each run); at 20 m AGL that moves the view ~2–3 m along-track.
+- **How found:** Husky yellow bumper used as an offline fiducial on every stored frame (`scripts/pc_registration_check.py`): frame error median 0.37 m, p90 1.81 m, p95 2.42 m, max 2.80 m for patch-source frames; Spearman(error, drone tilt) = 0.57. Not a return of the 2026-09-21 spawn-offset bug: the direction-independent component is ~0.04 m.
+- **Impact:** 12 of 249 samples (7 of 155 with template gates) show the Husky inside the patch — **all on rough strips** (the first strip of each run), i.e. a shortcut feature for high Mz.
+- **Fix:** remove the flagged samples label-blind (`scripts/pc_exclude_samples.py` → `datasets/*_clean`); report a subset restricted to source frames with error ≤ 1 m. Proper fix (not done): use the full drone attitude in the homography, or reject frames with tilt > ~2°.
+
+### Other test-track observations (2026-09-26)
+- Genuine IMU update rate differs by driving direction: northbound ~65–66 /s, southbound ~60 /s (`imu_derivation.updates_per_s`) — a direction-linked difference in the label pipeline.
+- Spinifex bushes on the smooth strip have no collision: the Husky drives through them (and is hidden under one in `tt_run13` t = 28.84 s). Bushes are visual texture, not roughness.
+
+### One 56 ms IMU gap blocks a whole run at preflight (2026-09-26, workstream E)
+- **Symptom:** held-out capture `experiments/20260926_075818_tth_run01_capture` (gates PASS in `check.json`) produced no samples: `tth_run01: PREFLIGHT BLOCKED` in `datasets/20260926_positive_control_heldout_wingates/logs/`.
+- **Cause:** `derive_imu_from_updates` (`scripts/import_scripted_capture.py`) never interpolates across a gap in genuine IMU updates > 50 ms; this run has exactly one such gap (56 ms at t ≈ 16.9 s, a simulator frame hitch). The preflight then measures jitter over the WHOLE resampled series (max |dt/median − 1| = 4.87) and blocks the whole run, although only windows spanning the gap are affected. No seed-0 run had a gap > 38 ms.
+- **How found:** preflight log → recomputed genuine-update intervals from the raw `Husky1/imu.txt`.
+- **Fix:** none applied (the rule is the same for every run; the run is excluded and reported). If more runs are lost this way, make the preflight per-segment (reject only windows that span a gap) rather than raising the 50 ms limit.

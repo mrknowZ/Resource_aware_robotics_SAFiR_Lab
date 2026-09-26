@@ -32,8 +32,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 import run_route_session as rrs  # noqa: E402
 
-LAYOUT = REPO / "results/20260926_test_track/layout.json"
-LAYOUT_OBJ = REPO / "results/20260926_test_track/layout_objects.json"
+LAYOUT_DIR_DEFAULT = REPO / "results/20260926_test_track"
 N_SOUTH, N_NORTH = 13.5, 44.5          # lane ends (outside every strip; fence: starts >= N_f(E) + 2.5)
 
 
@@ -54,11 +53,17 @@ def main():
     ap.add_argument("--agl", type=float, default=20.0)
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
+    ap.add_argument("--layout-dir", type=Path, default=LAYOUT_DIR_DEFAULT,
+                    help="folder with layout.json / layout_objects.json (default: results/20260926_test_track, "
+                         "the seed-0 track; e.g. results/20260926_test_track_heldout for the H6 held-out track)")
     a = ap.parse_args()
     heading = 0.0 if a.direction == "north" else 180.0
     n0, n1 = (N_SOUTH, N_NORTH) if a.direction == "north" else (N_NORTH, N_SOUTH)
     length = abs(n1 - n0)
     tag = f"{a.tag_prefix}{a.run:02d}"
+    layout_dir = a.layout_dir if a.layout_dir.is_absolute() else REPO / a.layout_dir
+    LAYOUT = layout_dir / "layout.json"
+    LAYOUT_OBJ = layout_dir / "layout_objects.json"
     layout = json.loads(LAYOUT.read_text())
     lo = json.loads(LAYOUT_OBJ.read_text()) if LAYOUT_OBJ.exists() else {}
     log = lambda m: print(m, flush=True)  # noqa: E731
