@@ -1,0 +1,209 @@
+{
+  "stuck": null,
+  "ground_speed": 0.852,
+  "reported_speed": 0.86,
+  "tilt_p95": 3.91,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 60.1,
+  "frames": 22,
+  "imu_rows": 10726,
+  "travel_m": 22.28,
+  "gate_failures": [],
+  "gyro_abs_max": [
+    0.1765,
+    0.858,
+    0.0081
+  ],
+  "gyro_std": [
+    0.00905,
+    0.04488,
+    0.00112
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 0.0899,
+  "track_length_m": 22.29,
+  "segments": {
+    "asphalt_1_7m": {
+      "start_m": 1.0,
+      "end_m": 7.0,
+      "n": 417,
+      "duration_s": 6.93,
+      "mean_speed_m_s": 0.865,
+      "acc_z_std": 0.0223,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0072,
+      "Mz": 0.0005118
+    },
+    "gravel_9_21m": {
+      "start_m": 9.0,
+      "end_m": 21.0,
+      "n": 834,
+      "duration_s": 13.89,
+      "mean_speed_m_s": 0.863,
+      "acc_z_std": 0.0858,
+      "roll_rate_std": 0.0126,
+      "pitch_rate_std": 0.0245,
+      "Mz": 0.001938
+    },
+    "win_00_02m": {
+      "start_m": 0.0,
+      "end_m": 2.0,
+      "n": 156,
+      "duration_s": 2.57,
+      "mean_speed_m_s": 0.775,
+      "acc_z_std": 0.1003,
+      "roll_rate_std": 0.0006,
+      "pitch_rate_std": 0.0695,
+      "Mz": 0.002864
+    },
+    "win_02_04m": {
+      "start_m": 2.0,
+      "end_m": 4.0,
+      "n": 141,
+      "duration_s": 2.33,
+      "mean_speed_m_s": 0.849,
+      "acc_z_std": 0.0161,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0014,
+      "Mz": 6.486e-05,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_04_06m": {
+      "start_m": 4.0,
+      "end_m": 6.0,
+      "n": 137,
+      "duration_s": 2.26,
+      "mean_speed_m_s": 0.881,
+      "acc_z_std": 0.0326,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0125,
+      "Mz": 0.0001114,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_06_08m": {
+      "start_m": 6.0,
+      "end_m": 8.0,
+      "n": 140,
+      "duration_s": 2.32,
+      "mean_speed_m_s": 0.859,
+      "acc_z_std": 0.0146,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0002,
+      "Mz": 3.945e-05,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_08_10m": {
+      "start_m": 8.0,
+      "end_m": 10.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.864,
+      "acc_z_std": 0.0346,
+      "roll_rate_std": 0.0004,
+      "pitch_rate_std": 0.0121,
+      "Mz": 0.0006738,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_10_12m": {
+      "start_m": 10.0,
+      "end_m": 12.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.86,
+      "acc_z_std": 0.0475,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.016,
+      "Mz": 0.000508,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_12_14m": {
+      "start_m": 12.0,
+      "end_m": 14.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.864,
+      "acc_z_std": 0.0318,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0119,
+      "Mz": 0.0002279,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_14_16m": {
+      "start_m": 14.0,
+      "end_m": 16.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.862,
+      "acc_z_std": 0.06,
+      "roll_rate_std": 0.0012,
+      "pitch_rate_std": 0.0218,
+      "Mz": 0.002863,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_16_18m": {
+      "start_m": 16.0,
+      "end_m": 18.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.866,
+      "acc_z_std": 0.0623,
+      "roll_rate_std": 0.0003,
+      "pitch_rate_std": 0.0191,
+      "Mz": 0.002607,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_18_20m": {
+      "start_m": 18.0,
+      "end_m": 20.0,
+      "n": 139,
+      "duration_s": 2.3,
+      "mean_speed_m_s": 0.86,
+      "acc_z_std": 0.0541,
+      "roll_rate_std": 0.0011,
+      "pitch_rate_std": 0.0189,
+      "Mz": 0.002115,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_20_22m": {
+      "start_m": 20.0,
+      "end_m": 22.0,
+      "n": 140,
+      "duration_s": 2.32,
+      "mean_speed_m_s": 0.862,
+      "acc_z_std": 0.1817,
+      "roll_rate_std": 0.0276,
+      "pitch_rate_std": 0.0488,
+      "Mz": 0.02145,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "win_22_24m": {
+      "start_m": 22.0,
+      "end_m": 24.0,
+      "n": 191,
+      "duration_s": 3.17,
+      "mean_speed_m_s": 0.087,
+      "acc_z_std": 0.1748,
+      "roll_rate_std": 0.0029,
+      "pitch_rate_std": 0.106,
+      "Mz": 0.00659,
+      "note": "ends past the end of the drive (22.3 m)"
+    }
+  },
+  "segments_method": {
+    "distance": "cumulative horizontal path length of Husky1/pose_world_frame.txt, steps < 1 mm ignored",
+    "imu_rows": "genuine updates only (any value changed)",
+    "resample_hz": 100.0,
+    "welch": "ml.terrain_costs.labels.welch_psd default: periodic Hann, nperseg = min(256, n), 50% overlap",
+    "band_hz": [
+      1.0,
+      15.0
+    ],
+    "Mz": "ln(1 + band power of az)",
+    "roll_rate": "gx",
+    "pitch_rate": "gy"
+  },
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-09-26T01:37:25"
+}
