@@ -7,16 +7,16 @@ for Off-Road Navigation* (ICRA 2025, [arXiv:2409.18253](https://arxiv.org/abs/24
 simulator (Unreal Engine + Cosys-AirSim) and compares its ResNet18 with frozen DINOv2/DINOv3 features.
 Resource-aware exploration is the longer-term goal.
 
-**Status (2026-09-25):**
-- The capture → label → train → evaluate pipeline works end to end and has been verified step by step.
-- Every Cesium test is a **null result**: no model beats guessing the average, because the simulated vibration
-  does not follow visible surface type.
-- On UE 5.4 with the Fab environment *Rural Australia*, one road section vibrates ≈ 3.8× more than another, but
-  from the drone's 20 m view both look like asphalt (the "gravel" look was a far-distance rendering effect), so it
-  is not yet a usable positive control.
-- No model superiority and no field capability are claimed.
-- Details: [docs/status/PROJECT_STATUS_2026-09-24.md](docs/status/PROJECT_STATUS_2026-09-24.md) and
+**Status (2026-09-26):**
+- The capture → label → train → evaluate pipeline works end to end.
+- **Positive control passed:** on a simulated test track with rocks that are both felt and visible from 20 m,
+  ResNet18, DINOv2 and DINOv3 all predict vibration far better than a constant. They also transfer to a
+  re-arranged track, so they read the rocks, not soil colour or position.
+- The earlier Cesium and road nulls came from terrain whose roughness is not visible in the images.
+- It is simulation only, and there is no robust backbone ranking yet.
+- Details: [docs/status/PROJECT_STATUS_2026-09-26.md](docs/status/PROJECT_STATUS_2026-09-26.md) and
   [results/INDEX.md](results/INDEX.md).
+- Next: real data ([checklist](docs/plans/REAL_DATA_READINESS_CHECKLIST.md)).
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Progress — POSITIVE_CONTROL_PROGRAM_2026-09-26
 
-Status: RUNNING
+Status: DONE
 
 (RUNNING = the auto-resume job continues the first unfinished workstream step; PAUSED / WAITING_FOR_USER / DONE =
 it does nothing.)
@@ -16,7 +16,7 @@ it does nothing.)
 - [x] E2 H4 PASS — oracle d_RMSE -0.253 [-0.324,-0.191] (all variants pass; held-out track -0.205)
 - [x] E3 H5 PASS — LORO d_RMSE: ResNet18 -0.355 [-0.429,-0.290], DINOv2 -0.339 [-0.408,-0.274], DINOv3 -0.314 [-0.379,-0.251], colour ridge -0.123 (constant RMSE 0.580); no robust backbone ranking (DINOv3 under-trained by the fixed protocol; linear probe equalises)
 - [x] E4 H6 PASS for image models — transfer d_RMSE: ResNet18 -0.161 [-0.239,-0.059], DINOv2 -0.187 [-0.269,-0.079], DINOv3 -0.199 [-0.278,-0.102]; colour ridge +0.057 (fails); position-only +0.431 (fails as designed)
-- [ ] main: knowledge base, commits, summary for the user
+- [x] main: knowledge base, commits, status doc (docs/status/PROJECT_STATUS_2026-09-26.md), summary for the user
 
 ## Agents running (updated by main)
 - S sim-engineer (Opus 5.5) — DONE (2nd agent, 06:30-07:50)
@@ -39,3 +39,4 @@ it does nothing.)
   start 1.5 m before strip S1 (route-design issue).
 - 2026-09-26 11:25: E resumed (Opus 5.5) for E2-E4; GPU free (captures finished).
 - 2026-09-26 ~11:40: user asked for GPU training. Training was already on the GPU (cuda), but the idle simulator took 80-95 % of it; simulator stopped (`rae sim stop`) — no step left needs it (tracks are rebuildable: `scripts/build_test_track.py --seed 0` / `--seed 1 --order coarse_rock,fine_gravel,smooth`).
+- 2026-09-26 ~13:00: programme DONE; auto-resume job cancelled.

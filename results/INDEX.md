@@ -12,38 +12,44 @@ Columns:
 
 | Folder | Date (from name) | Summary [file it came from] | Status keywords (name, write-up title block, recorded JSON status) | Git: tracked/total files | README.md |
 |---|---|---|---|---|---|
-| `20260831T182123Z_j100_warehouse_p1b_r01` | 2026-08-31 | P1-B r01 summary: Exactly one 1.0 m forward NavigateToPose goal was selected from the live map, revalidated at the send gate, accepted, and returned `SUCCEEDED` in 3.361 seconds. Velocity maxima we... [summary.md] | aborted; recorded: metrics.json classification: aborted_for_safety | 6/7 | yes |
-| `20260914_field_desktop_validation` | 2026-09-14 | desktop check of the real Jackal stationary bag [README.md] | -; recorded: validation.json classification: integrity_and_decode_pass; sensor_acceptance_requires_followup | 2/3 | yes |
-| `20260914_m1_m3_software_readiness` | 2026-09-14 | software readiness check on FIXTURE data [README.md] | - | 54/57 | yes |
-| `20260920_wp5_three_way_comparison` | 2026-09-20 | WP5 three-way comparison — ResNet18 / DINOv2 / DINOv3 on real HERCULES data [RESULTS.md] | null result, preliminary, SIMULATED (dataset.json says domain 'real' -- known mislabel); recorded: comparison.json classification: single_seed_preliminary | 148/152 | yes |
-| `20260921_aerial_imagery_has_no_signal` | 2026-09-21 | The aerial imagery contains no terrain information at patch scale [RESULTS.md] | - | 3/4 | yes |
-| `20260921_capture_yield_diagnosis` | 2026-09-21 | Why pooling the archived captures does not grow the dataset [RESULTS.md] | - | 2/3 | yes |
-| `20260921_context_window` | 2026-09-21 | Context window: a real gain for DINOv2, still short of a 7-feature linear model [RESULTS.md] | RETRACTED, artefact | 2/3 | yes |
-| `20260921_corrected_geometry_capture` | 2026-09-21 | First corrected-geometry capture — registration fixed, and a second flaw exposed [RESULTS.md] | RETRACTED, artefact; recorded: dataset_0.20.json status: generated; dataset_0.20_lead_fixed.json status: generated | 5/6 | yes |
-| `20260921_dataset_rebuild_corrected` | 2026-09-21 | the 167-sample dataset rebuilt with corrected geometry [README.md] | - | 169/170 | yes |
-| `20260921_feature_probe` | 2026-09-21 | Do frozen DINO features contain terrain information the regression head fails to use? [RESULTS.md] | interpretation corrected | 20/21 | yes |
-| `20260921_homography_alignment_check` | 2026-09-21 | Aerial patch homography is misregistered by 3 m — root cause found [RESULTS.md] | verification | 25/26 | yes |
-| `20260921_imagery_ceiling` | 2026-09-21 | Information ceiling of the aerial imagery for predicting Mz [RESULTS.md] | - | 11/12 | yes |
-| `20260921_label_analysis` | 2026-09-21 | Mz predictability analysis [RESULTS.md] | - | 3/4 | yes |
-| `20260921_patch3m` | 2026-09-21 | 3 m patch variant of the corrected dataset (no evaluation recorded) [README.md] | - | 93/94 | yes |
-| `20260921_visual_check` | 2026-09-21 | measured roughness drawn on the aerial frames [README.md] | - | 26/27 | yes |
-| `20260921_wp5_expanded_dataset` | 2026-09-21 | WP5 on the expanded dataset — ResNet18 / DINOv2 / DINOv3, 3 seeds [RESULTS.md] | artefact | 222/250 | yes |
-| `20260922_forest_env_check` | 2026-09-22 | registration check on the UE forest map [README.md] | - | 3/4 | yes |
-| `20260924_cesium10_dataset` | 2026-09-24 | Cesium round-1 dataset (57 samples, not accepted) [README.md] | - | 4/244 | yes |
+| `20260831T182123Z_j100_warehouse_p1b_r01` | 2026-08-31 | P1-B r01 summary: Exactly one 1.0 m forward NavigateToPose goal was selected from the live map, revalidated at the send gate, accepted, and returned `SUCCEEDED` in 3.361 seconds. Velocity maxima we... [summary.md] | aborted; recorded: metrics.json classification: aborted_for_safety | 7/7 | yes |
+| `20260914_field_desktop_validation` | 2026-09-14 | desktop check of the real Jackal stationary bag [README.md] | -; recorded: validation.json classification: integrity_and_decode_pass; sensor_acceptance_requires_followup | 3/3 | yes |
+| `20260914_m1_m3_software_readiness` | 2026-09-14 | software readiness check on FIXTURE data [README.md] | - | 55/57 | yes |
+| `20260920_wp5_three_way_comparison` | 2026-09-20 | WP5 three-way comparison — ResNet18 / DINOv2 / DINOv3 on real HERCULES data [RESULTS.md] | null result, preliminary, SIMULATED (dataset.json says domain 'real' -- known mislabel); recorded: comparison.json classification: single_seed_preliminary | 149/152 | yes |
+| `20260921_aerial_imagery_has_no_signal` | 2026-09-21 | The aerial imagery contains no terrain information at patch scale [RESULTS.md] | - | 4/4 | yes |
+| `20260921_capture_yield_diagnosis` | 2026-09-21 | Why pooling the archived captures does not grow the dataset [RESULTS.md] | - | 3/3 | yes |
+| `20260921_context_window` | 2026-09-21 | Context window: a real gain for DINOv2, still short of a 7-feature linear model [RESULTS.md] | RETRACTED, artefact | 3/3 | yes |
+| `20260921_corrected_geometry_capture` | 2026-09-21 | First corrected-geometry capture — registration fixed, and a second flaw exposed [RESULTS.md] | RETRACTED, artefact; recorded: dataset_0.20.json status: generated; dataset_0.20_lead_fixed.json status: generated | 6/6 | yes |
+| `20260921_dataset_rebuild_corrected` | 2026-09-21 | the 167-sample dataset rebuilt with corrected geometry [README.md] | - | 170/170 | yes |
+| `20260921_feature_probe` | 2026-09-21 | Do frozen DINO features contain terrain information the regression head fails to use? [RESULTS.md] | interpretation corrected | 21/21 | yes |
+| `20260921_homography_alignment_check` | 2026-09-21 | Aerial patch homography is misregistered by 3 m — root cause found [RESULTS.md] | verification | 26/26 | yes |
+| `20260921_imagery_ceiling` | 2026-09-21 | Information ceiling of the aerial imagery for predicting Mz [RESULTS.md] | - | 12/12 | yes |
+| `20260921_label_analysis` | 2026-09-21 | Mz predictability analysis [RESULTS.md] | - | 4/4 | yes |
+| `20260921_patch3m` | 2026-09-21 | 3 m patch variant of the corrected dataset (no evaluation recorded) [README.md] | - | 94/94 | yes |
+| `20260921_visual_check` | 2026-09-21 | measured roughness drawn on the aerial frames [README.md] | - | 27/27 | yes |
+| `20260921_wp5_expanded_dataset` | 2026-09-21 | WP5 on the expanded dataset — ResNet18 / DINOv2 / DINOv3, 3 seeds [RESULTS.md] | artefact | 223/250 | yes |
+| `20260922_forest_env_check` | 2026-09-22 | registration check on the UE forest map [README.md] | - | 4/4 | yes |
+| `20260924_cesium10_dataset` | 2026-09-24 | Cesium round-1 dataset (57 samples, not accepted) [README.md] | - | 5/244 | yes |
 | `20260924_cesium10_dataset_attempt1_dronegap0.8` | 2026-09-24 | superseded first build of the round-1 dataset [README.md] | superseded attempt (name) | 1/184 | yes |
 | `20260924_cesium10_dataset_attempt2_INVALID_clearance3.5` | 2026-09-24 | INVALID: robot visible inside patches [README.md] | INVALID (name), superseded attempt (name) | 1/267 | yes |
-| `20260924_cesium10_eval` | 2026-09-24 | Cesium 10-run test — null result, exploratory [RESULTS.md] | null result (write-up; bootstrap: no model learned), exploratory; recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/1326 | yes |
+| `20260924_cesium10_eval` | 2026-09-24 | Cesium 10-run test — null result, exploratory [RESULTS.md] | null result (write-up; bootstrap: no model learned), exploratory; recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1326 | yes |
 | `20260924_cesium10_eval_INVALID_robot_in_patch` | 2026-09-24 | INVALID, aborted evaluation [README.md] | INVALID (name) | 1/102 | yes |
-| `20260924_figures` | 2026-09-24 | figures of the Cesium test rounds [README.md] | - | 3/4 | yes |
-| `20260924_ra01_test` | 2026-09-24 | Rural Australia `Example_01` — asphalt → gravel road test (first surface-linked vibration signal) [RESULTS.md] | - | 3/4 | yes |
-| `20260924_ra03_test` | 2026-09-24 | Rural Australia (Fab) — first test drive, map `RuralAustralia_Example_03` [RESULTS.md] | - | 2/3 | yes |
-| `20260924_round2_dataset` | 2026-09-24 | Cesium round-2 dataset (120 samples, 9 runs, 5 surfaces) [README.md] | - | 5/290 | yes |
+| `20260924_figures` | 2026-09-24 | figures of the Cesium test rounds [README.md] | - | 4/4 | yes |
+| `20260924_ra01_test` | 2026-09-24 | Rural Australia `Example_01` — asphalt → gravel road test (first surface-linked vibration signal) [RESULTS.md] | - | 8/8 | yes |
+| `20260924_ra03_test` | 2026-09-24 | Rural Australia (Fab) — first test drive, map `RuralAustralia_Example_03` [RESULTS.md] | - | 3/3 | yes |
+| `20260924_round2_dataset` | 2026-09-24 | Cesium round-2 dataset (120 samples, 9 runs, 5 surfaces) [README.md] | - | 6/290 | yes |
 | `20260924_round2_dataset_attempt1_nogapfix` | 2026-09-24 | superseded first build of the round-2 dataset [README.md] | superseded attempt (name) | 1/269 | yes |
-| `20260924_round2_dataset_by_area` | 2026-09-24 | round-2 dataset relabelled by area [README.md] | -; recorded: dataset.json status: generated | 2/123 | yes |
-| `20260924_round2_eval_by_area` | 2026-09-24 | Bootstrap intervals (120 samples, 4 runs, 3000 cluster-by-run resamples) [BOOTSTRAP.md] | null result (bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 4/785 | yes |
-| `20260924_round2_eval_by_run` | 2026-09-24 | Round 2 test — null, and now explained [RESULTS.md] | null result (write-up; bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/1761 | yes |
-| `20260924_ue54_verification` | 2026-09-24 | UE 5.4 port — simulator verification (Phase 3 of `docs/plans/UE54_UPGRADE_PLAN.md`) [RESULTS.md] | verification | 4/5 | yes |
-| `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 7/8 | yes |
+| `20260924_round2_dataset_by_area` | 2026-09-24 | round-2 dataset relabelled by area [README.md] | -; recorded: dataset.json status: generated | 3/123 | yes |
+| `20260924_round2_eval_by_area` | 2026-09-24 | Bootstrap intervals (120 samples, 4 runs, 3000 cluster-by-run resamples) [BOOTSTRAP.md] | null result (bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/785 | yes |
+| `20260924_round2_eval_by_run` | 2026-09-24 | Round 2 test — null, and now explained [RESULTS.md] | null result (write-up; bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1761 | yes |
+| `20260924_ue54_verification` | 2026-09-24 | UE 5.4 port — simulator verification (Phase 3 of `docs/plans/UE54_UPGRADE_PLAN.md`) [RESULTS.md] | verification | 5/5 | yes |
+| `20260926_pipeline_dryrun` | 2026-09-26 | 20260926_pipeline_dryrun -- DRY RUN, not a research result [RESULTS.md] | null result, fixture | 2/2 | no |
+| `20260926_pipeline_dryrun_round2_reuse` | 2026-09-26 | no summary file | - | 8/1189 | no |
+| `20260926_pipeline_dryrun_single` | 2026-09-26 | no summary file | - | 2/3 | no |
+| `20260926_positive_control_eval` | 2026-09-26 | Positive-control evaluation: H4, H5, H6 (simulated test track) [RESULTS.md] | - | 93/10657 | no |
+| `20260926_test_track` | 2026-09-26 | Test track for the simulated positive control — H1, H2, H3 and the capture set (workstream S) [RESULTS.md] | superseded | 39/49 | no |
+| `20260926_test_track_heldout` | 2026-09-26 | no summary file | - | 23/41 | no |
+| `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
 
@@ -51,4 +57,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-32 folders.
+38 folders.
