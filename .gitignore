@@ -141,3 +141,10 @@ experiments/*_capture/*.png
 experiments/*_capture/*.npy
 experiments/*_capture/*.npz
 experiments/**/unreal.log
+
+# 2026-09-26: raw probe photos (3.5 MB PNGs) from ad-hoc simulator probes; small
+# JPEG copies of the ones cited as evidence live next to the result that cites them.
+experiments/*_locate_road/*.png
+# Per-fold dataset copies written by loro_cv.py under a results/<run>/models/ step
+# folder (the results/*/fold_*/ rule above covers only one level). Regenerable.
+results/*/models/fold_*/

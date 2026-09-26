@@ -1,0 +1,162 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_pipeline_dryrun_round2_reuse/dataset/dataset.json",
+  "runs": [
+    "NO2",
+    "NO4",
+    "SE1",
+    "SE2",
+    "SW2",
+    "SW5",
+    "YD2",
+    "YD3",
+    "YD4"
+  ],
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_run": "NO2",
+      "counts": {
+        "train": 87,
+        "val": 15,
+        "test": 18
+      },
+      "colour ridge": -0.28792569659442724,
+      "resnet18": -0.3126934984520124
+    },
+    {
+      "fold": 1,
+      "test_run": "NO4",
+      "counts": {
+        "train": 86,
+        "val": 19,
+        "test": 15
+      },
+      "colour ridge": 0.7964285714285714,
+      "resnet18": -0.3
+    },
+    {
+      "fold": 2,
+      "test_run": "SE1",
+      "counts": {
+        "train": 92,
+        "val": 9,
+        "test": 19
+      },
+      "colour ridge": -0.6,
+      "resnet18": 0.40350877192982454
+    },
+    {
+      "fold": 3,
+      "test_run": "SE2",
+      "counts": {
+        "train": 101,
+        "val": 10,
+        "test": 9
+      },
+      "colour ridge": -0.06666666666666667,
+      "resnet18": 0.0
+    },
+    {
+      "fold": 4,
+      "test_run": "SW2",
+      "counts": {
+        "train": 101,
+        "val": 9,
+        "test": 10
+      },
+      "colour ridge": -0.21212121212121213,
+      "resnet18": -0.18787878787878787
+    },
+    {
+      "fold": 5,
+      "test_run": "SW5",
+      "counts": {
+        "train": 93,
+        "val": 18,
+        "test": 9
+      },
+      "colour ridge": 0.08333333333333333,
+      "resnet18": 0.31666666666666665
+    },
+    {
+      "fold": 6,
+      "test_run": "YD2",
+      "counts": {
+        "train": 90,
+        "val": 12,
+        "test": 18
+      },
+      "colour ridge": -0.7089783281733746,
+      "resnet18": 0.42208462332301344
+    },
+    {
+      "fold": 7,
+      "test_run": "YD3",
+      "counts": {
+        "train": 98,
+        "val": 10,
+        "test": 12
+      },
+      "colour ridge": -0.5944055944055944,
+      "resnet18": -0.35664335664335667
+    },
+    {
+      "fold": 8,
+      "test_run": "YD4",
+      "counts": {
+        "train": 92,
+        "val": 18,
+        "test": 10
+      },
+      "colour ridge": 0.9030303030303031,
+      "resnet18": -0.6242424242424243
+    }
+  ],
+  "pooled": {
+    "resnet18": {
+      "spearman": -0.07381762622404334,
+      "spearman_std": 0.0,
+      "rmse": 0.30710157192100007,
+      "mae": 0.2871890988907328,
+      "n": 120
+    },
+    "colour ridge": {
+      "spearman": -0.235946940759775,
+      "spearman_std": 0.0,
+      "rmse": 0.13902665659711969,
+      "mae": 0.07496518824838828,
+      "n": 120
+    },
+    "constant": {
+      "spearman": -0.13649528048905563,
+      "spearman_std": 0.0,
+      "rmse": 0.13508816028168633,
+      "mae": 0.07099702338894519,
+      "n": 120
+    }
+  },
+  "seeds": [
+    0
+  ],
+  "epochs": 1,
+  "status": "evaluation_complete_not_evidence_of_model_skill",
+  "protocol": {
+    "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_pipeline_dryrun_round2_reuse/dataset/dataset.json",
+    "workdir": "/home/holetown/resource_aware_exploration/results/20260926_pipeline_dryrun_round2_reuse/models",
+    "metric": "Mz",
+    "epochs": 1,
+    "seeds": [
+      0
+    ],
+    "device": "cpu",
+    "models": [
+      "resnet18"
+    ],
+    "resnet_weights": null,
+    "ridge": true,
+    "dataset_sha256": "573a9631d5efa62c3c27b330e946ce10fd4cac14f48013014c17c56e5376a654",
+    "resnet_weights_sha256": null,
+    "evaluation_source_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c",
+    "resnet_initialization": "random; not paper-faithful"
+  }
+}

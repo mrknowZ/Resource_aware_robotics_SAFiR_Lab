@@ -1,0 +1,19 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20260926_pipeline_dryrun_round2_reuse/dataset/dataset.json",
+  "workdir": "/home/holetown/resource_aware_exploration/results/20260926_pipeline_dryrun_round2_reuse/models",
+  "metric": "Mz",
+  "epochs": 1,
+  "seeds": [
+    0
+  ],
+  "device": "cpu",
+  "models": [
+    "resnet18"
+  ],
+  "resnet_weights": null,
+  "ridge": true,
+  "dataset_sha256": "573a9631d5efa62c3c27b330e946ce10fd4cac14f48013014c17c56e5376a654",
+  "resnet_weights_sha256": null,
+  "evaluation_source_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c",
+  "resnet_initialization": "random; not paper-faithful"
+}

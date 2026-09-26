@@ -1,0 +1,143 @@
+{
+  "n_samples": 120,
+  "n_runs": 9,
+  "n_boot": 5000,
+  "bootstrap": "cluster by run",
+  "per_fold": [
+    {
+      "test_run": "NO2",
+      "n": 18,
+      "train_surface_means": {
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.05735167447619026,
+      "rmse_constant": 0.05735167447619026
+    },
+    {
+      "test_run": "NO4",
+      "n": 15,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.039772553615297926,
+      "rmse_constant": 0.039772553615297926
+    },
+    {
+      "test_run": "SE1",
+      "n": 19,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.016703299713031274,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.01284365617536006,
+      "rmse_constant": 0.05589681818295981
+    },
+    {
+      "test_run": "SE2",
+      "n": 9,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.0056298028544339565,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.024004024080425405,
+      "rmse_constant": 0.04403643172359365
+    },
+    {
+      "test_run": "SW2",
+      "n": 10,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.01877006464804138,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.018947395393800012,
+      "rmse_constant": 0.034285445027684866
+    },
+    {
+      "test_run": "SW5",
+      "n": 9,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.025455940077524625,
+        "gravel_yard": 0.11722485273870809
+      },
+      "rmse_oracle": 0.03329500222985132,
+      "rmse_constant": 0.04880824072148238
+    },
+    {
+      "test_run": "YD2",
+      "n": 18,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.18491240013991564
+      },
+      "rmse_oracle": 0.1615619385789972,
+      "rmse_constant": 0.0625986421134344
+    },
+    {
+      "test_run": "YD3",
+      "n": 12,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.0802339834944902
+      },
+      "rmse_oracle": 0.3207624246022408,
+      "rmse_constant": 0.34044327007275305
+    },
+    {
+      "test_run": "YD4",
+      "n": 10,
+      "train_surface_means": {
+        "paved_lot": 0.003736855533346897,
+        "grass_strip": 0.05638210301305981,
+        "grass_field": 0.009189141130411667,
+        "paved_road": 0.022288946453032563,
+        "gravel_yard": 0.10211212927242586
+      },
+      "rmse_oracle": 0.19509844555858752,
+      "rmse_constant": 0.22105027961150078
+    }
+  ],
+  "oracle": {
+    "rmse": 0.13509126036019706,
+    "mae": 0.07621734537382877
+  },
+  "constant": {
+    "rmse": 0.13363297494515097,
+    "mae": 0.07090780336205306
+  },
+  "d_rmse": 0.0014582854150460844,
+  "d_rmse_ci": [
+    -0.017385390872475995,
+    0.03964745921458584
+  ],
+  "d_mae": 0.005309542011775706,
+  "d_mae_ci": [
+    -0.02141504185472034,
+    0.03975170729846643
+  ],
+  "h4_pass": false,
+  "status": "evaluation_complete_not_evidence_of_model_skill"
+}

@@ -1,0 +1,33 @@
+{
+  "fixture": true,
+  "note": "DRY RUN fixture for scripts/positive_control_pipeline.py (workstream P). NOT the real test track -- results/20260926_test_track/layout.json (workstream S) supersedes this once it exists. Placed over the ground actually driven by experiments/20260924_173730_ra01_test03_asphalt_to_gravel_capture, computed from its own Husky1/pose_world_frame.txt (columns t, px=north_m, py=east_m, ...): straight line, start (n,e)=(-0.954868,-0.560136), unit direction (n,e)=(0.65987,-0.75138), heading_hold_deg=-48.2 (metadata.json), max lateral deviation over the whole 22.28 m drive = 1.8 cm.",
+  "frame": "AirSim NED of experiments/20260924_173730_ra01_test03_asphalt_to_gravel_capture (origin = that session's PlayerStart / Husky spawn)",
+  "map": "unknown (RA01 test03 capture predates route.json bookkeeping; not verified by workstream P)",
+  "seed": 0,
+  "strips": [
+    {
+      "name": "section_A",
+      "surface": "fixture_surface_A",
+      "polygon_ne_m": [
+        [-3.209015113508661, -2.539737169594666],
+        [1.2992791135086612, 1.419465169594666],
+        [6.578215565761104, -4.591593799761764],
+        [2.069921338743781, -8.550796138951096]
+      ],
+      "objects": 0,
+      "note": "along-track 0-8 m from the Husky start, +/-3 m perpendicular"
+    },
+    {
+      "name": "section_B",
+      "surface": "fixture_surface_B",
+      "polygon_ne_m": [
+        [2.7297883952753366, -9.30217851012065],
+        [7.238082622292659, -5.342976170931317],
+        [15.156487300671325, -14.359564624965962],
+        [10.648193073654001, -18.318766964155294]
+      ],
+      "objects": 0,
+      "note": "along-track 9-21 m from the Husky start, +/-3 m perpendicular; 1 m gap from section_A (8-9 m) left deliberately unlabelled/boundary"
+    }
+  ]
+}

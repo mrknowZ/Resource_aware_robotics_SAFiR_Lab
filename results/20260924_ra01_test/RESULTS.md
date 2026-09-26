@@ -74,6 +74,7 @@ run and repeats are needed.
 - **What:** from the 60 m survey the north-west road section looks pale, like gravel. Every 20 m drone frame of
   this run shows dark asphalt on both sections: `Drone1/rgb/9.650356.png` (start, "asphalt") and
   `24.350425.png` (end, "gravel") both show dark asphalt with cracks, debris and a few potholes.
+- **Evidence (small copies):** `evidence/spawn_check_40m.jpg`, `evidence/spawn_check_60m.jpg` (same spot, 40 m vs 60 m), `evidence/frame_20m_start_section.jpg`, `evidence/frame_20m_end_section.jpg` (this run's 20 m frames).
 - **How it was found:** a 40 m photo of the same spot (`experiments/20260926_ra01_locate_road/spawn_check_40m.png`)
   showed asphalt everywhere, while the 60 m photo (`spawn_check_60m.png`) showed the pale section. The run's own
   20 m frames confirm it.
