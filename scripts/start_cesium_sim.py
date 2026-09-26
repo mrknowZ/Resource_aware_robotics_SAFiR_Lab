@@ -74,12 +74,17 @@ def main():
     ap.add_argument("--project", default=PROJECT, help="Blocks.uproject (UE 5.4: ~/hercules_ws/HERCULES54/...)")
     ap.add_argument("--rpc-timeout", type=float, default=180.0,
                     help="seconds to wait for RPC; a first launch on a new engine compiles shaders for much longer")
+    ap.add_argument("--ue-arg", action="append", default=[],
+                    help="extra argument for UnrealEditor, repeatable. 2026-09-26: '-noraytracing' "
+                         "(VulkanRHI switch) avoids the UE 5.4 crash 'Assertion failed: !IsImmediate() "
+                         "|| IsInRenderingThread()' in FVulkanRayTracingScene, which killed the "
+                         "standalone RA01 simulator after 20 min idle (and PIE on 2026-09-24)")
     a = ap.parse_args()
 
     if port_open(41452):
         print("a simulator is already serving RPC -- stop it first"); sys.exit(1)
     subprocess.Popen([a.ue, a.project, a.map, "-game", "-windowed", "-ResX=960", "-ResY=540",
-                      "-stdout", "-FullStdOutLogOutput"],
+                      "-stdout", "-FullStdOutLogOutput", *a.ue_arg],
                      stdout=a.log.open("w"), stderr=subprocess.STDOUT,
                      stdin=subprocess.DEVNULL, start_new_session=True)
     t0 = time.time()

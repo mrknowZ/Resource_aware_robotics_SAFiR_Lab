@@ -158,7 +158,7 @@ rae unreal [54 | 54-browser | 52 | 52-browser]
 EOF
 }
 help_sim() { cat <<'EOF'
-rae sim start [--ue 54|52] [--map /Game/...] [--rpc-timeout SECONDS]
+rae sim start [--ue 54|52] [--map /Game/...] [--rpc-timeout SECONDS] [--raytracing]
   Start the standalone simulator (-game) with scripts/start_cesium_sim.py: the
   world is slowed (slomo) until the ground has loaded under the Husky, then the
   Husky lands and the drone is taken off. Prints READY when usable.
@@ -166,6 +166,8 @@ rae sim start [--ue 54|52] [--map /Game/...] [--rpc-timeout SECONDS]
     --map          default /Game/CityMapCalibrated. Rural Australia (5.4 only):
                    /Game/RuralAustralia/Maps/RuralAustralia_Example_01 (asphalt/gravel road)
     --rpc-timeout  default 600 s for 5.4 (a first launch compiles shaders), 180 s for 5.2
+    --raytracing   UE 5.4 only: keep hardware ray tracing. Default is -noraytracing, because
+                   UE 5.4 crashed in Vulkan ray tracing after ~20 min (knowledge base)
   Output: experiments/<YYYYmmdd_HHMMSS>_sim_start/ (unreal.log, start_stdout.txt)
   Refuses if a simulation already serves RPC.
   Example:  rae sim start --ue 54 --map /Game/RuralAustralia/Maps/RuralAustralia_Example_01
@@ -361,10 +363,11 @@ cmd_sim() {
 
 sim_start() {
     wants_help "$@" && { help_sim; return 0; }
-    local ue=54 map=/Game/CityMapCalibrated tmo=""
+    local ue=54 map=/Game/CityMapCalibrated tmo="" rt=off
     while [ $# -gt 0 ]; do
         case $1 in
             --ue) ue=${2:-}; shift ;;
+            --raytracing) rt=on ;;
             --map) map=${2:-}; shift ;;
             --rpc-timeout) tmo=${2:-}; shift ;;
             *) die "unknown option '$1' (see rae sim --help)" ;;
@@ -394,6 +397,9 @@ sim_start() {
     mkdir -p "$out" || die "cannot create $out"
     local cmd=("$HPY" -u scripts/start_cesium_sim.py --ue "$bin" --project "$proj" --map "$map"
                --log "$out/unreal.log" --rpc-timeout "$tmo")
+    # UE 5.4 crashes in FVulkanRayTracingScene after ~20 min (2026-09-24 PIE, 2026-09-26 standalone);
+    # -noraytracing avoided it (3 h+ stable). --raytracing restores it.
+    [ "$ue" = 54 ] && [ "$rt" = off ] && cmd+=(--ue-arg=-noraytracing)
     show "${cmd[@]}"
     say "  (terminal output also saved to $out/start_stdout.txt; Unreal's log to $out/unreal.log)"
     "${cmd[@]}" 2>&1 | (trap '' INT; exec tee "$out/start_stdout.txt")

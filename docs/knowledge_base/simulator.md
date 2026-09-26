@@ -97,3 +97,4 @@
 - Depth image from camera "3" is **256×144** (not 1280×1280). Index its centre with `shape//2`.
 - A teleported drone keeps an arbitrary yaw (it was 156°), so nadir photos are rotated. Command `YawMode(False, 0)`
   for north-up images and read the yaw back.
+- **UE 5.4 ray-tracing crash also in standalone (2026-09-26):** the standalone RA01 simulator crashed after ~20 min idle with the same `FVulkanRayTracingScene` assertion (`experiments/20260926_021756_sim_start/unreal.log`). **Fix:** launch with `-noraytracing` (VulkanRHI switch): `start_cesium_sim.py --ue-arg=-noraytracing`; `rae sim start --ue 54` now adds it by default (`--raytracing` to keep it). The relaunched simulator ran 3 h 46 min+ without a crash. Images differ slightly from ray-traced ones (lighting/shadows), so keep one setting within a dataset — all test-track captures use `-noraytracing`.
