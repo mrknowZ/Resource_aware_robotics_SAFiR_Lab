@@ -159,5 +159,6 @@ experiments/**/*.png
 experiments/**/*.jpg
 experiments/**/*.npy
 experiments/**/*.npz
-# full-size frames of the test track (4 MB PNGs); 800 px JPEG copies are tracked
-results/20260926_test_track/frames/**/*.png
+# full-size frames and depth arrays of the test tracks (4 MB PNGs); 800 px JPEG copies are tracked
+results/*test_track*/frames/**/*.png
+results/*test_track*/frames/**/*.npy
