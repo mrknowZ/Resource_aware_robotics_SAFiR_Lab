@@ -1,0 +1,28 @@
+{
+  "created": "20260921_140527",
+  "map": "/Game/CityMapCalibrated",
+  "drive_mode": "human_teleop",
+  "human_teleop": true,
+  "note": "Husky1 driven by a human operator. This process issued no car command of any kind.",
+  "ground_ned_z": -2.138845205307007,
+  "hover_agl_m": 10.0,
+  "lead_m": 4.0,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 304.24589586257935,
+  "image_hz_requested": 1.0,
+  "pose_hz_requested": 5.0,
+  "frames": 266,
+  "frames_with_husky_in_footprint": 266,
+  "imu_rows": 80229
+}

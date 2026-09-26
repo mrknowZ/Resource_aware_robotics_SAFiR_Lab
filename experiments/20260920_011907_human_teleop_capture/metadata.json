@@ -1,0 +1,24 @@
+{
+  "created": "20260920_011907",
+  "map": "/Game/CityMapCalibrated",
+  "site_id": "citymap_human_01",
+  "drive_mode": "human_teleop",
+  "human_teleop": true,
+  "note": "Husky1 driven by a human operator at the keyboard. Drone1 was commanded only to hold station overhead for nadir imagery.",
+  "ground_ned_z": 5.8032612800598145,
+  "hover_agl_m": 10.0,
+  "duration_s": 105.03954792022705,
+  "imu_samples": 27642,
+  "imu_unique_samples": 27642,
+  "imu_unique_hz": 263.1580252134452,
+  "frames": 223,
+  "trimmed_to_clean_segment": {
+    "t_start_s": 25.038534,
+    "t_end_s": 82.927769,
+    "duration_s": 57.889235,
+    "imu_rows": 19297,
+    "jitter": 0.0003333333372286251,
+    "missed_ticks_in_full_take": 1,
+    "note": "Contiguous subset of real samples; no interpolation or gap filling."
+  }
+}

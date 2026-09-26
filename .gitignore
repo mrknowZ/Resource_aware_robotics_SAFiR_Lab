@@ -38,6 +38,8 @@ log/
 .DS_Store
 
 # Agent scratch/worktree dirs
+# .agents/ holds the 2026-09-17 WP5 multi-agent session record (audit A10):
+# kept on disk as history, deliberately not published.
 .agents/
 .claude/*
 !.claude/agents/
@@ -49,16 +51,12 @@ log/
 
 # --- Raw HERCULES captures -------------------------------------------------
 # Each capture is 200-500 MB of nadir PNGs; ~54 of them total >15 GB, far past
-# what GitHub can hold. They are reproducible from scripts/ (see
-# autonomous_avoid_capture.py / record_human_drive.py), so only the three that
-# back the published WP5 train/val/test splits are versioned, via Git LFS.
-experiments/*_autonomous_avoid_capture/
-experiments/*_human_teleop_capture/
-experiments/*_hercules_real_capture/
-experiments/*_scripted_drive_capture/
-experiments/*_manual_boundary_capture/
-experiments/*_manual_boundary2_capture/
-experiments/*_manual_drive_capture/
+# what GitHub can hold. Only the three that back the published WP5
+# train/val/test splits are versioned in full, via Git LFS. Since 2026-09-25 the
+# raw streams of every other capture are ignored by the Drone1/ and Husky1/
+# rules further down, and the whole-folder rules that used to be here were
+# removed so each capture's small record files (metadata.json, events.txt,
+# notes) are tracked as the track record.
 experiments/_GENUINE_STUCK_HUSKY_CAPTURES/
 
 # Re-include only the three captures backing the dataset splits
@@ -84,3 +82,62 @@ results/*_dataset_by_area/patches/
 # (regenerate with simulation/hercules/validation_env/make_landscape_heightmap.py).
 simulation/hercules/assets_cc0/
 simulation/hercules/validation_env/*.png
+
+# --- Raw capture streams (2026-09-25 clean-up, audit A4) ---------------------
+# drive_straight_capture.py / imu_logger.py write per-frame streams into
+# <capture>/Drone1/ (rgb/*.png, pose_world_frame.txt) and <capture>/Husky1/
+# (imu.txt, pose_world_frame.txt): ~1.1 GB untracked across ~35 folders. They
+# stay on local disk only (commit 7a892d0). The record files at the capture
+# root (metadata.json, clock_reference.txt, check.json, parity.json,
+# gate_result.json, capture_stdout.txt, events.txt, *.md) are NOT matched and
+# stay trackable. Only depth-1 folders under experiments/ are affected.
+experiments/*/Drone1/
+experiments/*/Husky1/
+# ...except the three LFS captures backing the WP5 splits (re-included above):
+# keep their streams visible exactly as before.
+!experiments/20260920_202904_autonomous_avoid_capture/Drone1/
+!experiments/20260920_202904_autonomous_avoid_capture/Husky1/
+!experiments/20260920_205044_autonomous_avoid_capture/Drone1/
+!experiments/20260920_205044_autonomous_avoid_capture/Husky1/
+!experiments/20260920_210552_autonomous_avoid_capture/Drone1/
+!experiments/20260920_210552_autonomous_avoid_capture/Husky1/
+
+# Survey and route-planning binaries: top_scene.png (~3.5 MB) and
+# top_depth.npy from survey_topview.py; plan_map.png and plan_grid.npz
+# (~0.5 MB, copied into every session) from plan_routes_from_topview.py.
+# Large and regenerable. The JSON/log records next to them (top_meta.json,
+# search.json, routes.json, session.json, session.log) stay trackable.
+experiments/*_survey/**/*.png
+experiments/*_survey/**/*.npy
+experiments/*_survey/**/*.npz
+experiments/*_session/**/*.png
+experiments/*_session/**/*.npy
+experiments/*_session/**/*.npz
+
+# Raw Unreal Engine editor/game logs dumped into experiment folders
+# (0.3-0.9 MB each). Overrides the !experiments/**/*.log re-include above for
+# these two names at depth 1 only; short summaries such as start.log stay
+# trackable, and the already-tracked aerial_demo/spawn_fix/editor.log is deeper
+# and unaffected.
+experiments/*/unreal.log
+experiments/*/editor.log
+
+# --- Root clutter (2026-09-25 clean-up, audit A9) ----------------------------
+# Fixture-only outputs of run_fixture.py and a 1-epoch DINOv3 fixture
+# train/eval (2026-09-16; metrics.json says domain: fixture). Kept on disk
+# because AGENTS.md and the quarantine README cite tmp_fixture/ as the
+# honestly-labelled fixture example; never commit them as results.
+/tmp_eval/
+/tmp_fixture/
+/tmp_train/
+# Personal scratch space (holds one 82-byte test.png from 2026-09-16).
+/scratch/
+
+# Review follow-up (2026-09-25): raw images/arrays and UE logs at ANY depth of a
+# capture/session folder (the rules above cover depth 1 and survey/session
+# folders only). The three LFS captures' Drone1/Husky1 re-includes are unaffected
+# because their streams live inside those re-included folders' own paths.
+experiments/*_capture/*.png
+experiments/*_capture/*.npy
+experiments/*_capture/*.npz
+experiments/**/unreal.log

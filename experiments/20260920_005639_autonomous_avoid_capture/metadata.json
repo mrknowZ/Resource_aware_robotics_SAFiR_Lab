@@ -1,0 +1,26 @@
+{
+  "created": "20260920_005639",
+  "map": "/Game/CityMap",
+  "drive_mode": "autonomous_lidar_obstacle_avoidance",
+  "human_teleop": false,
+  "note": "Husky1 driven autonomously by reactive LiDAR avoidance. NOT human teleop.",
+  "ground_ned_z": 1.4085243940353394,
+  "hover_agl_m": 10.0,
+  "imu_hz_requested": 50.0,
+  "imu_hz_achieved": 7772.124812223627,
+  "nyquist_hz_achieved": 3886.0624061118133,
+  "mz_band_hz": [
+    1,
+    30
+  ],
+  "mz_band_fully_resolved": true,
+  "image_hz_requested": 2.0,
+  "duration_s": 182.08907270431519,
+  "pose_hz_achieved": 16.645699574306036,
+  "imu_samples": 1415219,
+  "imu_unique_samples": 6633,
+  "imu_unique_hz": 36.427227078974575,
+  "imu_hz_note": "imu_hz_achieved counts RPC calls; imu_unique_hz is the real sensor update rate (repeats mean oversampling)",
+  "frames": 116,
+  "avoid_events": 566
+}
