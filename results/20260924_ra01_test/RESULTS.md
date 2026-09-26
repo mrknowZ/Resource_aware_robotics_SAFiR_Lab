@@ -1,5 +1,10 @@
 # Rural Australia `Example_01` — asphalt → gravel road test (first surface-linked vibration signal)
 
+> **Correction 2 (2026-09-26): there is no gravel.** The "gravel road" is asphalt that renders pale only when viewed
+> from >= ~50 m (far-distance level of detail). The drone captures at 20 m see dark asphalt on BOTH sections
+> (compare `Drone1/rgb/9.650356.png` and `24.350425.png`). The vibration difference below is real, but it is
+> between two road sections that look almost the same in the training images. See the end of this file.
+
 **Date:** 2026-09-24 · **Engine:** UE 5.4.4, Play-In-Editor (the user pressed Play) · **Simulator:** HERCULES `ue54` @ `61a7a481`
 **Run:** `experiments/20260924_173730_ra01_test03_asphalt_to_gravel_capture/` · **Survey:** `experiments/20260924_ra01_survey/C/` (copy: `survey_60m.png`)
 **Drive:** heading −48.2° (north-west, along the road), 22 m at 0.9 m/s, drone put on station automatically at **20 m AGL** (±11.5 m footprint), 4 m lead.
@@ -64,3 +69,16 @@ estimates. What changes: "≈ 6×" overstated the effect; **3.8×** is the figur
 Re-checks: `check_20260925_212541.json` (Welch 128) and `check_20260926_013725.json` (label default) in the capture
 folder, produced by `scripts/check_capture.py`, which now uses the label default. It is still one run: a reverse
 run and repeats are needed.
+
+## Correction 2 (2026-09-26) — the "gravel" section is asphalt; the pale look is a far-distance rendering effect
+- **What:** from the 60 m survey the north-west road section looks pale, like gravel. Every 20 m drone frame of
+  this run shows dark asphalt on both sections: `Drone1/rgb/9.650356.png` (start, "asphalt") and
+  `24.350425.png` (end, "gravel") both show dark asphalt with cracks, debris and a few potholes.
+- **How it was found:** a 40 m photo of the same spot (`experiments/20260926_ra01_locate_road/spawn_check_40m.png`)
+  showed asphalt everywhere, while the 60 m photo (`spawn_check_60m.png`) showed the pale section. The run's own
+  20 m frames confirm it.
+- **Why:** Unreal draws a simplified far-distance version of the road mesh/material; its colour differs.
+- **What still holds:** the Husky vibrates about 3.8× more on the north-west section (a different road piece with
+  rougher collision, possibly potholes). **What is withdrawn:** "gravel vs asphalt" and "a surface that looks
+  different from above". From the capture height the difference is at most subtle (potholes, debris). So this is
+  not the clear visual+physical positive control it was described as.

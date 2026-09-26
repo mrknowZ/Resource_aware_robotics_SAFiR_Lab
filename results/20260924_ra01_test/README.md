@@ -1,5 +1,7 @@
 # 20260924_ra01_test — Rural Australia Example_01, asphalt → gravel single run
 
+> **2026-09-26: the "gravel" section is asphalt that looks pale only from >= ~50 m; at the drone's 20 m capture height both sections look like dark asphalt. The vibration difference is real; the visual difference is at most subtle. See Correction 2 in RESULTS.md.**
+
 **Date:** 2026-09-24 · **Status: one exploratory run; promising, not established.** No dataset was built and no
 model was trained. Full write-up: [RESULTS.md](RESULTS.md).
 

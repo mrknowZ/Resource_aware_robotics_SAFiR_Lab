@@ -67,6 +67,33 @@
 - **Fab works on Linux UE 5.4 (2026-09-24):** login via account portal succeeded (`LogFab: User logged in`) and the **+** button downloaded an Unreal-format asset into `HERCULES54/.../Blocks/Content/`. First asset tried, `PN_interactiveSpruceForest` (1.5 GB, 361 assets): 7 interactive spruce trees + 2 showroom maps + texture-only ground materials — **not usable as a terrain-roughness environment** (no rock/root/rubble geometry). Before adding an asset, check its listing for physical ground clutter with collision.
 - **Rural Australia via Fab (2026-09-24):** downloaded fine on Linux — `ProcessSuccess: TRUE`, 436/436 files, 2.4 GB → `HERCULES54/.../Content/RuralAustralia/` (maps `RuralAustralia_Example_01..03`, `RuralAustralia_Content`). Build is `5.4.0 … Marketplace-Windows`; content is platform-independent. **`LogFab: Error: Invalid Manifest` afterwards only means + was clicked again on an already-installed listing** — not a failed download. Check the log for `Build Stat: ProcessSuccess` before assuming failure. Opening a new pack's map the first time compiles thousands of shaders (editor looks frozen for minutes).
 - **Rural Australia `Example_03` first drive (2026-09-24):** all capture gates pass in PIE (60 IMU updates/s), drone takeoff works first try, spawn is at the origin (no PlayerStart; Husky drops ~1.9 m and rests). But the red dirt is a smooth landscape heightfield: vertical-accel std 0.053 m/s² vs 0.41–0.54 on Cesium — texture detail, no physical roughness. Test rocks/scatter/road collision next — `results/20260924_ra03_test/RESULTS.md`.
-- **Rural Australia `Example_01` asphalt → gravel road (2026-09-24):** first surface-linked vibration signal in this project — gravel road ≈ 3.8× asphalt (acc-z std 0.086 vs 0.022; Mz 0.00194 vs 0.00051 with the label-default Welch — a fixed 128-sample Welch gave 6.6×, so ratios must always state the Welch setting), consistent across 2 m windows; one run only, needs a reverse run and repeats — `results/20260924_ra01_test/RESULTS.md`. Example_01 spawns the Husky on the road at the asphalt/gravel boundary, already facing along it (−48°).
+- **Rural Australia `Example_01` asphalt → "gravel" road (2026-09-24; CORRECTED 2026-09-26 — the "gravel" is asphalt that looks pale only from ≥ ~50 m, see below):** road section with rougher collision; the rougher section ≈ 3.8× asphalt (acc-z std 0.086 vs 0.022; Mz 0.00194 vs 0.00051 with the label-default Welch — a fixed 128-sample Welch gave 6.6×, so ratios must always state the Welch setting), consistent across 2 m windows; one run only, needs a reverse run and repeats — `results/20260924_ra01_test/RESULTS.md`. Example_01 spawns the Husky on the road at the asphalt/gravel boundary, already facing along it (−48°).
 - **Old launchers silently undid the clock fix (found by repo audit, 2026-09-25):** `start_hercules.sh` (the "HERCULES Unreal Engine 5" menu entry), `start_forest_simulation.sh`, `scripts/run_uav_husky_simulation.sh` and `scripts/clean_start_hercules.sh` copy `simulation/hercules/uav_husky/config/pilot_leader_follower.json` over `~/Documents/AirSim/settings.json`. That template still had `SteppableClock` (0.8× real time) and visible PIP sub-windows. **Fix:** the template now equals the live settings (ScalableClock 1.0, sub-windows hidden); camera settings unchanged; `scripts/tests/test_research_integrity.py` passes. Any future settings change must be made in the template too.
 - **UE 5.4 editor crashed during Play and kept the RPC ports (2026-09-24 18:40, found 2026-09-25):** RuralAustralia_Example_01 in PIE, about an hour after the RA01 capture. Log: `Assertion failed: !IsImmediate() || IsInRenderingThread() || IsInRHIThread()` in `FVulkanRayTracingScene`, then `SIGSEGV` (`~/hercules_ws/launcher_logs/20260924_164817_54.log` line 6250; crash folder `HERCULES54/.../Saved/Crashes/crashinfo-Blocks-pid-<PID>-*`). The process stays alive, holds 41451/41452 and never answers (RPC timeout), so no simulator can start. **Detect:** `rae status` reports the crash folder. **Fix:** end that editor PID (`kill <PID>`; user decision — it is an editor). **Prevention (untested):** turn off ray tracing in the 5.4 project (Project Settings → Rendering).
+
+### Rural Australia: no PlayerStart → standalone spawns inside the terrain (2026-09-26)
+- **Symptom:** `rae sim start` on `RuralAustralia_Example_01` reported "ground never streamed in"; the Husky fell forever
+  ("driving at the bottom"). Log: `FindPlayerStart: ... NO PLAYERSTART`.
+- **Cause:** the Fab map has no PlayerStart. Standalone spawns the vehicles at the world origin, and the ground there
+  is ~3.5 m above it. Play-In-Editor spawned them at the editor camera instead (not reproducible, never saved: the
+  editor crashed before writing its per-map camera).
+- **Fix:** `scripts/hercules_diagnostics/add_player_start_at.py` (full editor with `-ExecutePythonScript`; the headless
+  `-run=pythonscript -nullrhi` commandlet crashes in 5.4 on a Slate assertion) put a PlayerStart at world NED
+  (−133.96, −118.16), Unreal cm (−13396, −11816, 160), 1.5 m above the asphalt, 7.5–8 m south-east of the road's
+  colour boundary. Map backup: `HERCULES54/.../Blocks/Saved/map_backups/RuralAustralia_Example_01.umap.before_playerstart_20260926`.
+  The AirSim origin is now that point: `Landscape_1` moved from (−510, −510) to (−376.04, −391.84), as expected.
+  AirSim ignores the PlayerStart yaw (the Husky faces 0°), so turn it with `rae husky turn`.
+- **Drone on this map:** `Rig.ensure_airborne` could not lift a landed drone (still −0.2 m AGL after its teleport
+  fallback). What worked: enable API control + arm, teleport to altitude, `hoverAsync`, then
+  `moveToPositionAsync(..., yaw_mode=YawMode(False, 0)).join()`.
+
+### Far-distance rendering changes what a surface looks like (2026-09-26)
+- **What:** on Rural Australia the north-west road section looks pale (like gravel) from ≥ ~50 m and like dark asphalt
+  from ≤ 40 m. The RA01 drone frames at 20 m show asphalt on both sections.
+- **Consequence:** judge surfaces only from images taken **at capture height**, never from high surveys. The RA01
+  "gravel vs asphalt" description was withdrawn (Correction 2 in `results/20260924_ra01_test/RESULTS.md`).
+
+### Probe pitfalls (2026-09-26)
+- Depth image from camera "3" is **256×144** (not 1280×1280). Index its centre with `shape//2`.
+- A teleported drone keeps an arbitrary yaw (it was 156°), so nadir photos are rotated. Command `YawMode(False, 0)`
+  for north-up images and read the yaw back.

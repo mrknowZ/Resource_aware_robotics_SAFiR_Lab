@@ -11,8 +11,9 @@ Resource-aware exploration is the longer-term goal.
 - The capture → label → train → evaluate pipeline works end to end and has been verified step by step.
 - Every Cesium test is a **null result**: no model beats guessing the average, because the simulated vibration
   does not follow visible surface type.
-- On UE 5.4 with the Fab environment *Rural Australia*, a first single run showed gravel road ≈ 3.8× the
-  vibration of asphalt. This is promising and needs repeats.
+- On UE 5.4 with the Fab environment *Rural Australia*, one road section vibrates ≈ 3.8× more than another, but
+  from the drone's 20 m view both look like asphalt (the "gravel" look was a far-distance rendering effect), so it
+  is not yet a usable positive control.
 - No model superiority and no field capability are claimed.
 - Details: [docs/status/PROJECT_STATUS_2026-09-24.md](docs/status/PROJECT_STATUS_2026-09-24.md) and
   [results/INDEX.md](results/INDEX.md).
