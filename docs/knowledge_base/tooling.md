@@ -34,5 +34,12 @@
 ### An idle standalone simulator takes most of the GPU (2026-09-26)
 The UE 5.4 standalone simulator keeps rendering at full rate when nothing is happening: `nvidia-smi pmon` showed it at 80–95 % SM while model training got 15–31 %. **Rule:** once captures are finished, stop it (`rae sim stop`) before GPU training; conversely, never train during captures (the simulated IMU updates once per rendered frame, so GPU load changes the labels). After stopping it, training ran alone; utilisation stays moderate (16–44 %) because the positive-control datasets are small (a few hundred patches), so steps are data-loading bound.
 
+### Downloading the field dataset release on the desktop (2026-09-28)
+The cleaned outdoor dataset is a **private GitHub release** (`field-outdoor-s1-20260926`, 678 MB); the download command
+is `gh release download field-outdoor-s1-20260926 -R mrknowZ/Resource_aware_robotics_SAFiR_Lab`. On the desktop it
+failed: `gh: command not found`, and git uses SSH (`git@github.com:…`) with no HTTPS token, so neither `gh` nor
+`curl` can fetch release assets. **Fix (user action):** install `gh`, then run `gh auth login` once. Download into
+`datasets/field/20260926_jackal_outdoor_s1/` (not tracked by git) and run `sha256sum -c SHA256SUMS.txt`.
+
 ### Auditing the physical Jackal from the desktop (2026-09-28)
 The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.168.131.100 on Ethernet). Live checks must run on the field laptop. The best offline evidence is the 2026-09-14 stationary bag `/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final` (sha256 6747fd74…). Analyse bags read-only with `scripts/field/bag_signal_audit.py` and `scripts/field/bag_tf_dump.py` (source `/opt/ros/humble/setup.bash`). Findings: `docs/SIGNAL_AUDIT_2026-09-28.md` (IMU 50 Hz → label band ≤ ~20 Hz while the recording config still says 1–30 Hz; BMS current positive while discharging; GNSS no fix; no camera or point cloud in that bag).
