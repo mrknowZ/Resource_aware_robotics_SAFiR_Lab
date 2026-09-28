@@ -12,19 +12,20 @@ sequenceDiagram
     participant P3 as watchdog_node()
     participant P4 as .destroy_node()
     participant P5 as main()
-    participant P6 as live_probe()
-    participant P7 as main()
+    participant P6 as main()
+    participant P7 as live_probe()
     participant P8 as main()
     participant P9 as main()
     participant P10 as main()
     participant P11 as main()
     participant P12 as main()
     participant P13 as main()
-    participant P14 as mapper()
-    participant P15 as test_subscription_ownership_and_normal_cleanup()
-    participant P16 as test_cleanup_called_twice_destroys_base_node_once()
-    participant P17 as test_node_cleanup_after_context_shutdown()
-    participant P18 as test_node_destruction_after_subscription_cleanup()
+    participant P14 as main()
+    participant P15 as mapper()
+    participant P16 as test_subscription_ownership_and_normal_cleanup()
+    participant P17 as test_cleanup_called_twice_destroys_base_node_once()
+    participant P18 as test_node_cleanup_after_context_shutdown()
+    participant P19 as test_node_destruction_after_subscription_cleanup()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -55,10 +56,10 @@ sequenceDiagram
     P11-->>- P4: return
     P4->>+ P12: calls
     P12-->>- P4: return
-    P4->>+ P3: calls
-    P3-->>- P4: return
     P4->>+ P13: calls
     P13-->>- P4: return
+    P4->>+ P3: calls
+    P3-->>- P4: return
     P4->>+ P14: calls
     P14-->>- P4: return
     P4->>+ P15: calls
@@ -69,6 +70,8 @@ sequenceDiagram
     P17-->>- P4: return
     P4->>+ P18: calls
     P18-->>- P4: return
+    P4->>+ P19: calls
+    P19-->>- P4: return
 ```
 
 ## Connections by Relation

@@ -1,40 +1,58 @@
-# [load() & main()] Cluster
+# [load() & count()] Cluster
 
-> 52 nodes · cohesion 0.05
+> 70 nodes · cohesion 0.04
 
 ## Key Concepts
 
-- [load()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L41) (22 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L121) (9 connections)
+- [load()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39) (23 connections)
+- [count()](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L38) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L71) (9 connections)
+- [Listener](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L42) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/autonomous_avoid_capture.py#L79) (8 connections)
 - [test_adversarial_stress.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L1) (7 connections)
-- [segment_stats()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L96) (6 connections)
-- [analyse()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L48) (6 connections)
+- [.test_artifact_export_with_varied_parameters()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L495) (7 connections)
+- [analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L1) (6 connections)
+- [field_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L1) (6 connections)
 - [TestArtifactValidation](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L436) (6 connections)
-- [.test_artifact_export_with_varied_parameters()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L495) (6 connections)
-- [check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L1) (5 connections)
-- [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
-- [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
-- [track_distance()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L89) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py#L35) (5 connections)
+- [Handler](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L208) (4 connections)
+- [j100_map_freshness_probe.cpp](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp#L1) (4 connections)
 - [choose_heading()](file:///home/holetown/resource_aware_exploration/scripts/reactive_nav.py#L56) (4 connections)
 - [.test_existing_results_json_schema()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L439) (4 connections)
 - [validate_wp5_route_metrics_schema()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L353) (4 connections)
+- [style()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L30) (3 connections)
+- [windows()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L53) (3 connections)
 - [depth_clearance()](file:///home/holetown/resource_aware_exploration/scripts/autonomous_avoid_capture.py#L52) (3 connections)
 - [tick()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/diagnose_and_set_spawn.py#L26) (3 connections)
+- [.imu()](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L53) (3 connections)
+- [rec_status_loop()](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L109) (3 connections)
 - [monitor_spawn_agent.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/monitor_spawn_agent.py#L1) (3 connections)
-- [ra01_surface_repeatability.py](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L1) (3 connections)
 - [reactive_nav.py](file:///home/holetown/resource_aware_exploration/scripts/reactive_nav.py#L1) (3 connections)
-- [read_active_settings()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/monitor_spawn_agent.py#L28) (3 connections)
-- [tick()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/monitor_spawn_agent.py#L36) (3 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L78) (3 connections)
-- [sector_clearances()](file:///home/holetown/resource_aware_exploration/scripts/reactive_nav.py#L27) (3 connections)
-- [steering_from_angle()](file:///home/holetown/resource_aware_exploration/scripts/reactive_nav.py#L99) (3 connections)
-- *... and 27 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp#L280) (3 connections)
+- *... and 45 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
+    class Handler {
+        +field_dashboard.py()
+        +.do_GET()
+        +.log_message()
+    }
+    class Listener {
+        +field_dashboard.py()
+        +.__init__()
+        +.imu()
+        +.odom()
+        +.gps()
+        +.bat()
+        +.img()
+    }
+    class MapFreshnessProbe {
+        +j100_map_freshness_probe.cpp()
+        +.MapFreshnessProbe()
+    }
     class TestArtifactValidation {
         +test_adversarial_stress.py()
         +.test_existing_results_json_schema()
@@ -51,20 +69,22 @@ classDiagram
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp)
 - [/home/holetown/resource_aware_exploration/scripts/autonomous_avoid_capture.py](file:///home/holetown/resource_aware_exploration/scripts/autonomous_avoid_capture.py)
-- [/home/holetown/resource_aware_exploration/scripts/check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/diagnose_and_set_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/diagnose_and_set_spawn.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/monitor_spawn_agent.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/monitor_spawn_agent.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/step_by_step_solve.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/step_by_step_solve.py)
-- [/home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py)
+- [/home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py)
 - [/home/holetown/resource_aware_exploration/scripts/reactive_nav.py](file:///home/holetown/resource_aware_exploration/scripts/reactive_nav.py)
 - [/home/holetown/resource_aware_exploration/scripts/record_human_drive.py](file:///home/holetown/resource_aware_exploration/scripts/record_human_drive.py)
 - [/home/holetown/resource_aware_exploration/scripts/search_routes.py](file:///home/holetown/resource_aware_exploration/scripts/search_routes.py)
 
 ## Audit Trail
 
-- EXTRACTED: 118 (70%)
-- INFERRED: 51 (30%)
+- EXTRACTED: 162 (73%)
+- INFERRED: 59 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -277,10 +277,10 @@ sequenceDiagram
     P80-->>- P1: return
     P0->>+ P81: calls
     P81-->>- P0: return
-    P0->>+ P6: calls
-    P6-->>- P0: return
     P0->>+ P82: calls
     P82-->>- P0: return
+    P0->>+ P6: calls
+    P6-->>- P0: return
     P0->>+ P83: calls
     P83-->>- P0: return
     P0->>+ P84: calls
@@ -332,8 +332,8 @@ sequenceDiagram
 ### calls
 - [[ValueError]] `INFERRED`
 - [[.add()]] `INFERRED`
-- [[main()]] `INFERRED`
 - [[.test_artifact_export_with_varied_parameters()]] `INFERRED`
+- [[main()]] `INFERRED`
 - [[test_astar_optimality_across_randomized_costmaps()]] `INFERRED`
 - [[test_astar_uniform_cost_returns_valid_path()]] `INFERRED`
 - [[test_astar_dino_terrain_cost_chooses_lower_cost_than_uniform()]] `INFERRED`

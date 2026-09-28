@@ -23,11 +23,11 @@
 - [test_fifty_hz_capture_is_not_a_thirty_hz_label_pass()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L63) (5 connections)
 - [test_fixture_sqlite_is_decoded_offline_and_missing_streams_rejected()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L115) (5 connections)
 - [test_rejects_recording_failures()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L72) (5 connections)
+- [test_samples_detect_invalid_imu_and_timing()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L101) (5 connections)
 - [load_config()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L46) (4 connections)
 - [recorder_command()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L329) (4 connections)
 - [source_provenance()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L390) (4 connections)
 - [test_battery_empty_frame_is_valid_but_bad_calibration_is_not()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L170) (4 connections)
-- [test_samples_detect_invalid_imu_and_timing()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L101) (4 connections)
 - [write_json()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L32) (3 connections)
 - *... and 14 more nodes in this community*
 
@@ -54,8 +54,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 141 (72%)
-- INFERRED: 56 (28%)
+- EXTRACTED: 141 (71%)
+- INFERRED: 57 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

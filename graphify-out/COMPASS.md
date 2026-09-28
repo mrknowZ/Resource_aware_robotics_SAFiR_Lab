@@ -11,8 +11,8 @@
 5. `FirstMotionWatchdog` (28 edges)
 6. `sha256()` (25 edges)
 7. `build()` (24 edges)
-8. `Parameters` (23 edges)
-9. `load()` (22 edges)
+8. `load()` (23 edges)
+9. `Parameters` (23 edges)
 10. `SpawnGuard` (22 edges)
 
 ## System Layers
