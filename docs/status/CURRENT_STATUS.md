@@ -1,5 +1,19 @@
 # Current status
 
+## First real outdoor recording — Jackal session 1, 2026-09-26 (analysed 2026-09-28)
+
+Real Jackal `/j100_0751` on asphalt outside 3IT, human joystick teleop only: 45.9 min, 137 GB MCAP
+(IMU/odometry 50 Hz, D435 RGB-D 30 Hz, VLP-16, built-in GNSS) kept on the robot. Cleaned dataset in the
+private release `field-outdoor-s1-20260926`. Three straight passes at 0.54 m/s (50.6, 58.0, 50.0 m);
+vertical-accel band power (1–20 Hz) moving ≈ 720–746× stationary and repeatable across passes and
+directions. **One surface only**: surface separation is untested. No UAV video this session.
+Deviations: plain `ros2 bag record` (preflight blocked by the `imu_0_link` TF conflict and the
+unconfigured camera), D435 driver launched manually. Details:
+[experiment](../../experiments/20260926_jackal_outdoor_s1/README.md),
+[results](../../results/20260926_jackal_outdoor_s1/README.md),
+[readiness check](../../results/20260926_field_readiness/README.md).
+Next: second session with 2–3 surfaces and UAV video over visible markers.
+
 ## Passive terrain geometry prototype — 2026-09-21
 
 User-requested slope/height/obstacle mapping is implemented in the separate `terrain_geometry` ROS package. Live simulator LiDAR and RViz were checked; ten fixture/ROS tests pass. It produces a 2.5D surface with 3D visualizations and a geometric cost projection. No physical motion or Nav2 integration; field accuracy, motion compensation and navigation acceptance remain unverified. See [usage and limitations](../guides/TERRAIN_GEOMETRY_RVIZ.md).
