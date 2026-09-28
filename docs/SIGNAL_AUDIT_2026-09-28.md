@@ -156,3 +156,19 @@ recording manifest). Live checks must run on the field laptop.
 - `chronyc tracking` (laptop and robot)
 - On the robot: `cat /etc/clearpath/robot.yaml`
 - `python3 scripts/field/record_outdoor.py preflight --output /tmp/preflight.json`
+
+## Addendum — evidence from the 2026-09-26 outdoor session (added 2026-09-28)
+
+The audit above used the 2026-09-14 bag. The 2026-09-26 outdoor recording
+([results](../results/20260926_jackal_outdoor_s1/README.md)) changes these items; the original text is kept.
+
+| Item | Now | Evidence |
+|---|---|---|
+| GNSS fix | VERIFIED outdoors: GGA quality 1 (standalone), median HDOP 0.94, 10 sats, 7 035 fixes. The built-in receiver's NMEA reaches ROS fragmented; reassembled offline, all checksums valid. MicroStrain GQ7 driver exits at boot (no `/dev/microstrain_main`) | `results/20260926_jackal_outdoor_s1/qa_report.json`, `gnss_local_enu.csv` |
+| D435 topics / intrinsics | VERIFIED when the driver is launched manually: color 640×480 fx 608.02 fy 606.80 cx 324.75 cy 245.73; depth 640×480 fx=fy 381.84 cx 321.52 cy 236.60 (plumb_bob). `camera_0 → base_link` still **NOT FOUND** (no camera in `robot.yaml`) | release tables `sensors__camera_0__*__camera_info.csv.gz` |
+| PointCloud2 | VERIFIED: `lidar3d_0/points` 10 Hz, 27 162 messages | `experiments/20260926_jackal_outdoor_s1/session_meta/bag_info.txt` |
+| `platform/motors/feedback`, `mcu/status/power` | VERIFIED present: 50 Hz and 1 Hz | same |
+| Teleop speed | `robot.yaml` overrides `scale_linear.x` to 0.6 (turbo 1.2); measured full-stick straight speed 0.536–0.540 m/s | `session_meta/robot.yaml.snapshot`, `lane_passes.csv` |
+| IMU TF conflict cause | VERIFIED: generated `imu_filter.yaml` keys params under `imu_filter_node`, but the node is `imu_filter_madgwick`, so `publish_tf: False` never applies (live `publish_tf=True`) | `results/20260926_field_readiness/README.md` |
+| Laptop storage | Field laptop 234 GB disk, 97 % full (7–8 GB free) | readiness check |
+| Clock | Robot NTP-synchronised (`timedatectl`); `chronyc` not installed on the robot | readiness check |

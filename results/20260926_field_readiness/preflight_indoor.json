@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-26T16:30:35.285915+00:00",
+  "status": "blocked",
+  "errors": [
+    "rgb: missing ['/j100_0751/sensors/camera_0/color/image_raw', '/j100_0751/sensors/camera_0/camera/color/image_raw']",
+    "rgb_info: missing ['/j100_0751/sensors/camera_0/color/camera_info', '/j100_0751/sensors/camera_0/camera/color/camera_info']",
+    "depth: missing ['/j100_0751/sensors/camera_0/depth/image_rect_raw', '/j100_0751/sensors/camera_0/camera/depth/image_rect_raw']",
+    "depth_info: missing ['/j100_0751/sensors/camera_0/depth/camera_info', '/j100_0751/sensors/camera_0/camera/depth/camera_info']",
+    "rgb: not recorded/observed",
+    "rgb_info: not recorded/observed",
+    "depth: not recorded/observed",
+    "depth_info: not recorded/observed",
+    "TF conflict: imu_0_link has parents ['chassis_link', 'odom']"
+  ],
+  "warnings": [
+    "gnss: 16 invalid GNSS fixes; localization not established",
+    "cmd_vel: not recorded/observed",
+    "IMU timing does not support [1.0, 30.0] Hz; do not generate that Mz label"
+  ],
+  "streams": {
+    "imu": {
+      "count": 503,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 50.000047683761295,
+      "mean_hz": 50.04984940170725,
+      "nonincreasing": 0,
+      "max_gap_s": 0.020999908447265625,
+      "receipt_first_s": 1790440225.2830005,
+      "receipt_last_s": 1790440235.2847195,
+      "frames": [
+        "imu_0_link"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        0.007258415222167969,
+        0.03800058364868164
+      ],
+      "mean_gyro_rad_s": [
+        0.0002643641817640832,
+        -0.04307680361520936,
+        0.0014460521711269856
+      ]
+    },
+    "odom": {
+      "count": 501,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 50.00034570932998,
+      "mean_hz": 50.00008344664195,
+      "nonincreasing": 0,
+      "max_gap_s": 0.02018260955810547,
+      "receipt_first_s": 1790440225.2839072,
+      "receipt_last_s": 1790440235.268267,
+      "frames": [
+        "odom"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        -0.0035898685455322266,
+        0.012727499008178711
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "points": {
+      "count": 99,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 9.914627862008974,
+      "mean_hz": 9.91446620055886,
+      "nonincreasing": 0,
+      "max_gap_s": 0.10103273391723633,
+      "receipt_first_s": 1790440225.3157496,
+      "receipt_last_s": 1790440235.1907866,
+      "frames": [
+        "lidar3d_0_laser"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {
+        "width": 16,
+        "height": 1824,
+        "check": "buffer/fields only; geometric returns require visual review"
+      },
+      "receipt_minus_header_s": [
+        0.03366398811340332,
+        0.04696512222290039
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "tf": {
+      "count": 1168,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": 116.86227745117161,
+      "mean_hz": 116.77723611133014,
+      "nonincreasing": 0,
+      "max_gap_s": 0.021616458892822266,
+      "receipt_first_s": 1790440225.2841425,
+      "receipt_last_s": 1790440235.2775285,
+      "frames": [],
+      "tf_parents": {
+        "base_link": [
+          "odom"
+        ],
+        "imu_0_link": [
+          "odom"
+        ],
+        "front_left_wheel_link": [
+          "chassis_link"
+        ],
+        "front_right_wheel_link": [
+          "chassis_link"
+        ],
+        "rear_left_wheel_link": [
+          "chassis_link"
+        ],
+        "rear_right_wheel_link": [
+          "chassis_link"
+        ]
+      },
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "tf_static": {
+      "count": 1,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "receipt/storage",
+      "median_hz": null,
+      "mean_hz": null,
+      "nonincreasing": 0,
+      "max_gap_s": null,
+      "receipt_first_s": 1790440225.284744,
+      "receipt_last_s": 1790440225.284744,
+      "frames": [],
+      "tf_parents": {
+        "chassis_link": [
+          "base_link"
+        ],
+        "default_mount": [
+          "chassis_link"
+        ],
+        "front_0_mount": [
+          "default_mount"
+        ],
+        "front_fender_link": [
+          "base_link"
+        ],
+        "gps_1_link_center": [
+          "rear_0_mount"
+        ],
+        "gps_1_link": [
+          "gps_1_link_center"
+        ],
+        "imu_0_link": [
+          "chassis_link"
+        ],
+        "lidar3d_0_link": [
+          "base_link"
+        ],
+        "lidar3d_0_laser": [
+          "lidar3d_0_link"
+        ],
+        "gps_0_link": [
+          "chassis_link"
+        ],
+        "rear_0_mount": [
+          "default_mount"
+        ],
+        "rear_fender_link": [
+          "base_link"
+        ]
+      },
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        null,
+        null
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "battery": {
+      "count": 10,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 1.0,
+      "mean_hz": 0.9997778167696826,
+      "nonincreasing": 0,
+      "max_gap_s": 1.005000114440918,
+      "receipt_first_s": 1790440225.3167691,
+      "receipt_last_s": 1790440234.3195088,
+      "frames": [
+        "base_link"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {
+        "voltage": 29.124156951904297,
+        "current": 1.6392251253128052,
+        "energy_validated": false
+      },
+      "receipt_minus_header_s": [
+        -0.0014712810516357422,
+        0.0005087852478027344
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "gnss": {
+      "count": 16,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 1.666666931576241,
+      "mean_hz": 1.562500015522043,
+      "nonincreasing": 0,
+      "max_gap_s": 1.4010000228881836,
+      "receipt_first_s": 1790440225.5194726,
+      "receipt_last_s": 1790440235.1170359,
+      "frames": [
+        "gps_0_link"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 16,
+      "details": {},
+      "receipt_minus_header_s": [
+        0.00040531158447265625,
+        0.010700225830078125
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "scan": {
+      "count": 99,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 9.914627862008974,
+      "mean_hz": 9.91446620055886,
+      "nonincreasing": 0,
+      "max_gap_s": 0.10103273391723633,
+      "receipt_first_s": 1790440225.316969,
+      "receipt_last_s": 1790440235.1987472,
+      "frames": [
+        "lidar3d_0_laser"
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        0.03712725639343262,
+        0.0475773811340332
+      ],
+      "mean_gyro_rad_s": null
+    },
+    "diagnostics": {
+      "count": 110,
+      "invalid_messages": 0,
+      "decode_errors": 0,
+      "clock": "header",
+      "median_hz": 18.00323639875523,
+      "mean_hz": 11.122395456814733,
+      "nonincreasing": 0,
+      "max_gap_s": 0.2000586986541748,
+      "receipt_first_s": 1790440225.3369563,
+      "receipt_last_s": 1790440235.137439,
+      "frames": [
+        ""
+      ],
+      "tf_parents": {},
+      "invalid_gnss_fixes": 0,
+      "details": {},
+      "receipt_minus_header_s": [
+        -0.0036542415618896484,
+        0.0001995563507080078
+      ],
+      "mean_gyro_rad_s": null
+    }
+  },
+  "imu_nyquist_check_only": false,
+  "research_ready": false,
+  "remaining_checks": [
+    "human safety/site/flight checks",
+    "IMU model/filtering/bias and label band",
+    "independent common-frame pose and calibrated transforms",
+    "UAV exposure clock mapping, original video and per-frame geometry",
+    "image/cloud content and complete paired label-window validation"
+  ],
+  "discovered_topics": {
+    "/diagnostics": [
+      "diagnostic_msgs/msg/DiagnosticArray"
+    ],
+    "/j100_0751/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/j100_0751/diagnostics": [
+      "diagnostic_msgs/msg/DiagnosticArray"
+    ],
+    "/j100_0751/diagnostics_agg": [
+      "diagnostic_msgs/msg/DiagnosticArray"
+    ],
+    "/j100_0751/diagnostics_toplevel_state": [
+      "diagnostic_msgs/msg/DiagnosticStatus"
+    ],
+    "/j100_0751/joint_state_broadcaster/transition_event": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "/j100_0751/joy_teleop/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/j100_0751/joy_teleop/joy": [
+      "sensor_msgs/msg/Joy"
+    ],
+    "/j100_0751/joy_teleop/joy/set_feedback": [
+      "sensor_msgs/msg/JoyFeedbackArray"
+    ],
+    "/j100_0751/platform/bms/state": [
+      "sensor_msgs/msg/BatteryState"
+    ],
+    "/j100_0751/platform/cmd_vel_unstamped": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/j100_0751/platform/dynamic_joint_states": [
+      "control_msgs/msg/DynamicJointState"
+    ],
+    "/j100_0751/platform/emergency_stop": [
+      "std_msgs/msg/Bool"
+    ],
+    "/j100_0751/platform/joint_states": [
+      "sensor_msgs/msg/JointState"
+    ],
+    "/j100_0751/platform/mcu/_hmi": [
+      "std_msgs/msg/UInt8"
+    ],
+    "/j100_0751/platform/mcu/status": [
+      "clearpath_platform_msgs/msg/Status"
+    ],
+    "/j100_0751/platform/mcu/status/power": [
+      "clearpath_platform_msgs/msg/Power"
+    ],
+    "/j100_0751/platform/mcu/status/stop": [
+      "clearpath_platform_msgs/msg/StopStatus"
+    ],
+    "/j100_0751/platform/motors/cmd_drive": [
+      "clearpath_platform_msgs/msg/Drive"
+    ],
+    "/j100_0751/platform/motors/feedback": [
+      "clearpath_platform_msgs/msg/Feedback"
+    ],
+    "/j100_0751/platform/odom": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "/j100_0751/platform/odom/filtered": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "/j100_0751/platform/wifi_connected": [
+      "std_msgs/msg/Bool"
+    ],
+    "/j100_0751/platform/wifi_status": [
+      "wireless_msgs/msg/Connection"
+    ],
+    "/j100_0751/platform_velocity_controller/transition_event": [
+      "lifecycle_msgs/msg/TransitionEvent"
+    ],
+    "/j100_0751/rc_teleop/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/j100_0751/robot_description": [
+      "std_msgs/msg/String"
+    ],
+    "/j100_0751/sensors/gps_0/fix": [
+      "sensor_msgs/msg/NavSatFix"
+    ],
+    "/j100_0751/sensors/gps_0/heading": [
+      "geometry_msgs/msg/QuaternionStamped"
+    ],
+    "/j100_0751/sensors/gps_0/nmea_sentence": [
+      "nmea_msgs/msg/Sentence"
+    ],
+    "/j100_0751/sensors/gps_0/time_reference": [
+      "sensor_msgs/msg/TimeReference"
+    ],
+    "/j100_0751/sensors/gps_0/vel": [
+      "geometry_msgs/msg/TwistStamped"
+    ],
+    "/j100_0751/sensors/gps_1/fix": [
+      "sensor_msgs/msg/NavSatFix"
+    ],
+    "/j100_0751/sensors/gps_1/imu/data": [
+      "sensor_msgs/msg/Imu"
+    ],
+    "/j100_0751/sensors/imu_0/data": [
+      "sensor_msgs/msg/Imu"
+    ],
+    "/j100_0751/sensors/imu_0/data_raw": [
+      "sensor_msgs/msg/Imu"
+    ],
+    "/j100_0751/sensors/imu_0/magnetic_field": [
+      "sensor_msgs/msg/MagneticField"
+    ],
+    "/j100_0751/sensors/lidar3d_0/points": [
+      "sensor_msgs/msg/PointCloud2"
+    ],
+    "/j100_0751/sensors/lidar3d_0/scan": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "/j100_0751/sensors/lidar3d_0/velodyne_packets": [
+      "velodyne_msgs/msg/VelodyneScan"
+    ],
+    "/j100_0751/set_pose": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ],
+    "/j100_0751/tf": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/j100_0751/tf_static": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/j100_0751/twist_marker_server/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/j100_0751/twist_marker_server/feedback": [
+      "visualization_msgs/msg/InteractiveMarkerFeedback"
+    ],
+    "/j100_0751/twist_marker_server/update": [
+      "visualization_msgs/msg/InteractiveMarkerUpdate"
+    ],
+    "/parameter_events": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "/rosout": [
+      "rcl_interfaces/msg/Log"
+    ]
+  },
+  "observation_seconds": 10,
+  "selection": {
+    "imu": {
+      "candidates": [
+        "/j100_0751/sensors/imu_0/data"
+      ],
+      "type": "sensor_msgs/msg/Imu",
+      "required": true,
+      "min_hz": 40,
+      "max_gap_s": 0.1,
+      "topic": "/j100_0751/sensors/imu_0/data"
+    },
+    "odom": {
+      "candidates": [
+        "/j100_0751/platform/odom"
+      ],
+      "type": "nav_msgs/msg/Odometry",
+      "required": true,
+      "min_hz": 20,
+      "max_gap_s": 0.1,
+      "topic": "/j100_0751/platform/odom"
+    },
+    "points": {
+      "candidates": [
+        "/j100_0751/sensors/lidar3d_0/points"
+      ],
+      "type": "sensor_msgs/msg/PointCloud2",
+      "required": true,
+      "min_hz": 5,
+      "max_gap_s": 0.5,
+      "topic": "/j100_0751/sensors/lidar3d_0/points"
+    },
+    "tf": {
+      "candidates": [
+        "/j100_0751/tf"
+      ],
+      "type": "tf2_msgs/msg/TFMessage",
+      "required": true,
+      "min_hz": 1,
+      "max_gap_s": 1,
+      "topic": "/j100_0751/tf"
+    },
+    "tf_static": {
+      "candidates": [
+        "/j100_0751/tf_static"
+      ],
+      "type": "tf2_msgs/msg/TFMessage",
+      "required": true,
+      "min_hz": 0,
+      "transient_local": true,
+      "topic": "/j100_0751/tf_static"
+    },
+    "battery": {
+      "candidates": [
+        "/j100_0751/platform/bms/state"
+      ],
+      "type": "sensor_msgs/msg/BatteryState",
+      "required": true,
+      "min_hz": 0.2,
+      "max_gap_s": 5,
+      "topic": "/j100_0751/platform/bms/state"
+    },
+    "gnss": {
+      "candidates": [
+        "/j100_0751/sensors/gps_0/fix"
+      ],
+      "type": "sensor_msgs/msg/NavSatFix",
+      "required": false,
+      "min_hz": 0,
+      "topic": "/j100_0751/sensors/gps_0/fix"
+    },
+    "scan": {
+      "candidates": [
+        "/j100_0751/sensors/lidar3d_0/scan"
+      ],
+      "type": "sensor_msgs/msg/LaserScan",
+      "required": false,
+      "min_hz": 0,
+      "topic": "/j100_0751/sensors/lidar3d_0/scan"
+    },
+    "diagnostics": {
+      "candidates": [
+        "/j100_0751/diagnostics"
+      ],
+      "type": "diagnostic_msgs/msg/DiagnosticArray",
+      "required": false,
+      "min_hz": 0,
+      "topic": "/j100_0751/diagnostics"
+    }
+  },
+  "config": {
+    "schema_version": 1,
+    "namespace": "/j100_0751",
+    "equipment": {
+      "robot": "Jackal J100",
+      "lidar": "Velodyne VLP-16",
+      "camera": "Intel RealSense D435",
+      "uav": "DJI Mini 5 Pro",
+      "imu": "UNVERIFIED"
+    },
+    "label_band_hz": [
+      1.0,
+      30.0
+    ],
+    "topics": {
+      "imu": {
+        "candidates": [
+          "/j100_0751/sensors/imu_0/data"
+        ],
+        "type": "sensor_msgs/msg/Imu",
+        "required": true,
+        "min_hz": 40,
+        "max_gap_s": 0.1
+      },
+      "odom": {
+        "candidates": [
+          "/j100_0751/platform/odom"
+        ],
+        "type": "nav_msgs/msg/Odometry",
+        "required": true,
+        "min_hz": 20,
+        "max_gap_s": 0.1
+      },
+      "points": {
+        "candidates": [
+          "/j100_0751/sensors/lidar3d_0/points"
+        ],
+        "type": "sensor_msgs/msg/PointCloud2",
+        "required": true,
+        "min_hz": 5,
+        "max_gap_s": 0.5
+      },
+      "rgb": {
+        "candidates": [
+          "/j100_0751/sensors/camera_0/color/image_raw",
+          "/j100_0751/sensors/camera_0/camera/color/image_raw"
+        ],
+        "type": "sensor_msgs/msg/Image",
+        "required": true,
+        "min_hz": 5,
+        "max_gap_s": 0.5
+      },
+      "rgb_info": {
+        "candidates": [
+          "/j100_0751/sensors/camera_0/color/camera_info",
+          "/j100_0751/sensors/camera_0/camera/color/camera_info"
+        ],
+        "type": "sensor_msgs/msg/CameraInfo",
+        "required": true,
+        "min_hz": 0
+      },
+      "depth": {
+        "candidates": [
+          "/j100_0751/sensors/camera_0/depth/image_rect_raw",
+          "/j100_0751/sensors/camera_0/camera/depth/image_rect_raw"
+        ],
+        "type": "sensor_msgs/msg/Image",
+        "required": true,
+        "min_hz": 5,
+        "max_gap_s": 0.5
+      },
+      "depth_info": {
+        "candidates": [
+          "/j100_0751/sensors/camera_0/depth/camera_info",
+          "/j100_0751/sensors/camera_0/camera/depth/camera_info"
+        ],
+        "type": "sensor_msgs/msg/CameraInfo",
+        "required": true,
+        "min_hz": 0
+      },
+      "tf": {
+        "candidates": [
+          "/j100_0751/tf"
+        ],
+        "type": "tf2_msgs/msg/TFMessage",
+        "required": true,
+        "min_hz": 1,
+        "max_gap_s": 1
+      },
+      "tf_static": {
+        "candidates": [
+          "/j100_0751/tf_static"
+        ],
+        "type": "tf2_msgs/msg/TFMessage",
+        "required": true,
+        "min_hz": 0,
+        "transient_local": true
+      },
+      "battery": {
+        "candidates": [
+          "/j100_0751/platform/bms/state"
+        ],
+        "type": "sensor_msgs/msg/BatteryState",
+        "required": true,
+        "min_hz": 0.2,
+        "max_gap_s": 5
+      },
+      "gnss": {
+        "candidates": [
+          "/j100_0751/sensors/gps_0/fix"
+        ],
+        "type": "sensor_msgs/msg/NavSatFix",
+        "required": false,
+        "min_hz": 0
+      },
+      "scan": {
+        "candidates": [
+          "/j100_0751/sensors/lidar3d_0/scan"
+        ],
+        "type": "sensor_msgs/msg/LaserScan",
+        "required": false,
+        "min_hz": 0
+      },
+      "diagnostics": {
+        "candidates": [
+          "/j100_0751/diagnostics"
+        ],
+        "type": "diagnostic_msgs/msg/DiagnosticArray",
+        "required": false,
+        "min_hz": 0
+      },
+      "cmd_vel": {
+        "candidates": [
+          "/j100_0751/cmd_vel"
+        ],
+        "type": "geometry_msgs/msg/TwistStamped",
+        "required": false,
+        "min_hz": 0
+      }
+    }
+  }
+}

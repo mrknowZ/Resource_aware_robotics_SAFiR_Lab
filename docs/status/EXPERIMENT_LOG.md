@@ -2439,3 +2439,11 @@ Downloaded only the field LFS recording from `06c944c` in a detached checkout. A
 ## 2026-09-15 — DINOv3 aerial demo: PASS, root causes fixed
 
 See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15) for full detail. Summary: fixed Cesium viewport-streaming freefall bug, AirSim ground-lock freeze (mitigated via immediate post-Play takeoff timing), and Husky1 LiDAR zero-return bug (Cesium tileset collision profile). Captured real nadir frame (`/drone/camera/downward/image_raw`, Husky1 visible, real road/grass terrain) and ran `facebook/dinov3-vits16-pretrain-lvd1689m` end-to-end: 196 spatial patch tokens (14x14, 384-dim), PCA and K-means visual groups, all in `experiments/dinov3_uav_demo/results_live/`. Not a traversability result. Command: `bash scripts/dinov3_demo/run_pipeline.sh experiments/dinov3_uav_demo/input/uav_rgb.png experiments/dinov3_uav_demo/results_live`.
+
+## 2026-09-26 — Jackal outdoor session 1 (real robot, asphalt)
+
+- Branch `field/outdoor-s1-20260926`; robot `cpr-j100-0751`; site: road outside 3IT, Sherbrooke; planner: none (human PS4 teleop).
+- Result: **capture success with deviations**. 17:52:16–18:38:16 UTC, 2 342 690 messages, 137 GB MCAP on the robot. Three straight lane passes, 0.536–0.540 m/s, 50.6/58.0/50.0 m.
+- Metrics: IMU vertical band power 1–20 Hz median 0.294–0.304 (m/s²)² moving vs 0.000408 stationary; GNSS standalone, HDOP 0.94, 10 sats; battery 28.77 → 28.48 V. CPU/GPU/RAM/temperature not measured.
+- Deviations: plain `ros2 bag record` on the robot; `imu_0_link` TF conflict present; D435 via manual `rs_launch.py`, no extrinsics; one surface; no UAV video; lane tape length not measured.
+- Evidence: [experiment](../../experiments/20260926_jackal_outdoor_s1/README.md), [results](../../results/20260926_jackal_outdoor_s1/README.md); dataset release `field-outdoor-s1-20260926`.

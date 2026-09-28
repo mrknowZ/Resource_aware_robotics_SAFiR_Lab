@@ -1,0 +1,306 @@
+{
+  "bag": "/home/administrator/field_data/20260926_outdoor_s1/20260926T175216Z_s1_lane20m_passes/bag",
+  "created_utc": "2026-09-28T16:50:53Z",
+  "messages_read": 1898325,
+  "tf_parent_conflicts": {
+    "imu_0_link": [
+      "odom",
+      "chassis_link"
+    ]
+  },
+  "n_passes": 9,
+  "streams": [
+    {
+      "stream": "/rosout",
+      "count": 27680,
+      "duration_s": 8047.13,
+      "mean_hz": 3.44,
+      "median_dt_ms": 82.911,
+      "max_gap_s": 5293.372,
+      "nonincreasing": 148,
+      "type": "rcl_interfaces/msg/Log",
+      "file": "tables/rosout.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/odom",
+      "count": 137625,
+      "duration_s": 2753.66,
+      "mean_hz": 49.979,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.06,
+      "nonincreasing": 0,
+      "type": "nav_msgs/msg/Odometry",
+      "file": "tables/platform__odom.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/motors/feedback",
+      "count": 137619,
+      "duration_s": 2753.65,
+      "mean_hz": 49.977,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.048,
+      "nonincreasing": 0,
+      "type": "clearpath_platform_msgs/msg/Feedback",
+      "file": "tables/platform__motors__feedback.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/imu_0/magnetic_field",
+      "count": 137672,
+      "duration_s": 2753.67,
+      "mean_hz": 49.995,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.041,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/MagneticField",
+      "file": "tables/sensors__imu_0__magnetic_field.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/dynamic_joint_states",
+      "count": 137629,
+      "duration_s": 2753.66,
+      "mean_hz": 49.98,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.06,
+      "nonincreasing": 0,
+      "type": "control_msgs/msg/DynamicJointState",
+      "file": "tables/platform__dynamic_joint_states.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/joint_states",
+      "count": 137628,
+      "duration_s": 2753.66,
+      "mean_hz": 49.98,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.06,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/JointState",
+      "file": "tables/platform__joint_states.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/imu_0/data_raw",
+      "count": 137682,
+      "duration_s": 2753.65,
+      "mean_hz": 49.999,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.08,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/Imu",
+      "file": "tables/sensors__imu_0__data_raw.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/joy_teleop/joy",
+      "count": 73840,
+      "duration_s": 2753.64,
+      "mean_hz": 26.815,
+      "median_dt_ms": 50.262,
+      "max_gap_s": 0.059,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/Joy",
+      "file": "tables/joy_teleop__joy.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/imu_0/data",
+      "count": 137729,
+      "duration_s": 2753.63,
+      "mean_hz": 50.017,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.04,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/Imu",
+      "file": "tables/sensors__imu_0__data.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/motors/cmd_drive",
+      "count": 137631,
+      "duration_s": 2753.62,
+      "mean_hz": 49.981,
+      "median_dt_ms": 20.001,
+      "max_gap_s": 0.144,
+      "nonincreasing": 0,
+      "type": "clearpath_platform_msgs/msg/Drive",
+      "file": "tables/platform__motors__cmd_drive.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/wifi_connected",
+      "count": 2751,
+      "duration_s": 2752.85,
+      "mean_hz": 0.999,
+      "median_dt_ms": 999.947,
+      "max_gap_s": 2.0,
+      "nonincreasing": 0,
+      "type": "std_msgs/msg/Bool",
+      "file": "tables/platform__wifi_connected.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/mcu/status",
+      "count": 2752,
+      "duration_s": 2752.79,
+      "mean_hz": 0.999,
+      "median_dt_ms": 1000.0,
+      "max_gap_s": 2.005,
+      "nonincreasing": 0,
+      "type": "clearpath_platform_msgs/msg/Status",
+      "file": "tables/platform__mcu__status.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/mcu/status/stop",
+      "count": 2751,
+      "duration_s": 2752.79,
+      "mean_hz": 0.999,
+      "median_dt_ms": 1000.0,
+      "max_gap_s": 2.005,
+      "nonincreasing": 0,
+      "type": "clearpath_platform_msgs/msg/StopStatus",
+      "file": "tables/platform__mcu__status__stop.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/emergency_stop",
+      "count": 2754,
+      "duration_s": 2752.79,
+      "mean_hz": 1.0,
+      "median_dt_ms": 999.928,
+      "max_gap_s": 3.298,
+      "nonincreasing": 0,
+      "type": "std_msgs/msg/Bool",
+      "file": "tables/platform__emergency_stop.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/mcu/status/power",
+      "count": 2751,
+      "duration_s": 2752.79,
+      "mean_hz": 0.999,
+      "median_dt_ms": 1000.0,
+      "max_gap_s": 2.004,
+      "nonincreasing": 0,
+      "type": "clearpath_platform_msgs/msg/Power",
+      "file": "tables/platform__mcu__status__power.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/camera_0/color/camera_info",
+      "count": 82037,
+      "duration_s": 2743.86,
+      "mean_hz": 29.898,
+      "median_dt_ms": 33.355,
+      "max_gap_s": 1.968,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/CameraInfo",
+      "file": "tables/sensors__camera_0__color__camera_info.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/camera_0/extrinsics/depth_to_color",
+      "count": 1,
+      "type": "realsense2_camera_msgs/msg/Extrinsics",
+      "file": "tables/sensors__camera_0__extrinsics__depth_to_color.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/camera_0/depth/camera_info",
+      "count": 81423,
+      "duration_s": 2716.01,
+      "mean_hz": 29.978,
+      "median_dt_ms": 33.355,
+      "max_gap_s": 0.067,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/CameraInfo",
+      "file": "tables/sensors__camera_0__depth__camera_info.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/odom/filtered",
+      "count": 137595,
+      "duration_s": 2752.72,
+      "mean_hz": 49.985,
+      "median_dt_ms": 20.0,
+      "max_gap_s": 0.161,
+      "nonincreasing": 0,
+      "type": "nav_msgs/msg/Odometry",
+      "file": "tables/platform__odom__filtered.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/diagnostics_toplevel_state",
+      "count": 2752,
+      "duration_s": 2751.85,
+      "mean_hz": 1.0,
+      "median_dt_ms": 999.943,
+      "max_gap_s": 2.0,
+      "nonincreasing": 0,
+      "type": "diagnostic_msgs/msg/DiagnosticStatus",
+      "file": "tables/diagnostics_toplevel_state.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/bms/state",
+      "count": 2752,
+      "duration_s": 2751.79,
+      "mean_hz": 1.0,
+      "median_dt_ms": 1000.0,
+      "max_gap_s": 2.003,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/BatteryState",
+      "file": "tables/platform__bms__state.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/gps_0/fix",
+      "count": 7035,
+      "duration_s": 2731.41,
+      "mean_hz": 2.575,
+      "median_dt_ms": 100.0,
+      "max_gap_s": 33.008,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/NavSatFix",
+      "file": "tables/sensors__gps_0__fix.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/sensors/gps_0/time_reference",
+      "count": 7035,
+      "duration_s": 2731.41,
+      "mean_hz": 2.575,
+      "median_dt_ms": 100.0,
+      "max_gap_s": 33.008,
+      "nonincreasing": 0,
+      "type": "sensor_msgs/msg/TimeReference",
+      "file": "tables/sensors__gps_0__time_reference.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/joy_teleop/cmd_vel",
+      "count": 28988,
+      "duration_s": 1584.71,
+      "mean_hz": 18.292,
+      "median_dt_ms": 9.3,
+      "max_gap_s": 321.334,
+      "nonincreasing": 0,
+      "type": "geometry_msgs/msg/Twist",
+      "file": "tables/joy_teleop__cmd_vel.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/cmd_vel_unstamped",
+      "count": 28941,
+      "duration_s": 1584.71,
+      "mean_hz": 18.262,
+      "median_dt_ms": 9.854,
+      "max_gap_s": 321.334,
+      "nonincreasing": 0,
+      "type": "geometry_msgs/msg/Twist",
+      "file": "tables/platform__cmd_vel_unstamped.csv.gz"
+    },
+    {
+      "stream": "/j100_0751/platform/wifi_status",
+      "count": 20,
+      "duration_s": 19.0,
+      "mean_hz": 1.0,
+      "median_dt_ms": 999.206,
+      "max_gap_s": 1.008,
+      "nonincreasing": 0,
+      "type": "wireless_msgs/msg/Connection",
+      "file": "tables/platform__wifi_status.csv.gz"
+    },
+    {
+      "stream": "gnss GGA (reassembled)",
+      "count": 7035,
+      "duration_s": 2731.41,
+      "mean_hz": 2.575,
+      "median_dt_ms": 100.971,
+      "max_gap_s": 33.001,
+      "nonincreasing": 0,
+      "type": "derived",
+      "checksum_ok_fraction": 1.0
+    }
+  ]
+}
