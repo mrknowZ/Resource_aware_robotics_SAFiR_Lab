@@ -2,6 +2,8 @@
 
 ## Start here (every person and agent)
 
+0. **`docs/HANDOFF.md`** — where the last session left off: what is verified,
+   what is open, the next gate.
 1. **`docs/CODEBASE_MAP.md`** — the pipeline, which scripts are current and which
    are legacy traps, where outputs go, how to use Graphify. Every script is indexed
    in `scripts/README.md`; every folder has a README; captures and results are
@@ -30,6 +32,12 @@ Standing rules from the user:
   lines, push only when the user asks.
 - `rae backup` is the user's backup command. AI agents never run it unless the
   user explicitly asks for a backup; agents commit by path as described above.
+- **At the end of every session, overwrite `docs/HANDOFF.md`** (under one page):
+  date; what was verified, each with its evidence (file path, command or commit);
+  what changed (commits); what is still running or left open (simulator,
+  recordings, scheduled jobs); open blockers; the next gate. Overwrite, don't
+  append; git keeps the history, and older dated handoffs stay in
+  `docs/handoffs/`. Commit it with the session's last commit.
 
 ## Project
 
