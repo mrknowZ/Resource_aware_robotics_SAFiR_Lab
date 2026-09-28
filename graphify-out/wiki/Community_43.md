@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- [make_area_holdout_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py#L1) (1 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py#L23) (1 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/capture_recorder.py#L12) (1 connections)
+- [capture_recorder.py](file:///home/holetown/resource_aware_exploration/scripts/capture_recorder.py#L1) (1 connections)
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py)
+- [/home/holetown/resource_aware_exploration/scripts/capture_recorder.py](file:///home/holetown/resource_aware_exploration/scripts/capture_recorder.py)
 
 ## Audit Trail
 

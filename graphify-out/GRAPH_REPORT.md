@@ -1,11 +1,11 @@
-# Graph Report - /home/holetown/resource_aware_exploration  (2026-09-26)
+# Graph Report - /home/holetown/resource_aware_exploration  (2026-09-28)
 
 ## Corpus Check
-- 167 files · ~3,603,176 words
+- 169 files · ~3,608,310 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1529 nodes · 3076 edges · 62 communities detected
+- 1534 nodes · 3079 edges · 62 communities detected
 - Extraction: 74% EXTRACTED · 26% INFERRED · 0% AMBIGUOUS · INFERRED: 791 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -86,7 +86,7 @@
 10. `SpawnGuard` - 22 edges
 
 ## Toxic Hotspots (high risk + high activity)
-1. `FirstMotionWatchdog` - Risk Score: 76% (CLASS)
+1. `FirstMotionWatchdog` - Risk Score: 72% (CLASS)
 
 ## Surprising Connections (you probably didn't know these)
 - `_safe_number()` --calls--> `evaluate()`  [INFERRED]
@@ -104,8 +104,8 @@
 
 ### Community 0 - "Community 0"
 
-Cohesion: 0.02
-Nodes (94): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), WP5 Costmap Ingestion, Projection, Stitching, and Integrity Validation.  Parses, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Loads spatial patch tokens or predictions and constructs a 2D terrain costmap., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+86 more)
+Cohesion: 0.03
+Nodes (110): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+102 more)
 
 ### Community 1 - "Community 1"
 
@@ -114,43 +114,43 @@ Nodes (95): main(), source_hashes(), main(), run(), main(), place(), Put the Hus
 
 ### Community 2 - "Community 2"
 
-Cohesion: 0.04
-Nodes (76): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+68 more)
+Cohesion: 0.03
+Nodes (57): estimate(), Parameters, ROS-independent, conservative 2.5D surface estimates from gravity-aligned XYZ., Quaternion xyzw -> rotation; normalize and reject invalid transforms., rotation(), transform(), HerculesCameraBridge, main() (+49 more)
 
 ### Community 3 - "Community 3"
-
-Cohesion: 0.03
-Nodes (58): estimate(), Parameters, ROS-independent, conservative 2.5D surface estimates from gravity-aligned XYZ., Quaternion xyzw -> rotation; normalize and reject invalid transforms., rotation(), transform(), HerculesCameraBridge, main() (+50 more)
-
-### Community 4 - "Community 4"
 
 Cohesion: 0.05
 Nodes (54): Enum, main(), quat(), Read-only adapter for this HERCULES fork's sensor-local LiDAR returns.  Only get, ReadOnlyLidar, vec(), capture_terminal_quiescence_evidence(), FirstMotionWatchdog (+46 more)
 
+### Community 4 - "Community 4"
+
+Cohesion: 0.04
+Nodes (88): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+80 more)
+
 ### Community 5 - "Community 5"
 
-Cohesion: 0.05
-Nodes (48): Exception, main(), MapFreshnessProbe, Aborted, build_config(), _check_abort(), classify_step(), Config (+40 more)
+Cohesion: 0.06
+Nodes (44): Exception, Aborted, build_config(), _check_abort(), classify_step(), Config, EnvError, geometric_steps() (+36 more)
 
 ### Community 6 - "Community 6"
 
-Cohesion: 0.04
-Nodes (81): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+73 more)
+Cohesion: 0.06
+Nodes (51): main(), (height above the Husky, horizontal distance to the station point), metres., station_error(), main(), wrap_deg(), check_run(), main(), Planner (+43 more)
 
 ### Community 7 - "Community 7"
 
-Cohesion: 0.05
-Nodes (67): decode_rgb(), main(), make_fixture(), Generate geometry/signal test fixtures, never a research dataset., build_images_manifest(), interp_1d(), nadir_world_to_pixel(), Linear interpolation with the same no-extrapolation / bounded-gap discipline as (+59 more)
+Cohesion: 0.04
+Nodes (51): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), WP5 Costmap Ingestion, Projection, Stitching, and Integrity Validation.  Parses, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Loads spatial patch tokens or predictions and constructs a 2D terrain costmap., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+43 more)
 
 ### Community 8 - "Community 8"
 
-Cohesion: 0.07
-Nodes (52): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+44 more)
+Cohesion: 0.05
+Nodes (56): annotate(), main(), yaw_of(), ground_depth(), main(), Median depth (m) in the centre of the nadir view, or None if no ground., wait_port(), fig1() (+48 more)
 
 ### Community 9 - "Community 9"
 
 Cohesion: 0.07
-Nodes (43): main(), (height above the Husky, horizontal distance to the station point), metres., station_error(), main(), wrap_deg(), check_run(), main(), Planner (+35 more)
+Nodes (52): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+44 more)
 
 ### Community 10 - "Community 10"
 
@@ -160,17 +160,17 @@ Nodes (62): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), oct
 ### Community 11 - "Community 11"
 
 Cohesion: 0.05
-Nodes (38): BaseHTTPRequestHandler, collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., spearman(), main(), _record(), _write() (+30 more)
+Nodes (34): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), BaseHTTPRequestHandler, main(), _record(), _write() (+26 more)
 
 ### Community 12 - "Community 12"
 
-Cohesion: 0.07
-Nodes (48): _m(), main(), parse_segments(), Metres as a key-safe string: 2 -> '2' (or '02' with pad=2), 2.5 -> '2p5'., 1:7,9:21' or 'asphalt=1:7,gravel=9:21' -> [(name, start_m, end_m), ...]., Cumulative horizontal path length at each pose row (steps < 1 mm ignored)., segment_stats(), track_distance() (+40 more)
+Cohesion: 0.06
+Nodes (32): kmeans(), main(), make_grid(), pca_rgb(), colour(), load_manifest(), main(), Blue -> cyan -> yellow -> red over the percentile range. (+24 more)
 
 ### Community 13 - "Community 13"
 
-Cohesion: 0.07
-Nodes (41): annotate(), main(), yaw_of(), ground_depth(), main(), Median depth (m) in the centre of the nadir view, or None if no ground., wait_port(), fig1() (+33 more)
+Cohesion: 0.05
+Nodes (38): depth_clearance(), main(), Forward clearance (m) from the Husky's depth camera, or None.      Complements t, _m(), main(), parse_segments(), Metres as a key-safe string: 2 -> '2' (or '02' with pad=2), 2.5 -> '2p5'., 1:7,9:21' or 'asphalt=1:7,gravel=9:21' -> [(name, start_m, end_m), ...]. (+30 more)
 
 ### Community 14 - "Community 14"
 
@@ -179,43 +179,43 @@ Nodes (38): evaluate_stop_commands(), evaluate_stop_odometry(), Evaluate command
 
 ### Community 15 - "Community 15"
 
+Cohesion: 0.09
+Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
+
+### Community 16 - "Community 16"
+
+Cohesion: 0.08
+Nodes (34): collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., spearman(), main(), Copy the dataset, reassigning splits so test_run is held out., Preserve subprocess evidence; a failed fold can never become a result., Require exact test membership, finite values and unchanged targets. (+26 more)
+
+### Community 17 - "Community 17"
+
 Cohesion: 0.12
 Nodes (34): assess(), audit_bag(), digest(), finite(), live_probe(), load_config(), main(), Read-only SQLite decoding, including all split files. No replay, no ROS node. (+26 more)
 
-### Community 16 - "Community 16"
+### Community 18 - "Community 18"
 
 Cohesion: 0.12
 Nodes (33): build_experiments_index(), build_results_index(), citation_texts(), cited_in(), count_files(), date_from_name(), environment(), first_git_date() (+25 more)
 
-### Community 17 - "Community 17"
+### Community 19 - "Community 19"
 
 Cohesion: 0.13
 Nodes (24): _blocked(), claim(), clients(), collision_survey(), collision_z(), depth_points(), destroy_all(), drone_state() (+16 more)
 
-### Community 18 - "Community 18"
+### Community 20 - "Community 20"
 
 Cohesion: 0.22
 Nodes (22): build_forest(), ensure_materials(), log(), main(), mesh_actor(), Procedural Forest & Off-Road Terrain Environment Builder for HERCULES.  Creates, require(), spawn() (+14 more)
 
-### Community 19 - "Community 19"
-
-Cohesion: 0.21
-Nodes (15): crash_report(), fmt_uptime(), main(), port_open(), port_owners(), print_report(), query_sim(), {port: 'name pid N'} from `ss -ltnp` (only this user's processes are visible). (+7 more)
-
-### Community 20 - "Community 20"
+### Community 21 - "Community 21"
 
 Cohesion: 0.32
 Nodes (9): finish(), get_progress(), log(), on_tick(), sherbrooke_smoke_test.py  — Cesium for Unreal Step-3 smoke test (HERCULES/Blocks, Set the first property/setter that exists (Cesium API name drift)., set_viewport(), shot() (+1 more)
 
-### Community 21 - "Community 21"
+### Community 22 - "Community 22"
 
 Cohesion: 0.38
 Nodes (10): apply_tuning(), get_progress(), ground_trace_z(), log(), measure(), on_tick(), tune_tileset_streaming.py — make Cesium put COLLISION under the spawn point befo, ECC_Visibility (TraceTypeQuery1) downward trace -- same method as     calibrate_ (+2 more)
-
-### Community 22 - "Community 22"
-
-Cohesion: 0.24
-Nodes (9): depth_clearance(), main(), Forward clearance (m) from the Husky's depth camera, or None.      Complements t, choose_heading(), Map a desired heading offset to an AirSim steering command in [-1, 1].      Empi, Return [(center_angle_deg, clearance_m), ...] left-to-right across the FOV., Pick a steering angle (deg) and a 0..1 speed scale from one LiDAR scan.      Pre, sector_clearances() (+1 more)
 
 ### Community 23 - "Community 23"
 
@@ -229,78 +229,78 @@ Nodes (7): finish(), get_progress(), ground_trace_z(), log(), on_tick(), _on_tic
 
 ### Community 25 - "Community 25"
 
-Cohesion: 0.56
-Nodes (8): collect_report(), create_map(), main(), Create a minimal, local HERCULES-only stage for stationary J100 checks.  The map, require(), spawn(), spawn_cube(), tune_existing_map()
-
-### Community 26 - "Community 26"
-
-Cohesion: 0.33
-Nodes (7): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), test_inventory_reads_sqlite_without_mutation(), test_lfs_pointer_detected(), test_timing_flags_and_counts()
-
-### Community 27 - "Community 27"
-
 Cohesion: 0.57
 Nodes (7): finish(), get_progress(), ground_trace_z(), log(), on_tick(), calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h, _tick()
 
-### Community 28 - "Community 28"
+### Community 26 - "Community 26"
 
 Cohesion: 0.52
 Nodes (6): finish(), get_progress(), ground_trace_z(), log(), on_tick(), check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U
 
-### Community 29 - "Community 29"
+### Community 27 - "Community 27"
 
 Cohesion: 0.67
 Nodes (5): finish(), log(), Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn., tick(), trace()
 
-### Community 30 - "Community 30"
+### Community 28 - "Community 28"
 
 Cohesion: 0.6
 Nodes (5): finish(), get_progress(), log(), on_tick(), reposition_viewport_over_spawn.py  Fix for tonight's "starts from below" symptom
 
-### Community 31 - "Community 31"
+### Community 29 - "Community 29"
 
 Cohesion: 0.47
 Nodes (5): check_forest_pack(), main(), Check if Chestnuts_Pack directory exists and locate any .umap levels., Check common download locations for potential forest archive files., scan_downloads_for_pack()
 
-### Community 32 - "Community 32"
+### Community 30 - "Community 30"
 
 Cohesion: 0.67
 Nodes (3): log(), probe_property(), Read-only Unreal API probe for the HERCULES Jackal integration.
 
-### Community 33 - "Community 33"
+### Community 31 - "Community 31"
 
 Cohesion: 0.67
 Nodes (3): main(), Read a file, optionally only its head/tail, so huge logs stay affordable., read_slice()
 
-### Community 34 - "Community 34"
+### Community 32 - "Community 32"
 
 Cohesion: 0.67
 Nodes (3): forward_clearance(), main(), Split LiDAR points (already filtered to points ahead) into left/right     halves
 
-### Community 35 - "Community 35"
+### Community 33 - "Community 33"
 
 Cohesion: 0.83
 Nodes (3): clear_vehicle(), main(), roll_pitch_yaw_deg()
 
-### Community 36 - "Community 36"
+### Community 34 - "Community 34"
 
 Cohesion: 0.83
 Nodes (3): grid_points(), inside(), main()
 
-### Community 37 - "Community 37"
+### Community 35 - "Community 35"
 
 Cohesion: 0.5
 Nodes (1): Simulation-only Clearpath wrapper for the controlled J100 motion profile.  The i
 
-### Community 38 - "Community 38"
+### Community 36 - "Community 36"
 
 Cohesion: 1.0
 Nodes (2): main(), rpy()
 
-### Community 39 - "Community 39"
+### Community 37 - "Community 37"
+
+Cohesion: 0.67
+Nodes (1): Read-only signal audit of a Jackal rosbag2 (sqlite3): per-topic header rates, ga
+
+### Community 38 - "Community 38"
 
 Cohesion: 1.0
 Nodes (2): tick(), trace()
+
+### Community 39 - "Community 39"
+
+Cohesion: 0.67
+Nodes (0):
 
 ### Community 40 - "Community 40"
 
@@ -309,13 +309,13 @@ Nodes (0):
 
 ### Community 41 - "Community 41"
 
-Cohesion: 0.67
-Nodes (0):
+Cohesion: 1.0
+Nodes (1): Test and create procedural forest materials in Unreal Engine.
 
 ### Community 42 - "Community 42"
 
 Cohesion: 1.0
-Nodes (1): Test and create procedural forest materials in Unreal Engine.
+Nodes (0):
 
 ### Community 43 - "Community 43"
 
@@ -340,7 +340,7 @@ Nodes (0):
 ### Community 47 - "Community 47"
 
 Cohesion: 1.0
-Nodes (0):
+Nodes (1): Read-only dump of every distinct TF edge (tf and tf_static) in a rosbag2. Usage:
 
 ### Community 48 - "Community 48"
 
@@ -413,19 +413,21 @@ Cohesion: 1.0
 Nodes (0):
 
 ## Knowledge Gaps
-- **300 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+295 more)
+- **302 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+297 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 42`** (2 nodes): `test_mat.py`, `Test and create procedural forest materials in Unreal Engine.`
+- **Thin community `Community 41`** (2 nodes): `test_mat.py`, `Test and create procedural forest materials in Unreal Engine.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 43`** (2 nodes): `make_area_holdout_dataset.py`, `main()`
+- **Thin community `Community 42`** (2 nodes): `make_area_holdout_dataset.py`, `main()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 44`** (2 nodes): `main()`, `capture_recorder.py`
+- **Thin community `Community 43`** (2 nodes): `main()`, `capture_recorder.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 45`** (2 nodes): `main()`, `dedupe_imu.py`
+- **Thin community `Community 44`** (2 nodes): `main()`, `dedupe_imu.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 46`** (2 nodes): `main()`, `drive_coach.py`
+- **Thin community `Community 45`** (2 nodes): `main()`, `drive_coach.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 47`** (2 nodes): `main()`, `drone_follow.py`
+- **Thin community `Community 46`** (2 nodes): `main()`, `drone_follow.py`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 47`** (2 nodes): `Read-only dump of every distinct TF edge (tf and tf_static) in a rosbag2. Usage:`, `bag_tf_dump.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 48`** (2 nodes): `trace_ground_z()`, `create_player_start.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.

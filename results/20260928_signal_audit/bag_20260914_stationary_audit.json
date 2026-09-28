@@ -1,0 +1,254 @@
+clearpath_common
+clearpath_config
+clearpath_control
+clearpath_description
+clearpath_generator_common
+clearpath_generator_gz
+clearpath_gz
+clearpath_manipulators
+clearpath_manipulators_description
+clearpath_mecanum_drive_controller
+{
+ "types": {
+  "/j100_0751/sensors/lidar3d_0/scan": "sensor_msgs/msg/LaserScan",
+  "/j100_0751/platform/bms/state": "sensor_msgs/msg/BatteryState",
+  "/j100_0751/tf_static": "tf2_msgs/msg/TFMessage",
+  "/j100_0751/tf": "tf2_msgs/msg/TFMessage",
+  "/j100_0751/sensors/gps_0/fix": "sensor_msgs/msg/NavSatFix",
+  "/j100_0751/sensors/imu_0/data": "sensor_msgs/msg/Imu",
+  "/j100_0751/platform/odom": "nav_msgs/msg/Odometry"
+ },
+ "/j100_0751/sensors/lidar3d_0/scan": {
+  "n": 863,
+  "rate_header_hz": 9.915,
+  "header_dt_max_s": 0.1012,
+  "header_span_s": 86.941,
+  "unique_stamps": 863,
+  "rec_minus_header_s_median": -0.0016,
+  "rec_minus_header_s_min": -0.0079,
+  "rec_minus_header_s_max": -0.0002,
+  "frame_id": "lidar3d_0_laser",
+  "rate_record_hz": 9.925
+ },
+ "/j100_0751/platform/bms/state": {
+  "n": 87,
+  "rate_header_hz": 1.0,
+  "header_dt_max_s": 1.008,
+  "header_span_s": 85.997,
+  "unique_stamps": 87,
+  "rec_minus_header_s_median": -0.0061,
+  "rec_minus_header_s_min": -0.0077,
+  "rec_minus_header_s_max": -0.0048,
+  "frame_id": "base_link",
+  "rate_record_hz": 1.012
+ },
+ "/j100_0751/tf_static": {
+  "n": 1
+ },
+ "/j100_0751/tf": {
+  "n": 10154,
+  "rate_record_hz": 116.7
+ },
+ "/j100_0751/sensors/gps_0/fix": {
+  "n": 870,
+  "rate_header_hz": 10.0,
+  "header_dt_max_s": 0.101,
+  "header_span_s": 86.898,
+  "unique_stamps": 870,
+  "rec_minus_header_s_median": 0.0129,
+  "rec_minus_header_s_min": -0.0068,
+  "rec_minus_header_s_max": 0.0232,
+  "frame_id": "gps_0_link",
+  "rate_record_hz": 10.009
+ },
+ "/j100_0751/sensors/imu_0/data": {
+  "n": 4353,
+  "rate_header_hz": 50.0,
+  "header_dt_max_s": 0.021,
+  "header_span_s": 86.998,
+  "unique_stamps": 4353,
+  "rec_minus_header_s_median": 0.008,
+  "rec_minus_header_s_min": 0.0014,
+  "rec_minus_header_s_max": 0.0212,
+  "frame_id": "imu_0_link",
+  "rate_record_hz": 50.039
+ },
+ "/j100_0751/platform/odom": {
+  "n": 4352,
+  "rate_header_hz": 50.001,
+  "header_dt_max_s": 0.022,
+  "header_span_s": 87.019,
+  "unique_stamps": 4352,
+  "rec_minus_header_s_median": -0.0085,
+  "rec_minus_header_s_min": -0.0102,
+  "rec_minus_header_s_max": -0.0072,
+  "frame_id": "odom",
+  "rate_record_hz": 50.011
+ },
+ "imu_stats": {
+  "n": 4353,
+  "genuine_updates": 4353,
+  "accel_mean": [
+   -0.2867,
+   -0.2312,
+   9.6938
+  ],
+  "accel_std": [
+   0.04834,
+   0.02433,
+   0.02863
+  ],
+  "gyro_mean": [
+   0.00288,
+   -0.04081,
+   0.00225
+  ],
+  "gyro_std": [
+   0.000479,
+   0.001341,
+   0.000564
+  ],
+  "orientation_cov0": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "angvel_cov0": [
+   1.0966226622092962e-06,
+   0.0,
+   0.0,
+   0.0,
+   1.0966226622092962e-06,
+   0.0,
+   0.0,
+   0.0,
+   1.0966226622092962e-06
+  ],
+  "linacc_cov0": [
+   0.0015387263847514987,
+   0.0,
+   0.0,
+   0.0,
+   0.0015387263847514987,
+   0.0,
+   0.0,
+   0.0,
+   0.0015387263847514987
+  ],
+  "orientation_q0": [
+   0.016337575811677944,
+   -0.005846470286614136,
+   -0.5295743562487057,
+   -0.848086023706059
+  ]
+ },
+ "imu_accz_power_fraction_by_band_hz": {
+  "0-1": 0.0283,
+  "1-5": 0.0944,
+  "5-10": 0.4576,
+  "10-15": 0.2115,
+  "15-20": 0.1049,
+  "20-25": 0.1035
+ },
+ "/j100_0751/platform/bms/state_fields": {
+  "voltage": {
+   "first": 25.996078491210938,
+   "min": 25.970121383666992,
+   "max": 26.008586883544922
+  },
+  "temperature": {
+   "first": NaN,
+   "min": NaN,
+   "max": NaN
+  },
+  "current": {
+   "first": 1.8682142496109009,
+   "min": 1.839128017425537,
+   "max": 1.9229100942611694
+  },
+  "charge": {
+   "first": 7.611244201660156,
+   "min": 7.596284866333008,
+   "max": 7.6160454750061035
+  },
+  "capacity": {
+   "first": 12.800000190734863,
+   "min": 12.800000190734863,
+   "max": 12.800000190734863
+  },
+  "design_capacity": {
+   "first": 12.800000190734863,
+   "min": 12.800000190734863,
+   "max": 12.800000190734863
+  },
+  "percentage": {
+   "first": 0.5946284532546997,
+   "min": 0.5934597253799438,
+   "max": 0.5950035452842712
+  },
+  "power_supply_status": {
+   "first": 2,
+   "min": 2,
+   "max": 2
+  },
+  "power_supply_health": {
+   "first": 1,
+   "min": 1,
+   "max": 1
+  },
+  "power_supply_technology": {
+   "first": 2,
+   "min": 2,
+   "max": 2
+  },
+  "present": {
+   "first": true,
+   "min": true,
+   "max": true
+  }
+ },
+ "/j100_0751/platform/bms/state_all_fields": [
+  "header",
+  "voltage",
+  "temperature",
+  "current",
+  "charge",
+  "capacity",
+  "design_capacity",
+  "percentage",
+  "power_supply_status",
+  "power_supply_health",
+  "power_supply_technology",
+  "present",
+  "cell_voltage",
+  "cell_temperature",
+  "location",
+  "serial_number"
+ ],
+ "gps": {
+  "status_values": [
+   -1
+  ],
+  "service_values": [
+   1
+  ],
+  "cov_type": [
+   0
+  ],
+  "cov_diag_first": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "lat_std_m": NaN,
+  "lon_std_m": NaN,
+  "alt_std_m": NaN,
+  "nan_positions": 870
+ }
+}
