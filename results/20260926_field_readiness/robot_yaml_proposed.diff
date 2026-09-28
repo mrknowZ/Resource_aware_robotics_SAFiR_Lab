@@ -1,0 +1,35 @@
+--- results/20260926_field_readiness/robot.yaml.live_20260926	2026-09-26 12:33:55.117205533 -0400
++++ robot.yaml.proposed	2026-09-26 12:33:55.524212372 -0400
+@@ -60,8 +60,32 @@
+        imu1_relative: true
+        imu1_queue_size: 10
+        imu1_remove_gravitational_acceleration: true
++
++     # 2026-09-26: node is named imu_filter_madgwick; the generated imu_filter.yaml
++     # keys its params under imu_filter_node, so publish_tf=false never applied.
++     imu_filter_madgwick:
++       publish_tf: false
+ sensors:
+ 
++  # 2026-09-26: D435 is on USB 3 but was never configured. MEASURE xyz/rpy before use.
++  camera:
++    - model: intel_realsense
++      urdf_enabled: true
++      launch_enabled: true
++      parent: base_link
++      xyz: [0.0, 0.0, 0.0]
++      rpy: [0.0, 0.0, 0.0]
++      ros_parameters:
++        intel_realsense:
++          camera_name: camera_0
++          device_type: d435
++          serial_no: "0"
++          enable_color: true
++          rgb_camera.profile: 640,480,30
++          enable_depth: true
++          depth_module.profile: 640,480,30
++          pointcloud.enable: false
++
+   # Model VLP16
+   lidar3d:
+     - model: velodyne_lidar

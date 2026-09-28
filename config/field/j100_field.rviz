@@ -1,0 +1,76 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 40
+      Reference Frame: odom
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /j100_0751/robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+    - Class: rviz_default_plugins/PointCloud2
+      Name: VLP16
+      Enabled: true
+      Topic:
+        Value: /j100_0751/sensors/lidar3d_0/points
+        Reliability Policy: Best Effort
+      Size (m): 0.03
+      Style: Points
+      Color Transformer: AxisColor
+      Axis: Z
+      Decay Time: 0
+    - Class: rviz_default_plugins/Odometry
+      Name: Odom filtered
+      Enabled: true
+      Topic:
+        Value: /j100_0751/platform/odom/filtered
+        Reliability Policy: Best Effort
+      Keep: 400
+      Shape:
+        Value: Arrow
+        Shaft Length: 0.3
+        Head Length: 0.1
+      Covariance:
+        Value: false
+    - Class: rviz_default_plugins/Image
+      Name: D435 color
+      Enabled: true
+      Topic:
+        Value: /j100_0751/sensors/camera_0/color/image_raw
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: D435 depth
+      Enabled: true
+      Topic:
+        Value: /j100_0751/sensors/camera_0/depth/image_rect_raw
+        Reliability Policy: Best Effort
+      Normalize Range: true
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 25
+      Focal Point: {X: 10, Y: 0, Z: 0}
+      Pitch: 0.9
+      Yaw: 3.4
+      Target Frame: base_link
+Window Geometry:
+  Width: 1600
+  Height: 950

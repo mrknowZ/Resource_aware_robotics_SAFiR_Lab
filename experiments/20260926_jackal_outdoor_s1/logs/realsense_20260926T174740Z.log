@@ -1,0 +1,118 @@
+[INFO] [launch]: All log files can be found below /home/administrator/.ros/log/2026-09-26-17-47-40-770904-cpr-j100-0751-21259
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [21262]
+[realsense2_camera_node-1] [0m[INFO] [1790444861.137872195] [j100_0751.sensors.camera_0]: RealSense ROS v4.58.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.138121972] [j100_0751.sensors.camera_0]: Built with LibRealSense v2.58.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.138211126] [j100_0751.sensors.camera_0]: Running with LibRealSense v2.58.2[0m
+[realsense2_camera_node-1]  26/09 17:47:41,142 WARNING [140028869072448] (context.cpp:41) No valid configuration file found at : /home/administrator/.realsense-config.json loading defaults
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274571920] [j100_0751.sensors.camera_0]: Device with serial number 138422074035 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274714421] [j100_0751.sensors.camera_0]: Device with physical ID /sys/devices/pci0000:00/0000:00:14.0/usb2/2-4/2-4:1.0/video4linux/video0 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274760454] [j100_0751.sensors.camera_0]: Device with name Intel RealSense D435 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.275585162] [j100_0751.sensors.camera_0]: Device with port number 2-4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.275651917] [j100_0751.sensors.camera_0]: Device USB type: 3.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.276394309] [j100_0751.sensors.camera_0]: getParameters...[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280357211] [j100_0751.sensors.camera_0]: JSON file is not provided[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280435558] [j100_0751.sensors.camera_0]: Device Name: Intel RealSense D435[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280474485] [j100_0751.sensors.camera_0]: Device Serial No: 138422074035[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280505945] [j100_0751.sensors.camera_0]: Device physical port: /sys/devices/pci0000:00/0000:00:14.0/usb2/2-4/2-4:1.0/video4linux/video0[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280541656] [j100_0751.sensors.camera_0]: Device FW version: 5.13.0.55[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280574307] [j100_0751.sensors.camera_0]: Device Product ID: 0x0B07[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280617501] [j100_0751.sensors.camera_0]: Sync Mode: Off[0m
+[realsense2_camera_node-1] [33m[WARN] [1790444861.384951656] [j100_0751.sensors.camera_0]: re-enable the stream for the change to take effect.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.386531955] [j100_0751.sensors.camera_0]: Set ROS param depth_module.infra_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [33m[WARN] [1790444861.399178704] [j100_0751.sensors.camera_0]: re-enable the stream for the change to take effect.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.407615478] [j100_0751.sensors.camera_0]: Stopping Sensor: Depth Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.407801020] [j100_0751.sensors.camera_0]: Stopping Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.492437104] [FFMPEGPublisher]: using libav encoder: libx264[0m
+[realsense2_camera_node-1] [33m[WARN] [1790444861.492798440] [j100_0751.sensors.camera_0]: gop_size not set, defaulting to 10. This may severely affect lag and performance![0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.507173218] [j100_0751.sensors.camera_0]: Starting Sensor: Depth Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.508445017] [j100_0751.sensors.camera_0]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 480, FPS: 30[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.509949065] [FFMPEGPublisher]: using libav encoder: libx264[0m
+[realsense2_camera_node-1] [33m[WARN] [1790444861.510270654] [j100_0751.sensors.camera_0]: gop_size not set, defaulting to 10. This may severely affect lag and performance![0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.540599358] [j100_0751.sensors.camera_0]: Starting Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.543634387] [j100_0751.sensors.camera_0]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.574367539] [j100_0751.sensors.camera_0]: RealSense Node Is Up![0m
+[realsense2_camera_node-1] [33m[WARN] [1790447860.103590897] [j100_0751.sensors.camera_0]: XXX Hardware Notification:REC error,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447860.103925815] [j100_0751.sensors.camera_0]: Hardware Notification:REC error,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447861.101932561] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447861.102178250] [j100_0751.sensors.camera_0]: Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447863.102173396] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447863.102926114] [j100_0751.sensors.camera_0]: Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1]  26/09 18:37:44,750 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447864.750422038] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447865.102474540] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1] [33m[WARN] [1790447865.102636473] [j100_0751.sensors.camera_0]: Hardware Notification:Depth stream start failure,1.79045e+12,Error,Hardware Error[0m
+[realsense2_camera_node-1]  26/09 18:37:49,753 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447869.753610535] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:37:54,757 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447874.757468122] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:37:59,761 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447879.761625588] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:04,765 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447884.765510784] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:09,769 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447889.769465664] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:14,773 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447894.773612368] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:19,777 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447899.777715714] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:24,781 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447904.781689556] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:29,785 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447909.785647110] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:34,789 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447914.789762685] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:39,793 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447919.793687313] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:44,798 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447924.798505894] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:49,801 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447929.801695844] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:54,805 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447934.805714949] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:38:59,809 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447939.809722038] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:04,814 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447944.814596917] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:09,817 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447949.817648882] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:14,821 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447954.821724206] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:19,825 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447959.825753007] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:24,829 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447964.830068243] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:29,833 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447969.833547030] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:34,837 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447974.837698330] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:39,841 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447979.841571659] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:44,846 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447984.846178806] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:49,849 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447989.849701513] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:54,853 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447994.853633394] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:39:59,857 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790447999.858076288] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:04,861 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448004.861632284] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:09,865 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448009.865691129] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:14,870 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448014.870515244] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:19,873 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448019.873660183] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:24,877 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448024.877727062] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:29,881 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448029.881693352] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:34,886 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448034.886217474] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:39,889 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448039.889661961] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m
+[realsense2_camera_node-1]  26/09 18:40:44,893 WARNING [140028445812288] (backend-v4l2.cpp:2044) Frames didn't arrived within 5 seconds
+[realsense2_camera_node-1] [33m[WARN] [1790448044.893637313] [j100_0751.sensors.camera_0]: XXX Hardware Notification:Frames didn't arrived within 5 seconds,1.79045e+12,Warn,Frames Timeout[0m

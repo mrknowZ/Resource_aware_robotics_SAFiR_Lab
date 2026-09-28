@@ -1,0 +1,91 @@
+[INFO] [1790445142.682623678] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1790445142.690183878] [rosbag2_recorder]: Listening for topics...
+[INFO] [1790445142.692002549] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[INFO] [1790445142.693027841] [rosbag2_recorder]: Subscribed to topic '/events/write_split'
+[INFO] [1790445142.693120166] [rosbag2_recorder]: Recording...
+[INFO] [1790445142.699928513] [rosbag2_recorder]: Event publisher thread: Starting
+[WARN] [1790445142.803855475] [ROSBAG2_TRANSPORT]: Hidden topics are not recorded. Enable them with --include-hidden-topics
+[INFO] [1790445142.807506755] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/extrinsics/depth_to_color'
+[INFO] [1790445142.810772280] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/depth/camera_info'
+[INFO] [1790445142.812289083] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/lidar3d_0/scan'
+[INFO] [1790445142.813386346] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/color/camera_info'
+[INFO] [1790445142.815182590] [rosbag2_recorder]: Subscribed to topic '/j100_0751/joy_teleop/cmd_vel'
+[INFO] [1790445142.816356611] [rosbag2_recorder]: Subscribed to topic '/j100_0751/robot_description'
+[INFO] [1790445142.818082149] [rosbag2_recorder]: Subscribed to topic '/j100_0751/diagnostics_toplevel_state'
+[INFO] [1790445142.820411427] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/gps_0/nmea_sentence'
+[INFO] [1790445142.821485664] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/wifi_connected'
+[WARN] [1790445142.822859514] [ROSBAG2_TRANSPORT]: Some, but not all, publishers on topic "/j100_0751/tf" are offering RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL. Falling back to RMW_QOS_POLICY_DURABILITY_VOLATILE as it will connect to all publishers. Previously-published latched messages will not be retrieved.
+[INFO] [1790445142.824040640] [rosbag2_recorder]: Subscribed to topic '/j100_0751/tf'
+[INFO] [1790445142.826448487] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/odom'
+[INFO] [1790445142.827669352] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/motors/feedback'
+[INFO] [1790445142.828547169] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/mcu/status/stop'
+[INFO] [1790445142.829519303] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/mcu/status/power'
+[INFO] [1790445142.832007048] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform_velocity_controller/transition_event'
+[INFO] [1790445142.834053219] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/dynamic_joint_states'
+[INFO] [1790445142.834839841] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/emergency_stop'
+[INFO] [1790445142.836036731] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/joint_states'
+[INFO] [1790445142.837733264] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/lidar3d_0/velodyne_packets'
+[INFO] [1790445142.838776289] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/gps_0/heading'
+[INFO] [1790445142.839788802] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/gps_0/time_reference'
+[INFO] [1790445142.840895869] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/depth/metadata'
+[INFO] [1790445142.841917528] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/imu_0/magnetic_field'
+[INFO] [1790445142.843362969] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/wifi_status'
+[INFO] [1790445142.844633860] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/gps_0/fix'
+[INFO] [1790445142.845769272] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/mcu/status'
+[INFO] [1790445142.846915700] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/imu_0/data_raw'
+[INFO] [1790445142.847936288] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/gps_0/vel'
+[INFO] [1790445142.851890016] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[INFO] [1790445142.852786179] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/cmd_vel_unstamped'
+[INFO] [1790445142.853759196] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/motors/cmd_drive'
+[INFO] [1790445142.854515552] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1790445142.855245507] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/color/metadata'
+[INFO] [1790445142.856321202] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/depth/image_rect_raw'
+[INFO] [1790445142.857037693] [rosbag2_recorder]: Subscribed to topic '/j100_0751/twist_marker_server/cmd_vel'
+[INFO] [1790445142.857869324] [rosbag2_recorder]: Subscribed to topic '/j100_0751/joint_state_broadcaster/transition_event'
+[INFO] [1790445142.858816877] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/camera_0/color/image_raw'
+[INFO] [1790445142.860548233] [rosbag2_recorder]: Subscribed to topic '/j100_0751/diagnostics'
+[INFO] [1790445142.861306451] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/imu_0/data'
+[INFO] [1790445142.862680807] [rosbag2_recorder]: Subscribed to topic '/j100_0751/joy_teleop/joy'
+[INFO] [1790445142.866870619] [rosbag2_recorder]: Subscribed to topic '/j100_0751/twist_marker_server/update'
+[INFO] [1790445142.867833222] [rosbag2_recorder]: Subscribed to topic '/j100_0751/tf_static'
+[INFO] [1790445142.868687691] [rosbag2_recorder]: Subscribed to topic '/j100_0751/diagnostics_agg'
+[INFO] [1790445142.870117857] [rosbag2_recorder]: Subscribed to topic '/j100_0751/sensors/lidar3d_0/points'
+[INFO] [1790445142.871108354] [rosbag2_recorder]: Subscribed to topic '/diagnostics'
+[INFO] [1790445143.747379899] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/odom/filtered'
+[INFO] [1790445143.749236782] [rosbag2_recorder]: Subscribed to topic '/j100_0751/platform/bms/state'
+[INFO] [1790445218.076881195] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445292.559831442] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445367.041255036] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445441.534329913] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445516.003434608] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445590.489175475] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445664.980811783] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445739.493844887] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445813.983271072] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445888.497604245] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790445962.972450555] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446037.460673748] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446111.938373176] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446186.421339956] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446260.901417672] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446335.382774768] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446409.829359225] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446484.313772841] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446558.771286305] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446633.251111783] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446707.739815665] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446782.239626608] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446856.729842107] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790446931.418988532] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447005.921891697] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447080.403621960] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447154.880349012] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447229.361161284] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447303.874490597] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447378.411344192] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447452.935534076] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447527.460855265] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447601.973011200] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447676.497379808] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447751.008944459] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1790447825.522697610] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
