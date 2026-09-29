@@ -337,6 +337,9 @@ def step_labels(args, dataset_dir, results_dir, log_md):
 
 
 def step_oracle(args, dataset_dir, results_dir, log_md):
+    if args.metric != 'Mz':   # surface_labels.json stores Mz only; an Mz oracle beside Momega models would mislead
+        sys.exit(f'the oracle step supports --metric Mz only (got {args.metric}); for other labels run '
+                 f'scripts/pc_eval_report.py --metric {args.metric} on the finished evaluation')
     labels_path = dataset_dir / 'surface_labels.json'
     if not labels_path.exists():
         sys.exit(f'the oracle step requires {labels_path} (run the labels step first)')

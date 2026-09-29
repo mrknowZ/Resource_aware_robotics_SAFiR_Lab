@@ -1,6 +1,6 @@
 # [StopPhaseHarness & command_evidence()] Cluster
 
-> 47 nodes · cohesion 0.09
+> 46 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_downstream_preterminal_zero_is_not_accepted()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L361) (2 connections)
 - [test_downstream_zero_deadline_boundary()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L380) (2 connections)
 - [test_late_upstream_zero_does_not_erase_quiescence_snapshot()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L412) (2 connections)
-- *... and 22 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Class Diagram
 
@@ -57,8 +57,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 167 (82%)
-- INFERRED: 37 (18%)
+- EXTRACTED: 166 (82%)
+- INFERRED: 36 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

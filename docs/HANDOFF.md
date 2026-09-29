@@ -1,4 +1,4 @@
-# Handoff — 2026-09-28 (evening)
+# Handoff — 2026-09-29 (early morning UTC)
 
 Current state for the next session. **Overwrite this file at the end of every session, don't append** (rule in
 `AGENTS.md`); git keeps the history, and older dated handoffs are in `docs/handoffs/`.
@@ -17,6 +17,14 @@ Current state for the next session. **Overwrite this file at the end of every se
     desktop, because `gh` is not installed and git uses SSH only.
 - The audit's addendum (`docs/SIGNAL_AUDIT_2026-09-28.md`) replaces its "no GNSS fix / no camera / no point cloud"
   items: all three were VERIFIED outdoors.
+- **Mω (angular velocity) evaluated for the first time (simulation, rock track).** Same protocol as Mz. RMSE −
+  constant, within track: ResNet18 −0.057, DINOv2 −0.062, DINOv3 −0.054 rad/s (constant 0.1007). Held-out track:
+  −0.034 / −0.036 / −0.037 (constant 0.1085). Colour-only and position-only fail on the held-out track, and no
+  backbone ranking holds. Mω and Mz have rank correlation 0.94 here, so this is not independent evidence. Evidence:
+  `results/20260928_momega_eval/RESULTS.md`.
+- **Presentation:** `docs/presentations/2026-09-29_terrain_awareness_progress.pptx`, 25 slides in the SAFiR template
+  style. It passes the file validator and every slide was checked visually. Not in git (9.9 MB). The generator
+  script and assets are in the session scratchpad only.
 
 ## Changed (commits)
 - b603b11: signal audit. 4613951: handoff rule and this page. e27da13: merge of `field/outdoor-s1-20260926` (outdoor
@@ -25,8 +33,8 @@ Current state for the next session. **Overwrite this file at the end of every se
 
 ## Running or left open
 - Nothing is running (no simulator, no scheduled jobs). Nothing has been pushed since b603b11.
-- The presentation text is drafted in the conversation and not yet approved. Still open: format (pptx or HTML), what
-  slide 9 should answer, and images.
+- The presentation still needs the presenter's name on the title slide. `results/20260928_outdoor_s1_overview/` (two
+  small figures) is uncommitted until the user decides.
 
 ## Open blockers
 1. **No drone video and one surface only** (asphalt). Surface separation and every image step (registration, patches,

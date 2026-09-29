@@ -43,3 +43,16 @@
 - **Symptom:** `IndexError` in `np.percentile` when bootstrapping `scripts/split_cv.py` output with one fold (transfer test); `pc_eval_report.py` then failed on `NaN` in JSON.
 - **Cause:** with one fold the constant predictor is a single value, so its Spearman ρ is NaN in every resample; `ci()` got an empty array. Within-surface ρ of the oracle is NaN for the same reason.
 - **Fix:** `ci()` returns `[nan, nan]` for an empty array; `pc_eval_report.py` writes NaN as `null`. Note: the BOOTSTRAP.md footnote "constant ρ nonzero by construction under leave-one-run-out" does not apply to single-fold splits (the constant has no ρ there).
+
+### Oracle and report were hard-wired to Mz; Mω evaluation needs `--metric` everywhere (2026-09-29)
+- **What happened:** preparing the first Mω (angular-velocity) evaluation, the surface-type oracle in
+  `scripts/positive_control_pipeline.py` and the oracle/position baselines in `scripts/pc_eval_report.py` read `Mz`
+  by name, while `loro_cv.py`, `split_cv.py`, `colour_ridge_baseline.py` and the pipeline's model step already
+  accepted `--metric Momega`.
+- **Why:** `surface_labels.json` stores only `Mz`; the report script took labels from `s['Mz']`.
+- **How found:** reading the code before running Mω. The report's target check (`target mismatch`) would have stopped
+  it, but the pipeline's oracle step would have silently produced an Mz oracle beside Mω models.
+- **Fix:** `pc_eval_report.py --metric {Mz,Momega}` (oracle, position and tables use that label); the pipeline's oracle
+  step now refuses any metric other than Mz (test `test_oracle_step_refuses_non_mz_metric`). For Mω, run
+  `loro_cv.py`/`split_cv.py --metric Momega`, then `bootstrap_eval.py`, then `pc_eval_report.py --metric Momega`.
+- **Evidence:** `results/20260928_momega_eval/`.

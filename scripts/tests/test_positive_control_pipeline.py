@@ -17,6 +17,7 @@ from scripts.positive_control_pipeline import (
     point_in_polygon,
     point_segment_distance,
     polygon_boundary_distance,
+    step_oracle,
     summarize_by_surface,
 )
 
@@ -180,3 +181,11 @@ def test_ci95_empty_and_normal():
     assert all(math.isnan(v) for v in ci95([]))
     lo, hi = ci95(list(range(100)))
     assert lo < hi
+
+
+def test_oracle_step_refuses_non_mz_metric(tmp_path):
+    """surface_labels.json holds Mz only, so an oracle for a Momega run would compare
+    Momega models against an Mz oracle; the step must stop instead (added 2026-09-29)."""
+    from types import SimpleNamespace
+    with pytest.raises(SystemExit, match='Mz only'):
+        step_oracle(SimpleNamespace(metric='Momega', force=False), tmp_path, tmp_path, tmp_path / 'log.md')

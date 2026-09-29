@@ -109,13 +109,15 @@ def main():
     ap.add_argument('--max-frame-err-m', type=float, default=1.0)
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--position-radius-m', type=float, default=1.0)
+    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega'],
+                    help='label the evaluation was trained on; oracle and position use the same label')
     a = ap.parse_args()
 
     ds_dir = ROOT / 'datasets' / a.dataset_name
     data = json.loads((ds_dir / 'dataset' / 'dataset.json').read_text())
     labels = json.loads((ds_dir / 'surface_labels.json').read_text())['labels']
     run_of = {s['patch_id']: s['run_id'] for s in data['samples']}
-    mz = {s['patch_id']: s['Mz'] for s in data['samples']}
+    mz = {s['patch_id']: s[a.metric] for s in data['samples']}   # the evaluated label (Mz by default)
     rows = be.collect(a.eval_dir, run_of)
     for pid, r in rows.items():
         if abs(r['target'] - mz[pid]) > 1e-6:
@@ -140,7 +142,7 @@ def main():
                                      f'!= training-run mean ({const}); folds disagree')
     allrows = list(rows.values())
     models = [m for m in MODEL_ORDER if all(m in r for r in allrows)]
-    rep = {'eval_dir': str(a.eval_dir), 'dataset': a.dataset_name, 'n': len(allrows),
+    rep = {'eval_dir': str(a.eval_dir), 'dataset': a.dataset_name, 'metric': a.metric, 'n': len(allrows),
            'models': models, 'n_boot': a.n_boot, 'position_radius_m': a.position_radius_m}
     rep['overall'] = boot_diff(allrows, models, a.n_boot)
     img = [m for m in ('resnet18', 'dinov2', 'dinov3') if m in models]
@@ -198,7 +200,7 @@ def main():
     (a.eval_dir / 'report.json').write_text(json.dumps(nan_to_none(rep), indent=2, allow_nan=False))
     L = [f'# Report: {a.eval_dir.name} ({len(allrows)} samples, dataset {a.dataset_name})', '',
          f'Cluster bootstrap by run, {a.n_boot} resamples; model predictions averaged over seeds; oracle = '
-         'training-run mean Mz of the sample\'s surface; position = training mean Mz within '
+         f'training-run mean {a.metric} of the sample\'s surface; position = training mean {a.metric} within '
          f'{a.position_radius_m} m northing (no image, no surface label).', '',
          '| Model | RMSE | RMSE − const [95% CI] | MAE − const [95% CI] |', '|---|---|---|---|']
     o = rep['overall']
@@ -217,7 +219,7 @@ def main():
         L.append(f"| {f['fold']} | {f['n']} | " + ' | '.join(
             f"{f[m]['spearman']:+.2f} ({f[m]['rmse']:.3f})" for m in models) + f" | {f['constant_rmse']:.3f} |")
     L += ['', '## Per surface: RMSE − constant [95% CI]; mean prediction vs mean target; within-surface ρ', '',
-          '| surface | n | mean Mz | ' + ' | '.join(models) + ' |', '|---|---|---|' + '---|' * len(models)]
+          f'| surface | n | mean {a.metric} | ' + ' | '.join(models) + ' |', '|---|---|---|' + '---|' * len(models)]
     for surf, res in rep['per_surface'].items():
         L.append(f"| {surf} | {res['constant']['n']} | {res['constant']['mean_target']:.3f} | " + ' | '.join(
             f"{res[m]['d_rmse']:+.3f} [{res[m]['d_rmse_ci'][0]:+.3f}, {res[m]['d_rmse_ci'][1]:+.3f}]; "
