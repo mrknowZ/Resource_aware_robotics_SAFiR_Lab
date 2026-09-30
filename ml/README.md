@@ -28,6 +28,7 @@ root** as `python -m ml.<package>.<module>`.
 | [`traversability/`](traversability/README.md) | ResNet18 regressor and the constant baseline; `train` / `evaluate` CLI | current | P (2026-09-24 runs) or T | 3 pass ([tests/](traversability/tests/README.md)) |
 | [`dinov2/`](dinov2/README.md) | Frozen DINOv2 ViT-S/14 from a local hub clone and a hash-pinned checkpoint, plus an MLP head | current | P (2026-09-24 runs) or T | 10 pass ([tests/](dinov2/tests/README.md)) |
 | [`dinov3/`](dinov3/README.md) | Frozen DINOv3 ViT-S/16 through Hugging Face `transformers`, plus an MLP head | current | **P or T only** (`transformers`); P for the 2026-09-24 runs | 8 pass ([tests/](dinov3/tests/README.md)) |
+| [`costmap/`](costmap/README.md) | Cost maps from overlapping patch predictions (paper's per-pixel averaging) and an 8-connected Dijkstra planner; frame↔world homography for nadir frames | current (2026-09-30) | any (numpy) | 9 pass (`test_costmap.py`, in the package folder) |
 | `requirements-terrain.txt` | Pinned versions from 2026-09-14 | **stale** (A14): lacks `transformers`; the venv has Pillow 12.3, not 9.0.1 | — | — |
 
 Interpreter codes: **S** = `/usr/bin/python3`, **T** = `.venv-terrain/bin/python`, **P** = the terminal's

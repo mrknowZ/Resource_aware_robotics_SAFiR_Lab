@@ -58,3 +58,13 @@
 - **Cause:** `derive_imu_from_updates` (`scripts/import_scripted_capture.py`) never interpolates across a gap in genuine IMU updates > 50 ms; this run has exactly one such gap (56 ms at t ≈ 16.9 s, a simulator frame hitch). The preflight then measures jitter over the WHOLE resampled series (max |dt/median − 1| = 4.87) and blocks the whole run, although only windows spanning the gap are affected. No seed-0 run had a gap > 38 ms.
 - **How found:** preflight log → recomputed genuine-update intervals from the raw `Husky1/imu.txt`.
 - **Fix:** none applied (the rule is the same for every run; the run is excluded and reported). If more runs are lost this way, make the preflight per-segment (reject only windows that span a gap) rather than raising the 50 ms limit.
+
+### The held-out track's `_E11` survey frames are duplicates of the `_E8` frames (2026-09-30)
+- **What happened:** building the first cost map, the 9 held-out frames `heldout_N{19,29,39}_E{5,8,11}_20m` looked like a
+  3 × 3 grid, but the `_E11` frames' drone position (`drone_husky_frame_ned`, E ≈ 8.35) equals the `_E8` frames'. There
+  are only 6 distinct views; the train track has the same problem (`frames/_excluded_drone_did_not_move/`).
+- **Why:** the drone did not move east for the E11 shots (same cause as on the train track); the file name records the
+  requested position, not the achieved one.
+- **How found:** printing every frame's metadata before cutting patches.
+- **Fix:** use only `_E5` and `_E8` frames; always place frames by their metadata, never by the file name.
+- **Evidence:** `results/20260926_test_track_heldout/frames/*.json`; `results/20260930_costmap_heldout/RESULTS.md`.
