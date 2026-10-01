@@ -23,14 +23,14 @@ sequenceDiagram
     participant P14 as export_evaluation_artifacts()
     participant P15 as .sample()
     participant P16 as ._poll_entry()
-    participant P17 as .run()
-    participant P18 as main()
-    participant P19 as stage()
-    participant P20 as main()
-    participant P21 as .connect()
-    participant P22 as inspect_bag()
-    participant P23 as load_nadir_camera_intrinsics()
-    participant P24 as main()
+    participant P17 as main()
+    participant P18 as .run()
+    participant P19 as main()
+    participant P20 as stage()
+    participant P21 as main()
+    participant P22 as .connect()
+    participant P23 as inspect_bag()
+    participant P24 as load_nadir_camera_intrinsics()
     participant P25 as main()
     participant P26 as main()
     participant P27 as main()
@@ -49,120 +49,121 @@ sequenceDiagram
     participant P40 as collect_report()
     participant P41 as analyze()
     participant P42 as write_report()
-    participant P43 as analyse()
-    participant P44 as main()
+    participant P43 as main()
+    participant P44 as analyse()
     participant P45 as main()
-    participant P46 as load_frames()
-    participant P47 as main()
-    participant P48 as test_export_evaluation_artifacts_generates_all_files()
-    participant P49 as build_backbone_metadata()
-    participant P50 as path_label_fractions()
-    participant P51 as ._consume_response()
-    participant P52 as finish()
-    participant P53 as md_cell()
-    participant P54 as first_git_date()
-    participant P55 as source_hashes()
-    participant P56 as main()
+    participant P46 as main()
+    participant P47 as load_frames()
+    participant P48 as main()
+    participant P49 as test_export_evaluation_artifacts_generates_all_files()
+    participant P50 as build_backbone_metadata()
+    participant P51 as path_label_fractions()
+    participant P52 as ._consume_response()
+    participant P53 as finish()
+    participant P54 as md_cell()
+    participant P55 as first_git_date()
+    participant P56 as source_hashes()
     participant P57 as main()
-    participant P58 as .lidar_ground_estimate()
-    participant P59 as check_run()
-    participant P60 as step_models()
-    participant P61 as test_argv_preserves_spaces_without_shell_eval()
-    participant P62 as test_blocked_preflight_cannot_start_recorder()
-    participant P63 as test_scripted_import_does_not_certify_unknown_clock()
-    participant P64 as test_e2e_cli_live_evaluation_execution()
-    participant P65 as test_e2e_cli_zero_variance_rejected()
-    participant P66 as .test_zero_variance_input_exit_code_2()
-    participant P67 as .test_non_finite_input_exit_code_1()
-    participant P68 as .test_start_inside_obstacle_exit_code_3()
-    participant P69 as .test_unreachable_goal_exit_code_3()
-    participant P70 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P71 as test_visualize_invalid_costmap_raises()
-    participant P72 as build_front_images()
-    participant P73 as finish()
-    participant P74 as main()
+    participant P58 as main()
+    participant P59 as .lidar_ground_estimate()
+    participant P60 as check_run()
+    participant P61 as step_models()
+    participant P62 as test_argv_preserves_spaces_without_shell_eval()
+    participant P63 as test_blocked_preflight_cannot_start_recorder()
+    participant P64 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P65 as test_e2e_cli_live_evaluation_execution()
+    participant P66 as test_e2e_cli_zero_variance_rejected()
+    participant P67 as .test_zero_variance_input_exit_code_2()
+    participant P68 as .test_non_finite_input_exit_code_1()
+    participant P69 as .test_start_inside_obstacle_exit_code_3()
+    participant P70 as .test_unreachable_goal_exit_code_3()
+    participant P71 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P72 as test_visualize_invalid_costmap_raises()
+    participant P73 as build_front_images()
+    participant P74 as finish()
     participant P75 as main()
     participant P76 as main()
     participant P77 as main()
     participant P78 as main()
-    participant P79 as crash_report()
-    participant P80 as main()
-    participant P81 as state_worker()
-    participant P82 as .do_GET()
-    participant P83 as main()
+    participant P79 as main()
+    participant P80 as crash_report()
+    participant P81 as main()
+    participant P82 as state_worker()
+    participant P83 as .do_GET()
     participant P84 as main()
     participant P85 as main()
     participant P86 as main()
-    participant P87 as git_commit()
-    participant P88 as step_dataset()
-    participant P89 as recorder_command()
-    participant P90 as source_provenance()
-    participant P91 as test_e2e_cli_quarantine_path_rejected()
-    participant P92 as test_visualize_start_equals_goal()
-    participant P93 as test_load_dino_costmap_from_live_tokens()
-    participant P94 as test_load_dino_costmap_from_directory()
-    participant P95 as test_load_dino_costmap_with_fixture_weights()
-    participant P96 as test_fixture_without_allow_fixture_rejected()
-    participant P97 as test_quarantine_data_strictly_rejected()
-    participant P98 as main()
-    participant P99 as run()
-    participant P100 as fmt_num()
-    participant P101 as session_gate_summary()
-    participant P102 as main()
+    participant P87 as main()
+    participant P88 as git_commit()
+    participant P89 as step_dataset()
+    participant P90 as recorder_command()
+    participant P91 as source_provenance()
+    participant P92 as test_e2e_cli_quarantine_path_rejected()
+    participant P93 as test_visualize_start_equals_goal()
+    participant P94 as test_load_dino_costmap_from_live_tokens()
+    participant P95 as test_load_dino_costmap_from_directory()
+    participant P96 as test_load_dino_costmap_with_fixture_weights()
+    participant P97 as test_fixture_without_allow_fixture_rejected()
+    participant P98 as test_quarantine_data_strictly_rejected()
+    participant P99 as main()
+    participant P100 as run()
+    participant P101 as fmt_num()
+    participant P102 as session_gate_summary()
     participant P103 as main()
     participant P104 as main()
     participant P105 as main()
-    participant P106 as get_pose_and_state()
-    participant P107 as main()
+    participant P106 as main()
+    participant P107 as get_pose_and_state()
     participant P108 as main()
-    participant P109 as .do_GET()
-    participant P110 as step_bootstrap()
-    participant P111 as test_recorder_gracefully_stops_only_its_child()
-    participant P112 as tick()
-    participant P113 as run_all_adversarial_tests()
-    participant P114 as main()
-    participant P115 as find_drone_image_dir()
-    participant P116 as .takeoff_callback()
-    participant P117 as generate_launch_description()
-    participant P118 as main()
-    participant P119 as .takeoff_cb()
-    participant P120 as .land_cb()
-    participant P121 as .land_callback()
-    participant P122 as .__init__()
-    participant P123 as ValueError
-    participant P124 as .update()
-    participant P125 as .test_non_square_token_counts_raise_runtime_error()
-    participant P126 as .test_fixture_without_allow_fixture_prohibited()
-    participant P127 as test_zero_variance_costmap_rejection()
-    participant P128 as test_invalid_shape_tokens_rejected()
-    participant P129 as test_nan_tokens_rejected()
-    participant P130 as _build_mlp_head()
-    participant P131 as .test_strictly_flat_arrays_rejected()
-    participant P132 as .test_std_below_min_acceptable_variance_rejected()
-    participant P133 as .test_std_exactly_at_threshold_rejected()
-    participant P134 as .test_single_pixel_perturbation_rejected()
-    participant P135 as .test_out_of_bounds_clipping_to_constant_rejected()
-    participant P136 as .test_valid_variance_accepted()
-    participant P137 as .test_unsupported_tensor_dimensions()
-    participant P138 as .test_nan_and_inf_detection()
-    participant P139 as .test_out_of_range_costs_clipping()
-    participant P140 as .test_quarantine_path_strictly_prohibited()
-    participant P141 as evaluate()
+    participant P109 as main()
+    participant P110 as .do_GET()
+    participant P111 as step_bootstrap()
+    participant P112 as test_recorder_gracefully_stops_only_its_child()
+    participant P113 as tick()
+    participant P114 as run_all_adversarial_tests()
+    participant P115 as main()
+    participant P116 as find_drone_image_dir()
+    participant P117 as .takeoff_callback()
+    participant P118 as generate_launch_description()
+    participant P119 as main()
+    participant P120 as .takeoff_cb()
+    participant P121 as .land_cb()
+    participant P122 as .land_callback()
+    participant P123 as .__init__()
+    participant P124 as ValueError
+    participant P125 as .update()
+    participant P126 as .test_non_square_token_counts_raise_runtime_error()
+    participant P127 as .test_fixture_without_allow_fixture_prohibited()
+    participant P128 as test_zero_variance_costmap_rejection()
+    participant P129 as test_invalid_shape_tokens_rejected()
+    participant P130 as test_nan_tokens_rejected()
+    participant P131 as _build_mlp_head()
+    participant P132 as .test_strictly_flat_arrays_rejected()
+    participant P133 as .test_std_below_min_acceptable_variance_rejected()
+    participant P134 as .test_std_exactly_at_threshold_rejected()
+    participant P135 as .test_single_pixel_perturbation_rejected()
+    participant P136 as .test_out_of_bounds_clipping_to_constant_rejected()
+    participant P137 as .test_valid_variance_accepted()
+    participant P138 as .test_unsupported_tensor_dimensions()
+    participant P139 as .test_nan_and_inf_detection()
+    participant P140 as .test_out_of_range_costs_clipping()
+    participant P141 as .test_quarantine_path_strictly_prohibited()
     participant P142 as evaluate()
-    participant P143 as main()
-    participant P144 as extract()
-    participant P145 as .test_artifact_export_with_varied_parameters()
-    participant P146 as read_csv()
-    participant P147 as model()
-    participant P148 as main()
-    participant P149 as .__init__()
-    participant P150 as main()
-    participant P151 as .test_existing_results_json_schema()
-    participant P152 as .__init__()
-    participant P153 as tick()
+    participant P143 as evaluate()
+    participant P144 as main()
+    participant P145 as extract()
+    participant P146 as .test_artifact_export_with_varied_parameters()
+    participant P147 as read_csv()
+    participant P148 as model()
+    participant P149 as main()
+    participant P150 as .__init__()
+    participant P151 as main()
+    participant P152 as .test_existing_results_json_schema()
+    participant P153 as .__init__()
     participant P154 as tick()
-    participant P155 as read_active_settings()
-    participant P156 as main()
+    participant P155 as tick()
+    participant P156 as read_active_settings()
+    participant P157 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -409,32 +410,32 @@ sequenceDiagram
     P121-->>- P2: return
     P2->>+ P122: calls
     P122-->>- P2: return
-    P1->>+ P123: calls
-    P123-->>- P1: return
+    P2->>+ P123: calls
+    P123-->>- P2: return
     P1->>+ P124: calls
     P124-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
-    P1->>+ P47: calls
-    P47-->>- P1: return
     P1->>+ P125: calls
     P125-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
+    P1->>+ P48: calls
+    P48-->>- P1: return
     P1->>+ P126: calls
     P126-->>- P1: return
-    P1->>+ P93: calls
-    P93-->>- P1: return
+    P1->>+ P127: calls
+    P127-->>- P1: return
     P1->>+ P94: calls
     P94-->>- P1: return
     P1->>+ P95: calls
     P95-->>- P1: return
-    P1->>+ P127: calls
-    P127-->>- P1: return
     P1->>+ P96: calls
     P96-->>- P1: return
-    P1->>+ P97: calls
-    P97-->>- P1: return
     P1->>+ P128: calls
     P128-->>- P1: return
+    P1->>+ P97: calls
+    P97-->>- P1: return
+    P1->>+ P98: calls
+    P98-->>- P1: return
     P1->>+ P129: calls
     P129-->>- P1: return
     P1->>+ P130: calls
@@ -459,42 +460,42 @@ sequenceDiagram
     P139-->>- P1: return
     P1->>+ P140: calls
     P140-->>- P1: return
+    P1->>+ P141: calls
+    P141-->>- P1: return
     P0->>+ P6: calls
     P6-->>- P0: return
     P0->>+ P9: calls
     P9-->>- P0: return
-    P0->>+ P141: calls
-    P141-->>- P0: return
-    P0->>+ P13: calls
-    P13-->>- P0: return
-    P0->>+ P18: calls
-    P18-->>- P0: return
     P0->>+ P142: calls
     P142-->>- P0: return
+    P0->>+ P13: calls
+    P13-->>- P0: return
+    P0->>+ P19: calls
+    P19-->>- P0: return
     P0->>+ P143: calls
     P143-->>- P0: return
-    P0->>+ P27: calls
-    P27-->>- P0: return
     P0->>+ P144: calls
     P144-->>- P0: return
+    P0->>+ P27: calls
+    P27-->>- P0: return
     P0->>+ P145: calls
     P145-->>- P0: return
     P0->>+ P146: calls
     P146-->>- P0: return
-    P0->>+ P48: calls
-    P48-->>- P0: return
     P0->>+ P147: calls
     P147-->>- P0: return
+    P0->>+ P49: calls
+    P49-->>- P0: return
     P0->>+ P148: calls
     P148-->>- P0: return
     P0->>+ P149: calls
     P149-->>- P0: return
-    P0->>+ P64: calls
-    P64-->>- P0: return
-    P0->>+ P75: calls
-    P75-->>- P0: return
     P0->>+ P150: calls
     P150-->>- P0: return
+    P0->>+ P65: calls
+    P65-->>- P0: return
+    P0->>+ P76: calls
+    P76-->>- P0: return
     P0->>+ P151: calls
     P151-->>- P0: return
     P0->>+ P152: calls
@@ -507,6 +508,8 @@ sequenceDiagram
     P155-->>- P0: return
     P0->>+ P156: calls
     P156-->>- P0: return
+    P0->>+ P157: calls
+    P157-->>- P0: return
 ```
 
 ## Connections by Relation

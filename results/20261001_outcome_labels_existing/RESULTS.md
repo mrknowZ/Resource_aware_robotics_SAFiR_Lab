@@ -98,6 +98,10 @@ risk and vibration are different outputs.
 - No energy, LiDAR clearance or discovered-area labels in these captures (not logged); **the real-energy check of Step 1
   is blocked** until the session-1 tables (private release `field-outdoor-s1-20260926`) are downloaded.
 - Speed-dip labels and the direction split were chosen after seeing the data (marked exploratory above).
+- **Added after Step 2 (same day):** on the HERCULES Husky an exact-zero throttle tick is a hard stop (0.08–0.22 m/s
+  within ≈ 0.1 s; `results/20261001_step2_brake_logging/`). The PI controller sends exactly 0 whenever its output
+  drops to 0 (for example after a bounce), so some speed dips here may be controller events rather than terrain.
+  Uphill, where the throttle stays high, this is less likely but cannot be excluded: these captures have no control log.
 
 ## Files
 `WORKLOG.md` (every step) · `RESULTS.md` · `run.sh` (reproduces everything) · `bev/` and `drive_test/`

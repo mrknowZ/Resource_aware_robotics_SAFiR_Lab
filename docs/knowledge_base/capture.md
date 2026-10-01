@@ -102,7 +102,7 @@
   plus a 2.5 m obstacle margin in planning. Use the same settings for every path in a comparison.
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` steps 15–16, `tune.log`.
 
-### Simulated drive overspeeds on smooth downhill ground: the speed controller never brakes (2026-10-01, open)
+### Simulated drive overspeeds on smooth downhill ground: the speed controller never brakes (2026-10-01, partly fixed)
 - **What happened:** in the 22 BEV drives, smooth-ground windows on northbound drives ran at 1.10–1.25× the 0.9 m/s
   reference, while gravel and rock on the same stretch, and smooth ground southbound, ran at 0.95–0.98×. Pooled, this
   looked like "rock is 15 % slower than smooth", a terrain effect it is not.
@@ -111,9 +111,12 @@
   low-resistance smooth ground gravity wins. Throttle is not logged, so the cause is inferred, not measured.
 - **How found:** per-surface speed outcomes (`scripts/trajectory_outcomes.py`) split by direction and by the preceding
   surface (`breakdown.py`), and the robot's signed pitch per strip.
-- **Fix (not yet applied):** plan Step 2 — let the controller brake when over speed, and log throttle, brake and the
-  reference per control step. Until then, do not read mean speed or time differences between surfaces from these
-  captures without splitting by direction. Vibration labels are unaffected except that northbound smooth samples were
-  driven faster.
+- **Measured in Step 2 (T1):** throttle 0.05 on the smooth downhill while the robot ran at 1.08 m/s (peak 1.30): the
+  diagnosis holds. A small positive throttle keeps the drive engaged; exact-zero ticks cause the hard dips.
+- **Partial fix:** `--brake-kp 4` (negative throttle; `drive_control.speed_command`) holds the mean speed (smooth 1.035×
+  instead of 1.224× the reference) but through jolts, because the HERCULES Husky has no gradual brake (`simulator.md`).
+  Default (`--brake-kp 0`) is unchanged. Until a real brake exists, split speed and time results by direction and flag
+  downhill windows. Vibration labels are unaffected except that northbound smooth samples were driven faster.
+- **Logging added:** `Husky1/control.txt` per control tick (reference, throttle, brake, steering, speed, collisions).
 - **Evidence:** `results/20261001_outcome_labels_existing/RESULTS.md` (diagnosis section), `BREAKDOWN.md`,
-  `by_direction.json`, `outcomes_summary.png` panels A–B.
+  `by_direction.json`, `outcomes_summary.png` panels A–B; `results/20261001_step2_brake_logging/RESULTS.md`.

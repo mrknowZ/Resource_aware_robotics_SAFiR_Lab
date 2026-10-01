@@ -1,0 +1,5 @@
+drive,capture,layout_seed,mode,path,v_ref,stuck,completed,n_windows,n_cruise,brake_kp,control_log,collisions_total,L_m,T_s,T_nominal_s,time_lost_s,cruise_time_lost_s,ratio_cruise_mean,ratio_min,tilt_max,xte_max,Mz_x_m
+s2_nobrake01,experiments/20261001_131838_s2_nobrake01_capture,0,autonomous_straight_no_lidar,,0.9,,True,13,10,0.0,True,0,31.234,34.142,34.704,-0.562,-1.079,1.0541,0.7733,12.812,1.128,17.537
+s2_brake02,experiments/20261001_132013_s2_brake02_capture,0,autonomous_straight_no_lidar,,0.9,,True,13,10,2.0,True,0,31.309,36.547,34.788,1.759,1.253,0.9605,0.8279,9.856,0.693,15.57
+s2_brake03,experiments/20261001_132440_s2_brake03_capture,0,autonomous_straight_no_lidar,,0.9,,True,13,10,4.0,True,0,31.106,35.154,34.562,0.591,0.034,0.9996,0.7541,7.691,0.183,18.348
+s2_brake04,experiments/20261001_132724_s2_brake04_capture,0,autonomous_straight_no_lidar,,0.9,,True,13,10,4.0,True,0,31.15,36.344,34.611,1.733,1.221,0.958,0.8017,8.482,0.562,15.812

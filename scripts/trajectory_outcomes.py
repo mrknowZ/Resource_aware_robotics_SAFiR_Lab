@@ -11,6 +11,8 @@ Step 1 of docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md. Each drive is cut in
   tilt       max |roll|, max |pitch| and their range (max - min), degrees, from the pose quaternions in the window
   tracking   mean and max distance from the reference: the planned lane line, or the waypoint polyline of a path drive
   surface    analyze_drive_test.region_of at the window's start, middle and end; 'boundary' when they differ
+  commands   throttle_mean, brake_mean and new collisions in the window, from Husky1/control.txt when the capture has
+             one (captures from 2026-10-01 Step 2 on); None otherwise
   phase      'start' (first window, from standstill), 'end' (last complete window, braking), 'cruise'; a stuck drive
              ends with a partial 'stall' window that runs to the last pose; a finished drive's remainder >= 0.5 m is 'tail'
 Per drive: driven length L, time T from motion start to the stop (to the last pose when stuck), nominal time
@@ -43,7 +45,9 @@ REPO = Path(__file__).resolve().parent.parent
 MOTION_M = 0.05     # track distance that counts as moving (a parked Husky jitters ~1e-6 m, steps < 1 mm are ignored)
 MIN_TAIL_M = 0.5    # a finished drive's remainder shorter than this is dropped
 SUMMARY_VARS = ["ratio", "dv", "v_min_1s", "v_sd_1s", "Mz", "Momega", "w_peak", "roll_range", "pitch_range",
-                "tilt_max", "xte_max"]
+                "tilt_max", "xte_max", "throttle_mean", "brake_mean"]
+CONTROL_COLS = ["t", "n", "e", "yaw_deg", "ref_n", "ref_e", "ref_yaw_deg", "v_ref", "speed", "throttle", "brake",
+                "steering", "rpm", "xte", "new_collision"]   # Husky1/control.txt (drive_straight_capture.py, 2026-10-01+)
 
 
 def crossing_times(t, s, marks):
@@ -186,6 +190,9 @@ def analyze_capture(cap, window_m):
     roll, pitch = roll_pitch_deg(pose[:, 4:8])
     xte = distance_to_polyline(pose[:, 1:3], ref_line)
     v1 = moving_speed(t, s)
+    ctl_file = cap / "Husky1/control.txt"
+    ctl = np.loadtxt(ctl_file, ndmin=2) if ctl_file.exists() else None
+    ci = {c: i for i, c in enumerate(CONTROL_COLS)}
     wins = windows_from_track(t, s, window_m, stuck)
     name = cap.name.split("_", 2)[2].removesuffix("_capture")
     rows = []
@@ -199,6 +206,7 @@ def analyze_capture(cap, window_m):
         wn = np.hypot(upd[ku, 4], upd[ku, 5])
         kp = (t >= w["t0"]) & (t <= w["t1"])
         r_w, p_w, x_w, v_w = roll[kp], pitch[kp], xte[kp], v1[kp]
+        c_w = ctl[(ctl[:, 0] >= w["t0"]) & (ctl[:, 0] <= w["t1"])] if ctl is not None else None
         rows.append({
             "drive": name, "layout_seed": route.get("layout_seed"), "mode": meta.get("drive_mode"),
             "path": path.get("path_name"), "k": k, "phase": w["phase"], "a_m": round(w["a"], 3), "b_m": round(w["b"], 3),
@@ -217,12 +225,17 @@ def analyze_capture(cap, window_m):
             "tilt_max": round(float(max(np.abs(r_w).max(), np.abs(p_w).max())), 3) if len(r_w) else None,
             "xte_mean": round(float(x_w.mean()), 3) if len(x_w) else None,
             "xte_max": round(float(x_w.max()), 3) if len(x_w) else None,
+            "throttle_mean": round(float(c_w[:, ci["throttle"]].mean()), 4) if c_w is not None and len(c_w) else None,
+            "brake_mean": round(float(c_w[:, ci["brake"]].mean()), 4) if c_w is not None and len(c_w) else None,
+            "collisions": int(c_w[:, ci["new_collision"]].sum()) if c_w is not None else None,
             "n_pose": int(kp.sum()), "note": st.get("note")})
     drive = {"drive": name, "capture": str(cap.relative_to(REPO)) if cap.is_relative_to(REPO) else str(cap),
              "layout_seed": route.get("layout_seed"), "mode": meta.get("drive_mode"), "path": path.get("path_name"),
              "v_ref": v_ref, "stuck": meta.get("stuck"),
              "completed": (not stuck) and bool(path.get("completed", True)),
-             "n_windows": len(rows), "n_cruise": sum(r["phase"] == "cruise" for r in rows)}
+             "n_windows": len(rows), "n_cruise": sum(r["phase"] == "cruise" for r in rows),
+             "brake_kp": meta.get("brake_kp", 0.0), "control_log": ctl is not None,
+             "collisions_total": int(ctl[:, ci["new_collision"]].sum()) if ctl is not None else None}
     drive.update({k: round(v, 3) for k, v in drive_summary(t, s, wins, v_ref, stuck).items()})
     cr = [r for r in rows if r["phase"] == "cruise"]
     drive.update({

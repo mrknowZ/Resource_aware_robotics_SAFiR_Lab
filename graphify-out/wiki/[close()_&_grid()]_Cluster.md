@@ -1,10 +1,10 @@
 # [close() & grid()] Cluster
 
-> 45 nodes · cohesion 0.09
+> 43 nodes · cohesion 0.09
 
 ## Key Concepts
 
-- [close()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L38) (22 connections)
+- [close()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L38) (23 connections)
 - [grid()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py#L6) (18 connections)
 - [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L179) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L58) (7 connections)
@@ -29,7 +29,7 @@
 - [fig_scatter()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L89) (4 connections)
 - [ground_depth()](file:///home/holetown/resource_aware_exploration/scripts/hold_until_cesium_ground.py#L41) (3 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/hold_until_cesium_ground.py#L53) (3 connections)
-- *... and 20 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (64%)
-- INFERRED: 74 (36%)
+- EXTRACTED: 126 (63%)
+- INFERRED: 75 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,7 +5,7 @@ Plan: `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md` (Step 1), decision D-01
 ## Step 1 — Inputs (fixed before computing)
 - **Primary set, 22 drives:** the BEV captures of 2026-10-01 (`experiments/20261001_*_bev_tt_run*` = 14 on the
   training layout, seed 0; `experiments/20261001_*_bev_tth_run*` = 8 on the held-out layout, seed 1). Straight lanes
-  N 13.5 → 44.5 (or back) at E 7–8 m, 0.9 m/s, PI throttle (kp 0.55, ki 0.3), all crossing the three 8 m strips
+  N 13.5 → 44.5 (or back) on lanes E 5–11 m (corrected 2026-10-01: first written as "E 7–8 m" from two runs only), 0.9 m/s, PI throttle (kp 0.55, ki 0.3), all crossing the three 8 m strips
   (smooth, fine_gravel, coarse_rock) with 2 m gaps. All 22 passed the capture gates
   (`results/20261001_bev_vs_drone/captures_summary.txt`).
 - **Drive-test set, 7 drives:** the final cost-map drive test of 2026-09-30 (`experiments/20260930_*_cmf_*`), layout

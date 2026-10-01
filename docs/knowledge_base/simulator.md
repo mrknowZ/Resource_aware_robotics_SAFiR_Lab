@@ -159,3 +159,33 @@
   **Fixed 2026-10-01 in `Rig.ensure_airborne`** (climb-first lift tried first): `rae drone up --agl 20` now lifts the
   landed drone (`results/20261001_bev_vs_drone/WORKLOG.md` step 2).
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 11.
+
+### The HERCULES Husky has no gradual brake; exact-zero throttle is a hard stop (2026-10-01)
+- **What happened:** adding a brake to the drive's speed controller (to stop the downhill overspeed) gave a dead stop
+  from 0.95 m/s after a brake command of 0.005 (T2), and a second version using negative throttle held only the mean
+  speed, through jolts (T3: 0.99 → 0.47 m/s once).
+- **Why:** `HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp` (`updateMovement`)
+  overwrites the API `brake` with 0 (line 36); brake input comes only from negative throttle (lines 54–59); a throttle
+  change to or from exactly 0 sets `move_completed_` / `move_started_`, and the latter forces throttle 0 and steering 0
+  for that tick (lines 61–66). Measured: each exact-zero throttle tick is followed by a 0.08–0.22 m/s drop within ≈ 0.1 s
+  (2–4 m/s²); during negative throttle the robot coasts (speed rises downhill); the switch back to positive drops it.
+- **How found:** the per-tick control log (`Husky1/control.txt`) of test drives T1–T3, then the plugin source.
+- **Consequences:** the drive's PI controller has always produced a hard dip whenever its output hit exactly 0 (Step 1
+  speed dips may include some). `--brake-kp` (negative-throttle mode, never exactly 0 otherwise) holds the mean speed
+  but not smoothly. A real fix needs the plugin to pass the API brake to Chaos and a rebuild (then repeat the UE 5.4
+  verification) — a user decision. The reported `rpm` is capped at 500 and does not follow the throttle.
+- **Evidence:** `results/20261001_step2_brake_logging/RESULTS.md`, `WORKLOG.md` step 3, `step2_summary.png`.
+
+### Husky LiDAR on RA01: what the API returns (2026-10-01)
+- 8192 slots per `getLidarData` response: ≈ 4400 real points, the rest exactly (0, 0, 0) — drop them (they read as an
+  obstacle at 0 m). `LidarData.pose` is all zeros; the points are in the sensor frame, which turns with the vehicle
+  (rotation test 47 % vs 26 % overlap), so place scans with the vehicle pose. Polling at 10 Hz yields ≈ 6 new scans/s.
+- The sensor was `Enabled` in every RA01 capture of 2026-09-30/10-01 (it runs every tick whether read or not) and never
+  crashed Unreal there; the 2026-09-22 segfault was in a foliage-dense forest scene.
+- **Logger:** `scripts/lidar_logger.py` (`drive_straight_capture.py --lidar-hz 10`). **Evidence:**
+  `results/20261001_step2_brake_logging/WORKLOG.md` step 4.
+
+### `rae sim start` on RA01: "HUSKY NOT RESTING" (exit 3) once (2026-10-01)
+- The Husky rolled ≈ 2.6 m after landing and rested 10 s later (N 1.97, E −1.63); `slomo 1` is restored before that
+  check (`start_cesium_sim.py` line 120 before 128), so the simulator was usable. Harmless when every drive places the
+  Husky; check `rae status` / the pose before driving from the spawn point. Evidence: `experiments/20261001_131616_sim_start/`.

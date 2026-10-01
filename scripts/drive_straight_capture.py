@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous straight-line capture that never touches the LiDAR.
+"""Autonomous straight-line (or path-following) capture; driving never touches the LiDAR.
 
 WHY NOT autonomous_avoid_capture.py
 -----------------------------------
@@ -24,6 +24,16 @@ the speed a given throttle produces -- which is the entire point of the track.
 
 Every stream is stamped with the simulator clock and rebased by one origin,
 matching scripts/record_manual_drive_capture.py.
+
+OUTCOME LOGGING (2026-10-01, trajectory-outcome plan Step 2)
+------------------------------------------------------------
+Husky1/control.txt records every control tick: the reference (lane projection or
+path point), the commanded throttle (negative = brake), the effective brake and steering, the reported speed and
+rpm, the cross-track error and new collisions. --brake-kp > 0 lets the speed
+controller brake when over speed (drive_control.speed_command); the default 0
+keeps the controller of every earlier capture, which never brakes and so
+overspeeds downhill on smooth ground. --lidar-hz logs the LiDAR in its own
+process (lidar_logger.py); driving never uses the LiDAR.
 """
 import argparse
 import json
@@ -36,6 +46,7 @@ from pathlib import Path
 
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
+from drive_control import lane_reference, speed_command
 
 DRONE_KP, DRONE_VMAX, DRONE_DEADBAND, DRONE_SMOOTH = 0.8, 5.0, 0.35, 0.30
 
@@ -94,6 +105,18 @@ def main():
     ap.add_argument("--front-hz", type=float, default=0.0,
                     help="also log the Husky front camera at this rate in its own process (front_camera_logger.py, "
                          "BEV branch); 0 = off (default)")
+    ap.add_argument("--brake-kp", type=float, default=0.0,
+                    help="brake when the speed exceeds the target by more than --brake-deadband: brake = brake_kp x "
+                         "excess (m/s), sent as a NEGATIVE throttle (the HERCULES skid-steer ignores the API brake), "
+                         "integral frozen; otherwise throttle >= 0.02, never exactly 0 (a hard stop on this vehicle). "
+                         "0 = never brake (default; the controller of every capture before 2026-10-01)")
+    ap.add_argument("--brake-deadband", type=float, default=0.05, help="m/s above the target before braking")
+    ap.add_argument("--max-brake", type=float, default=1.0)
+    ap.add_argument("--stuck-s", type=float, default=3.0,
+                    help="end the drive when it moved < 0.15 m in this many seconds at throttle > 0.3 (default 3)")
+    ap.add_argument("--lidar-hz", type=float, default=0.0,
+                    help="also log the Husky LiDAR at this polling rate in its own process (lidar_logger.py); "
+                         "0 = off (default). Driving never uses the LiDAR.")
     a = ap.parse_args()
     follower, path_info = None, {}
     if a.waypoints is not None:
@@ -229,10 +252,20 @@ def main():
              "--hz", str(a.front_hz), "--duration", str(a.duration + 4.0), "--t0-ns", str(t0_ns),
              "--port", str(a.car_port)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         print(f"front camera logger started ({a.front_hz} Hz)", flush=True)
+    lidar_proc = None
+    if a.lidar_hz > 0:
+        lidar_proc = subprocess.Popen(
+            [sys.executable, "-u", str(Path(__file__).with_name("lidar_logger.py")), str(out / "Husky1"),
+             "--hz", str(a.lidar_hz), "--duration", str(a.duration + 4.0), "--t0-ns", str(t0_ns),
+             "--port", str(a.car_port)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        print(f"lidar logger started ({a.lidar_hz} Hz)", flush=True)
 
     car.enableApiControl(True, "Husky1")
     ctl = airsim.CarControls()
     f_dp = open(out / "Drone1" / "pose_world_frame.txt", "w")
+    f_ctl = open(out / "Husky1" / "control.txt", "w")
+    f_ctl.write("# t n e yaw_deg ref_n ref_e ref_yaw_deg v_ref speed throttle brake steering rpm xte new_collision\n")
+    coll_last, coll_count = None, {}
     dt = 1.0 / a.control_hz
     img_every = max(1, int(round(a.control_hz / a.image_hz)))
     dvx = dvy = 0.0
@@ -245,7 +278,9 @@ def main():
     valid_s = 0.0
     xte_max = xte_sum = 0.0; xte_n = 0; path_s = 0.0; path_done = False
     t_start = time.time()
-    print(f"\n*** DRIVING {a.duration:.0f}s at {a.target_speed:.2f} m/s -- no LiDAR ***\n")
+    print(f"\n*** DRIVING {a.duration:.0f}s at {a.target_speed:.2f} m/s -- LiDAR "
+          f"{'logged, not used for driving' if a.lidar_hz > 0 else 'not used'}"
+          f"{f', brake kp {a.brake_kp:g}' if a.brake_kp > 0 else ''} ***\n")
     try:
         i = 0
         while (time.time() - t_start) < a.duration:
@@ -265,16 +300,29 @@ def main():
                 want = hold if direction > 0 else hold + math.pi
             err = math.atan2(math.sin(want - hyaw), math.cos(want - hyaw))
             ctl.steering = max(-1.0, min(1.0, a.steer_kp * err))
-            e_v = a.target_speed - spd
-            if a.throttle_ki > 0:
-                # integral with anti-windup: proportional-only drifted 0.84-1.10 m/s at a
-                # 0.9 target; 29 of 96 label windows were rejected for > +-20% change
-                speed_int = max(-0.5 / a.throttle_ki, min(0.5 / a.throttle_ki, speed_int + e_v * dt))
-            ctl.throttle = max(0.0, min(a.max_throttle,
-                                        a.throttle_kp * e_v + a.throttle_ki * speed_int + 0.35))
-            ctl.brake = 0.0
+            # PI throttle with anti-windup (proportional-only drifted 0.84-1.10 m/s at a 0.9 target; 29 of 96
+            # label windows were rejected for > +-20% change); brakes only with --brake-kp > 0
+            thr, brk, speed_int = speed_command(
+                a.target_speed, spd, speed_int, dt, kp=a.throttle_kp, ki=a.throttle_ki, max_throttle=a.max_throttle,
+                brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake)
+            # HERCULES skid-steer: the API brake field is ignored; braking = negative throttle (brk = -thr then)
+            ctl.throttle, ctl.brake = thr, 0.0
             ctl.handbrake = False
             car.setCarControls(ctl, "Husky1")
+            # control log, every tick, on the pose log's clock: reference, commands, reported state, collisions
+            if follower:
+                (ref_n, ref_e), xte_now = follower.point_at(path_s), xte
+            else:
+                ref_n, ref_e, xte_now = lane_reference(hp.position.x_val, hp.position.y_val,
+                                                       start_xy[0], start_xy[1], want)
+            col, new_coll = cs.collision, 0
+            if col.has_collided and int(col.time_stamp) != coll_last:
+                coll_last, new_coll = int(col.time_stamp), 1
+                coll_count[col.object_name] = coll_count.get(col.object_name, 0) + 1
+            f_ctl.write(f"{(int(cs.timestamp) - t0_ns) * 1e-9:.6f} {hp.position.x_val:.4f} {hp.position.y_val:.4f} "
+                        f"{math.degrees(hyaw):.3f} {ref_n:.4f} {ref_e:.4f} {math.degrees(want):.3f} "
+                        f"{a.target_speed:.3f} {spd:.4f} {ctl.throttle:.4f} {brk:.4f} {ctl.steering:.4f} "
+                        f"{float(cs.rpm):.1f} {xte_now:.4f} {new_coll}\n")
 
             if 0.3 <= spd <= 1.5 and abs(err) < 0.2:
                 valid_s += dt
@@ -283,11 +331,11 @@ def main():
             # (2026-09-24) sat at 500 rpm, speed 0, roll 15 deg. End the run
             # rather than log wheel-spin as terrain.
             now = time.time()
-            if now - stuck_ref[0] >= 3.0:
+            if now - stuck_ref[0] >= a.stuck_s:
                 moved = math.hypot(hp.position.x_val - stuck_ref[1],
                                    hp.position.y_val - stuck_ref[2])
                 if now - t_start > 5.0 and ctl.throttle > 0.3 and moved < 0.15:
-                    stuck_reason = (f"no progress: {moved:.2f} m in 3 s at throttle "
+                    stuck_reason = (f"no progress: {moved:.2f} m in {a.stuck_s:g} s at throttle "
                                     f"{ctl.throttle:.2f}, t={now - t_start:.1f}s")
                     print(f"STUCK -- {stuck_reason}", flush=True)
                     break
@@ -379,6 +427,7 @@ def main():
         except Exception:
             pass
         f_dp.close()
+        f_ctl.close()
         drone.moveByVelocityZAsync(0, 0, target_z, 1.0,
                                    yaw_mode=airsim.YawMode(False, 0.0),
                                    vehicle_name="Drone1")
@@ -408,6 +457,14 @@ def main():
                 print(front_out.strip()[-300:])
             except Exception as exc:
                 print(f"front camera logger wait: {exc}"); front_proc.kill()
+        if lidar_proc is not None:
+            if lidar_proc.poll() is None:
+                lidar_proc.terminate()
+            try:
+                lidar_out, _ = lidar_proc.communicate(timeout=15.0)
+                print(lidar_out.strip()[-300:])
+            except Exception as exc:
+                print(f"lidar logger wait: {exc}"); lidar_proc.kill()
         if imu_proc.poll() is None:
             imu_proc.terminate()
         try:
@@ -421,7 +478,10 @@ def main():
             "drive_mode": "waypoints_pure_pursuit_no_lidar" if follower else "autonomous_straight_no_lidar",
             "human_teleop": False,
             "note": ("Path following (pure pursuit) " if follower else "Heading-hold driving ") +
-                    "with closed-loop speed. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
+                    "with closed-loop speed. " +
+                    ("The LiDAR is logged by lidar_logger.py in its own process; driving never uses it."
+                     if a.lidar_hz > 0 else
+                     "No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault."),
             "ground_ned_z": ground, "clock": "simulator", "t0_ns": t0_ns,
             "clock_reference": "clock_reference.txt",
             "hover_agl_m": a.hover_agl, "lead_m": a.lead,
@@ -431,6 +491,15 @@ def main():
             "drone_update_s": a.drone_update_s, "drone_vmax_m_s": a.drone_vmax,
             "reverse_at_m": a.reverse_at_m,
             "throttle_kp": a.throttle_kp, "throttle_ki": a.throttle_ki,
+            "brake_kp": a.brake_kp, "brake_deadband_m_s": a.brake_deadband, "max_brake": a.max_brake,
+            "brake_mode": ("negative throttle (HERCULES skid-steer: the API brake is ignored), throttle floor 0.02"
+                           if a.brake_kp > 0 else "none (throttle clipped at 0, never brakes)"),
+            "stuck_window_s": a.stuck_s,
+            "control_log": "Husky1/control.txt",
+            "collisions": coll_count,
+            "lidar_hz": a.lidar_hz,
+            "lidar_scans": (len(list((out / "Husky1" / "lidar").glob("*.npy")))
+                            if (out / "Husky1" / "lidar").exists() else 0),
             "stuck": stuck_reason,
             "max_distance_m": a.max_distance,
             "heading_hold_deg": math.degrees(hold),

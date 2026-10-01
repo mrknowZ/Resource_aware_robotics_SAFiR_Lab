@@ -3,8 +3,9 @@
 **Status:** approved by the user 2026-10-01 (decision D-016 in `docs/status/DECISIONS.md`). **Step 1 done for simulation**
 (`results/20261001_outcome_labels_existing/RESULTS.md`: tilt carries terrain signal; mean speed loss very little with
 this controller, which also overspeeds downhill because it never brakes; one straight drive stalled in rock). Step 1's
-real-energy check is blocked until the session-1 tables are downloaded. Next: Step 2. Built from the input/output list
-the user gave on 2026-10-01. Every
+real-energy check is blocked until the session-1 tables are downloaded. **Step 2 done** (`results/20261001_step2_brake_logging/`:
+control log and LiDAR logging work, risk and area labels computable; the simulated Husky has no gradual brake, so how
+Step 3 handles downhill driving is a user decision). Built from the input/output list the user gave on 2026-10-01. Every
 "VERIFIED" below was checked in this repository on 2026-10-01 (file named); "UNKNOWN" means not checked or not checkable yet.
 
 ## 1. What the model does

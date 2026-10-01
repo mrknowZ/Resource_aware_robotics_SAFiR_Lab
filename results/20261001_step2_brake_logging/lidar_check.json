@@ -1,0 +1,45 @@
+{
+ "method": [
+  "Run from the repository root with .venv-terrain/bin/python results/20261001_step2_brake_logging/lidar_check.py",
+  "",
+  "LiDAR (per scan, every 2nd scan): all-zero rows dropped (padding of the 8192-slot response); points in the sensor frame,",
+  "which turns with the vehicle; rotated by the vehicle yaw and shifted by the vehicle position (pose_world_frame.txt",
+  "nearest in time; roll and pitch ignored, a 2-D map). Ground: plane fitted to the points 1-10 m away near the expected",
+  "ground (two passes, inliers within 0.15 m). Obstacle point: > 0.5 m above that plane, 0.8-20 m away (closer points are",
+  "the robot itself). d_min = horizontal distance to the nearest obstacle point. Discovered area: 0.5 m world cells with"
+ ],
+ "drives": {
+  "T1 no brake (E 8 north)": {
+   "capture": "experiments/20261001_131838_s2_nobrake01_capture",
+   "scans_used": 115,
+   "d_min_m": 3.5,
+   "d_min_median_m": 11.21,
+   "discovered_area_m2": 1264.5,
+   "obstacle_cells": 199
+  },
+  "T3 brake 4.0 (E 8 north)": {
+   "capture": "experiments/20261001_132440_s2_brake03_capture",
+   "scans_used": 118,
+   "d_min_m": 3.28,
+   "d_min_median_m": 11.27,
+   "discovered_area_m2": 1255.0,
+   "obstacle_cells": 148
+  },
+  "T2 brake 2.0, zero-throttle stops (E 8 north)": {
+   "capture": "experiments/20261001_132013_s2_brake02_capture",
+   "scans_used": 124,
+   "d_min_m": 2.96,
+   "d_min_median_m": 11.15,
+   "discovered_area_m2": 1267.0,
+   "obstacle_cells": 207
+  },
+  "T4 brake 4.0 (E 7 south)": {
+   "capture": "experiments/20261001_132724_s2_brake04_capture",
+   "scans_used": 121,
+   "d_min_m": 3.04,
+   "d_min_median_m": 11.81,
+   "discovered_area_m2": 1263.75,
+   "obstacle_cells": 302
+  }
+ }
+}

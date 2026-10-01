@@ -62,7 +62,8 @@ Columns:
 | `20261001_bev_drone_seed0` | 2026-10-01 | no summary file | - | 0/5 | no |
 | `20261001_bev_drone_seed0_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
 | `20261001_bev_vs_drone` | 2026-10-01 | Drone view vs front-camera BEV on identical samples (simulation) — 2026-10-01 [RESULTS.md] | - | 52/24772 | no |
-| `20261001_outcome_labels_existing` | 2026-10-01 | Outcome labels from existing simulator drives — Step 1 of the trajectory-outcome plan (2026-10-01) [RESULTS.md] | exploratory, artefact | 0/20 | no |
+| `20261001_outcome_labels_existing` | 2026-10-01 | Outcome labels from existing simulator drives — Step 1 of the trajectory-outcome plan (2026-10-01) [RESULTS.md] | exploratory, artefact | 20/20 | no |
+| `20261001_step2_brake_logging` | 2026-10-01 | Step 2 of the trajectory-outcome plan: control log, LiDAR logging, braking (simulation, 2026-10-01) [RESULTS.md] | artefact | 0/10 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -71,4 +72,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-52 folders.
+53 folders.

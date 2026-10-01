@@ -1,6 +1,6 @@
 # [run() & main()] Cluster
 
-> 64 nodes · cohesion 0.06
+> 66 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [obstacle_cells()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L104) (4 connections)
 - [patch_inside()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L44) (4 connections)
 - [waypoints()](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py#L35) (4 connections)
-- *... and 39 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Class Diagram
 
@@ -59,8 +59,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 158 (54%)
-- INFERRED: 137 (46%)
+- EXTRACTED: 161 (54%)
+- INFERRED: 138 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

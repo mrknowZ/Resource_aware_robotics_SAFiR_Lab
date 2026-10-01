@@ -1,12 +1,12 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-10-01)
 
 ## Corpus Check
-- 189 files · ~3,637,984 words
+- 192 files · ~3,641,003 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1741 nodes · 3527 edges · 68 communities detected
-- Extraction: 73% EXTRACTED · 27% INFERRED · 0% AMBIGUOUS · INFERRED: 969 edges (avg confidence: 0.79)
+- 1757 nodes · 3553 edges · 68 communities detected
+- Extraction: 72% EXTRACTED · 28% INFERRED · 0% AMBIGUOUS · INFERRED: 981 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -81,14 +81,14 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `run()` - 39 edges
-2. `save()` - 38 edges
+2. `save()` - 39 edges
 3. `convert()` - 34 edges
 4. `plan_astar()` - 28 edges
 5. `load_dino_costmap()` - 28 edges
 6. `sha256()` - 28 edges
 7. `FirstMotionWatchdog` - 28 edges
-8. `load()` - 26 edges
-9. `write()` - 25 edges
+8. `write()` - 26 edges
+9. `load()` - 26 edges
 10. `build()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -107,148 +107,148 @@
 
 ### Community 0 - "Community 0"
 
-Cohesion: 0.03
-Nodes (104): main(), source_hashes(), main(), run(), finish(), get_progress(), ground_trace_z(), log() (+96 more)
+Cohesion: 0.02
+Nodes (111): main(), source_hashes(), main(), run(), finish(), get_progress(), ground_trace_z(), log() (+103 more)
 
 ### Community 1 - "Community 1"
 
-Cohesion: 0.03
-Nodes (72): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), Terrain cost maps from aerial patch predictions, and a Dijkstra planner over the, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Loads spatial patch tokens or predictions and constructs a 2D terrain costmap., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, kmeans() (+64 more)
+Cohesion: 0.04
+Nodes (88): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+80 more)
 
 ### Community 2 - "Community 2"
 
-Cohesion: 0.04
-Nodes (92): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+84 more)
+Cohesion: 0.03
+Nodes (102): detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure(), project() (+94 more)
 
 ### Community 3 - "Community 3"
 
-Cohesion: 0.05
-Nodes (57): nadir_world_to_pixel(), Homography (E, N, 1) -> (u, v, 1) for a nadir camera centred over centre_xy., Enum, main(), quat(), Read-only adapter for this HERCULES fork's sensor-local LiDAR returns.  Only get, ReadOnlyLidar, vec() (+49 more)
+Cohesion: 0.04
+Nodes (65): Enum, capture_terminal_quiescence_evidence(), evaluate_stop_commands(), evaluate_stop_odometry(), FirstMotionWatchdog, format_blockers(), LifecycleReadinessStatus, main() (+57 more)
 
 ### Community 4 - "Community 4"
 
-Cohesion: 0.04
-Nodes (69): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+61 more)
+Cohesion: 0.06
+Nodes (46): Exception, Aborted, build_config(), _check_abort(), classify_step(), Config, EnvError, geometric_steps() (+38 more)
 
 ### Community 5 - "Community 5"
 
-Cohesion: 0.05
-Nodes (53): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), Exception, Aborted, build_config(), _check_abort() (+45 more)
+Cohesion: 0.04
+Nodes (44): band_power(), enu(), load(), main(), style(), windows(), depth_clearance(), main() (+36 more)
 
 ### Community 6 - "Community 6"
-
-Cohesion: 0.04
-Nodes (51): BaseHTTPRequestHandler, main(), drive_distance_bounded(), log(), main(), Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver, HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl, snapshot() (+43 more)
-
-### Community 7 - "Community 7"
-
-Cohesion: 0.04
-Nodes (43): band_power(), enu(), load(), main(), style(), windows(), depth_clearance(), main() (+35 more)
-
-### Community 8 - "Community 8"
 
 Cohesion: 0.07
 Nodes (52): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+44 more)
 
-### Community 9 - "Community 9"
+### Community 7 - "Community 7"
+
+Cohesion: 0.06
+Nodes (55): load_frames(), main(), run(), surface_map(), truth_medians(), main(), place(), Put the Husky at a start pose and let it settle before the run begins.      simS (+47 more)
+
+### Community 8 - "Community 8"
 
 Cohesion: 0.05
 Nodes (62): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), octile_distance(), plan_astar(), WP5 A* Path Planner for Uniform vs. DINO-Aware Terrain Routing.  Implements 8-co, Calculates admissible Octile metric distance for an 8-connected grid., Calculates admissible Manhattan metric distance for a 4-connected grid. (+54 more)
 
+### Community 9 - "Community 9"
+
+Cohesion: 0.05
+Nodes (21): HerculesCameraBridge, main(), generate_launch_description(), HerculesROSBridge, main(), quat_to_rot_matrix(), main(), Teleop (+13 more)
+
 ### Community 10 - "Community 10"
 
 Cohesion: 0.06
-Nodes (53): load_frames(), main(), run(), surface_map(), truth_medians(), main(), place(), Put the Husky at a start pose and let it settle before the run begins.      simS (+45 more)
+Nodes (45): main(), drive_distance_bounded(), log(), main(), Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver, HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl, snapshot(), wait_for_port() (+37 more)
 
 ### Community 11 - "Community 11"
 
-Cohesion: 0.06
-Nodes (49): evaluate_stop_commands(), evaluate_stop_odometry(), Evaluate command-stop evidence without changing watchdog state.      A normal ac, Evaluate fresh, dual-odometry stationary evidence deterministically., main(), test_describe_is_offline(), test_scripted_import_does_not_certify_unknown_clock(), test_cleanup_called_twice_destroys_base_node_once() (+41 more)
+Cohesion: 0.07
+Nodes (47): ci95(), classify_point(), cluster_bootstrap_rmse_mae(), compute_labels(), enu_xy_to_ne(), git_commit(), labels_from_terrain_field(), log_entry() (+39 more)
 
 ### Community 12 - "Community 12"
-
-Cohesion: 0.05
-Nodes (20): HerculesCameraBridge, main(), generate_launch_description(), HerculesROSBridge, main(), quat_to_rot_matrix(), main(), Teleop (+12 more)
-
-### Community 13 - "Community 13"
-
-Cohesion: 0.06
-Nodes (48): make_fixture(), Generate geometry/signal test fixtures, never a research dataset., main(), Copy the dataset, reassigning splits so test_run is held out., Preserve subprocess evidence; a failed fold can never become a result., Require exact test membership, finite values and unchanged targets., run_checked(), spearman() (+40 more)
-
-### Community 14 - "Community 14"
 
 Cohesion: 0.07
 Nodes (45): analyze(), main(), region_of(), _m(), main(), parse_segments(), Metres as a key-safe string: 2 -> '2' (or '02' with pad=2), 2.5 -> '2p5'., 1:7,9:21' or 'asphalt=1:7,gravel=9:21' -> [(name, start_m, end_m), ...]. (+37 more)
 
-### Community 15 - "Community 15"
+### Community 13 - "Community 13"
 
 Cohesion: 0.09
 Nodes (28): main(), (height above the Husky, horizontal distance to the station point), metres., station_error(), main(), wrap_deg(), check_run(), main(), Planner (+20 more)
 
+### Community 14 - "Community 14"
+
+Cohesion: 0.11
+Nodes (31): main(), quat(), Read-only adapter for this HERCULES fork's sensor-local LiDAR returns.  Only get, ReadOnlyLidar, vec(), LifecycleReadinessMonitor, _mark_error(), Deterministically query the exact lifecycle nodes required for motion. (+23 more)
+
+### Community 15 - "Community 15"
+
+Cohesion: 0.07
+Nodes (36): collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., spearman(), main(), rmse(), main(), Copy the dataset, reassigning splits so test_run is held out. (+28 more)
+
 ### Community 16 - "Community 16"
 
 Cohesion: 0.09
-Nodes (37): annotate(), ground_depth(), main(), Median depth (m) in the centre of the nadir view, or None if no ground., wait_port(), fig1(), fig2(), fig3() (+29 more)
+Nodes (36): annotate(), ground_depth(), main(), Median depth (m) in the centre of the nadir view, or None if no ground., wait_port(), fig1(), fig2(), fig3() (+28 more)
 
 ### Community 17 - "Community 17"
+
+Cohesion: 0.06
+Nodes (27): inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), BaseHTTPRequestHandler, main(), detect_bumper(), main() (+19 more)
+
+### Community 18 - "Community 18"
 
 Cohesion: 0.09
 Nodes (38): band_power(), compute_momega(), compute_mz(), _default_nperseg(), gaussian_smooth_1d(), _periodic_hann(), Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).  Pure, sim, Integrate a PSD density over [f_lo, f_hi] (trapezoid rule). (+30 more)
 
-### Community 18 - "Community 18"
-
-Cohesion: 0.12
-Nodes (34): assess(), audit_bag(), digest(), finite(), live_probe(), load_config(), main(), Read-only SQLite decoding, including all split files. No replay, no ROS node. (+26 more)
-
 ### Community 19 - "Community 19"
 
-Cohesion: 0.1
+Cohesion: 0.09
 Nodes (30): estimate(), Parameters, ROS-independent, conservative 2.5D surface estimates from gravity-aligned XYZ., Quaternion xyzw -> rotation; normalize and reject invalid transforms., rotation(), transform(), Passive PointCloud2 -> geometric layers. Never publishes control commands., TerrainMapper (+22 more)
 
 ### Community 20 - "Community 20"
 
-Cohesion: 0.11
-Nodes (28): dm(), flatten(), Nmea, nmea_ok(), open_reader(), qa(), Motion segments from filtered odometry speed; hysteresis + merge short stops., segment_passes() (+20 more)
+Cohesion: 0.12
+Nodes (34): assess(), audit_bag(), digest(), finite(), live_probe(), load_config(), main(), Read-only SQLite decoding, including all split files. No replay, no ROS node. (+26 more)
 
 ### Community 21 - "Community 21"
+
+Cohesion: 0.09
+Nodes (30): grid_size(), load_backbone(), patch_tokens(), pooled_features(), preprocess(), Frozen DINOv2 (ViT-S/14) feature extraction. No fine-tuning; loads from a local, DINOv3 tiles the input into non-overlapping 16x16 patches; reject sizes that, rgb_uint8: (pixels,pixels,3) uint8 array, already resized by the caller.     App (+22 more)
+
+### Community 22 - "Community 22"
+
+Cohesion: 0.09
+Nodes (25): lane_reference(), Return (throttle to send, effective brake, integ) for target speed v_ref and mea, Projection of (x, y) on the line through (x0, y0) along heading (rad, NED yaw):, speed_command(), main(), yaw_of(), PathFollower, Pure-pursuit path following for drive_straight_capture.py --waypoints (simulatio (+17 more)
+
+### Community 23 - "Community 23"
 
 Cohesion: 0.12
 Nodes (33): build_experiments_index(), build_results_index(), citation_texts(), cited_in(), count_files(), date_from_name(), environment(), first_git_date() (+25 more)
 
-### Community 22 - "Community 22"
+### Community 24 - "Community 24"
+
+Cohesion: 0.08
+Nodes (20): _build_mlp_head(), costmap_to_world_coords(), Terrain cost maps from aerial patch predictions, and a Dijkstra planner over the, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa, stitch_costmap_patches(), Terrain-cost self-supervised labels (sim-agnostic).  Shared by the HERCULES UAV- (+12 more)
+
+### Community 25 - "Community 25"
 
 Cohesion: 0.13
 Nodes (24): _blocked(), claim(), clients(), collision_survey(), collision_z(), depth_points(), destroy_all(), drone_state() (+16 more)
 
-### Community 23 - "Community 23"
+### Community 26 - "Community 26"
 
 Cohesion: 0.22
 Nodes (22): build_forest(), ensure_materials(), log(), main(), mesh_actor(), Procedural Forest & Off-Road Terrain Environment Builder for HERCULES.  Creates, require(), spawn() (+14 more)
 
-### Community 24 - "Community 24"
+### Community 27 - "Community 27"
 
 Cohesion: 0.12
 Nodes (20): main(), build_front_images(), camera_world_to_pixel(), ground_distance_ahead(), quat_wxyz_to_matrix(), Bird's-eye view (BEV) of the ground from the robot's front camera, for the paper, Rotation matrix (body -> world) of a unit quaternion., Homography (E, N, 1) -> (u, v, w) for ground points on the horizontal plane z = (+12 more)
 
-### Community 25 - "Community 25"
-
-Cohesion: 0.15
-Nodes (17): collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., spearman(), main(), rmse(), main(), rmse() (+9 more)
-
-### Community 26 - "Community 26"
-
-Cohesion: 0.18
-Nodes (13): decode_rgb(), main(), astar(), cluster(), font(), main(), pca_rgb(), test_astar_avoids_expensive_shortcut() (+5 more)
-
-### Community 27 - "Community 27"
+### Community 28 - "Community 28"
 
 Cohesion: 0.21
 Nodes (15): crash_report(), fmt_uptime(), main(), port_open(), port_owners(), print_report(), query_sim(), {port: 'name pid N'} from `ss -ltnp` (only this user's processes are visible). (+7 more)
-
-### Community 28 - "Community 28"
-
-Cohesion: 0.16
-Nodes (11): Blends overlapping 2D terrain cost patches using weighted averaging into a globa, stitch_costmap_patches(), Stress tests for multi-patch stitching across complex geometries., Disjoint patches separated by a spatial gap: unobserved cells must be inf., Adjacent abutting patches without overlap must stitch cleanly without index erro, Patches located in negative world coordinates must be handled seamlessly., Verify exact arithmetic mean in regions covered by 1, 2, and 3 overlapping patch, Stitching must reject empty lists, length mismatches, and non-finite patches. (+3 more)
 
 ### Community 29 - "Community 29"
 
@@ -446,7 +446,7 @@ Cohesion: 1.0
 Nodes (0):
 
 ## Knowledge Gaps
-- **341 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+336 more)
+- **345 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+340 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **Thin community `Community 47`** (2 nodes): `test_mat.py`, `Test and create procedural forest materials in Unreal Engine.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
