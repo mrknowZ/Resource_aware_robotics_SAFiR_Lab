@@ -114,6 +114,9 @@ def main():
     ap.add_argument("--max-brake", type=float, default=1.0)
     ap.add_argument("--stuck-s", type=float, default=3.0,
                     help="end the drive when it moved < 0.15 m in this many seconds at throttle > 0.3 (default 3)")
+    ap.add_argument("--fixed-throttle", type=float, default=None,
+                    help="open loop: hold this throttle (0-1) for the whole drive instead of controlling speed, so "
+                         "terrain resistance shows as lost speed; --target-speed then only names the nominal speed")
     ap.add_argument("--lidar-hz", type=float, default=0.0,
                     help="also log the Husky LiDAR at this polling rate in its own process (lidar_logger.py); "
                          "0 = off (default). Driving never uses the LiDAR.")
@@ -305,6 +308,8 @@ def main():
             thr, brk, speed_int = speed_command(
                 a.target_speed, spd, speed_int, dt, kp=a.throttle_kp, ki=a.throttle_ki, max_throttle=a.max_throttle,
                 brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake)
+            if a.fixed_throttle is not None:     # open loop (outcome plan Step 3): no speed control at all
+                thr, brk = a.fixed_throttle, 0.0
             # HERCULES skid-steer: the API brake field is ignored; braking = negative throttle (brk = -thr then)
             ctl.throttle, ctl.brake = thr, 0.0
             ctl.handbrake = False
@@ -495,6 +500,8 @@ def main():
             "brake_mode": ("negative throttle (HERCULES skid-steer: the API brake is ignored), throttle floor 0.02"
                            if a.brake_kp > 0 else "none (throttle clipped at 0, never brakes)"),
             "stuck_window_s": a.stuck_s,
+            "speed_control": ("fixed_throttle" if a.fixed_throttle is not None else "pi"),
+            "fixed_throttle": a.fixed_throttle,
             "control_log": "Husky1/control.txt",
             "collisions": coll_count,
             "lidar_hz": a.lidar_hz,

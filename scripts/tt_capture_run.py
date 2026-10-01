@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--brake-kp", type=float, default=None, help="passed to drive_straight_capture.py (default 0 = never brake)")
     ap.add_argument("--stuck-s", type=float, default=None, help="passed to drive_straight_capture.py (default 3 s)")
     ap.add_argument("--lidar-hz", type=float, default=0.0, help="log the Husky LiDAR too (lidar_logger.py)")
+    ap.add_argument("--speed", type=float, default=0.9, help="target speed, m/s (rae capture --speed; also sets its time limit)")
+    ap.add_argument("--fixed-throttle", type=float, default=None,
+                    help="drive at this constant throttle instead of speed control (drive_straight_capture.py)")
     ap.add_argument("--agl", type=float, default=20.0)
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
@@ -112,12 +115,13 @@ def main():
     # with --waypoints the drive stops at the path end; --distance then only sets rae's time limit (length/speed + 25 s)
     cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
            "--distance", f"{(length + 10 if a.waypoints else length):.1f}",
-           "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra \
+           "--agl", f"{a.agl:g}", "--speed", f"{a.speed:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra \
           + (["--steer-kp", f"{a.steer_kp:g}"] if a.steer_kp is not None else []) \
           + (["--front-hz", f"{a.front_hz:g}"] if a.front_hz > 0 else []) \
           + (["--brake-kp", f"{a.brake_kp:g}"] if a.brake_kp is not None else []) \
           + (["--stuck-s", f"{a.stuck_s:g}"] if a.stuck_s is not None else []) \
-          + (["--lidar-hz", f"{a.lidar_hz:g}"] if a.lidar_hz > 0 else [])
+          + (["--lidar-hz", f"{a.lidar_hz:g}"] if a.lidar_hz > 0 else []) \
+          + (["--fixed-throttle", f"{a.fixed_throttle:g}"] if a.fixed_throttle is not None else [])
     log("running: " + " ".join(cmd))
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     sys.stdout.write(out.stdout[-3000:]); sys.stdout.write(out.stderr[-2000:])
@@ -148,7 +152,7 @@ def main():
              "start_ne_actual": [round(float(pose[0, 1]), 3), round(float(pose[0, 2]), 3)],
              "end_ne_actual": [round(float(pose[-1, 1]), 3), round(float(pose[-1, 2]), 3)],
              "travel_m": round(float(s[-1]), 2), "strips_crossed": crossed,
-             "check_segments": ",".join(segs), "hover_agl_m": a.agl, "speed_m_s": 0.9, "throttle_ki": 0.3,
+             "check_segments": ",".join(segs), "hover_agl_m": a.agl, "speed_m_s": a.speed, "throttle_ki": 0.3, "fixed_throttle": a.fixed_throttle,
              "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"}
     (cap / "route.json").write_text(json.dumps(route, indent=1))
     log(f"route.json -> {cap / 'route.json'}; strips crossed: {[c['name'] for c in crossed]}")

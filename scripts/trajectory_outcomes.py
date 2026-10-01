@@ -11,6 +11,9 @@ Step 1 of docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md. Each drive is cut in
   tilt       max |roll|, max |pitch| and their range (max - min), degrees, from the pose quaternions in the window
   tracking   mean and max distance from the reference: the planned lane line, or the waypoint polyline of a path drive
   surface    analyze_drive_test.region_of at the window's start, middle and end; 'boundary' when they differ
+  lidar      d_min (m, nearest point > 0.5 m above a per-scan ground plane, 0.8-20 m away) and area_new_m2 (0.5 m
+             world cells first seen within 15 m in this window), when Husky1/lidar/ exists (Step 2 on; prototype
+             definitions from results/20261001_step2_brake_logging/lidar_check.py); None otherwise
   commands   throttle_mean, brake_mean and new collisions in the window, from Husky1/control.txt when the capture has
              one (captures from 2026-10-01 Step 2 on); None otherwise
   phase      'start' (first window, from standstill), 'end' (last complete window, braking), 'cruise'; a stuck drive
@@ -44,8 +47,9 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 MOTION_M = 0.05     # track distance that counts as moving (a parked Husky jitters ~1e-6 m, steps < 1 mm are ignored)
 MIN_TAIL_M = 0.5    # a finished drive's remainder shorter than this is dropped
+LIDAR_CELL_M, LIDAR_AREA_R_M, LIDAR_OBST_H_M, LIDAR_SELF_R_M, LIDAR_OBST_R_M = 0.5, 15.0, 0.5, 0.8, 20.0
 SUMMARY_VARS = ["ratio", "dv", "v_min_1s", "v_sd_1s", "Mz", "Momega", "w_peak", "roll_range", "pitch_range",
-                "tilt_max", "xte_max", "throttle_mean", "brake_mean"]
+                "tilt_max", "xte_max", "throttle_mean", "brake_mean", "d_min", "area_new_m2"]
 CONTROL_COLS = ["t", "n", "e", "yaw_deg", "ref_n", "ref_e", "ref_yaw_deg", "v_ref", "speed", "throttle", "brake",
                 "steering", "rpm", "xte", "new_collision"]   # Husky1/control.txt (drive_straight_capture.py, 2026-10-01+)
 
@@ -99,6 +103,44 @@ def moving_speed(t, s, span_s=1.0):
     k = max(1, int(round(span_s / np.median(np.diff(t)))))
     pad = np.pad(v, (k // 2, k - 1 - k // 2), mode="edge")
     return np.convolve(pad, np.ones(k) / k, mode="valid")
+
+
+def ground_height(p, z_guess=0.39):
+    """Height above a ground plane fitted to one LiDAR scan (sensor frame, NED: z down); two passes, inliers 0.15 m."""
+    r = np.hypot(p[:, 0], p[:, 1])
+    near = (r > 1.0) & (r < 4.0)
+    z0 = float(np.median(p[near, 2])) if near.sum() > 20 else z_guess
+    k = (r > 1.0) & (r < 10.0) & (np.abs(p[:, 2] - z0) < 0.5)
+    coef = np.array([z0, 0.0, 0.0])
+    for _ in range(2):
+        if k.sum() >= 3:
+            coef = np.linalg.lstsq(np.c_[np.ones(k.sum()), p[k, 0], p[k, 1]], p[k, 2], rcond=None)[0]
+        res = p[:, 2] - (coef[0] + coef[1] * p[:, 0] + coef[2] * p[:, 1])
+        k = (r > 1.0) & (r < 10.0) & (np.abs(res) < 0.15)
+    return -res
+
+
+def lidar_scan_outcomes(h, veh_t, veh_xy, veh_yaw):
+    """Per LiDAR scan of a capture folder h: (t, d_min or nan, set of world cells seen). Points are in the sensor frame
+    turning with the vehicle (verified 2026-10-01); placed with the nearest vehicle pose; all-zero rows dropped."""
+    files = sorted(h.glob("lidar/*.npy"), key=lambda f: float(f.stem))
+    out = []
+    for f in files:
+        t = float(f.stem)
+        p = np.load(f)
+        p = p[np.any(p != 0, axis=1)]
+        if len(p) < 50:
+            continue
+        j = int(np.argmin(np.abs(veh_t - t)))
+        c, s_ = math.cos(veh_yaw[j]), math.sin(veh_yaw[j])
+        r = np.hypot(p[:, 0], p[:, 1])
+        hgt = ground_height(p)
+        ob = (hgt > LIDAR_OBST_H_M) & (r > LIDAR_SELF_R_M) & (r < LIDAR_OBST_R_M)
+        k = (r > LIDAR_SELF_R_M) & (r < LIDAR_AREA_R_M)
+        w = np.c_[c * p[k, 0] - s_ * p[k, 1], s_ * p[k, 0] + c * p[k, 1]] + veh_xy[j]
+        out.append((t, float(r[ob].min()) if ob.any() else float("nan"),
+                    set(map(tuple, np.floor(w / LIDAR_CELL_M).astype(int)))))
+    return out
 
 
 def roll_pitch_deg(q):
@@ -193,6 +235,9 @@ def analyze_capture(cap, window_m):
     ctl_file = cap / "Husky1/control.txt"
     ctl = np.loadtxt(ctl_file, ndmin=2) if ctl_file.exists() else None
     ci = {c: i for i, c in enumerate(CONTROL_COLS)}
+    yaw = np.array([math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) for w, x, y, z in pose[:, 4:8]])
+    scans = lidar_scan_outcomes(cap / "Husky1", t, pose[:, 1:3], yaw) if (cap / "Husky1/lidar").exists() else None
+    seen = set()
     wins = windows_from_track(t, s, window_m, stuck)
     name = cap.name.split("_", 2)[2].removesuffix("_capture")
     rows = []
@@ -207,6 +252,15 @@ def analyze_capture(cap, window_m):
         kp = (t >= w["t0"]) & (t <= w["t1"])
         r_w, p_w, x_w, v_w = roll[kp], pitch[kp], xte[kp], v1[kp]
         c_w = ctl[(ctl[:, 0] >= w["t0"]) & (ctl[:, 0] <= w["t1"])] if ctl is not None else None
+        d_w, new_cells = None, None
+        if scans is not None:
+            sw = [sc for sc in scans if w["t0"] <= sc[0] <= w["t1"]]
+            dm = [sc[1] for sc in sw if not math.isnan(sc[1])]
+            d_w = round(min(dm), 3) if dm else None
+            before = len(seen)
+            for sc in sw:
+                seen |= sc[2]
+            new_cells = len(seen) - before
         rows.append({
             "drive": name, "layout_seed": route.get("layout_seed"), "mode": meta.get("drive_mode"),
             "path": path.get("path_name"), "k": k, "phase": w["phase"], "a_m": round(w["a"], 3), "b_m": round(w["b"], 3),
@@ -228,6 +282,8 @@ def analyze_capture(cap, window_m):
             "throttle_mean": round(float(c_w[:, ci["throttle"]].mean()), 4) if c_w is not None and len(c_w) else None,
             "brake_mean": round(float(c_w[:, ci["brake"]].mean()), 4) if c_w is not None and len(c_w) else None,
             "collisions": int(c_w[:, ci["new_collision"]].sum()) if c_w is not None else None,
+            "d_min": d_w,
+            "area_new_m2": round(new_cells * LIDAR_CELL_M ** 2, 2) if new_cells is not None else None,
             "n_pose": int(kp.sum()), "note": st.get("note")})
     drive = {"drive": name, "capture": str(cap.relative_to(REPO)) if cap.is_relative_to(REPO) else str(cap),
              "layout_seed": route.get("layout_seed"), "mode": meta.get("drive_mode"), "path": path.get("path_name"),
@@ -235,7 +291,12 @@ def analyze_capture(cap, window_m):
              "completed": (not stuck) and bool(path.get("completed", True)),
              "n_windows": len(rows), "n_cruise": sum(r["phase"] == "cruise" for r in rows),
              "brake_kp": meta.get("brake_kp", 0.0), "control_log": ctl is not None,
-             "collisions_total": int(ctl[:, ci["new_collision"]].sum()) if ctl is not None else None}
+             "collisions_total": int(ctl[:, ci["new_collision"]].sum()) if ctl is not None else None,
+             "speed_control": meta.get("speed_control", "pi"), "fixed_throttle": meta.get("fixed_throttle"),
+             "lidar_scans": len(scans) if scans is not None else None,
+             "d_min_m": (round(min(x[1] for x in scans if not math.isnan(x[1])), 3)
+                         if scans and any(not math.isnan(x[1]) for x in scans) else None),
+             "area_m2": (round(len(set().union(*[x[2] for x in scans])) * LIDAR_CELL_M ** 2, 2) if scans else None)}
     drive.update({k: round(v, 3) for k, v in drive_summary(t, s, wins, v_ref, stuck).items()})
     cr = [r for r in rows if r["phase"] == "cruise"]
     drive.update({

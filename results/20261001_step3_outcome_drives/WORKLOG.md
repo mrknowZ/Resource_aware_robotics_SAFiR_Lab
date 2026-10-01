@@ -1,0 +1,71 @@
+# Work log — Step 3 of the trajectory-outcome plan: outcome drives, option (b) uphill and flat only (2026-10-01)
+
+Plan: `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md` (Step 3), decision D-016. User's choice (2026-10-01): **option (b)**
+— drive only uphill (southbound) and flat, because the simulated Husky cannot brake gradually
+(`results/20261001_step2_brake_logging/RESULTS.md`). Front camera on (user agreed BEV data is useful). Simulation only.
+
+## Step 1 — Code for Step 3 (before driving)
+- `scripts/tt_capture_run.py`: `--speed` (passed to `rae capture --speed`, which also sets the time limit; recorded in
+  route.json instead of the fixed 0.9) and `--fixed-throttle` (passed through).
+- `scripts/drive_straight_capture.py`: `--fixed-throttle T` = open loop, constant throttle for the whole drive (no PI, no
+  brake), so terrain resistance shows as lost speed; metadata `speed_control` (`pi` / `fixed_throttle`), `fixed_throttle`.
+- `make_paths.py` → `paths.json`: two S-curves southbound around lane E 8, N 44.5 → 13.5: `s_a15_l16` (amplitude 1.5 m,
+  wavelength 16 m, peak curvature 0.231 /m) and `s_a25_l20` (2.5 m, 20 m, 0.247 /m); inside the track box (E 2–14).
+
+## Step 2 — Design (fixed before any drive)
+- **Direction:** every drive southbound (N 44.5 → 13.5): uphill ≈ 1.5° over N 43–25, flat over N 23–15.
+- **All drives:** drone at 20 m (glide), front camera 2 Hz, LiDAR 10 Hz, `--brake-kp 4` (neutral uphill in Step 2 T4;
+  it also stops the PI sending exactly 0 throttle, a hard stop on this vehicle), `--stuck-s 5` (a stalled robot gets 5 s
+  to free itself; a stall is kept as an outcome, not retried). Path drives: `--steer-kp 3 --lookahead 3` (drive-test values).
+- **Retry rule:** retry once only if nothing was driven (placement failed, IMU logger did not start, no capture folder).
+  A drive that ran but failed a gate or stalled is kept and flagged.
+- **Pre-flight (on seed 0; kept as data if they pass):** F1 lane E 8, 1.3 m/s (can it reach 1.3 uphill? IMU update
+  rate with both loggers ≥ 33/s?); F2 lane E 8, fixed throttle 0.55 (calibrates the fixed-throttle values); F3 path
+  `s_a15_l16` at 0.9 (path following uphill).
+- **Training layout (seed 0):** speed 0.5 on E 6, 9; 0.9 on E 5, 10; 1.3 on E 7, 11; fixed throttle (two values chosen
+  from F2) on E 6 and E 10; paths `s_a15_l16` @ 0.9, `s_a25_l20` @ 0.9 and @ 1.3; lane E 15.5 @ 0.9 (beside the trees at
+  E 18–22, exploratory: closest-obstacle variety).
+- **Held-out layout (seed 1, rebuilt and verified against the 2026-09-26 record):** 0.5 on E 7; 0.9 on E 9, 11; 1.3 on
+  E 6; the two fixed throttles on E 8 and E 10; paths `s_a15_l16` @ 0.9 and `s_a25_l20` @ 0.9; lane E 15.5 @ 0.9.
+- About 26 drives. Outputs: captures `experiments/<stamp>_s3_*_capture`, logs and analysis here.
+
+## Step 3 — Simulator up, seed-0 track, pre-flight
+- `rae sim start` → `experiments/20261001_142804_sim_start/` (READY, Husky rested); `rae drone up --agl 20` READY;
+  `build_test_track.py --seed 0 --out results/20261001_step3_outcome_drives/track_seed0 …`: 2112 objects, identical.
+- **F1** `experiments/20261001_143020_s3_f01_capture` (E 8 south, 1.3 m/s): gates PASS; IMU **42.2** genuine updates/s
+  with both loggers (≥ 33 gate; ≈ 60 without them). **1.3 m/s is unreachable:** the throttle sat at the 0.85 cap
+  97–100 % of the time and the robot ran 0.728 m/s on uphill rock (N 35–43), 0.859 on uphill smooth, 0.886 on flat gravel.
+  Kept as data (a saturated-throttle drive; rock is the slowest). **Design change (after F1, reason above):** speed levels
+  0.5 / 0.7 / 0.9 m/s instead of 0.5 / 0.9 / 1.3; the 1.3 drives become 0.7.
+- **F2** `experiments/20261001_143204_s3_f02_capture` (E 8, fixed throttle 0.55): PASS. Rock (uphill) 0.770 m/s (min −0.03,
+  nearly stalled once), smooth (uphill) 0.861, gravel (flat) 0.871. With F1 (0.85 → 0.73 / 0.86 / 0.89): **the simulated
+  Husky tops out near 0.87–0.89 m/s**, so above ≈ 0.5 throttle more throttle adds speed only on rock, and 0.9 m/s is
+  effectively its maximum. Fixed-throttle values chosen: **0.45 and 0.55**.
+- **F3** `experiments/20261001_143337_s3_f03_capture` (path `s_a15_l16`, 0.9): PASS, reached the path end (33.0 of 33.5 m).
+- **User request during F2/F3: also drive on the road.** RA01 road from the spawn point north-west (heading −48.2°, the
+  2026-09-24 `ra01_test03` stretch, 22 m): start N −0.88, E −0.64; rise −0.08° over 0–7 m and +0.57° over 9–21 m
+  (from that run's pose), i.e. flat then gently uphill → allowed under option (b). The invisible fence is ≈ 11 m from the
+  centreline (`simulator.md`), clear of the road. Road drives: 0.5, 0.7, 0.9, 0.9 offset 1.5 m right, fixed 0.55.
+  `make_road_layout.py` → `road_layout.json` (two sections, `road_se` 0–8 m and `road_nw` 8–24 m, ± 3 m) so the outcome
+  script can label road windows like track strips (the 2026-09-26 knowledge base notes the "gravel" there is asphalt).
+
+## Step 4 — Main batch (`run_batch.py`, detached; log `batch_log.txt`)
+Order: seed 0 (12 drives), road (5), held-out seed 1 rebuilt and verified (9). Speeds 0.5 / 0.7 / 0.9; fixed 0.45 / 0.55.
+- `scripts/analyze_drive_test.py` `region_of`: point-in-polygon instead of bounding boxes (the road sections are
+  rotated); identical labels on 20 000 random track points; road points label correctly.
+- Launched 18:36 UTC: `setsid nohup … run_batch.py` (PID 3245504), log `batch_log.txt`, summary `batch_summary.json`.
+- `scripts/trajectory_outcomes.py` now also gives LiDAR labels per window (`d_min`, `area_new_m2`) and per drive
+  (`d_min_m`, `area_m2`, `lidar_scans`), plus `speed_control` / `fixed_throttle`; `ground_height` test added (10 pass).
+  Cross-check on Step 2 T1: d_min 3.497 m (prototype 3.5), area 1329 m² (prototype 1264 m² used every 2nd scan).
+
+## Step 5 — Batch stopped at the user's request; RViz opened (2026-10-01 ≈ 18:40 UTC)
+- **t04** `experiments/20261001_143705_s3_t04_capture` (E 6, 0.5 m/s): drove, **gate FAIL: ground speed 0.467 vs reported
+  0.6 m/s** (ratio outside ±10 %); IMU 40.6/s. Kept; the low-speed mismatch needs a look before more 0.5 m/s drives.
+- The user asked for RViz and **not to run the remaining batch** ("do not do the 70 run more. for now open the rviz").
+  Stopped `run_batch.py` (PID 3245504, SIGTERM by PID); **t05** (E 9, 0.5 m/s) had just started: interrupted (SIGINT)
+  before its driving loop, so `experiments/20261001_143903_s3_t05_capture` is a partial folder without metadata
+  (aborted, not data). Its three loggers were stopped by PID; Husky at rest (N 41.5, E 8.9), API control released.
+- Done so far in Step 3: F1–F3 (all PASS) and t04 (gate FAIL). Remaining drives (seed 0 ×11, road ×5, seed 1 ×9) not run.
+- RViz: `ros2 launch terrain_geometry terrain.launch.py simulator:=true` (read-only adapter: `getLidarData` and
+  `simGetVehiclePose` at 5 Hz; never controls the vehicles), started detached, log `log/rviz_terrain_20261001.log`;
+  PIDs rviz2 3249092, adapter 3249088, mapper 3249090. Simulator still running.

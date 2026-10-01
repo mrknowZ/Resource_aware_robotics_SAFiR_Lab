@@ -76,3 +76,13 @@ def test_moving_speed_constant_and_dip():
     assert len(m) == len(t)
     assert np.allclose(m[:15], 0.9) and np.allclose(m[-15:], 0.9)
     assert abs(m.min() - 0.3) < 1e-9            # a 1 s average still sees a 1 s dip
+
+
+def test_ground_height_finds_an_obstacle_above_a_tilted_ground():
+    rng = np.random.default_rng(0)
+    xy = rng.uniform(-9, 9, (3000, 2))
+    z = 0.39 + 0.03 * xy[:, 0]                  # sensor 0.39 m above ground, ground tilted (NED: z down)
+    obst = np.array([[5.0, 1.0, 0.39 + 0.15 - 0.8]])   # 0.8 m above the ground at x = 5
+    p = np.vstack([np.c_[xy, z], obst])
+    h = to.ground_height(p)
+    assert np.abs(h[:-1]).max() < 1e-6 and abs(h[-1] - 0.8) < 1e-6

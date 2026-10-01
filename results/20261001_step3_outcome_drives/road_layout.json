@@ -1,0 +1,52 @@
+{
+ "frame": "AirSim NED, Husky spawn frame",
+ "map": "RuralAustralia_Example_01",
+ "seed": "road",
+ "note": "RA01 road, Step 3 (2026-10-01); rectangles are not axis-aligned, see the containment note",
+ "strips": [
+  {
+   "name": "road_se",
+   "surface": "road_se",
+   "polygon_ne_m": [
+    [
+     -4.449,
+     -1.149
+    ],
+    [
+     2.216,
+     -8.603
+    ],
+    [
+     6.689,
+     -4.604
+    ],
+    [
+     0.023,
+     2.851
+    ]
+   ]
+  },
+  {
+   "name": "road_nw",
+   "surface": "road_nw",
+   "polygon_ne_m": [
+    [
+     2.216,
+     -8.603
+    ],
+    [
+     14.213,
+     -22.022
+    ],
+    [
+     18.686,
+     -18.023
+    ],
+    [
+     6.689,
+     -4.604
+    ]
+   ]
+  }
+ ]
+}

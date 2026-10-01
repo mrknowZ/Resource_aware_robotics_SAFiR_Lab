@@ -27,10 +27,19 @@ sys.path.insert(0, str(REPO / "scripts"))
 from check_capture import segment_stats, track_distance  # noqa: E402
 
 
+def _inside(n, e, poly):
+    """Point-in-polygon (ray casting) in (N, E); same result as a bounding box for axis-aligned strips, and correct for
+    rotated ones (the RA01 road sections of 2026-10-01)."""
+    hit = False
+    for (n1, e1), (n2, e2) in zip(poly, poly[1:] + poly[:1]):
+        if (e1 > e) != (e2 > e) and n < n1 + (e - e1) * (n2 - n1) / (e2 - e1):
+            hit = not hit
+    return hit
+
+
 def region_of(n, e, layout):
     for s in layout["strips"]:
-        ns = [p[0] for p in s["polygon_ne_m"]]; es = [p[1] for p in s["polygon_ne_m"]]
-        if min(ns) <= n <= max(ns) and min(es) <= e <= max(es):
+        if _inside(n, e, s["polygon_ne_m"]):
             return s["surface"]
     allp = [p for s in layout["strips"] for p in s["polygon_ne_m"]]
     if min(p[0] for p in allp) <= n <= max(p[0] for p in allp) and min(p[1] for p in allp) <= e <= max(p[1] for p in allp):
