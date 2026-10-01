@@ -1,0 +1,290 @@
+{
+ "by_direction": {
+  "coarse_rock|north": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.9625,
+    "sd": 0.0587
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 8.4486,
+    "sd": 3.7142
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 6.5913,
+    "sd": 2.3232
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 1.78,
+    "sd": 0.5073
+   }
+  },
+  "coarse_rock|south": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.9461,
+    "sd": 0.0373
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 8.1964,
+    "sd": 2.4413
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 6.6731,
+    "sd": 2.7493
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 1.7381,
+    "sd": 0.4678
+   }
+  },
+  "fine_gravel|north": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.9663,
+    "sd": 0.0154
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 4.4725,
+    "sd": 1.8631
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 3.0228,
+    "sd": 1.0508
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.7547,
+    "sd": 0.2553
+   }
+  },
+  "fine_gravel|south": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.9617,
+    "sd": 0.0138
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 4.2055,
+    "sd": 1.4924
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 3.3036,
+    "sd": 1.0815
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.8506,
+    "sd": 0.3281
+   }
+  },
+  "smooth|north": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 1.2466,
+    "sd": 0.0865
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 3.0821,
+    "sd": 2.1747
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 1.9005,
+    "sd": 1.1659
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.0175,
+    "sd": 0.0177
+   }
+  },
+  "smooth|south": {
+   "ratio": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.9682,
+    "sd": 0.0252
+   },
+   "pitch_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 2.7617,
+    "sd": 1.1005
+   },
+   "roll_range": {
+    "n": 22,
+    "drives": 11,
+    "mean": 2.2748,
+    "sd": 1.4852
+   },
+   "Mz": {
+    "n": 22,
+    "drives": 11,
+    "mean": 0.0066,
+    "sd": 0.0053
+   }
+  }
+ },
+ "by_previous": {
+  "coarse_rock|after approach": {
+   "n": 22,
+   "drives": 11,
+   "mean": 0.9393,
+   "sd": 0.038
+  },
+  "coarse_rock|after fine_gravel": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.9559,
+   "sd": 0.0406
+  },
+  "coarse_rock|after smooth": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.977,
+   "sd": 0.0624
+  },
+  "fine_gravel|after approach": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9629,
+   "sd": 0.0129
+  },
+  "fine_gravel|after coarse_rock": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.972,
+   "sd": 0.0185
+  },
+  "fine_gravel|after smooth": {
+   "n": 22,
+   "drives": 11,
+   "mean": 0.9617,
+   "sd": 0.0138
+  },
+  "smooth|after approach": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.9579,
+   "sd": 0.0028
+  },
+  "smooth|after coarse_rock": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9742,
+   "sd": 0.0303
+  },
+  "smooth|after fine_gravel": {
+   "n": 22,
+   "drives": 11,
+   "mean": 1.2466,
+   "sd": 0.0865
+  }
+ },
+ "by_seed_direction": {
+  "coarse_rock|seed0|north": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.977,
+   "sd": 0.0624
+  },
+  "coarse_rock|seed0|south": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9405,
+   "sd": 0.0355
+  },
+  "coarse_rock|seed1|north": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.9371,
+   "sd": 0.0444
+  },
+  "coarse_rock|seed1|south": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.9559,
+   "sd": 0.0406
+  },
+  "fine_gravel|seed0|north": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9629,
+   "sd": 0.0129
+  },
+  "fine_gravel|seed0|south": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9638,
+   "sd": 0.0132
+  },
+  "fine_gravel|seed1|north": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.972,
+   "sd": 0.0185
+  },
+  "fine_gravel|seed1|south": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.958,
+   "sd": 0.015
+  },
+  "smooth|seed0|north": {
+   "n": 14,
+   "drives": 7,
+   "mean": 1.2752,
+   "sd": 0.0785
+  },
+  "smooth|seed0|south": {
+   "n": 14,
+   "drives": 7,
+   "mean": 0.9742,
+   "sd": 0.0303
+  },
+  "smooth|seed1|north": {
+   "n": 8,
+   "drives": 4,
+   "mean": 1.1967,
+   "sd": 0.0806
+  },
+  "smooth|seed1|south": {
+   "n": 8,
+   "drives": 4,
+   "mean": 0.9579,
+   "sd": 0.0028
+  }
+ }
+}

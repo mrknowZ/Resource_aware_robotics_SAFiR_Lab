@@ -101,3 +101,19 @@
 - **Fix:** `--steer-kp 3.0 --lookahead 3.0` (tuning drives: kp 2.0 → mean 0.56 m off the line, kp 3.0 → 0.32 m, max 0.98 m),
   plus a 2.5 m obstacle margin in planning. Use the same settings for every path in a comparison.
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` steps 15–16, `tune.log`.
+
+### Simulated drive overspeeds on smooth downhill ground: the speed controller never brakes (2026-10-01, open)
+- **What happened:** in the 22 BEV drives, smooth-ground windows on northbound drives ran at 1.10–1.25× the 0.9 m/s
+  reference, while gravel and rock on the same stretch, and smooth ground southbound, ran at 0.95–0.98×. Pooled, this
+  looked like "rock is 15 % slower than smooth", a terrain effect it is not.
+- **Why:** the RA01 test-track lane descends ≈ 1.5° northward over N 25–43, and `scripts/drive_straight_capture.py`
+  clips throttle at ≥ 0 (line 273) and holds the brake at 0 while driving (line 275), so downhill it can only coast; on
+  low-resistance smooth ground gravity wins. Throttle is not logged, so the cause is inferred, not measured.
+- **How found:** per-surface speed outcomes (`scripts/trajectory_outcomes.py`) split by direction and by the preceding
+  surface (`breakdown.py`), and the robot's signed pitch per strip.
+- **Fix (not yet applied):** plan Step 2 — let the controller brake when over speed, and log throttle, brake and the
+  reference per control step. Until then, do not read mean speed or time differences between surfaces from these
+  captures without splitting by direction. Vibration labels are unaffected except that northbound smooth samples were
+  driven faster.
+- **Evidence:** `results/20261001_outcome_labels_existing/RESULTS.md` (diagnosis section), `BREAKDOWN.md`,
+  `by_direction.json`, `outcomes_summary.png` panels A–B.

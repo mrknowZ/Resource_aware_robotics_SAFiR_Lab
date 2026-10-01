@@ -1,43 +1,43 @@
-# Handoff — 2026-10-01 (morning UTC)
+# Handoff — 2026-10-01 (afternoon UTC)
 
 Current state for the next session. **Overwrite this file at the end of every session, don't append** (rule in
 `AGENTS.md`); git keeps the history, and older dated handoffs are in `docs/handoffs/`.
 
 ## Verified (with evidence)
-- **Drone vs front-camera BEV, identical samples (simulation).** Both views learn (36–49 % below the constant). Training
-  track: front better for ResNet18/DINOv3 (−0.052 / −0.047); held-out (rearranged) track: drone +6–12 %, not significant;
-  with drone frames registered ≤ 1 m (post-hoc sensitivity), drone significantly better for ResNet18 (+11.6 %) and DINOv2
-  (+18.1 %). Front advantage sits at strip boundaries and does not transfer. Evidence: `results/20261001_bev_vs_drone/RESULTS.md`,
-  every step in its `WORKLOG.md`.
-- **Cost-map drive test (simulation):** planned path 95 % less measured vibration than the straight path
-  (`results/20260930_costmap_drive_test/RESULTS.md`); cost maps `results/20260930_costmap_heldout/`.
-- **Drone tools fixed:** `rae drone up` lifts the landed drone on RA01; `Rig.place` closes the last metres with velocity
-  commands (27/27 placements since). Knowledge base `simulator.md`, `capture.md`.
-- Earlier results unchanged (positive control, Mω, outdoor session 1 committed files only).
+- **New scope, approved:** trajectory-outcome model, inputs drone view + reference trajectory (x, ẋ) with a fixed robot and
+  sensors → outputs time, energy, discovered area, traversability (IMU, ΔV), risk (closest obstacle, tip-over). Plan
+  `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md`, decision D-016 (`docs/status/DECISIONS.md`), commit c4c88ca.
+  Shareable page (private until the user shares it): https://claude.ai/artifact/WFABcsN2tkA7Hu2mJxvoWw
+- **Step 1 done for simulation** (`results/20261001_outcome_labels_existing/RESULTS.md`, every step in `WORKLOG.md`):
+  tilt carries terrain signal (rock − smooth pitch range +5.4° [+4.4, +6.5] uphill, same northbound); mean speed loss
+  very little (uphill rock −2.2 % [−4.2, −0.5], below the 5 % rule fixed beforehand); speed dips and fluctuation larger
+  on rock (exploratory); one straight drive-test run stalled in rock, detours none.
+- **Artifact found:** the simulated speed controller never brakes (`drive_straight_capture.py` lines 273/275), so
+  smooth ground overspeeds 1.10–1.25× on the ≈ 1.5° downhill half of the lane (knowledge base `capture.md`).
+- Tests: `scripts/tests` 42 pass (9 new), `ml/aerial_features/tests` + `ml/costmap` 45 pass. Graph current (191 sources).
+- Earlier results unchanged (positive control, Mω, cost maps, drive test, drone vs front-camera BEV).
 
 ## Changed (commits today, not pushed)
-- 4d50733 drone tools · 85fddb9 front-camera logging + BEV module · 8fca673 captures + paired datasets (`--patch-m`,
-  `--spacing-m`, importer `--imu-from-motion`, `build_front_dataset.py`, `pair_view_datasets.py`) · a82504d session-2
-  protocol + `compare_views.py` · this page's commit: BEV results, knowledge base, indexes.
-- Simulator settings: Husky `front_center` camera pitched −20° (backup `~/Documents/AirSim/settings.json.bak_20261001_before_bev`).
+- 4d50733 · 85fddb9 · 8fca673 · a82504d · b5fb5a8 (drone tools, BEV branch, session-2 protocol, view comparison)
+- c4c88ca plan + D-016 · this page's commit: `scripts/trajectory_outcomes.py` + tests, Step 1 results, knowledge base, indexes.
 
 ## Running or left open
-- Nothing running: simulator stopped, training finished 07:44:57 UTC, no scheduled jobs.
-- Long jobs must be started detached (`setsid nohup … &`): session background tasks are killed after ~30 min
+- Nothing running: simulator stopped, no training, no scheduled jobs.
+- Long jobs must be started detached (`setsid nohup … &`); session background tasks die after ~30 min
   (`docs/knowledge_base/tooling.md`).
-- Uncommitted by choice: the two presentations, `results/20260928_outdoor_s1_overview/`, `results/20260929_rural_australia_figures/`.
+- Uncommitted: the two presentations, `results/20260928_outdoor_s1_overview/`, `results/20260929_rural_australia_figures/`
+  (by the user's choice), and `results/20261001_bev_drone_{seed0,heldout}/` (BEV pipeline logs, 264 KB, never committed;
+  decide whether to add them to the BEV record).
 
 ## Open blockers / decisions for the user
-1. **Session 2 (real Jackal)** — protocol ready: `docs/plans/JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md`. Before it:
-   check whether the **GQ7** is physically fitted (≥ 100 Hz IMU, RTK); free the **field laptop** (139 GB of screencasts;
-   recommended: record to an external SSD ≥ 500 GB, ext4/exFAT); apply the TF fix and the camera entry; the field config
-   `label_band_hz` is still [1, 30] (change to [1, 20] needs the user's OK).
-2. **Desktop disk** 87 GB free (96 %): PlantCLEF 743 GB and Forillon 188 GB are other projects; Trash 60 GB, pip cache 18 GB
-   (user decides; nothing deleted).
-3. `gh` not installed (outdoor session 1 release not reproduced locally).
+1. **Real-energy check (Step 1, real side):** needs the session-1 tables from the private release
+   `field-outdoor-s1-20260926` (`gh auth login`, or a browser download into a folder outside git).
+2. **Session 2 (real Jackal):** protocol `docs/plans/JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md`; add the outcome
+   items from the plan's Step 7 (three speeds, idle minute, slope pass, obstacle pass). GQ7 check, field-laptop storage,
+   TF fix, `label_band_hz` [1, 30] → [1, 20] still need the user.
+3. **Desktop disk** 87 GB free; Trash 60 GB, pip cache 18 GB (user decides).
 
 ## Next gate
-- Real data: session 2 on the Jackal (the simulation cannot settle the drone-vs-ground question; the real ground camera's
-  calibration error must be measured too).
-- Optional in simulation: repeat the view comparison with an equal registration error for both views, or a lower drone
-  error (hover instead of glide), and with Mω.
+- **Plan Step 2 (code, simulator):** brake in the speed controller when over speed; log reference, throttle, steering,
+  brake and collisions per control step; keep stalled drives; 10-minute LiDAR test on the track (fallback: ray probes).
+  Then Step 3: ≈ 30 outcome drives at 0.5 / 0.9 / 1.3 m/s with curves, obstacles, slopes and fixed-throttle runs.

@@ -1,6 +1,6 @@
 # [convert() & make_hercules_fixture()] Cluster
 
-> 99 nodes · cohesion 0.04
+> 100 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -9,11 +9,11 @@
 - [test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L1) (12 connections)
 - [check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L1) (12 connections)
 - [make_hercules_fixture()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py#L25) (11 connections)
+- [nadir_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L263) (11 connections)
 - [stage()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L221) (11 connections)
 - [measure()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L241) (10 connections)
 - [load_nadir_camera_intrinsics()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L225) (10 connections)
 - [import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L1) (10 connections)
-- [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L179) (9 connections)
 - [build_images_manifest()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L295) (9 connections)
 - [preflight()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L272) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L330) (8 connections)
@@ -29,7 +29,7 @@
 - [test_hercules_import_feeds_pipeline_build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L64) (5 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_strip_stats.py#L39) (5 connections)
 - [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L131) (4 connections)
-- *... and 74 more nodes in this community*
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
@@ -40,6 +40,7 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
 - [/home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
@@ -49,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 274 (68%)
-- INFERRED: 126 (32%)
+- EXTRACTED: 275 (68%)
+- INFERRED: 127 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---
