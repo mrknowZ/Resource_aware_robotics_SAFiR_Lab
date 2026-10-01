@@ -156,5 +156,6 @@
 - **Fix (works):** command the climb first (`moveToZAsync`, not joined), then teleport to altitude, then `hoverAsync` at
   once; claim API control only if not already enabled. Use `tt_probe.lift(car, dr, agl)`:
   `python -c "import sys; sys.path.insert(0,'scripts'); import tt_probe as t; c,d=t.clients(); t.lift(c,d,20)"`.
-  **Not yet fixed in `Rig.ensure_airborne`** (so `rae drone up` still fails here).
+  **Fixed 2026-10-01 in `Rig.ensure_airborne`** (climb-first lift tried first): `rae drone up --agl 20` now lifts the
+  landed drone (`results/20261001_bev_vs_drone/WORKLOG.md` step 2).
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 11.

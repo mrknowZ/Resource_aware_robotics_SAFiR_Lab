@@ -88,7 +88,10 @@
 - **Why (observed, root cause unknown):** `Rig.place` sends the drone to a station 4 m ahead of the start in the heading
   direction and needs it within 1.5 m. Printed every second: the drone passes the station, then **settles 2.71 m short**
   and stays, so the ground is never read. Possibly the move controller with the 90° yaw.
-- **Workaround:** place with heading 0°, then `rae husky turn 90` (turns in place), then `tt_capture_run.py --no-place`.
+- **Workaround (2026-10-01 drive test):** place with heading 0°, then `rae husky turn 90`, then `tt_capture_run.py --no-place`.
+- **Fixed 2026-10-01:** `Rig.place` re-sends the drone move (with yaw 0) every 8 s while the drone is not within 1.5 m of
+  its station. Re-sending at the same yaw did not help; the stall also happened once at heading 0 (2.0 m short). Tested:
+  heading 90° ×3 and 0° ×2 all placed (`results/20261001_bev_vs_drone/WORKLOG.md` step 2).
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 14; `drives.log`.
 
 ### Path following: steering gain 0.9 is too weak for bends at 0.9 m/s (2026-10-01)

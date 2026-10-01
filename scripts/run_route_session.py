@@ -173,6 +173,23 @@ class Rig:
             return hp.z_val - (self.drone.simGetVehiclePose("Drone1").position.z_val + DRONE_OFF[2])
         if agl() >= min_agl:
             return True
+        # 2026-10-01: on RA01 the attempts below leave the landed drone on the ground: after a teleport it free-falls
+        # with idle motors. What works (tt_probe.lift, 2026-09-26): command the climb first (not waited on), then
+        # teleport to altitude, then hover at once. Claim API control only if needed: re-enabling it on a drone that
+        # is already flying resets SimpleFlight and drops it.
+        if not self.drone.isApiControlEnabled("Drone1"):
+            self.drone.enableApiControl(True, "Drone1")
+        if self.drone.getMultirotorState("Drone1").landed_state == airsim.LandedState.Landed:
+            self.drone.armDisarm(True, "Drone1")
+        tz = hp.z_val - self.agl - DRONE_OFF[2]
+        self.drone.moveToZAsync(tz, 3.0, vehicle_name="Drone1"); time.sleep(0.3)
+        d = self.drone.simGetVehiclePose("Drone1").position
+        self.drone.simSetVehiclePose(airsim.Pose(airsim.Vector3r(d.x_val, d.y_val, tz), airsim.Quaternionr(0, 0, 0, 1)),
+                                     True, vehicle_name="Drone1")
+        self.drone.hoverAsync(vehicle_name="Drone1"); time.sleep(3.0)
+        if agl() >= min_agl:
+            log(f"    drone airborne ({agl():.1f} m AGL): climb command, then teleport, then hover")
+            return True
         for k in range(3):
             self.drone.enableApiControl(True, "Drone1"); self.drone.armDisarm(True, "Drone1")
             try:
@@ -221,13 +238,22 @@ class Rig:
         sx, sy = n + self.lead * math.cos(heading) - DRONE_OFF[0], e + self.lead * math.sin(heading) - DRONE_OFF[1]
         ref_z = z + 1.0 if z is not None else self.husky()[0].z_val
         sz = ref_z - self.agl - DRONE_OFF[2]
-        self.drone.moveToPositionAsync(sx, sy, sz, 4.0,
-                                       drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
-                                       yaw_mode=airsim.YawMode(False, math.degrees(heading)),
-                                       vehicle_name="Drone1")
-        t0 = time.time(); stable, last = 0, None
+        def go(yaw_deg):
+            self.drone.moveToPositionAsync(sx, sy, sz, 4.0,
+                                           drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                                           yaw_mode=airsim.YawMode(False, yaw_deg), vehicle_name="Drone1")
+        go(math.degrees(heading))
+        t0 = time.time(); stable, last = 0, None; t_cmd, n_cmd = t0, 1
         while time.time() - t0 < wait_s:
             d = self.drone.simGetVehiclePose("Drone1").position
+            # 2026-10-01: with heading 90 deg the drone settled 2.7 m short of the station and stayed there, so every
+            # placement timed out. Re-sending at the same yaw did not help (still 2.7 m short); re-send with yaw 0 every 8 s (worked every time).
+            # The yaw does not matter here: the ground is read at the image centre, straight down.
+            if math.hypot(sx - d.x_val, sy - d.y_val) >= drone_tol_m and time.time() - t_cmd > 8.0:
+                n_cmd += 1; t_cmd = time.time()
+                go(math.degrees(heading) if n_cmd <= 1 else 0.0)
+                log(f"    drone {math.hypot(sx - d.x_val, sy - d.y_val):.1f} m from its station: move re-sent "
+                    f"(try {n_cmd}{', yaw 0' if n_cmd > 1 else ''})")
             near = math.hypot(sx - d.x_val, sy - d.y_val) < drone_tol_m and abs(sz - d.z_val) < 1.5
             g = self.ground_under_drone() if near else None
             if g is not None and last is not None and abs(g - last) < 0.1:
