@@ -100,58 +100,59 @@ sequenceDiagram
     participant P91 as test_fixture_without_allow_fixture_rejected()
     participant P92 as test_quarantine_data_strictly_rejected()
     participant P93 as main()
-    participant P94 as run()
-    participant P95 as fmt_num()
-    participant P96 as session_gate_summary()
-    participant P97 as main()
+    participant P94 as build_front_images()
+    participant P95 as run()
+    participant P96 as fmt_num()
+    participant P97 as session_gate_summary()
     participant P98 as main()
     participant P99 as main()
-    participant P100 as get_pose_and_state()
-    participant P101 as .do_GET()
-    participant P102 as main()
-    participant P103 as step_bootstrap()
-    participant P104 as test_recorder_gracefully_stops_only_its_child()
-    participant P105 as tick()
-    participant P106 as run_all_adversarial_tests()
-    participant P107 as main()
-    participant P108 as find_drone_image_dir()
-    participant P109 as .takeoff_callback()
-    participant P110 as generate_launch_description()
-    participant P111 as main()
-    participant P112 as main()
-    participant P113 as .do_GET()
-    participant P114 as .takeoff_cb()
-    participant P115 as .land_cb()
-    participant P116 as .land_callback()
-    participant P117 as .__init__()
-    participant P118 as ValueError
-    participant P119 as save()
-    participant P120 as sha256()
-    participant P121 as Patches
-    participant P122 as build_model()
-    participant P123 as grid_size()
-    participant P124 as load_manifest()
-    participant P125 as normalization()
-    participant P126 as errors()
-    participant P127 as predictions()
-    participant P128 as main()
-    participant P129 as TerrainMapper
-    participant P130 as test_model_scalar_output_and_frozen_backbone()
-    participant P131 as test_real_model_loading_and_features()
-    participant P132 as test_real_pinned_checkpoint_loads_and_produces_expected_feature_shape()
-    participant P133 as .__init__()
-    participant P134 as test_surface_mesh_generation()
-    participant P135 as .__init__()
-    participant P136 as test_invalid_parameters_and_bounds()
-    participant P137 as test_estimate_flat_ground()
-    participant P138 as test_estimate_steep_slope_obstacle()
-    participant P139 as test_estimate_step_discontinuity()
-    participant P140 as Passive PointCloud2 -> geometric layers. Never publishes control commands.
-    participant P141 as Explicit analytic fixtures; these are not field or simulator results.
-    participant P142 as Unit tests for terrain_geometry.core and terrain_geometry.visualization.
-    participant P143 as .__init__()
+    participant P100 as main()
+    participant P101 as main()
+    participant P102 as get_pose_and_state()
+    participant P103 as .do_GET()
+    participant P104 as main()
+    participant P105 as step_bootstrap()
+    participant P106 as test_recorder_gracefully_stops_only_its_child()
+    participant P107 as tick()
+    participant P108 as run_all_adversarial_tests()
+    participant P109 as main()
+    participant P110 as find_drone_image_dir()
+    participant P111 as .takeoff_callback()
+    participant P112 as generate_launch_description()
+    participant P113 as main()
+    participant P114 as .do_GET()
+    participant P115 as .takeoff_cb()
+    participant P116 as .land_cb()
+    participant P117 as .land_callback()
+    participant P118 as .__init__()
+    participant P119 as ValueError
+    participant P120 as save()
+    participant P121 as sha256()
+    participant P122 as Patches
+    participant P123 as build_model()
+    participant P124 as grid_size()
+    participant P125 as load_manifest()
+    participant P126 as normalization()
+    participant P127 as errors()
+    participant P128 as predictions()
+    participant P129 as main()
+    participant P130 as TerrainMapper
+    participant P131 as test_model_scalar_output_and_frozen_backbone()
+    participant P132 as test_real_model_loading_and_features()
+    participant P133 as test_real_pinned_checkpoint_loads_and_produces_expected_feature_shape()
+    participant P134 as .__init__()
+    participant P135 as test_surface_mesh_generation()
+    participant P136 as .__init__()
+    participant P137 as test_invalid_parameters_and_bounds()
+    participant P138 as test_estimate_flat_ground()
+    participant P139 as test_estimate_steep_slope_obstacle()
+    participant P140 as test_estimate_step_discontinuity()
+    participant P141 as Passive PointCloud2 -> geometric layers. Never publishes control commands.
+    participant P142 as Explicit analytic fixtures; these are not field or simulator results.
+    participant P143 as Unit tests for terrain_geometry.core and terrain_geometry.visualization.
     participant P144 as .__init__()
-    participant P145 as test_parameters_validation()
+    participant P145 as .__init__()
+    participant P146 as test_parameters_validation()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -388,16 +389,16 @@ sequenceDiagram
     P116-->>- P2: return
     P2->>+ P117: calls
     P117-->>- P2: return
-    P1->>+ P118: calls
-    P118-->>- P1: return
+    P2->>+ P118: calls
+    P118-->>- P2: return
     P1->>+ P119: calls
     P119-->>- P1: return
     P1->>+ P120: calls
     P120-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
     P1->>+ P121: calls
     P121-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
     P1->>+ P122: calls
     P122-->>- P1: return
     P1->>+ P123: calls
@@ -406,23 +407,23 @@ sequenceDiagram
     P124-->>- P1: return
     P1->>+ P125: calls
     P125-->>- P1: return
-    P1->>+ P48: calls
-    P48-->>- P1: return
     P1->>+ P126: calls
     P126-->>- P1: return
+    P1->>+ P48: calls
+    P48-->>- P1: return
     P1->>+ P127: calls
     P127-->>- P1: return
     P1->>+ P128: calls
     P128-->>- P1: return
+    P1->>+ P129: calls
+    P129-->>- P1: return
     P0->>+ P9: calls
     P9-->>- P0: return
     P0->>+ P10: calls
     P10-->>- P0: return
     P0->>+ P12: calls
     P12-->>- P0: return
-    P0->>+ P129: uses
-    P129-->>- P0: return
-    P0->>+ P130: calls
+    P0->>+ P130: uses
     P130-->>- P0: return
     P0->>+ P131: calls
     P131-->>- P0: return
@@ -442,18 +443,20 @@ sequenceDiagram
     P138-->>- P0: return
     P0->>+ P139: calls
     P139-->>- P0: return
-    P0->>+ P140: uses
+    P0->>+ P140: calls
     P140-->>- P0: return
     P0->>+ P141: uses
     P141-->>- P0: return
     P0->>+ P142: uses
     P142-->>- P0: return
-    P0->>+ P143: calls
+    P0->>+ P143: uses
     P143-->>- P0: return
     P0->>+ P144: calls
     P144-->>- P0: return
     P0->>+ P145: calls
     P145-->>- P0: return
+    P0->>+ P146: calls
+    P146-->>- P0: return
 ```
 
 ## Connections by Relation

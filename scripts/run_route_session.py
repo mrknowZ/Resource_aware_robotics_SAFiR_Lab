@@ -246,14 +246,19 @@ class Rig:
         t0 = time.time(); stable, last = 0, None; t_cmd, n_cmd = t0, 1
         while time.time() - t0 < wait_s:
             d = self.drone.simGetVehiclePose("Drone1").position
-            # 2026-10-01: with heading 90 deg the drone settled 2.7 m short of the station and stayed there, so every
-            # placement timed out. Re-sending at the same yaw did not help (still 2.7 m short); re-send with yaw 0 every 8 s (worked every time).
-            # The yaw does not matter here: the ground is read at the image centre, straight down.
-            if math.hypot(sx - d.x_val, sy - d.y_val) >= drone_tol_m and time.time() - t_cmd > 8.0:
-                n_cmd += 1; t_cmd = time.time()
-                go(math.degrees(heading) if n_cmd <= 1 else 0.0)
-                log(f"    drone {math.hypot(sx - d.x_val, sy - d.y_val):.1f} m from its station: move re-sent "
-                    f"(try {n_cmd}{', yaw 0' if n_cmd > 1 else ''})")
+            # 2026-10-01: the drone often settles 2-5 m short of the station and stays there (moveToPositionAsync
+            # ignores short moves); re-sending the move helped once and failed the next time (2.1 m, 8 tries). Close
+            # the last metres with velocity commands instead (as drive_straight_capture.py does for station keeping).
+            err = math.hypot(sx - d.x_val, sy - d.y_val)
+            if err >= drone_tol_m * 0.5 and time.time() - t_cmd > 6.0:
+                v = max(0.4, min(1.5, 0.6 * err))
+                self.drone.moveByVelocityZAsync(v * (sx - d.x_val) / err, v * (sy - d.y_val) / err, sz, 1.0,
+                                                drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                                                yaw_mode=airsim.YawMode(False, math.degrees(heading)),
+                                                vehicle_name="Drone1")
+                if not n_cmd % 5:
+                    log(f"    drone {err:.1f} m from its station: closing with velocity commands")
+                n_cmd += 1
             near = math.hypot(sx - d.x_val, sy - d.y_val) < drone_tol_m and abs(sz - d.z_val) < 1.5
             g = self.ground_under_drone() if near else None
             if g is not None and last is not None and abs(g - last) < 0.1:

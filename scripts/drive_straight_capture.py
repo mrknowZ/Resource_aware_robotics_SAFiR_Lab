@@ -91,6 +91,9 @@ def main():
                          "--max-distance is then ignored.")
     ap.add_argument("--path-name", default=None, help="which path of a drive_plan.json (e.g. straight, planned)")
     ap.add_argument("--lookahead", type=float, default=2.0, help="pure-pursuit lookahead (m)")
+    ap.add_argument("--front-hz", type=float, default=0.0,
+                    help="also log the Husky front camera at this rate in its own process (front_camera_logger.py, "
+                         "BEV branch); 0 = off (default)")
     a = ap.parse_args()
     follower, path_info = None, {}
     if a.waypoints is not None:
@@ -219,6 +222,13 @@ def main():
         imu_proc.kill()
         raise SystemExit("IMU logger did not start: " + " | ".join(seen_lines[-5:]))
     print("imu_logger ready: " + seen_lines[-1], flush=True)
+    front_proc = None
+    if a.front_hz > 0:
+        front_proc = subprocess.Popen(
+            [sys.executable, "-u", str(Path(__file__).with_name("front_camera_logger.py")), str(out / "Husky1"),
+             "--hz", str(a.front_hz), "--duration", str(a.duration + 4.0), "--t0-ns", str(t0_ns),
+             "--port", str(a.car_port)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        print(f"front camera logger started ({a.front_hz} Hz)", flush=True)
 
     car.enableApiControl(True, "Husky1")
     ctl = airsim.CarControls()
@@ -390,6 +400,14 @@ def main():
         # waiting out --duration. Parked tail data is useless, and a simulator
         # stopped during that tail used to lose the whole run's IMU (2026-09-24).
         time.sleep(2.0)
+        if front_proc is not None:
+            if front_proc.poll() is None:
+                front_proc.terminate()
+            try:
+                front_out, _ = front_proc.communicate(timeout=15.0)
+                print(front_out.strip()[-300:])
+            except Exception as exc:
+                print(f"front camera logger wait: {exc}"); front_proc.kill()
         if imu_proc.poll() is None:
             imu_proc.terminate()
         try:
@@ -419,6 +437,9 @@ def main():
             "spawn_offsets_ned": spawn, "duration_s": elapsed,
             "frames": nimg, "frames_with_husky_in_footprint": seen,
             "imu_rows": n_imu, "usable_motion_s": round(valid_s, 2),
+            "front_camera_hz": a.front_hz,
+            "front_frames": (len(list((out / "Husky1" / "front_rgb").glob("*.png")))
+                             if (out / "Husky1" / "front_rgb").exists() else 0),
             **({"path": {**path_info, "completed": path_done, "arc_length_reached_m": round(path_s, 2),
                          "cross_track_max_m": round(xte_max, 3),
                          "cross_track_mean_m": round(xte_sum / xte_n, 3) if xte_n else None}} if follower else {}),

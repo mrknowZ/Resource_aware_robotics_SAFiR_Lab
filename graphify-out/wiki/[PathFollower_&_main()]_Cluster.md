@@ -1,31 +1,35 @@
 # [PathFollower & main()] Cluster
 
-> 22 nodes · cohesion 0.14
+> 73 nodes · cohesion 0.04
 
 ## Key Concepts
 
+- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (37 connections)
 - [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (11 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L102) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L48) (8 connections)
+- [telemetry_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L1) (8 connections)
+- [collect()](file:///home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py#L36) (7 connections)
+- [pc_eval_report.py](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L1) (6 connections)
 - [test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (6 connections)
 - [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (6 connections)
+- [boot_diff()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L49) (6 connections)
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L10) (6 connections)
+- [resource_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py#L1) (5 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py#L35) (5 connections)
 - [.point_at()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L40) (4 connections)
 - [.update()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L56) (4 connections)
-- [._project()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L27) (3 connections)
-- [test_initial_heading_and_bad_input()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L42) (3 connections)
-- [yaw_of()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L43) (2 connections)
-- [drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L1) (2 connections)
-- [path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L1) (2 connections)
-- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L14) (2 connections)
-- [Offline tests of scripts/path_follow.py: a unicycle model (0.9 m/s, steering = k](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (2 connections)
-- [test_l_shaped_path()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L32) (2 connections)
-- [test_straight_converges_from_offset()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L27) (2 connections)
-- [test_u_turn_does_not_skip_ahead()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L37) (2 connections)
-- [Pure-pursuit path following for drive_straight_capture.py --waypoints (simulatio](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L1) (1 connections)
-- [Closest point on segments seg..seg+search; returns (segment index, arc length, c](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L28) (1 connections)
-- [Point on the path at arc length s (clamped).](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L41) (1 connections)
-- [Heading (rad, NED) from the start toward the lookahead point: what to face befor](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L52) (1 connections)
-- [Returns (desired heading rad, cross-track m, arc length m, done).](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L57) (1 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/pc_compare_evals.py#L30) (4 connections)
+- [boot_pairs()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L75) (4 connections)
+- [rmse()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L41) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py#L23) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/pc_registration_check.py#L56) (4 connections)
+- [Handler](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py#L270) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_corridor_session.py#L43) (4 connections)
+- [H](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L742) (4 connections)
+- [state_worker()](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L181) (4 connections)
+- **BaseHTTPRequestHandler** (3 connections)
+- *... and 48 more nodes in this community*
 
 ## Class Diagram
 
@@ -39,6 +43,16 @@ classDiagram
         +.initial_heading()
         +.update()
     }
+    class Handler {
+        +resource_dashboard.py()
+        +.log_message()
+        +.do_GET()
+    }
+    class H {
+        +telemetry_dashboard.py()
+        +.log_message()
+        +.do_GET()
+    }
 ```
 
 ## Relationships
@@ -47,14 +61,24 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py](file:///home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py)
 - [/home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py)
+- [/home/holetown/resource_aware_exploration/scripts/pc_compare_evals.py](file:///home/holetown/resource_aware_exploration/scripts/pc_compare_evals.py)
+- [/home/holetown/resource_aware_exploration/scripts/pc_eval_report.py](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py)
+- [/home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py)
+- [/home/holetown/resource_aware_exploration/scripts/pc_registration_check.py](file:///home/holetown/resource_aware_exploration/scripts/pc_registration_check.py)
+- [/home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py](file:///home/holetown/resource_aware_exploration/scripts/plan_routes_from_topview.py)
+- [/home/holetown/resource_aware_exploration/scripts/resource_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py)
+- [/home/holetown/resource_aware_exploration/scripts/run_corridor_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_corridor_session.py)
+- [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
+- [/home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py)
 
 ## Audit Trail
 
-- EXTRACTED: 52 (72%)
-- INFERRED: 20 (28%)
+- EXTRACTED: 173 (67%)
+- INFERRED: 84 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

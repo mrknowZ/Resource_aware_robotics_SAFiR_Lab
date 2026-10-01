@@ -123,53 +123,54 @@ sequenceDiagram
     participant P114 as test_fixture_without_allow_fixture_rejected()
     participant P115 as test_quarantine_data_strictly_rejected()
     participant P116 as main()
-    participant P117 as run()
-    participant P118 as fmt_num()
-    participant P119 as session_gate_summary()
-    participant P120 as main()
+    participant P117 as build_front_images()
+    participant P118 as run()
+    participant P119 as fmt_num()
+    participant P120 as session_gate_summary()
     participant P121 as main()
     participant P122 as main()
-    participant P123 as get_pose_and_state()
-    participant P124 as .do_GET()
-    participant P125 as main()
-    participant P126 as step_bootstrap()
-    participant P127 as test_recorder_gracefully_stops_only_its_child()
-    participant P128 as tick()
-    participant P129 as run_all_adversarial_tests()
-    participant P130 as main()
-    participant P131 as find_drone_image_dir()
-    participant P132 as .takeoff_callback()
-    participant P133 as generate_launch_description()
-    participant P134 as main()
-    participant P135 as main()
-    participant P136 as .do_GET()
-    participant P137 as .takeoff_cb()
-    participant P138 as .land_cb()
-    participant P139 as .land_callback()
-    participant P140 as .__init__()
-    participant P141 as main()
-    participant P142 as read_imu_txt()
-    participant P143 as .__getitem__()
-    participant P144 as read_pose_world_frame()
-    participant P145 as main()
+    participant P123 as main()
+    participant P124 as main()
+    participant P125 as get_pose_and_state()
+    participant P126 as .do_GET()
+    participant P127 as main()
+    participant P128 as step_bootstrap()
+    participant P129 as test_recorder_gracefully_stops_only_its_child()
+    participant P130 as tick()
+    participant P131 as run_all_adversarial_tests()
+    participant P132 as main()
+    participant P133 as find_drone_image_dir()
+    participant P134 as .takeoff_callback()
+    participant P135 as generate_launch_description()
+    participant P136 as main()
+    participant P137 as .do_GET()
+    participant P138 as .takeoff_cb()
+    participant P139 as .land_cb()
+    participant P140 as .land_callback()
+    participant P141 as .__init__()
+    participant P142 as main()
+    participant P143 as read_imu_txt()
+    participant P144 as .__getitem__()
+    participant P145 as read_pose_world_frame()
     participant P146 as main()
     participant P147 as main()
-    participant P148 as .__getitem__()
-    participant P149 as test_hercules_import_feeds_pipeline_build()
-    participant P150 as convert_pose_table()
-    participant P151 as convert_imu_table()
-    participant P152 as test_fixture_domain_rejected_for_real_config()
-    participant P153 as detect_bumper()
-    participant P154 as load_rgb()
-    participant P155 as dark_blob_fraction()
-    participant P156 as grab()
-    participant P157 as get_image()
-    participant P158 as test_missing_husky_imu_raises()
-    participant P159 as test_missing_drone_images_raises()
-    participant P160 as test_gravity_sign_warning_flagged()
-    participant P161 as write_csv()
-    participant P162 as write_provenance_files()
-    participant P163 as patch_features()
+    participant P148 as main()
+    participant P149 as .__getitem__()
+    participant P150 as test_hercules_import_feeds_pipeline_build()
+    participant P151 as convert_pose_table()
+    participant P152 as convert_imu_table()
+    participant P153 as test_fixture_domain_rejected_for_real_config()
+    participant P154 as detect_bumper()
+    participant P155 as load_rgb()
+    participant P156 as dark_blob_fraction()
+    participant P157 as grab()
+    participant P158 as get_image()
+    participant P159 as test_missing_husky_imu_raises()
+    participant P160 as test_missing_drone_images_raises()
+    participant P161 as test_gravity_sign_warning_flagged()
+    participant P162 as write_csv()
+    participant P163 as write_provenance_files()
+    participant P164 as patch_features()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -478,30 +479,30 @@ sequenceDiagram
     P139-->>- P1: return
     P1->>+ P140: calls
     P140-->>- P1: return
+    P1->>+ P141: calls
+    P141-->>- P1: return
     P0->>+ P45: calls
     P45-->>- P0: return
     P0->>+ P53: calls
     P53-->>- P0: return
-    P0->>+ P59: calls
-    P59-->>- P0: return
     P0->>+ P10: calls
     P10-->>- P0: return
+    P0->>+ P59: calls
+    P59-->>- P0: return
     P0->>+ P62: calls
     P62-->>- P0: return
-    P0->>+ P141: calls
-    P141-->>- P0: return
     P0->>+ P142: calls
     P142-->>- P0: return
-    P0->>+ P18: calls
-    P18-->>- P0: return
     P0->>+ P143: calls
     P143-->>- P0: return
+    P0->>+ P18: calls
+    P18-->>- P0: return
     P0->>+ P144: calls
     P144-->>- P0: return
-    P0->>+ P81: calls
-    P81-->>- P0: return
     P0->>+ P145: calls
     P145-->>- P0: return
+    P0->>+ P81: calls
+    P81-->>- P0: return
     P0->>+ P146: calls
     P146-->>- P0: return
     P0->>+ P147: calls
@@ -514,14 +515,14 @@ sequenceDiagram
     P150-->>- P0: return
     P0->>+ P151: calls
     P151-->>- P0: return
-    P0->>+ P116: calls
-    P116-->>- P0: return
     P0->>+ P152: calls
     P152-->>- P0: return
-    P0->>+ P131: calls
-    P131-->>- P0: return
+    P0->>+ P116: calls
+    P116-->>- P0: return
     P0->>+ P153: calls
     P153-->>- P0: return
+    P0->>+ P133: calls
+    P133-->>- P0: return
     P0->>+ P154: calls
     P154-->>- P0: return
     P0->>+ P155: calls
@@ -542,6 +543,8 @@ sequenceDiagram
     P162-->>- P0: return
     P0->>+ P163: calls
     P163-->>- P0: return
+    P0->>+ P164: calls
+    P164-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -550,8 +553,8 @@ sequenceDiagram
 - [[str]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[load_nadir_camera_intrinsics()]] `EXTRACTED`
-- [[build_images_manifest()]] `EXTRACTED`
 - [[aligned_patch()]] `INFERRED`
+- [[build_images_manifest()]] `EXTRACTED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[read_imu_txt()]] `EXTRACTED`

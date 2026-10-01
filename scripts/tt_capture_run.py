@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--path-name", default=None, help="path inside --waypoints (straight, planned)")
     ap.add_argument("--steer-kp", type=float, default=None, help="passed to drive_straight_capture.py (default 0.9)")
     ap.add_argument("--lookahead", type=float, default=None, help="pure-pursuit lookahead, path mode (default 2.0 m)")
+    ap.add_argument("--front-hz", type=float, default=0.0, help="log the Husky front camera too (BEV branch)")
     ap.add_argument("--agl", type=float, default=20.0)
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
@@ -109,7 +110,8 @@ def main():
     cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
            "--distance", f"{(length + 10 if a.waypoints else length):.1f}",
            "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra \
-          + (["--steer-kp", f"{a.steer_kp:g}"] if a.steer_kp is not None else [])
+          + (["--steer-kp", f"{a.steer_kp:g}"] if a.steer_kp is not None else []) \
+          + (["--front-hz", f"{a.front_hz:g}"] if a.front_hz > 0 else [])
     log("running: " + " ".join(cmd))
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     sys.stdout.write(out.stdout[-3000:]); sys.stdout.write(out.stderr[-2000:])

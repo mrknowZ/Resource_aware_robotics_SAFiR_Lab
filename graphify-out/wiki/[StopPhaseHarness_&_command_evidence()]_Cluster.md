@@ -1,6 +1,6 @@
 # [StopPhaseHarness & command_evidence()] Cluster
 
-> 51 nodes · cohesion 0.08
+> 46 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -12,10 +12,8 @@
 - [odometry_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L112) (7 connections)
 - [test_downstream_never_zero_by_deadline_times_out()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L310) (5 connections)
 - [test_exact_p1b_r01_timeline_confirms_stop_and_exits_zero()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L593) (5 connections)
-- [capture_terminal_quiescence_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L386) (4 connections)
 - [evaluate_stop_commands()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L462) (4 connections)
 - [evaluate_stop_odometry()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L602) (4 connections)
-- [update_stop_command_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L419) (4 connections)
 - [test_abort_stop_requires_fresh_upstream_zero_and_stays_abort()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L732) (4 connections)
 - [test_downstream_deceleration_is_allowed_until_first_zero()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L274) (4 connections)
 - [test_downstream_nonzero_after_qualifying_zero_is_sticky()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L294) (4 connections)
@@ -29,7 +27,9 @@
 - [test_any_later_nonzero_command_invalidates_stop()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L251) (2 connections)
 - [test_delayed_stationary_evidence_requires_full_continuous_hold()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L485) (2 connections)
 - [test_downstream_preterminal_zero_is_not_accepted()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L361) (2 connections)
-- *... and 26 more nodes in this community*
+- [test_downstream_zero_deadline_boundary()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L380) (2 connections)
+- [test_late_upstream_zero_does_not_erase_quiescence_snapshot()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L412) (2 connections)
+- *... and 21 more nodes in this community*
 
 ## Class Diagram
 
@@ -57,8 +57,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 175 (82%)
-- INFERRED: 39 (18%)
+- EXTRACTED: 166 (82%)
+- INFERRED: 36 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -11,8 +11,8 @@ sequenceDiagram
     participant P2 as convert()
     participant P3 as main()
     participant P4 as load_nadir_camera_intrinsics()
-    participant P5 as build_images_manifest()
-    participant P6 as aligned_patch()
+    participant P5 as aligned_patch()
+    participant P6 as build_images_manifest()
     participant P7 as main()
     participant P8 as main()
     participant P9 as read_imu_txt()
@@ -124,52 +124,53 @@ sequenceDiagram
     participant P115 as test_load_dino_costmap_with_fixture_weights()
     participant P116 as test_fixture_without_allow_fixture_rejected()
     participant P117 as test_quarantine_data_strictly_rejected()
-    participant P118 as run()
-    participant P119 as fmt_num()
-    participant P120 as session_gate_summary()
-    participant P121 as main()
+    participant P118 as build_front_images()
+    participant P119 as run()
+    participant P120 as fmt_num()
+    participant P121 as session_gate_summary()
     participant P122 as main()
     participant P123 as main()
-    participant P124 as get_pose_and_state()
-    participant P125 as .do_GET()
-    participant P126 as main()
-    participant P127 as step_bootstrap()
-    participant P128 as test_recorder_gracefully_stops_only_its_child()
-    participant P129 as tick()
-    participant P130 as run_all_adversarial_tests()
-    participant P131 as main()
-    participant P132 as .takeoff_callback()
-    participant P133 as generate_launch_description()
-    participant P134 as main()
-    participant P135 as main()
-    participant P136 as .do_GET()
-    participant P137 as .takeoff_cb()
-    participant P138 as .land_cb()
-    participant P139 as .land_callback()
-    participant P140 as .__init__()
-    participant P141 as ValueError
-    participant P142 as save()
-    participant P143 as sha256()
-    participant P144 as grid()
-    participant P145 as main()
-    participant P146 as Predictor
-    participant P147 as dijkstra()
-    participant P148 as path_profile()
-    participant P149 as run_checked()
-    participant P150 as fuse_footprints()
-    participant P151 as .cell_of()
-    participant P152 as git_tracked_counts()
-    participant P153 as unreal_processes()
-    participant P154 as straight_path()
-    participant P155 as .xy_of()
-    participant P156 as port_owners()
-    participant P157 as patch_inside()
-    participant P158 as _get_git_commit()
-    participant P159 as surface_map()
-    participant P160 as ground_footprint()
-    participant P161 as rec_status_loop()
-    participant P162 as truth_medians()
-    participant P163 as main()
+    participant P124 as main()
+    participant P125 as main()
+    participant P126 as get_pose_and_state()
+    participant P127 as .do_GET()
+    participant P128 as main()
+    participant P129 as step_bootstrap()
+    participant P130 as test_recorder_gracefully_stops_only_its_child()
+    participant P131 as tick()
+    participant P132 as run_all_adversarial_tests()
+    participant P133 as main()
+    participant P134 as .takeoff_callback()
+    participant P135 as generate_launch_description()
+    participant P136 as main()
+    participant P137 as .do_GET()
+    participant P138 as .takeoff_cb()
+    participant P139 as .land_cb()
+    participant P140 as .land_callback()
+    participant P141 as .__init__()
+    participant P142 as ValueError
+    participant P143 as save()
+    participant P144 as sha256()
+    participant P145 as grid()
+    participant P146 as main()
+    participant P147 as Predictor
+    participant P148 as dijkstra()
+    participant P149 as path_profile()
+    participant P150 as run_checked()
+    participant P151 as fuse_footprints()
+    participant P152 as .cell_of()
+    participant P153 as git_tracked_counts()
+    participant P154 as unreal_processes()
+    participant P155 as straight_path()
+    participant P156 as .xy_of()
+    participant P157 as port_owners()
+    participant P158 as patch_inside()
+    participant P159 as _get_git_commit()
+    participant P160 as surface_map()
+    participant P161 as ground_footprint()
+    participant P162 as rec_status_loop()
+    participant P163 as truth_medians()
+    participant P164 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -288,8 +289,8 @@ sequenceDiagram
     P54-->>- P1: return
     P1->>+ P55: calls
     P55-->>- P1: return
-    P1->>+ P5: calls
-    P5-->>- P1: return
+    P1->>+ P6: calls
+    P6-->>- P1: return
     P1->>+ P56: calls
     P56-->>- P1: return
     P1->>+ P57: calls
@@ -450,12 +451,12 @@ sequenceDiagram
     P130-->>- P1: return
     P1->>+ P131: calls
     P131-->>- P1: return
-    P1->>+ P23: calls
-    P23-->>- P1: return
     P1->>+ P132: calls
     P132-->>- P1: return
     P1->>+ P133: calls
     P133-->>- P1: return
+    P1->>+ P23: calls
+    P23-->>- P1: return
     P1->>+ P134: calls
     P134-->>- P1: return
     P1->>+ P135: calls
@@ -470,68 +471,68 @@ sequenceDiagram
     P139-->>- P1: return
     P1->>+ P140: calls
     P140-->>- P1: return
-    P0->>+ P141: calls
-    P141-->>- P0: return
+    P1->>+ P141: calls
+    P141-->>- P1: return
     P0->>+ P142: calls
     P142-->>- P0: return
     P0->>+ P143: calls
     P143-->>- P0: return
     P0->>+ P144: calls
     P144-->>- P0: return
+    P0->>+ P145: calls
+    P145-->>- P0: return
     P0->>+ P38: calls
     P38-->>- P0: return
     P0->>+ P42: calls
     P42-->>- P0: return
     P0->>+ P48: calls
     P48-->>- P0: return
-    P0->>+ P6: calls
-    P6-->>- P0: return
-    P0->>+ P145: calls
-    P145-->>- P0: return
+    P0->>+ P5: calls
+    P5-->>- P0: return
+    P0->>+ P146: calls
+    P146-->>- P0: return
     P0->>+ P56: calls
     P56-->>- P0: return
     P0->>+ P59: calls
     P59-->>- P0: return
-    P0->>+ P146: calls
-    P146-->>- P0: return
     P0->>+ P147: calls
     P147-->>- P0: return
     P0->>+ P148: calls
     P148-->>- P0: return
+    P0->>+ P149: calls
+    P149-->>- P0: return
     P0->>+ P61: calls
     P61-->>- P0: return
     P0->>+ P10: calls
     P10-->>- P0: return
-    P0->>+ P149: calls
-    P149-->>- P0: return
     P0->>+ P150: calls
     P150-->>- P0: return
     P0->>+ P151: calls
     P151-->>- P0: return
+    P0->>+ P152: calls
+    P152-->>- P0: return
     P0->>+ P75: calls
     P75-->>- P0: return
     P0->>+ P79: calls
     P79-->>- P0: return
-    P0->>+ P152: calls
-    P152-->>- P0: return
     P0->>+ P153: calls
     P153-->>- P0: return
     P0->>+ P154: calls
     P154-->>- P0: return
     P0->>+ P155: calls
     P155-->>- P0: return
-    P0->>+ P99: calls
-    P99-->>- P0: return
     P0->>+ P156: calls
     P156-->>- P0: return
-    P0->>+ P103: calls
-    P103-->>- P0: return
+    P0->>+ P99: calls
+    P99-->>- P0: return
     P0->>+ P157: calls
     P157-->>- P0: return
-    P0->>+ P107: calls
-    P107-->>- P0: return
+    P0->>+ P103: calls
+    P103-->>- P0: return
     P0->>+ P158: calls
     P158-->>- P0: return
+    P0->>+ P107: calls
+    P107-->>- P0: return
     P0->>+ P159: calls
     P159-->>- P0: return
     P0->>+ P160: calls
@@ -542,6 +543,8 @@ sequenceDiagram
     P162-->>- P0: return
     P0->>+ P163: calls
     P163-->>- P0: return
+    P0->>+ P164: calls
+    P164-->>- P0: return
 ```
 
 ## Connections by Relation

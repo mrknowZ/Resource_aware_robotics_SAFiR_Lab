@@ -123,47 +123,48 @@ sequenceDiagram
     participant P114 as test_fixture_without_allow_fixture_rejected()
     participant P115 as test_quarantine_data_strictly_rejected()
     participant P116 as main()
-    participant P117 as run()
-    participant P118 as fmt_num()
-    participant P119 as session_gate_summary()
-    participant P120 as main()
+    participant P117 as build_front_images()
+    participant P118 as run()
+    participant P119 as fmt_num()
+    participant P120 as session_gate_summary()
     participant P121 as main()
     participant P122 as main()
-    participant P123 as get_pose_and_state()
-    participant P124 as .do_GET()
-    participant P125 as main()
-    participant P126 as step_bootstrap()
-    participant P127 as test_recorder_gracefully_stops_only_its_child()
-    participant P128 as tick()
-    participant P129 as run_all_adversarial_tests()
-    participant P130 as main()
-    participant P131 as find_drone_image_dir()
-    participant P132 as .takeoff_callback()
-    participant P133 as generate_launch_description()
-    participant P134 as main()
-    participant P135 as main()
-    participant P136 as .do_GET()
-    participant P137 as .takeoff_cb()
-    participant P138 as .land_cb()
-    participant P139 as .land_callback()
-    participant P140 as .__init__()
-    participant P141 as validate_splits()
-    participant P142 as test_fixture_training_evaluation_and_integrity()
-    participant P143 as test_evaluate_rejects_backbone_stub_mismatch()
-    participant P144 as test_fixture_training_evaluation_and_integrity()
-    participant P145 as gaussian_smooth_1d()
-    participant P146 as window_labels()
-    participant P147 as read_csv()
-    participant P148 as interpolate_pose()
-    participant P149 as test_view_ranking_projects_xy_not_yx()
-    participant P150 as finite_array()
-    participant P151 as test_hercules_import_feeds_pipeline_build()
-    participant P152 as test_fixture_end_to_end_reproducible()
-    participant P153 as test_unverified_calibration_rejected()
-    participant P154 as test_stationary_data_cannot_generate_dataset()
-    participant P155 as test_clock_offset_and_stale_images_are_rejected()
-    participant P156 as test_gap_during_travel_window_rejected()
-    participant P157 as main()
+    participant P123 as main()
+    participant P124 as main()
+    participant P125 as get_pose_and_state()
+    participant P126 as .do_GET()
+    participant P127 as main()
+    participant P128 as step_bootstrap()
+    participant P129 as test_recorder_gracefully_stops_only_its_child()
+    participant P130 as tick()
+    participant P131 as run_all_adversarial_tests()
+    participant P132 as main()
+    participant P133 as find_drone_image_dir()
+    participant P134 as .takeoff_callback()
+    participant P135 as generate_launch_description()
+    participant P136 as main()
+    participant P137 as .do_GET()
+    participant P138 as .takeoff_cb()
+    participant P139 as .land_cb()
+    participant P140 as .land_callback()
+    participant P141 as .__init__()
+    participant P142 as validate_splits()
+    participant P143 as test_fixture_training_evaluation_and_integrity()
+    participant P144 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P145 as test_fixture_training_evaluation_and_integrity()
+    participant P146 as gaussian_smooth_1d()
+    participant P147 as window_labels()
+    participant P148 as read_csv()
+    participant P149 as interpolate_pose()
+    participant P150 as test_view_ranking_projects_xy_not_yx()
+    participant P151 as finite_array()
+    participant P152 as test_hercules_import_feeds_pipeline_build()
+    participant P153 as test_fixture_end_to_end_reproducible()
+    participant P154 as test_unverified_calibration_rejected()
+    participant P155 as test_stationary_data_cannot_generate_dataset()
+    participant P156 as test_clock_offset_and_stale_images_are_rejected()
+    participant P157 as test_gap_during_travel_window_rejected()
+    participant P158 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -472,14 +473,14 @@ sequenceDiagram
     P139-->>- P1: return
     P1->>+ P140: calls
     P140-->>- P1: return
+    P1->>+ P141: calls
+    P141-->>- P1: return
     P0->>+ P3: calls
     P3-->>- P0: return
     P0->>+ P4: calls
     P4-->>- P0: return
     P0->>+ P5: calls
     P5-->>- P0: return
-    P0->>+ P141: calls
-    P141-->>- P0: return
     P0->>+ P142: calls
     P142-->>- P0: return
     P0->>+ P10: calls
@@ -500,10 +501,10 @@ sequenceDiagram
     P149-->>- P0: return
     P0->>+ P150: calls
     P150-->>- P0: return
-    P0->>+ P87: calls
-    P87-->>- P0: return
     P0->>+ P151: calls
     P151-->>- P0: return
+    P0->>+ P87: calls
+    P87-->>- P0: return
     P0->>+ P152: calls
     P152-->>- P0: return
     P0->>+ P153: calls
@@ -516,6 +517,8 @@ sequenceDiagram
     P156-->>- P0: return
     P0->>+ P157: calls
     P157-->>- P0: return
+    P0->>+ P158: calls
+    P158-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -526,8 +529,8 @@ sequenceDiagram
 - [[save()]] `INFERRED`
 - [[sha256()]] `INFERRED`
 - [[validate_splits()]] `EXTRACTED`
-- [[test_fixture_training_evaluation_and_integrity()]] `INFERRED`
 - [[aligned_patch()]] `EXTRACTED`
+- [[test_fixture_training_evaluation_and_integrity()]] `INFERRED`
 - [[test_evaluate_rejects_backbone_stub_mismatch()]] `INFERRED`
 - [[test_fixture_training_evaluation_and_integrity()]] `INFERRED`
 - [[gaussian_smooth_1d()]] `INFERRED`

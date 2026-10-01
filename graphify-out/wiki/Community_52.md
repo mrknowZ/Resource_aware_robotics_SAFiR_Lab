@@ -1,11 +1,10 @@
 # Community 52
 
-> 2 nodes · cohesion 1.00
+> 1 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [trace_ground_z()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py#L17) (1 connections)
-- [create_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py#L1) (1 connections)
+- [run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py#L1) (0 connections)
 
 ## Relationships
 
@@ -13,11 +12,11 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/create_player_start.py)
+- [/home/holetown/resource_aware_exploration/run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py)
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

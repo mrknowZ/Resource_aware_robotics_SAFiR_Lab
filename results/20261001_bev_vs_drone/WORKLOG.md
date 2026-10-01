@@ -20,3 +20,59 @@ same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" 
   the same heading (90°) did not help (2.7 m short twice); re-sending with yaw 0 did. Final rule: re-send with yaw 0.
   Placements: heading 90° ok ×3 (one from 28 m away: stalled 5.1 m short, fixed by one re-send), heading 0° ok ×2
   (one stalled 2.0 m short, fixed by one re-send). So the stall is not only a yaw effect; the re-sent move fixes it.
+
+### Step 3 — design decisions for the BEV branch
+- **Path into the existing pipeline:** the dataset builder (`ml/aerial_features/pipeline.py`) takes per-run manifests whose
+  images each carry a time and a 3×3 ground(E,N)→pixel homography, and picks the view where the patch lands nearest the
+  image centre with the robot clear of it. A front-camera manifest per run (same poses.csv / imu.csv, front frames, one
+  BEV homography per frame) therefore gives ground-camera patches with **identical labels and patch code**.
+- **Patch size 1.5 m for both views (paper's value, robot footprint), spacing 0.5 m.** Reason: a 5 m patch fits in the
+  90° front camera only from 5 m ahead and then reaches 7.5 m, beyond the paper's ≤ 6 m ground-camera range; a 1.5 m patch
+  fits from 1.5 m. New captures give both views of the same points, so the comparison is exact. New dataset; not directly
+  comparable with the 5 m results.
+- **Ground plane:** gravity-aligned plane at the ground height under the robot, camera rotation including the vehicle's
+  roll/pitch (the paper uses the IMU's roll/pitch for this; here the simulator's own vehicle orientation, i.e. noise-free).
+
+### Step 4 — front camera tilted 20° down
+- `~/Documents/AirSim/settings.json` → `Vehicles.Husky1.Cameras.front_center.Pitch` 0.0 → **−20.0** (comment added in the
+  file). Backup `~/Documents/AirSim/settings.json.bak_20261001_before_bev` (sha256 prefix ebac5aed37322b01, identical to the
+  file before the edit). Readers of this camera checked: `start_cesium_sim.py ground_ahead` only needs a stable depth
+  (any value) — unaffected; `autonomous_avoid_capture.py` and `telemetry_dashboard.py` are not used.
+- Restart (`experiments/20261001_001933_sim_start/`), `rae drone up` ok, Husky placed at (N 11.6, E 9.1) facing north.
+- **Measured camera** (`simGetCameraInfo`, DepthPlanar plane fit over the lower image half): camera pitch −21.4° (mount
+  −20° + vehicle −1.4°), roll −2.8° (vehicle), FOV 89.9°, 1280×720. Height above the fitted ground plane **0.781 m**
+  (rms 0.031 m); camera 0.392 m above the vehicle origin → vehicle origin **0.389 m** above the ground (used as the
+  ground offset). Nearest visible ground 0.73 m.
+
+### Step 5 — front-camera logging and BEV code
+- `ImageResponse` carries the camera position/orientation at capture time (same response), so the per-frame camera pose
+  is exact. One 1280×720 front image takes **~148 ms** over RPC → too slow for the 20 Hz control loop.
+- **New `scripts/front_camera_logger.py`:** own process (like `imu_logger.py`), 2 Hz, saves
+  `Husky1/front_rgb/<t>.png`, `front_camera_pose.txt` (t, camera NED position, quaternion), `front_camera_info.json`.
+  `drive_straight_capture.py --front-hz` starts/stops it; `tt_capture_run.py --front-hz` passes it through. Off by default.
+- **New `ml/aerial_features/front_bev.py`:** `camera_world_to_pixel` (ground (E,N) → pixel homography for a gravity-aligned
+  plane at the ground height; same form as the drone `world_to_pixel`, so `aligned_patch` cuts ground-camera patches with
+  the same code), `build_front_images` (manifest entries; ground height = running median of vehicle z over ±1 s + 0.389 m).
+  Tests `ml/aerial_features/tests/test_front_bev.py` (4 pass): orthonormal rotation; the optical axis meets the ground
+  at h/tan(pitch) and lands on the image centre; right/far/behind; east-facing yaw; a synthetic ray-cast image cut through
+  `aligned_patch` gives the right patch (one pixel 254 instead of 255 from bilinear sampling; tolerance set to > 250).
+
+### Step 6 — seed-0 training track rebuilt; placement fixed properly; first front-camera drive
+- `build_test_track.py --seed 0 --out results/20261001_bev_vs_drone/track_seed0 --ground-cache results/20260926_test_track/ground_grid_collision.npz`:
+  2112 objects, **identical** to `results/20260926_test_track/layout_objects.json`.
+- **Placement failed again** for a north lane start (N 13.5, E 8): drone 2.1 m from its station after 8 re-sent moves.
+  So step 2's "re-send with yaw 0" was not a real fix. **New fix in `Rig.place`:** close the last metres with velocity
+  commands (`moveByVelocityZAsync`, 0.4–1.5 m/s toward the station, every 6 s while > 0.75 m away), as the capture script
+  does for station keeping. **Test:** 5 placements, headings 0/180/90/0/180 at the real lane starts: all ok in 27–34 s.
+- **Test drive** `experiments/20261001_002931_bevtest01_capture` (lane E 8 north, `--front-hz 2`): gates PASS, 73 front
+  frames (2 Hz), drone frames 27/27 with the Husky, **IMU 65.6 genuine updates/s** (lower than 90 without the front
+  logger: rendering the front camera costs frames; closer to the training runs' ~60). Mz: gravel 0.725, smooth 0.028,
+  rock 1.737.
+
+### Step 7 — BEV registration verified
+- `check_strip_edges_in_front_camera.png`: known strip edges projected into four front frames; the rock-strip start lies
+  on the visible start of the rock band. Far edges (> 5 m) are hard to judge by eye.
+- **Decisive check** `check_same_patch_front_vs_drone.png`: the same 1.5 m ground patch (E 8, N 17…41) cut from the front
+  camera through the BEV (2.3–2.6 m ahead) and from the drone frame: the surface matches in **all 9**: fine stones at
+  N 17/19/21, bare ground at N 24/27/30, big rocks at N 36/39/41, and the same fallen branch at N 41 in both views.
+  Objects standing above the ground plane are stretched in the BEV: the paper's projection blur, expected.
