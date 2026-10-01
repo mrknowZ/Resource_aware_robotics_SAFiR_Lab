@@ -72,3 +72,12 @@
 - **`rae check` printed the wrong Welch setting:** the segment table header said "Welch Hann 128" while
   `check_capture.py` computes with the label default (`welch_psd`, periodic Hann, nperseg = min(256, n), 50 %),
   as its own `segments_method` in check JSON records. Fixed the printed text only (2026-09-26); numbers unchanged.
+
+### The speed gate measured straight-line distance; curved path drives would always fail it (2026-10-01)
+- **What happened:** adding path following (`drive_straight_capture.py --waypoints`) for the cost-map drive test.
+- **Why:** `run_route_session.check_run` computed ground speed as the chord (first to last pose) over time. For the
+  planned path (42 m long, 33.5 m start-to-end) that reads ~0.71 m/s against 0.9 reported, beyond the 10 % gate.
+- **How found:** reading `check_run` before the first path drive.
+- **Fix:** path drives (`drive_mode` `waypoints_pure_pursuit_no_lidar`) use the distance along the driven track;
+  straight drives keep the chord, so earlier gate values are unchanged (`tth_run01` still 0.931 m/s).
+- **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 7. **Still to verify on the first real path drive.**

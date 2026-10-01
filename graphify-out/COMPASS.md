@@ -11,7 +11,7 @@
 5. `load_dino_costmap()` (28 edges)
 6. `sha256()` (28 edges)
 7. `FirstMotionWatchdog` (28 edges)
-8. `load()` (24 edges)
+8. `load()` (26 edges)
 9. `build()` (24 edges)
 10. `Parameters` (23 edges)
 

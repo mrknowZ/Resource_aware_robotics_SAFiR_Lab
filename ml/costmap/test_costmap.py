@@ -9,7 +9,7 @@ import pytest
 from PIL import Image
 
 from ml.aerial_features.pipeline import aligned_patch
-from ml.costmap.costmap import (Grid, dijkstra, fuse_footprints, nadir_world_to_pixel, patch_inside,
+from ml.costmap.costmap import (Grid, combine_frames, depth_heights, dijkstra, fuse_footprints, inflate, nadir_world_to_pixel, obstacle_cells, patch_inside,
                                 path_label_fractions, path_profile, straight_path)
 
 
@@ -79,6 +79,71 @@ def test_path_profile_and_fractions():
     prof = path_profile([(0, 0), (0, 1), (0, 2)], vals, 0.5)
     assert prof['length_m'] == 1.0 and np.isclose(prof['integral'], 0.5 * 1 + 0.5 * 3)
     assert path_label_fractions([(0, 0), (0, 1), (0, 2)], lab, 0.5) == {'a': 0.5, 'b': 0.5}
+
+
+def _nadir_depth(height_fn, alt=20., w=256, h=144, hfov=90.):
+    """Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is height_fn(E, N).
+    Solved per pixel by fixed-point iteration on the ray (planar depth = alt - height)."""
+    f = (w / 2) / math.tan(math.radians(hfov) / 2)
+    v, u = np.mgrid[0:h, 0:w]
+    du, dv = (u + .5 - w / 2) / f, -(v + .5 - h / 2) / f
+    d = np.full((h, w), alt)
+    for _ in range(30):
+        d = alt - height_fn(du * d, dv * d)
+    return d
+
+
+def _bump(e0, n0, peak=2.0, sigma=1.5):
+    """Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled box makes it oscillate)."""
+    return lambda e, n: peak * np.exp(-((e - e0) ** 2 + (n - n0) ** 2) / (2 * sigma ** 2))
+
+
+def test_depth_heights_slope_is_not_raised_but_a_bump_is():
+    b = _bump(6., -3.)
+    ground = lambda e, n: 0.05 * e + 0.02 * n + b(e, n)    # 5 % and 2 % slope plus a 2 m bump
+    east, north, height, slope = depth_heights(_nadir_depth(ground), (0., 0.), 0., 90.)
+    r = np.hypot(east - 6, north + 3)
+    assert height[r < 0.3].min() > 1.8
+    assert np.abs(height[r > 6]).max() < 0.15
+
+
+def test_depth_heights_broad_mound_is_ground():
+    # a 0.6 m mound wider than the 8 m ground window (sigma 6 m) and a 2 m bush-sized bump: only the bump is
+    # raised; the mound stays well under the 0.5 m obstacle threshold (opening theory: ~0.6 (1 - e^-(16/72)) = 0.12)
+    ground = lambda e, n: 0.6 * np.exp(-((e + 10) ** 2 + n ** 2) / (2 * 6. ** 2)) + _bump(8., 0., sigma=0.8)(e, n)
+    east, north, height, slope = depth_heights(_nadir_depth(ground), (0., 0.), 0., 90.)
+    assert np.abs(height[np.hypot(east + 10, north) < 6]).max() < 0.25
+    assert height[np.hypot(east - 8, north) < 0.2].min() > 1.7
+
+
+def test_depth_heights_yaw_places_points_correctly():
+    # bump 5 m ahead of the camera in its own frame; with heading east it must land 5 m east of the centre
+    east, north, height, slope = depth_heights(_nadir_depth(_bump(0., 5.)), (10., 20.), math.pi / 2, 90.)
+    top = height > 1.8
+    assert abs(east[top].mean() - 15.) < 0.1 and abs(north[top].mean() - 20.) < 0.1
+
+
+def test_obstacle_rules_tall_sharp_and_slope():
+    # gentle 0.6 m ramp (not steep) at the south image edge, a 0.6 m steep post, a 2 m smooth bump
+    post = lambda e, n: np.where((np.abs(e + 6) < .3) & (np.abs(n - 2) < .3), 0.6, 0.)
+    ground = lambda e, n: 0.1 * np.clip(-n - 4, 0, None) + post(e, n) + _bump(8., 2.)(e, n)
+    east, north, height, slope = depth_heights(_nadir_depth(ground), (0., 0.), 0., 90.)
+    g = Grid(-15, -11, 15, 11, 0.5)
+    obs, seen = obstacle_cells(g, east, north, height, slope)
+    assert obs[g.cell_of((8., 2.))] and obs[g.cell_of((-6., 2.))]
+    gx, gy = g.centres()
+    assert not obs[gy < -5].any()                      # the ramp is never an obstacle
+    assert obs.sum() < 60
+
+
+def test_combine_frames_and_inflate():
+    a, b = np.zeros((4, 4), bool), np.zeros((4, 4), bool)
+    sa, sb = np.ones((4, 4), bool), np.zeros((4, 4), bool); sb[:, 2:] = True
+    a[0, 0] = a[0, 3] = True; b[1, 3] = True              # (0,3): A says yes, B (sees it) says no
+    obs, seen = combine_frames([(a, sa), (b, sb)])
+    assert obs[0, 0] and not obs[0, 3] and not obs[1, 3] and seen.all()
+    grown = inflate(obs, 0.5, 1.0)
+    assert grown[0, 2] and grown[2, 0] and not grown[2, 2] and grown.sum() == 6
 
 
 def test_grid_cell_roundtrip():

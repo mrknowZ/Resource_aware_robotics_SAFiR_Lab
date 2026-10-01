@@ -5,12 +5,12 @@
 ## Key Concepts
 
 - [Rig](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L124) (16 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L396) (14 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L402) (14 connections)
 - [.husky()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L131) (11 connections)
 - [log()](file:///home/holetown/resource_aware_exploration/scripts/test_husky_physics.py#L37) (11 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py#L52) (10 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L210) (9 connections)
 - [.rescue()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L151) (8 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py#L48) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L50) (8 connections)
 - [Planner](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L61) (7 connections)
 - [.ensure_airborne()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L165) (7 connections)
@@ -73,8 +73,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 166 (73%)
-- INFERRED: 62 (27%)
+- EXTRACTED: 166 (72%)
+- INFERRED: 64 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

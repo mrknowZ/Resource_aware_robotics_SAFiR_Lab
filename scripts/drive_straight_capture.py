@@ -84,7 +84,27 @@ def main():
                          "0 = run for --duration. Routes are planned to an end point.")
     ap.add_argument("--car-port", type=int, default=41452)
     ap.add_argument("--tag", default="straight")
+    ap.add_argument("--waypoints", type=Path, default=None,
+                    help="follow a path instead of holding a heading (pure pursuit, scripts/path_follow.py): JSON "
+                         "with 'waypoints_ned' [[N, E], ...] in the Husky frame, or a drive_plan.json from "
+                         "plan_drive_paths.py together with --path-name. The drive stops at the end of the path; "
+                         "--max-distance is then ignored.")
+    ap.add_argument("--path-name", default=None, help="which path of a drive_plan.json (e.g. straight, planned)")
+    ap.add_argument("--lookahead", type=float, default=2.0, help="pure-pursuit lookahead (m)")
     a = ap.parse_args()
+    follower, path_info = None, {}
+    if a.waypoints is not None:
+        from path_follow import PathFollower
+        plan = json.loads(a.waypoints.read_text())
+        rec = plan["paths"][a.path_name] if a.path_name else plan
+        pts = rec["waypoints_ned"] if isinstance(rec, dict) else rec
+        if a.reverse_at_m > 0:
+            raise SystemExit("--waypoints and --reverse-at-m cannot be combined")
+        follower = PathFollower(pts, a.lookahead)
+        path_info = {"waypoints_file": str(a.waypoints), "path_name": a.path_name, "path_length_m": follower.length,
+                     "lookahead_m": a.lookahead, "waypoints_ned": follower.pts}
+        print(f"following {len(follower.pts)} waypoints, {follower.length:.1f} m "
+              f"({a.waypoints}{':' + a.path_name if a.path_name else ''})")
 
     car = airsim.CarClient(port=a.car_port); car.confirmConnection()
     drone = airsim.MultirotorClient(port=41451); drone.confirmConnection()
@@ -106,7 +126,13 @@ def main():
     ground = hp0.position.z_val
     target_z = ground + off[2] - a.hover_agl
     half_fov = a.hover_agl * math.tan(math.radians(30.0))
-    hold = math.radians(a.heading_deg) if a.heading_deg is not None else yaw_of(hp0.orientation)
+    hold = (math.radians(a.heading_deg) if a.heading_deg is not None
+            else follower.initial_heading() if follower else yaw_of(hp0.orientation))
+    if follower:
+        d0 = math.dist((hp0.position.x_val, hp0.position.y_val), follower.pts[0])
+        print(f"Husky is {d0:.2f} m from the first waypoint")
+        if d0 > 2.0:
+            raise SystemExit("the Husky is more than 2 m from the first waypoint; place it there first")
     start_xy = (hp0.position.x_val, hp0.position.y_val)
     origin_xy = start_xy
     print(f"ground={ground:.3f}  drone target z={target_z:.3f}  "
@@ -207,6 +233,7 @@ def main():
     nimg = seen = 0
     direction = 1.0
     valid_s = 0.0
+    xte_max = xte_sum = 0.0; xte_n = 0; path_s = 0.0; path_done = False
     t_start = time.time()
     print(f"\n*** DRIVING {a.duration:.0f}s at {a.target_speed:.2f} m/s -- no LiDAR ***\n")
     try:
@@ -218,7 +245,14 @@ def main():
             spd = float(cs.speed)
             hyaw = yaw_of(hp.orientation)
 
-            want = hold if direction > 0 else hold + math.pi
+            if follower:
+                want, xte, path_s, path_done = follower.update(hp.position.x_val, hp.position.y_val)
+                xte_max = max(xte_max, xte); xte_sum += xte; xte_n += 1
+                if path_done:
+                    print(f"reached the end of the path ({path_s:.1f} of {follower.length:.1f} m)", flush=True)
+                    break
+            else:
+                want = hold if direction > 0 else hold + math.pi
             err = math.atan2(math.sin(want - hyaw), math.cos(want - hyaw))
             ctl.steering = max(-1.0, min(1.0, a.steer_kp * err))
             e_v = a.target_speed - spd
@@ -249,7 +283,7 @@ def main():
                     break
                 stuck_ref[:] = [now, hp.position.x_val, hp.position.y_val]
 
-            if a.max_distance > 0 and math.hypot(hp.position.x_val - origin_xy[0],
+            if a.max_distance > 0 and not follower and math.hypot(hp.position.x_val - origin_xy[0],
                                                  hp.position.y_val - origin_xy[1]) >= a.max_distance:
                 print(f"reached planned distance {a.max_distance:.1f} m", flush=True)
                 break
@@ -317,7 +351,8 @@ def main():
                 el = time.time() - t_start
                 print(f"t={el:6.1f}s spd={spd:5.2f} hdg_err={math.degrees(err):+6.1f}deg "
                       f"usable={valid_s:6.1f}s husky={gap:5.2f}/{half_fov:4.1f}m "
-                      f"{'SEEN' if gap < half_fov else 'OUT '} frames={nimg}", flush=True)
+                      f"{'SEEN' if gap < half_fov else 'OUT '} frames={nimg}"
+                      + (f" path={path_s:5.1f}/{follower.length:.1f}m xte={xte:4.2f}m" if follower else ""), flush=True)
             i += 1
             rest = dt - (time.time() - tick)
             if rest > 0:
@@ -364,10 +399,11 @@ def main():
             imu_proc.kill()
         n_imu = sum(1 for _ in imu_path.open()) if imu_path.exists() else 0
         (out / "metadata.json").write_text(json.dumps({
-            "created": stamp, "drive_mode": "autonomous_straight_no_lidar",
+            "created": stamp,
+            "drive_mode": "waypoints_pure_pursuit_no_lidar" if follower else "autonomous_straight_no_lidar",
             "human_teleop": False,
-            "note": "Heading-hold driving with closed-loop speed. No LiDAR call is "
-                    "made anywhere, avoiding the UnrealLidarSensor segfault.",
+            "note": ("Path following (pure pursuit) " if follower else "Heading-hold driving ") +
+                    "with closed-loop speed. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
             "ground_ned_z": ground, "clock": "simulator", "t0_ns": t0_ns,
             "clock_reference": "clock_reference.txt",
             "hover_agl_m": a.hover_agl, "lead_m": a.lead,
@@ -383,6 +419,9 @@ def main():
             "spawn_offsets_ned": spawn, "duration_s": elapsed,
             "frames": nimg, "frames_with_husky_in_footprint": seen,
             "imu_rows": n_imu, "usable_motion_s": round(valid_s, 2),
+            **({"path": {**path_info, "completed": path_done, "arc_length_reached_m": round(path_s, 2),
+                         "cross_track_max_m": round(xte_max, 3),
+                         "cross_track_mean_m": round(xte_sum / xte_n, 3) if xte_n else None}} if follower else {}),
         }, indent=2) + "\n")
         print(f"\nDONE frames={nimg} ({seen} with the Husky in frame) "
               f"imu_rows={n_imu} usable={valid_s:.1f}s -> {out}")

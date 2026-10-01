@@ -7,6 +7,7 @@ because of the 2026-09-17 fabrication incident (see `AGENTS.md`, "Research Integ
 | File | What it tests | Status |
 |---|---|---|
 | `test_research_integrity.py` | `scripts/loro_cv.py`: a failed child command keeps its log and stops the run; incomplete, duplicated, NaN or mismatched predictions are rejected; an existing fold folder is never overwritten; site leakage is rejected. `scripts/import_scripted_capture.py`: staging uses the explicit historical settings file; pose dropouts are reported without modifying the fixture; an unknown clock is not certified. Fixtures come from `ml.aerial_features.hercules_fixture`. | test (12 tests; pass) |
+| `test_path_follow.py` | `scripts/path_follow.py` (pure pursuit) on a simulated unicycle: converges from an offset, follows an L-shape and a U-turn without skipping ahead, rejects bad input. Not an integrity guard; kept here with the other script tests. | test (4 tests; pass) |
 
 ## How to run
 

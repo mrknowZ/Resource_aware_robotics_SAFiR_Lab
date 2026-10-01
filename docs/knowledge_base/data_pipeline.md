@@ -68,3 +68,17 @@
 - **How found:** printing every frame's metadata before cutting patches.
 - **Fix:** use only `_E5` and `_E8` frames; always place frames by their metadata, never by the file name.
 - **Evidence:** `results/20260926_test_track_heldout/frames/*.json`; `results/20260930_costmap_heldout/RESULTS.md`.
+
+### Obstacles from survey depth: a single ground fit and image edges both fake obstacles (2026-10-01)
+- **What happened:** the cost map (like the paper's) has no obstacle layer, so a drive plan could cross trees. The first
+  obstacle mask from the 20 m survey depth (height above one quadratic ground fit > 0.5 m) blocked plain dirt at the
+  planned start.
+- **Why:** (1) one smooth surface cannot follow local terrain (0.3–0.7 m of "height" south of the track); (2) after
+  adding a local-ground filter (8 m grey-scale opening), a slope within ~4 m of an image edge still leaves up to ~0.5 m,
+  because the filter cannot see the lower ground beyond the edge.
+- **How found:** printing the height grid around the start and comparing with the photo (plain dirt).
+- **Fix:** obstacle = taller than 1 m, or taller than 0.4 m with steep sides (> 45°); all frames that see a cell must
+  agree; the already-driven track area is exempt. Obstacles then match the photos (trees, fallen logs, the parked
+  Husky). Depth FOV is the AirSim default 90° (verified by overlay; only the Scene image has capture settings).
+- **Where:** `ml/costmap/costmap.py` (`depth_heights`, `obstacle_cells`, `combine_frames`, `inflate`),
+  `scripts/plan_drive_paths.py`. **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` steps 2–5.

@@ -53,6 +53,89 @@ def patch_inside(world_to_pixel, width, height, xy, patch_m, margin_px=2):
                 and u.max() <= width - 1 - margin_px and v.max() <= height - 1 - margin_px)
 
 
+def _running(a, k, fn):
+    """Running min or max over a centred window of k pixels along both axes (separable; edges padded)."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    for axis in (0, 1):
+        pad = [(0, 0), (0, 0)]; pad[axis] = (k // 2, k - 1 - k // 2)
+        a = fn(sliding_window_view(np.pad(a, pad, mode='edge'), k, axis=axis), axis=-1)
+    return a
+
+
+def depth_heights(depth, centre_xy, yaw_ned_rad, hfov_deg, ground_window_m=8.0, raised_m=0.3, iterations=4):
+    """Nadir DepthPlanar image -> world (E, N) of every pixel, its height above the local ground, and the local
+    steepness of the surface (|gradient|, m/m).
+
+    Ground in two stages: (1) a quadratic surface over the camera-plane offsets, refitted without points more than
+    raised_m above it (removes camera tilt and broad slope); (2) a grey-scale opening (running min, then max) of the
+    remaining relief over ground_window_m, which keeps relief wider than the window (mounds, embankments) as ground
+    and leaves narrower objects (trees, bushes, posts) as raised. Within ground_window_m/2 of the image edge a slope can
+    leave false height (the filter cannot see the lower ground beyond the edge); steepness does not have that problem.
+    Same camera convention as nadir_world_to_pixel: image up = heading (yaw_ned), right = heading + 90 deg.
+    Returns four flat arrays (finite pixels only)."""
+    d = np.asarray(depth, dtype=float)
+    if d.ndim != 2 or not 0 < hfov_deg < 180 or ground_window_m <= 0:
+        raise ValueError('invalid depth image, FOV or ground window')
+    h, w = d.shape; f = (w / 2) / math.tan(math.radians(hfov_deg) / 2)
+    v, u = np.mgrid[0:h, 0:w]
+    ok = np.isfinite(d) & (d > 0) & (d < 1e4)
+    if ok.mean() < 0.5:
+        raise ValueError('depth image mostly invalid')
+    d = np.where(ok, d, np.median(d[ok]))   # invalid pixels: neutral value for the filters, dropped at the end
+    right = (u + 0.5 - w / 2) / f * d
+    forward = -(v + 0.5 - h / 2) / f * d
+    a = np.stack([np.ones_like(right), right, forward, right ** 2, right * forward, forward ** 2], -1)
+    use = ok.copy()
+    for _ in range(iterations):
+        coef, *_ = np.linalg.lstsq(a[use], d[use], rcond=None)
+        relief = a @ coef - d            # positive = closer to the camera than the ground = raised
+        use = ok & (relief < raised_m)
+    px_m = np.median(d[ok]) / f          # ground size of one depth pixel
+    k = max(3, int(round(ground_window_m / px_m)) | 1)
+    height = relief - _running(_running(relief, k, np.min), k, np.max)
+    gy, gx = np.gradient(-d)             # surface height change per pixel (planar depth decreases upwards)
+    slope = np.hypot(gx, gy) / px_m
+    c, s = math.cos(yaw_ned_rad), math.sin(yaw_ned_rad)
+    east = centre_xy[0] + c * right + s * forward
+    north = centre_xy[1] - s * right + c * forward
+    return east[ok], north[ok], height[ok], slope[ok]
+
+
+def obstacle_cells(grid, east, north, height, slope, tall_m=1.0, sharp_m=0.4, steep=1.0):
+    """Raw obstacle cells of ONE frame: a cell is an obstacle if it holds a point higher than tall_m, or higher
+    than sharp_m on a surface steeper than `steep` (1.0 = 45 deg). Returns (obstacle, seen) boolean grids."""
+    c = np.floor((np.asarray(east) - grid.x0) / grid.cell).astype(int)
+    r = np.floor((np.asarray(north) - grid.y0) / grid.cell).astype(int)
+    inside = (r >= 0) & (r < grid.rows) & (c >= 0) & (c < grid.cols)
+    seen = np.zeros(grid.shape, bool); seen[r[inside], c[inside]] = True
+    height, slope = np.asarray(height), np.asarray(slope)
+    raised = inside & ((height > tall_m) | ((height > sharp_m) & (slope > steep)))
+    hit = np.zeros(grid.shape, bool); hit[r[raised], c[raised]] = True
+    return hit, seen
+
+
+def combine_frames(per_frame):
+    """[(obstacle, seen), ...] -> (obstacle, seen): a cell is an obstacle only if EVERY frame that sees it says so
+    (an image-edge artefact appears in one frame, a real object in all of them)."""
+    n_seen = sum(s.astype(int) for _, s in per_frame)
+    n_hit = sum((o & s).astype(int) for o, s in per_frame)
+    return (n_seen > 0) & (n_hit == n_seen), n_seen > 0
+
+
+def inflate(mask, cell_m, radius_m):
+    """Grow a boolean grid by a disc of radius_m."""
+    k = int(math.ceil(radius_m / cell_m)); grown = mask.copy()
+    rows, cols = np.nonzero(mask)
+    for dr in range(-k, k + 1):
+        for dc in range(-k, k + 1):
+            if math.hypot(dr, dc) * cell_m > radius_m:
+                continue
+            rr, cc = rows + dr, cols + dc
+            keep = (rr >= 0) & (rr < mask.shape[0]) & (cc >= 0) & (cc < mask.shape[1])
+            grown[rr[keep], cc[keep]] = True
+    return grown
+
+
 class Grid:
     """Regular map grid: cell (r, c) has centre (x0 + (c+0.5)*cell, y0 + (r+0.5)*cell)."""
 

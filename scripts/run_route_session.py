@@ -360,7 +360,13 @@ def check_run(run_dir, stdout):
     if len(mv) and rep.size:
         s = t >= t[mv[0]] + 2.0
         if s.sum() > 3:
-            gs = math.dist(xy[s][0], xy[s][-1]) / (t[s][-1] - t[s][0])
+            # straight drives: chord (unchanged); path drives (--waypoints) curve, so the chord under-reads the
+            # ground speed (42 m path, 33.5 m chord -> 0.79x); use the distance along the driven track instead
+            if m.get("drive_mode") == "waypoints_pure_pursuit_no_lidar":
+                dist = float(np.hypot(*np.diff(xy[s], axis=0).T).sum())
+            else:
+                dist = math.dist(xy[s][0], xy[s][-1])
+            gs = dist / (t[s][-1] - t[s][0])
             res["ground_speed"] = round(gs, 3); res["reported_speed"] = round(float(np.median(rep)), 3)
     d = np.loadtxt(run_dir / "Drone1" / "pose_world_frame.txt", ndmin=2)
     tilt = np.degrees(np.arccos(np.clip(1 - 2 * (d[:, 5] ** 2 + d[:, 6] ** 2), -1, 1)))

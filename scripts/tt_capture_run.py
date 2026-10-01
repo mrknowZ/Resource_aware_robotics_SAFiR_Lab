@@ -14,6 +14,10 @@ Steps
 
 Usage (herculesvenv python):
     tt_capture_run.py --run 1 --lane-e 8 --direction north
+    tt_capture_run.py --run 1 --waypoints <drive_plan.json> --path-name planned --tag-prefix cm_planned \
+        --layout-dir results/20260926_test_track_heldout
+  With --waypoints the Husky is placed on the first waypoint facing along the path and follows it
+  (drive_straight_capture.py --waypoints, pure pursuit); the drive ends at the last waypoint.
 Frames: session AirSim NED (= Husky frame). Never commands a physical robot.
 """
 import argparse
@@ -48,8 +52,10 @@ def inside(n, e, poly):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=int, required=True)
-    ap.add_argument("--lane-e", type=float, required=True)
-    ap.add_argument("--direction", choices=["north", "south"], required=True)
+    ap.add_argument("--lane-e", type=float, default=None, help="straight lanes: lane easting (m)")
+    ap.add_argument("--direction", choices=["north", "south"], default=None, help="straight lanes: direction")
+    ap.add_argument("--waypoints", type=Path, default=None, help="drive_plan.json from plan_drive_paths.py")
+    ap.add_argument("--path-name", default=None, help="path inside --waypoints (straight, planned)")
     ap.add_argument("--agl", type=float, default=20.0)
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
@@ -57,9 +63,23 @@ def main():
                     help="folder with layout.json / layout_objects.json (default: results/20260926_test_track, "
                          "the seed-0 track; e.g. results/20260926_test_track_heldout for the H6 held-out track)")
     a = ap.parse_args()
-    heading = 0.0 if a.direction == "north" else 180.0
-    n0, n1 = (N_SOUTH, N_NORTH) if a.direction == "north" else (N_NORTH, N_SOUTH)
-    length = abs(n1 - n0)
+    extra = []
+    if a.waypoints:
+        from path_follow import PathFollower
+        wp_file = a.waypoints.resolve()
+        pts = json.loads(wp_file.read_text())["paths"][a.path_name]["waypoints_ned"]
+        fol = PathFollower(pts)
+        heading = round(math.degrees(fol.initial_heading()), 2)
+        (n0, e0), (n1, e1) = pts[0], pts[-1]
+        length = fol.length
+        a.lane_e, a.direction = e0, f"path:{a.path_name}"
+        extra = ["--waypoints", str(wp_file), "--path-name", a.path_name]
+    elif a.lane_e is None or a.direction is None:
+        ap.error("give --lane-e and --direction, or --waypoints and --path-name")
+    else:
+        heading = 0.0 if a.direction == "north" else 180.0
+        n0, n1 = (N_SOUTH, N_NORTH) if a.direction == "north" else (N_NORTH, N_SOUTH)
+        length = abs(n1 - n0)
     tag = f"{a.tag_prefix}{a.run:02d}"
     layout_dir = a.layout_dir if a.layout_dir.is_absolute() else REPO / a.layout_dir
     LAYOUT = layout_dir / "layout.json"
@@ -81,8 +101,10 @@ def main():
         log(f"Husky at ({p.x_val:.2f},{p.y_val:.2f}) heading {math.degrees(yaw):.1f} (off {off:+.1f})")
         if abs(off) > 2.0:
             subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:g}"], cwd=REPO, check=False)
-    cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}", "--distance", f"{length:g}",
-           "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"]
+    # with --waypoints the drive stops at the path end; --distance then only sets rae's time limit (length/speed + 25 s)
+    cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
+           "--distance", f"{(length + 10 if a.waypoints else length):.1f}",
+           "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra
     log("running: " + " ".join(cmd))
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     sys.stdout.write(out.stdout[-3000:]); sys.stdout.write(out.stderr[-2000:])
@@ -105,7 +127,10 @@ def main():
     route = {"run": tag, "capture_dir": str(cap.relative_to(REPO)), "created": datetime.now().isoformat(timespec="seconds"),
              "frame": layout["frame"], "map": layout["map"], "layout": str(LAYOUT.relative_to(REPO)),
              "layout_version": lo.get("spec", {}).get("name"), "layout_seed": layout["seed"],
-             "start_ne_planned": [n0, a.lane_e], "end_ne_planned": [n1, a.lane_e], "heading_deg": heading,
+             "start_ne_planned": [n0, a.lane_e], "end_ne_planned": [n1, e1 if a.waypoints else a.lane_e],
+             "heading_deg": heading,
+             **({"waypoints_file": str(wp_file.relative_to(REPO)), "path_name": a.path_name,
+                 "path_length_m": round(length, 2)} if a.waypoints else {}),
              "length_m": length, "direction": a.direction, "lane_e_m": a.lane_e,
              "start_ne_actual": [round(float(pose[0, 1]), 3), round(float(pose[0, 2]), 3)],
              "end_ne_actual": [round(float(pose[-1, 1]), 3), round(float(pose[-1, 2]), 3)],
