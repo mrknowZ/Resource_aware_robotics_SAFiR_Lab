@@ -24,6 +24,8 @@ Comparison models: DINOv2 and DINOv3, explicitly requested by the user. Neither 
 
 Frontier exploration, full energy/compute-aware mission utility, degraded modes, JAFAR and reinforcement learning are outside the immediate deliverable. Do not remove historical implementation or claim these are completed.
 
+**Update 2026-10-01 (D-016):** trajectory-outcome prediction is now in scope — time, energy (from verified battery voltage and current only), discovered area, speed loss ΔV and risk, predicted from the aerial view and a reference trajectory ([plan](TRAJECTORY_OUTCOME_PLAN_2026-10-01.md)). Frontier exploration as a planner, degraded modes, JAFAR and reinforcement learning remain deferred.
+
 ## Machines and constraints
 
 Desktop: HERCULES, preprocessing, training and offline evaluation. Field laptop: RViz and recording. Jackal onboard: existing drivers and sensor publishing; deploy extra components only when required and verified compatible.

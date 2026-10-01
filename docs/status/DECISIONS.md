@@ -132,3 +132,11 @@ Record durable research and architecture choices here. Add a new entry when a de
 - Status: Accepted — explicit user request in this conversation.
 - Decision: M4 compares DINOv2 and DINOv3 feature regressors against the paper's ResNet18 baseline and a constant predictor. DINOv3 is no longer deferred. Preserve identical label definitions and site splits, comparable heads/budgets, and recorded checkpoint/license/preprocessing differences.
 - Consequence: Persist this choice in AGENTS.md and ../plans/RESEARCH_SCOPE.md; update the active Mermaid diagrams. Neither DINO implementation or research training is claimed. M1–M3 data/safety prerequisites remain; this does not authorize field motion or mark any phase complete.
+
+## D-016: Add Trajectory-Outcome Prediction to the Active Scope
+
+- Date: 2026-10-01
+- Status: Accepted by the user in the project conversation ("ok please", in reply to the plan and to the request for scope approval).
+- Decision: Extend the active workstream with the trajectory-outcome model in ../plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md: from the UAV aerial view and a reference trajectory (x, ẋ), for a fixed robot and fixed sensors, predict time, energy, discovered area, traversability (IMU vibration and speed loss ΔV) and risk (closest obstacle, tip-over). The terrain-awareness reproduction and DINO comparison remain the core and are its basis.
+- Consequence: Energy (the paper's Mp) and discovered area move from deferred to planned; ../plans/RESEARCH_SCOPE.md points here. Work proceeds step by step through the plan's gates.
+- Limits: Energy only from verified battery voltage and current; no proxy is called energy and energy is not inferred from vibration. Frontier exploration as a planner, degraded modes, JAFAR and reinforcement learning remain deferred. Simulation results are not Jackal results. No automatic motion of the physical robot.
