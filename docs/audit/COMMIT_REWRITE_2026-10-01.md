@@ -15,8 +15,11 @@ lines left. Then `main` was moved (`git update-ref`, old value checked) and push
 **Backups (local only, never pushed; ask before deleting):** `backup/pre-attribution-rewrite-20261001` (old `main`,
 `c914235`) and `backup/field-outdoor-s1-pre-rewrite-20261001` (old field branch, `b1af0ef`).
 
-**Still pointing at an old commit:** the release tag `field-outdoor-s1-20260926` (GitHub release with the session-1 data)
-points at the old `233263a`; moving it is a separate decision for the user.
+**Release tag moved (user's choice, 2026-10-01):** `field-outdoor-s1-20260926` (the GitHub release with the session-1
+data) was force-updated with a lease from `233263a` to the cleaned `c7591f0` (identical files). Afterwards none of the 9
+branches and tags on GitHub reaches either old commit (checked with `git merge-base --is-ancestor`). GitHub may still
+serve the old commits by direct ID until it garbage-collects them; no branch or tag shows them. The release itself
+could not be checked from here (private repository, `gh` not set up): open its page once to confirm its files.
 
 **References updated:** the commit IDs cited in `docs/HANDOFF.md`, `results/20260928_momega_eval/RESULTS.md`,
 `results/20260930_costmap_heldout/RESULTS.md`, `results/20260930_costmap_drive_test/WORKLOG.md`,

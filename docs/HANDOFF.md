@@ -32,8 +32,8 @@ Current state for the next session. **Overwrite this file at the end of every se
   (user's choice), `results/20261001_bev_drone_{seed0,heldout}/` (BEV pipeline logs, 264 KB; decide whether to add them).
 
 ## Open blockers / decisions for the user
-0. **Release tag `field-outdoor-s1-20260926`** still points at the old commit `233263a` (with the attribution trailer):
-   move it to the cleaned `c7591f0` (same files) or leave it.
+0. **Release tag `field-outdoor-s1-20260926`** moved to the cleaned `c7591f0` (user's choice). Open the release page once
+   on GitHub to confirm its data files are still attached (not checkable from here: private repo, no `gh`).
 1. **Downhill speed control for Step 3** (the simulated Husky cannot brake gradually): (a) brake mode as is, flag downhill
    windows; (b) uphill/flat outcome drives only; (c) patch `SkidVehiclePawnApi.cpp` to pass the API brake to Chaos,
    rebuild, repeat the UE 5.4 verification.
