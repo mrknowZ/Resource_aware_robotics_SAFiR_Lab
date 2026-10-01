@@ -1,0 +1,270 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20261001_bev_pair_front_seed0/dataset/dataset.json",
+  "runs": [
+    "bev_tt_run01",
+    "bev_tt_run02",
+    "bev_tt_run03",
+    "bev_tt_run04",
+    "bev_tt_run05",
+    "bev_tt_run06",
+    "bev_tt_run07",
+    "bev_tt_run08",
+    "bev_tt_run09",
+    "bev_tt_run10",
+    "bev_tt_run11",
+    "bev_tt_run12",
+    "bev_tt_run13",
+    "bev_tt_run14"
+  ],
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_run": "bev_tt_run01",
+      "counts": {
+        "train": 473,
+        "val": 47,
+        "test": 40
+      },
+      "colour ridge": 0.7607879924953096,
+      "resnet18": 0.8661038148843027,
+      "dinov2": 0.8457160725453408,
+      "dinov3": 0.8764227642276422
+    },
+    {
+      "fold": 1,
+      "test_run": "bev_tt_run02",
+      "counts": {
+        "train": 476,
+        "val": 37,
+        "test": 47
+      },
+      "colour ridge": 0.7539315448658649,
+      "resnet18": 0.8769657724329325,
+      "dinov2": 0.8801649707061362,
+      "dinov3": 0.8973172987974097
+    },
+    {
+      "fold": 2,
+      "test_run": "bev_tt_run03",
+      "counts": {
+        "train": 477,
+        "val": 46,
+        "test": 37
+      },
+      "colour ridge": 0.7406353722143196,
+      "resnet18": 0.7990358779832464,
+      "dinov2": 0.8126284178915757,
+      "dinov3": 0.8246404299035878
+    },
+    {
+      "fold": 3,
+      "test_run": "bev_tt_run04",
+      "counts": {
+        "train": 480,
+        "val": 34,
+        "test": 46
+      },
+      "colour ridge": 0.5914893617021276,
+      "resnet18": 0.863336416897934,
+      "dinov2": 0.7737897008942337,
+      "dinov3": 0.8299928050159316
+    },
+    {
+      "fold": 4,
+      "test_run": "bev_tt_run05",
+      "counts": {
+        "train": 488,
+        "val": 38,
+        "test": 34
+      },
+      "colour ridge": 0.7836516424751719,
+      "resnet18": 0.8329513623631271,
+      "dinov2": 0.8622867328749683,
+      "dinov3": 0.8835752482811307
+    },
+    {
+      "fold": 5,
+      "test_run": "bev_tt_run06",
+      "counts": {
+        "train": 485,
+        "val": 37,
+        "test": 38
+      },
+      "colour ridge": 0.5968924389977022,
+      "resnet18": 0.7917350548929495,
+      "dinov2": 0.7771455666192509,
+      "dinov3": 0.7862639967903126
+    },
+    {
+      "fold": 6,
+      "test_run": "bev_tt_run07",
+      "counts": {
+        "train": 483,
+        "val": 40,
+        "test": 37
+      },
+      "colour ridge": 0.5329540066382171,
+      "resnet18": 0.8504820610083769,
+      "dinov2": 0.8694483957641852,
+      "dinov3": 0.8741899794531373
+    },
+    {
+      "fold": 7,
+      "test_run": "bev_tt_run08",
+      "counts": {
+        "train": 488,
+        "val": 32,
+        "test": 40
+      },
+      "colour ridge": 0.7305816135084428,
+      "resnet18": 0.8150719199499687,
+      "dinov2": 0.7547842401500938,
+      "dinov3": 0.7776735459662288
+    },
+    {
+      "fold": 8,
+      "test_run": "bev_tt_run09",
+      "counts": {
+        "train": 482,
+        "val": 46,
+        "test": 32
+      },
+      "colour ridge": 0.8013196480938416,
+      "resnet18": 0.8647360703812317,
+      "dinov2": 0.8493401759530793,
+      "dinov3": 0.8484848484848485
+    },
+    {
+      "fold": 9,
+      "test_run": "bev_tt_run10",
+      "counts": {
+        "train": 479,
+        "val": 35,
+        "test": 46
+      },
+      "colour ridge": 0.5579401788467468,
+      "resnet18": 0.8623085620310412,
+      "dinov2": 0.8975845410628019,
+      "dinov3": 0.8880460478980368
+    },
+    {
+      "fold": 10,
+      "test_run": "bev_tt_run11",
+      "counts": {
+        "train": 479,
+        "val": 46,
+        "test": 35
+      },
+      "colour ridge": 0.8826330532212885,
+      "resnet18": 0.8852474323062558,
+      "dinov2": 0.9148459383753501,
+      "dinov3": 0.9169000933706816
+    },
+    {
+      "fold": 11,
+      "test_run": "bev_tt_run12",
+      "counts": {
+        "train": 477,
+        "val": 37,
+        "test": 46
+      },
+      "colour ridge": 0.8421214924452667,
+      "resnet18": 0.8537568095384932,
+      "dinov2": 0.8336930825367458,
+      "dinov3": 0.8343509096515572
+    },
+    {
+      "fold": 12,
+      "test_run": "bev_tt_run13",
+      "counts": {
+        "train": 478,
+        "val": 45,
+        "test": 37
+      },
+      "colour ridge": 0.7434803224276908,
+      "resnet18": 0.8537221431958274,
+      "dinov2": 0.8805911174332227,
+      "dinov3": 0.8833570412517782
+    },
+    {
+      "fold": 13,
+      "test_run": "bev_tt_run14",
+      "counts": {
+        "train": 475,
+        "val": 40,
+        "test": 45
+      },
+      "colour ridge": 0.863768115942029,
+      "resnet18": 0.8928414580588493,
+      "dinov2": 0.8149758454106281,
+      "dinov3": 0.8341238471673255
+    }
+  ],
+  "pooled": {
+    "resnet18": {
+      "spearman": 0.8471924336493419,
+      "spearman_std": 0.003432202249432224,
+      "rmse": 0.36231396178795433,
+      "mae": 0.23077253336965298,
+      "n": 560
+    },
+    "dinov2": {
+      "spearman": 0.8460805951914022,
+      "spearman_std": 0.0001423686859678298,
+      "rmse": 0.3894303688257314,
+      "mae": 0.26051701906530106,
+      "n": 560
+    },
+    "dinov3": {
+      "spearman": 0.8505202959375326,
+      "spearman_std": 0.0004943000934474632,
+      "rmse": 0.362142177803082,
+      "mae": 0.2544206220729132,
+      "n": 560
+    },
+    "colour ridge": {
+      "spearman": 0.7404475825132459,
+      "spearman_std": 0.0,
+      "rmse": 0.5017335030433412,
+      "mae": 0.3527293003759221,
+      "n": 560
+    },
+    "constant": {
+      "spearman": -0.08498875321064127,
+      "spearman_std": 0.0,
+      "rmse": 0.6936688877333617,
+      "mae": 0.5741480514237389,
+      "n": 560
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "status": "evaluation_complete_not_evidence_of_model_skill",
+  "protocol": {
+    "dataset": "datasets/20261001_bev_pair_front_seed0/dataset/dataset.json",
+    "workdir": "results/20261001_bev_vs_drone/eval/front_loro",
+    "metric": "Mz",
+    "epochs": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "models": [
+      "resnet18",
+      "dinov2",
+      "dinov3"
+    ],
+    "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+    "ridge": true,
+    "dataset_sha256": "c06598104dfc06abd7a294c3c10e15fd557ff3a45d8aa5c4402e7d0ae39ff10d",
+    "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+    "evaluation_source_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c",
+    "resnet_initialization": "local pretrained weights"
+  }
+}

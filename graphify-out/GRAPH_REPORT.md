@@ -1,7 +1,7 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-10-01)
 
 ## Corpus Check
-- 187 files · ~3,631,599 words
+- 187 files · ~3,633,200 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -89,9 +89,6 @@
 8. `load()` - 26 edges
 9. `write()` - 25 edges
 10. `build()` - 24 edges
-
-## Toxic Hotspots (high risk + high activity)
-1. `FirstMotionWatchdog` - Risk Score: 70% (CLASS)
 
 ## Surprising Connections (you probably didn't know these)
 - `Loads one trained checkpoint and predicts de-normalized labels for 64 px patches` --uses--> `Grid`  [INFERRED]

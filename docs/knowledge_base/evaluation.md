@@ -56,3 +56,14 @@
   step now refuses any metric other than Mz (test `test_oracle_step_refuses_non_mz_metric`). For Mω, run
   `loro_cv.py`/`split_cv.py --metric Momega`, then `bootstrap_eval.py`, then `pc_eval_report.py --metric Momega`.
 - **Evidence:** `results/20260928_momega_eval/`.
+
+### Drone vs front-camera comparison: the drone's registration error hides its advantage (2026-10-01)
+- **What happened:** on identical paired samples the front-camera BEV beat the drone on the training track and the
+  drone's lead on the held-out track was not significant.
+- **Why (partly):** in simulation the front camera's pose is exact (from the image response), while drone frames carry the
+  glide drone's tilt registration error (median 0.4 m, p95 2.3 m). Restricted to drone frames registered within 1 m, the
+  held-out drone advantage becomes significant for ResNet18 (+11.6 %) and DINOv2 (+18.1 %).
+- **How found:** `scripts/compare_views.py --registration … --max-frame-err-m 1` after the main comparison (post hoc).
+- **Rule:** report view comparisons both on all samples and on the registration subset; the subset is a sensitivity check.
+  A fair real-world comparison needs the ground camera's calibration error measured too.
+- **Evidence:** `results/20261001_bev_vs_drone/RESULTS.md`.

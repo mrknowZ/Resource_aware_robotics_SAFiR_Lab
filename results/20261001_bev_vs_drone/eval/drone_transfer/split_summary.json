@@ -1,0 +1,115 @@
+{
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20261001_bev_pair_drone_transfer/dataset/dataset.json",
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "seed0_to_heldout",
+      "counts": {
+        "train": 478,
+        "val": 82,
+        "test": 328
+      },
+      "constant": 0.5944558561524876,
+      "colour ridge": 0.7305623134310594,
+      "resnet18": 0.8237152347263134,
+      "dinov2": 0.8030184522307563,
+      "dinov3": 0.8337170416125677
+    }
+  ],
+  "pooled": {
+    "resnet18": {
+      "spearman": 0.8237152347263134,
+      "rmse": 0.37095344817971077,
+      "mae": 0.271883394539381,
+      "n": 328
+    },
+    "dinov2": {
+      "spearman": 0.8030184522307563,
+      "rmse": 0.3768595360162064,
+      "mae": 0.2847036734536015,
+      "n": 328
+    },
+    "dinov3": {
+      "spearman": 0.8337170416125677,
+      "rmse": 0.3670521945292255,
+      "mae": 0.283961164957576,
+      "n": 328
+    },
+    "colour ridge": {
+      "spearman": 0.7305623134310594,
+      "rmse": 0.47088115703202327,
+      "mae": 0.3562296889775374,
+      "n": 328
+    },
+    "constant": {
+      "spearman": 0.0,
+      "rmse": 0.6118849798792829,
+      "mae": 0.505536030350416,
+      "n": 328
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "status": "evaluation_complete_not_evidence_of_model_skill",
+  "protocol": {
+    "dataset": "/home/holetown/resource_aware_exploration/datasets/20261001_bev_pair_drone_transfer/dataset/dataset.json",
+    "workdir": "/home/holetown/resource_aware_exploration/results/20261001_bev_vs_drone/eval/drone_transfer",
+    "folds": [
+      {
+        "name": "seed0_to_heldout",
+        "train": [
+          "bev_tt_run01",
+          "bev_tt_run02",
+          "bev_tt_run03",
+          "bev_tt_run04",
+          "bev_tt_run05",
+          "bev_tt_run06",
+          "bev_tt_run07",
+          "bev_tt_run08",
+          "bev_tt_run09",
+          "bev_tt_run10",
+          "bev_tt_run11",
+          "bev_tt_run12"
+        ],
+        "val": [
+          "bev_tt_run13",
+          "bev_tt_run14"
+        ],
+        "test": [
+          "bev_tth_run01",
+          "bev_tth_run02",
+          "bev_tth_run03",
+          "bev_tth_run04",
+          "bev_tth_run05",
+          "bev_tth_run06",
+          "bev_tth_run07",
+          "bev_tth_run08"
+        ]
+      }
+    ],
+    "metric": "Mz",
+    "epochs": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "models": [
+      "resnet18",
+      "dinov2",
+      "dinov3"
+    ],
+    "resnet_weights": "models/pretrained/resnet18_imagenet1k_v1.pth",
+    "ridge": true,
+    "folds_file": "results/20261001_bev_vs_drone/splits/transfer_folds.json",
+    "dataset_sha256": "8135111d1095c8311a2835744f1793f8329537ad43fd45f8d4a6f7c2789b077f",
+    "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+    "evaluation_source_sha256": "f52741284fed183a3ee46bb0f0d9ec2c24858a52ff059f1ffa67e3e4fe5ce977",
+    "loro_cv_sha256": "84e92583275c96d9d7e9db49f1e6b7f45ca9e217b0f0a2b0c732260cc240e99c"
+  }
+}

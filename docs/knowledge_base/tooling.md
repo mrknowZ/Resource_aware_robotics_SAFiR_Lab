@@ -43,3 +43,11 @@ failed: `gh: command not found`, and git uses SSH (`git@github.com:…`) with no
 
 ### Auditing the physical Jackal from the desktop (2026-09-28)
 The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.168.131.100 on Ethernet). Live checks must run on the field laptop. The best offline evidence is the 2026-09-14 stationary bag `/home/holetown/jackal_field_validation_06c944c/rosbags/20260914T185302Z_j100_0751_stationary_final` (sha256 6747fd74…). Analyse bags read-only with `scripts/field/bag_signal_audit.py` and `scripts/field/bag_tf_dump.py` (source `/opt/ros/humble/setup.bash`). Findings: `docs/SIGNAL_AUDIT_2026-09-28.md` (IMU 50 Hz → label band ≤ ~20 Hz while the recording config still says 1–30 Hz; BMS current positive while discharging; GNSS no fix; no camera or point cloud in that bag).
+
+### Background tasks of a Claude session are killed after ~30 min (2026-10-01)
+- **What happened:** a 2–3 h model evaluation started with the Bash tool's `run_in_background` was killed after ~30 min
+  ("stopped after reaching its background time limit"); every child training process died with it.
+- **Fix:** start long jobs detached: `setsid nohup bash run.sh > run.log 2>&1 < /dev/null &`, then find the real python
+  PID (`ps -eo pid,etimes,args | grep '[l]oro_cv'`) and watch `run.log` (Monitor tool, re-armed every 30 min).
+  `loro_cv.py`/`split_cv.py` cannot resume (they refuse an existing work folder), so a killed run restarts from zero.
+- **Evidence:** `results/20261001_bev_vs_drone/WORKLOG.md` step 13.

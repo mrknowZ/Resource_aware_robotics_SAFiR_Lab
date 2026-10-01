@@ -55,8 +55,13 @@ Columns:
 | `20260928_outdoor_s1_overview` | 2026-09-28 | no summary file | - | 0/2 | no |
 | `20260928_signal_audit` | 2026-09-28 | no summary file | - | 2/2 | no |
 | `20260929_rural_australia_figures` | 2026-09-29 | no summary file | - | 0/5 | no |
-| `20260930_costmap_drive_test` | 2026-09-30 | Drive test of the cost-map path on the held-out track — 2026-10-01 [RESULTS.md] | - | 9/31 | no |
+| `20260930_costmap_drive_test` | 2026-09-30 | Drive test of the cost-map path on the held-out track — 2026-10-01 [RESULTS.md] | - | 27/31 | no |
 | `20260930_costmap_heldout` | 2026-09-30 | Cost maps and Dijkstra paths on the held-out track — 2026-09-30 [RESULTS.md] | - | 165/166 | no |
+| `20261001_bev_drone_heldout` | 2026-10-01 | no summary file | - | 0/5 | no |
+| `20261001_bev_drone_heldout_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
+| `20261001_bev_drone_seed0` | 2026-10-01 | no summary file | - | 0/5 | no |
+| `20261001_bev_drone_seed0_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
+| `20261001_bev_vs_drone` | 2026-10-01 | Drone view vs front-camera BEV on identical samples (simulation) — 2026-10-01 [RESULTS.md] | - | 16/24772 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -65,4 +70,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-46 folders.
+51 folders.

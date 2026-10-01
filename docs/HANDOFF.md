@@ -1,41 +1,43 @@
-# Handoff — 2026-10-01 (early morning UTC)
+# Handoff — 2026-10-01 (morning UTC)
 
 Current state for the next session. **Overwrite this file at the end of every session, don't append** (rule in
 `AGENTS.md`); git keeps the history, and older dated handoffs are in `docs/handoffs/`.
 
 ## Verified (with evidence)
-- **Cost maps work on the held-out track (simulation).** ResNet18/DINOv2/DINOv3 × 3 seeds, trained on the other track:
-  strip order correct 9/9, map RMSE vs measured 0.19–0.27 (constant 0.55). Evidence: `results/20260930_costmap_heldout/RESULTS.md`
-  (commit 7fef985).
-- **Drive test: the planned path really is smoother (simulation).** 3 straight vs 3 planned drives on the rebuilt held-out
-  track (objects identical to the record): measured vibration **24.07 vs 1.22 Mz × m (95 % less)** for a 21 % longer drive;
-  detour dirt measured Mz ~0.04 (map predicted 0.32–0.34, so the map ranks correctly but over-predicts smooth ground);
-  1 of 4 straight attempts got stuck in the rock strip, 0 planned. Evidence:
-  `results/20260930_costmap_drive_test/RESULTS.md`, every step in its `WORKLOG.md`.
-- Earlier results unchanged: positive control (`results/20260926_positive_control_eval/`), Mω
-  (`results/20260928_momega_eval/`), outdoor session 1 committed files only (not reproduced locally).
+- **Drone vs front-camera BEV, identical samples (simulation).** Both views learn (36–49 % below the constant). Training
+  track: front better for ResNet18/DINOv3 (−0.052 / −0.047); held-out (rearranged) track: drone +6–12 %, not significant;
+  with drone frames registered ≤ 1 m (post-hoc sensitivity), drone significantly better for ResNet18 (+11.6 %) and DINOv2
+  (+18.1 %). Front advantage sits at strip boundaries and does not transfer. Evidence: `results/20261001_bev_vs_drone/RESULTS.md`,
+  every step in its `WORKLOG.md`.
+- **Cost-map drive test (simulation):** planned path 95 % less measured vibration than the straight path
+  (`results/20260930_costmap_drive_test/RESULTS.md`); cost maps `results/20260930_costmap_heldout/`.
+- **Drone tools fixed:** `rae drone up` lifts the landed drone on RA01; `Rig.place` closes the last metres with velocity
+  commands (27/27 placements since). Knowledge base `simulator.md`, `capture.md`.
+- Earlier results unchanged (positive control, Mω, outdoor session 1 committed files only).
 
-## Changed (commits)
-- 7fef985: `ml/costmap/` (map + Dijkstra), `scripts/build_costmap.py`, held-out cost maps.
-- f339ecd: obstacle layer from survey depth, `scripts/plan_drive_paths.py`, `scripts/path_follow.py` (pure pursuit),
-  `drive_straight_capture.py --waypoints`, `tt_capture_run.py --waypoints`, speed gate uses driven distance for path drives,
-  `scripts/analyze_drive_test.py`.
-- This page's commit: drive-test results, `tt_capture_run.py --steer-kp/--lookahead`, knowledge-base entries, indexes.
+## Changed (commits today, not pushed)
+- 4d50733 drone tools · 85fddb9 front-camera logging + BEV module · 8fca673 captures + paired datasets (`--patch-m`,
+  `--spacing-m`, importer `--imu-from-motion`, `build_front_dataset.py`, `pair_view_datasets.py`) · a82504d session-2
+  protocol + `compare_views.py` · this page's commit: BEV results, knowledge base, indexes.
+- Simulator settings: Husky `front_center` camera pitched −20° (backup `~/Documents/AirSim/settings.json.bak_20261001_before_bev`).
 
 ## Running or left open
-- Nothing is running: simulator stopped (`rae sim stop`), no scheduled jobs. Nothing pushed since b603b11.
-- Captures of the drive test (2.1 GB) are in `experiments/20260930_23*_cm*_capture` (not in git, as usual).
-- Uncommitted by choice: the two presentations in `docs/presentations/`, `results/20260928_outdoor_s1_overview/`,
-  `results/20260929_rural_australia_figures/` (waiting for the user).
+- Nothing running: simulator stopped, training finished 07:44:57 UTC, no scheduled jobs.
+- Long jobs must be started detached (`setsid nohup … &`): session background tasks are killed after ~30 min
+  (`docs/knowledge_base/tooling.md`).
+- Uncommitted by choice: the two presentations, `results/20260928_outdoor_s1_overview/`, `results/20260929_rural_australia_figures/`.
 
-## Open blockers / known issues
-1. **`rae drone up` / `Rig.ensure_airborne` cannot lift the landed drone on RA01;** `tt_probe.lift` can
-   (`docs/knowledge_base/simulator.md`). Not fixed in `Rig` yet.
-2. **`Rig.place` fails for a 90° start heading** (drone stalls 2.7 m short); workaround: place at 0°, `rae husky turn 90`.
-3. Simulated IMU ran at 87–92 updates/s in the drive test vs ~60 in training (frame-rate dependent).
-4. Real data: no drone video, one surface, GNSS drift, 15.5 Hz peak, TF conflict, `label_band_hz` [1, 30] in the field config
-   (see the previous handoff in git history). `gh` still not installed for the outdoor release.
+## Open blockers / decisions for the user
+1. **Session 2 (real Jackal)** — protocol ready: `docs/plans/JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md`. Before it:
+   check whether the **GQ7** is physically fitted (≥ 100 Hz IMU, RTK); free the **field laptop** (139 GB of screencasts;
+   recommended: record to an external SSD ≥ 500 GB, ext4/exFAT); apply the TF fix and the camera entry; the field config
+   `label_band_hz` is still [1, 30] (change to [1, 20] needs the user's OK).
+2. **Desktop disk** 87 GB free (96 %): PlantCLEF 743 GB and Forillon 188 GB are other projects; Trash 60 GB, pip cache 18 GB
+   (user decides; nothing deleted).
+3. `gh` not installed (outdoor session 1 release not reproduced locally).
 
 ## Next gate
-- Either **BEV branch** (Husky front camera tilted down, record it, paper's drone-vs-ground comparison), or fix
-  `Rig.ensure_airborne`/placement first (small, unblocks `rae drone up`). Real-data next step remains session 2 on the Jackal.
+- Real data: session 2 on the Jackal (the simulation cannot settle the drone-vs-ground question; the real ground camera's
+  calibration error must be measured too).
+- Optional in simulation: repeat the view comparison with an equal registration error for both views, or a lower drone
+  error (hover instead of glide), and with Mω.

@@ -153,3 +153,42 @@ same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" 
 - `--imu-from-motion`: one "incomplete IMU window" rejection in the held-out build; a rejected label, never a wrong one.
 - BEV frame check: camera pose (ImageResponse) and vehicle pose share the session NED frame (camera 0.39 m above the
   vehicle origin, measured); confirmed in practice by the 9/9 same-patch check.
+
+### Step 13 — evaluation attempt 1 stopped by the tool's background time limit; restarted detached
+- **What happened:** the evaluation, started 05:06:44 as a background task of this session, was killed at ~05:36 (the
+  session's background-task limit, ~30 min). All training processes ended (GPU idle). Drone LORO folds 0–6 were
+  complete (9/9 model runs each), fold 7 partial.
+- **Why not resume:** `loro_cv.py` / `split_cv.py` refuse an existing work folder (`mkdir(exist_ok=False)`), on purpose,
+  so partial folds cannot mix into a result. Kept as a record: `eval/drone_loro_ABORTED_bg_limit_0536/`,
+  `run_eval_attempt1_ABORTED.log`. Nothing from attempt 1 is used.
+- **Fix:** restart the same `run_eval.sh` from the beginning **detached** (`setsid nohup … &`), so no session limit can
+  stop it; progress watched from the log. Logged in `docs/knowledge_base/tooling.md`.
+
+### Step 14 — drone view, training track (LORO) finished 06:37:14 (attempt 2, started 05:37:19)
+- `bootstrap_eval.py` + `pc_eval_report.py --metric Mz` (registration file given) → `eval/drone_loro/BOOTSTRAP.md`, `REPORT.md`.
+- RMSE − constant (constant 0.694), 560 samples, 14 runs, 5000 resamples: ResNet18 −0.285 [−0.335, −0.241], DINOv2 −0.282
+  [−0.343, −0.230], DINOv3 −0.285 [−0.337, −0.238]; colour −0.133 [−0.187, −0.073]; oracle −0.239 [−0.283, −0.199];
+  position −0.345 [−0.386, −0.304] (layout memorisable within the track, as on 2026-09-26). No backbone pair differs.
+
+### Step 15 — drone view, held-out track (transfer) finished 06:41:45
+- `bootstrap_eval.py --dataset <transfer dataset>` + `pc_eval_report.py` (both registration files) → `eval/drone_transfer/`.
+- 328 samples, 8 held-out runs, constant RMSE 0.612. RMSE − constant: ResNet18 −0.251 [−0.309, −0.193], DINOv2 −0.239
+  [−0.298, −0.185], DINOv3 −0.245 [−0.309, −0.179]; oracle −0.190 [−0.258, −0.129]; colour −0.141 [−0.195, −0.073];
+  **position +0.400 [+0.332, +0.472]** (fails on the rearranged track, as designed). Models beat the oracle
+  (ResNet18 − oracle −0.060 [−0.077, −0.040]); no backbone pair differs.
+- Observation (not yet explained): colour-only now helps on the held-out track (on the 5 m dataset of 2026-09-26/28 it
+  did not); candidate reason: purer 2.5 m patches (grey stones vs red dirt). Not checked.
+
+### Step 16 — front view finished (training 07:40:29, held-out 07:44:57); comparison and write-up
+- Front vs constant: training ResNet18 −0.337, DINOv2 −0.307, DINOv3 −0.332 (constant 0.694); held-out −0.218 / −0.187 /
+  −0.222 (constant 0.612). Front models do not differ from the surface oracle on the held-out track.
+- `compare_views.py` (paired): training track front better (ResNet18 −0.052 [−0.071, −0.034], DINOv3 −0.047
+  [−0.077, −0.017]); held-out drone +6–12 %, no CI excludes 0.
+- **Asymmetry noticed after seeing this:** the front camera pose is exact in simulation; drone frames carry the tilt
+  registration error. Added `--registration/--max-frame-err-m` to `compare_views.py` (the 2026-09-26 drone rule, ≤ 1 m).
+  Held-out, ≤ 1 m (270/328): drone better for ResNet18 +11.6 % [+0.015, +0.090] and DINOv2 +18.1 % [+0.016, +0.149];
+  DINOv3 +9.2 % (n.s.). Training ≤ 1 m (456/560): front better only for ResNet18 (−8.4 %). Reported as a sensitivity check.
+- Per surface: front's training advantage is at strip boundaries; drone's held-out advantage at boundaries and fine gravel.
+- Full-sample comparison files regenerated with the final script (identical numbers, adds the `subset` field).
+- RESULTS.md self-check corrections before commit: "40–50 %" → 36–49 %; "both views beat the oracle on held-out" was
+  wrong (front models match the oracle) → corrected.

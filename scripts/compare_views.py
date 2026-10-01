@@ -33,6 +33,10 @@ def main():
     ap.add_argument("--dataset", type=Path, required=True, help="dataset.json defining run clusters (either view)")
     ap.add_argument("--surfaces", type=Path, default=None, help="surface_labels.json for per-surface tables")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--registration", type=Path, nargs="+", default=None,
+                    help="pc_registration_check.py outputs: keep only samples whose DRONE source frame error is "
+                         "<= --max-frame-err-m (the front view's camera pose is exact in simulation, the drone's is not)")
+    ap.add_argument("--max-frame-err-m", type=float, default=1.0)
     ap.add_argument("--n-boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -47,6 +51,15 @@ def main():
     if a.surfaces:
         surf = {k: v["surface"] for k, v in json.loads(a.surfaces.read_text())["labels"].items()}
     pids = sorted(dr)
+    subset_note = "all samples"
+    if a.registration:
+        err = {s["patch_id"]: s.get("frame_err_m") for f in a.registration
+               for s in json.loads(f.read_text())["samples"]}
+        missing = [p for p in pids if p not in err]
+        if missing:
+            sys.exit(f"{len(missing)} samples have no registration record")
+        pids = [p for p in pids if err[p] is not None and err[p] <= a.max_frame_err_m]
+        subset_note = f"drone frame error <= {a.max_frame_err_m} m ({len(pids)} of {len(dr)} samples)"
     runs = sorted({dr[p]["run"] for p in pids})
     idx_by_run = {u: np.array([i for i, p in enumerate(pids) if dr[p]["run"] == u]) for u in runs}
     tgt = np.array([dr[p]["target"] for p in pids])
@@ -54,7 +67,7 @@ def main():
     rng = np.random.default_rng(a.seed)
     boots = [np.concatenate([idx_by_run[u] for u in rng.choice(runs, len(runs))]) for _ in range(a.n_boot)]
     const = np.array([dr[p]["constant"] for p in pids])
-    out = {"n_samples": len(pids), "n_runs": len(runs), "n_boot": a.n_boot, "constant_rmse": rmse(const, tgt),
+    out = {"subset": subset_note, "n_samples": len(pids), "n_runs": len(runs), "n_boot": a.n_boot, "constant_rmse": rmse(const, tgt),
            "drone_eval": str(a.drone), "front_eval": str(a.front), "models": {}}
 
     def compare(mask):
@@ -84,7 +97,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "view_comparison.json").write_text(json.dumps(out, indent=1))
     lines = [f"# Drone vs front camera (BEV), identical samples — {a.drone.name} / {a.front.name}", "",
-             f"{len(pids)} samples, {len(runs)} runs, {a.n_boot} cluster-by-run resamples (paired). Constant RMSE "
+             f"Subset: {subset_note}. {len(pids)} samples, {len(runs)} runs, {a.n_boot} cluster-by-run resamples (paired). Constant RMSE "
              f"{out['constant_rmse']:.3f}. Difference = RMSE_front − RMSE_drone (> 0: drone better).", "",
              "| Model | RMSE drone | RMSE front | front − drone [95 % CI] | drone improvement | verdict |",
              "|---|---|---|---|---|---|"]

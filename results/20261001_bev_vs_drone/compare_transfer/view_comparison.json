@@ -1,0 +1,277 @@
+{
+ "subset": "all samples",
+ "n_samples": 328,
+ "n_runs": 8,
+ "n_boot": 5000,
+ "constant_rmse": 0.6118849798792829,
+ "drone_eval": "results/20261001_bev_vs_drone/eval/drone_transfer",
+ "front_eval": "results/20261001_bev_vs_drone/eval/front_transfer",
+ "models": {
+  "resnet18": {
+   "rmse_drone": 0.3611836403429134,
+   "rmse_front": 0.3941749433069334,
+   "front_minus_drone": 0.03299130296402003,
+   "ci95": [
+    -0.008375090559104627,
+    0.07593986590177404
+   ],
+   "drone_improvement_pct": 8.369710841394246,
+   "drone_better": false,
+   "front_better": false
+  },
+  "dinov2": {
+   "rmse_drone": 0.37276449147200147,
+   "rmse_front": 0.4244763318939026,
+   "front_minus_drone": 0.051711840421901134,
+   "ci95": [
+    -0.008783763701609725,
+    0.113688486562333
+   ],
+   "drone_improvement_pct": 12.182502659494912,
+   "drone_better": false,
+   "front_better": false
+  },
+  "dinov3": {
+   "rmse_drone": 0.3665842753744464,
+   "rmse_front": 0.3903308723428685,
+   "front_minus_drone": 0.02374659696842213,
+   "ci95": [
+    -0.016260979865575786,
+    0.06613427826354415
+   ],
+   "drone_improvement_pct": 6.08370965532109,
+   "drone_better": false,
+   "front_better": false
+  },
+  "colour ridge": {
+   "rmse_drone": 0.47088115703202327,
+   "rmse_front": 0.5009542162002356,
+   "front_minus_drone": 0.030073059168212346,
+   "ci95": [
+    -0.010001130193977767,
+    0.0699462873078422
+   ],
+   "drone_improvement_pct": 6.003155217719915,
+   "drone_better": false,
+   "front_better": false
+  }
+ },
+ "by_surface": {
+  "boundary": {
+   "n": 134,
+   "constant_rmse": 0.5450647422602571,
+   "models": {
+    "resnet18": {
+     "rmse_drone": 0.367875102991503,
+     "rmse_front": 0.41852043026620106,
+     "front_minus_drone": 0.05064532727469806,
+     "ci95": [
+      0.024199191237015017,
+      0.0898657007978486
+     ],
+     "drone_improvement_pct": 12.101040621239198,
+     "drone_better": true,
+     "front_better": false
+    },
+    "dinov2": {
+     "rmse_drone": 0.3718807505847821,
+     "rmse_front": 0.40944541389588296,
+     "front_minus_drone": 0.037564663311100865,
+     "ci95": [
+      -0.032362995517092596,
+      0.10695820576833466
+     ],
+     "drone_improvement_pct": 9.174522912266177,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov3": {
+     "rmse_drone": 0.3456488455200166,
+     "rmse_front": 0.38528088907977226,
+     "front_minus_drone": 0.039632043559755636,
+     "ci95": [
+      -0.003451904738975135,
+      0.08682903547465419
+     ],
+     "drone_improvement_pct": 10.286532419091735,
+     "drone_better": false,
+     "front_better": false
+    },
+    "colour ridge": {
+     "rmse_drone": 0.5327413715069425,
+     "rmse_front": 0.5435663421041069,
+     "front_minus_drone": 0.010824970597164474,
+     "ci95": [
+      -0.06489088118878883,
+      0.08424890573625265
+     ],
+     "drone_improvement_pct": 1.991471833090654,
+     "drone_better": false,
+     "front_better": false
+    }
+   }
+  },
+  "coarse_rock": {
+   "n": 49,
+   "constant_rmse": 1.038762613109039,
+   "models": {
+    "resnet18": {
+     "rmse_drone": 0.5166382598570254,
+     "rmse_front": 0.5629972582402571,
+     "front_minus_drone": 0.046358998383231764,
+     "ci95": [
+      -0.008827227769884817,
+      0.11529052815121221
+     ],
+     "drone_improvement_pct": 8.234320452666969,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov2": {
+     "rmse_drone": 0.5297773173142825,
+     "rmse_front": 0.5403326418392439,
+     "front_minus_drone": 0.01055532452496144,
+     "ci95": [
+      -0.04716398525397404,
+      0.0625459087426577
+     ],
+     "drone_improvement_pct": 1.9534863725856098,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov3": {
+     "rmse_drone": 0.5361054613381608,
+     "rmse_front": 0.5544703988760619,
+     "front_minus_drone": 0.018364937537901027,
+     "ci95": [
+      -0.07373221320606582,
+      0.1182760440904067
+     ],
+     "drone_improvement_pct": 3.3121583361578253,
+     "drone_better": false,
+     "front_better": false
+    },
+    "colour ridge": {
+     "rmse_drone": 0.5502955842198716,
+     "rmse_front": 0.7169999812837513,
+     "front_minus_drone": 0.16670439706387974,
+     "ci95": [
+      0.034880657142768404,
+      0.25117004566819146
+     ],
+     "drone_improvement_pct": 23.250265190440334,
+     "drone_better": true,
+     "front_better": false
+    }
+   }
+  },
+  "fine_gravel": {
+   "n": 89,
+   "constant_rmse": 0.3490357196381403,
+   "models": {
+    "resnet18": {
+     "rmse_drone": 0.353536680667553,
+     "rmse_front": 0.3612660342999096,
+     "front_minus_drone": 0.007729353632356606,
+     "ci95": [
+      -0.07487806278865494,
+      0.0717244599285162
+     ],
+     "drone_improvement_pct": 2.13951849842047,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov2": {
+     "rmse_drone": 0.3777949881844985,
+     "rmse_front": 0.4974482105917644,
+     "front_minus_drone": 0.11965322240726589,
+     "ci95": [
+      -0.023236618904360438,
+      0.27226053957930935
+     ],
+     "drone_improvement_pct": 24.053402919054914,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov3": {
+     "rmse_drone": 0.37667239995708035,
+     "rmse_front": 0.3889023475674206,
+     "front_minus_drone": 0.012229947610340242,
+     "ci95": [
+      -0.09528946730968028,
+      0.12430480514110234
+     ],
+     "drone_improvement_pct": 3.144734838151123,
+     "drone_better": false,
+     "front_better": false
+    },
+    "colour ridge": {
+     "rmse_drone": 0.4304482542150652,
+     "rmse_front": 0.41740012163068363,
+     "front_minus_drone": -0.013048132584381589,
+     "ci95": [
+      -0.1337409478466762,
+      0.10606969276795597
+     ],
+     "drone_improvement_pct": -3.1260490613672123,
+     "drone_better": false,
+     "front_better": false
+    }
+   }
+  },
+  "smooth": {
+   "n": 56,
+   "constant_rmse": 0.58673709619741,
+   "models": {
+    "resnet18": {
+     "rmse_drone": 0.0897914122387572,
+     "rmse_front": 0.07840847191155494,
+     "front_minus_drone": -0.01138294032720226,
+     "ci95": [
+      -0.056321934830133986,
+      0.02062797727757857
+     ],
+     "drone_improvement_pct": -14.517487778670475,
+     "drone_better": false,
+     "front_better": false
+    },
+    "dinov2": {
+     "rmse_drone": 0.1026186464003576,
+     "rmse_front": 0.07381309414078836,
+     "front_minus_drone": -0.02880555225956924,
+     "ci95": [
+      -0.051591005600799704,
+      -0.0119780593822449
+     ],
+     "drone_improvement_pct": -39.02498952912961,
+     "drone_better": false,
+     "front_better": true
+    },
+    "dinov3": {
+     "rmse_drone": 0.15572483974899365,
+     "rmse_front": 0.1667494722413043,
+     "front_minus_drone": 0.011024632492310643,
+     "ci95": [
+      0.00033305375974612185,
+      0.023670989899784417
+     ],
+     "drone_improvement_pct": 6.6114946836874084,
+     "drone_better": true,
+     "front_better": false
+    },
+    "colour ridge": {
+     "rmse_drone": 0.24521412078904417,
+     "rmse_front": 0.19015322099035745,
+     "front_minus_drone": -0.055060899798686724,
+     "ci95": [
+      -0.1288174502704611,
+      0.0012553526096669154
+     ],
+     "drone_improvement_pct": -28.956070011287807,
+     "drone_better": false,
+     "front_better": false
+    }
+   }
+  }
+ }
+}
