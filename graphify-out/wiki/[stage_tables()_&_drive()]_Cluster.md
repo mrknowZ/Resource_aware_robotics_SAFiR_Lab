@@ -5,14 +5,14 @@
 ## Key Concepts
 
 - [extract_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L1) (13 connections)
-- [stage_tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L197) (11 connections)
+- [stage_tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L197) (12 connections)
 - [tt_probe.py](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L1) (11 connections)
-- [drive()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L152) (6 connections)
+- [drive()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L152) (7 connections)
+- [stage_media()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L288) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L234) (6 connections)
 - [move_drone()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L68) (6 connections)
 - [photo()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L116) (6 connections)
 - [Nmea](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L100) (5 connections)
-- [stage_media()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L288) (5 connections)
 - [claim()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L58) (5 connections)
 - [place()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L224) (5 connections)
 - [flatten()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L56) (4 connections)
@@ -54,8 +54,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 120 (92%)
-- INFERRED: 11 (8%)
+- EXTRACTED: 120 (90%)
+- INFERRED: 14 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

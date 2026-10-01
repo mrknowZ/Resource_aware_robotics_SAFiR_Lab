@@ -292,6 +292,12 @@ def step_dataset(args, dataset_dir, results_dir, log_md):
         cmd += ['--capture', c]
     for g in args.gate_override:
         cmd += ['--gate-override', g]
+    if getattr(args, 'patch_m', None) is not None:
+        cmd += ['--patch-m', str(args.patch_m)]
+    if getattr(args, 'spacing_m', None) is not None:
+        cmd += ['--spacing-m', str(args.spacing_m)]
+    if getattr(args, 'imu_from_motion', False):
+        cmd += ['--imu-from-motion']
     r = sh(cmd, results_dir / 'logs' / 'dataset_build.log', log_md, 'dataset (build_route_dataset.py)')
     if r.returncode != 0 or not acc.exists():
         sys.exit(f'dataset build failed (exit {r.returncode}); see {results_dir}/logs/dataset_build.log')
@@ -509,6 +515,9 @@ def main():
                          'datasets built before any test track existed; never a substitute for '
                          'real strip geometry')
     ap.add_argument('--boundary-margin-m', type=float, default=1.0)
+    ap.add_argument('--patch-m', type=float, default=None, help='passed to build_route_dataset.py (default there: 5.0)')
+    ap.add_argument('--spacing-m', type=float, default=None, help='passed to build_route_dataset.py (default: template 1.0)')
+    ap.add_argument('--imu-from-motion', action='store_true', help='passed to build_route_dataset.py')
     ap.add_argument('--steps', default='dataset,labels,oracle,models,bootstrap',
                     help='comma-separated subset of dataset,labels,oracle,models,bootstrap')
     ap.add_argument('--force', action='store_true',

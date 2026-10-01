@@ -199,8 +199,27 @@ def derive_imu_from_updates(raw: np.ndarray, rate_hz: float, max_gap_s: float = 
     return res, info
 
 
+def motion_start_s(capture_dir: Path, husky: str, threshold_m: float = 0.05) -> float:
+    """Time of the first Husky pose more than threshold_m (horizontal) from its first pose.
+
+    2026-10-01: with the front-camera logger running, every capture had one 52-84 ms gap in the genuine IMU updates
+    at the logger's start-up, ~0.15 s BEFORE the Husky moved; the whole-series jitter preflight then rejected the run.
+    No label window can use pre-motion IMU data (the pipeline rejects windows without motion throughout), so
+    --imu-from-motion drops the IMU rows before this time. Nothing is interpolated or invented."""
+    from ml.aerial_features.hercules_import import read_pose_world_frame
+    poses = read_pose_world_frame(capture_dir / husky / POSE_FILE)
+    moved = np.hypot(poses[:, 1] - poses[0, 1], poses[:, 2] - poses[0, 2]) > threshold_m
+    if not moved.any():
+        raise SystemExit('the Husky never moved more than %.2f m; --imu-from-motion has no start' % threshold_m)
+    return float(poses[np.argmax(moved), 0])
+
+
+def trim_before(raw: np.ndarray, t0: float) -> np.ndarray:
+    return raw[raw[:, 0] >= t0]
+
+
 def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, drone: str,
-          image_subdir: str, settings_path: Path, imu_resample_hz: float = None) -> dict:
+          image_subdir: str, settings_path: Path, imu_resample_hz: float = None, imu_from_motion: bool = False) -> dict:
     if staging_dir.exists():
         raise SystemExit(f'staging dir already exists (refusing to overwrite): {staging_dir}')
     spawn = read_spawn_offsets((husky, drone), settings_path)
@@ -217,8 +236,12 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
                            ground_z_global, spawn[drone])
     imu_info = None
     if imu_resample_hz:
-        derived, imu_info = derive_imu_from_updates(read_imu_txt(capture_dir / husky / 'imu.txt'),
-                                                    imu_resample_hz)
+        raw = read_imu_txt(capture_dir / husky / 'imu.txt')
+        t_motion = motion_start_s(capture_dir, husky) if imu_from_motion else None
+        if t_motion is not None:
+            raw = trim_before(raw, t_motion)
+        derived, imu_info = derive_imu_from_updates(raw, imu_resample_hz)
+        imu_info['imu_from_motion_s'] = t_motion
         np.savetxt(staging_dir / husky / 'imu.txt', derived, fmt='%.9f')
         (staging_dir / husky / 'imu_derivation.json').write_text(json.dumps(imu_info, indent=2))
     else:
@@ -247,9 +270,11 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
 
 
 def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int, max_pose_gap_s=0.3,
-              imu_resample_hz: float = None) -> dict:
+              imu_resample_hz: float = None, imu_from_motion: bool = False) -> dict:
     """Report whether this capture's IMU can support the requested label band at all."""
     imu = read_imu_txt(capture_dir / husky / 'imu.txt')
+    if imu_from_motion:
+        imu = trim_before(imu, motion_start_s(capture_dir, husky))
     if imu_resample_hz:
         imu, _ = derive_imu_from_updates(imu, imu_resample_hz)
     t = imu[:, 0]
@@ -357,6 +382,10 @@ def main() -> None:
                    help='rebuild the IMU from its genuine (changed-value) updates on a uniform grid '
                         'at this rate before staging; needed with a real-time clock, where the '
                         'CPHusky IMU updates once per rendered frame. Raw imu.txt is untouched.')
+    p.add_argument('--imu-from-motion', action='store_true',
+                   help='drop IMU rows before the Husky first moves (> 0.05 m) -- see motion_start_s. Pre-motion '
+                        'data is never in a valid label window; added 2026-10-01 for the front-camera captures, '
+                        'whose logger start-up causes one IMU gap before the drive.')
     p.add_argument('--preflight-only', action='store_true',
                    help='print the IMU/gyro preflight report and exit; write nothing')
     p.add_argument('--import-despite-blockers', action='store_true',
@@ -367,7 +396,7 @@ def main() -> None:
 
     capture_dir = a.capture_dir.resolve()
     report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32, a.max_pose_gap_s,
-                       a.imu_updates_resample_hz)
+                       a.imu_updates_resample_hz, a.imu_from_motion)
     print(json.dumps({k: v for k, v in report.items() if not k.startswith('_')}, indent=2))
     for w in report['warnings']:
         print(f'WARNING: {w}')
@@ -389,7 +418,7 @@ def main() -> None:
         raise SystemExit('Clock reference is empty')
     ground_z, ground_src = read_ground_plane_z(capture_dir, a.ground_plane_z_ned)
     staged = stage(capture_dir, a.staging_dir, ground_z, a.husky_name, a.drone_name,
-                   a.drone_image_subdir, settings, a.imu_updates_resample_hz)
+                   a.drone_image_subdir, settings, a.imu_updates_resample_hz, a.imu_from_motion)
     print(f'\nstaged (ground plane from {ground_src}): {json.dumps(staged, indent=2)}')
 
     result = convert(a.staging_dir, a.output_dir, Path(a.staging_dir) / 'capture_settings.json',

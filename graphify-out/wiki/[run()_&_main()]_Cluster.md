@@ -1,14 +1,15 @@
 # [run() & main()] Cluster
 
-> 84 nodes · cohesion 0.04
+> 75 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [run()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L127) (38 connections)
+- [run()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L127) (39 connections)
 - [test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L1) (17 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py#L48) (17 connections)
 - [costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L1) (16 connections)
 - [Grid](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L139) (13 connections)
+- [nadir_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L263) (11 connections)
 - [depth_heights()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L65) (9 connections)
 - [test_obstacle_rules_tall_sharp_and_slope()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L126) (8 connections)
 - [Predictor](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L61) (7 connections)
@@ -18,7 +19,6 @@
 - [fuse_footprints()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L173) (6 connections)
 - [.cell_of()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L158) (6 connections)
 - [path_label_fractions()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L251) (6 connections)
-- [costmap.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py#L1) (6 connections)
 - [build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L1) (6 connections)
 - [_bump()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L96) (6 connections)
 - [_nadir_depth()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L84) (6 connections)
@@ -29,7 +29,7 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py#L79) (4 connections)
 - [combine_frames()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L117) (4 connections)
 - [inflate()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L125) (4 connections)
-- *... and 59 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Class Diagram
 
@@ -59,21 +59,17 @@ classDiagram
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/__init__.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/__init__.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/__init__.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/__init__.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py)
+- [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
-- [/home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py)
 - [/home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py)
 
 ## Audit Trail
 
-- EXTRACTED: 206 (59%)
-- INFERRED: 143 (41%)
+- EXTRACTED: 179 (53%)
+- INFERRED: 156 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

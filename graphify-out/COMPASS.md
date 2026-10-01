@@ -4,7 +4,7 @@
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `run()` (38 edges)
+1. `run()` (39 edges)
 2. `save()` (38 edges)
 3. `convert()` (34 edges)
 4. `plan_astar()` (28 edges)
@@ -12,8 +12,8 @@
 6. `sha256()` (28 edges)
 7. `FirstMotionWatchdog` (28 edges)
 8. `load()` (26 edges)
-9. `build()` (24 edges)
-10. `Parameters` (23 edges)
+9. `write()` (25 edges)
+10. `build()` (24 edges)
 
 ## System Layers
 - **L0: Global/Entry**:

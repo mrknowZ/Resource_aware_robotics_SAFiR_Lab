@@ -7,6 +7,7 @@ analytic signals and geometry, never captured terrain and never research evidenc
 |---|---|---|
 | `test_pipeline.py` | `pipeline.py`: pose interpolation (short arc, bounds); bad timelines rejected; patch projection and orientation; label scale and the Nyquist check (a band above half the IMU rate is refused); missing, irregular and short IMU windows rejected; split leakage rejected; a fixture build is reproducible end to end; unverified calibration rejected; stationary data cannot make a dataset; clock offsets and stale images rejected; a gap inside the travel window rejected; view ranking uses x/y in the right order | 12 |
 | `test_hercules_import.py` | `hercules_import.py`: NED → ENU pose and yaw conversion; IMU FRD → FLU and the gravity sign; the nadir homography matches a manual projection; non-nadir cameras and non-square sensors rejected; an import feeds `pipeline.build`; missing Husky IMU or drone images raise; the fixture domain is refused for a real config; gravity-sign warning; the camera mount offset changes the projection; the Scene camera intrinsics are used, not the first capture setting | 12 |
+| `test_front_bev.py` | `front_bev.py`: rotation matrix orthonormal; the optical axis meets the ground at h/tan(pitch) on the image centre; right/far/behind; an east-facing yaw; a synthetic ray-cast front image cut through `aligned_patch` gives the right patch | 4 |
 
 ## How to run
 

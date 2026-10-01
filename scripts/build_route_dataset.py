@@ -60,7 +60,15 @@ def main():
                     help="override one motion gate of the pipeline config (only keys in "
                          "GATE_KEYS); recorded in gate_overrides.json and acceptance.json. "
                          "Default: none (the 2026-09-21 template gates).")
+    ap.add_argument("--patch-m", type=float, default=PATCH_M,
+                    help=f"patch size (m), default {PATCH_M:g}; robot clearance = patch/2 + 2.5 m. 2026-10-01: 1.5 (the "
+                         "paper's) for the BEV branch, so ground-camera patches fit the front camera")
+    ap.add_argument("--spacing-m", type=float, default=None, help="distance between labels (m); default: template (1.0)")
+    ap.add_argument("--imu-from-motion", action="store_true",
+                    help="importer drops IMU rows before the Husky first moves (front-camera captures, 2026-10-01)")
     a = ap.parse_args()
+    patch_m = a.patch_m
+    clearance_m = patch_m / 2.0 + 2.5
     overrides = {}
     for spec in a.gate_override:
         key, _, value = spec.partition("=")
@@ -73,7 +81,9 @@ def main():
 
     cfg = json.loads(TEMPLATE.read_text())
     cfg.pop("runs", None)
-    cfg.update(patch_size_m=PATCH_M, label_band_hz=BAND, min_robot_clearance_m=CLEARANCE_M)
+    cfg.update(patch_size_m=patch_m, label_band_hz=BAND, min_robot_clearance_m=clearance_m)
+    if a.spacing_m is not None:
+        cfg["spacing_m"] = a.spacing_m
     if overrides:
         (a.out / "gate_overrides.json").write_text(json.dumps(
             {"overrides": overrides, "template_values": {k: cfg[k] for k in overrides}}, indent=2))
@@ -94,11 +104,11 @@ def main():
                 "--drone-max-pose-gap-s", str(DRONE_GAP_S),
                 "--drone-height-band", str(band[0]), str(band[1]),
                 "--label-band-hz", str(BAND[0]), str(BAND[1]),
-                "--patch-size-m", str(PATCH_M), "--image-pixels", str(cfg["image_pixels"]),
+                "--patch-size-m", str(patch_m), "--image-pixels", str(cfg["image_pixels"]),
                 "--imu-updates-resample-hz", str(IMU_HZ),
-                "--min-robot-clearance-m", str(CLEARANCE_M),
+                "--min-robot-clearance-m", str(clearance_m),
                 "--capture-settings", str(settings),
-                "--clock-reference", str(cap / "clock_reference.txt")]
+                "--clock-reference", str(cap / "clock_reference.txt")] + (["--imu-from-motion"] if a.imu_from_motion else [])
         pre = run(base + ["--preflight-only"], a.out / "logs" / f"{run_id}_preflight.log")
         if pre.returncode != 0:
             print(f"{run_id}: PREFLIGHT BLOCKED -- see logs/{run_id}_preflight.log")

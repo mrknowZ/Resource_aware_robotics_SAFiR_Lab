@@ -1,0 +1,138 @@
+=== bev_tt_run01 lane E 8 north attempt 1 04:32:23
+CAPTURE_DIR experiments/20261001_003256_bev_tt_run01_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13693 usable=27.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_003256_bev_tt_run01_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run02 lane E 7 south attempt 1 04:33:38
+CAPTURE_DIR experiments/20261001_003405_bev_tt_run02_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14411 usable=29.0s -> /home/holetown/resource_aware_exploration/experiments/20261001_003405_bev_tt_run02_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run03 lane E 10 north attempt 1 04:34:51
+CAPTURE_DIR experiments/20261001_003518_bev_tt_run03_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13734 usable=27.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_003518_bev_tt_run03_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run04 lane E 9 south attempt 1 04:36:00
+CAPTURE_DIR experiments/20261001_003627_bev_tt_run04_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14436 usable=28.7s -> /home/holetown/resource_aware_exploration/experiments/20261001_003627_bev_tt_run04_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run05 lane E 6 north attempt 1 04:37:13
+CAPTURE_DIR experiments/20261001_003740_bev_tt_run05_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13707 usable=27.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_003740_bev_tt_run05_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run06 lane E 11 south attempt 1 04:38:23
+CAPTURE_DIR experiments/20261001_003849_bev_tt_run06_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14576 usable=26.5s -> /home/holetown/resource_aware_exploration/experiments/20261001_003849_bev_tt_run06_capture
+front camera logger: 79 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run07 lane E 5 north attempt 1 04:39:35
+CAPTURE_DIR experiments/20261001_004001_bev_tt_run07_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13724 usable=27.0s -> /home/holetown/resource_aware_exploration/experiments/20261001_004001_bev_tt_run07_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run08 lane E 10 south attempt 1 04:40:43
+CAPTURE_DIR experiments/20261001_004111_bev_tt_run08_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14241 usable=29.0s -> /home/holetown/resource_aware_exploration/experiments/20261001_004111_bev_tt_run08_capture
+front camera logger: 77 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run09 lane E 11 north attempt 1 04:41:56
+CAPTURE_DIR experiments/20261001_004223_bev_tt_run09_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14503 usable=25.2s -> /home/holetown/resource_aware_exploration/experiments/20261001_004223_bev_tt_run09_capture
+front camera logger: 77 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run10 lane E 8 south attempt 1 04:43:17
+CAPTURE_DIR experiments/20261001_004344_bev_tt_run10_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14599 usable=29.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_004344_bev_tt_run10_capture
+front camera logger: 79 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run11 lane E 7 north attempt 1 04:44:37
+CAPTURE_DIR experiments/20261001_004504_bev_tt_run11_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13860 usable=27.4s -> /home/holetown/resource_aware_exploration/experiments/20261001_004504_bev_tt_run11_capture
+front camera logger: 74 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run12 lane E 6 south attempt 1 04:45:57
+CAPTURE_DIR experiments/20261001_004624_bev_tt_run12_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14415 usable=29.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_004624_bev_tt_run12_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run13 lane E 9 north attempt 1 04:47:09
+CAPTURE_DIR experiments/20261001_004736_bev_tt_run13_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13695 usable=27.2s -> /home/holetown/resource_aware_exploration/experiments/20261001_004736_bev_tt_run13_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tt_run14 lane E 5 south attempt 1 04:48:29
+CAPTURE_DIR experiments/20261001_004856_bev_tt_run14_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14405 usable=28.3s -> /home/holetown/resource_aware_exploration/experiments/20261001_004856_bev_tt_run14_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== rebuild held-out track 04:49:41
+PARK ok
+total spawned 2112 in 11.8 s; TT_* in scene 2112; parked IMU updates 60.4/s (OK >= 33)
+wrote results/20261001_bev_vs_drone/track_seed1/layout.json results/20261001_bev_vs_drone/track_seed1/layout_objects.json
+HELDOUT_IDENTICAL True
+=== bev_tth_run01 lane E 8 north attempt 1 04:50:27
+CAPTURE_DIR experiments/20261001_005053_bev_tth_run01_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13634 usable=25.6s -> /home/holetown/resource_aware_exploration/experiments/20261001_005053_bev_tth_run01_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run02 lane E 7 south attempt 1 04:51:36
+CAPTURE_DIR experiments/20261001_005203_bev_tth_run02_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14402 usable=28.5s -> /home/holetown/resource_aware_exploration/experiments/20261001_005203_bev_tth_run02_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run03 lane E 6 north attempt 1 04:52:48
+CAPTURE_DIR experiments/20261001_005315_bev_tth_run03_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13615 usable=27.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_005315_bev_tth_run03_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run04 lane E 10 south attempt 1 04:54:08
+CAPTURE_DIR experiments/20261001_005433_bev_tth_run04_capture
+DONE frames=30 (30 with the Husky in frame) imu_rows=14437 usable=29.1s -> /home/holetown/resource_aware_exploration/experiments/20261001_005433_bev_tth_run04_capture
+front camera logger: 78 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run05 lane E 11 north attempt 1 04:55:19
+CAPTURE_DIR experiments/20261001_005546_bev_tth_run05_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13620 usable=26.8s -> /home/holetown/resource_aware_exploration/experiments/20261001_005546_bev_tth_run05_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run06 lane E 9 south attempt 1 04:56:38
+CAPTURE_DIR experiments/20261001_005706_bev_tth_run06_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14219 usable=29.0s -> /home/holetown/resource_aware_exploration/experiments/20261001_005706_bev_tth_run06_capture
+front camera logger: 77 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run07 lane E 5 north attempt 1 04:57:51
+CAPTURE_DIR experiments/20261001_005819_bev_tth_run07_capture
+DONE frames=28 (28 with the Husky in frame) imu_rows=13628 usable=26.8s -> /home/holetown/resource_aware_exploration/experiments/20261001_005819_bev_tth_run07_capture
+front camera logger: 73 frames
+  RESULT: PASS
+rc=0
+=== bev_tth_run08 lane E 6 south attempt 1 04:59:01
+CAPTURE_DIR experiments/20261001_005928_bev_tth_run08_capture
+DONE frames=29 (29 with the Husky in frame) imu_rows=14007 usable=28.4s -> /home/holetown/resource_aware_exploration/experiments/20261001_005928_bev_tth_run08_capture
+front camera logger: 76 frames
+  RESULT: PASS
+rc=0
+=== ALL DONE 05:00:13

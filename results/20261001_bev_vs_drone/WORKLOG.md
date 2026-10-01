@@ -76,3 +76,50 @@ same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" 
   camera through the BEV (2.3–2.6 m ahead) and from the drone frame: the surface matches in **all 9**: fine stones at
   N 17/19/21, bare ground at N 24/27/30, big rocks at N 36/39/41, and the same fallen branch at N 41 in both views.
   Objects standing above the ground plane are stretched in the BEV: the paper's projection blur, expected.
+
+### Step 8 — capture session started (`captures.sh`, log `captures.log`)
+- 14 training-track runs (seed 0) and 8 held-out runs (seed 1) on the original lanes, drone + front camera (2 Hz),
+  each retried once on failure. The held-out track is rebuilt after the training runs and checked against the record.
+
+### Step 9 — captures done; datasets
+- **22/22 runs PASS on the first attempt** (`captures.log`, `captures_summary.txt`): 14 training-track (seed 0), 8 held-out
+  (seed 1; rebuilt track identical to the record). Front frames 73–79 per run. **IMU 58.7–65.3 genuine updates/s**, matching the
+  2026-09-26 runs (59.8–66.2), so labels are comparable. Simulator stopped afterwards.
+- `build_route_dataset.py` and `positive_control_pipeline.py` got `--patch-m` / `--spacing-m` (defaults unchanged; pipeline
+  tests 17/17 pass). New `scripts/build_front_dataset.py` (front-camera twin of a drone dataset, same patch ids).
+- Drone datasets: `positive_control_pipeline.py <name> --steps dataset,labels,oracle --patch-m 1.5 --spacing-m 0.5
+  --gate-override max_yaw_rate_rad_s=1.0 --gate-override max_speed_variation_fraction=0.35` (the earlier primary dataset's gates).
+
+### Step 10 — first dataset build failed twice over; two fixes
+- **Attempt 1** (1.5 m, spacing 0.5): seed-0 build → 11 of 14 runs **PREFLIGHT BLOCKED** ("IMU sampling jitter 7.6"),
+  and the 3 imported runs gave **0 samples** (151 × "window too short for two low-band cycles"). Kept, renamed
+  `datasets/20261001_bev_drone_{seed0,heldout}_attempt1_FAILED_p15` (+ `results/…`).
+- **IMU gap — measured:** each blocked run has exactly ONE gap in the genuine IMU updates > 50 ms (52–84 ms; the old
+  runs: max 38 ms), always at t ≈ 5.7 s = the front logger's first frame, ~0.15 s BEFORE the Husky moves (motion
+  5.82–5.90 s). **Fix:** importer option `--imu-from-motion` (passed by `build_route_dataset.py` and
+  `positive_control_pipeline.py`; off by default): drop IMU rows before the Husky first moves > 0.05 m. Pre-motion
+  data is never in a valid label window (the pipeline requires motion throughout a window). Nothing interpolated.
+  Check on `bev_tt_run01`: preflight jitter 7.6 (blocked) without, ~0 (passes) with.
+- **Label window:** label window = patch / speed; the label code needs ≥ 2 s (two cycles of the 1 Hz band edge).
+  1.5 m at 0.9 m/s = 1.67 s → every window rejected. Speeds reach 1.06 m/s on smooth ground → patch ≥ 2.1 m.
+  **Patch size → 2.5 m** (window ≥ 2 s up to 1.25 m/s). Front camera: a 2.5 m patch fits from ~2.5 m ahead and
+  reaches ~3.75 m, inside the paper's ≤ 5 m range. (The paper's 1.5 m patch is not usable with a 1 Hz band edge at
+  this speed.) Drone robot clearance = 2.5/2 + 2.5 = 3.75 m (builder rule).
+
+### Step 11 — datasets built (2.5 m patches, spacing 0.5 m, `--imu-from-motion`, the earlier primary gates)
+- Drone (`positive_control_pipeline.py … --steps dataset,labels,oracle`): `datasets/20261001_bev_drone_seed0` **584 samples**
+  (14/14 runs imported; smooth 130 median Mz 0.008, gravel 129 / 0.784, rock 99 / 1.742, boundary 226) and
+  `datasets/20261001_bev_drone_heldout` **345** (8/8 runs; smooth 64 / 0.005, gravel 89 / 0.776, rock 58 / 1.543).
+  Surface-type oracle (LORO, 5000 resamples), training track: RMSE 0.453, d = **−0.250 [−0.291, −0.210]** vs constant: PASS.
+- Robot-in-patch check (`pc_registration_check.py`, same rule as 2026-09-26; `registration/`): frame error median
+  0.42 / 0.39 m, p95 2.34 / 2.35 m (as before); 24 / 17 flagged and removed (`pc_exclude_samples.py`) →
+  `…_clean` 560 / 328 samples.
+- Front (`build_front_dataset.py`): `datasets/20261001_bev_front_{seed0,heldout}_raw` 633 / 371 samples; patches seen a
+  median **2.85 m** ahead (lead 3.2 s).
+- **Pairing** (`scripts/pair_view_datasets.py`): every cleaned drone sample also exists in the front build (560/560,
+  328/328). Labels differed in 23 / 12 samples (max 0.147 / 0.040 Mz: Gaussian smoothing over neighbours that one
+  view lost); both paired datasets carry the drone labels. → `datasets/20261001_bev_pair_{drone,front}_{seed0,heldout}`,
+  merged `…_transfer` (888 samples each).
+- **Split fixed before training:** `splits/transfer_folds.json` (train bev_tt 01–12, val 13–14, test all 8 held-out runs).
+- Visual check `paired_samples.png`: surfaces match between views; the front view stretches raised objects and stones
+  just before a patch can project into it (the paper's projection blur), visible on boundary samples.
