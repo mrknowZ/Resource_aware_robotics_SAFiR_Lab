@@ -1,9 +1,10 @@
-# [FirstMotionWatchdog & make_monitor()] Cluster
+# [ValueError & FirstMotionWatchdog] Cluster
 
-> 98 nodes · cohesion 0.05
+> 91 nodes · cohesion 0.05
 
 ## Key Concepts
 
+- **ValueError** (68 connections)
 - [FirstMotionWatchdog](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L666) (28 connections)
 - [test_watchdog_lifecycle.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L1) (20 connections)
 - [j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1) (17 connections)
@@ -26,20 +27,14 @@
 - [poll_completed_responses()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L113) (7 connections)
 - [test_request_creation_failure_is_error_and_names_exact_blocker()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L354) (7 connections)
 - [test_temporarily_unavailable_service_is_discovering_not_error()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L162) (7 connections)
-- [hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L1) (6 connections)
 - [._check_velocity()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1170) (6 connections)
 - [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L102) (6 connections)
-- *... and 73 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class ReadOnlyLidar {
-        +hercules_readonly.py()
-        +.__init__()
-        +.poll()
-    }
     class FirstMotionWatchdog {
         +j100_first_motion_watchdog.py()
         +.__init__()
@@ -94,13 +89,12 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py)
 
 ## Audit Trail
 
-- EXTRACTED: 407 (82%)
-- INFERRED: 89 (18%)
+- EXTRACTED: 388 (72%)
+- INFERRED: 153 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

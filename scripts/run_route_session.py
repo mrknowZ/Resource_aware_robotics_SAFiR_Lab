@@ -248,7 +248,8 @@ class Rig:
             d = self.drone.simGetVehiclePose("Drone1").position
             # 2026-10-01: the drone often settles 2-5 m short of the station and stays there (moveToPositionAsync
             # ignores short moves); re-sending the move helped once and failed the next time (2.1 m, 8 tries). Close
-            # the last metres with velocity commands instead (as drive_straight_capture.py does for station keeping).
+            # the last metres with velocity commands instead (as drive_straight_capture.py does for station keeping):
+            # after the first 6 s, a 1 s velocity command every loop pass (~1 s) while > 0.75 m from the station.
             err = math.hypot(sx - d.x_val, sy - d.y_val)
             if err >= drone_tol_m * 0.5 and time.time() - t_cmd > 6.0:
                 v = max(0.4, min(1.5, 0.6 * err))

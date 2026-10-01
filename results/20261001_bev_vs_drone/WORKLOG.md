@@ -123,3 +123,33 @@ same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" 
 - **Split fixed before training:** `splits/transfer_folds.json` (train bev_tt 01–12, val 13–14, test all 8 held-out runs).
 - Visual check `paired_samples.png`: surfaces match between views; the front view stretches raised objects and stones
   just before a patch can project into it (the paper's projection blur), visible on boundary samples.
+
+### Step 12 — evaluation launched (`run_eval.sh`, log `run_eval.log` → `eval/`)
+- Per view (drone, front): `loro_cv.py` on the paired training-track dataset (14 folds) and `split_cv.py` on the paired
+  transfer dataset (fixed split). Mz, 3 seeds, 40 epochs, ResNet18/DINOv2/DINOv3 + colour ridge + constant. GPU idle,
+  simulator stopped. Commit at start 8fca673.
+- Started 05:06:44 UTC (commit 8fca673): training track 560 samples / 14 folds per view.
+- **New `scripts/compare_views.py`** (written while training runs): per model, RMSE drone vs front on the identical
+  samples, difference front − drone with a paired 95 % cluster bootstrap by run, the paper's improvement figure
+  100·(front − drone)/front, and per surface. Self-test: an evaluation compared with itself gives +0.000 [+0.000, +0.000]
+  for every model; two evaluations with different samples are refused ("views differ in samples").
+
+### Side task while training (user: "do step by step", Jackal not Warthog) — session 2 protocol
+- Read: session 1 plan, results README (3 passes, asphalt, 0.536–0.540 m/s, IMU 50 Hz, GNSS standalone, no drone),
+  `config/field/j100_0751_recording.json` (UAV = DJI Mini 5 Pro, label band still 1–30 Hz), runbook §4, sensor-fix plan
+  §5, signal-audit addendum (D435 works when launched by hand, mount unknown; GQ7 configured but no USB device; laptop
+  97 % full; robot NTP-synced), field-readiness README.
+- Wrote `docs/plans/JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md` (paper-vs-Jackal table, pre-session fixes with
+  acceptance tests, lanes crossing surface boundaries, hover plan, stop–go sync pattern, pass list, success criteria
+  C1–C6, processing still to build). Self-check corrections: turbo is ~2× (scale 1.2 vs 0.6), not ×1.2, and needs ≥ 2.2 m
+  windows; hover height for a 25 m lane ~17–20 m (6–8 mm/px). Plans index updated (session 1 marked done).
+
+### Side task — code review of today's changes (inline, read-only checks + one comment fix)
+- **Correction to step 6:** `Rig.place` does not send a velocity command "every 6 s": `t_cmd` is never reset, so after
+  the first 6 s it sends a 1 s velocity command on every loop pass (~1 s) while > 0.75 m from the station. Behaviour
+  is fine (27/27 placements since then succeeded); the code comment now says this.
+- Front patches were cut 2.55–4.85 m from the robot (median 2.85; paper ≤ 5–6 m), drone patches 3.75–5.35 m: both views
+  see the ground shortly before the robot reaches it (similar timing, fair comparison).
+- `--imu-from-motion`: one "incomplete IMU window" rejection in the held-out build; a rejected label, never a wrong one.
+- BEV frame check: camera pose (ImageResponse) and vehicle pose share the session NED frame (camera 0.39 m above the
+  vehicle origin, measured); confirmed in practice by the 9/9 same-patch check.

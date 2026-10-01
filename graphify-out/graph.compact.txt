@@ -355,6 +355,9 @@ n home_holetown_resource_aware_exploration_scripts_plan_drive_paths_py FUNCTION 
 n plan_drive_paths_waypoints FUNCTION waypoints()
 n plan_drive_paths_main FUNCTION main()
 n plan_drive_paths_rationale_36 UNKNOWN Every_~spacing_m_along_a_cell_path,_plus_the_last_cell;_returns_[[E,_N],_...].
+n home_holetown_resource_aware_exploration_scripts_compare_views_py FUNCTION compare_views.py
+n compare_views_rmse FUNCTION rmse()
+n compare_views_main FUNCTION main()
 n home_holetown_resource_aware_exploration_scripts_husky_turn_py FUNCTION husky_turn.py
 n husky_turn_wrap_deg FUNCTION wrap_deg()
 n husky_turn_main FUNCTION main()
@@ -2505,6 +2508,11 @@ e plan_drive_paths_main costmap_path_label_fractions calls
 e plan_drive_paths_main costmap_path_profile calls
 e plan_drive_paths_main costmap_grid_extent calls
 e plan_drive_paths_rationale_36 costmap_grid uses
+e home_holetown_resource_aware_exploration_scripts_compare_views_py compare_views_rmse contains
+e home_holetown_resource_aware_exploration_scripts_compare_views_py compare_views_main contains
+e compare_views_rmse compare_views_main calls
+e compare_views_main bootstrap_eval_collect calls
+e compare_views_main str calls
 e home_holetown_resource_aware_exploration_scripts_husky_turn_py husky_turn_wrap_deg contains
 e home_holetown_resource_aware_exploration_scripts_husky_turn_py husky_turn_main contains
 e husky_turn_wrap_deg husky_turn_main calls

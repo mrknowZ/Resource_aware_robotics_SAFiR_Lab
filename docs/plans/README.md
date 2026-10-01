@@ -18,7 +18,8 @@ knowledge base. Current overall state: [`../status/PROJECT_STATUS_2026-09-24.md`
 | `REPO_ORGANIZATION_PLAN_2026-09-25.md` | Organise, document and clean the repository; the `rae` toolkit | in progress 2026-09-25 |
 | `HERCULES_PILOT_PLAN.md` | Synchronised UAV–UGV capture pilot in HERCULES (2026-09-10) | historical |
 | `CESIUM_SETUP_PLAN.md` | Cesium for Unreal on Linux, step plan (Steps 3–4 used `simulation/hercules/cesium/`) | historical (Cesium is working) |
-| `JACKAL_OUTDOOR_SESSION1_PLAN_2026-09-26.md` | First outdoor Jackal session: go/no-go checks, lanes and passes, recording call sheet, success criteria, output folders | **current** (planned 2026-09-26, not yet run) |
+| `JACKAL_OUTDOOR_SESSION1_PLAN_2026-09-26.md` | First outdoor Jackal session: go/no-go checks, lanes and passes, recording call sheet, success criteria, output folders | done 2026-09-26 (asphalt only, no drone; `results/20260926_jackal_outdoor_s1/`) |
+| `JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md` | Second session: paired drone + Jackal capture on 2–3 surfaces; paper (Warthog) vs Jackal adaptations, pre-session fixes, lanes crossing surface boundaries, hover plan, stop–go sync pattern, success criteria C1–C6, processing to build | **current** (planned, not yet run) |
 | `JACKAL_SENSOR_FIX_PLAN.md` | Jackal stationary sensor diagnosis | historical / open field item |
 | `SCOPE_ALIGNMENT_20260914.md` | Record of the 2026-09-14 scope change | historical record |
 
