@@ -1,0 +1,38 @@
+bev_tth_run01: imported (63.5 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run02: imported (59.9 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run03: imported (63.0 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run04: imported (60.6 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run05: imported (62.7 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run06: imported (59.7 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run07: imported (63.3 genuine IMU updates/s, 0 gaps not bridged)
+bev_tth_run08: imported (59.6 genuine IMU updates/s, 0 gaps not bridged)
+{
+  "samples": 345,
+  "per_run": {
+    "bev_tth_run01": 44,
+    "bev_tth_run02": 42,
+    "bev_tth_run03": 44,
+    "bev_tth_run04": 43,
+    "bev_tth_run05": 40,
+    "bev_tth_run06": 48,
+    "bev_tth_run07": 42,
+    "bev_tth_run08": 42
+  },
+  "mz_mean": 0.6220945553706595,
+  "mz_std": 0.6393026596322073,
+  "mz_min": 0.00044462898417620475,
+  "mz_max": 2.872249703547372,
+  "spearman_mz_vs_speed": -0.17739206415074493,
+  "checks": {
+    "at_least_10_per_run": true,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+  },
+  "gate_overrides": {
+    "max_yaw_rate_rad_s": 1.0,
+    "max_speed_variation_fraction": 0.35
+  },
+  "accepted": true
+}
+
+--- stderr ---

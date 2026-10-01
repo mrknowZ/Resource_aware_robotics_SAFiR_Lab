@@ -28,8 +28,10 @@ Current state for the next session. **Overwrite this file at the end of every se
 ## Running or left open
 - Nothing running: simulator stopped (`rae sim stop`), no training, no scheduled jobs.
 - Long jobs must be started detached (`setsid nohup … &`); session background tasks die after ~30 min.
-- Uncommitted: the two presentations, `results/20260928_outdoor_s1_overview/`, `results/20260929_rural_australia_figures/`
-  (user's choice), `results/20261001_bev_drone_{seed0,heldout}/` (BEV pipeline logs, 264 KB; decide whether to add them).
+- Committed and pushed at the user's request (2026-10-01): the two PowerPoint decks, `results/20260928_outdoor_s1_overview/`,
+  `results/20260929_rural_australia_figures/` (each now with a README and its figure script) and
+  `results/20261001_bev_drone_{seed0,heldout}/` (BEV pipeline logs). Nothing of the repository is left untracked except
+  capture folders under `experiments/` (large data, by rule).
 
 ## Open blockers / decisions for the user
 0. **Release tag `field-outdoor-s1-20260926`** moved to the cleaned `c7591f0` (user's choice). Open the release page once

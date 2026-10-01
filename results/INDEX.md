@@ -52,9 +52,9 @@ Columns:
 | `20260926_test_track` | 2026-09-26 | Test track for the simulated positive control — H1, H2, H3 and the capture set (workstream S) [RESULTS.md] | superseded | 39/49 | no |
 | `20260926_test_track_heldout` | 2026-09-26 | no summary file | - | 23/41 | no |
 | `20260928_momega_eval` | 2026-09-28 | Mω (angular velocity) on the rock-track positive control — 2026-09-29 [RESULTS.md] | - | 14/4830 | no |
-| `20260928_outdoor_s1_overview` | 2026-09-28 | no summary file | - | 0/2 | no |
+| `20260928_outdoor_s1_overview` | 2026-09-28 | results/20260928_outdoor_s1_overview/ — pictures and IMU of the first real Jackal session [README.md] | - | 0/4 | yes |
 | `20260928_signal_audit` | 2026-09-28 | no summary file | - | 2/2 | no |
-| `20260929_rural_australia_figures` | 2026-09-29 | no summary file | - | 0/5 | no |
+| `20260929_rural_australia_figures` | 2026-09-29 | results/20260929_rural_australia_figures/ — what the Husky felt on the Rural Australia road (simulation) [README.md] | - | 0/6 | yes |
 | `20260930_costmap_drive_test` | 2026-09-30 | Drive test of the cost-map path on the held-out track — 2026-10-01 [RESULTS.md] | - | 27/31 | no |
 | `20260930_costmap_heldout` | 2026-09-30 | Cost maps and Dijkstra paths on the held-out track — 2026-09-30 [RESULTS.md] | - | 165/166 | no |
 | `20261001_bev_drone_heldout` | 2026-10-01 | no summary file | - | 0/5 | no |
@@ -63,7 +63,7 @@ Columns:
 | `20261001_bev_drone_seed0_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
 | `20261001_bev_vs_drone` | 2026-10-01 | Drone view vs front-camera BEV on identical samples (simulation) — 2026-10-01 [RESULTS.md] | - | 52/24772 | no |
 | `20261001_outcome_labels_existing` | 2026-10-01 | Outcome labels from existing simulator drives — Step 1 of the trajectory-outcome plan (2026-10-01) [RESULTS.md] | exploratory, artefact | 20/20 | no |
-| `20261001_step2_brake_logging` | 2026-10-01 | Step 2 of the trajectory-outcome plan: control log, LiDAR logging, braking (simulation, 2026-10-01) [RESULTS.md] | artefact | 0/10 | no |
+| `20261001_step2_brake_logging` | 2026-10-01 | Step 2 of the trajectory-outcome plan: control log, LiDAR logging, braking (simulation, 2026-10-01) [RESULTS.md] | artefact | 10/10 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/

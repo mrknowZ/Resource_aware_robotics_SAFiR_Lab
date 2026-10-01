@@ -1,0 +1,50 @@
+bev_tt_run01: imported (65.0 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run02: imported (59.0 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run03: imported (65.1 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run04: imported (59.2 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run05: imported (65.5 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run06: imported (58.8 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run07: imported (65.0 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run08: imported (59.2 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run09: imported (65.2 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run10: imported (58.9 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run11: imported (64.5 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run12: imported (59.4 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run13: imported (65.0 genuine IMU updates/s, 0 gaps not bridged)
+bev_tt_run14: imported (58.9 genuine IMU updates/s, 0 gaps not bridged)
+{
+  "samples": 584,
+  "per_run": {
+    "bev_tt_run01": 42,
+    "bev_tt_run02": 48,
+    "bev_tt_run03": 39,
+    "bev_tt_run04": 47,
+    "bev_tt_run05": 36,
+    "bev_tt_run06": 40,
+    "bev_tt_run07": 39,
+    "bev_tt_run08": 42,
+    "bev_tt_run09": 34,
+    "bev_tt_run10": 48,
+    "bev_tt_run11": 37,
+    "bev_tt_run12": 48,
+    "bev_tt_run13": 39,
+    "bev_tt_run14": 45
+  },
+  "mz_mean": 0.615545485168258,
+  "mz_std": 0.700608991730057,
+  "mz_min": 0.0010081921955855048,
+  "mz_max": 2.7646163973032074,
+  "spearman_mz_vs_speed": -0.11162386334265371,
+  "checks": {
+    "at_least_10_per_run": true,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+  },
+  "gate_overrides": {
+    "max_yaw_rate_rad_s": 1.0,
+    "max_speed_variation_fraction": 0.35
+  },
+  "accepted": true
+}
+
+--- stderr ---

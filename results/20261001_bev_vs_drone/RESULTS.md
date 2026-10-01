@@ -95,5 +95,6 @@ track it can pick up the fixed strip order near boundaries, a cue that does not 
 ## Files
 `WORKLOG.md` (every step), `RESULTS.md`, `drone_vs_front.png` (`make_figures.py`), `eval/{drone,front}_{loro,transfer}/`
 (BOOTSTRAP.md, REPORT.md, summaries; fold folders not in git), `compare_*/` (paired comparisons), `registration/`,
-`splits/`, `paired_samples.png`, `check_*.png`, `run_eval.sh`, `captures.sh`. Aborted first evaluation kept as a record:
+`splits/`, `paired_samples.png`, `check_*.png`, `run_eval.sh`, `captures.sh`. Dataset build logs and surface-oracle diagnostics of the drone datasets: `results/20261001_bev_drone_seed0/`,
+`results/20261001_bev_drone_heldout/` (`positive_control_pipeline.py`; `pipeline_log.md`, `oracle/`). Aborted first evaluation kept as a record:
 `eval/drone_loro_ABORTED_bg_limit_0536/`, `run_eval_attempt1_ABORTED.log` (session time limit; not used).
