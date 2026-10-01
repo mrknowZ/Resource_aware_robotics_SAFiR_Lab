@@ -43,12 +43,20 @@ Columns:
 | `20260924_round2_eval_by_area` | 2026-09-24 | Bootstrap intervals (120 samples, 4 runs, 3000 cluster-by-run resamples) [BOOTSTRAP.md] | null result (bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/785 | yes |
 | `20260924_round2_eval_by_run` | 2026-09-24 | Round 2 test — null, and now explained [RESULTS.md] | null result (write-up; bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1761 | yes |
 | `20260924_ue54_verification` | 2026-09-24 | UE 5.4 port — simulator verification (Phase 3 of `docs/plans/UE54_UPGRADE_PLAN.md`) [RESULTS.md] | verification | 5/5 | yes |
+| `20260926_field_readiness` | 2026-09-26 | Field readiness check — 2026-09-26 (indoor, robot stationary) [README.md] | -; recorded: preflight_indoor.json status: blocked | 5/5 | yes |
+| `20260926_jackal_outdoor_s1` | 2026-09-26 | Results — Jackal outdoor session 1 (2026-09-26, asphalt road) [README.md] | - | 18/18 | yes |
 | `20260926_pipeline_dryrun` | 2026-09-26 | 20260926_pipeline_dryrun -- DRY RUN, not a research result [RESULTS.md] | null result, fixture | 2/2 | no |
 | `20260926_pipeline_dryrun_round2_reuse` | 2026-09-26 | no summary file | - | 8/1189 | no |
 | `20260926_pipeline_dryrun_single` | 2026-09-26 | no summary file | - | 2/3 | no |
 | `20260926_positive_control_eval` | 2026-09-26 | Positive-control evaluation: H4, H5, H6 (simulated test track) [RESULTS.md] | - | 93/10657 | no |
 | `20260926_test_track` | 2026-09-26 | Test track for the simulated positive control — H1, H2, H3 and the capture set (workstream S) [RESULTS.md] | superseded | 39/49 | no |
 | `20260926_test_track_heldout` | 2026-09-26 | no summary file | - | 23/41 | no |
+| `20260928_momega_eval` | 2026-09-28 | Mω (angular velocity) on the rock-track positive control — 2026-09-29 [RESULTS.md] | - | 14/4830 | no |
+| `20260928_outdoor_s1_overview` | 2026-09-28 | no summary file | - | 0/2 | no |
+| `20260928_signal_audit` | 2026-09-28 | no summary file | - | 2/2 | no |
+| `20260929_rural_australia_figures` | 2026-09-29 | no summary file | - | 0/5 | no |
+| `20260930_costmap_drive_test` | 2026-09-30 | Drive test of the cost-map path on the held-out track — 2026-10-01 [RESULTS.md] | - | 9/31 | no |
+| `20260930_costmap_heldout` | 2026-09-30 | Cost maps and Dijkstra paths on the held-out track — 2026-09-30 [RESULTS.md] | - | 165/166 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -57,4 +65,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-38 folders.
+46 folders.

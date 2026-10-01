@@ -143,3 +143,18 @@
 - **How found:** the Husky's front camera (`experiments/20260926_tt_h1/stuck_front_cam.png`).
 - **Fix:** test-track lanes start at N >= N_f(E) + 2.5 (N 13.5 for E 5-11). Kept as
   `experiments/20260926_tt_h1/drive01_rockB_INVALID_blocked_by_fence`.
+
+### `rae drone up` / `Rig.ensure_airborne` cannot lift a landed drone on RA01; `tt_probe.lift` can (2026-10-01)
+- **What happened:** after `rae sim start` on RuralAustralia_Example_01 the drone sits at −0.1 to −0.2 m AGL.
+  `rae drone up --agl 20`, `Rig.place` and the older recipe above (arm, teleport, hover, move) all left it on the
+  ground, before and after a clean restart. A `takeoffAsync().join()` hung for > 2 min.
+- **Why:** after a teleport the landed drone free-falls (measured: 15 m to the ground in ~2 s) because its motors are
+  idle; a later hover or velocity command produces no lift. Calling `enableApiControl(True)` again on a flying drone
+  resets SimpleFlight and drops it too.
+- **How found:** reading the height every 0.5 s after a teleport; then `scripts/tt_probe.py` `lift()`/`claim()`, whose
+  2026-09-26 comments describe exactly this.
+- **Fix (works):** command the climb first (`moveToZAsync`, not joined), then teleport to altitude, then `hoverAsync` at
+  once; claim API control only if not already enabled. Use `tt_probe.lift(car, dr, agl)`:
+  `python -c "import sys; sys.path.insert(0,'scripts'); import tt_probe as t; c,d=t.clients(); t.lift(c,d,20)"`.
+  **Not yet fixed in `Rig.ensure_airborne`** (so `rae drone up` still fails here).
+- **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 11.

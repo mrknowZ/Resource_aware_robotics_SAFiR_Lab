@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--direction", choices=["north", "south"], default=None, help="straight lanes: direction")
     ap.add_argument("--waypoints", type=Path, default=None, help="drive_plan.json from plan_drive_paths.py")
     ap.add_argument("--path-name", default=None, help="path inside --waypoints (straight, planned)")
+    ap.add_argument("--steer-kp", type=float, default=None, help="passed to drive_straight_capture.py (default 0.9)")
+    ap.add_argument("--lookahead", type=float, default=None, help="pure-pursuit lookahead, path mode (default 2.0 m)")
     ap.add_argument("--agl", type=float, default=20.0)
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
@@ -74,6 +76,8 @@ def main():
         length = fol.length
         a.lane_e, a.direction = e0, f"path:{a.path_name}"
         extra = ["--waypoints", str(wp_file), "--path-name", a.path_name]
+        if a.lookahead is not None:
+            extra += ["--lookahead", f"{a.lookahead:g}"]
     elif a.lane_e is None or a.direction is None:
         ap.error("give --lane-e and --direction, or --waypoints and --path-name")
     else:
@@ -104,7 +108,8 @@ def main():
     # with --waypoints the drive stops at the path end; --distance then only sets rae's time limit (length/speed + 25 s)
     cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
            "--distance", f"{(length + 10 if a.waypoints else length):.1f}",
-           "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra
+           "--agl", f"{a.agl:g}", "--tag", tag, "--", "--throttle-ki", "0.3"] + extra \
+          + (["--steer-kp", f"{a.steer_kp:g}"] if a.steer_kp is not None else [])
     log("running: " + " ".join(cmd))
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     sys.stdout.write(out.stdout[-3000:]); sys.stdout.write(out.stderr[-2000:])

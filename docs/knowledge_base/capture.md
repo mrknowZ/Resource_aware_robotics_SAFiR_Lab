@@ -81,3 +81,20 @@
 - **Fix:** path drives (`drive_mode` `waypoints_pure_pursuit_no_lidar`) use the distance along the driven track;
   straight drives keep the chord, so earlier gate values are unchanged (`tth_run01` still 0.931 m/s).
 - **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 7. **Still to verify on the first real path drive.**
+
+### `Rig.place` fails for a start heading of 90° on the held-out track; drone stalls 2.7 m short (2026-10-01)
+- **What happened:** every placement for the planned path (start E 9.1 / N 11.6, heading 90°) failed with "no stable ground
+  under the drone at the destination"; the same start with heading 0° worked every time.
+- **Why (observed, root cause unknown):** `Rig.place` sends the drone to a station 4 m ahead of the start in the heading
+  direction and needs it within 1.5 m. Printed every second: the drone passes the station, then **settles 2.71 m short**
+  and stays, so the ground is never read. Possibly the move controller with the 90° yaw.
+- **Workaround:** place with heading 0°, then `rae husky turn 90` (turns in place), then `tt_capture_run.py --no-place`.
+- **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` step 14; `drives.log`.
+
+### Path following: steering gain 0.9 is too weak for bends at 0.9 m/s (2026-10-01)
+- **What happened:** with the straight-drive gain (0.9) and a 2 m look-ahead the Husky swung up to 2.4 m (once 18.7 m) off
+  a curved path and once got stuck on fallen logs beside it. An offline unicycle model had predicted 0.28 m.
+- **Why:** the Husky turns more slowly than the model; heading errors reached 57°.
+- **Fix:** `--steer-kp 3.0 --lookahead 3.0` (tuning drives: kp 2.0 → mean 0.56 m off the line, kp 3.0 → 0.32 m, max 0.98 m),
+  plus a 2.5 m obstacle margin in planning. Use the same settings for every path in a comparison.
+- **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` steps 15–16, `tune.log`.

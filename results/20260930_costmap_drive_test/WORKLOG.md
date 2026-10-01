@@ -119,3 +119,137 @@ really smoother, which the cost map alone cannot show.
 - Docs: rows for `path_follow.py`, `tt_capture_run.py` (was missing from the index), `plan_drive_paths.py`,
   `analyze_drive_test.py` in `scripts/README.md`; `scripts/tests/README.md`; `ml/costmap/README.md`; knowledge-base
   entries in `capture.md` and `data_pipeline.md`.
+
+### Step 8 — offline part committed (2026-10-01 01:50)
+- Commit **f339ecd** (code, tests, plan, this log). 47 tests pass; Graphify refreshed (183 sources, CURRENT).
+- **Nothing has been driven yet.** No simulator was started in this task so far.
+- **Waiting for the user:** permission to start the simulator, and the rule that a capture starts only after the user
+  confirms the Husky placement.
+- **To do before the first drive:** rebuild the held-out track (seed 1) without overwriting
+  `results/20260926_test_track_heldout/`, and check that the rebuilt object positions equal the recorded
+  `layout_objects.json`; otherwise the map would not match the ground.
+
+### Step 9 — simulator start (2026-10-01)
+- The user approved starting the simulator ("ok lets start the simulation").
+- Command: `tools/rae sim start --ue 54 --map /Game/RuralAustralia/Maps/RuralAustralia_Example_01` (standalone, -noraytracing
+  default). Nothing was running before (`rae status`: no Unreal process).
+- **READY** (output `experiments/20260930_212421_sim_start/`). Husky resting at (-1.63, 0.23), outside the track box.
+
+### Step 10 — rebuild the held-out track (seed 1) into a new folder
+- Command: `herculesvenv/bin/python scripts/build_test_track.py --seed 1 --order coarse_rock,fine_gravel,smooth
+  --out results/20260930_costmap_drive_test/track_rebuild --ground-cache results/20260926_test_track_heldout/ground_grid_collision.npz`
+  (same seed, order and ground grid as the recorded held-out track; a new folder so the record is not overwritten).
+- **Result:** 2112 objects spawned (384 rock, 1728 gravel, 0 smooth), parked IMU 46.6 updates/s (≥ 33 OK). Every object
+  record (asset, position, rotation, scale) is **identical** to `results/20260926_test_track_heldout/layout_objects.json`,
+  and the strips equal the recorded `layout.json`. The ground matches the map.
+
+### Step 11 — place the Husky for drive 1 (straight)
+- `run_route_session.Rig.place(N 11.625, E 9.125, heading 0°)` (first waypoint of the straight path), as
+  `tt_capture_run.py` does. Waiting for the user to confirm the placement before driving.
+- **Placement failed:** `Rig.place` refused, because the drone was still on the ground (−0.1 m AGL; the simulator start
+  had reported −0.12 m AGL, as in the 2026-09-26 sessions).
+- Tried (1) the knowledge-base recipe (`docs/knowledge_base/simulator.md`: API control + arm, teleport to altitude,
+  hover, move): the drone ended back at the ground; (2) `takeoffAsync` + `moveToZAsync`: the call hung for > 2 min,
+  so the script was stopped by its exact PID (2500958); (3) `rae drone up --agl 20`: "could not be got airborne;
+  restarting the simulation usually clears it".
+- The Husky was not moved by these attempts except by the failed placement's first try (it rests at N −2.68, E 0.87).
+- **Decision:** restart the simulator (`rae sim stop`, `rae sim start`), lift the drone first with `rae drone up`,
+  then rebuild the track (objects are lost on restart) and place the Husky.
+- **Restart** (`experiments/20260930_213342_sim_start/`): READY, drone again at −0.17 m AGL; `rae drone up --agl 20`
+  failed again the same way, so it is not left-over state.
+- **Diagnosis (step by step):** teleporting the drone 15 m up and reading its height every 0.5 s: it **free-fell** back to the
+  ground in ~2 s, and a velocity command afterwards produced no lift (vz 0.00). Motors idle: the flight controller
+  accepted commands but produced no thrust. Settings file identical to the 2026-09-26 capture snapshot
+  (`experiments/20260926_075818_tth_run01_capture/airsim_settings.json`).
+- **Cause found in the code, not in the knowledge base:** `scripts/tt_probe.py` `lift()` (2026-09-26) documents exactly
+  this: teleporting a LANDED drone and then hovering lets it free-fall; the fix is to **command the climb first**
+  (`moveToZAsync`, not waited on), **then teleport, then hover at once**. Also (`claim()`): calling
+  `enableApiControl(True)` again on a drone that is already flying resets SimpleFlight and it free-falls.
+  `Rig.ensure_airborne` (used by `rae drone up` and `Rig.place`) and the knowledge-base recipe do not use this order.
+- **Fix used:** `tt_probe.lift(car, dr, 20)` → "drone now 20.00 m above the Husky (settled)". `Rig.ensure_airborne` not
+  changed during the experiment; logged in the knowledge base (`simulator.md`) for a later fix.
+
+### Step 12 — track rebuilt after the restart; Husky placed for drive 1 (straight)
+- `build_test_track.py … --out results/20260930_costmap_drive_test/track_rebuild2`: 2112 objects, **identical** to the
+  recorded held-out layout. Parked IMU **123.4 updates/s** (earlier builds 46.6 and 61.2): the simulated IMU updates once
+  per rendered frame, so the frame rate is higher now. This can change Mz relative to the training labels; each
+  drive's update rate will be checked, and straight vs planned are compared within this session.
+- `Rig.place` → Husky at **N 11.63, E 9.12, heading −0.1°**, resting; drone 20.1 m above it.
+- **Waiting for the user to confirm the placement** before drive 1.
+- **User (2026-10-01): "Do whatever you want and test"** — taken as approval to run the drives and placements
+  without asking before each one (simulation only).
+
+### Step 13 — drive 1 (straight)
+- `tt_capture_run.py --run 1 --waypoints plan_dinov2_s0/drive_plan.json --path-name straight --tag-prefix cm_straight
+  --layout-dir results/20260930_costmap_drive_test/track_rebuild2 --no-place` →
+  **`experiments/20260930_231102_cm_straight01_capture`**: gates **PASS** (travel 33.18 m, Husky in 30/30 frames, drone tilt
+  p95 5.75°, ground/reported speed 0.917/0.89 m/s, **IMU 91.0 genuine updates/s**). Path reached 33.0 of 33.5 m.
+  Strip Mz (rae check segments): rock 1.788, gravel 0.966, smooth 0.0034 (earlier held-out runs: rock 1.14–2.22,
+  gravel 0.39–1.04, smooth 0.003–0.008).
+
+### Step 14 — drives 2–6 (planned, straight, planned, straight, planned), each placed by tt_capture_run
+- Script: `results/20260930_costmap_drive_test/drives.sh` (log `drives.log`).
+- **Results (`drives.log`):** straight drives 3 and 5 **PASS** (`experiments/20260930_231328_cm_straight03_capture`,
+  `experiments/20260930_231540_cm_straight05_capture`), path end reached (33.0/33.5 m). Planned drives 2, 4 and 6 **did not
+  run**: `Rig.place` → "no stable ground under the drone at the destination". Nothing was driven or recorded for them.
+- **Diagnosis:** repeating the placement's drone move for the planned start (station 4 m east of the start, yaw 90°)
+  and printing every second: the drone passes near the target, then **settles 2.71 m short** of it and stays there.
+  `Rig.place` needs it within 1.5 m before reading the ground, so it waits 60 s and gives up. With the straight path's
+  station (4 m north, yaw 0°) it arrives (3/3). Why the drone stalls is not known (move controller with a 90° yaw).
+- **Workaround (no shared code changed):** place the Husky at the start with heading 0° (works), then turn it in place
+  to 90° with `rae husky turn 90` (`husky_turn.py`, re-places it 0.3 m higher at the same position), then
+  `tt_capture_run.py --no-place`.
+- Workaround worked: placed at heading 0° ("resting"), `rae husky turn 90` → heading 90.0°, resting.
+- **Planned drive 2** → `experiments/20260930_231923_cm_planned02_capture`: gates **PASS** (ground/reported speed
+  0.901/0.9 m/s — **the path-drive speed-gate fix verified on its first real drive**; IMU 91.8 updates/s; Husky in 40/40
+  frames). Path end reached (41.2/41.7 m); strips crossed: S3 (smooth) only.
+  **Tracking was looser than modelled:** cross-track up to 1.93 m (offline model 0.28 m) and heading errors up to 57°
+  at the bends: the Husky turns more slowly than the unicycle model. The analysis uses the route actually driven.
+
+### Step 15 — planned drives 4 and 6 (same workaround)
+- `drives_planned.sh` / `drives_planned.log`:
+  - **Drive 4** → `experiments/20260930_232135_cm_planned04_capture`: path end reached, but gates **FAIL** (speed 1.025 vs
+    0.895): the Husky wandered: **82.4 m driven** for a 41.7 m path, cross-track up to **18.7 m**, 81 s. **Invalid.**
+  - **Drive 6** → `experiments/20260930_232401_cm_planned06_capture`: **STUCK** at N 18.8, E 19.6 after 14.9 m, next to the
+    fallen logs that the obstacle map marks at E 18–20 / N 13–22. **Invalid.** The obstacle map was right; the Husky
+    left the planned line.
+- **Route check against the obstacle map** (closest raw obstacle cell to the driven route): straight drive 1: 3.03 m
+  (cross-track max 0.30 m). Planned drives 2/4/6: **0.42–0.45 m**, all at the first bend (N 13.5–16.5, E 17.4–19.7).
+  Planned drive 2: cross-track mean 1.32 m, max 2.38 m, but it stayed off rock/gravel and passed the gates: **valid**.
+- **Cause:** at 0.9 m/s the Husky turns much more slowly than the offline unicycle model (heading errors up to 57°), so it
+  swings wide at bends and oscillates; with only 1.55 m between the planned line and the logs, a wide swing reaches them.
+- **Fixes (tuning, kept separate from results):** (1) replan with a 2.5 m safety margin (the straight path is the same
+  line, so the straight drives stay comparable); (2) short tuning drives for a stronger steering gain and a longer
+  look-ahead; speed stays 0.9 m/s because speed changes vibration. `tt_capture_run.py` gets `--steer-kp`/`--lookahead`
+  pass-through for this.
+
+### Step 16 — replanned with a 2.5 m margin; steering tuned (tuning drives, not results)
+- `plan_drive_paths.py … --inflate 2.5 --out results/20260930_costmap_drive_test/plan_dinov2_s0_inflate2p5`: planned path
+  41.6 m, 0 m rock/gravel, closest raw obstacle **2.65 m** from the line (old plan 1.57 m). Straight path **identical**.
+- `tt_capture_run.py`: new `--steer-kp` and `--lookahead` pass-through. Tuning script `tune.sh`, log `tune.log`.
+
+  | Tuning drive | steer kp | look-ahead | cross-track mean / max | closest obstacle | result |
+  |---|---|---|---|---|---|
+  | (planned drive 2, old plan) | 0.9 | 2 m | 1.32 / 2.38 m | 0.45 m | PASS |
+  | `20260930_232633_cm_tune01` | 2.0 | 3 m | 0.56 / 1.36 m | 1.29 m | PASS, 41.1 m driven |
+  | `20260930_232833_cm_tune02` | 3.0 | 3 m | **0.32 / 0.98 m** | **1.67 m** | PASS, 40.6 m driven |
+
+- **Chosen:** kp 3.0, look-ahead 3 m, for **both** paths, so the controller is identical. Final set: 3 straight + 3 planned
+  (2.5 m plan), alternating (`final.sh`, `final.log`). Earlier drives (straight 1/3/5 at kp 0.9; planned 2 valid,
+  4 and 6 invalid) are kept as a preliminary set.
+
+### Step 17 — final drive set (2026-10-01 03:30–03:40 UTC session clock; `final.sh`, `final.log`)
+- Straight 1, 5, 7 and planned 2, 4, 6: all **PASS**, every path end reached. **Straight 3 stuck in the rock strip** after
+  15 s (8.5 m; `experiments/20260930_233336_cmf_straight03_capture`), so straight 7 was added (`RUNS="drive 7 straight"`).
+- Path error: straight max 0.23–0.35 m; planned max 0.84–0.90 m, mean 0.30 m. Closest raw obstacle: straight 2.99 m,
+  planned 1.75–1.81 m. IMU 87–92 genuine updates/s (training runs ~60).
+
+### Step 18 — analysis (`scripts/analyze_drive_test.py` → `analysis_final/`, `analysis_preliminary/`)
+- Measured Mz × m: straight 24.55 / 24.16 / 23.51 (mean 24.07); planned 1.33 / 1.13 / 1.22 (mean 1.22): **95 % less**.
+  Driven length 33.4 vs 40.5 m (+21 %). Predicted along the driven routes: 19.07 vs 10.32 (46 % less).
+- Detour dirt ("outside"): measured Mz 0.037–0.044, predicted 0.32–0.34. Smooth strip 0.002–0.006 measured.
+- Preliminary set (kp 0.9): straight 20.4 / 23.4 / 20.9, planned drive 2: 3.49 Mz × m. Same direction.
+- Numbers re-checked from `drive_test_summary.json` before writing RESULTS.md (first draft said 22 %, ±5 %, 50 %;
+  corrected to 21 %, ±2 % / ±9 %, 46 %).
+- Figure `drive_test.png` (`make_figures.py`, .venv-terrain). Simulator stopped (`rae sim stop`) after the drives.
+- Write-up: `RESULTS.md`.
