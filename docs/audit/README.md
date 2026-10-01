@@ -7,6 +7,7 @@ script and folder is, which interpreter it needs, what it writes, and anything o
 |---|---|---|
 | [`REPO_AUDIT_2026-09-25.md`](REPO_AUDIT_2026-09-25.md) | Full audit at commit `7a892d0`: every script and module (purpose, status, interpreter, outputs, callers), every top-level folder, anomalies **A1–A24** with evidence, stale documentation references, and what was not verified | 2026-09-25 |
 | [`CLEANUP_REPORT_2026-09-25.md`](CLEANUP_REPORT_2026-09-25.md) | What the repo-cleaner changed (ignore rules; untracked clutter moved, e.g. root logs → `log/stray_root_logs/`) and a decision list for the user, including N1 (a tracked `check.json` overwritten by the new `check_capture.py`, since changed to write `check_<stamp>.json`) | 2026-09-25 |
+| [`COMMIT_REWRITE_2026-10-01.md`](COMMIT_REWRITE_2026-10-01.md) | Why and how AI-attribution trailers were removed from two 2026-09-28 commits (main and the outdoor field branch), the verification, the local backups, and the old → new commit-ID table for reading older documents | 2026-10-01 |
 
 Known corrections to the audit (found while writing READMEs on 2026-09-25):
 - The terminal's `python3` is `~/ros2_env/bin/python3` (activated by `~/.bashrc`). It has numpy 2.2.6,

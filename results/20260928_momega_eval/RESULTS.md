@@ -29,7 +29,7 @@ every dataset since 2026-09-14 but never evaluated before this run.
 - Statistics: cluster bootstrap by run, 5000 resamples (`scripts/bootstrap_eval.py`). Oracle and position baselines
   come from `scripts/pc_eval_report.py --metric Momega`, where the oracle is the training-run mean Mω of the
   sample's surface.
-- Commands: `run.sh`; log: `run.log`. Git commit at start: 9bb4039, plus uncommitted edits to
+- Commands: `run.sh`; log: `run.log`. Git commit at start: 51de251, plus uncommitted edits to
   `scripts/pc_eval_report.py`, which added `--metric`. The oracle, position and table code was otherwise unchanged.
 - Machine state: simulator not running; GPU otherwise idle. Start 03:17:51 UTC, end 03:51:46 UTC.
 

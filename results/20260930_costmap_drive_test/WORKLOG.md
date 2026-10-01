@@ -7,7 +7,7 @@ Each entry: what was done, why, what was found, evidence. Times are UTC. Newest 
 track in the simulator, and measure the real vibration (Mz) along each. This tests whether the planned detour is
 really smoother, which the cost map alone cannot show.
 
-**Starting point:** commit 7fef985 (cost maps + Dijkstra, `results/20260930_costmap_heldout/RESULTS.md`).
+**Starting point:** commit 2e9b248 (cost maps + Dijkstra, `results/20260930_costmap_heldout/RESULTS.md`).
 
 ---
 
@@ -121,7 +121,7 @@ really smoother, which the cost map alone cannot show.
   entries in `capture.md` and `data_pipeline.md`.
 
 ### Step 8 — offline part committed (2026-10-01 01:50)
-- Commit **f339ecd** (code, tests, plan, this log). 47 tests pass; Graphify refreshed (183 sources, CURRENT).
+- Commit **48b8d22** (code, tests, plan, this log). 47 tests pass; Graphify refreshed (183 sources, CURRENT).
 - **Nothing has been driven yet.** No simulator was started in this task so far.
 - **Waiting for the user:** permission to start the simulator, and the rule that a capture starts only after the user
   confirms the Husky placement.

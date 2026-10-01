@@ -38,7 +38,7 @@ samples at strip boundaries. No backbone pair differs reliably within a view.
   (14 folds). Held-out: train runs 01–12, validate 13–14, test all 8 held-out runs (`splits/`, fixed before training).
 - **Statistics:** `bootstrap_eval.py`, `pc_eval_report.py` (oracle, position) and `scripts/compare_views.py` (paired cluster
   bootstrap by run, 5000 resamples; difference RMSE_front − RMSE_drone; paper's figure 100·(front − drone)/front).
-- Commands: `run_eval.sh` (log `run_eval.log`, started 05:37:19 UTC, commit a82504d, ended 07:44:57).
+- Commands: `run_eval.sh` (log `run_eval.log`, started 05:37:19 UTC, commit 80d2df1, ended 07:44:57).
 
 ## Results
 

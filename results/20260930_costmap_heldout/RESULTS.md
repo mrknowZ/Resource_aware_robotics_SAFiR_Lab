@@ -29,7 +29,7 @@ is driven in the simulator (next step).
   (`datasets/20260926_positive_control_heldout_wingates_clean`, `surface_labels.json`): smooth 0.004, fine gravel 0.718,
   coarse rock 1.292. Truth exists only on the strips.
 - **Commands:** `run.sh` (maps, plans, scores), `make_figures.py` (figures, `interior_scores.json`). Git commit at start
-  c6b0f5f plus the new, uncommitted `ml/costmap/` and `scripts/build_costmap.py`. Simulator not running; GPU otherwise idle.
+  8ca40c3 plus the new, uncommitted `ml/costmap/` and `scripts/build_costmap.py`. Simulator not running; GPU otherwise idle.
 
 ## Results
 

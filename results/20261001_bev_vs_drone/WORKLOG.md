@@ -4,7 +4,7 @@ Step-by-step record (user request 2026-09-30: record every step). Times UTC. New
 
 **Goal:** (1) make `rae drone up` and `Rig.place` work on RuralAustralia_Example_01 without manual workarounds;
 (2) build the paper's ground-camera branch (BEV from the Husky front camera) and compare it with the drone view on the
-same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" (2026-10-01).
+same patches. **Start:** commit 5857351. User approved: "Ok done start working" (2026-10-01).
 
 ### Step 1 — the two drone-tool problems (from `results/20260930_costmap_drive_test/WORKLOG.md` steps 11 and 14)
 - `Rig.ensure_airborne` (used by `rae drone up` and `Rig.place`) cannot lift the landed drone: after its teleport fallback
@@ -127,8 +127,8 @@ same patches. **Start:** commit 1e763d4. User approved: "Ok done start working" 
 ### Step 12 — evaluation launched (`run_eval.sh`, log `run_eval.log` → `eval/`)
 - Per view (drone, front): `loro_cv.py` on the paired training-track dataset (14 folds) and `split_cv.py` on the paired
   transfer dataset (fixed split). Mz, 3 seeds, 40 epochs, ResNet18/DINOv2/DINOv3 + colour ridge + constant. GPU idle,
-  simulator stopped. Commit at start 8fca673.
-- Started 05:06:44 UTC (commit 8fca673): training track 560 samples / 14 folds per view.
+  simulator stopped. Commit at start fa44ed7.
+- Started 05:06:44 UTC (commit fa44ed7): training track 560 samples / 14 folds per view.
 - **New `scripts/compare_views.py`** (written while training runs): per model, RMSE drone vs front on the identical
   samples, difference front − drone with a paired 95 % cluster bootstrap by run, the paper's improvement figure
   100·(front − drone)/front, and per surface. Self-test: an evaluation compared with itself gives +0.000 [+0.000, +0.000]
