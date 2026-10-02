@@ -1,0 +1,64 @@
+{
+  "n_samples": 193,
+  "n_runs": 3,
+  "n_boot": 5000,
+  "bootstrap": "cluster by run",
+  "per_fold": [
+    {
+      "test_run": "pcC_run01",
+      "n": 64,
+      "train_surface_means": {
+        "fine_gravel": 0.9239696572963246,
+        "boundary": 0.5532871866561275,
+        "coarse_rock": 1.606933552787255,
+        "smooth": 0.03597963008067399
+      },
+      "rmse_oracle": 0.47482230726358027,
+      "rmse_constant": 0.661789659193031
+    },
+    {
+      "test_run": "pcC_run06",
+      "n": 63,
+      "train_surface_means": {
+        "smooth": 0.014602410004920362,
+        "boundary": 0.6252275535861501,
+        "coarse_rock": 1.579175159984271,
+        "fine_gravel": 0.9674248025277159
+      },
+      "rmse_oracle": 0.5321531649300597,
+      "rmse_constant": 0.7304618195497096
+    },
+    {
+      "test_run": "pcC_run07",
+      "n": 66,
+      "train_surface_means": {
+        "smooth": 0.027843589984144566,
+        "boundary": 0.6942269728515451,
+        "coarse_rock": 1.6414741333766165,
+        "fine_gravel": 0.9041539443764907
+      },
+      "rmse_oracle": 0.417859958697555,
+      "rmse_constant": 0.6239235254857494
+    }
+  ],
+  "oracle": {
+    "rmse": 0.47635292521910844,
+    "mae": 0.34864060102126215
+  },
+  "constant": {
+    "rmse": 0.6727004750585908,
+    "mae": 0.5861259894275876
+  },
+  "d_rmse": -0.19634754983948233,
+  "d_rmse_ci": [
+    -0.20606356678819449,
+    -0.18696735192945074
+  ],
+  "d_mae": -0.2374853884063255,
+  "d_mae_ci": [
+    -0.2429152753561945,
+    -0.23302494471729363
+  ],
+  "h4_pass": true,
+  "status": "evaluation_complete_not_evidence_of_model_skill"
+}

@@ -109,7 +109,7 @@ def main():
     ap.add_argument('--max-frame-err-m', type=float, default=1.0)
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--position-radius-m', type=float, default=1.0)
-    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega'],
+    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'],
                     help='label the evaluation was trained on; oracle and position use the same label')
     a = ap.parse_args()
 

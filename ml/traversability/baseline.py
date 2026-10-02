@@ -181,7 +181,7 @@ def evaluate(dataset, checkpoint, output, device='cpu', allow_fixture=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('mode',choices=['train','evaluate'])
     p.add_argument('dataset',type=Path);p.add_argument('output',type=Path)
-    p.add_argument('--metric',choices=['Mz','Momega'],default='Mz');p.add_argument('--epochs',type=int,default=5)
+    p.add_argument('--metric',choices=['Mz','Momega','Mp_sim'],default='Mz');p.add_argument('--epochs',type=int,default=5)
     p.add_argument('--batch-size',type=int,default=16);p.add_argument('--lr',type=float,default=5e-5)
     p.add_argument('--seed',type=int,default=42);p.add_argument('--device',default='cpu')
     p.add_argument('--pixels',type=int,default=256);p.add_argument('--weights',type=Path)

@@ -78,6 +78,41 @@ from ml.aerial_features.hercules_import import (  # noqa: E402
 POSE_FILE = 'pose_world_frame.txt'
 
 
+CONTROL_FILE = 'control.txt'
+CONTROL_HEADER = '# t n e yaw_deg ref_n ref_e ref_yaw_deg v_ref speed throttle brake steering rpm xte new_collision'
+
+
+def export_control_log(capture_dir: Path, husky: str, output_dir: Path) -> dict | None:
+    """Copy t, throttle, speed of ``Husky1/control.txt`` (if the capture has one) to ``control.csv``.
+
+    For the Mp_sim proxy (commanded tractive energy, ``ml.terrain_costs.compute_mp_sim``). The
+    control log's t is ``getCarState().timestamp - t0_ns`` (scripts/drive_straight_capture.py), the
+    same clock and origin as the vehicle pose log, so no shift is applied (checked per capture by
+    scripts/verify_control_clock.py). Captures without the file return None: no Mp_sim, never zeros.
+    """
+    src = capture_dir / husky / CONTROL_FILE
+    if not src.is_file():
+        return None
+    head = src.open().readline().strip()
+    if head != CONTROL_HEADER:
+        raise SystemExit(f'{src}: unexpected header {head!r}; refusing to guess the columns')
+    cols = CONTROL_HEADER[2:].split()
+    a = np.loadtxt(src, comments='#', ndmin=2)
+    if a.shape[1] != len(cols) or len(a) < 2:
+        raise SystemExit(f'{src}: expected {len(cols)} columns and >= 2 rows')
+    t, spd, thr = a[:, 0], a[:, cols.index('speed')], a[:, cols.index('throttle')]
+    if not np.isfinite(a).all() or np.any(np.diff(t) <= 0):
+        raise SystemExit(f'{src}: non-finite values or non-increasing t')
+    with (output_dir / 'control.csv').open('w') as f:
+        f.write('t,throttle,speed\n')
+        for row in zip(t, thr, spd):
+            f.write('%.6f,%.6f,%.6f\n' % row)
+    dt = np.diff(t)
+    return {'source': str(src.resolve()), 'rows': int(len(t)), 't_first': float(t[0]), 't_last': float(t[-1]),
+            'dt_median_s': float(np.median(dt)), 'dt_max_s': float(dt.max()),
+            'throttle_negative_rows': int((thr < 0).sum())}
+
+
 def read_ground_plane_z(capture_dir: Path, override: float | None) -> tuple[float, str]:
     if override is not None:
         return float(override), 'command line --ground-plane-z-ned'
@@ -270,7 +305,7 @@ def stage(capture_dir: Path, staging_dir: Path, ground_z: float, husky: str, dro
 
 
 def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int, max_pose_gap_s=0.3,
-              imu_resample_hz: float = None, imu_from_motion: bool = False) -> dict:
+              imu_resample_hz: float = None, imu_from_motion: bool = False, imu_gaps_per_window: bool = False) -> dict:
     """Report whether this capture's IMU can support the requested label band at all."""
     imu = read_imu_txt(capture_dir / husky / 'imu.txt')
     if imu_from_motion:
@@ -291,11 +326,21 @@ def preflight(capture_dir: Path, husky: str, label_band_hz, min_imu_samples: int
             f'(achieved IMU rate {fs:.2f} Hz, Nyquist {fs / 2.0:.2f} Hz). '
             f'ml.aerial_features.pipeline.window_labels rejects every window. Re-record with the '
             f'IMU polled in its own loop at >= {2.2 * label_band_hz[1]:.0f} Hz.')
-    if jitter > 0.5:
-        blockers.append(
-            f'IMU sampling jitter max|dt/median-1| = {jitter:.3f}; window_labels rejects '
-            f'irregular sampling and performs no implicit resampling.')
     warnings = []
+    if jitter > 0.5:
+        gaps = np.flatnonzero(dt / median - 1.0 > 0.5)
+        if imu_gaps_per_window:
+            # 2026-10-02 (planned in docs/knowledge_base/data_pipeline.md, "One 56 ms IMU gap blocks a whole run"):
+            # the gaps stay unbridged; ml.aerial_features.pipeline.window_labels rejects every window that spans one
+            # (its own jitter check, 2 %), so only those windows are lost, not the run.
+            warnings.append(
+                f'IMU sampling jitter max|dt/median-1| = {jitter:.3f}: {len(gaps)} unbridged gap(s) at t = '
+                f'{[round(float(t[g]), 2) for g in gaps[:20]]} (durations {[round(float(dt[g]), 3) for g in gaps[:20]]} s); '
+                f'per-window policy: windows spanning a gap are rejected by window_labels, the run is not blocked.')
+        else:
+            blockers.append(
+                f'IMU sampling jitter max|dt/median-1| = {jitter:.3f}; window_labels rejects '
+                f'irregular sampling and performs no implicit resampling.')
     if float(np.std(gyro)) == 0.0:
         warnings.append('gyroscope is identically zero (std 0) -- Momega will be exactly 0 for '
                         'every sample. This capture is Mz-path only; do not report Momega.')
@@ -386,6 +431,9 @@ def main() -> None:
                    help='drop IMU rows before the Husky first moves (> 0.05 m) -- see motion_start_s. Pre-motion '
                         'data is never in a valid label window; added 2026-10-01 for the front-camera captures, '
                         'whose logger start-up causes one IMU gap before the drive.')
+    p.add_argument('--imu-gaps-per-window', action='store_true',
+                   help='do not block a whole run for isolated IMU gaps > 50 ms (left unbridged); window_labels '
+                        'rejects only the label windows that span one. Off by default (2026-10-02).')
     p.add_argument('--preflight-only', action='store_true',
                    help='print the IMU/gyro preflight report and exit; write nothing')
     p.add_argument('--import-despite-blockers', action='store_true',
@@ -396,7 +444,7 @@ def main() -> None:
 
     capture_dir = a.capture_dir.resolve()
     report = preflight(capture_dir, a.husky_name, a.label_band_hz, 32, a.max_pose_gap_s,
-                       a.imu_updates_resample_hz, a.imu_from_motion)
+                       a.imu_updates_resample_hz, a.imu_from_motion, a.imu_gaps_per_window)
     print(json.dumps({k: v for k, v in report.items() if not k.startswith('_')}, indent=2))
     for w in report['warnings']:
         print(f'WARNING: {w}')
@@ -452,11 +500,23 @@ def main() -> None:
         'were not changed. A single plane does not model local relief or the '
         'body-origin-to-ground offset.\n')
     shutil.copyfile(settings, Path(a.output_dir) / 'capture_settings.json')
+    # Optional control log -> control.csv + manifest field (Mp_sim proxy; absent -> no Mp_sim).
+    control_info = export_control_log(capture_dir, a.husky_name, Path(a.output_dir))
+    if control_info is not None:
+        man_path = Path(result['manifest_path'])
+        man = json.loads(man_path.read_text())
+        man['control_csv'] = 'control.csv'
+        man['control_clock'] = 'same simulator clock and origin as poses.csv (getCarState().timestamp - t0_ns)'
+        man_path.write_text(json.dumps(man, indent=2) + '\n')
+        print(f'control log exported: {json.dumps(control_info)}')
+    else:
+        print('no Husky control log in this capture: Mp_sim will be absent')
     (Path(a.output_dir) / 'adapter_provenance.json').write_text(json.dumps({
         'capture': str(capture_dir), 'settings_source': str(settings.resolve()),
         'settings_sha256': hashlib.sha256(settings.read_bytes()).hexdigest(),
         'clock_reference_source': str(a.clock_reference.resolve()) if a.clock_reference else None,
         'clock_mapping_verified': bool(clock_text), 'staged': staged,
+        'control_log': control_info,
     }, indent=2) + '\n')
     print(json.dumps({'converted': {k: v for k, v in result.items() if k != 'manifest_path'},
                       'manifest': str(result['manifest_path']),

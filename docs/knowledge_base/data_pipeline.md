@@ -82,3 +82,107 @@
   Husky). Depth FOV is the AirSim default 90° (verified by overlay; only the Scene image has capture settings).
 - **Where:** `ml/costmap/costmap.py` (`depth_heights`, `obstacle_cells`, `combine_frames`, `inflate`),
   `scripts/plan_drive_paths.py`. **Evidence:** `results/20260930_costmap_drive_test/WORKLOG.md` steps 2–5.
+
+### Paper-config 1.5 m patches: the label builder refuses the paper's window (2026-10-02, W2)
+- **What happened:** `datasets/20261002_paper_regA_{seed0,heldout}_drone_p15_strict_INVALID_window_too_short` (patch 1.5 m,
+  spacing 0.3 m, window = patch/speed as in the paper) kept 9 / 6 samples of ~1200 / ~690 candidates; acceptance failed.
+- **Why:** `ml/aerial_features/pipeline.py window_labels` requires 2·α·f_lo ≥ 2 (two cycles of the 1 Hz band edge, a project
+  rule, not the paper's). 1.5 m at 0.9 m/s is a 1.67 s window; only windows driven at ≤ 0.75 m/s (the Husky slowing on
+  rock) pass — so the few survivors are speed-selected (Spearman Mz–speed −0.32, gate 0.30). Rejections: "window too short
+  for two low-band cycles" 1077 / 621.
+- **What the window really resolves (IMU resampled to 100 Hz, `welch_psd` nperseg = min(256, n), always ONE Hann segment
+  at these lengths):** 1.67 s → Δf 0.60 Hz, first in-band bin 1.20 Hz; 2.00 s → Δf 0.50 Hz, first bin **1.49 Hz** (the
+  0.995 Hz bin falls just below 1 Hz); 2.78 s (the 2.5 m study) → 1.17 Hz; the paper's 1 s → 1.98 Hz. So the two-cycle
+  gate does not make the 1 Hz edge "meaningful": the effective lower edge is set by the bin grid, and a speed-dependent
+  window gives a speed-dependent bin grid.
+- **What was built instead (a declared DEVIATION, not a silent change):** `--label-window-min-s 2.0`
+  (`scripts/build_route_dataset.py`, `positive_control_pipeline.py`; pipeline key `min_label_window_s`): window =
+  max(1.5 m / speed, 2.0 s), band unchanged (1–15 Hz), gate unchanged. In practice almost every window is exactly
+  2.00 s (≈ 1.8 m of travel for a 1.5 m patch), so all samples share one bin grid (effective band 1.49–15 Hz).
+  Datasets `datasets/20261002_paper_*_p15w2*`. Whether to accept this or relax the two-cycle rule is the user's call.
+- **Evidence:** `results/20261002_paper_completion/datasets/README.md`, `stats_regionA.md`.
+
+### Mp_sim: a commanded tractive-energy proxy from the control log (2026-10-02, W2)
+- **Definition (plan §3, never called measured Mp):** Mp_sim = ∫ max(throttle, 0)·max(speed, 0) dt over the label window,
+  zero-order hold of each control tick, clipped to the window (`ml/terrain_costs/labels.py compute_mp_sim`), Gaussian
+  smoothed like Mz/Mω. Units throttle·m. A window the log does not cover, or with a tick gap > 0.5 s, gets no value
+  (`Mp_sim_absent` reason), never 0. **First choice 0.25 s was wrong:** the capture loop pauses 0.30–0.34 s at every
+  drone image (~every 1.25 s; all 2026-10-02 captures), so every 2 s window had a "gap" and the first Location C build had
+  Mp_sim on 0 of 429 samples (kept: `datasets/*locC*_SUPERSEDED_mpsim_gap025`). The simulator keeps applying the last
+  command during the pause, so the hold is exact for the throttle; the limit is now 0.5 s (test
+  `test_mp_sim_capture_loop_pause_is_held_not_missing`). Fixed before any Mp_sim model was trained. Captures without `Husky1/control.txt` (all captures before 2026-10-01, incl. the
+  Region A BEV runs) have no Mp_sim field at all.
+- **Clock verified:** control.txt `t` = `getCarState().timestamp − t0_ns`, the pose log's clock. Check
+  `scripts/verify_control_clock.py`: the pose log interpolated at each control tick reproduces the tick's logged (n, e) to
+  a median 6–9 mm; best lag 7–15 ms (the position is read in a separate RPC just before the state) on 4 captures from
+  three sites. Negligible against a 2 s window.
+- **Where:** importer writes `control.csv` (t, throttle, speed) + manifest key `control_csv`
+  (`scripts/import_scripted_capture.py export_control_log`); pipeline computes per window; `pair_view_datasets.py` carries
+  the drone build's value; trainers/CV accept `--metric Mp_sim` and refuse datasets where any sample lacks it.
+- **Tests:** `ml/terrain_costs/test_labels.py` (constant throttle·speed → known value, brake → 0, hold clipping, gaps → nan),
+  `ml/aerial_features/tests/test_pipeline.py` (known value through the builder; no log → absent; partial log → absent
+  outside its span).
+
+### Multi-view samples and camera distance (2026-10-02, W2)
+- `--multi-view` (pipeline `multi_view`): every valid candidate frame of a patch is cut and listed in
+  `sample['views']` (image, patch_sha256, image_time_mapped, image_lead_s, robot_clearance_m, centre_offset_px,
+  camera_distance_m, best). The single-view `image` (best = nearest the image centre) is unchanged and is one of them.
+- Front frames carry `camera_center_enu_m`, so each sample/view records `camera_distance_m` (horizontal camera → patch
+  centre). Drone frames carry it too: there it is the drone's horizontal offset from the patch, not a range.
+- Robot-in-patch removal for multi-view: `pc_registration_check.py --views` checks every view; `pc_exclude_samples.py`
+  drops samples whose best view is flagged (old rule) and prunes flagged extra views (Region A: 6 + 4 views).
+- `scripts/expand_views.py` makes one row per (patch, frame) (`physical_patch_id` groups them; keep a patch in one fold).
+
+### Front BEV patches beyond ~4 m are misregistered by the flat-ground assumption (2026-10-02, W2)
+- **What:** in `datasets/20261002_paper_regA_*_front_dist1to10_byview`, the same physical patch seen from 6–10 m often shows
+  a different surface than from 2 m (e.g. a fine-gravel patch looks like smooth red ground from 7 m).
+- **Why:** the BEV plane is the ground height under the robot at the frame time; a patch dz higher/lower than that plane,
+  seen d metres away from a camera h = 0.78 m up, is drawn ≈ d·dz/h further/closer (12.8·dz at 10 m).
+- **How found:** contact strip of one patch across distances; then `results/20261002_paper_completion/datasets/
+  bev_height_check.py` with dz estimated from the robot's own z when it later stood on the patch (over-estimates on rock):
+  median implied shift 0.09 m (1–2 m bin), 0.55 m (4–5 m), 1.13 m (6–7 m), 2.5 m (9–10 m).
+- **Status:** not fixed (the paper's BEV has the same assumption, and part of its Fig. 3 degradation is this). Any Fig. 3
+  result must say that at ≥ 5 m the label often belongs to ground ~1 m away. Files `bev_height_check_regA_*.json`.
+
+### `.venv-terrain` pytest needs `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` (2026-10-02)
+- `.venv-terrain/bin/python -m pytest` fails at start-up in the anyio plugin (`No module named '_pytest.scope'`); with the
+  variable set, all 77 tests of `ml/aerial_features/tests ml/terrain_costs ml/costmap` run.
+
+### Mp_sim follows the speed controller, not the patch (2026-10-02, W2) — a finding, not fixed
+- **What:** on the new captures (Locations A, C, D, 0.9 m/s PI controller, no brake) Mp_sim per sample correlates with the
+  mean throttle of the 5 s BEFORE its window at Spearman 0.96 (A), 0.72 (C), 0.99 (D); with the window's grade 0.46 / 0.30 /
+  0.12; with Mz −0.12 / 0.01 / 0.21. Per-surface means do not follow roughness (A: coarse rock 0.39 < smooth 0.59 < fine
+  gravel 0.92).
+- **Why:** the PI integrator carries state for > 10 s: after a downhill overspeed (C run 01: ~13 % down over 2 s, speed 1.29 m/s,
+  throttle → 0) the throttle stays at 0.06–0.17 for the rest of the run on ground that needed 0.4–0.47 before. The Husky
+  model's rpm is pinned near 500 while driving, so the throttle sets torque, and the controller, not the ground under the
+  patch, decides how much is commanded.
+- **How found:** `results/20261002_paper_completion/datasets/mpsim_profile.py` (per-run sequences, grade from the robot's
+  own z, prior throttle from control.txt); `mpsim_profile_loc{A,C,D}.json`.
+- **Consequence:** a model that predicts Mp_sim from an image can only learn grade and controller state; a "skill" on
+  Mp_sim must be compared with a prior-throttle / position baseline before it is called terrain-energy prediction.
+  Proper fix (not done): open-loop constant-throttle drives (measure speed loss) or a controller without integral memory.
+
+### The new Location A/C/D captures have a level front camera (2026-10-02, W2)
+- `experiments/20261002_*_pc{A,C,D}_run*_capture/airsim_settings.json`: `Husky1.Cameras.front_center.Pitch = 0.0`;
+  measured camera pitch −1.4…−1.8° (vehicle only). The Region A BEV captures of 2026-10-01 were taken at −20° (measured
+  −22.5°). The BEV is still registered (each frame's own pose), but the front view at A/C/D is a different camera
+  geometry: nearest usable patch centre ~1.6 m (vs 1.26 m), stronger stretching. Do not pool front results across the two
+  without saying so. Settings restore: `results/20261001_bev_vs_drone/WORKLOG.md` step 4.
+
+### Isolated IMU gaps: per-window policy (2026-10-02, W2) — the fix planned above, now applied
+- 4 of 7 valid Location C captures had 1–3 isolated genuine-update gaps of 52–78 ms (frame hitches at ~57–61 updates/s)
+  and were blocked whole at preflight (first build kept: `datasets/*locC*_SUPERSEDED_wholerun_preflight`, 3 runs, 193
+  samples). New opt-in `--imu-gaps-per-window` (`import_scripted_capture.py`, `build_route_dataset.py`,
+  `positive_control_pipeline.py`): the gap stays unbridged and becomes a preflight warning; `window_labels` still rejects
+  every window that spans it ("irregular or gapped IMU sampling", 13 windows at C). Used for all A/C/D builds; Region A
+  (2026-10-01 captures) had no such gap, so its builds are unaffected. Test
+  `scripts/tests/test_research_integrity.py::test_isolated_imu_gap_blocks_run_unless_per_window_policy`.
+- Not a rescue of failed runs: captures that failed the capture gate (e.g. D runs 06–08 at 28 genuine updates/s, which
+  have a gap every ~0.5 s) are excluded before the build by their `check.json`.
+
+### The bumper detector can pick another yellow object (2026-10-02, W2)
+- At Location D, 4 samples got frame errors of 10.8–14.7 m: the largest "yellow" blob was an object at the image edge,
+  while the Husky sat where its pose projects (inspected). The bumper rule could not judge these 4 samples; the dark-blob
+  scan of the cleaned set is clean (max 3 % very dark pixels, all inspected tiles are rocks/bushes). 6 A samples had no
+  detection at all. Treat `frame_err_m` > 5 m as a detector failure, not a registration error.

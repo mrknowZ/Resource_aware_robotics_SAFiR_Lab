@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from labels import (  # noqa: E402
     band_power,
     compute_momega,
+    compute_mp_sim,
     compute_mz,
     gaussian_smooth_1d,
     welch_psd,
@@ -261,6 +262,67 @@ def test_module_is_numpy_only():
     assert "from scipy" not in src
 
 
+# --------------------------------------------------------------------------- #
+# compute_mp_sim (commanded tractive-energy proxy)                             #
+# --------------------------------------------------------------------------- #
+def test_mp_sim_constant_throttle_speed_known_value():
+    t = np.arange(0.0, 20.0, 0.05)  # 20 Hz control log
+    thr = np.full_like(t, 0.6)
+    spd = np.full_like(t, 0.9)
+    alpha = 0.8
+    out = compute_mp_sim(thr, spd, t, alpha, query_times=[5.0, 10.0, 12.34], smooth=False)
+    assert np.allclose(out, 0.6 * 0.9 * 2 * alpha, atol=1e-9)
+    # smoothing a constant sequence leaves it unchanged
+    out_s = compute_mp_sim(thr, spd, t, alpha, query_times=[5.0, 10.0, 12.34], smooth=True)
+    assert np.allclose(out_s, 0.6 * 0.9 * 2 * alpha, atol=1e-9)
+
+
+def test_mp_sim_negative_throttle_and_speed_count_zero():
+    t = np.arange(0.0, 10.0, 0.1)
+    thr = np.where(t < 5.0, 0.5, -0.4)       # brake mode after 5 s
+    spd = np.full_like(t, 1.0)
+    # window [6, 8] entirely braking -> 0
+    assert compute_mp_sim(thr, spd, t, 1.0, query_times=[7.0], smooth=False)[0] == 0.0
+    # window [4, 6]: half driving -> 0.5 * 1.0 * 1.0
+    assert np.isclose(compute_mp_sim(thr, spd, t, 1.0, query_times=[5.0], smooth=False)[0], 0.5)
+    spd_neg = np.full_like(t, -1.0)          # reversing speed counts as 0
+    assert compute_mp_sim(np.full_like(t, 0.5), spd_neg, t, 1.0, query_times=[5.0], smooth=False)[0] == 0.0
+
+
+def test_mp_sim_zero_order_hold_clipped_to_window():
+    t = np.array([0.0, 1.0, 2.0, 3.0, 4.0])
+    thr = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+    spd = np.ones(5)
+    # window [0.5, 2.5]: 0.5 s of 1, 1 s of 2, 0.5 s of 3 = 0.5 + 2 + 1.5 = 4.0
+    v = compute_mp_sim(thr, spd, t, 1.0, query_times=[1.5], smooth=False, max_gap_s=1.5)[0]
+    assert np.isclose(v, 4.0)
+
+
+def test_mp_sim_capture_loop_pause_is_held_not_missing():
+    # 20 Hz ticks with a 0.3 s pause every 1.25 s (drone image in the loop): hold, value exact for constant inputs
+    t = []
+    x = 0.0
+    while x < 10.0:
+        t.append(x)
+        x += 0.3 if len(t) % 25 == 0 else 0.05
+    t = np.array(t)
+    out = compute_mp_sim(np.full_like(t, 0.5), np.full_like(t, 0.9), t, 1.0, query_times=[3.0, 6.0], smooth=False)
+    assert np.allclose(out, 0.5 * 0.9 * 2.0)
+
+
+def test_mp_sim_uncovered_or_gapped_window_is_nan_not_zero():
+    t = np.concatenate([np.arange(0.0, 5.0, 0.05), np.arange(6.0, 10.0, 0.05)])  # 1 s gap
+    thr = np.full_like(t, 0.5); spd = np.full_like(t, 1.0)
+    out = compute_mp_sim(thr, spd, t, 0.5, query_times=[0.2, 2.5, 5.5, 9.8], smooth=False)
+    assert np.isnan(out[0])      # starts before the log
+    assert np.isclose(out[1], 0.5)
+    assert np.isnan(out[2])      # spans the gap
+    assert np.isnan(out[3])      # runs past the log end
+    # smoothing never fills a nan
+    out_s = compute_mp_sim(thr, spd, t, 0.5, query_times=[0.2, 2.5, 5.5, 9.8], smooth=True)
+    assert np.isnan(out_s[[0, 2, 3]]).all()
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     failed = 0
@@ -273,3 +335,14 @@ if __name__ == "__main__":
             print(f"FAIL  {fn.__name__}: {e!r}")
     print(f"\n{len(fns) - failed}/{len(fns)} passed")
     sys.exit(1 if failed else 0)
+
+
+def test_smoothing_ignores_missing_windows_instead_of_zero_filling():
+    # 2026-10-02 review: neighbours of a missing window were pulled towards 0 (0.5 -> 0.393)
+    import numpy as np
+    from ml.terrain_costs.labels import _smooth_finite, gaussian_smooth_1d
+    v = np.array([np.nan, 0.5, np.nan, 0.5, 0.5, 0.5])
+    out = _smooth_finite(v, np.isfinite(v), 0.5)
+    assert np.allclose(out[[1, 3, 4, 5]], 0.5)
+    w = np.array([0.1, 0.4, 0.2, 0.9, 0.3])
+    assert np.allclose(_smooth_finite(w, np.isfinite(w), 0.5), gaussian_smooth_1d(w, 0.5))

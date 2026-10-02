@@ -4,16 +4,16 @@
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `run()` (39 edges)
-2. `save()` (39 edges)
-3. `convert()` (34 edges)
-4. `plan_astar()` (28 edges)
-5. `load_dino_costmap()` (28 edges)
-6. `sha256()` (28 edges)
-7. `FirstMotionWatchdog` (28 edges)
-8. `load()` (27 edges)
-9. `write()` (26 edges)
-10. `build()` (24 edges)
+1. `run()` (43 edges)
+2. `save()` (40 edges)
+3. `convert()` (35 edges)
+4. `sha256()` (31 edges)
+5. `build()` (31 edges)
+6. `load_dino_costmap()` (29 edges)
+7. `write()` (28 edges)
+8. `plan_astar()` (28 edges)
+9. `FirstMotionWatchdog` (28 edges)
+10. `load()` (27 edges)
 
 ## System Layers
 - **L0: Global/Entry**:

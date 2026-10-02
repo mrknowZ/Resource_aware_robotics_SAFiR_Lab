@@ -26,111 +26,124 @@ sequenceDiagram
     participant P17 as sh()
     participant P18 as load_frames()
     participant P19 as run_checked()
-    participant P20 as fuse_footprints()
-    participant P21 as .cell_of()
-    participant P22 as path_label_fractions()
-    participant P23 as first_git_date()
-    participant P24 as git_tracked_counts()
-    participant P25 as unreal_processes()
-    participant P26 as straight_path()
-    participant P27 as .xy_of()
-    participant P28 as main()
-    participant P29 as port_owners()
-    participant P30 as main()
-    participant P31 as main()
-    participant P32 as patch_inside()
-    participant P33 as git_commit()
-    participant P34 as _get_git_commit()
-    participant P35 as surface_map()
-    participant P36 as ground_footprint()
-    participant P37 as rec_status_loop()
-    participant P38 as truth_medians()
-    participant P39 as main()
-    participant P40 as load_dino_costmap()
-    participant P41 as build()
-    participant P42 as train()
-    participant P43 as load_backbone()
-    participant P44 as train()
-    participant P45 as evaluate()
+    participant P20 as cmd_run()
+    participant P21 as fuse_footprints()
+    participant P22 as .cell_of()
+    participant P23 as path_label_fractions()
+    participant P24 as test_views_field_and_dino_path_with_stub()
+    participant P25 as first_git_date()
+    participant P26 as git_tracked_counts()
+    participant P27 as unreal_processes()
+    participant P28 as wait_for_gpu()
+    participant P29 as straight_path()
+    participant P30 as .xy_of()
+    participant P31 as test_paper_table1_paired_comparison()
+    participant P32 as main()
+    participant P33 as port_owners()
+    participant P34 as main()
+    participant P35 as main()
+    participant P36 as patch_inside()
+    participant P37 as git_commit()
+    participant P38 as _get_git_commit()
+    participant P39 as surface_map()
+    participant P40 as ground_footprint()
+    participant P41 as rec_status_loop()
+    participant P42 as truth_medians()
+    participant P43 as main()
+    participant P44 as build()
+    participant P45 as load_dino_costmap()
     participant P46 as main()
-    participant P47 as export_evaluation_artifacts()
-    participant P48 as welch_psd()
-    participant P49 as compute_mz()
-    participant P50 as estimate()
-    participant P51 as audit_bag()
-    participant P52 as evaluate()
-    participant P53 as nadir_world_to_pixel()
-    participant P54 as preprocess()
-    participant P55 as load_nadir_camera_intrinsics()
-    participant P56 as validate_splits()
-    participant P57 as main()
-    participant P58 as main()
-    participant P59 as stitch_costmap_patches()
+    participant P47 as train()
+    participant P48 as load_backbone()
+    participant P49 as train()
+    participant P50 as main()
+    participant P51 as evaluate()
+    participant P52 as export_evaluation_artifacts()
+    participant P53 as welch_psd()
+    participant P54 as compute_mz()
+    participant P55 as estimate()
+    participant P56 as audit_bag()
+    participant P57 as compute_mp_sim()
+    participant P58 as evaluate()
+    participant P59 as nadir_world_to_pixel()
     participant P60 as compute_momega()
-    participant P61 as grid_size()
-    participant P62 as patch_tokens()
-    participant P63 as depth_heights()
-    participant P64 as load_manifest()
-    participant P65 as build_images_manifest()
-    participant P66 as camera_world_to_pixel()
-    participant P67 as validate_predictions()
-    participant P68 as project()
-    participant P69 as normalization()
-    participant P70 as window_labels()
-    participant P71 as .__init__()
-    participant P72 as transform()
-    participant P73 as .__getitem__()
-    participant P74 as errors()
-    participant P75 as write_pipeline_config()
-    participant P76 as time_series()
-    participant P77 as interpolate_pose()
-    participant P78 as .__init__()
-    participant P79 as validate_node_names()
-    participant P80 as .receive()
+    participant P61 as preprocess()
+    participant P62 as depth_heights()
+    participant P63 as load_nadir_camera_intrinsics()
+    participant P64 as validate_splits()
+    participant P65 as main()
+    participant P66 as main()
+    participant P67 as stitch_costmap_patches()
+    participant P68 as grid_size()
+    participant P69 as patch_tokens()
+    participant P70 as load_manifest()
+    participant P71 as build_images_manifest()
+    participant P72 as make_kfold()
+    participant P73 as camera_world_to_pixel()
+    participant P74 as load_samples()
+    participant P75 as .add()
+    participant P76 as make_explicit_folds()
+    participant P77 as validate_predictions()
+    participant P78 as project()
+    participant P79 as normalization()
+    participant P80 as window_labels()
     participant P81 as .__init__()
-    participant P82 as decode_rgb()
-    participant P83 as astar()
+    participant P82 as transform()
+    participant P83 as ground_pixel_height()
     participant P84 as .__getitem__()
-    participant P85 as _read_space_table()
-    participant P86 as quat_wxyz_to_matrix()
-    participant P87 as finite_array()
-    participant P88 as normalize_namespace()
-    participant P89 as resolve_service_name()
-    participant P90 as ._validate_configuration()
-    participant P91 as rotation()
-    participant P92 as load_config()
-    participant P93 as cluster()
-    participant P94 as interp_1d()
-    participant P95 as .__init__()
-    participant P96 as nadir_world_to_pixel()
-    participant P97 as .__init__()
-    participant P98 as .__init__()
-    participant P99 as .__post_init__()
-    participant P100 as .add()
-    participant P101 as .test_artifact_export_with_varied_parameters()
-    participant P102 as main()
-    participant P103 as test_astar_optimality_across_randomized_costmaps()
-    participant P104 as test_astar_uniform_cost_returns_valid_path()
-    participant P105 as test_astar_dino_terrain_cost_chooses_lower_cost_than_uniform()
-    participant P106 as test_astar_corner_cutting_prevention()
-    participant P107 as test_corner_cutting_diagonal_wall_quadrant_isolation()
-    participant P108 as _is_obstacle_cell()
-    participant P109 as test_astar_boundary_edges_and_corners()
-    participant P110 as test_astar_impassable_barrier_with_passage()
-    participant P111 as test_parameter_sweeps_beta()
-    participant P112 as test_4_connectivity_vs_8_connectivity()
-    participant P113 as test_corner_cutting_checkerboard_complete_isolation()
-    participant P114 as test_corner_cutting_checkerboard_with_perimeter_detour()
-    participant P115 as test_corner_cutting_anti_diagonal_wall()
-    participant P116 as test_corner_cutting_single_corner_policy_toggle()
-    participant P117 as test_edge_case_completely_closed_box()
-    participant P118 as test_edge_case_single_cell_maze_spiral()
-    participant P119 as test_edge_case_start_equals_goal_variations()
-    participant P120 as test_edge_case_start_and_goal_in_pockets()
-    participant P121 as test_edge_case_minimal_grids()
-    participant P122 as test_astar_start_equals_goal()
-    participant P123 as test_astar_impassable_barrier_completely_blocked()
-    participant P124 as test_astar_out_of_bounds_raises_error()
+    participant P85 as errors()
+    participant P86 as write_pipeline_config()
+    participant P87 as time_series()
+    participant P88 as interpolate_pose()
+    participant P89 as .__init__()
+    participant P90 as validate_node_names()
+    participant P91 as .receive()
+    participant P92 as _val_split()
+    participant P93 as .__init__()
+    participant P94 as decode_rgb()
+    participant P95 as astar()
+    participant P96 as .__getitem__()
+    participant P97 as _read_space_table()
+    participant P98 as quat_wxyz_to_matrix()
+    participant P99 as finite_array()
+    participant P100 as normalize_namespace()
+    participant P101 as resolve_service_name()
+    participant P102 as ._validate_configuration()
+    participant P103 as rotation()
+    participant P104 as load_config()
+    participant P105 as cluster()
+    participant P106 as interp_1d()
+    participant P107 as .__init__()
+    participant P108 as _resolve()
+    participant P109 as nadir_world_to_pixel()
+    participant P110 as .__init__()
+    participant P111 as .__init__()
+    participant P112 as .__post_init__()
+    participant P113 as .add()
+    participant P114 as .test_artifact_export_with_varied_parameters()
+    participant P115 as main()
+    participant P116 as test_astar_optimality_across_randomized_costmaps()
+    participant P117 as test_astar_uniform_cost_returns_valid_path()
+    participant P118 as test_astar_dino_terrain_cost_chooses_lower_cost_than_uniform()
+    participant P119 as test_astar_corner_cutting_prevention()
+    participant P120 as test_corner_cutting_diagonal_wall_quadrant_isolation()
+    participant P121 as _is_obstacle_cell()
+    participant P122 as test_astar_boundary_edges_and_corners()
+    participant P123 as test_astar_impassable_barrier_with_passage()
+    participant P124 as test_parameter_sweeps_beta()
+    participant P125 as test_4_connectivity_vs_8_connectivity()
+    participant P126 as test_corner_cutting_checkerboard_complete_isolation()
+    participant P127 as test_corner_cutting_checkerboard_with_perimeter_detour()
+    participant P128 as test_corner_cutting_anti_diagonal_wall()
+    participant P129 as test_corner_cutting_single_corner_policy_toggle()
+    participant P130 as test_edge_case_completely_closed_box()
+    participant P131 as test_edge_case_single_cell_maze_spiral()
+    participant P132 as test_edge_case_start_equals_goal_variations()
+    participant P133 as test_edge_case_start_and_goal_in_pockets()
+    participant P134 as test_edge_case_minimal_grids()
+    participant P135 as test_astar_start_equals_goal()
+    participant P136 as test_astar_impassable_barrier_completely_blocked()
+    participant P137 as test_astar_out_of_bounds_raises_error()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -211,20 +224,20 @@ sequenceDiagram
     P38-->>- P2: return
     P2->>+ P39: calls
     P39-->>- P2: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
-    P1->>+ P40: calls
-    P40-->>- P1: return
-    P1->>+ P41: calls
-    P41-->>- P1: return
-    P1->>+ P42: calls
-    P42-->>- P1: return
-    P1->>+ P43: calls
-    P43-->>- P1: return
+    P2->>+ P40: calls
+    P40-->>- P2: return
+    P2->>+ P41: calls
+    P41-->>- P2: return
+    P2->>+ P42: calls
+    P42-->>- P2: return
+    P2->>+ P43: calls
+    P43-->>- P2: return
     P1->>+ P44: calls
     P44-->>- P1: return
     P1->>+ P45: calls
     P45-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
     P1->>+ P46: calls
     P46-->>- P1: return
     P1->>+ P47: calls
@@ -245,8 +258,6 @@ sequenceDiagram
     P54-->>- P1: return
     P1->>+ P55: calls
     P55-->>- P1: return
-    P1->>+ P10: calls
-    P10-->>- P1: return
     P1->>+ P56: calls
     P56-->>- P1: return
     P1->>+ P57: calls
@@ -255,6 +266,8 @@ sequenceDiagram
     P58-->>- P1: return
     P1->>+ P59: calls
     P59-->>- P1: return
+    P1->>+ P10: calls
+    P10-->>- P1: return
     P1->>+ P60: calls
     P60-->>- P1: return
     P1->>+ P61: calls
@@ -273,10 +286,6 @@ sequenceDiagram
     P67-->>- P1: return
     P1->>+ P68: calls
     P68-->>- P1: return
-    P1->>+ P15: calls
-    P15-->>- P1: return
-    P1->>+ P16: calls
-    P16-->>- P1: return
     P1->>+ P69: calls
     P69-->>- P1: return
     P1->>+ P70: calls
@@ -287,10 +296,6 @@ sequenceDiagram
     P72-->>- P1: return
     P1->>+ P73: calls
     P73-->>- P1: return
-    P1->>+ P21: calls
-    P21-->>- P1: return
-    P1->>+ P20: calls
-    P20-->>- P1: return
     P1->>+ P74: calls
     P74-->>- P1: return
     P1->>+ P75: calls
@@ -301,6 +306,10 @@ sequenceDiagram
     P77-->>- P1: return
     P1->>+ P78: calls
     P78-->>- P1: return
+    P1->>+ P15: calls
+    P15-->>- P1: return
+    P1->>+ P16: calls
+    P16-->>- P1: return
     P1->>+ P79: calls
     P79-->>- P1: return
     P1->>+ P80: calls
@@ -313,6 +322,10 @@ sequenceDiagram
     P83-->>- P1: return
     P1->>+ P84: calls
     P84-->>- P1: return
+    P1->>+ P22: calls
+    P22-->>- P1: return
+    P1->>+ P21: calls
+    P21-->>- P1: return
     P1->>+ P85: calls
     P85-->>- P1: return
     P1->>+ P86: calls
@@ -343,32 +356,32 @@ sequenceDiagram
     P98-->>- P1: return
     P1->>+ P99: calls
     P99-->>- P1: return
-    P0->>+ P100: calls
-    P100-->>- P0: return
-    P0->>+ P101: calls
-    P101-->>- P0: return
-    P0->>+ P102: calls
-    P102-->>- P0: return
-    P0->>+ P103: calls
-    P103-->>- P0: return
-    P0->>+ P104: calls
-    P104-->>- P0: return
-    P0->>+ P105: calls
-    P105-->>- P0: return
-    P0->>+ P106: calls
-    P106-->>- P0: return
-    P0->>+ P107: calls
-    P107-->>- P0: return
-    P0->>+ P108: calls
-    P108-->>- P0: return
-    P0->>+ P109: calls
-    P109-->>- P0: return
-    P0->>+ P110: calls
-    P110-->>- P0: return
-    P0->>+ P111: calls
-    P111-->>- P0: return
-    P0->>+ P112: calls
-    P112-->>- P0: return
+    P1->>+ P100: calls
+    P100-->>- P1: return
+    P1->>+ P101: calls
+    P101-->>- P1: return
+    P1->>+ P102: calls
+    P102-->>- P1: return
+    P1->>+ P103: calls
+    P103-->>- P1: return
+    P1->>+ P104: calls
+    P104-->>- P1: return
+    P1->>+ P105: calls
+    P105-->>- P1: return
+    P1->>+ P106: calls
+    P106-->>- P1: return
+    P1->>+ P107: calls
+    P107-->>- P1: return
+    P1->>+ P108: calls
+    P108-->>- P1: return
+    P1->>+ P109: calls
+    P109-->>- P1: return
+    P1->>+ P110: calls
+    P110-->>- P1: return
+    P1->>+ P111: calls
+    P111-->>- P1: return
+    P1->>+ P112: calls
+    P112-->>- P1: return
     P0->>+ P113: calls
     P113-->>- P0: return
     P0->>+ P114: calls
@@ -393,6 +406,32 @@ sequenceDiagram
     P123-->>- P0: return
     P0->>+ P124: calls
     P124-->>- P0: return
+    P0->>+ P125: calls
+    P125-->>- P0: return
+    P0->>+ P126: calls
+    P126-->>- P0: return
+    P0->>+ P127: calls
+    P127-->>- P0: return
+    P0->>+ P128: calls
+    P128-->>- P0: return
+    P0->>+ P129: calls
+    P129-->>- P0: return
+    P0->>+ P130: calls
+    P130-->>- P0: return
+    P0->>+ P131: calls
+    P131-->>- P0: return
+    P0->>+ P132: calls
+    P132-->>- P0: return
+    P0->>+ P133: calls
+    P133-->>- P0: return
+    P0->>+ P134: calls
+    P134-->>- P0: return
+    P0->>+ P135: calls
+    P135-->>- P0: return
+    P0->>+ P136: calls
+    P136-->>- P0: return
+    P0->>+ P137: calls
+    P137-->>- P0: return
 ```
 
 ## Connections by Relation

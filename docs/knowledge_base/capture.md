@@ -156,3 +156,21 @@
 - **Evidence:** the failing case passed at once (`experiments/20261002_014523_cmc_verify07_capture`, on station in
   9.5 s); at the third location **0 retries in 14 captures** (8 truth + 6 drive-test) vs 5 in 14 before the fix
   (`results/20261002_third_location/WORKLOG.md`).
+
+### Captures fail "imu genuine updates 28/s" when another job trains on the GPU (2026-10-02)
+- **What happened:** paper-completion W1, Track D: runs 1–5 drove at 70–79 genuine IMU updates/s; runs 6–8 drove the
+  full lane but failed the gate at 27.5–29.6/s. Parked rate later fell to 0.8–33/s.
+- **Why:** the Husky IMU updates once per rendered frame (`WHAT_WHY_HOW_2026-09-24.md`), so anything that slows Unreal's
+  rendering lowers the IMU rate. Another agent's ResNet18 training (`pilot.py`, then `paper_protocol_cv.py` and
+  `blur_ablation.py`, ~12.6 GB each, GPU 98–99 %) started at 07:20:15 UTC; run 6 started at 07:20:07.
+- **How found:** gate output in `results/20261002_paper_completion/captures/run_captures_D.log`; `nvidia-smi` compute
+  apps and start times; parked rate measured with getter calls only: 34.4/s contended, 82.6/s once the pilot ended.
+- **Fix (operational):** never drive while GPU training runs. The W1 loop
+  (`results/20261002_paper_completion/captures/run_captures.sh`) checks the parked rate with
+  `captures/imu_rate_probe.py` (>= 55/s) before each drive and waits otherwise. Runs that already drove under
+  contention are kept with their gate FAIL, not retried. Multi-agent sessions: schedule GPU training and simulator
+  captures so they do not overlap (`docs/agents/MULTI_AGENT_PLAYBOOK.md`: one simulator driver is not enough; the GPU
+  is shared too).
+- **Evidence:** `experiments/20261002_032037_pcD_run06_capture`, `..._032152_pcD_run07_...`, `..._032307_pcD_run08_...`
+  (check.json, FAIL imu 28.6/27.5/29.6 /s) vs `..._031921_pcD_run05_capture` (PASS 73.1/s);
+  `results/20261002_paper_completion/WORKLOG.md` section W1.

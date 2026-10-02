@@ -1,13 +1,13 @@
 # [audit_bag() & Samples] Cluster
 
-> 39 nodes · cohesion 0.12
+> 41 nodes · cohesion 0.11
 
 ## Key Concepts
 
 - [test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L1) (17 connections)
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
+- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (13 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (11 connections)
-- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (11 connections)
 - [Samples](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L94) (10 connections)
 - [config()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L19) (10 connections)
 - [assess()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L185) (8 connections)
@@ -29,7 +29,7 @@
 - [source_provenance()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L390) (4 connections)
 - [write_json()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L32) (4 connections)
 - [test_battery_empty_frame_is_valid_but_bad_calibration_is_not()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L170) (4 connections)
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Class Diagram
 
@@ -51,11 +51,12 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py)
+- [/home/holetown/resource_aware_exploration/scripts/merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/merge_datasets.py)
 
 ## Audit Trail
 
-- EXTRACTED: 141 (71%)
-- INFERRED: 58 (29%)
+- EXTRACTED: 143 (70%)
+- INFERRED: 61 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

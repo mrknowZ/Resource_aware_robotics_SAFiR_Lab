@@ -1,53 +1,53 @@
 {
   "projectName": "resource_aware_exploration",
   "communityLabels": {
-    "0": "[FirstMotionWatchdog & StopPhaseHarness] Cluster",
-    "1": "[ValueError & sha256()] Cluster",
-    "2": "[str & export_evaluation_artifacts()] Cluster",
-    "3": "[save() & load_dino_costmap()] Cluster",
-    "4": "[convert() & make_hercules_fixture()] Cluster",
-    "5": "[SpawnGuard & Vehicle] Cluster",
-    "6": "[run() & main()] Cluster",
-    "7": "[write() & main()] Cluster",
-    "8": "[build_gltf() & GenerationError] Cluster",
-    "9": "[plan_astar() & _is_contiguous_path()] Cluster",
-    "10": "[Node & HerculesROSBridge] Cluster",
-    "11": "[analyze_capture() & main()] Cluster",
-    "12": "[count() & stitch_costmap_patches()] Cluster",
-    "13": "[Rig & main()] Cluster",
-    "14": "[close() & grid()] Cluster",
-    "15": "[main() & PathFollower] Cluster",
-    "16": "[welch_psd() & compute_mz()] Cluster",
-    "17": "[Parameters & estimate()] Cluster",
-    "18": "[audit_bag() & Samples] Cluster",
-    "19": "[load_backbone() & pooled_features()] Cluster",
-    "20": "[build_experiments_index() & build_results_index()] Cluster",
-    "21": "[stage_tables() & drive()] Cluster",
-    "22": "[main() & ground_survey()] Cluster",
-    "23": "[build_forest() & configure_pawn_blueprint()] Cluster",
-    "24": "[camera_world_to_pixel() & quat_from_ypr()] Cluster",
-    "25": "[main() & collect()] Cluster",
+    "0": "[ValueError & sha256()] Cluster",
+    "1": "[str & export_evaluation_artifacts()] Cluster",
+    "2": "[save() & load_dino_costmap()] Cluster",
+    "3": "[convert() & make_hercules_fixture()] Cluster",
+    "4": "[FirstMotionWatchdog & make_monitor()] Cluster",
+    "5": "[SpawnGuard & self_test()] Cluster",
+    "6": "[Node & main()] Cluster",
+    "7": "[run() & main()] Cluster",
+    "8": "[load() & count()] Cluster",
+    "9": "[welch_psd() & compute_mz()] Cluster",
+    "10": "[build_gltf() & GenerationError] Cluster",
+    "11": "[plan_astar() & _is_contiguous_path()] Cluster",
+    "12": "[write() & stage_tables()] Cluster",
+    "13": "[build() & make_fixture()] Cluster",
+    "14": "[Rig & main()] Cluster",
+    "15": "[collect() & main()] Cluster",
+    "16": "[StopPhaseHarness & command_evidence()] Cluster",
+    "17": "[close() & grid()] Cluster",
+    "18": "[inspect_bag() & check_one()] Cluster",
+    "19": "[main() & PathFollower] Cluster",
+    "20": "[audit_bag() & Samples] Cluster",
+    "21": "[analyze_capture() & windows_from_track()] Cluster",
+    "22": "[build_experiments_index() & build_results_index()] Cluster",
+    "23": "[main() & ground_survey()] Cluster",
+    "24": "[build_forest() & configure_pawn_blueprint()] Cluster",
+    "25": "[camera_world_to_pixel() & quat_from_ypr()] Cluster",
     "26": "[main() & query_sim()] Cluster",
     "27": "[log() & on_tick()] Cluster",
     "28": "[on_tick() & log()] Cluster",
-    "29": "[_on_tick_body() & finish()] Cluster",
-    "30": "[require() & main()] Cluster",
+    "29": "[make_spec() & place_blobs()] Cluster",
+    "30": "[_on_tick_body() & finish()] Cluster",
     "31": "[_tick() & finish()] Cluster",
-    "32": "[finish() & tick()] Cluster",
-    "33": "[check_forest_pack() & main()] Cluster",
-    "34": "[log() & probe_property()] Cluster",
-    "35": "[read_slice() & main()] Cluster",
-    "36": "[forward_clearance() & main()] Cluster",
-    "37": "[clear_vehicle() & main()] Cluster",
-    "38": "[main() & grid_points()] Cluster",
-    "39": "Simulation-only Clearpath wrapper for the controlled J100 motion profile.  The i",
-    "40": "main() & rpy()",
-    "41": "Read-only signal audit of a Jackal rosbag2 (sqlite3): per-topic header rates, ga",
-    "42": "tick() & trace()",
-    "43": "Community 43",
+    "32": "[finish() & on_tick()] Cluster",
+    "33": "[finish() & tick()] Cluster",
+    "34": "[check_forest_pack() & main()] Cluster",
+    "35": "[log() & probe_property()] Cluster",
+    "36": "[read_slice() & main()] Cluster",
+    "37": "[forward_clearance() & main()] Cluster",
+    "38": "[clear_vehicle() & main()] Cluster",
+    "39": "[main() & grid_points()] Cluster",
+    "40": "Simulation-only Clearpath wrapper for the controlled J100 motion profile.  The i",
+    "41": "main() & rpy()",
+    "42": "Read-only signal audit of a Jackal rosbag2 (sqlite3): per-topic header rates, ga",
+    "43": "tick() & trace()",
     "44": "Community 44",
-    "45": "Test and create procedural forest materials in Unreal Engine.",
-    "46": "Community 46",
+    "45": "Community 45",
+    "46": "Test and create procedural forest materials in Unreal Engine.",
     "47": "Community 47",
     "48": "Community 48",
     "49": "Community 49",
@@ -137,198 +137,231 @@
     "65": ""
   },
   "communityLinks": {
-    "8": {
-      "1": 4,
-      "13": 1
-    },
-    "1": {
-      "15": 1,
-      "4": 13,
-      "6": 11,
-      "18": 2,
-      "9": 1,
-      "12": 4,
-      "3": 3,
-      "2": 12,
-      "16": 3,
-      "19": 6,
-      "24": 3,
-      "0": 8,
-      "17": 13,
-      "7": 2,
-      "14": 1,
-      "5": 1
-    },
-    "15": {
-      "13": 4,
-      "2": 1,
-      "0": 1,
-      "7": 2
-    },
-    "4": {
-      "2": 10,
-      "3": 2,
-      "14": 2,
-      "6": 2,
-      "7": 1,
-      "1": 5
-    },
-    "6": {
-      "2": 9,
-      "1": 9,
-      "14": 6,
-      "4": 3,
-      "3": 2,
-      "12": 1,
-      "24": 1
-    },
-    "18": {
-      "1": 3,
-      "9": 3,
-      "5": 1,
-      "0": 4,
-      "2": 5
-    },
-    "9": {
-      "2": 3,
-      "12": 1
-    },
-    "12": {
-      "18": 1,
-      "3": 3
-    },
-    "3": {
-      "4": 5,
-      "1": 9,
-      "2": 16,
-      "25": 1,
-      "12": 2,
-      "6": 3
-    },
-    "2": {
-      "7": 2,
-      "1": 2,
-      "4": 1,
-      "14": 1,
-      "12": 1,
-      "0": 4,
-      "10": 3
-    },
-    "16": {
-      "2": 1,
-      "1": 3
-    },
-    "19": {
-      "4": 1,
-      "1": 9,
-      "25": 1,
-      "17": 3,
-      "2": 1
-    },
-    "24": {
-      "2": 3,
-      "6": 1
-    },
-    "0": {
-      "2": 1,
-      "10": 2,
-      "17": 3
-    },
-    "17": {
-      "10": 2,
-      "14": 1,
-      "0": 2
-    },
-    "13": {
-      "11": 1,
-      "2": 6,
-      "6": 3,
-      "7": 3,
-      "1": 1,
-      "10": 1
-    },
-    "14": {
-      "26": 1,
-      "1": 4,
-      "7": 5,
-      "21": 2,
-      "13": 2,
-      "15": 1,
-      "3": 2,
-      "2": 2,
-      "25": 1,
-      "18": 1,
-      "4": 1,
-      "10": 1,
-      "17": 1
-    },
-    "26": {
-      "6": 2,
-      "2": 1
-    },
-    "7": {
-      "1": 8,
-      "4": 4,
-      "3": 2,
-      "2": 11,
-      "12": 3,
-      "6": 1,
-      "10": 1,
-      "21": 2,
-      "18": 3,
-      "5": 6,
-      "13": 1,
-      "11": 1,
-      "14": 1,
-      "15": 1,
-      "0": 4,
-      "17": 1
-    },
-    "21": {
-      "3": 1,
-      "7": 1,
-      "13": 1,
-      "1": 3
-    },
-    "30": {
-      "13": 1
-    },
-    "23": {
-      "2": 2
-    },
-    "22": {
-      "7": 1,
-      "1": 1,
-      "2": 1
-    },
-    "11": {
-      "2": 6,
-      "1": 2,
-      "16": 2,
-      "7": 2,
-      "13": 1
-    },
-    "20": {
-      "2": 4,
-      "6": 2
-    },
-    "25": {
-      "2": 3,
-      "7": 1,
+    "32": {
       "1": 1
     },
-    "10": {
+    "1": {
+      "18": 2,
+      "0": 2,
+      "5": 1,
+      "15": 2,
+      "20": 1,
       "12": 1,
-      "0": 10,
+      "7": 1,
+      "3": 1,
+      "17": 1,
+      "8": 1,
+      "4": 4,
+      "6": 3
+    },
+    "10": {
+      "0": 4,
+      "14": 1
+    },
+    "0": {
+      "19": 1,
+      "13": 19,
+      "1": 13,
+      "3": 11,
+      "7": 11,
+      "20": 2,
+      "11": 1,
+      "2": 3,
+      "9": 4,
+      "25": 2,
+      "4": 6,
+      "6": 9,
+      "15": 5,
+      "18": 2,
+      "8": 3,
+      "17": 1
+    },
+    "19": {
+      "14": 4,
+      "1": 1,
+      "4": 1,
+      "12": 1,
+      "18": 1
+    },
+    "13": {
+      "0": 8,
+      "7": 3,
+      "12": 1,
+      "3": 6,
+      "25": 2,
+      "1": 4,
+      "6": 1,
+      "8": 2
+    },
+    "3": {
+      "1": 11,
+      "2": 2,
       "17": 2,
-      "2": 3
+      "7": 2,
+      "12": 2,
+      "0": 1,
+      "13": 3
+    },
+    "7": {
+      "1": 9,
+      "8": 3,
+      "17": 5,
+      "3": 3,
+      "0": 4,
+      "13": 2,
+      "2": 2,
+      "15": 2,
+      "25": 1
+    },
+    "20": {
+      "0": 1,
+      "11": 3,
+      "18": 1,
+      "13": 2,
+      "6": 3,
+      "1": 5,
+      "4": 1
+    },
+    "11": {
+      "1": 3,
+      "8": 1
+    },
+    "2": {
+      "3": 5,
+      "0": 5,
+      "15": 2,
+      "1": 16,
+      "13": 4,
+      "7": 3
+    },
+    "9": {
+      "21": 3,
+      "1": 6,
+      "8": 1,
+      "18": 2,
+      "14": 1,
+      "13": 4
+    },
+    "25": {
+      "1": 3,
+      "7": 1
+    },
+    "4": {
+      "16": 8,
+      "1": 1,
+      "6": 3,
+      "0": 2
+    },
+    "6": {
+      "8": 1,
+      "4": 5,
+      "1": 4
+    },
+    "14": {
+      "9": 1,
+      "1": 6,
+      "7": 3,
+      "18": 1,
+      "12": 2,
+      "8": 1,
+      "6": 1
+    },
+    "17": {
+      "26": 1,
+      "12": 5,
+      "8": 4,
+      "14": 2,
+      "19": 1,
+      "2": 2,
+      "1": 2,
+      "15": 1,
+      "18": 2,
+      "20": 1,
+      "3": 1,
+      "6": 1,
+      "0": 1
+    },
+    "26": {
+      "7": 2,
+      "1": 1
+    },
+    "12": {
+      "13": 3,
+      "2": 2,
+      "14": 1,
+      "1": 6,
+      "18": 2,
+      "6": 1,
+      "8": 2,
+      "20": 1,
+      "3": 2,
+      "0": 2
+    },
+    "8": {
+      "12": 2,
+      "3": 1,
+      "18": 1,
+      "2": 6,
+      "5": 1,
+      "1": 3,
+      "20": 1,
+      "0": 5,
+      "13": 1
+    },
+    "24": {
+      "1": 2
+    },
+    "18": {
+      "3": 1,
+      "1": 7,
+      "8": 2,
+      "12": 1,
+      "7": 1,
+      "0": 3,
+      "5": 2,
+      "14": 1,
+      "21": 1,
+      "13": 3,
+      "20": 2,
+      "19": 1,
+      "2": 1,
+      "16": 3,
+      "4": 1,
+      "6": 1
+    },
+    "23": {
+      "18": 1,
+      "8": 1,
+      "1": 1
+    },
+    "21": {
+      "8": 1,
+      "1": 1
+    },
+    "15": {
+      "18": 2,
+      "1": 8,
+      "13": 2,
+      "0": 1,
+      "6": 3
+    },
+    "22": {
+      "1": 4,
+      "7": 2
     },
     "5": {
-      "7": 1,
-      "1": 2,
-      "2": 6,
-      "18": 2,
-      "12": 1
+      "18": 4,
+      "8": 2,
+      "13": 1,
+      "1": 4,
+      "20": 2
+    },
+    "16": {
+      "4": 4,
+      "6": 3
+    },
+    "29": {
+      "1": 1
     }
   }
 }

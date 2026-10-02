@@ -133,3 +133,59 @@ def test_view_ranking_projects_xy_not_yx(tmp_path):
     for row in data['samples']:
         pixel = np.asarray(Image.open(output/row['image']))[32,32]
         assert pixel[1] > 250 and pixel[0] == 0
+
+
+# --- 2026-10-02 (paper completion W2): Mp_sim proxy, multi-view, minimum label window ---------------------------
+def _add_control(config, t_end=8.0, throttle=0.5, speed=1.0):
+    for split in ['train', 'val', 'test']:
+        d = config.parent/split
+        t = np.arange(0, t_end + 1e-9, 0.05)
+        (d/'control.csv').write_text('t,throttle,speed\n' + ''.join(f'{v:.6f},{throttle},{speed}\n' for v in t))
+        m = json.loads((d/'run.json').read_text()); m['control_csv'] = 'control.csv'
+        (d/'run.json').write_text(json.dumps(m))
+
+
+def test_mp_sim_constant_control_gives_known_value(tmp_path):
+    cfg = make_fixture(tmp_path/'source'); _add_control(cfg)
+    data = build(cfg, tmp_path/'out')
+    assert data['samples'] and data['n_with_Mp_sim'] == len(data['samples'])
+    for r in data['samples']:   # throttle 0.5 * speed 1.0 * window 2*alpha (= patch 2 m / 1 m/s)
+        assert r['Mp_sim'] == pytest.approx(0.5*1.0*2*r['alpha_s'], rel=1e-6)
+
+
+def test_mp_sim_absent_without_control_log(tmp_path):
+    data = build(make_fixture(tmp_path/'source'), tmp_path/'out')
+    assert data['samples'] and data['n_with_Mp_sim'] == 0
+    assert all('Mp_sim' not in r for r in data['samples'])
+
+
+def test_mp_sim_absent_where_log_does_not_cover_window(tmp_path):
+    cfg = make_fixture(tmp_path/'source'); _add_control(cfg, t_end=4.0)
+    data = build(cfg, tmp_path/'out')
+    have = [r for r in data['samples'] if 'Mp_sim' in r]
+    miss = [r for r in data['samples'] if 'Mp_sim' not in r]
+    assert have and miss
+    assert all(r['t'] + r['alpha_s'] <= 4.0 for r in have)
+    assert all(r['Mp_sim_absent'] for r in miss)
+
+
+def test_multi_view_lists_every_valid_view(tmp_path):
+    config = make_fixture(tmp_path/'source')
+    cfg = json.loads(config.read_text()); cfg.update(max_image_lead_s=3., min_image_lead_s=0., multi_view=True)
+    config.write_text(json.dumps(cfg))
+    data = build(config, tmp_path/'out')
+    assert data['samples']
+    for r in data['samples']:
+        assert len(r['views']) > 1
+        assert sum(v['best'] for v in r['views']) == 1
+        assert [v['image'] for v in r['views'] if v['best']] == [r['image']]
+        assert all((tmp_path/'out'/v['image']).exists() for v in r['views'])
+        assert all(0. <= v['image_lead_s'] <= 3. for v in r['views'])
+
+
+def test_min_label_window(tmp_path):
+    config = make_fixture(tmp_path/'source')
+    cfg = json.loads(config.read_text()); cfg['min_label_window_s'] = 3.0; config.write_text(json.dumps(cfg))
+    data = build(config, tmp_path/'out')
+    assert data['samples'] and all(r['label_window_s'] == pytest.approx(3.0) for r in data['samples'])
+    assert any('DEVIATION' in a for a in data['adaptations'])

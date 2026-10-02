@@ -66,6 +66,16 @@ def main():
     ap.add_argument("--spacing-m", type=float, default=None, help="distance between labels (m); default: template (1.0)")
     ap.add_argument("--imu-from-motion", action="store_true",
                     help="importer drops IMU rows before the Husky first moves (front-camera captures, 2026-10-01)")
+    ap.add_argument("--label-window-min-s", type=float, default=None,
+                    help="DEVIATION option (2026-10-02): label window = max(patch/speed, this). The pipeline needs a "
+                         ">= 2 s window for two cycles of the 1 Hz band edge; 1.5 m patches at ~0.9 m/s give 1.67 s. "
+                         "Default: none (window = patch/speed, as the paper)")
+    ap.add_argument("--imu-gaps-per-window", action="store_true",
+                    help="importer: isolated IMU gaps > 50 ms no longer block the whole run at preflight; the label "
+                         "windows that span a gap are still rejected (2026-10-02; default off)")
+    ap.add_argument("--multi-view", action="store_true",
+                    help="also cut every valid candidate view of each patch -> sample['views'] (paper: views pooled, "
+                         "one sampled per training step); the single-view 'image' field is unchanged")
     a = ap.parse_args()
     patch_m = a.patch_m
     clearance_m = patch_m / 2.0 + 2.5
@@ -84,6 +94,10 @@ def main():
     cfg.update(patch_size_m=patch_m, label_band_hz=BAND, min_robot_clearance_m=clearance_m)
     if a.spacing_m is not None:
         cfg["spacing_m"] = a.spacing_m
+    if a.label_window_min_s is not None:
+        cfg["min_label_window_s"] = a.label_window_min_s
+    if a.multi_view:
+        cfg["multi_view"] = True
     if overrides:
         (a.out / "gate_overrides.json").write_text(json.dumps(
             {"overrides": overrides, "template_values": {k: cfg[k] for k in overrides}}, indent=2))
@@ -108,7 +122,8 @@ def main():
                 "--imu-updates-resample-hz", str(IMU_HZ),
                 "--min-robot-clearance-m", str(clearance_m),
                 "--capture-settings", str(settings),
-                "--clock-reference", str(cap / "clock_reference.txt")] + (["--imu-from-motion"] if a.imu_from_motion else [])
+                "--clock-reference", str(cap / "clock_reference.txt")] + (["--imu-from-motion"] if a.imu_from_motion else []) \
+               + (["--imu-gaps-per-window"] if a.imu_gaps_per_window else [])
         pre = run(base + ["--preflight-only"], a.out / "logs" / f"{run_id}_preflight.log")
         if pre.returncode != 0:
             print(f"{run_id}: PREFLIGHT BLOCKED -- see logs/{run_id}_preflight.log")
@@ -148,6 +163,10 @@ def main():
            "mz_std": float(mz.std()) if mz.size else None,
            "mz_min": float(mz.min()) if mz.size else None,
            "mz_max": float(mz.max()) if mz.size else None}
+    for metric in ("Momega", "Mp_sim"):     # reported, not gated (Mp_sim is speed-driven by construction)
+        v = np.array([s[metric] for s in samples if metric in s], dtype=float)
+        acc[metric] = ({"n": int(v.size), "mean": float(v.mean()), "std": float(v.std()),
+                        "min": float(v.min()), "max": float(v.max())} if v.size else {"n": 0})
     ok_speed = np.isfinite(speed)
     if ok_speed.sum() > 5 and mz.size == len(speed):
         ra = np.argsort(np.argsort(mz[ok_speed])); rb = np.argsort(np.argsort(speed[ok_speed]))
@@ -157,6 +176,9 @@ def main():
               "mz_not_speed_driven": abs(acc.get("spearman_mz_vs_speed", 0.0)) < 0.3}
     acc["checks"] = checks
     acc["gate_overrides"] = overrides
+    acc["build_options"] = {"patch_m": patch_m, "spacing_m": cfg.get("spacing_m"),
+                            "label_window_min_s": a.label_window_min_s, "multi_view": a.multi_view,
+                            "imu_from_motion": a.imu_from_motion, "imu_gaps_per_window": a.imu_gaps_per_window}
     acc["accepted"] = all(checks.values())
     (a.out / "acceptance.json").write_text(json.dumps(acc, indent=2))
     print(json.dumps(acc, indent=2))

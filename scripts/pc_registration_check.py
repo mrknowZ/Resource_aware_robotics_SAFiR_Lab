@@ -53,17 +53,55 @@ def detect_bumper(path):
     return float(xs.mean()), float(ys.mean()), int(sizes[k - 1])
 
 
+def check_one(s, run, img_t, manifests, poses, dposes, cache, margin_m):
+    """Bumper check of one sample in the frame taken at img_t (the frame its patch was cut from)."""
+    im = min(manifests[run]['images'], key=lambda i: abs(i['t'] - img_t))
+    if abs(im['t'] - img_t) > 1e-4:
+        raise SystemExit(f'no manifest frame at image time {img_t} for {s["patch_id"]}')
+    key = im['path']
+    if key not in cache:
+        cache[key] = detect_bumper(im['path'])
+    det = cache[key]
+    P, D = poses[run], dposes[run]
+    j = int(np.argmin(np.abs(D[:, 0] - im['t'])))
+    rec = {'patch_id': s['patch_id'], 'run_id': run, 'image_t': im['t'],
+           'drone_tilt_deg': tilt_deg(D[j, 4:8]), 'drone_pose_dt_s': float(D[j, 0] - im['t'])}
+    if det is None:
+        rec.update(detected=False, frame_err_m=None, husky_in_patch=None)
+    else:
+        u, v, npx = det
+        H = np.array(im['world_to_pixel'])
+        g = np.linalg.solve(H, np.array([u, v, 1.0]))
+        ge, gn = g[0] / g[2], g[1] / g[2]
+        pe = float(np.interp(im['t'], P[:, 0], P[:, 1]))
+        pn = float(np.interp(im['t'], P[:, 0], P[:, 2]))
+        cx, cy, yaw = s['xy_yaw']
+        dx, dy = ge - cx, gn - cy
+        along = dx * math.cos(yaw) + dy * math.sin(yaw)
+        lat = -dx * math.sin(yaw) + dy * math.cos(yaw)
+        half = s['patch_size_m'] / 2.0 + margin_m
+        rec.update(detected=True, bumper_px=npx, frame_err_e_m=ge - pe, frame_err_n_m=gn - pn,
+                   frame_err_m=float(math.hypot(ge - pe, gn - pn)),
+                   seen_husky_along_m=along, seen_husky_lateral_m=lat,
+                   husky_in_patch=bool(abs(along) < half and abs(lat) < half))
+    return rec
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('name', help='datasets/<name>')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--margin-m', type=float, default=1.2)
+    ap.add_argument('--views', action='store_true',
+                    help='multi-view datasets (sample["views"]): also check every listed view; the per-sample '
+                         'record and husky_in_patch_ids stay those of the single (best) view, flagged extra views '
+                         'are listed in summary.husky_in_view (patch_id, view image) for pc_exclude_samples.py')
     a = ap.parse_args()
     ds_dir = REPO / 'datasets' / a.name
     data = json.loads((ds_dir / 'dataset' / 'dataset.json').read_text())
     manifests, poses, dposes, cache = {}, {}, {}, {}
-    per = []
+    per, view_flags, n_views = [], [], 0
     for s in data['samples']:
         run = s['run_id']
         if run not in manifests:
@@ -73,36 +111,17 @@ def main():
                                    for r in csv.DictReader(open(ds_dir / 'imports' / run / 'poses.csv'))])
             cap = Path(m['images'][0]['path']).parents[2]
             dposes[run] = np.loadtxt(cap / 'Drone1' / 'pose_world_frame.txt')
-        im = min(manifests[run]['images'], key=lambda i: abs(i['t'] - s['image_time_mapped']))
-        if abs(im['t'] - s['image_time_mapped']) > 1e-4:
-            raise SystemExit(f'no manifest frame at image_time_mapped for {s["patch_id"]}')
-        key = im['path']
-        if key not in cache:
-            cache[key] = detect_bumper(im['path'])
-        det = cache[key]
-        P, D = poses[run], dposes[run]
-        j = int(np.argmin(np.abs(D[:, 0] - im['t'])))
-        rec = {'patch_id': s['patch_id'], 'run_id': run, 'image_t': im['t'],
-               'drone_tilt_deg': tilt_deg(D[j, 4:8]), 'drone_pose_dt_s': float(D[j, 0] - im['t'])}
-        if det is None:
-            rec.update(detected=False, frame_err_m=None, husky_in_patch=None)
-        else:
-            u, v, npx = det
-            H = np.array(im['world_to_pixel'])
-            g = np.linalg.solve(H, np.array([u, v, 1.0]))
-            ge, gn = g[0] / g[2], g[1] / g[2]
-            pe = float(np.interp(im['t'], P[:, 0], P[:, 1]))
-            pn = float(np.interp(im['t'], P[:, 0], P[:, 2]))
-            cx, cy, yaw = s['xy_yaw']
-            dx, dy = ge - cx, gn - cy
-            along = dx * math.cos(yaw) + dy * math.sin(yaw)
-            lat = -dx * math.sin(yaw) + dy * math.cos(yaw)
-            half = s['patch_size_m'] / 2.0 + a.margin_m
-            rec.update(detected=True, bumper_px=npx, frame_err_e_m=ge - pe, frame_err_n_m=gn - pn,
-                       frame_err_m=float(math.hypot(ge - pe, gn - pn)),
-                       seen_husky_along_m=along, seen_husky_lateral_m=lat,
-                       husky_in_patch=bool(abs(along) < half and abs(lat) < half))
-        per.append(rec)
+        targets = [(s['image_time_mapped'], None)]
+        if a.views:
+            targets += [(v['image_time_mapped'], v['image']) for v in s.get('views', []) if not v['best']]
+        for img_t, view_image in targets:
+            rec = check_one(s, run, img_t, manifests, poses, dposes, cache, a.margin_m)
+            if view_image is None:
+                per.append(rec)
+            else:
+                n_views += 1
+                if rec['husky_in_patch']:
+                    view_flags.append([s['patch_id'], view_image])
     det = [r for r in per if r['detected']]
     err = np.array([r['frame_err_m'] for r in det])
     flagged = [r['patch_id'] for r in det if r['husky_in_patch']]
@@ -113,6 +132,8 @@ def main():
                                'frac_gt_1m': float(np.mean(err > 1)), 'frac_gt_2m': float(np.mean(err > 2))},
                'n_husky_in_patch': len(flagged), 'husky_in_patch_ids': flagged,
                'undetected_ids': [r['patch_id'] for r in per if not r['detected']]}
+    if a.views:
+        summary.update(n_extra_views_checked=n_views, n_husky_in_view=len(view_flags), husky_in_view=view_flags)
     a.out.mkdir(parents=True, exist_ok=True)
     out = a.out / f'registration_{a.name}.json'
     out.write_text(json.dumps({'summary': summary, 'samples': per}, indent=2))

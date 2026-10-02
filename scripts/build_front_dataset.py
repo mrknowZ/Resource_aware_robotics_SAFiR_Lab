@@ -35,6 +35,13 @@ def main():
                     help="vehicle origin above the ground (m); measured 2026-10-01 (results/20261001_bev_vs_drone)")
     ap.add_argument("--min-distance", type=float, default=1.5)
     ap.add_argument("--max-lead", type=float, default=5.5)
+    ap.add_argument("--min-lead", type=float, default=None,
+                    help="min_image_lead_s (default: inherited from the drone build, 2.0 s); 0 for near patches")
+    ap.add_argument("--camera-distance-range", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                    help="keep only views whose horizontal camera->patch-centre distance is in [LO, HI] m; each "
+                         "sample/view records camera_distance_m (paper Fig. 3). Default: no distance filter")
+    ap.add_argument("--multi-view", action="store_true",
+                    help="cut every valid view -> sample['views'] (also inherited from the drone build's config)")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"refusing to overwrite {a.out}")
@@ -60,10 +67,18 @@ def main():
         report.append({"run_id": run["run_id"], "status": "ok", "front_frames": len(images), "manifest": str(out_man)})
         print(f"{run['run_id']}: {len(images)} front frames")
     cfg = dict(cfg, runs=runs, min_robot_clearance_m=a.min_distance, max_image_lead_s=a.max_lead)
+    if a.min_lead is not None:
+        cfg["min_image_lead_s"] = a.min_lead
+    if a.camera_distance_range is not None:
+        cfg["camera_distance_range_m"] = list(a.camera_distance_range)
+    if a.multi_view:
+        cfg["multi_view"] = True
     (a.out / "build_config.json").write_text(json.dumps(cfg, indent=2) + "\n")
     (a.out / "front_settings.json").write_text(json.dumps({
         "drone_dataset": str(src), "ground_offset_m": a.ground_offset, "min_robot_clearance_m": a.min_distance,
-        "max_image_lead_s": a.max_lead, "runs": report}, indent=1))
+        "max_image_lead_s": a.max_lead, "min_image_lead_s": cfg.get("min_image_lead_s"),
+        "camera_distance_range_m": a.camera_distance_range,
+        "multi_view": bool(cfg.get("multi_view", False)), "runs": report}, indent=1))
     r = subprocess.run([sys.executable, "-m", "ml.aerial_features.pipeline", str(a.out / "build_config.json"),
                         str(a.out / "dataset")], cwd=str(REPO), capture_output=True, text=True)
     (a.out / "logs" / "pipeline.log").write_text(r.stdout + "\n--- stderr ---\n" + r.stderr)

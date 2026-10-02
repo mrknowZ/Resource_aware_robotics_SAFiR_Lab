@@ -42,10 +42,22 @@ def main():
     if len(removed) != len(drop):
         raise SystemExit('some excluded ids are not in the source dataset')
     d['samples'] = [s for s in d['samples'] if s['patch_id'] not in drop]
+    # Multi-view datasets: also drop the extra views in which the Husky is inside the patch
+    # (summary.husky_in_view of pc_registration_check.py --views); the single view is handled above.
+    drop_views = {tuple(x) for x in reg['summary'].get('husky_in_view', [])}
+    n_view_drop = 0
+    for s in d['samples']:
+        if 'views' in s:
+            keep = [v for v in s['views'] if (s['patch_id'], v['image']) not in drop_views]
+            n_view_drop += len(s['views']) - len(keep)
+            s['views'] = keep
+    if drop_views:
+        d['adaptations'].append(f'{n_view_drop} extra views excluded (Husky in patch): {a.reason}')
     d.setdefault('adaptations', []).append(f'{len(removed)} samples excluded: {a.reason}')
     (out / 'dataset' / 'patches').mkdir(parents=True)
     for s in d['samples']:
-        shutil.copy2(src / 'dataset' / s['image'], out / 'dataset' / s['image'])
+        for img in {s['image'], *[v['image'] for v in s.get('views', [])]}:
+            shutil.copy2(src / 'dataset' / img, out / 'dataset' / img)
     (out / 'dataset' / 'dataset.json').write_text(json.dumps(d, indent=2, allow_nan=False) + '\n')
     labels['labels'] = {k: v for k, v in labels['labels'].items() if k not in drop}
     labels['derived_from'] = str(src / 'surface_labels.json')
@@ -59,6 +71,7 @@ def main():
     shutil.copy2(src / 'acceptance.json', out / 'acceptance_of_source.json')
     (out / 'exclusions.json').write_text(json.dumps({
         'source': str(src), 'reason': a.reason, 'check': str(a.exclude_from),
+        'removed_views': sorted([list(x) for x in drop_views]),
         'removed': [{'patch_id': s['patch_id'], 'run_id': s['run_id'], 'Mz': s['Mz'],
                      'surface': json.loads((src / 'surface_labels.json').read_text())['labels'][s['patch_id']]['surface']}
                     for s in removed]}, indent=2))

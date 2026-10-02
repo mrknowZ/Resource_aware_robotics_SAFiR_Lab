@@ -87,7 +87,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('dataset', help='path to dataset.json')
     ap.add_argument('workdir')
-    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega'])
+    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'])
     ap.add_argument('--epochs', type=int, default=40)
     ap.add_argument('--seeds', type=int, nargs='+', default=[0])
     ap.add_argument('--device', default='cuda')
@@ -111,6 +111,9 @@ def main():
     ids = [s['patch_id'] for s in data['samples']]
     if len(ids) != len(set(ids)):
         raise ValueError('duplicate patch IDs')
+    missing = sum(args.metric not in s for s in data['samples'])
+    if missing:   # e.g. Mp_sim on samples from captures without a control log: never zero-fill
+        raise ValueError(f'{missing} samples have no {args.metric} label; build a dataset of samples that have it')
     if not np.isfinite([s[args.metric] for s in data['samples']]).all():
         raise ValueError('nonfinite labels')
     for sample in data['samples']:

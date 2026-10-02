@@ -69,7 +69,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('dataset')
     ap.add_argument('output')
-    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega'])
+    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'])
     args = ap.parse_args()
 
     ds = Path(args.dataset).resolve()

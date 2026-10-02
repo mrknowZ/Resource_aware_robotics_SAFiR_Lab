@@ -11,8 +11,8 @@
 - [quat_wxyz_to_matrix()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L23) (5 connections)
 - [front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L1) (5 connections)
 - [px()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L20) (5 connections)
+- [test_aligned_patch_through_bev_reads_the_right_ground()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L51) (5 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/build_front_dataset.py#L30) (4 connections)
-- [test_aligned_patch_through_bev_reads_the_right_ground()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L51) (4 connections)
 - [test_optical_axis_meets_ground_at_h_over_tan_pitch()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L30) (4 connections)
 - [test_yaw_east()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L44) (4 connections)
 - [test_rotation_matrix_is_orthonormal()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L25) (3 connections)
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (73%)
-- INFERRED: 20 (27%)
+- EXTRACTED: 54 (72%)
+- INFERRED: 21 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,4 +1,5 @@
-"""Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness).
+"""Self-supervised terrain-cost labels (Mz vibration, Momega bumpiness, Mp_sim
+commanded-tractive-energy proxy).
 
 Pure, sim-agnostic function library. Implements the scalar self-supervised
 labels from:
@@ -38,6 +39,7 @@ __all__ = [
     "gaussian_smooth_1d",
     "compute_mz",
     "compute_momega",
+    "compute_mp_sim",
 ]
 
 # numpy>=2 renamed trapz -> trapezoid; keep working on both.
@@ -158,6 +160,17 @@ def gaussian_smooth_1d(values: Sequence[float], sigma: float) -> np.ndarray:
     return np.convolve(padded, kernel, mode="valid")
 
 
+def _smooth_finite(values: np.ndarray, finite: np.ndarray, sigma: float) -> np.ndarray:
+    """Gaussian smoothing that ignores missing (non-finite) entries: normalised convolution, i.e. smooth the values
+    with missing set to 0, smooth the validity mask, divide. Identical to gaussian_smooth_1d when nothing is missing.
+    2026-10-02 review: smoothing the zero-filled values alone pulled neighbours of a missing window towards 0
+    (0.5 -> 0.393), contradicting "never zero-filled"."""
+    num = gaussian_smooth_1d(np.where(finite, values, 0.0), sigma)
+    den = gaussian_smooth_1d(finite.astype(float), sigma)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+
+
 # --------------------------------------------------------------------------- #
 # Mz -- vibration                                                              #
 # --------------------------------------------------------------------------- #
@@ -234,7 +247,7 @@ def compute_mz(
     if smooth:
         finite = np.isfinite(out)
         if finite.any():
-            sm = gaussian_smooth_1d(np.where(finite, out, 0.0), gaussian_sigma)
+            sm = _smooth_finite(out, finite, gaussian_sigma)
             out = np.where(finite, sm, out)
     return out
 
@@ -298,6 +311,86 @@ def compute_momega(
     if smooth:
         finite = np.isfinite(out)
         if finite.any():
-            sm = gaussian_smooth_1d(np.where(finite, out, 0.0), gaussian_sigma)
+            sm = _smooth_finite(out, finite, gaussian_sigma)
+            out = np.where(finite, sm, out)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Mp_sim -- commanded tractive energy PROXY (simulation only)                  #
+# --------------------------------------------------------------------------- #
+def compute_mp_sim(
+    throttle: Sequence[float],
+    speed: Sequence[float],
+    timestamps: Sequence[float],
+    alpha: float,
+    query_times: Optional[Sequence[float]] = None,
+    *,
+    max_gap_s: float = 0.5,
+    smooth: bool = True,
+    gaussian_sigma: float = 0.5,
+):
+    """Commanded tractive-energy proxy ``Mp_sim`` over ``[t - alpha, t + alpha]``.
+
+    NOT the paper's measured power metric Mp: the simulator has no battery. Its
+    engine torque follows the throttle (flat torque curve), so the commanded
+    tractive energy over the window is proportional to
+
+        Mp_sim = integral of max(throttle(t), 0) * max(speed(t), 0) dt
+
+    in units of throttle * m. Each control-log row is a command that holds until
+    the next row (zero-order hold, which is how the controller applies it), and
+    the hold intervals are clipped to the window. Negative throttle (brake mode
+    on the skid-steer Husky) counts as 0.
+
+    A window is ``nan`` (no value -- never zero-filled) if the log does not
+    cover it (first row after ``t - alpha`` or last row before ``t + alpha``) or
+    if two consecutive rows touching the window are more than ``max_gap_s``
+    apart. Default 0.5 s: the capture loop (scripts/drive_straight_capture.py)
+    pauses 0.30-0.34 s at every drone image (~1.25 s apart, measured on all
+    2026-10-02 captures), during which the simulator keeps applying the last
+    command, so the hold is exact for the throttle (the speed is held from the
+    last tick). A longer silence is treated as missing data.
+
+    ``query_times=None`` -> one ``float`` over the whole log span (``alpha`` is
+    then ignored). Otherwise one value per query time, optionally Gaussian-
+    smoothed along the query sequence (nan entries are left as nan).
+    """
+    thr = np.asarray(throttle, dtype=float)
+    spd = np.asarray(speed, dtype=float)
+    ts = np.asarray(timestamps, dtype=float)
+    if not (thr.shape == spd.shape == ts.shape) or thr.ndim != 1:
+        raise ValueError("compute_mp_sim: throttle, speed, timestamps must be equal-length 1-D")
+    if ts.size < 2 or np.any(np.diff(ts) <= 0):
+        raise ValueError("compute_mp_sim: need >= 2 strictly increasing timestamps")
+    if query_times is not None and (alpha is None or not alpha > 0):
+        raise ValueError("compute_mp_sim: alpha must be positive (seconds)")
+    power = np.clip(thr, 0.0, None) * np.clip(spd, 0.0, None)
+
+    def _over(lo: float, hi: float) -> float:
+        if not (np.isfinite(lo) and np.isfinite(hi)) or ts[0] > lo or ts[-1] < hi:
+            return float("nan")
+        # rows whose hold interval [ts[i], ts[i+1]) overlaps [lo, hi]
+        i0 = int(np.searchsorted(ts, lo, side="right")) - 1
+        i1 = int(np.searchsorted(ts, hi, side="left"))
+        i1 = min(i1, ts.size - 1)
+        if np.any(np.diff(ts[i0:i1 + 1]) > max_gap_s):
+            return float("nan")
+        total = 0.0
+        for i in range(i0, i1):
+            a, b = max(ts[i], lo), min(ts[i + 1], hi)
+            if b > a:
+                total += power[i] * (b - a)
+        return float(total)
+
+    if query_times is None:
+        return _over(float(ts[0]), float(ts[-1]))
+
+    q = np.asarray(query_times, dtype=float)
+    out = np.array([_over(t - alpha, t + alpha) for t in q], dtype=float)
+    if smooth:
+        finite = np.isfinite(out)
+        if finite.any():
+            sm = _smooth_finite(out, finite, gaussian_sigma)
             out = np.where(finite, sm, out)
     return out

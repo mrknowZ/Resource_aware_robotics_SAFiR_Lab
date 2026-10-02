@@ -93,3 +93,18 @@ def test_scripted_import_does_not_certify_unknown_clock(tmp_path, monkeypatch):
     from ml.aerial_features.pipeline import build
     with pytest.raises(ValueError, match='clock mapping'):
         build(out/'config.json', tmp_path/'dataset')
+
+
+def test_isolated_imu_gap_blocks_run_unless_per_window_policy(tmp_path):
+    """2026-10-02: an isolated IMU gap blocks the whole run by default; with --imu-gaps-per-window it is a warning
+    (window_labels still rejects every window that spans the gap). The fixture file is not modified."""
+    raw = make_hercules_fixture(tmp_path / 'fixture_raw')
+    imu = raw / 'Husky1/imu.txt'
+    rows = np.loadtxt(imu); rows = rows[(rows[:, 0] < 2.0) | (rows[:, 0] > 2.2)]
+    np.savetxt(imu, rows); before = imu.read_bytes()
+    strict = preflight(raw, 'Husky1', [1, 20], 32, .3)
+    assert any('jitter' in b for b in strict['blockers'])
+    per_window = preflight(raw, 'Husky1', [1, 20], 32, .3, imu_gaps_per_window=True)
+    assert not any('jitter' in b for b in per_window['blockers'])
+    assert any('per-window policy' in w for w in per_window['warnings'])
+    assert imu.read_bytes() == before

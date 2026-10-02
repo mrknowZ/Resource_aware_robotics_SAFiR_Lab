@@ -7,6 +7,7 @@ Jackal/Husky pipeline. See ``labels.py`` for the design rules.
 from .labels import (
     band_power,
     compute_momega,
+    compute_mp_sim,
     compute_mz,
     gaussian_smooth_1d,
     welch_psd,
@@ -18,4 +19,5 @@ __all__ = [
     "gaussian_smooth_1d",
     "compute_mz",
     "compute_momega",
+    "compute_mp_sim",
 ]

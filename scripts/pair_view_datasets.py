@@ -5,7 +5,7 @@
 
 Names are folders under datasets/ (layout of pc_exclude_samples.py: <name>/dataset/dataset.json, patches/,
 surface_labels.json). Kept: patch_ids present in both (build_front_dataset.py gives a point the same id in both).
-Labels: both outputs carry the DRONE dataset's Mz/Momega for every kept sample. Why: labels are Gaussian-smoothed
+Labels: both outputs carry the DRONE dataset's Mz/Momega (and Mp_sim, if present) for every kept sample. Why: labels are Gaussian-smoothed
 over contiguous accepted points, and a point rejected in one view only (e.g. no view in its image window) changes
 the smoothing of its neighbours there, so the two builds can differ slightly; the size of that difference is
 reported in pairing.json. The front patches and every other front field are kept as built. Surface labels come from
@@ -26,7 +26,8 @@ def write(src, out, samples, labels, adaptation, extra):
     (out / 'dataset' / 'patches').mkdir(parents=True)
     d = json.loads((src / 'dataset' / 'dataset.json').read_text())
     for s in samples:
-        shutil.copy2(src / 'dataset' / s['image'], out / 'dataset' / s['image'])
+        for img in {s['image'], *[v['image'] for v in s.get('views', [])]}:
+            shutil.copy2(src / 'dataset' / img, out / 'dataset' / img)
     d['samples'] = samples
     d.setdefault('adaptations', []).append(adaptation)
     (out / 'dataset' / 'dataset.json').write_text(json.dumps(d, indent=2, allow_nan=False) + '\n')
@@ -48,14 +49,25 @@ def main():
     dd = {s['patch_id']: s for s in json.loads((D / 'dataset/dataset.json').read_text())['samples']}
     fd = {s['patch_id']: s for s in json.loads((F / 'dataset/dataset.json').read_text())['samples']}
     common = sorted(set(dd) & set(fd), key=lambda k: (dd[k]['run_id'], dd[k]['t']))
-    diffs = {m: np.array([fd[k][m] - dd[k][m] for k in common]) for m in ('Mz', 'Momega')}
+    diffs = {m: np.array([fd[k][m] - dd[k][m] for k in common if m in fd[k] and m in dd[k]])
+             for m in ('Mz', 'Momega', 'Mp_sim')}
     for k in common:
         if abs(fd[k]['t'] - dd[k]['t']) > 1e-9 or fd[k]['run_id'] != dd[k]['run_id']:
             raise SystemExit(f'patch {k}: run/time differ between views -- not the same point')
     labels = json.loads((D / 'surface_labels.json').read_text())
     drone_s = [dd[k] for k in common]
-    front_s = [dict(fd[k], Mz=dd[k]['Mz'], Momega=dd[k]['Momega'], Mz_front_build=fd[k]['Mz'],
-                    Momega_front_build=fd[k]['Momega']) for k in common]
+    front_s = []
+    for k in common:
+        f = dict(fd[k], Mz=dd[k]['Mz'], Momega=dd[k]['Momega'], Mz_front_build=fd[k]['Mz'],
+                 Momega_front_build=fd[k]['Momega'])
+        # Mp_sim (control-log proxy) follows the same rule: the drone build's value, or absent if it has none.
+        f.pop('Mp_sim', None); f.pop('Mp_sim_absent', None)
+        if 'Mp_sim' in fd[k]:
+            f['Mp_sim_front_build'] = fd[k]['Mp_sim']
+        for key in ('Mp_sim', 'Mp_sim_absent'):
+            if key in dd[k]:
+                f[key] = dd[k][key]
+        front_s.append(f)
     write(D, DO, drone_s, labels, f'paired with {a.front}: {len(common)} common patch ids (pair_view_datasets.py)',
           str(D / 'surface_labels.json'))
     write(F, FO, front_s, labels, f'paired with {a.drone}: {len(common)} common patch ids; labels = drone build',

@@ -2,35 +2,35 @@
   "hotspots": [
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.678,
+      "risk": 0.651,
       "type": "CLASS"
     },
     {
       "label": "main()",
-      "risk": 0.601,
+      "risk": 0.599,
       "type": "FUNCTION"
     },
     {
       "label": "SpawnGuard",
-      "risk": 0.569,
+      "risk": 0.564,
       "type": "CLASS"
+    },
+    {
+      "label": "build()",
+      "risk": 0.409,
+      "type": "FUNCTION"
     },
     {
       "label": "MapFreshnessProbe",
       "risk": 0.405,
       "type": "CLASS"
-    },
-    {
-      "label": "Rig",
-      "risk": 0.403,
-      "type": "CLASS"
     }
   ],
   "blast_radius": {
-    "run()": 39,
-    "save()": 39,
-    "convert()": 34,
-    "plan_astar()": 28,
-    "load_dino_costmap()": 28
+    "run()": 43,
+    "save()": 40,
+    "convert()": 35,
+    "sha256()": 31,
+    "build()": 31
   }
 }

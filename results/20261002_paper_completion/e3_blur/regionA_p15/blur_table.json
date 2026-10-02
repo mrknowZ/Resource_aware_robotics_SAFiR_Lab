@@ -1,0 +1,80 @@
+{
+  "geometry": {
+    "height_m": 0.78,
+    "pitch_deg": -20.0,
+    "hfov_deg": 89.90362548828125,
+    "width_px": 1280,
+    "height_px": 720
+  },
+  "camera_info_file": "/home/holetown/resource_aware_exploration/experiments/20261001_003256_bev_tt_run01_capture/Husky1/front_camera_info.json",
+  "n_captures_checked": 22,
+  "measured_pitch": {
+    "n_files": 22,
+    "n_frames": 1664,
+    "median_deg": -21.706729165527292,
+    "p5_deg": -26.424895760199334,
+    "p95_deg": -17.59669902018326
+  },
+  "dataset": "/home/holetown/resource_aware_exploration/datasets/20261002_paper_regA_pair_drone_all/dataset/dataset.json",
+  "patch_m_per_px": 0.0234375,
+  "patch_pixels": 64,
+  "focal_px": 641.077420021049,
+  "sigma_definition": "sigma_y (stored drone-patch px) = ground-pixel height at d / patch m-per-px; sigma_x = 0; applied at stored resolution before the 256 px resize",
+  "rows": [
+    {
+      "d_m": 0,
+      "ground_px_height_m": 0.0,
+      "sigma_px": 0.0
+    },
+    {
+      "d_m": 1,
+      "ground_px_height_m": 0.0029108965466900717,
+      "sigma_px": 0.12419825265877639
+    },
+    {
+      "d_m": 2,
+      "ground_px_height_m": 0.009211269633055,
+      "sigma_px": 0.3930141710103467
+    },
+    {
+      "d_m": 3,
+      "ground_px_height_m": 0.01904344632339944,
+      "sigma_px": 0.8125203764650428
+    },
+    {
+      "d_m": 4,
+      "ground_px_height_m": 0.03240742661772339,
+      "sigma_px": 1.3827168690228646
+    },
+    {
+      "d_m": 5,
+      "ground_px_height_m": 0.04930321051602685,
+      "sigma_px": 2.1036036486838126
+    },
+    {
+      "d_m": 6,
+      "ground_px_height_m": 0.06973079801830985,
+      "sigma_px": 2.975180715447887
+    },
+    {
+      "d_m": 7,
+      "ground_px_height_m": 0.09369018912457235,
+      "sigma_px": 3.997448069315087
+    },
+    {
+      "d_m": 8,
+      "ground_px_height_m": 0.1211813838348143,
+      "sigma_px": 5.170405710285411
+    },
+    {
+      "d_m": 9,
+      "ground_px_height_m": 0.15220438214903584,
+      "sigma_px": 6.494053638358863
+    },
+    {
+      "d_m": 10,
+      "ground_px_height_m": 0.18675918406723688,
+      "sigma_px": 7.96839185353544
+    }
+  ]
+}

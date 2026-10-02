@@ -25,6 +25,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 from check_capture import segment_stats, track_distance  # noqa: E402
+sys.path.insert(0, str(REPO))
+from ml.terrain_costs.labels import compute_momega, compute_mp_sim  # noqa: E402
 
 
 def _inside(n, e, poly):
@@ -54,6 +56,11 @@ def analyze(cap, layout, cmap, grid, window_m):
     upd = imu[np.r_[True, np.any(np.diff(imu[:, 1:], axis=0) != 0, axis=1)]]
     s_upd = np.interp(upd[:, 0], pose[:, 0], s_pose)
     x0, y0, cell, rows, cols = grid
+    # 2026-10-02 (paper Fig. 5 with all three metrics): Momega and Mp_sim per window, unsmoothed (each window alone),
+    # with the label code's own functions. Mp_sim needs Husky1/control.txt (captures since 2026-10-01), else None.
+    t_pose = pose[:, 0]
+    ctl_file = cap / "Husky1/control.txt"
+    ctl = np.loadtxt(ctl_file, ndmin=2) if ctl_file.exists() else None
     wins, x = [], window_m                      # skip the first window (start from standstill)
     while x + 2 * window_m <= s_pose[-1] + 1e-9:  # and the last (final stop)
         st = segment_stats(upd, s_upd, x, x + window_m)
@@ -61,9 +68,18 @@ def analyze(cap, layout, cmap, grid, window_m):
         n, e = float(np.interp(mid, s_pose, pose[:, 1])), float(np.interp(mid, s_pose, pose[:, 2]))
         r, c = int((n - y0) // cell), int((e - x0) // cell)
         pred = float(cmap[r, c]) if 0 <= r < rows and 0 <= c < cols and np.isfinite(cmap[r, c]) else None
+        ta, tb = float(np.interp(x, s_pose, t_pose)), float(np.interp(x + window_m, s_pose, t_pose))
+        tm, alpha = (ta + tb) / 2, (tb - ta) / 2
+        mo = compute_momega(upd[:, 4], upd[:, 5], upd[:, 0], alpha, [tm], smooth=False)
+        mo = float(np.ravel(mo)[0]) if np.isfinite(np.ravel(mo)[0]) else None
+        mp = None
+        if ctl is not None:
+            v = compute_mp_sim(ctl[:, 9], ctl[:, 8], ctl[:, 0], alpha, [tm], smooth=False)
+            mp = float(np.ravel(v)[0]) if np.isfinite(np.ravel(v)[0]) else None
         wins.append({"start_m": round(x, 2), "end_m": round(x + window_m, 2), "mid_ne": [round(n, 2), round(e, 2)],
                      "region": region_of(n, e, layout), "Mz": st.get("Mz"), "n_updates": st["n"],
-                     "speed_m_s": st.get("mean_speed_m_s"), "pred_Mz": pred, "note": st.get("note")})
+                     "speed_m_s": st.get("mean_speed_m_s"), "pred_Mz": pred, "note": st.get("note"),
+                     "Momega": mo, "Mp_sim": mp})
         x += window_m
     meta = json.loads((cap / "metadata.json").read_text())
     chk = json.loads((cap / "check.json").read_text()) if (cap / "check.json").exists() else {}
@@ -77,6 +93,10 @@ def analyze(cap, layout, cmap, grid, window_m):
             "measured_Mz_x_m": round(sum(w["Mz"] for w in good) * window_m, 3),
             "measured_mean_Mz": round(statistics.fmean(w["Mz"] for w in good), 4) if good else None,
             "predicted_Mz_x_m": round(sum(w["pred_Mz"] for w in good if w["pred_Mz"] is not None) * window_m, 3),
+            "measured_Momega_x_m": (round(sum(w["Momega"] for w in good) * window_m, 3)
+                                    if good and all(w["Momega"] is not None for w in good) else None),
+            "measured_Mp_sim_total": (round(sum(w["Mp_sim"] for w in good), 3)
+                                      if good and all(w["Mp_sim"] is not None for w in good) else None),
             "by_region": {k: {"windows": len(v), "length_m": len(v) * window_m,
                               "measured_mean_Mz": round(statistics.fmean(w["Mz"] for w in v), 4),
                               "predicted_mean_Mz": (round(statistics.fmean(p), 4) if (p := [w["pred_Mz"] for w in v

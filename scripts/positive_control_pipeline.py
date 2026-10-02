@@ -298,6 +298,12 @@ def step_dataset(args, dataset_dir, results_dir, log_md):
         cmd += ['--spacing-m', str(args.spacing_m)]
     if getattr(args, 'imu_from_motion', False):
         cmd += ['--imu-from-motion']
+    if getattr(args, 'label_window_min_s', None) is not None:
+        cmd += ['--label-window-min-s', str(args.label_window_min_s)]
+    if getattr(args, 'multi_view', False):
+        cmd += ['--multi-view']
+    if getattr(args, 'imu_gaps_per_window', False):
+        cmd += ['--imu-gaps-per-window']
     r = sh(cmd, results_dir / 'logs' / 'dataset_build.log', log_md, 'dataset (build_route_dataset.py)')
     if r.returncode != 0 or not acc.exists():
         sys.exit(f'dataset build failed (exit {r.returncode}); see {results_dir}/logs/dataset_build.log')
@@ -518,12 +524,16 @@ def main():
     ap.add_argument('--patch-m', type=float, default=None, help='passed to build_route_dataset.py (default there: 5.0)')
     ap.add_argument('--spacing-m', type=float, default=None, help='passed to build_route_dataset.py (default: template 1.0)')
     ap.add_argument('--imu-from-motion', action='store_true', help='passed to build_route_dataset.py')
+    ap.add_argument('--label-window-min-s', type=float, default=None,
+                    help='passed to build_route_dataset.py (DEVIATION from window = patch/speed; default: none)')
+    ap.add_argument('--multi-view', action='store_true', help='passed to build_route_dataset.py')
+    ap.add_argument('--imu-gaps-per-window', action='store_true', help='passed to build_route_dataset.py')
     ap.add_argument('--steps', default='dataset,labels,oracle,models,bootstrap',
                     help='comma-separated subset of dataset,labels,oracle,models,bootstrap')
     ap.add_argument('--force', action='store_true',
                     help='rerun a step even if its output exists; the previous output is renamed '
                          'aside with a UTC timestamp, never deleted')
-    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega'])
+    ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'])
     ap.add_argument('--epochs', type=int, default=40)
     ap.add_argument('--seeds', type=int, nargs='+', default=[0])
     ap.add_argument('--models', nargs='+', choices=['resnet18', 'dinov2', 'dinov3'],

@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261002_paper_regA_pair_drone_all/dataset/dataset.json",
+      "sha256": "ffd9ea5fc7184cf39b35d2626ded4a08a189e30aa048e3446da6b9749cb94e0f",
+      "domain": "synthetic",
+      "n_samples": 1437,
+      "units": "log1p acceleration band power"
+    }
+  ],
+  "out": "results/20261002_paper_completion/e3_blur/regionA_p15/d01",
+  "metric": "Mz",
+  "models": [
+    "resnet18"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "n_folds": 5,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "patch_id",
+  "folds_json": null,
+  "views_field": "views",
+  "blur_sigma_px": 0.124198,
+  "record_fields": [],
+  "test_all_views": false,
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "threads": 4,
+  "allow_fixture": false,
+  "note": "E3 blur ablation d=1 m",
+  "no_yield": false,
+  "git_commit": "7a49b60ed41bd175da918039e902b65f53d13839",
+  "git_dirty_tracked": true,
+  "domain": "synthetic",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "source_sha256": "aa42682e3b50c2cf99c641e6d63aa802905688981cbedd531c61f17d54c47f3f",
+  "torch": "2.10.0+cu128",
+  "n_samples": 1437,
+  "n_unique_images": 8848,
+  "stored_patch_shape": [
+    3,
+    64,
+    64
+  ],
+  "views_per_sample": {
+    "min": 1,
+    "max": 8,
+    "mean": 6.157272094641614
+  },
+  "protocol": {
+    "backbone_resnet18": "ImageNet init (local weights), fully fine-tuned; head 512-256-64-1 + sigmoid",
+    "backbone_dino": "frozen, mean-pooled patch tokens standardised on the training split; head 384-256-64-1 + sigmoid",
+    "optimizer": "Adam",
+    "loss": "MSE on train-min-max-normalised labels",
+    "label_normalisation": "min-max over the fold training split (90 % part) only",
+    "pixel_preprocessing": "stored patch -> optional vertical blur -> antialiased bilinear resize -> ImageNet mean/std",
+    "selection": "best validation RMSE (normalised) over a fixed number of epochs; test never used",
+    "constant_baseline": "mean of the fold training labels",
+    "folds": "5-fold grouped by patch_id",
+    "view_sampling": "one of views per sample per step",
+    "eval_view": "canonical image"
+  }
+}

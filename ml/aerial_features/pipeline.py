@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from ml.data_readiness.audit import sha256
-from ml.terrain_costs.labels import compute_momega, compute_mz, gaussian_smooth_1d
+from ml.terrain_costs.labels import compute_momega, compute_mp_sim, compute_mz, gaussian_smooth_1d
 
 
 def finite_array(value, shape=None):
@@ -160,6 +160,22 @@ def build(config_path, output):
     if min_lead < 0 or clearance < 0 or max_lead <= min_lead:
         raise ValueError('require 0 <= min_image_lead_s < max_image_lead_s and '
                          'min_robot_clearance_m >= 0')
+    # Optional (2026-10-02, paper-completion W2). Defaults reproduce every earlier build exactly.
+    # min_label_window_s: label window 2*alpha = max(patch/speed, this). A DEVIATION from the paper's
+    #   window = patch/speed, used only by datasets that say so (the 1 Hz band edge needs >= 2 s).
+    # multi_view: also cut the patch from EVERY valid candidate frame -> sample['views'] (the paper pools
+    #   all views of a patch and samples one per step). The single-view 'image' field is unchanged.
+    # camera_distance_range_m: [lo, hi] horizontal camera->patch-centre distance a view must have; needs
+    #   frames carrying camera_center_enu_m (front camera). Recorded per view as camera_distance_m.
+    min_window = float(cfg.get('min_label_window_s', 0.0))
+    multi_view = bool(cfg.get('multi_view', False))
+    cam_range = cfg.get('camera_distance_range_m')
+    if not math.isfinite(min_window) or min_window < 0:
+        raise ValueError('min_label_window_s must be finite and >= 0')
+    if cam_range is not None:
+        cam_range = [float(v) for v in cam_range]
+        if len(cam_range) != 2 or not 0 <= cam_range[0] < cam_range[1]:
+            raise ValueError('camera_distance_range_m must be [lo, hi] with 0 <= lo < hi')
     if len({run['run_id'] for run in cfg['runs']}) != len(cfg['runs']):
         raise ValueError('duplicate run IDs')
     # Validate site assignment before emitting anything.
@@ -188,6 +204,12 @@ def build(config_path, output):
         poses = read_csv(poses_path, ['t', 'x', 'y', 'yaw'])
         imu = read_csv(imu_path, ['t', 'az', 'wx', 'wy'])
         for p in [poses_path, imu_path]: inputs[str(p.resolve())] = sha256(p)
+        # Optional Husky control log (t, throttle, speed; same clock as poses.csv) -> Mp_sim proxy.
+        control = None
+        if m.get('control_csv'):
+            control_path = parent/m['control_csv']
+            control = read_csv(control_path, ['t', 'throttle', 'speed'])
+            inputs[str(control_path.resolve())] = sha256(control_path)
         clock = m['image_clock']; scale, offset = float(clock['scale']), float(clock['offset_s'])
         if not np.isfinite([scale, offset]).all() or scale <= 0:
             raise ValueError('invalid affine clock mapping')
@@ -207,7 +229,7 @@ def build(config_path, output):
                 yaw_rate = abs(math.atan2(math.sin(now[3]-prev[3]), math.cos(now[3]-prev[3]))/delta)
                 if delta > cfg['max_pose_gap_s'] or not cfg['min_speed_m_s'] <= speed <= cfg['max_speed_m_s'] or yaw_rate > cfg['max_yaw_rate_rad_s']:
                     raise ValueError('stationary, turning, speed outlier or pose gap')
-                alpha = cfg['patch_size_m']/(2*speed)
+                alpha = max(cfg['patch_size_m']/(2*speed), min_window/2)
                 # Check motion throughout the label window, not just the center sample.
                 if t-alpha < poses[0, 0] or t+alpha > poses[-1, 0]:
                     raise ValueError('incomplete pose travel window')
@@ -221,6 +243,13 @@ def build(config_path, output):
                     raise ValueError('speed variation exceeds window assumption')
                 pose = interpolate_pose(poses, t, cfg['max_pose_gap_s'])
                 labels = window_labels(imu, t, alpha, band, cfg['max_imu_jitter_fraction'], cfg['min_imu_samples'])
+                if control is not None:
+                    mp = compute_mp_sim(control[:, 1], control[:, 2], control[:, 0], alpha,
+                                        query_times=[t], smooth=False)[0]
+                    if np.isfinite(mp):
+                        labels['Mp_sim'] = float(mp)
+                    else:   # absent, never zero-filled; the sample keeps its Mz/Momega
+                        labels['Mp_sim_absent'] = 'control log does not cover the label window (or has a gap)'
                 # Candidate views: frames that PRECEDE the label by an allowed lead
                 # and in which the robot is clear of the patch it will later cross.
                 candidates = []
@@ -236,6 +265,15 @@ def build(config_path, output):
                     gap = float(np.linalg.norm(robot[:2] - pose[:2]))
                     if gap < clearance:
                         continue
+                    cam_dist = None
+                    if 'camera_center_enu_m' in images[k]:
+                        cc = images[k]['camera_center_enu_m']
+                        cam_dist = float(math.hypot(pose[0] - cc[0], pose[1] - cc[1]))
+                    if cam_range is not None:
+                        if cam_dist is None:
+                            raise ValueError('camera_distance_range_m needs frames with camera_center_enu_m')
+                        if not cam_range[0] <= cam_dist <= cam_range[1]:
+                            continue
                     # Prefer the view whose patch sits nearest the nadir point: that
                     # is where ground resolution is best and where an error in the
                     # flat-ground assumption or in airframe tilt displaces it least.
@@ -246,12 +284,12 @@ def build(config_path, output):
                         continue
                     centre = np.array(images[k]['image_size_px'], dtype=float) / 2.0
                     off = float(np.linalg.norm(np.array([q[0]/q[2], q[1]/q[2]]) - centre))
-                    candidates.append((off, k, lead, gap))
+                    candidates.append((off, k, lead, gap, cam_dist))
                 if not candidates:
                     raise ValueError('image association: no aerial view precedes this label within the lead window with the robot clear of the patch')
                 candidates.sort()
                 patch = image = None
-                for off, k, lead, gap in candidates:
+                for off, k, lead, gap, cam_dist in candidates:
                     cand = images[k]
                     path = (parent/cand['path']).resolve()
                     with Image.open(path) as im:
@@ -263,7 +301,7 @@ def build(config_path, output):
                         except ValueError:
                             # Patch falls outside this frame's support; try the next.
                             continue
-                    image, j, image_lead_s, robot_clearance_m = cand, k, lead, gap
+                    image, j, image_lead_s, robot_clearance_m, best_cam_dist = cand, k, lead, gap, cam_dist
                     break
                 if patch is None:
                     raise ValueError('image association: patch outside the support of every candidate aerial view')
@@ -271,6 +309,34 @@ def build(config_path, output):
                 digest = inputs.setdefault(str(path), sha256(path))
                 ident = hashlib.sha256(f"{run['domain']}:{run['site_id']}:{run['run_id']}:{t:.9f}".encode()).hexdigest()[:24]
                 target = Path('patches')/(ident+'.png'); patch.save(output/target)
+                extra = {}
+                if best_cam_dist is not None:
+                    extra['camera_distance_m'] = best_cam_dist
+                if multi_view:
+                    # Every valid candidate view (time order); the best view reuses the single-view file.
+                    views = []
+                    for off, k, lead, gap, cam_dist in sorted(candidates, key=lambda c: corrected[c[1]]):
+                        if k == j:
+                            vt, vdig = target, digest
+                        else:
+                            cand = images[k]; vpath = (parent/cand['path']).resolve()
+                            with Image.open(vpath) as im:
+                                if list(im.size) != cand['image_size_px']:
+                                    continue
+                                try:
+                                    vp = aligned_patch(im, cand['world_to_pixel'], pose, context_m, cfg['image_pixels'])
+                                except ValueError:
+                                    continue
+                            vdig = inputs.setdefault(str(vpath), sha256(vpath))
+                            vt = Path('patches')/f'{ident}_f{k:04d}.png'; vp.save(output/vt)
+                        view = {'image': str(vt), 'image_time_mapped': float(corrected[k]),
+                                'image_lead_s': float(lead), 'robot_clearance_m': float(gap),
+                                'centre_offset_px': float(off), 'source_image_sha256': vdig,
+                                'patch_sha256': sha256(output/vt), 'best': k == j}
+                        if cam_dist is not None:
+                            view['camera_distance_m'] = cam_dist
+                        views.append(view)
+                    extra['views'] = views
                 rows.append({**{k: run[k] for k in ['domain', 'site_id', 'run_id', 'split', 'platform', 'terrain']},
                              'patch_id': ident, 'image': str(target), 'source_image_sha256': digest,
                              'patch_sha256': sha256(output/target), 't': float(t),
@@ -280,7 +346,8 @@ def build(config_path, output):
                              'image_lead_s': float(image_lead_s),
                              'robot_clearance_m': float(robot_clearance_m),
                              'speed_m_s': speed, 'label_band_hz': band.tolist(),
-                             'segment_id': segment_id, **labels})
+                             'label_window_s': 2*alpha,
+                             'segment_id': segment_id, **extra, **labels})
             except ValueError as e:
                 segment_id += 1
                 rejected.append({'run_id': run['run_id'], 't': float(t), 'reason': str(e)})
@@ -291,6 +358,16 @@ def build(config_path, output):
             for label in ['Mz', 'Momega']:
                 values = gaussian_smooth_1d([r[label] for r in group], cfg['smoothing_sigma_points'])
                 for row, value in zip(group, values): row[label] = float(value)
+            # Mp_sim: same smoothing, over maximal consecutive runs of the segment that HAVE a value
+            # (a sample whose window the control log does not cover stays without Mp_sim).
+            sub = []
+            for r in group + [None]:
+                if r is not None and 'Mp_sim' in r:
+                    sub.append(r); continue
+                if sub:
+                    values = gaussian_smooth_1d([x['Mp_sim'] for x in sub], cfg['smoothing_sigma_points'])
+                    for row, value in zip(sub, values): row['Mp_sim'] = float(value)
+                sub = []
     if rows:
         validate_splits(rows)
     report = {'schema_version': 1, 'status': 'generated' if rows else 'no_valid_samples',
@@ -299,7 +376,13 @@ def build(config_path, output):
               'split_counts': {s: sum(r['split']==s for r in rows) for s in ['train','val','test']},
               'adaptations': ['site holdout', 'single aerial view preceding the label, robot clear of the patch, nearest nadir', 'planar precomputed homography',
                               'mean Momega over travel window', 'two-low-band-cycle window minimum'],
-              'units': {'Mz': 'log1p acceleration band power', 'Momega': 'rad/s'}}
+              'units': {'Mz': 'log1p acceleration band power', 'Momega': 'rad/s',
+                        'Mp_sim': 'throttle*m (commanded tractive-energy PROXY from the control log; not measured Mp)'},
+              'n_with_Mp_sim': sum('Mp_sim' in r for r in rows)}
+    if min_window > 0:
+        report['adaptations'].append(f'DEVIATION: label window = max(patch/speed, {min_window:g} s)')
+    if multi_view:
+        report['adaptations'].append('multi-view: every valid candidate view cut, listed in sample["views"]')
     (output/'dataset.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
     return report
 
