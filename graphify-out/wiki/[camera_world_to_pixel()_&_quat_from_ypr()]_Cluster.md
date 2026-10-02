@@ -1,6 +1,6 @@
 # [camera_world_to_pixel() & quat_from_ypr()] Cluster
 
-> 24 nodes · cohesion 0.12
+> 23 nodes · cohesion 0.13
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - [test_aligned_patch_through_bev_reads_the_right_ground()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L51) (4 connections)
 - [test_optical_axis_meets_ground_at_h_over_tan_pitch()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L30) (4 connections)
 - [test_yaw_east()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L44) (4 connections)
-- [test_homography_north_up_east_right()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L16) (3 connections)
 - [test_rotation_matrix_is_orthonormal()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L25) (3 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_mosaic.py#L24) (3 connections)
 - [ground_distance_ahead()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L48) (2 connections)
@@ -37,14 +36,13 @@
 
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py)
-- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_front_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/build_front_dataset.py)
 - [/home/holetown/resource_aware_exploration/scripts/tt_mosaic.py](file:///home/holetown/resource_aware_exploration/scripts/tt_mosaic.py)
 
 ## Audit Trail
 
-- EXTRACTED: 55 (71%)
-- INFERRED: 22 (29%)
+- EXTRACTED: 54 (73%)
+- INFERRED: 20 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

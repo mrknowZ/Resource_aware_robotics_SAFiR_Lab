@@ -50,9 +50,9 @@ sequenceDiagram
     participant P41 as load_dino_costmap()
     participant P42 as main()
     participant P43 as train()
-    participant P44 as load_backbone()
-    participant P45 as train()
-    participant P46 as analyze_capture()
+    participant P44 as analyze_capture()
+    participant P45 as load_backbone()
+    participant P46 as train()
     participant P47 as main()
     participant P48 as export_evaluation_artifacts()
     participant P49 as .sample()
@@ -83,17 +83,17 @@ sequenceDiagram
     participant P74 as analyse()
     participant P75 as main()
     participant P76 as main()
-    participant P77 as main()
-    participant P78 as test_export_evaluation_artifacts_generates_all_files()
-    participant P79 as build_backbone_metadata()
-    participant P80 as ._consume_response()
-    participant P81 as finish()
-    participant P82 as md_cell()
-    participant P83 as source_hashes()
-    participant P84 as main()
+    participant P77 as check_run()
+    participant P78 as main()
+    participant P79 as test_export_evaluation_artifacts_generates_all_files()
+    participant P80 as build_backbone_metadata()
+    participant P81 as ._consume_response()
+    participant P82 as finish()
+    participant P83 as md_cell()
+    participant P84 as source_hashes()
     participant P85 as main()
-    participant P86 as .lidar_ground_estimate()
-    participant P87 as check_run()
+    participant P86 as main()
+    participant P87 as .lidar_ground_estimate()
     participant P88 as step_models()
     participant P89 as test_argv_preserves_spaces_without_shell_eval()
     participant P90 as test_blocked_preflight_cannot_start_recorder()
@@ -266,10 +266,10 @@ sequenceDiagram
     P44-->>- P1: return
     P1->>+ P45: calls
     P45-->>- P1: return
-    P1->>+ P8: calls
-    P8-->>- P1: return
     P1->>+ P46: calls
     P46-->>- P1: return
+    P1->>+ P8: calls
+    P8-->>- P1: return
     P1->>+ P47: calls
     P47-->>- P1: return
     P1->>+ P48: calls
@@ -338,26 +338,26 @@ sequenceDiagram
     P75-->>- P1: return
     P1->>+ P76: calls
     P76-->>- P1: return
-    P1->>+ P18: calls
-    P18-->>- P1: return
     P1->>+ P77: calls
     P77-->>- P1: return
+    P1->>+ P18: calls
+    P18-->>- P1: return
     P1->>+ P78: calls
     P78-->>- P1: return
     P1->>+ P79: calls
     P79-->>- P1: return
-    P1->>+ P22: calls
-    P22-->>- P1: return
     P1->>+ P80: calls
     P80-->>- P1: return
+    P1->>+ P22: calls
+    P22-->>- P1: return
     P1->>+ P81: calls
     P81-->>- P1: return
     P1->>+ P82: calls
     P82-->>- P1: return
-    P1->>+ P23: calls
-    P23-->>- P1: return
     P1->>+ P83: calls
     P83-->>- P1: return
+    P1->>+ P23: calls
+    P23-->>- P1: return
     P1->>+ P84: calls
     P84-->>- P1: return
     P1->>+ P85: calls

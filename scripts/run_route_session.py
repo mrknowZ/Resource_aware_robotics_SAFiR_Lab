@@ -34,6 +34,7 @@ import numpy as np
 
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
+from drive_control import gate_reported_speed
 
 REPO = Path(__file__).resolve().parent.parent
 PY = "/home/holetown/hercules_ws/herculesvenv/bin/python"
@@ -381,15 +382,16 @@ def check_run(run_dir, stdout):
                 "imu_hz": None}
     m = json.loads((run_dir / "metadata.json").read_text())
     res = {"stuck": m.get("stuck")}
-    rep = np.array([float(x) for x in re.findall(r"spd=\s*([0-9.]+)", stdout)])
-    rep = rep[rep > 0.5]
+    printed = [float(x) for x in re.findall(r"spd=\s*([0-9.]+)", stdout)]
+    # floor scaled to the target: a fixed 0.5 dropped the lower half at a 0.5 m/s target (t04, 2026-10-01)
+    rep_med = gate_reported_speed(printed, m.get("target_speed_m_s"))
     h = np.loadtxt(run_dir / "Husky1" / "pose_world_frame.txt", ndmin=2)
     # steps under 1 mm are not motion: on UE 5.4 a parked Husky still shifts by
     # ~1e-6 m, which kept post-drive rows and diluted ground speed (0.25 vs 0.94 m/s)
     keep = np.r_[True, np.hypot(*np.diff(h[:, 1:3], axis=0).T) > 1e-3]
     u = h[keep]; xy = u[:, 1:3]; t = u[:, 0]
     mv = np.where(np.hypot(*(xy - xy[0]).T) > 0.05)[0]
-    if len(mv) and rep.size:
+    if len(mv) and rep_med is not None:
         s = t >= t[mv[0]] + 2.0
         if s.sum() > 3:
             # straight drives: chord (unchanged); path drives (--waypoints) curve, so the chord under-reads the
@@ -399,7 +401,7 @@ def check_run(run_dir, stdout):
             else:
                 dist = math.dist(xy[s][0], xy[s][-1])
             gs = dist / (t[s][-1] - t[s][0])
-            res["ground_speed"] = round(gs, 3); res["reported_speed"] = round(float(np.median(rep)), 3)
+            res["ground_speed"] = round(gs, 3); res["reported_speed"] = round(rep_med, 3)
     d = np.loadtxt(run_dir / "Drone1" / "pose_world_frame.txt", ndmin=2)
     tilt = np.degrees(np.arccos(np.clip(1 - 2 * (d[:, 5] ** 2 + d[:, 6] ** 2), -1, 1)))
     res["tilt_p95"] = round(float(np.percentile(tilt, 95)), 2)

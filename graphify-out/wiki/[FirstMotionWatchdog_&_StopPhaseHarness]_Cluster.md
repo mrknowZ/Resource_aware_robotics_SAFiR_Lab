@@ -1,6 +1,6 @@
 # [FirstMotionWatchdog & StopPhaseHarness] Cluster
 
-> 97 nodes · cohesion 0.04
+> 91 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - [FirstMotionWatchdog](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L666) (28 connections)
 - [._monitor_stop_phase()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1517) (19 connections)
 - [StopPhaseHarness](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L512) (18 connections)
-- [j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1) (17 connections)
 - [command_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L47) (17 connections)
 - [.destroy_node()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L589) (17 connections)
 - [._abort()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1886) (12 connections)
@@ -22,14 +21,15 @@
 - [._begin_stop_phase()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1422) (5 connections)
 - [._odom_callback()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1086) (5 connections)
 - [._readiness_snapshot()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1487) (5 connections)
-- [._request_lifecycle_states()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1455) (5 connections)
 - [.service_is_ready()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L61) (5 connections)
 - [test_downstream_never_zero_by_deadline_times_out()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L310) (5 connections)
 - [test_exact_p1b_r01_timeline_confirms_stop_and_exits_zero()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L593) (5 connections)
 - [capture_terminal_quiescence_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L386) (4 connections)
 - [evaluate_stop_commands()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L462) (4 connections)
 - [evaluate_stop_odometry()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L602) (4 connections)
-- *... and 72 more nodes in this community*
+- [._goal_status_callback()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1334) (4 connections)
+- [._stop_failure()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1686) (4 connections)
+- *... and 66 more nodes in this community*
 
 ## Class Diagram
 
@@ -46,9 +46,6 @@ classDiagram
         +._twist_callback()
         +._twist_stamped_callback()
         +._check_velocity()
-    }
-    class LifecycleReadinessStatus {
-        +j100_first_motion_watchdog.py()
     }
     class StopPhaseHarness {
         +test_watchdog_stop_confirmation.py()
@@ -76,8 +73,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 343 (79%)
-- INFERRED: 90 (21%)
+- EXTRACTED: 312 (78%)
+- INFERRED: 89 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,4 +1,4 @@
-# Architectural Compass - /home/holetown/resource_aware_exploration (2026-10-01)
+# Architectural Compass - /home/holetown/resource_aware_exploration (2026-10-02)
 
 > [!NOTE]
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
@@ -11,8 +11,8 @@
 5. `load_dino_costmap()` (28 edges)
 6. `sha256()` (28 edges)
 7. `FirstMotionWatchdog` (28 edges)
-8. `write()` (26 edges)
-9. `load()` (26 edges)
+8. `load()` (27 edges)
+9. `write()` (26 edges)
 10. `build()` (24 edges)
 
 ## System Layers

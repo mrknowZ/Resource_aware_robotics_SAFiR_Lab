@@ -189,3 +189,14 @@
 - The Husky rolled ≈ 2.6 m after landing and rested 10 s later (N 1.97, E −1.63); `slomo 1` is restored before that
   check (`start_cesium_sim.py` line 120 before 128), so the simulator was usable. Harmless when every drive places the
   Husky; check `rae status` / the pose before driving from the spawn point. Evidence: `experiments/20261001_131616_sim_start/`.
+
+### Closing the UE 5.4 standalone window leaves a hung process; RViz then polls a dead simulator (2026-10-01/02)
+- **What happened:** on 2026-10-02 `rae status` showed the RA01 simulator (PID 3237836) alive for 10 h with RPC
+  41451/41452 **closed**; the RViz launch (adapter + mapper) had logged 5782 "Request timed out".
+- **Why:** the game window was closed at 18:51:44 UTC on 2026-10-01 (`RequestExit(0, UGameEngine::Tick.ViewportClosed)`);
+  the engine shut down and logged "Exiting." but the process never ended (state S, 3.9 GB RSS). Closing the rviz2 window
+  stops only rviz2; its launch keeps the adapter and mapper running.
+- **How found:** `rae status`, then `experiments/20261001_142804_sim_start/unreal.log` lines 4158–4243 and
+  `log/rviz_terrain_20261001.log`.
+- **Fix:** stop the simulator with `rae sim stop` (SIGTERM ended the hung process in 2 s), never by closing its window.
+  `rae sim stop` now also stops a running `rae rviz`. Evidence: `results/20261001_step3_outcome_drives/WORKLOG.md` Step 7.

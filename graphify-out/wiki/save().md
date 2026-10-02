@@ -15,10 +15,10 @@ sequenceDiagram
     participant P6 as main()
     participant P7 as .run_cli()
     participant P8 as train()
-    participant P9 as load_backbone()
-    participant P10 as train()
-    participant P11 as main()
-    participant P12 as analyze_capture()
+    participant P9 as analyze_capture()
+    participant P10 as load_backbone()
+    participant P11 as train()
+    participant P12 as main()
     participant P13 as main()
     participant P14 as export_evaluation_artifacts()
     participant P15 as .sample()
@@ -53,20 +53,20 @@ sequenceDiagram
     participant P44 as analyse()
     participant P45 as main()
     participant P46 as main()
-    participant P47 as load_frames()
-    participant P48 as main()
-    participant P49 as test_export_evaluation_artifacts_generates_all_files()
-    participant P50 as build_backbone_metadata()
-    participant P51 as path_label_fractions()
-    participant P52 as ._consume_response()
-    participant P53 as finish()
-    participant P54 as md_cell()
-    participant P55 as first_git_date()
-    participant P56 as source_hashes()
-    participant P57 as main()
+    participant P47 as check_run()
+    participant P48 as load_frames()
+    participant P49 as main()
+    participant P50 as test_export_evaluation_artifacts_generates_all_files()
+    participant P51 as build_backbone_metadata()
+    participant P52 as path_label_fractions()
+    participant P53 as ._consume_response()
+    participant P54 as finish()
+    participant P55 as md_cell()
+    participant P56 as first_git_date()
+    participant P57 as source_hashes()
     participant P58 as main()
-    participant P59 as .lidar_ground_estimate()
-    participant P60 as check_run()
+    participant P59 as main()
+    participant P60 as .lidar_ground_estimate()
     participant P61 as step_models()
     participant P62 as test_argv_preserves_spaces_without_shell_eval()
     participant P63 as test_blocked_preflight_cannot_start_recorder()
@@ -436,8 +436,8 @@ sequenceDiagram
     P126-->>- P1: return
     P1->>+ P7: calls
     P7-->>- P1: return
-    P1->>+ P11: calls
-    P11-->>- P1: return
+    P1->>+ P12: calls
+    P12-->>- P1: return
     P1->>+ P21: calls
     P21-->>- P1: return
     P1->>+ P127: calls
@@ -456,18 +456,18 @@ sequenceDiagram
     P131-->>- P1: return
     P1->>+ P35: calls
     P35-->>- P1: return
-    P1->>+ P47: calls
-    P47-->>- P1: return
+    P1->>+ P48: calls
+    P48-->>- P1: return
     P1->>+ P132: calls
     P132-->>- P1: return
     P1->>+ P133: calls
     P133-->>- P1: return
     P1->>+ P134: calls
     P134-->>- P1: return
-    P1->>+ P51: calls
-    P51-->>- P1: return
-    P1->>+ P55: calls
-    P55-->>- P1: return
+    P1->>+ P52: calls
+    P52-->>- P1: return
+    P1->>+ P56: calls
+    P56-->>- P1: return
     P1->>+ P135: calls
     P135-->>- P1: return
     P1->>+ P136: calls
@@ -506,8 +506,8 @@ sequenceDiagram
     P147-->>- P0: return
     P0->>+ P8: calls
     P8-->>- P0: return
-    P0->>+ P10: calls
-    P10-->>- P0: return
+    P0->>+ P11: calls
+    P11-->>- P0: return
     P0->>+ P13: calls
     P13-->>- P0: return
     P0->>+ P14: calls

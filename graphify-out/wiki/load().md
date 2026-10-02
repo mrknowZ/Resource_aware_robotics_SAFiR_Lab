@@ -1,6 +1,6 @@
 # load()
 
-> God node · 26 connections · [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39)
+> God node · 27 connections · [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39)
 
 ## Call Trace Diagram
 
@@ -15,10 +15,10 @@ sequenceDiagram
     participant P6 as main()
     participant P7 as .run_cli()
     participant P8 as train()
-    participant P9 as load_backbone()
-    participant P10 as train()
-    participant P11 as main()
-    participant P12 as analyze_capture()
+    participant P9 as analyze_capture()
+    participant P10 as load_backbone()
+    participant P11 as train()
+    participant P12 as main()
     participant P13 as main()
     participant P14 as export_evaluation_artifacts()
     participant P15 as .sample()
@@ -53,20 +53,20 @@ sequenceDiagram
     participant P44 as analyse()
     participant P45 as main()
     participant P46 as main()
-    participant P47 as load_frames()
-    participant P48 as main()
-    participant P49 as test_export_evaluation_artifacts_generates_all_files()
-    participant P50 as build_backbone_metadata()
-    participant P51 as path_label_fractions()
-    participant P52 as ._consume_response()
-    participant P53 as finish()
-    participant P54 as md_cell()
-    participant P55 as first_git_date()
-    participant P56 as source_hashes()
-    participant P57 as main()
+    participant P47 as check_run()
+    participant P48 as load_frames()
+    participant P49 as main()
+    participant P50 as test_export_evaluation_artifacts_generates_all_files()
+    participant P51 as build_backbone_metadata()
+    participant P52 as path_label_fractions()
+    participant P53 as ._consume_response()
+    participant P54 as finish()
+    participant P55 as md_cell()
+    participant P56 as first_git_date()
+    participant P57 as source_hashes()
     participant P58 as main()
-    participant P59 as .lidar_ground_estimate()
-    participant P60 as check_run()
+    participant P59 as main()
+    participant P60 as .lidar_ground_estimate()
     participant P61 as step_models()
     participant P62 as test_argv_preserves_spaces_without_shell_eval()
     participant P63 as test_blocked_preflight_cannot_start_recorder()
@@ -157,13 +157,14 @@ sequenceDiagram
     participant P148 as model()
     participant P149 as main()
     participant P150 as .__init__()
-    participant P151 as main()
-    participant P152 as .test_existing_results_json_schema()
-    participant P153 as .__init__()
-    participant P154 as tick()
+    participant P151 as lidar_scan_outcomes()
+    participant P152 as main()
+    participant P153 as .test_existing_results_json_schema()
+    participant P154 as .__init__()
     participant P155 as tick()
-    participant P156 as read_active_settings()
-    participant P157 as main()
+    participant P156 as tick()
+    participant P157 as read_active_settings()
+    participant P158 as main()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -418,8 +419,8 @@ sequenceDiagram
     P125-->>- P1: return
     P1->>+ P0: calls
     P0-->>- P1: return
-    P1->>+ P48: calls
-    P48-->>- P1: return
+    P1->>+ P49: calls
+    P49-->>- P1: return
     P1->>+ P126: calls
     P126-->>- P1: return
     P1->>+ P127: calls
@@ -464,8 +465,8 @@ sequenceDiagram
     P141-->>- P1: return
     P0->>+ P6: calls
     P6-->>- P0: return
-    P0->>+ P9: calls
-    P9-->>- P0: return
+    P0->>+ P10: calls
+    P10-->>- P0: return
     P0->>+ P142: calls
     P142-->>- P0: return
     P0->>+ P13: calls
@@ -484,20 +485,20 @@ sequenceDiagram
     P146-->>- P0: return
     P0->>+ P147: calls
     P147-->>- P0: return
-    P0->>+ P49: calls
-    P49-->>- P0: return
+    P0->>+ P50: calls
+    P50-->>- P0: return
     P0->>+ P148: calls
     P148-->>- P0: return
     P0->>+ P149: calls
     P149-->>- P0: return
     P0->>+ P150: calls
     P150-->>- P0: return
+    P0->>+ P151: calls
+    P151-->>- P0: return
     P0->>+ P65: calls
     P65-->>- P0: return
     P0->>+ P76: calls
     P76-->>- P0: return
-    P0->>+ P151: calls
-    P151-->>- P0: return
     P0->>+ P152: calls
     P152-->>- P0: return
     P0->>+ P153: calls
@@ -510,6 +511,8 @@ sequenceDiagram
     P156-->>- P0: return
     P0->>+ P157: calls
     P157-->>- P0: return
+    P0->>+ P158: calls
+    P158-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -531,10 +534,10 @@ sequenceDiagram
 - [[model()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[.__init__()]] `INFERRED`
+- [[lidar_scan_outcomes()]] `INFERRED`
 - [[test_e2e_cli_live_evaluation_execution()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
-- [[.test_existing_results_json_schema()]] `INFERRED`
 
 ### contains
 - [[analyze_outdoor_session.py]] `EXTRACTED`

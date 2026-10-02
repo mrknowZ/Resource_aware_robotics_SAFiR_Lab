@@ -52,8 +52,10 @@ On another machine without `~/.local/bin` on the `PATH`, either add
 
 ## Safety rules built in
 
-- **Simulator only.** Every helper talks to AirSim on `127.0.0.1:41451/41452`. Nothing publishes ROS
-  topics or talks to a physical robot.
+- **Simulator only.** Every helper talks to AirSim on `127.0.0.1:41451/41452`. Nothing talks to a physical
+  robot. The only ROS 2 command is `rae rviz` (`ros2 launch terrain_geometry terrain.launch.py simulator:=true`):
+  its adapter only reads LiDAR and pose from the simulator (no control), and its topics are `/terrain/*` and `/tf`.
+  `rae rviz stop` and `rae sim stop` stop that launch by exact PID (SIGINT, then SIGTERM).
 - **Motion only on the commands that say so:** `drone up`, `husky turn`, `survey`, `capture` (and
   `sim start`, which lands the vehicles). Before moving anything they check that a simulation is
   answering and that no other script is already driving it (only one thing may drive at a time).

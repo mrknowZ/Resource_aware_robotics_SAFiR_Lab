@@ -69,3 +69,48 @@ Order: seed 0 (12 drives), road (5), held-out seed 1 rebuilt and verified (9). S
 - RViz: `ros2 launch terrain_geometry terrain.launch.py simulator:=true` (read-only adapter: `getLidarData` and
   `simGetVehiclePose` at 5 Hz; never controls the vehicles), started detached, log `log/rviz_terrain_20261001.log`;
   PIDs rviz2 3249092, adapter 3249088, mapper 3249090. Simulator still running.
+
+## Step 6 — 2026-10-02: why t04 (0.5 m/s) failed its speed gate (offline, no simulator)
+Two separate causes, both measured on `experiments/20261001_143705_s3_t04_capture`:
+1. **Gate bug (the "0.6 reported").** `scripts/run_route_session.py` `check_run` keeps only reported speeds `> 0.5` m/s
+   (written 2026-09-24 for 0.9 m/s drives, to drop start-up samples). At a 0.5 m/s target this throws away the lower
+   half: median of all 51 printed speeds 0.54, of the 28 above 0.5 → **0.60** (the number in the gate). Ground speed by
+   pose chord 0.467, along the track 0.482; `control.txt` speed column mean on the driving rows **0.484**. So the robot's
+   speed is measured consistently; the gate's reference was biased.
+2. **Real control problem: brake-mode limit cycle at low target speed.** With `--brake-kp 4` the PI (feed-forward 0.35)
+   already drives the Husky above 0.55 m/s on smooth/flat ground → brake (negative throttle) → back to positive throttle,
+   which is a **hard stop** on this vehicle (`docs/knowledge_base/simulator.md`). In t04 the throttle was negative on
+   **46 %** of driving ticks, speed < 0.2 m/s on **17 %**; at N 37.5 (uphill rock) the Husky sat at throttle 0.85,
+   0 m/s, rpm ≈ 260 for ≈ 3.5 s (t 33–37 s) before breaking free. At 0.9 m/s the brake never engages (the Husky tops out
+   at 0.87–0.89), which is why F1–F3 and Step 2 T4 were clean.
+   **Consequence:** 0.5 (and probably 0.7) m/s drives in brake mode measure controller stops, not terrain. t04 is kept
+   but flagged `controller_limit_cycle`; it must not be used as a speed-loss label.
+
+## Step 7 — 2026-10-02: simulator found hung
+- `rae status`: PID 3237836 (standalone, RA01, up 10 h) alive but RPC 41451/41452 **closed**.
+- Cause (`experiments/20261001_142804_sim_start/unreal.log` lines 4158–4243): at 18:51:44 UTC on 2026-10-01 the game window
+  was destroyed (`RequestExit(0, UGameEngine::Tick.ViewportClosed)`), the engine logged "Exiting." but the process never
+  terminated (state S, 3.9 GB RSS). The RViz launch (PID 3249072: `hercules_readonly` adapter + `terrain_mapper`; rviz2
+  itself had closed) kept polling: 5782 "Request timed out" in `log/rviz_terrain_20261001.log`.
+
+## Step 8 — 2026-10-02 ≈ 00:30 UTC: one command for Rural Australia + RViz (user request)
+- Stopped the leftovers of Step 7: RViz launch PID 3249072 (SIGINT; adapter and mapper ended with it), hung simulator
+  PID 3237836 (`rae sim stop`, SIGTERM, ended in 2 s).
+- `tools/rae`: `rae sim australia [--no-rviz]` (= `rae sim start --ue 54 --map ra01 --rviz`), `--map ra01` shorthand,
+  `--rviz` on `sim start`, and `rae rviz start|stop|status` (detached `ros2 launch terrain_geometry terrain.launch.py
+  simulator:=true`, log `log/rviz_terrain_<stamp>.log`, stop by exact PID). `rae sim stop` also stops RViz.
+  Docs: `docs/USER_GUIDE.md`, `tools/README.md`, `rae help`.
+- **Verified:** `rae sim australia` → READY (`experiments/20261002_003214_sim_start/`, Husky resting at spawn; drone on the
+  ground, −0.17 m AGL, the known RA01 take-off issue — captures lift it themselves) → RViz launch PID 3629441
+  (`log/rviz_terrain_20261002_003328.log`); `/terrain/input_points` 5.0 Hz, `/terrain/costmap` 2.0 Hz, 0 timeouts.
+
+## Step 9 — 2026-10-02: code fixes for Step 6 (offline, tested)
+- `scripts/drive_control.py`: `gate_speed_floor` / `gate_reported_speed` (floor `min(0.5, 0.6 × target)`);
+  `speed_command(min_throttle=None)`: brake mode keeps its 0.02 floor; brake off keeps 0 unless a floor is given.
+- `scripts/run_route_session.py` `check_run` uses `gate_reported_speed` with the metadata's `target_speed_m_s`.
+- `scripts/drive_straight_capture.py`: `--min-throttle`; metadata `min_throttle` and the floor in `brake_mode`.
+  `scripts/tt_capture_run.py` passes `--min-throttle` through.
+- Tests: `scripts/tests` **49 pass** (2 new: floor without brake; gate floor scaling).
+- Re-check with the new gate: F1/F2/F3 **unchanged** (0.825/0.87, 0.826/0.86, 0.872/0.87, PASS); t04 0.467 vs **0.55**
+  (was 0.6) → still FAIL, correctly (limit cycle). t04 stays flagged; its stored `check.json` is not rewritten.
+- **Not yet verified:** that brake-off + floor 0.02 holds 0.5 / 0.7 m/s on this track. Needs two short calibration drives.

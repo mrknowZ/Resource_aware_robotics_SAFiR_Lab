@@ -120,3 +120,21 @@
 - **Logging added:** `Husky1/control.txt` per control tick (reference, throttle, brake, steering, speed, collisions).
 - **Evidence:** `results/20261001_outcome_labels_existing/RESULTS.md` (diagnosis section), `BREAKDOWN.md`,
   `by_direction.json`, `outcomes_summary.png` panels A–B; `results/20261001_step2_brake_logging/RESULTS.md`.
+
+### Speed gate: a fixed 0.5 m/s floor biased the reference at a 0.5 m/s target (2026-10-02)
+- **What happened:** Step 3 drive t04 (0.5 m/s) failed "speed 0.467 vs 0.6".
+- **Why:** `check_run` (`scripts/run_route_session.py`) kept only printed speeds `> 0.5` (written for 0.9 m/s drives to drop
+  start-up samples); at a 0.5 m/s target it dropped the lower half (median of all 0.54, of those above 0.5: 0.60).
+- **Fix:** floor = `min(0.5, 0.6 × target)` (`scripts/drive_control.py` `gate_reported_speed`, tested). Identical results
+  on F1–F3 (0.9 m/s); t04 still fails (0.467 vs 0.55) — correctly, because of the next entry.
+
+### Brake mode at low target speed: a limit cycle of hard stops (2026-10-02)
+- **What happened:** in t04 (0.5 m/s, `--brake-kp 4`) the throttle was negative on 46 % of driving ticks and the speed
+  < 0.2 m/s on 17 %; on uphill rock the Husky sat at throttle 0.85, 0 m/s for ≈ 3.5 s.
+- **Why:** the PI's feed-forward (0.35) alone drives the Husky above 0.55 m/s on smooth/flat ground → brake (negative
+  throttle) → back to positive throttle = hard stop (`simulator.md`, no gradual brake) → full throttle from rest. At
+  0.9 m/s the brake never engages (top speed 0.87–0.89), so 0.9 m/s drives are clean.
+- **Fix (code; not yet verified in the simulator):** for uphill/flat drives, brake off with a throttle floor:
+  `drive_straight_capture.py --min-throttle 0.02` (never exactly 0, never negative). Whether the Husky can hold
+  0.5/0.7 m/s that way must be measured before the 0.5/0.7 m/s drives are run.
+- **Evidence:** `results/20261001_step3_outcome_drives/WORKLOG.md` Step 6; `experiments/20261001_143705_s3_t04_capture/Husky1/control.txt`.

@@ -1,12 +1,13 @@
 # [ValueError & sha256()] Cluster
 
-> 121 nodes · cohesion 0.04
+> 127 nodes · cohesion 0.03
 
 ## Key Concepts
 
 - **ValueError** (68 connections)
 - [sha256()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L12) (28 connections)
 - [build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L123) (24 connections)
+- [j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1) (17 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L107) (16 connections)
 - [evaluate()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L149) (15 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L90) (15 connections)
@@ -28,8 +29,7 @@
 - [regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py#L1) (8 connections)
 - [DinoV2Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L64) (8 connections)
 - [test_fixture_training_evaluation_and_integrity()](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py#L25) (8 connections)
-- [signal()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L35) (8 connections)
-- *... and 96 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Class Diagram
 
@@ -48,6 +48,9 @@ classDiagram
         +.__call__()
     }
     class LifecycleNodeReadiness {
+        +j100_first_motion_watchdog.py()
+    }
+    class LifecycleReadinessStatus {
         +j100_first_motion_watchdog.py()
     }
     class DinoV2Regressor {
@@ -93,7 +96,6 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
-- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/dinov2/regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py)
 - [/home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py)
@@ -104,7 +106,6 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/traversability/baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py)
@@ -112,8 +113,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 341 (51%)
-- INFERRED: 332 (49%)
+- EXTRACTED: 369 (52%)
+- INFERRED: 337 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

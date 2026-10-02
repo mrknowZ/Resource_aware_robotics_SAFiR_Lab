@@ -25,8 +25,10 @@ simulator, never an editor window.
 |---|---|---|
 | `rae status` | Read-only: Unreal processes (editor or standalone), RPC ports, Husky pose/heading/speed, drone height above the Husky. Warns about a crashed Unreal or corrupted kinematics | — |
 | `rae unreal 54` | Open the UE 5.4 editor on our 5.4 project (`54-browser`, `52`, `52-browser` too; no choice = menu) | editor log: `~/hercules_ws/launcher_logs/` |
-| `rae sim start --ue 54 --map /Game/...` | Start the standalone simulator, land the vehicles on loaded ground, prints `READY` | `experiments/<YYYYmmdd_HHMMSS>_sim_start/` |
-| `rae sim stop` | Stop the standalone simulator (`--force` = kill -9) | — |
+| `rae sim australia` | **The usual start:** Rural Australia (RA01) simulator on UE 5.4, then RViz once it is `READY` (`--no-rviz` = simulator only) | `experiments/<YYYYmmdd_HHMMSS>_sim_start/`, `log/rviz_terrain_<stamp>.log` |
+| `rae sim start --ue 54 --map /Game/...` | Start the standalone simulator, land the vehicles on loaded ground, prints `READY` (`--map ra01` = Rural Australia, `--rviz` = then RViz) | `experiments/<YYYYmmdd_HHMMSS>_sim_start/` |
+| `rae sim stop` | Stop the standalone simulator and RViz (`--force` = kill -9). Use it instead of closing the simulator window, which can leave a hung process | — |
+| `rae rviz start` / `stop` / `status` | RViz on the running simulator, read-only: live LiDAR, terrain surface and cost map (adapter polls at 5 Hz, never controls a vehicle) | `log/rviz_terrain_<YYYYmmdd_HHMMSS>.log` |
 | `rae drone up --agl 10` | Get the drone airborne and on station above the Husky | — |
 | `rae husky turn -48.2` | Turn the Husky in place to a heading, check it rests | — |
 | `rae survey ra01 --alt 60` | Drone up, then photo + depth map from 60 m for route planning | `experiments/<YYYYmmdd>_ra01_survey/C/` |
@@ -55,8 +57,8 @@ relative to the repository folder (`/home/holetown/resource_aware_exploration`).
 # 0. What is running right now?
 rae status
 
-# 1a. Start the standalone simulator (recommended: no editor throttling) ...
-rae sim start --ue 54 --map /Game/RuralAustralia/Maps/RuralAustralia_Example_01
+# 1a. Start the standalone simulator (recommended: no editor throttling) and RViz ...
+rae sim australia        # = rae sim start --ue 54 --map ra01 --rviz
 #     wait for READY (a first launch on a new map can take minutes: shaders compile)
 # 1b. ... or open the editor, load the map and press Play yourself
 rae unreal 54
@@ -98,7 +100,9 @@ After several good captures: `rae dataset`, `rae eval`, `rae bootstrap` (section
 | open Unreal 5.4 to edit a map or use Fab | `rae unreal 54` |
 | run the simulator without the editor | `rae sim start --ue 54 --map /Game/CityMapCalibrated` |
 | run the old 5.2 simulator | `rae sim start --ue 52` |
-| stop the standalone simulator | `rae sim stop` (if it hangs: `rae sim stop --force`) |
+| start Rural Australia and RViz in one go | `rae sim australia` |
+| open / close RViz on the running simulator | `rae rviz start` / `rae rviz stop` |
+| stop the standalone simulator | `rae sim stop` (if it hangs: `rae sim stop --force`); also stops RViz |
 | lift the drone that sits on the ground | `rae drone up` (higher: `rae drone up --agl 20`) |
 | point the Husky north-west along the RA01 road | `rae husky turn -48.2` |
 | photograph the area around the spawn point | `rae survey myarea` |
@@ -228,6 +232,7 @@ Most problems have happened before; details in [`docs/knowledge_base/`](knowledg
 |---|---|---|
 | `rae status`: "CRASHED ... but the process is still there", ports open, no answer | Unreal crashed (e.g. 2026-09-24 18:40: UE 5.4 Vulkan ray-tracing assertion during Play) but the process lingers and keeps ports 41451/41452 | its unsaved work is already lost; end it with `kill <PID>` (then `kill -9 <PID>` after 30 s), start again |
 | "RPC ports are open but the simulator does not answer" | Play stopped with the server left listening, a frozen simulator, or still loading | wait a minute, `rae status` again; else stop Play / `rae sim stop` and start again |
+| `rae status`: standalone simulator up for hours, RPC ports **closed**; RViz log full of "Request timed out" | the simulator window was closed: UE 5.4 logged "Exiting." but the process hung (2026-10-01) | `rae sim stop` (it also stops RViz); always stop with `rae sim stop`, not the window |
 | `rae sim start`: "a simulation already serves RPC" | an editor in Play or another simulator holds the ports | stop Play in the editor, or `rae sim stop`; `rae status` shows which |
 | Logged speed ~0.3 m/s although the Husky reports 0.9; drone circling | the **editor throttles itself when its window is not focused** (~3.5 fps) | keep the editor focused, untick Editor Preferences → General → Performance → "Use Less CPU when in Background", or use `rae sim start` (standalone) |
 | Sky and void only; waiting for ground forever | Cesium streams **no tiles while paused** | never pause; `rae sim start` uses slow motion instead |

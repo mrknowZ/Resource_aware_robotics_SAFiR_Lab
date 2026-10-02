@@ -1,6 +1,6 @@
 # [write() & stage_tables()] Cluster
 
-> 58 nodes · cohesion 0.06
+> 57 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -11,7 +11,7 @@
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L152) (7 connections)
 - [stage_media()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L288) (6 connections)
 - [coexistence_probe.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/coexistence_probe.py#L1) (6 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/imu_logger.py#L47) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/lidar_logger.py#L42) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L234) (6 connections)
 - [move_drone()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L68) (6 connections)
 - [photo()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L116) (6 connections)
@@ -29,7 +29,7 @@
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L51) (4 connections)
 - [lift()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L86) (4 connections)
 - [drive_distance_bounded()](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/coexistence_probe.py#L68) (3 connections)
-- *... and 33 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Class Diagram
 
@@ -52,7 +52,7 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/capture_recorder.py](file:///home/holetown/resource_aware_exploration/scripts/capture_recorder.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/front_camera_logger.py](file:///home/holetown/resource_aware_exploration/scripts/front_camera_logger.py)
-- [/home/holetown/resource_aware_exploration/scripts/imu_logger.py](file:///home/holetown/resource_aware_exploration/scripts/imu_logger.py)
+- [/home/holetown/resource_aware_exploration/scripts/lidar_logger.py](file:///home/holetown/resource_aware_exploration/scripts/lidar_logger.py)
 - [/home/holetown/resource_aware_exploration/scripts/pair_view_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/pair_view_datasets.py)
 - [/home/holetown/resource_aware_exploration/scripts/record_manual_drive_capture.py](file:///home/holetown/resource_aware_exploration/scripts/record_manual_drive_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/tt_probe.py](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py)
@@ -60,8 +60,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 178 (78%)
-- INFERRED: 51 (22%)
+- EXTRACTED: 172 (77%)
+- INFERRED: 52 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

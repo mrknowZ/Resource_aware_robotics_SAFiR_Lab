@@ -111,6 +111,10 @@ def main():
                          "integral frozen; otherwise throttle >= 0.02, never exactly 0 (a hard stop on this vehicle). "
                          "0 = never brake (default; the controller of every capture before 2026-10-01)")
     ap.add_argument("--brake-deadband", type=float, default=0.05, help="m/s above the target before braking")
+    ap.add_argument("--min-throttle", type=float, default=None,
+                    help="throttle floor; default 0.02 with --brake-kp > 0 and 0 without. With the brake off a floor "
+                         "(e.g. 0.02) keeps the PI from sending exactly 0 (a hard stop) on slow uphill/flat drives, "
+                         "where brake mode cycled into stops at 0.5 m/s (2026-10-01 t04)")
     ap.add_argument("--max-brake", type=float, default=1.0)
     ap.add_argument("--stuck-s", type=float, default=3.0,
                     help="end the drive when it moved < 0.15 m in this many seconds at throttle > 0.3 (default 3)")
@@ -307,7 +311,7 @@ def main():
             # label windows were rejected for > +-20% change); brakes only with --brake-kp > 0
             thr, brk, speed_int = speed_command(
                 a.target_speed, spd, speed_int, dt, kp=a.throttle_kp, ki=a.throttle_ki, max_throttle=a.max_throttle,
-                brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake)
+                brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake, min_throttle=a.min_throttle)
             if a.fixed_throttle is not None:     # open loop (outcome plan Step 3): no speed control at all
                 thr, brk = a.fixed_throttle, 0.0
             # HERCULES skid-steer: the API brake field is ignored; braking = negative throttle (brk = -thr then)
@@ -497,8 +501,11 @@ def main():
             "reverse_at_m": a.reverse_at_m,
             "throttle_kp": a.throttle_kp, "throttle_ki": a.throttle_ki,
             "brake_kp": a.brake_kp, "brake_deadband_m_s": a.brake_deadband, "max_brake": a.max_brake,
-            "brake_mode": ("negative throttle (HERCULES skid-steer: the API brake is ignored), throttle floor 0.02"
-                           if a.brake_kp > 0 else "none (throttle clipped at 0, never brakes)"),
+            "brake_mode": ("negative throttle (HERCULES skid-steer: the API brake is ignored), throttle floor "
+                           f"{0.02 if a.min_throttle is None else a.min_throttle:g}" if a.brake_kp > 0 else
+                           "none (never brakes), throttle floor "
+                           f"{0 if a.min_throttle is None else a.min_throttle:g}"),
+            "min_throttle": a.min_throttle,
             "stuck_window_s": a.stuck_s,
             "speed_control": ("fixed_throttle" if a.fixed_throttle is not None else "pi"),
             "fixed_throttle": a.fixed_throttle,

@@ -1,6 +1,6 @@
 # [make_monitor() & FakeClient] Cluster
 
-> 49 nodes · cohesion 0.11
+> 52 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -24,12 +24,12 @@
 - [.initialization_timed_out()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L306) (6 connections)
 - [test_one_inactive_node_blocks_readiness_with_exact_detail()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L137) (6 connections)
 - [ReadOnlyLidar](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L22) (5 connections)
+- [._request_lifecycle_states()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1455) (5 connections)
 - [._consume_response()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L272) (5 connections)
 - [.call_async()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L64) (5 connections)
 - [test_malformed_or_failed_response_is_error()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L302) (5 connections)
 - [.poll()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L203) (4 connections)
-- [test_active_response_becomes_blocking_when_stale()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L335) (4 connections)
-- *... and 24 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Class Diagram
 
@@ -80,8 +80,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 217 (79%)
-- INFERRED: 59 (21%)
+- EXTRACTED: 225 (79%)
+- INFERRED: 61 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

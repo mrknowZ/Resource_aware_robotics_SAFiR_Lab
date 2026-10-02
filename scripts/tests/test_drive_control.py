@@ -48,3 +48,21 @@ def test_lane_reference_projection_and_sign():
     assert (rx, ry) == (10.0, 0.0) and xte == 2.0
     rx, ry, xte = dc.lane_reference(1.0, 5.0, 0.0, 0.0, math.pi / 2)  # heading east, 1 m north = left
     assert math.isclose(rx, 0.0, abs_tol=1e-12) and math.isclose(ry, 5.0) and math.isclose(xte, -1.0)
+
+
+def test_floor_without_brake_never_sends_zero_and_never_brakes():
+    # 2026-10-02: slow uphill/flat drives use the brake off with a floor (brake mode cycled into hard stops at 0.5 m/s)
+    for v in (0.5, 0.8, 1.2, 3.0):
+        thr, brk, _ = dc.speed_command(0.5, v, -1.67, 0.05, ki=0.3, min_throttle=0.02)
+        assert thr >= 0.02 and brk == 0.0
+    thr, brk, _ = dc.speed_command(0.5, 3.0, 0.0, 0.05, ki=0.3, min_throttle=0.02)
+    assert thr == 0.02 and brk == 0.0
+
+
+def test_gate_reported_speed_floor_scales_with_the_target():
+    assert dc.gate_speed_floor(0.9) == 0.5 and dc.gate_speed_floor(None) == 0.5   # 0.9 m/s drives: unchanged
+    assert math.isclose(dc.gate_speed_floor(0.5), 0.3)
+    printed = [0.42, 0.47, 0.48, 0.49, 0.55, 0.6, 0.62]      # a 0.5 m/s drive: half the samples are <= 0.5
+    assert math.isclose(dc.gate_reported_speed(printed, 0.5), 0.49)   # the old fixed 0.5 floor gave 0.6
+    assert math.isclose(dc.gate_reported_speed(printed), 0.6)
+    assert dc.gate_reported_speed([0.1, 0.2], 0.9) is None

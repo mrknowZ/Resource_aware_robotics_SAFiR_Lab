@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--front-hz", type=float, default=0.0, help="log the Husky front camera too (BEV branch)")
     ap.add_argument("--brake-kp", type=float, default=None, help="passed to drive_straight_capture.py (default 0 = never brake)")
     ap.add_argument("--stuck-s", type=float, default=None, help="passed to drive_straight_capture.py (default 3 s)")
+    ap.add_argument("--min-throttle", type=float, default=None,
+                    help="passed to drive_straight_capture.py (throttle floor; e.g. 0.02 with the brake off)")
     ap.add_argument("--lidar-hz", type=float, default=0.0, help="log the Husky LiDAR too (lidar_logger.py)")
     ap.add_argument("--speed", type=float, default=0.9, help="target speed, m/s (rae capture --speed; also sets its time limit)")
     ap.add_argument("--fixed-throttle", type=float, default=None,
@@ -120,6 +122,7 @@ def main():
           + (["--front-hz", f"{a.front_hz:g}"] if a.front_hz > 0 else []) \
           + (["--brake-kp", f"{a.brake_kp:g}"] if a.brake_kp is not None else []) \
           + (["--stuck-s", f"{a.stuck_s:g}"] if a.stuck_s is not None else []) \
+          + (["--min-throttle", f"{a.min_throttle:g}"] if a.min_throttle is not None else []) \
           + (["--lidar-hz", f"{a.lidar_hz:g}"] if a.lidar_hz > 0 else []) \
           + (["--fixed-throttle", f"{a.fixed_throttle:g}"] if a.fixed_throttle is not None else [])
     log("running: " + " ".join(cmd))
