@@ -334,9 +334,10 @@ def predict_resnet(net, imgs, idx, pixels, bs=256):
     return torch.cat(out).cpu().numpy().astype(np.float64)
 
 
-def train_one(kind, fold_rows, labels_n, imgs, feats, args, seed, device, n_img_views, extra_idx=None):
+def train_one(kind, fold_rows, labels_n, imgs, feats, args, seed, device, n_img_views, extra_idx=None, keep_state=None):
     """Train one model on one fold. fold_rows: dict split -> list of (canonical_idx, [view idx...]).
-    Returns (best normalised predictions on test canonical images, history, best_epoch)."""
+    Returns (best normalised predictions on test canonical images, history, best_epoch).
+    keep_state (dict, optional): receives the best-validation state_dict on the CPU (scripts/paper_final_train.py)."""
     g = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     np_rng = np.random.default_rng(seed)
@@ -408,6 +409,8 @@ def train_one(kind, fold_rows, labels_n, imgs, feats, args, seed, device, n_img_
         else:
             with torch.no_grad():
                 px = net(feat_of(eidx)).squeeze(1).cpu().numpy().astype(np.float64)
+    if keep_state is not None:
+        keep_state['state_dict'] = {k: v.detach().cpu().clone() for k, v in best_state.items()}
     del net, opt, best_state
     if extra_idx is not None:
         return pt, history, best_epoch, best, px

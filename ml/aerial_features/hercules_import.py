@@ -256,8 +256,8 @@ def load_nadir_camera_intrinsics(pilot_config_path, vehicle, camera_key):
     fx = (width / 2.0) / math.tan(math.radians(fov_deg) / 2.0)
     return {'width': int(width), 'height': int(height), 'fov_degrees': float(fov_deg),
             'fx': fx, 'fy': fx, 'cx': width / 2.0, 'cy': height / 2.0,
-            'mount_frd_m': mount,
-            'source': str(Path(pilot_config_path).resolve()), 'vehicle': vehicle, 'camera_key': camera_key}
+            'mount_frd_m': mount, 'mount_rpy_deg': [float(roll), float(pitch), float(yaw)],
+            'source':str(Path(pilot_config_path).resolve()), 'vehicle': vehicle, 'camera_key': camera_key}
 
 
 def nadir_world_to_pixel(x0, y0, yaw_enu, height_m, intr):
@@ -271,6 +271,108 @@ def nadir_world_to_pixel(x0, y0, yaw_enu, height_m, intr):
     return [[k * s, -k * c, cx - k * s * x0 + k * c * y0],
             [-k * c, -k * s, cy + k * c * x0 + k * s * y0],
             [0.0, 0.0, 1.0]]
+
+
+# ---------------------------------------------------------------------------
+# Tilt-aware projection (opt-in, 2026-10-02, paper-completion W5). The default
+# 'level' projection above is unchanged. The simulated drone camera '3' has no
+# gimbal in the capture settings (no "Gimbal" block), i.e. it is assumed rigidly
+# fixed to the airframe; this was verified on the stored frames with the Husky
+# bumper as an independent fiducial (results/20261002_paper_completion/registration/).
+# ---------------------------------------------------------------------------
+def quat_wxyz_to_matrix(q):
+    """Rotation matrix R (body FRD -> world NED) of AirSim's orientation quaternion (w, x, y, z):
+    v_world = R @ v_body. Same convention as ``quat_wxyz_to_yaw_ned`` (yaw = atan2(R[1,0], R[0,0]))."""
+    w, x, y, z = (float(v) for v in q)
+    n = math.sqrt(w * w + x * x + y * y + z * z)
+    if not math.isfinite(n) or n < 1e-9:
+        raise ValueError(f'invalid quaternion {q!r}')
+    w, x, y, z = w / n, x / n, y / n, z / n
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
+def slerp_wxyz(q0, q1, w):
+    """Shortest-arc spherical interpolation between two unit quaternions, 0 <= w <= 1."""
+    a, b = np.asarray(q0, float), np.asarray(q1, float)
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
+    d = float(np.dot(a, b))
+    if d < 0:
+        b, d = -b, -d
+    if d > 0.9995:
+        q = a + w * (b - a)
+        return q / np.linalg.norm(q)
+    th = math.acos(d)
+    return (math.sin((1 - w) * th) * a + math.sin(w * th) * b) / math.sin(th)
+
+
+def interpolate_ned_pose(pose_ned, t, max_gap):
+    """Position (linear) and attitude (slerp) of an Nx8 world-NED pose table at time t, with the
+    same no-extrapolation / bounded-bracket rule as ``interpolate_pose``. Returns (p_ned[3], q_wxyz[4])."""
+    ts = pose_ned[:, 0]
+    if not math.isfinite(t) or t < ts[0] or t > ts[-1]:
+        raise ValueError('pose extrapolation forbidden')
+    j = int(np.searchsorted(ts, t))
+    if j < len(ts) and ts[j] == t:
+        return pose_ned[j, 1:4].copy(), pose_ned[j, 4:8].copy()
+    if j == 0 or ts[j] - ts[j - 1] > max_gap:
+        raise ValueError('pose bracket exceeds maximum gap')
+    a, b = pose_ned[j - 1], pose_ned[j]
+    w = (t - a[0]) / (b[0] - a[0])
+    return a[1:4] + w * (b[1:4] - a[1:4]), slerp_wxyz(a[4:8], b[4:8], w)
+
+
+def camera_mount_matrix(roll_deg, pitch_deg, yaw_deg):
+    """Camera axes (x boresight, y image-right, z image-down) in the body FRD frame for AirSim's
+    camera Roll/Pitch/Yaw settings: R_bc = Rz(yaw) Ry(pitch) Rx(roll). Pitch -90 -> boresight =
+    body down, image-down = body backward, image-right = body right (assumption 3)."""
+    r, p, y = (math.radians(v) for v in (roll_deg, pitch_deg, yaw_deg))
+    cr, sr, cp, sp, cy, sy = math.cos(r), math.sin(r), math.cos(p), math.sin(p), math.cos(y), math.sin(y)
+    rz = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1]])
+    ry = np.array([[cp, 0, sp], [0, 1, 0], [-sp, 0, cp]])
+    rx = np.array([[1, 0, 0], [0, cr, -sr], [0, sr, cr]])
+    return rz @ ry @ rx
+
+
+def tilted_world_to_pixel(p_ned, q_wxyz, intr, ground_z_ned=0.0):
+    """Ground(plane z_ned = ground_z_ned)-to-pixel homography with the FULL camera pose: drone
+    attitude q (body->world) composed with the camera mount (``intr['mount_rpy_deg']``, offset
+    ``intr['mount_frd_m']``). Ground points are (x_east, y_north, 1) as for ``nadir_world_to_pixel``.
+
+    Returns (H, camera_centre_ned[3]). H is scaled so that its value at the camera's vertical
+    foot point is the camera height above the plane divided by itself (positive depth), which
+    makes H for zero roll/pitch equal to the level ``nadir_world_to_pixel`` (bottom row [0,0,1]).
+    """
+    R = quat_wxyz_to_matrix(q_wxyz)
+    rpy = intr.get('mount_rpy_deg', [0.0, -90.0, 0.0])
+    M = (R @ camera_mount_matrix(*rpy)).T          # world NED -> camera (x boresight, y right, z down)
+    c = np.asarray(p_ned, float) + R @ np.asarray(intr.get('mount_frd_m', [0.0, 0.0, 0.0]), float)
+    h = float(ground_z_ned) - c[2]                   # camera height above the plane (NED z down)
+    if not math.isfinite(h) or h <= 0:
+        raise ValueError(f'invalid camera height above ground plane: {h!r}')
+    # ground point (E, N, 1) -> P - C in NED
+    A = np.array([[0.0, 1.0, -c[0]], [1.0, 0.0, -c[1]], [0.0, 0.0, h]])
+    K = np.array([[intr['cx'], intr['fx'], 0.0], [intr['cy'], 0.0, intr['fy']], [1.0, 0.0, 0.0]])
+    H = K @ M @ A
+    foot_depth = float(H[2] @ np.array([c[1], c[0], 1.0]))
+    if foot_depth <= 0:
+        raise ValueError('camera does not look down at the ground plane')
+    return H / h, c
+
+
+def tilt_deg_of(q_wxyz):
+    """Angle between body-down and world-down (deg)."""
+    R = quat_wxyz_to_matrix(q_wxyz)
+    return math.degrees(math.acos(max(-1.0, min(1.0, float(R[2, 2])))))
+
+
+def local_ground_z_ned(track_ned, point_en):
+    """Ground height (NED z) at a horizontal point (east, north) from the ground vehicle's own track:
+    z of the nearest track sample (the Husky drives over the imaged ground). Returns (z, distance_m)."""
+    d = np.hypot(track_ned[:, 2] - point_en[0], track_ned[:, 1] - point_en[1])
+    j = int(np.argmin(d))
+    return float(track_ned[j, 3]), float(d[j])
 
 
 def find_drone_image_dir(drone_dir, override=None):
@@ -292,10 +394,27 @@ def find_drone_image_dir(drone_dir, override=None):
         f'the generated generate_dataset.py YAML about camera-name mismatches).')
 
 
+DRONE_PROJECTIONS = ('level', 'tilt')
+DRONE_GROUND_MODELS = ('plane', 'husky_track')
+
+
 def build_images_manifest(drone_image_dir, drone_poses_enu, drone_heights, intr, max_pose_gap_s,
-                          skipped=None, height_band=None):
+                          skipped=None, height_band=None, projection='level', ground='plane',
+                          drone_pose_ned=None, husky_pose_ned=None):
     """``skipped``: if a list, frames with no bracketing drone pose are recorded
-    there and left out instead of aborting the whole import (default: raise)."""
+    there and left out instead of aborting the whole import (default: raise).
+
+    ``projection``: 'level' (default; assumption 3, unchanged) or 'tilt' (full drone attitude,
+    slerp-interpolated at the image time, composed with the camera mount; needs ``drone_pose_ned``).
+    ``ground``: 'plane' (default; world z=0) or 'husky_track' (per frame, the plane at the ground
+    vehicle's track height nearest the camera boresight's ground point; needs ``husky_pose_ned``)."""
+    if projection not in DRONE_PROJECTIONS or ground not in DRONE_GROUND_MODELS:
+        raise ValueError(f'unknown drone projection/ground model {projection!r}/{ground!r}')
+    exact_level = projection == 'level' and ground == 'plane'
+    if not exact_level and drone_pose_ned is None:
+        raise ValueError('tilt projection / local ground needs the raw drone NED pose table')
+    if ground == 'husky_track' and husky_pose_ned is None:
+        raise ValueError("ground='husky_track' needs the ground vehicle's NED pose table")
     images = []
     for path in sorted(Path(drone_image_dir).glob('*.png')):
         try:
@@ -325,18 +444,40 @@ def build_images_manifest(drone_image_dir, drone_poses_enu, drone_heights, intr,
                               f"camera CaptureSettings {[intr['width'], intr['height']]}")
         # Body FRD mount: forward follows yaw; right is negative ENU-left;
         # positive down reduces camera height. Valid under the level-flight model.
-        forward, right, down = intr.get('mount_frd_m', [0.0, 0.0, 0.0])
-        camera_x = x0 + forward * math.cos(yaw) + right * math.sin(yaw)
-        camera_y = y0 + forward * math.sin(yaw) - right * math.cos(yaw)
-        camera_height = height - down
-        homography = nadir_world_to_pixel(camera_x, camera_y, yaw, camera_height, intr)
+        extra = {}
+        if exact_level:
+            forward, right, down = intr.get('mount_frd_m', [0.0, 0.0, 0.0])
+            camera_x = x0 + forward * math.cos(yaw) + right * math.sin(yaw)
+            camera_y = y0 + forward * math.sin(yaw) - right * math.cos(yaw)
+            camera_height = height - down
+            homography = nadir_world_to_pixel(camera_x, camera_y, yaw, camera_height, intr)
+        else:
+            p_ned, q = interpolate_ned_pose(drone_pose_ned, t_img, max_pose_gap_s)
+            if projection == 'level':      # yaw only (local-ground decomposition)
+                yaw_ned = quat_wxyz_to_yaw_ned(*q)
+                q = np.array([math.cos(yaw_ned / 2.0), 0.0, 0.0, math.sin(yaw_ned / 2.0)])
+            ground_z = 0.0
+            if ground == 'husky_track':
+                Rbc = quat_wxyz_to_matrix(q) @ camera_mount_matrix(*intr.get('mount_rpy_deg', [0.0, -90.0, 0.0]))
+                b = Rbc[:, 0]
+                c = p_ned + quat_wxyz_to_matrix(q) @ np.asarray(intr.get('mount_frd_m', [0.0, 0.0, 0.0]))
+                for _ in range(3):         # boresight ground point <-> local track height
+                    s_ = (ground_z - c[2]) / b[2]
+                    g = c + s_ * b
+                    ground_z, ground_dist = local_ground_z_ned(husky_pose_ned, (g[1], g[0]))
+                extra.update(ground_z_up_m=-ground_z, ground_track_distance_m=ground_dist)
+            H, c = tilted_world_to_pixel(p_ned, q, intr, ground_z_ned=ground_z)
+            homography = H.tolist()
+            camera_x, camera_y, camera_height = float(c[1]), float(c[0]), float(ground_z - c[2])
+            extra.update(projection=projection, ground_model=ground, drone_attitude_wxyz=[float(v) for v in q],
+                         drone_tilt_deg=tilt_deg_of(q))
         # Absolute path: pathlib's "/" operator discards a Path's left side when the right
         # side is already absolute, so pipeline.build()'s "(manifest_dir/path).resolve()"
         # resolves this correctly regardless of where run_manifest.json ends up, without
         # needing to copy every source frame next to the manifest.
         images.append({'t': t_img, 'path': str(path.resolve()), 'image_size_px': size,
                         'world_to_pixel': homography,
-                        'camera_center_enu_m': [camera_x, camera_y, camera_height]})
+                        'camera_center_enu_m': [camera_x, camera_y, camera_height], **extra})
     if not images:
         raise ValueError(f'{drone_image_dir}: no *.png frames found')
     return images
@@ -391,7 +532,8 @@ def write_csv(path, header, rows):
 def convert(hercules_dir, output_dir, pilot_config_path, husky_name='Husky1', drone_name='Drone1',
             drone_camera_key='3', drone_image_dir=None, gravity_sign=-1.0, max_pose_gap_s=0.2,
             calibration_verified=True, rectified_images=True, clock_mapping_verified=True,
-            imu_alignment_verified=True, drone_max_pose_gap_s=None, drone_height_band=None):
+            imu_alignment_verified=True, drone_max_pose_gap_s=None, drone_height_band=None,
+            drone_projection='level', drone_ground='plane'):
     # drone_max_pose_gap_s: scripted captures log the drone pose in the same tick
     # as each image (2 Hz), a few ms after it, so drone poses are ~0.5 s apart
     # while the pose AT image time is pinned by the adjacent sample. None keeps
@@ -426,13 +568,23 @@ def convert(hercules_dir, output_dir, pilot_config_path, husky_name='Husky1', dr
     skipped = [] if drone_max_pose_gap_s else None
     images = build_images_manifest(image_dir, drone_poses_enu, drone_heights, intr,
                                    drone_max_pose_gap_s or max_pose_gap_s, skipped=skipped,
-                                   height_band=drone_height_band)
+                                   height_band=drone_height_band, projection=drone_projection,
+                                   ground=drone_ground, drone_pose_ned=drone_pose_ned,
+                                   husky_pose_ned=husky_pose_ned)
     if skipped is not None:
         (output_dir / 'images_skipped.json').write_text(json.dumps(
             {'drone_max_pose_gap_s': drone_max_pose_gap_s, 'drone_height_band': drone_height_band,
              'skipped': skipped}, indent=2) + '\n')
 
     write_provenance_files(output_dir, intr)
+    if (drone_projection, drone_ground) != ('level', 'plane'):
+        with (output_dir / 'calibration_reference.txt').open('a') as f:
+            f.write(f"\nOVERRIDE (opt-in, 2026-10-02 W5): drone projection = {drone_projection!r}, ground = "
+                    f"{drone_ground!r}. 'tilt' replaces the level-flight assumption with the full drone attitude "
+                    f"(slerp of the logged world-NED quaternion at the image time) composed with the camera mount "
+                    f"Roll/Pitch/Yaw = {intr['mount_rpy_deg']} (camera rigidly fixed to the airframe: no gimbal in "
+                    f"the capture settings); 'husky_track' uses, per frame, the plane at the ground vehicle's "
+                    f"track height nearest the boresight ground point. See hercules_import.tilted_world_to_pixel.\n")
 
     manifest = {
         'schema_version': 1,
@@ -457,6 +609,8 @@ def convert(hercules_dir, output_dir, pilot_config_path, husky_name='Husky1', dr
             'gravity_sign': gravity_sign,
         },
     }
+    if (drone_projection, drone_ground) != ('level', 'plane'):   # default manifests stay byte-identical
+        manifest['drone_projection'] = {'projection': drone_projection, 'ground': drone_ground}
     (output_dir / 'run_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return {'manifest_path': output_dir / 'run_manifest.json', 'gravity_warning': gravity_warning,
             'n_pose_samples': len(husky_poses_enu), 'n_imu_samples': len(husky_imu_flu),

@@ -67,3 +67,21 @@
 - **Rule:** report view comparisons both on all samples and on the registration subset; the subset is a sensitivity check.
   A fair real-world comparison needs the ground camera's calibration error measured too.
 - **Evidence:** `results/20261001_bev_vs_drone/RESULTS.md`.
+
+### Mp_sim (simulator energy proxy) needs a controller-state baseline, not only the constant (2026-10-02, W6)
+- **What happened:** an image model could "beat the constant" on Mp_sim without seeing terrain.
+- **Why:** Mp_sim = commanded throttle × speed over the window; the PI controller's state carried in from before the
+  window sets most of it. Pearson r(mean throttle of the 5 s before the window, Mp_sim) = 0.947 (A), 0.824 (C), 0.983
+  (D, 4-run set), 0.938 pooled — a linear fit on it explains ~88 % of the variance with no image.
+- **How found:** W2's Spearman profile, then the data check of `scripts/mpsim_prior_throttle_baseline.py` (no model).
+- **Rule:** Mp_sim model skill counts only if RMSE(model) − RMSE(prior-throttle OLS, fitted on the training folds only)
+  has a cluster-bootstrap CI below 0. Never call Mp_sim "Mp".
+- **Evidence:** `results/20261002_paper_completion/WORKLOG.md` (W6 section).
+
+### The paper-protocol GPU guard pauses on other agents' command lines (2026-10-02, W6)
+- **What happened:** `paper_protocol_cv.py` kept "yielding GPU" briefly with no capture running.
+- **Why:** its `pgrep -f` pattern also matches transient `bash -c` command lines of other agents that contain the
+  pattern text (e.g. polling loops that grep for `tt_capture_run`).
+- **Effect:** short spurious pauses only (fails safe); no fix needed. Check `GPU_HOLD` and the matched command lines
+  before assuming a capture is running.
+- **Evidence:** W6 section of `results/20261002_paper_completion/WORKLOG.md`.

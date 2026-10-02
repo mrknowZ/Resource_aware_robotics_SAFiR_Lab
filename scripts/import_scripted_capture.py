@@ -434,6 +434,12 @@ def main() -> None:
     p.add_argument('--imu-gaps-per-window', action='store_true',
                    help='do not block a whole run for isolated IMU gaps > 50 ms (left unbridged); window_labels '
                         'rejects only the label windows that span one. Off by default (2026-10-02).')
+    p.add_argument('--drone-projection', choices=['level', 'tilt'], default='level',
+                   help="drone patch homography: 'level' (default, unchanged: level flight, yaw only) or 'tilt' "
+                        "(full drone attitude at the image time composed with the camera mount; 2026-10-02 W5)")
+    p.add_argument('--drone-ground', choices=['plane', 'husky_track'], default='plane',
+                   help="ground plane of the drone homography: 'plane' (default: z=0 = ground_ned_z) or "
+                        "'husky_track' (per frame, the Husky track height nearest the boresight ground point)")
     p.add_argument('--preflight-only', action='store_true',
                    help='print the IMU/gyro preflight report and exit; write nothing')
     p.add_argument('--import-despite-blockers', action='store_true',
@@ -476,7 +482,8 @@ def main() -> None:
                      gravity_sign=a.gravity_sign, max_pose_gap_s=a.max_pose_gap_s,
                      clock_mapping_verified=bool(clock_text),
                      drone_max_pose_gap_s=a.drone_max_pose_gap_s,
-                     drone_height_band=tuple(a.drone_height_band) if a.drone_height_band else None)
+                     drone_height_band=tuple(a.drone_height_band) if a.drone_height_band else None,
+                     drone_projection=a.drone_projection, drone_ground=a.drone_ground)
     config_path = write_pipeline_config(
         a.output_dir, a.run_id, a.site_id, a.split, a.platform, a.terrain, domain=a.domain,
         patch_size_m=a.patch_size_m, spacing_m=a.spacing_m, image_pixels=a.image_pixels,

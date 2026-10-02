@@ -246,3 +246,13 @@
 - **Consequence:** do not plan speed levels from Region A's numbers; speed depends on slope and on whether the robot is
   already moving. Evidence: `experiments/20261002_014713_cmc_throttle08_capture`,
   `experiments/20261002_014908_cmc_throttle09_capture`; `results/20261002_second_location/WORKLOG.md` Step 9.
+
+### The drone gets stuck on an invisible wall (`BlockingVolume_1`) on far RA01 surveys (2026-10-02, workaround)
+- **What happened:** after a 120 m survey of far points the drone stayed ≈ 295 m from the Husky; `rae drone up` and the
+  follower could not move it (0 m in 30 s). Survey points P1 (−350, 150) / P2 (−300, −150) were also NOT REACHED.
+- **Why:** `simGetCollisionInfo("Drone1")`: collided with **`BlockingVolume_1`** at N −189, E −216, z −83 — an invisible
+  map boundary; every return command pushed the drone into it. The survey's final return-to-station leg also still
+  uses a single `.join()` limited by the 20 s RPC timeout (only the outbound legs were fixed).
+- **Workaround (verified):** `moveToZAsync` to the station height, then `simSetVehiclePose(station, ignore_collision=True)`,
+  then `hoverAsync` → 9.9 m above the Husky, follower and `drivecheck` PASS (`results/20261002_paper_completion/WORKLOG.md`).
+- **Open:** make the survey's return leg re-issue its move like the outbound legs, and detect a collision there.

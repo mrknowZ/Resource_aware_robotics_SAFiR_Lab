@@ -304,6 +304,10 @@ def step_dataset(args, dataset_dir, results_dir, log_md):
         cmd += ['--multi-view']
     if getattr(args, 'imu_gaps_per_window', False):
         cmd += ['--imu-gaps-per-window']
+    if getattr(args, 'drone_projection', 'level') != 'level':
+        cmd += ['--drone-projection', args.drone_projection]
+    if getattr(args, 'drone_ground', 'plane') != 'plane':
+        cmd += ['--drone-ground', args.drone_ground]
     r = sh(cmd, results_dir / 'logs' / 'dataset_build.log', log_md, 'dataset (build_route_dataset.py)')
     if r.returncode != 0 or not acc.exists():
         sys.exit(f'dataset build failed (exit {r.returncode}); see {results_dir}/logs/dataset_build.log')
@@ -528,6 +532,8 @@ def main():
                     help='passed to build_route_dataset.py (DEVIATION from window = patch/speed; default: none)')
     ap.add_argument('--multi-view', action='store_true', help='passed to build_route_dataset.py')
     ap.add_argument('--imu-gaps-per-window', action='store_true', help='passed to build_route_dataset.py')
+    ap.add_argument('--drone-projection', choices=['level', 'tilt'], default='level', help='passed to build_route_dataset.py')
+    ap.add_argument('--drone-ground', choices=['plane', 'husky_track'], default='plane', help='passed to build_route_dataset.py')
     ap.add_argument('--steps', default='dataset,labels,oracle,models,bootstrap',
                     help='comma-separated subset of dataset,labels,oracle,models,bootstrap')
     ap.add_argument('--force', action='store_true',

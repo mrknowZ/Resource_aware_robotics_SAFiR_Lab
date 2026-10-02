@@ -186,3 +186,31 @@
   while the Husky sat where its pose projects (inspected). The bumper rule could not judge these 4 samples; the dark-blob
   scan of the cleaned set is clean (max 3 % very dark pixels, all inspected tiles are rocks/bushes). 6 A samples had no
   detection at all. Treat `frame_err_m` > 5 m as a detector failure, not a registration error.
+
+### Drone camera is body-fixed: tilt-aware projection halves the registration tail (2026-10-02, W5)
+- **What happened:** drone patches were cut with the level-flight nadir homography (`hercules_import.py` assumption 3,
+  yaw only). Bumper-fiducial frame error p95 2.2–2.8 m at every site (see "Drone tilt misregisters patches" above),
+  and in the paper-completion study the front camera beat the drone and blurring drone patches helped them.
+- **Cause:** camera '3' has no `Gimbal` block in any capture's `airsim_settings.json`; it is rigidly fixed to the
+  airframe, and the glide-controlled drone tilts up to 6–10° (p90 ~4.8°). At 20 m AGL 1° ≈ 0.35 m.
+- **How found / verified:** `scripts/drone_tilt_registration_check.py` recomputes, from logged poses only, the level
+  and a tilt-aware homography for every frame and maps the detected bumper with each (bumper never used to build).
+  Regressing the level error on the shift the tilt model predicts: slope 0.74–0.98 along-track, 1.10–1.38 lateral,
+  r 0.65–0.92 at all 5 sets (a gimbal would give ~0). Tables: `results/20261002_paper_completion/registration/`.
+- **Fix (opt-in; default unchanged):** `--drone-projection tilt` (full attitude slerp-interpolated at the image time ∘
+  mount Roll/Pitch/Yaw from the settings; `hercules_import.tilted_world_to_pixel`) and `--drone-ground husky_track`
+  (per frame, plane at the Husky track height nearest the boresight ground point) in `import_scripted_capture.py`,
+  `build_route_dataset.py`, `positive_control_pipeline.py`. With zero roll/pitch it equals the old homography to
+  1e-9 (tests `ml/aerial_features/tests/test_tilt_projection.py`). Datasets: `datasets/*_tiltreg*` (Region A built
+  2026-10-02: robot-in-patch flags 40 / 24 samples under level → 0 / 0 with tilt; Locations A/C/D_r7 pending, see the
+  W5 PAUSED entry in `results/20261002_paper_completion/WORKLOG.md`).
+- **Evidence (same frames, level → tilt_track):** p95 2.19–2.60 → 1.13–1.36 m, max 2.7–3.1 → 1.6–2.2 m (except one C
+  frame 3.9 m under every projection), median 0.37–0.46 → 0.34–0.39 m; frames tilted > 3°: median 0.95–1.74 → 0.74–0.97 m.
+- **Limits:** (1) frames with tilt ≤ 1° get a slightly higher median (≈ +0.03…0.1 m): the cruise pitch (mean −0.2…−0.3°)
+  shifts them along-track toward the fiducial's own offset (−0.1…−0.2 m mean along error under every projection:
+  height parallax of the yellow body + centroid vs pose origin), while their lateral scatter halves; (2) a residual
+  ~0.8 m median remains on strongly tilted frames — candidate: the attitude is logged only once per image, ~0.24 s
+  AFTER it (getMultirotorState is called after simGetImages returns) and ~1 s after the previous row, so the
+  interpolated attitude is uncertain while the drone pitches; a time-offset scan has its minimum near +0.2 s, not used
+  (choosing it with the fiducial would fit the test). Proper fix for future captures: log the drone state
+  immediately BEFORE and AFTER each `simGetImages`, or read `ImageResponse.camera_orientation`/`camera_position`.

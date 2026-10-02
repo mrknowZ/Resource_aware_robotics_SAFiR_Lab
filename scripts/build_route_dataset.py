@@ -76,6 +76,10 @@ def main():
     ap.add_argument("--multi-view", action="store_true",
                     help="also cut every valid candidate view of each patch -> sample['views'] (paper: views pooled, "
                          "one sampled per training step); the single-view 'image' field is unchanged")
+    ap.add_argument("--drone-projection", choices=["level", "tilt"], default="level",
+                    help="importer: drone homography with the full attitude ('tilt', 2026-10-02 W5); default level")
+    ap.add_argument("--drone-ground", choices=["plane", "husky_track"], default="plane",
+                    help="importer: ground plane of the drone homography (default plane z=0)")
     a = ap.parse_args()
     patch_m = a.patch_m
     clearance_m = patch_m / 2.0 + 2.5
@@ -123,7 +127,9 @@ def main():
                 "--min-robot-clearance-m", str(clearance_m),
                 "--capture-settings", str(settings),
                 "--clock-reference", str(cap / "clock_reference.txt")] + (["--imu-from-motion"] if a.imu_from_motion else []) \
-               + (["--imu-gaps-per-window"] if a.imu_gaps_per_window else [])
+               + (["--imu-gaps-per-window"] if a.imu_gaps_per_window else []) \
+               + (["--drone-projection", a.drone_projection] if a.drone_projection != "level" else []) \
+               + (["--drone-ground", a.drone_ground] if a.drone_ground != "plane" else [])
         pre = run(base + ["--preflight-only"], a.out / "logs" / f"{run_id}_preflight.log")
         if pre.returncode != 0:
             print(f"{run_id}: PREFLIGHT BLOCKED -- see logs/{run_id}_preflight.log")
@@ -179,6 +185,8 @@ def main():
     acc["build_options"] = {"patch_m": patch_m, "spacing_m": cfg.get("spacing_m"),
                             "label_window_min_s": a.label_window_min_s, "multi_view": a.multi_view,
                             "imu_from_motion": a.imu_from_motion, "imu_gaps_per_window": a.imu_gaps_per_window}
+    if (a.drone_projection, a.drone_ground) != ("level", "plane"):
+        acc["build_options"].update(drone_projection=a.drone_projection, drone_ground=a.drone_ground)
     acc["accepted"] = all(checks.values())
     (a.out / "acceptance.json").write_text(json.dumps(acc, indent=2))
     print(json.dumps(acc, indent=2))

@@ -1,6 +1,6 @@
 # [camera_world_to_pixel() & quat_from_ypr()] Cluster
 
-> 23 nodes · cohesion 0.13
+> 21 nodes · cohesion 0.14
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - [test_front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L1) (7 connections)
 - [quat_from_ypr()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L12) (6 connections)
 - [build_front_images()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L54) (5 connections)
-- [quat_wxyz_to_matrix()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L23) (5 connections)
 - [front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L1) (5 connections)
 - [px()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L20) (5 connections)
 - [test_aligned_patch_through_bev_reads_the_right_ground()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py#L51) (5 connections)
@@ -19,7 +18,6 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_mosaic.py#L24) (3 connections)
 - [ground_distance_ahead()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L48) (2 connections)
 - [Bird's-eye view (BEV) of the ground from the robot's front camera, for the paper](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L1) (1 connections)
-- [Rotation matrix (body -> world) of a unit quaternion.](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L24) (1 connections)
 - [Homography (E, N, 1) -> (u, v, w) for ground points on the horizontal plane z =](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L35) (1 connections)
 - [Horizontal distance (m) from the camera to a ground point, and whether it projec](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L49) (1 connections)
 - [Manifest entries for a capture's front-camera frames (front_camera_logger.py out](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L55) (1 connections)
@@ -41,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (72%)
-- INFERRED: 21 (28%)
+- EXTRACTED: 50 (72%)
+- INFERRED: 19 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

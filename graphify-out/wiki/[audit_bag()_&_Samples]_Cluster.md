@@ -6,7 +6,7 @@
 
 - [test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L1) (17 connections)
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
-- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (13 connections)
+- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (14 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (11 connections)
 - [Samples](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L94) (10 connections)
 - [config()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L19) (10 connections)
@@ -56,7 +56,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 143 (70%)
-- INFERRED: 61 (30%)
+- INFERRED: 62 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

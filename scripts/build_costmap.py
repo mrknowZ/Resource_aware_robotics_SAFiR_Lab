@@ -11,7 +11,9 @@ the two are averaged. Patches whose centre is closer than --clearance to the par
 are skipped, as in training (min_robot_clearance_m).
 
 Inputs : frames (<name>.png + <name>.json from the survey: drone_husky_frame_ned, yaw_deg,
-         m_per_px), a checkpoint from loro_cv.py / split_cv.py, the strip layout, and the
+         m_per_px), a checkpoint from loro_cv.py / split_cv.py OR from scripts/paper_final_train.py
+         (format 'paper_protocol_cv/v1', detected automatically; use --patch-m 1.5 for the paper-config models,
+         sigmoid output de-normalised with the stored training min/max), the strip layout, and the
          measured per-surface label (median) for scoring.
 Outputs: <out>/<model>/ costmap.npz, patches.json, plans.json, map_scores.json, figures.
 Interpreter: /home/holetown/ros2_env/bin/python3 (torch); plots need matplotlib, so run the
@@ -36,6 +38,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # paper_protocol_cv (paper-format checkpoints)
 from ml.aerial_features.pipeline import aligned_patch  # noqa: E402
 from ml.costmap.costmap import (Grid, dijkstra, fuse_footprints, ground_footprint,  # noqa: E402
                                 nadir_world_to_pixel, patch_inside, path_label_fractions,
@@ -65,7 +68,10 @@ class Predictor:
     def __init__(self, model, checkpoint, device):
         import torch
         self.torch, self.device, self.model = torch, device, model
-        saved = torch.load(checkpoint, map_location='cpu', weights_only=True); cfg = saved['config']
+        saved = torch.load(checkpoint, map_location='cpu', weights_only=True)
+        if str(saved.get('format', '')).startswith('paper_protocol_cv/'):
+            self._init_paper(saved, checkpoint); return
+        self.paper = False; cfg = saved['config']
         self.cfg, self.norm, self.pixels = cfg, cfg['normalization'], cfg['pixels']
         if model == 'resnet18':
             from ml.traversability.baseline import model as resnet
@@ -84,6 +90,44 @@ class Predictor:
             raise ValueError(model)
         self.net = net.to(device).eval()
 
+    def _init_paper(self, saved, checkpoint):
+        """Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): sigmoid output on labels
+        min-max normalised with the TRAINING split; inputs exactly as paper_protocol_cv.py (RGB/255 -> float16 ->
+        antialiased bilinear resize -> ImageNet mean/std); DINO = frozen backbone, pooled features standardised with the
+        stored training mean/sd, then the head."""
+        import paper_protocol_cv as ppc
+        if saved['model'] != self.model:
+            raise ValueError(f'checkpoint is a {saved["model"]} model, --model says {self.model}')
+        self.paper, self.ppc, self.pixels = True, ppc, saved['pixels']
+        self.norm = saved['normalization']
+        self.cfg = {'metric': saved['metric'], 'normalization': self.norm, 'pixels': self.pixels, 'seed': saved.get('seed'),
+                    'format': saved['format'], 'dataset_sha256': None, 'git_commit': None}
+        prot = Path(checkpoint).with_name('protocol.json')
+        if prot.exists():
+            pj = json.loads(prot.read_text())
+            self.cfg.update({'dataset_sha256': [d['sha256'] for d in pj.get('datasets', [])], 'git_commit': pj.get('git_commit')})
+        if self.model == 'resnet18':
+            from ml.traversability.baseline import model as resnet
+            net = resnet(); net.load_state_dict(saved['state_dict']); self.net = net.to(self.device).eval()
+            self.features = None
+        else:
+            fwd, _, meta = ppc.dino_extractor(self.model, self.device)
+            if self.model == 'dinov2' and meta['weights_sha256'] != (saved.get('dino_meta') or {}).get('weights_sha256'):
+                raise ValueError('DINOv2 weights changed since training')
+            h = ppc.head(saved['feature_mu'].shape[1]); h.load_state_dict(saved['state_dict'])
+            self.net = h.to(self.device).eval(); self.features = fwd
+            self.mu, self.sd = saved['feature_mu'].to(self.device), saved['feature_sd'].to(self.device)
+
+    def _paper_batch(self, patches):
+        torch = self.torch
+        x = torch.stack([torch.from_numpy((np.asarray(p.convert('RGB'), dtype=np.float32) / 255.0).transpose(2, 0, 1).copy())
+                         .to(torch.float16) for p in patches]).to(self.device)
+        x = self.ppc.to_model_input(x, self.pixels)
+        with torch.no_grad():
+            if self.features is None:
+                return self.net(x).squeeze(1).cpu().numpy().astype(np.float64)
+            return self.net((self.features(x) - self.mu) / self.sd).squeeze(1).cpu().numpy().astype(np.float64)
+
     def tensor(self, patch):
         a = np.asarray(patch.resize((self.pixels, self.pixels), Image.BILINEAR))
         if self.model == 'resnet18':
@@ -92,6 +136,9 @@ class Predictor:
         return self.pre(a.astype(np.uint8), self.pixels)
 
     def __call__(self, patches, batch=64):
+        if self.paper:
+            out = np.concatenate([self._paper_batch(patches[i:i + batch]) for i in range(0, len(patches), batch)])
+            return out * (self.norm['max'] - self.norm['min']) + self.norm['min']
         out = []
         with self.torch.no_grad():
             for i in range(0, len(patches), batch):

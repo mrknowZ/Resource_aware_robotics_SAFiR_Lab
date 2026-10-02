@@ -188,3 +188,154 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
   the +44 % longer path at a higher mean commanded throttle)**. Consistent with W2: in this simulator the commanded
   energy tracks distance and the controller, not the rocks, so an Mp_sim-optimal path is close to the shortest path.
 - New `scripts/make_field_spec.py` (+ 2 tests): seeded field of scattered rock/gravel blobs for the E4 (Fig. 5) test.
+
+## Main session — E4 (paper Fig. 5) design, fixed before any E4 drive (≈ 15:45 UTC)
+- **Site E:** a location never driven before, found by a fresh survey (no trees/fence within 3 m of the field box).
+  **Field, not lanes:** `scripts/make_field_spec.py --rock 3 --gravel 3 --radius 3.2 --gap 2.5 --seed 4` in a ≈ 40 × 30 m
+  box (same fills/object counts as a track; blob arrangement never seen in training). Built with build_test_track.py.
+- **Maps:** 20 m nadir frames on a grid covering the box (as for Tracks C/D), final per-metric models from W6
+  (models/20261002_paper_final/: Mz, Momega, Mp_sim; ResNet18 primary), `build_costmap.py`.
+- **Paths (start → goal across the field, ≈ 35–40 m):** baseline = shortest feasible path (cost = distance only,
+  obstacle layer + no-go lines as `plan_drive_paths.py`); one Dijkstra path per metric with cost = the model's
+  NORMALISED prediction in [0, 1] (sigmoid output, same scale for all three) and distance weight 0.1.
+- **Drives:** baseline and each metric path, 3 drives each (12), alternating, Region A path controller; all three
+  metrics measured on every drive (`analyze_drive_test.py`, 3 m windows).
+- **Criteria:** Mz path measured Mz × m < 50 % of baseline in every pair; Momega path Momega × m < 50 % of baseline in
+  every pair; all gates PASS. **Prediction for Mp_sim (from W2 and the Location D re-scoring):** its path will NOT save
+  commanded energy vs the baseline (the proxy tracks distance and the controller, not the rocks) — reported either way.
+
+## W6 — strict E1, Mp_sim, corrected views (evaluator)
+- 15:30 UTC: read plan §2/§5, Research Integrity, this WORKLOG (W2/W3 + main-session decisions are binding: 2 s window
+  deviation; Mp_sim = simulator proxy scored against a prior-throttle baseline; Region A (front pitch −20°) and the
+  new A/C/D captures (0°) are never pooled for front-view results), W3's tools and Region A results. Simulator not
+  touched; no commits; dataset/label code not edited (W5 owns the tilt-aware projection).
+- 15:40 UTC: E1 (P) at Locations A and C started (`e1_table1/w6_scripts/run_e1P_loc.sh A|C`, logs
+  `run_e1P_loc{A,C}.log`, outputs `e1_table1/loc{A,C}_p15/`): W3's protocol unchanged (5-fold by patch_id, 100 epochs,
+  best-val, seeds 0 1 2, ResNet18 + frozen DINOv2/DINOv3, views sampled per step, GPU guard). Both yield at start:
+  pcD_run09 (W1's D replacement) is capturing. D and the pooled A/C/D (P) and (S) wait for W5's rebuilt D datasets;
+  the old 4-run D set is not used for final tables.
+- **Pre-registered prediction for the tilt-registered drone view (written 15:42 UTC, before any `*_tiltreg` dataset
+  exists or is trained on).** Hypothesis H_mis: the drone's inversion vs the paper (front beats drone; blur improves
+  the drone) is caused by misregistration of the level-flight homography on a tilting body-fixed camera. If H_mis
+  holds, then with the tilt-registered drone view, on the same samples, protocol and seeds:
+  (1) drone RMSE (Mz, ResNet18, whole) drops vs the standard drone view (paired cluster-bootstrap CI of
+      RMSE_tiltreg − RMSE_std below 0);
+  (2) UGV − UAV moves toward the paper's direction (Δ = RMSE_front − RMSE_drone increases; i.e. the −31 % at Region A
+      becomes less negative, or positive);
+  (3) E3: blur no longer improves the drone model (RMSE(d) − RMSE(0) CIs include 0 or are > 0 for d ≥ 3 m).
+  If none of (1)–(3) holds, H_mis is not supported; partial outcomes are reported as partial. Whatever happens is
+  reported; the prediction is not edited afterwards.
+- 15:43 UTC (main): D replacements pcD_run09–11 (`captures/run_D_replacements.sh`, log `.log`): Track D rebuild identical (`captures/track_D_rebuild/`); all 3 PASS (IMU 58.8–63.0/s driving, parked 65–78 before each). D now 7 valid runs (01,02,04,05,09,10,11).
+- 15:46 UTC (main): GPU_HOLD set for the E4 site survey and field work (simulator in use).
+
+## W5 — tilt-aware registration (data-builder)
+- 15:20–15:48 UTC: read plan, Research Integrity, W2/W3 sections, `datasets/README.md`, build scripts, `data_pipeline.md`.
+  Simulator not touched; nothing committed.
+- **Code (opt-in, default unchanged):** `ml/aerial_features/hercules_import.py` — `tilted_world_to_pixel` (full camera
+  pose = drone attitude slerp-interpolated at the image time ∘ camera mount Roll/Pitch/Yaw from the capture's
+  `airsim_settings.json`, camera '3': 0/−90/0, offset FRD (0, 0, 0.1) m, 1280², 60° → fx 1108.5 px), optional local
+  ground (`husky_track`: plane at the Husky track height nearest the boresight ground point, from the logged Husky
+  poses). Flags `--drone-projection tilt --drone-ground husky_track` in `import_scripted_capture.py`,
+  `build_route_dataset.py`, `positive_control_pipeline.py`. Default `level`/`plane` takes the old code path unchanged
+  (manifests byte-identical: the new manifest key is written only for non-default options).
+- Settings check: camera '3' has no `Gimbal` block in any capture snapshot (all 11 pcD + others identical md5 per site).
+- Timing (all 5 W2 drone sets): every drone pose row is logged 0.222–0.286 s (median 0.237–0.240 s) AFTER its image
+  (`getMultirotorState` is called after `simGetImages` returns); the previous row is ~1.0 s before. Interpolation
+  at the image time therefore leans ~80 % on the later row.
+- **Validation (independent: bumper never used to build a projection)**, `scripts/drone_tilt_registration_check.py`
+  → `registration/tiltcheck_*.json`. Same frames, level vs tilt (all detected frames; error = bumper ground point −
+  Husky pose):
+  p95 2.24→1.36 (loc A), 2.59→1.24 (C), 2.60→1.18 (D), 2.27→1.31 (Region A seed0), 2.19→1.13 (held-out); medians
+  0.37–0.46 → 0.34–0.39 m. Frames with tilt > 3°: median 0.95–1.74 → 0.74–0.97 m. Frames with tilt ≤ 1°: slightly
+  WORSE with tilt (median 0.18–0.32 → 0.29–0.31 m) — recorded, cause not determined (attitude interpolation across
+  the ~1 s bracket is the candidate).
+- **Body-fixed camera VERIFIED:** regressing the level error on the shift the tilt model predicts gives slope 0.74–0.98
+  along-track (r 0.65–0.77) and 1.10–1.38 lateral (r 0.67–0.92) at all 5 sets; a gimbal would give ~0. Tilt is a real
+  cause of the misregistration tails.
+- **Decision fixed BEFORE building (15:48 UTC):** `*_tiltreg` = `--drone-projection tilt --drone-ground husky_track`,
+  attitude interpolated at the image time (δ = 0). The time-offset scan (median error lowest at δ ≈ +0.2 s; nearest
+  pose row: median 0.17–0.25 m but p95 1.47–1.59 m, worse tail) is a diagnostic only and is NOT used to build —
+  choosing δ with the fiducial would fit the correction to its own test.
+- D replacement runs pcD_run09–11 (`run_D_replacements.log` "=== 15:43:13 done"): all three check.json PASS
+  (62.6 / 58.8 / 63.0 genuine IMU updates/s), settings md5 identical to runs 01–08, track_D_rebuild layout objects
+  == track_D (True). D "r7" = runs 01 02 04 05 09 10 11.
+- Build recipe: `registration/build_w5.sh` (regA_tilt | loc_tilt A|C|D_r7 | locD_r7_level | merge).
+- 15:46–16:00 UTC (main): E4 site search `rae survey e4search --alt 120` → `experiments/20261002_e4search_survey/`: P3 (300.4, 50.0), P4 (49.7, 300.3), P5 (−150.1, −300.3) reached at 116–121 m; **P1 (−350, 150) and P2 (−300, −150) NOT REACHED** (drone stopped near (−300, 70) at only 26–32 m above ground; cause not investigated — possible obstacle or map limit). Photos not yet inspected; site E not chosen yet.
+- 15:43–16:00 UTC (W6): W1's pcD_run09–11 finished 15:43; main set `GPU_HOLD` 15:43 (E4 survey). W6 jobs yielded the
+  whole time: only DINOv2 feature extraction ran (15:41–15:43); **no model was trained, no prediction exists.**
+  Side observation: the guard's `pgrep -f` also matches other agents' transient `bash -c` command lines that contain
+  the pattern text (e.g. a polling loop), giving short spurious pauses — harmless (pauses only), noted.
+- Tools written (none run on real data yet except where stated):
+  `scripts/mpsim_prior_throttle_baseline.py` (Mp_sim proxy vs prior-throttle baseline: OLS Mp_sim ~ prior throttle
+  of the 5 s before the window, fitted per fold on train+val groups only, cluster bootstrap by run; skill only if
+  model − prior CI < 0). **Data check (no model):** prior throttle covers all 1174 old `_ACD_mpsim` samples (0 NaN);
+  Pearson r(prior, Mp_sim) A 0.947 / C 0.824 / D(old 4 runs) 0.983, pooled 0.938 — the baseline will be very hard to
+  beat. `scripts/compare_evals_common.py` (paired comparison of two evals on common, equal-target samples; validated:
+  reproduces paper_table1's Region A Mz ResNet18 Δ −0.085 [−0.113, −0.058] exactly). `scripts/paper_final_train.py`
+  (one final paper-protocol model on 90/10, saves `model.pt` format `paper_protocol_cv/v1` with train min/max, DINO
+  feature mu/sd) + loader path in `scripts/build_costmap.py` (`Predictor` auto-detects the format; sigmoid output
+  de-normalised with the stored training min/max; inputs exactly as paper_protocol_cv). `scripts/paper_protocol_cv.py`:
+  behaviour-neutral `keep_state` hook in `train_one`. Tests: `scripts/tests/test_paper_final_train.py` (fixture
+  round-trip trainer → build_costmap.Predictor, ResNet18 + DINOv2, atol 1e-5) + W3's 10: **12 passed**
+  (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /home/holetown/ros2_env/bin/python3 -m pytest -q scripts/tests/test_paper_final_train.py scripts/tests/test_paper_protocol_cv.py`).
+  Queue helper `w6_queue/job.sh OUT DATASET METRIC NOTE` (paper_protocol_cv + bootstrap_eval); LOLO spec
+  `e1_strict/folds_lolo_ACD.json` (field `location`, test A / C / D).
+- **PAUSED at 16:00 UTC (W6), on the main session's instruction (user pause).** Stopped by exact PID: 12109/12110
+  (run_e1P_loc.sh C/A), 12116/12117 (paper_protocol_cv.py, yielding), 24270 (my GPU_HOLD wait loop). Partial outputs
+  (protocol/folds/cluster_map only, no predictions) renamed `e1_table1/loc{A,C}_p15/drone_Mz_INCOMPLETE_stopped_pause_1601UTC`.
+  No W6 process running; GPU holds only the simulator.
+  - **Done:** tools + tests above; pre-registered tilt-registration prediction (above, 15:42 UTC).
+  - **Not done (no results exist):** task 1 E1 (P) at A/C/D_r7 and pooled; task 2 E1 (S) LOLO; task 3 Mp_sim vs
+    prior throttle; task 4 tiltreg E1 (P, S) + E3 blur; task 5 final models + real-checkpoint loader check.
+  - **Datasets to use (W5):** D = `20261002_paper_locD_r7_pair_{drone,front}` (exists); pooled =
+    `20261002_paper_pair_{drone,front}_ACD_r7[_mpsim]` and `…_ACD_r7_tiltreg[_mpsim]` (W5 `build_w5.sh merge`, not yet
+    built at 16:00); tiltreg Region A = `20261002_paper_regA_pair_{drone,front}_all_tiltreg` (exists); loc A/C tiltreg
+    `20261002_paper_loc{A,C}_pair_{drone,front}_tiltreg` (not yet at 16:00). Never the old 4-run D set.
+  - **Resume (repo root, after GPU_HOLD is removed; every job keeps the GPU guard):**
+    `Q=results/20261002_paper_completion/w6_queue; E=results/20261002_paper_completion`
+    1. `for L in A C D_r7; do setsid nohup $E/e1_table1/w6_scripts/run_e1P_loc.sh $L > $E/e1_table1/w6_scripts/run_e1P_loc$L.log 2>&1 & done`
+       (the script writes `e1_table1/loc{L}_p15/`; for D_r7 it reads `datasets/20261002_paper_locD_r7_pair_*`).
+    2. Pooled (P): `for V in drone front; do for M in Mz Momega; do $Q/job.sh $E/e1_table1/ACD_r7_p15/${V}_$M 20261002_paper_pair_${V}_ACD_r7 $M "W6 E1 (P) pooled A/C/D_r7"; done; $Q/job.sh $E/e1_table1/ACD_r7_p15/${V}_Mp_sim 20261002_paper_pair_${V}_ACD_r7_mpsim Mp_sim "W6 Mp_sim proxy (P)"; done`
+    3. Strict (S): same loop with `$E/e1_strict/ACD_r7_lolo/...` and extra args `--folds-json $E/e1_strict/folds_lolo_ACD.json`.
+    4. Tables: `scripts/paper_table1.py --root <dir> --metrics Mz Momega Mp_sim --location-field location --surfaces datasets/20261002_paper_pair_drone_ACD_r7/surface_labels.json --out <dir>/table1`;
+       Mp_sim: `scripts/mpsim_prior_throttle_baseline.py --eval <dir>/drone_Mp_sim <dir>/front_Mp_sim --dataset datasets/20261002_paper_pair_drone_ACD_r7_mpsim/dataset/dataset.json --imports datasets/20261002_paper_loc{A,C,D_r7}_drone_p15w2/imports.json --surfaces datasets/20261002_paper_pair_drone_ACD_r7_mpsim/surface_labels.json --out $E/mp_sim/<P|S>`.
+    5. Tiltreg: the same as 1–3 on the `_tiltreg` pairs (Mz, Momega) + Region A `20261002_paper_regA_pair_{drone,front}_all_tiltreg` → `e1_table1/regionA_p15_tiltreg/`; std vs tiltreg drone with `scripts/compare_evals_common.py --a <std drone eval> --b <tiltreg drone eval> --label-a std --label-b tiltreg`; E3: `scripts/blur_ablation.py run --dataset datasets/20261002_paper_regA_pair_drone_all_tiltreg/dataset/dataset.json --out $E/e3_blur/regionA_p15_tiltreg --metric Mz -- --models resnet18 --seeds 0 1 2 --epochs 100 --views-field views --device cuda` then `report`.
+       Score against the pre-registered prediction above, unedited.
+    6. Final models: `scripts/paper_final_train.py datasets/20261002_paper_pair_drone_ACD_r7[_tiltreg][_mpsim]/dataset/dataset.json --out models/20261002_paper_final/<model>_<metric> --metric <M> --model resnet18|dinov2 --seed 0 --epochs 100 --views-field views`
+       (tiltreg only if step 5 shows it better); then check with `build_costmap.Predictor` on a few `val_predictions.json` images on cuda (expect |Δ| ≤ 1e-5).
+- 15:49–16:02 UTC builds (`registration/build_w5.sh`, logs `registration/logs/`):
+  - **regA_tilt done (exit 0):** `datasets/20261002_paper_regA_{seed0,heldout}_drone_p15w2_tiltreg` 949 / 552 samples
+    (acceptance PASS, ≥ 61 per run, Spearman Mz–speed −0.19 / −0.30 — same counts as the level builds). Robot check
+    with the tilt homography (`registration/robot_check/`): frame error median 0.34 / 0.35 m, p95 1.45 / 1.23 m, max
+    1.86 / 1.54 m (level: p95 2.34 / 2.26, max 2.70 / 3.02); **husky-in-patch 0 / 0 samples and 0 / 0 of 4744 / 2739
+    extra views (level: 40 / 24 samples + 6 / 4 views)** → `_clean` = 949 / 552. Paired with W2's unchanged
+    `…_front_p15w2_raw`: `20261002_paper_regA_pair_{drone,front}_{seed0,heldout}_tiltreg` 949 / 552 (front-only 91 / 45),
+    merged `20261002_paper_regA_pair_{drone,front}_all_tiltreg` 1501 (level `_all` 1437). The tilt pairs contain every
+    level-pair patch id with identical labels (909 / 528 common, max |ΔMz| 0) plus the 40 / 24 patches the level
+    build had to drop; best view = same source frame for 714 / 909 and 414 / 528 (selection uses the homography).
+  - **locD_r7_level done (exit 0):** Location D with 7 runs (01 02 04 05 09 10 11), level projection:
+    `datasets/20261002_paper_locD_r7_drone_p15w2` 500 (PASS, 69–75 per run, Spearman 0.02), robot check flags 18
+    samples + 7 views (median 0.34 m, p95 2.65 m; 4 detector failures as in the 4-run set) → `_clean` 482;
+    `…_front_p15w2_raw`; `20261002_paper_locD_r7_pair_{drone,front}` 482 (all with Mp_sim; 66–72 per run; coarse 87,
+    boundary 192, smooth 120, fine 83); `…_front_dist1to10` 532 patches / `_byview` 8455 rows; strict record
+    `…_locD_r7_drone_p15_strict_INVALID_window_too_short` (0 samples, as W2's D). Checks: `registration/
+    control_clock_D_r7.json`, `bev_height_check_locD_r7.json`, `mpsim_profile_locD_r7.json` (Mp_sim vs prior throttle
+    Spearman 0.996, as W2 found).
+- **PAUSED at 16:04 UTC** (main session request). Outer build loop stopped (PIDs 21961/21964, SIGTERM) after
+  `locD_r7_level` finished; no W5 process left running; no incomplete output folder (`loc_tilt` never started).
+  - **Done:** code + tests (`hercules_import.py` tilt option, `drone_tilt_registration_check.py`,
+    `test_tilt_projection.py` 29 pass; suites: scripts/tests 52 pass 2 skipped, ml 108 pass); validation
+    (`registration/validation_table.md`, plots); KB entry; Region A tiltreg datasets; Location D r7 level datasets.
+  - **Not done:** (1) `loc_tilt A`, `loc_tilt C`, `loc_tilt D_r7` (needs the D_r7 level front set — exists now);
+    (2) `merge` (ACD_r7 level + _mpsim, ACD_r7_tiltreg + _mpsim); (3) tiltcheck on `20261002_paper_locD_r7_drone_p15w2`
+    + re-run `aggregate_tiltcheck.py`; (4) dark-blob scan + contact sheets of every new set (W2's
+    `datasets/sheet.py NAME OUTDIR [--views]`) and `scripts/dataset_stats.py` label profiles per run — NOT yet done
+    for the Region A tiltreg or D r7 sets (robot check by bumper rule only); (5) graphify refresh (main session).
+  - **Resume (from the repo root):**
+    `cd results/20261002_paper_completion/registration && for s in "loc_tilt A" "loc_tilt C" "loc_tilt D_r7" merge; do ./build_w5.sh $s > "logs/build_${s// /_}.log" 2>&1; done`
+    then `.venv-terrain/bin/python scripts/drone_tilt_registration_check.py 20261002_paper_locD_r7_drone_p15w2 --out results/20261002_paper_completion/registration`
+    and `.venv-terrain/bin/python results/20261002_paper_completion/registration/aggregate_tiltcheck.py`; then for each
+    new drone/pair set `python3 results/20261002_paper_completion/datasets/sheet.py NAME results/20261002_paper_completion/registration/contact [--views]`
+    (view the sheets) and `scripts/dataset_stats.py`. Builds are CPU only (no simulator, no GPU).
+- 16:10 UTC (main): session PAUSED by the user. GPU_HOLD removed (no GPU job running). W5 and W6 stopped at safe points; their PAUSED entries above hold the exact resume commands.
+- 16:15 UTC (main): drone stuck on the invisible map wall `BlockingVolume_1` after the E4 survey; freed by teleport (knowledge base `simulator.md`); follower PID 43845; `drivecheck` PASS (Husky 3.15 m, drone 10.0 m).
