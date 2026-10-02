@@ -210,3 +210,10 @@
 - **Consequence:** without a working brake, target speeds below ≈ 0.8 m/s cannot be held on smooth ground; brake mode
   turns them into stop-and-go (`capture.md`). Vary throttle (open loop) rather than target speed.
 - **Evidence:** `results/20261001_step3_outcome_drives/WORKLOG.md` Step 10, `calib_summary.json`.
+
+### The HERCULES ROS bridge on UE 5.4 / RA01: drives, but slow sensors and no camera images (2026-10-02)
+- `hercules_multi_robot.launch.py husky_api_control:=true` against the UE 5.4 RA01 standalone simulator: `/cmd_vel`
+  drives the Husky (0.4 m/s for 4 s → moved 4.6 m); Husky/drone odometry and Husky LiDAR publish at only **≈ 1.6 Hz**;
+  `/drone/camera/downward/image_raw` and `/husky/camera/front/image_raw` published **nothing** within 7 s. Not
+  investigated further (the capture pipeline does not use the bridge). Use `rae rviz` for live LiDAR (5 Hz).
+- Evidence: `log/bridge_test_20261002_004850.log`; `results/20261002_location_B_replication/WORKLOG.md` Step 1.

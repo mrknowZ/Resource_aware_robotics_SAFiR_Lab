@@ -166,7 +166,8 @@ Kept as a record. The reason for each comes from `docs/CODEBASE_MAP.md` and the 
 
 | File | What it did | Why not now | Interp. |
 |---|---|---|---|
-| `run_uav_husky_simulation.sh` | Modes `all`, `unreal`, `ros`, `teleop`, `clean`, `restart` for the ROS-bridge setup | **Hazard A1, A2** | bash |
+| `run_uav_husky_simulation.sh` | Modes `all`, `unreal`, `ros`, `teleop`, `clean`, `restart` for the ROS-bridge setup (UE 5.2, Cesium city map) | **Hazard A1, A2** | bash |
+| `run_australia_simulation.sh` | **Rural Australia (RA01), UE 5.4 standalone.** Modes `all` (sim + drone 10 m + follower + RViz + check), `sim`, `rviz`, `follow`, `bridge` (ROS bridge + RViz2, /cmd_vel; on UE 5.4 odometry/LiDAR ~1.6 Hz, no camera images), `teleop`, `check`, `drivecheck` (drives the Husky 3 m, checks it moved and the drone followed), `status`, `stop`. Never touches `settings.json`; exact-PID stops, no `pkill -f`. Verified 2026-10-02 (`results/20261002_location_B_replication/WORKLOG.md` Step 1) | current | bash |
 | `clean_all_hercules.sh` | TERM then KILL of HERCULES, AirSim and ROS processes | **Hazard A2** (matches both 5.2 and 5.4 editors) | bash |
 | `clean_start_hercules.sh` | Copies the settings template and restarts | **Hazard A1**, broken (A13) | bash |
 | `hold_until_cesium_ground.py` | Pauses physics until Cesium ground exists | pausing stops Cesium streaming; use `start_cesium_sim.py` | H |

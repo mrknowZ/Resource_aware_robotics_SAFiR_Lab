@@ -72,6 +72,7 @@ Also current: `unreal_launcher.sh` (open UE 5.4/5.2), `ue54_parity_probe.py` (5.
 | `autonomous_avoid_capture.py`, `hercules_obstacle_avoid_drive.py`, `reactive_nav.py` | LiDAR segfaults on foliage |
 | `run_corridor_session.py`, `capture_landscape_runs.py` | superseded by `run_route_session.py` |
 | `telemetry_dashboard.py` | tight RPC polling slows the sim; "Refresh Map" teleports the drone |
+| `scripts/run_australia_simulation.sh` | **start Rural Australia (RA01)**: simulator, drone, follower, RViz, checks (`all`, `drivecheck`, `stop`, …); never touches `settings.json` |
 | `start_hercules.sh`, `start_forest_simulation.sh`, `run_uav_husky_simulation.sh`, `clean_start_hercules.sh` | overwrite `~/Documents/AirSim/settings.json` from the template (template fixed 2026-09-25); some kill every editor — see `scripts/README.md` hazards |
 | `run_capture.sh`, `run_final_capture.sh` | publish `/cmd_vel` on the default ROS domain — never near a physical robot |
 | `record_human_drive.py`, `record_manual_drive_capture.py` | manual-drive recorders; fine for human driving, not the route pipeline |
