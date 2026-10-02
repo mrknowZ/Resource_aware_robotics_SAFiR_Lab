@@ -1,0 +1,66 @@
+{
+ "metric": "Mz",
+ "truth_source": "datasets/20261002_third_location_trackD_wingates_clean",
+ "truth": {
+  "coarse_rock": {
+   "n": 13,
+   "median": 1.8967184628266387,
+   "mean": 1.859628691709638
+  },
+  "boundary": {
+   "n": 44,
+   "median": 0.2218019371402383,
+   "mean": 0.437835933575381
+  },
+  "smooth": {
+   "n": 41,
+   "median": 0.0008201447195924555,
+   "mean": 0.0011351285597777606
+  },
+  "fine_gravel": {
+   "n": 26,
+   "median": 0.9567421680837349,
+   "mean": 0.9350057477326337
+  }
+ },
+ "regions": {
+  "coarse_rock": {
+   "cells": 1536,
+   "pred_mean": 1.1832868325358978,
+   "pred_p10": 0.7983543581338728,
+   "pred_p90": 1.543260400575838,
+   "measured_median": 1.8967184628266387
+  },
+  "fine_gravel": {
+   "cells": 1536,
+   "pred_mean": 0.5488735532019685,
+   "pred_p10": 0.4078944201058585,
+   "pred_p90": 0.6818209895768387,
+   "measured_median": 0.9567421680837349
+  },
+  "gap": {
+   "cells": 768,
+   "pred_mean": 0.4551817907747117,
+   "pred_p10": 0.27793536510868333,
+   "pred_p90": 0.6682903475329831,
+   "measured_median": null
+  },
+  "outside": {
+   "cells": 12656,
+   "pred_mean": 0.27201517066335484,
+   "pred_p10": 0.18092679411691376,
+   "pred_p90": 0.3884722339419836,
+   "measured_median": null
+  },
+  "smooth": {
+   "cells": 1536,
+   "pred_mean": 0.2428568397154215,
+   "pred_p10": 0.1948235943706895,
+   "pred_p90": 0.32180994797859147,
+   "measured_median": 0.0008201447195924555
+  }
+ },
+ "strip_cells_rmse_vs_measured_median": 0.5218410513411892,
+ "constant_rmse_vs_measured_median": 0.8931685170262712,
+ "strip_order_correct": true
+}

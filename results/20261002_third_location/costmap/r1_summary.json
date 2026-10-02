@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "model": "resnet18",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.163,
+    "fine_gravel": 0.596,
+    "coarse_rock": 1.115
+   },
+   "rmse": 0.531,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.2
+  },
+  {
+   "model": "resnet18",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.215,
+    "fine_gravel": 0.592,
+    "coarse_rock": 1.133
+   },
+   "rmse": 0.529,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.233
+  },
+  {
+   "model": "resnet18",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.13,
+    "fine_gravel": 0.584,
+    "coarse_rock": 1.068
+   },
+   "rmse": 0.552,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.19
+  },
+  {
+   "model": "dinov2",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.2,
+    "fine_gravel": 0.499,
+    "coarse_rock": 1.062
+   },
+   "rmse": 0.582,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.244
+  },
+  {
+   "model": "dinov2",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.181,
+    "fine_gravel": 0.513,
+    "coarse_rock": 1.1
+   },
+   "rmse": 0.559,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.228
+  },
+  {
+   "model": "dinov2",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.18,
+    "fine_gravel": 0.491,
+    "coarse_rock": 1.068
+   },
+   "rmse": 0.58,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.218
+  },
+  {
+   "model": "dinov3",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.248,
+    "fine_gravel": 0.541,
+    "coarse_rock": 1.148
+   },
+   "rmse": 0.54,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.276
+  },
+  {
+   "model": "dinov3",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.243,
+    "fine_gravel": 0.549,
+    "coarse_rock": 1.183
+   },
+   "rmse": 0.522,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.272
+  },
+  {
+   "model": "dinov3",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.245,
+    "fine_gravel": 0.548,
+    "coarse_rock": 1.153
+   },
+   "rmse": 0.534,
+   "const": 0.893,
+   "order": true,
+   "outside": 0.267
+  }
+ ],
+ "order_correct": 9,
+ "beats_constant": 9
+}

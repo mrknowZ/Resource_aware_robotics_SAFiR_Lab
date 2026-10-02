@@ -1,0 +1,1126 @@
+{
+ "window_m": 3.0,
+ "layout": "results/20261002_third_location/track_D/layout.json",
+ "costmap": "results/20261002_third_location/costmap/seed0/dinov2/costmap.npz",
+ "method": "check_capture.segment_stats per window; first and last window excluded",
+ "drives": [
+  {
+   "capture": "experiments/20261002_022533_cmd_straight01_capture",
+   "path_name": "straight",
+   "track_length_m": 32.76,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -289.81,
+      69.57
+     ],
+     "region": "coarse_rock",
+     "Mz": 1.823,
+     "n_updates": 421,
+     "speed_m_s": 0.712,
+     "pred_Mz": 1.4276937305326223,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -289.68,
+      72.56
+     ],
+     "region": "coarse_rock",
+     "Mz": 1.397,
+     "n_updates": 342,
+     "speed_m_s": 0.883,
+     "pred_Mz": 1.2149769517764695,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -289.77,
+      75.56
+     ],
+     "region": "gap",
+     "Mz": 0.2767,
+     "n_updates": 320,
+     "speed_m_s": 0.922,
+     "pred_Mz": 0.5695255394180085,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -289.87,
+      78.56
+     ],
+     "region": "smooth",
+     "Mz": 0.000651,
+     "n_updates": 328,
+     "speed_m_s": 0.893,
+     "pred_Mz": 0.20728596341020425,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -289.9,
+      81.56
+     ],
+     "region": "smooth",
+     "Mz": 0.0002023,
+     "n_updates": 360,
+     "speed_m_s": 0.861,
+     "pred_Mz": 0.17708690113696357,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -289.89,
+      84.56
+     ],
+     "region": "gap",
+     "Mz": 0.0004262,
+     "n_updates": 354,
+     "speed_m_s": 0.873,
+     "pred_Mz": 0.24449884724091947,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -289.87,
+      87.56
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.741,
+     "n_updates": 355,
+     "speed_m_s": 0.868,
+     "pred_Mz": 0.45318977524675264,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -289.78,
+      90.55
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.6236,
+     "n_updates": 350,
+     "speed_m_s": 0.875,
+     "pred_Mz": 0.6080384366910804,
+     "note": null
+    }
+   ],
+   "n_windows": 8,
+   "measured_Mz_x_m": 14.588,
+   "measured_mean_Mz": 0.6078,
+   "predicted_Mz_x_m": 14.707,
+   "by_region": {
+    "coarse_rock": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 1.61,
+     "predicted_mean_Mz": 1.3213
+    },
+    "gap": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.1386,
+     "predicted_mean_Mz": 0.407
+    },
+    "smooth": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.0004,
+     "predicted_mean_Mz": 0.1922
+    },
+    "fine_gravel": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.6823,
+     "predicted_mean_Mz": 0.5306
+    }
+   },
+   "gate_failures": [],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.239,
+    "cross_track_mean_m": 0.064,
+    "path_length_m": 33.0
+   }
+  },
+  {
+   "capture": "experiments/20261002_022657_cmd_planned02_capture",
+   "path_name": "planned",
+   "track_length_m": 47.07,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -294.06,
+      63.65
+     ],
+     "region": "outside",
+     "Mz": 5.549e-06,
+     "n_updates": 431,
+     "speed_m_s": 0.89,
+     "pred_Mz": 0.26742185001413427,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -297.0,
+      64.13
+     ],
+     "region": "outside",
+     "Mz": 0.0001055,
+     "n_updates": 430,
+     "speed_m_s": 0.897,
+     "pred_Mz": 0.26417132098020774,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -299.34,
+      65.95
+     ],
+     "region": "outside",
+     "Mz": 0.007902,
+     "n_updates": 472,
+     "speed_m_s": 0.752,
+     "pred_Mz": 0.181930447778925,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -300.15,
+      68.81
+     ],
+     "region": "outside",
+     "Mz": 0.0001828,
+     "n_updates": 370,
+     "speed_m_s": 0.85,
+     "pred_Mz": 0.16557183097900807,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -300.25,
+      71.8
+     ],
+     "region": "outside",
+     "Mz": 0.002078,
+     "n_updates": 374,
+     "speed_m_s": 0.859,
+     "pred_Mz": 0.15791531198831016,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -300.17,
+      74.8
+     ],
+     "region": "outside",
+     "Mz": 0.00171,
+     "n_updates": 360,
+     "speed_m_s": 0.866,
+     "pred_Mz": 0.13439699967111213,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -300.13,
+      77.8
+     ],
+     "region": "outside",
+     "Mz": 0.001978,
+     "n_updates": 352,
+     "speed_m_s": 0.866,
+     "pred_Mz": 0.1152484180659779,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -300.12,
+      80.8
+     ],
+     "region": "outside",
+     "Mz": 0.0004383,
+     "n_updates": 369,
+     "speed_m_s": 0.861,
+     "pred_Mz": 0.1306227207602637,
+     "note": null
+    },
+    {
+     "start_m": 27.0,
+     "end_m": 30.0,
+     "mid_ne": [
+      -300.12,
+      83.8
+     ],
+     "region": "outside",
+     "Mz": 0.0001915,
+     "n_updates": 395,
+     "speed_m_s": 0.867,
+     "pred_Mz": 0.16149572242407545,
+     "note": null
+    },
+    {
+     "start_m": 30.0,
+     "end_m": 33.0,
+     "mid_ne": [
+      -300.11,
+      86.8
+     ],
+     "region": "outside",
+     "Mz": 0.0002647,
+     "n_updates": 390,
+     "speed_m_s": 0.855,
+     "pred_Mz": 0.15065775826299307,
+     "note": null
+    },
+    {
+     "start_m": 33.0,
+     "end_m": 36.0,
+     "mid_ne": [
+      -299.38,
+      89.68
+     ],
+     "region": "outside",
+     "Mz": 0.0001462,
+     "n_updates": 386,
+     "speed_m_s": 0.831,
+     "pred_Mz": 0.16771112181864264,
+     "note": null
+    },
+    {
+     "start_m": 36.0,
+     "end_m": 39.0,
+     "mid_ne": [
+      -297.53,
+      92.03
+     ],
+     "region": "outside",
+     "Mz": 0.00154,
+     "n_updates": 357,
+     "speed_m_s": 0.849,
+     "pred_Mz": 0.2534261570323968,
+     "note": null
+    },
+    {
+     "start_m": 39.0,
+     "end_m": 42.0,
+     "mid_ne": [
+      -295.33,
+      94.07
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.3373,
+     "n_updates": 344,
+     "speed_m_s": 0.869,
+     "pred_Mz": 0.3387234243869914,
+     "note": null
+    }
+   ],
+   "n_windows": 13,
+   "measured_Mz_x_m": 1.062,
+   "measured_mean_Mz": 0.0272,
+   "predicted_Mz_x_m": 7.468,
+   "by_region": {
+    "outside": {
+     "windows": 12,
+     "length_m": 36.0,
+     "measured_mean_Mz": 0.0014,
+     "predicted_mean_Mz": 0.1792
+    },
+    "fine_gravel": {
+     "windows": 1,
+     "length_m": 3.0,
+     "measured_mean_Mz": 0.3373,
+     "predicted_mean_Mz": 0.3387
+    }
+   },
+   "gate_failures": [],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.369,
+    "cross_track_mean_m": 0.104,
+    "path_length_m": 47.80871297185164
+   }
+  },
+  {
+   "capture": "experiments/20261002_022856_cmd_straight03_capture",
+   "path_name": "straight",
+   "track_length_m": 32.8,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -289.81,
+      69.56
+     ],
+     "region": "coarse_rock",
+     "Mz": 1.618,
+     "n_updates": 420,
+     "speed_m_s": 0.709,
+     "pred_Mz": 1.4276937305326223,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -289.53,
+      72.53
+     ],
+     "region": "coarse_rock",
+     "Mz": 1.373,
+     "n_updates": 353,
+     "speed_m_s": 0.858,
+     "pred_Mz": 1.2149769517764695,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -289.77,
+      75.52
+     ],
+     "region": "gap",
+     "Mz": 0.01696,
+     "n_updates": 322,
+     "speed_m_s": 0.931,
+     "pred_Mz": 0.5695255394180085,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -289.9,
+      78.52
+     ],
+     "region": "smooth",
+     "Mz": 0.0009599,
+     "n_updates": 328,
+     "speed_m_s": 0.905,
+     "pred_Mz": 0.20728596341020425,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -289.91,
+      81.52
+     ],
+     "region": "smooth",
+     "Mz": 0.0004069,
+     "n_updates": 337,
+     "speed_m_s": 0.873,
+     "pred_Mz": 0.17708690113696357,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -289.89,
+      84.52
+     ],
+     "region": "gap",
+     "Mz": 0.001124,
+     "n_updates": 341,
+     "speed_m_s": 0.86,
+     "pred_Mz": 0.24449884724091947,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -289.86,
+      87.52
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.8533,
+     "n_updates": 345,
+     "speed_m_s": 0.869,
+     "pred_Mz": 0.45318977524675264,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -289.77,
+      90.51
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.6436,
+     "n_updates": 357,
+     "speed_m_s": 0.862,
+     "pred_Mz": 0.6080384366910804,
+     "note": null
+    }
+   ],
+   "n_windows": 8,
+   "measured_Mz_x_m": 13.522,
+   "measured_mean_Mz": 0.5634,
+   "predicted_Mz_x_m": 14.707,
+   "by_region": {
+    "coarse_rock": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 1.4955,
+     "predicted_mean_Mz": 1.3213
+    },
+    "gap": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.009,
+     "predicted_mean_Mz": 0.407
+    },
+    "smooth": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.0007,
+     "predicted_mean_Mz": 0.1922
+    },
+    "fine_gravel": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.7484,
+     "predicted_mean_Mz": 0.5306
+    }
+   },
+   "gate_failures": [],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.352,
+    "cross_track_mean_m": 0.088,
+    "path_length_m": 33.0
+   }
+  },
+  {
+   "capture": "experiments/20261002_023021_cmd_planned04_capture",
+   "path_name": "planned",
+   "track_length_m": 47.05,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -294.07,
+      63.68
+     ],
+     "region": "outside",
+     "Mz": 6.258e-06,
+     "n_updates": 431,
+     "speed_m_s": 0.883,
+     "pred_Mz": 0.26742185001413427,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -297.0,
+      64.17
+     ],
+     "region": "outside",
+     "Mz": 0.0001041,
+     "n_updates": 433,
+     "speed_m_s": 0.89,
+     "pred_Mz": 0.22651548289242374,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -299.35,
+      65.98
+     ],
+     "region": "outside",
+     "Mz": 0.01129,
+     "n_updates": 487,
+     "speed_m_s": 0.738,
+     "pred_Mz": 0.181930447778925,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -300.16,
+      68.84
+     ],
+     "region": "outside",
+     "Mz": 0.001721,
+     "n_updates": 379,
+     "speed_m_s": 0.848,
+     "pred_Mz": 0.16557183097900807,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -300.25,
+      71.83
+     ],
+     "region": "outside",
+     "Mz": 0.0004108,
+     "n_updates": 371,
+     "speed_m_s": 0.857,
+     "pred_Mz": 0.15791531198831016,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -300.17,
+      74.83
+     ],
+     "region": "outside",
+     "Mz": 0.0002477,
+     "n_updates": 354,
+     "speed_m_s": 0.865,
+     "pred_Mz": 0.13439699967111213,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -300.13,
+      77.83
+     ],
+     "region": "outside",
+     "Mz": 0.0003679,
+     "n_updates": 346,
+     "speed_m_s": 0.874,
+     "pred_Mz": 0.1152484180659779,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -300.12,
+      80.83
+     ],
+     "region": "outside",
+     "Mz": 0.0009843,
+     "n_updates": 377,
+     "speed_m_s": 0.868,
+     "pred_Mz": 0.1306227207602637,
+     "note": null
+    },
+    {
+     "start_m": 27.0,
+     "end_m": 30.0,
+     "mid_ne": [
+      -300.12,
+      83.83
+     ],
+     "region": "outside",
+     "Mz": 0.0001969,
+     "n_updates": 378,
+     "speed_m_s": 0.864,
+     "pred_Mz": 0.16149572242407545,
+     "note": null
+    },
+    {
+     "start_m": 30.0,
+     "end_m": 33.0,
+     "mid_ne": [
+      -300.11,
+      86.83
+     ],
+     "region": "outside",
+     "Mz": 8.249e-05,
+     "n_updates": 394,
+     "speed_m_s": 0.858,
+     "pred_Mz": 0.15065775826299307,
+     "note": null
+    },
+    {
+     "start_m": 33.0,
+     "end_m": 36.0,
+     "mid_ne": [
+      -299.37,
+      89.71
+     ],
+     "region": "outside",
+     "Mz": 0.0001879,
+     "n_updates": 381,
+     "speed_m_s": 0.839,
+     "pred_Mz": 0.16771112181864264,
+     "note": null
+    },
+    {
+     "start_m": 36.0,
+     "end_m": 39.0,
+     "mid_ne": [
+      -297.52,
+      92.06
+     ],
+     "region": "outside",
+     "Mz": 0.002123,
+     "n_updates": 355,
+     "speed_m_s": 0.853,
+     "pred_Mz": 0.2534261570323968,
+     "note": null
+    },
+    {
+     "start_m": 39.0,
+     "end_m": 42.0,
+     "mid_ne": [
+      -295.33,
+      94.11
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.8808,
+     "n_updates": 359,
+     "speed_m_s": 0.866,
+     "pred_Mz": 0.3387234243869914,
+     "note": null
+    }
+   ],
+   "n_windows": 13,
+   "measured_Mz_x_m": 2.696,
+   "measured_mean_Mz": 0.0691,
+   "predicted_Mz_x_m": 7.355,
+   "by_region": {
+    "outside": {
+     "windows": 12,
+     "length_m": 36.0,
+     "measured_mean_Mz": 0.0015,
+     "predicted_mean_Mz": 0.1761
+    },
+    "fine_gravel": {
+     "windows": 1,
+     "length_m": 3.0,
+     "measured_mean_Mz": 0.8808,
+     "predicted_mean_Mz": 0.3387
+    }
+   },
+   "gate_failures": [
+    "tilt p95 10.03"
+   ],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.345,
+    "cross_track_mean_m": 0.101,
+    "path_length_m": 47.80871297185164
+   }
+  },
+  {
+   "capture": "experiments/20261002_023220_cmd_straight05_capture",
+   "path_name": "straight",
+   "track_length_m": 32.76,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -289.81,
+      69.58
+     ],
+     "region": "coarse_rock",
+     "Mz": 1.633,
+     "n_updates": 417,
+     "speed_m_s": 0.702,
+     "pred_Mz": 1.4276937305326223,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -289.61,
+      72.55
+     ],
+     "region": "coarse_rock",
+     "Mz": 2.464,
+     "n_updates": 343,
+     "speed_m_s": 0.887,
+     "pred_Mz": 1.2149769517764695,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -289.79,
+      75.55
+     ],
+     "region": "gap",
+     "Mz": 0.2386,
+     "n_updates": 321,
+     "speed_m_s": 0.925,
+     "pred_Mz": 0.5695255394180085,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -289.9,
+      78.55
+     ],
+     "region": "smooth",
+     "Mz": 0.0009154,
+     "n_updates": 333,
+     "speed_m_s": 0.901,
+     "pred_Mz": 0.20728596341020425,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -289.91,
+      81.55
+     ],
+     "region": "smooth",
+     "Mz": 0.0002596,
+     "n_updates": 340,
+     "speed_m_s": 0.865,
+     "pred_Mz": 0.17708690113696357,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -289.89,
+      84.55
+     ],
+     "region": "gap",
+     "Mz": 0.0008973,
+     "n_updates": 341,
+     "speed_m_s": 0.859,
+     "pred_Mz": 0.24449884724091947,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -289.87,
+      87.55
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.7465,
+     "n_updates": 338,
+     "speed_m_s": 0.874,
+     "pred_Mz": 0.45318977524675264,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -289.77,
+      90.54
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.5916,
+     "n_updates": 354,
+     "speed_m_s": 0.864,
+     "pred_Mz": 0.6080384366910804,
+     "note": null
+    }
+   ],
+   "n_windows": 8,
+   "measured_Mz_x_m": 17.027,
+   "measured_mean_Mz": 0.7095,
+   "predicted_Mz_x_m": 14.707,
+   "by_region": {
+    "coarse_rock": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 2.0485,
+     "predicted_mean_Mz": 1.3213
+    },
+    "gap": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.1197,
+     "predicted_mean_Mz": 0.407
+    },
+    "smooth": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.0006,
+     "predicted_mean_Mz": 0.1922
+    },
+    "fine_gravel": {
+     "windows": 2,
+     "length_m": 6.0,
+     "measured_mean_Mz": 0.6691,
+     "predicted_mean_Mz": 0.5306
+    }
+   },
+   "gate_failures": [],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.294,
+    "cross_track_mean_m": 0.078,
+    "path_length_m": 33.0
+   }
+  },
+  {
+   "capture": "experiments/20261002_023344_cmd_planned06_capture",
+   "path_name": "planned",
+   "track_length_m": 47.09,
+   "windows": [
+    {
+     "start_m": 3.0,
+     "end_m": 6.0,
+     "mid_ne": [
+      -294.06,
+      63.65
+     ],
+     "region": "outside",
+     "Mz": 2.129e-06,
+     "n_updates": 440,
+     "speed_m_s": 0.885,
+     "pred_Mz": 0.26742185001413427,
+     "note": null
+    },
+    {
+     "start_m": 6.0,
+     "end_m": 9.0,
+     "mid_ne": [
+      -297.0,
+      64.13
+     ],
+     "region": "outside",
+     "Mz": 9.707e-05,
+     "n_updates": 439,
+     "speed_m_s": 0.896,
+     "pred_Mz": 0.26417132098020774,
+     "note": null
+    },
+    {
+     "start_m": 9.0,
+     "end_m": 12.0,
+     "mid_ne": [
+      -299.36,
+      65.93
+     ],
+     "region": "outside",
+     "Mz": 0.008229,
+     "n_updates": 498,
+     "speed_m_s": 0.719,
+     "pred_Mz": 0.181930447778925,
+     "note": null
+    },
+    {
+     "start_m": 12.0,
+     "end_m": 15.0,
+     "mid_ne": [
+      -300.15,
+      68.79
+     ],
+     "region": "outside",
+     "Mz": 0.0002393,
+     "n_updates": 376,
+     "speed_m_s": 0.855,
+     "pred_Mz": 0.16557183097900807,
+     "note": null
+    },
+    {
+     "start_m": 15.0,
+     "end_m": 18.0,
+     "mid_ne": [
+      -300.25,
+      71.79
+     ],
+     "region": "outside",
+     "Mz": 0.0006186,
+     "n_updates": 374,
+     "speed_m_s": 0.86,
+     "pred_Mz": 0.15791531198831016,
+     "note": null
+    },
+    {
+     "start_m": 18.0,
+     "end_m": 21.0,
+     "mid_ne": [
+      -300.17,
+      74.79
+     ],
+     "region": "outside",
+     "Mz": 0.0004148,
+     "n_updates": 361,
+     "speed_m_s": 0.869,
+     "pred_Mz": 0.13439699967111213,
+     "note": null
+    },
+    {
+     "start_m": 21.0,
+     "end_m": 24.0,
+     "mid_ne": [
+      -300.13,
+      77.79
+     ],
+     "region": "outside",
+     "Mz": 0.0006212,
+     "n_updates": 371,
+     "speed_m_s": 0.861,
+     "pred_Mz": 0.1152484180659779,
+     "note": null
+    },
+    {
+     "start_m": 24.0,
+     "end_m": 27.0,
+     "mid_ne": [
+      -300.12,
+      80.79
+     ],
+     "region": "outside",
+     "Mz": 0.001022,
+     "n_updates": 370,
+     "speed_m_s": 0.866,
+     "pred_Mz": 0.1306227207602637,
+     "note": null
+    },
+    {
+     "start_m": 27.0,
+     "end_m": 30.0,
+     "mid_ne": [
+      -300.12,
+      83.79
+     ],
+     "region": "outside",
+     "Mz": 0.0009438,
+     "n_updates": 383,
+     "speed_m_s": 0.858,
+     "pred_Mz": 0.16149572242407545,
+     "note": null
+    },
+    {
+     "start_m": 30.0,
+     "end_m": 33.0,
+     "mid_ne": [
+      -300.11,
+      86.79
+     ],
+     "region": "outside",
+     "Mz": 0.0006891,
+     "n_updates": 378,
+     "speed_m_s": 0.871,
+     "pred_Mz": 0.15065775826299307,
+     "note": null
+    },
+    {
+     "start_m": 33.0,
+     "end_m": 36.0,
+     "mid_ne": [
+      -299.4,
+      89.67
+     ],
+     "region": "outside",
+     "Mz": 0.0001819,
+     "n_updates": 367,
+     "speed_m_s": 0.848,
+     "pred_Mz": 0.16771112181864264,
+     "note": null
+    },
+    {
+     "start_m": 36.0,
+     "end_m": 39.0,
+     "mid_ne": [
+      -297.56,
+      92.03
+     ],
+     "region": "outside",
+     "Mz": 0.001267,
+     "n_updates": 363,
+     "speed_m_s": 0.854,
+     "pred_Mz": 0.2534261570323968,
+     "note": null
+    },
+    {
+     "start_m": 39.0,
+     "end_m": 42.0,
+     "mid_ne": [
+      -295.37,
+      94.07
+     ],
+     "region": "fine_gravel",
+     "Mz": 0.7148,
+     "n_updates": 353,
+     "speed_m_s": 0.865,
+     "pred_Mz": 0.3387234243869914,
+     "note": null
+    }
+   ],
+   "n_windows": 13,
+   "measured_Mz_x_m": 2.187,
+   "measured_mean_Mz": 0.0561,
+   "predicted_Mz_x_m": 7.468,
+   "by_region": {
+    "outside": {
+     "windows": 12,
+     "length_m": 36.0,
+     "measured_mean_Mz": 0.0012,
+     "predicted_mean_Mz": 0.1792
+    },
+    "fine_gravel": {
+     "windows": 1,
+     "length_m": 3.0,
+     "measured_mean_Mz": 0.7148,
+     "predicted_mean_Mz": 0.3387
+    }
+   },
+   "gate_failures": [],
+   "stuck": null,
+   "path": {
+    "completed": true,
+    "cross_track_max_m": 0.348,
+    "cross_track_mean_m": 0.105,
+    "path_length_m": 47.80871297185164
+   }
+  }
+ ]
+}

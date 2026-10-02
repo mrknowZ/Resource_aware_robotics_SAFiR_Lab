@@ -146,3 +146,13 @@
   relaxed; the medians per strip were still usable for scoring. Expect this on rough or sloped real ground too.
 - Evidence: `datasets/20261002_second_location_trackC_wingates/dataset/dataset.json` (`rejected`),
   `results/20261002_second_location/WORKLOG.md` Step 4.
+
+### Captures refused to start: "drone did not settle on station" (2026-10-02, fixed)
+- **What happened:** 5 captures at the second test location captured nothing: the drone stopped 1.0–1.2 m from its
+  station and stayed there for the 60 s settle window (all three planned drives' first attempts, two truth drives).
+- **Why:** `drive_straight_capture.py` sent one `moveToPositionAsync` to the station and only watched; the drone often
+  stops just short and `moveToPositionAsync` ignores short moves (the same behaviour `Rig.place` already handled).
+- **Fix:** after 6 s, while ≥ 0.5 m off and not calm, 1 s velocity commands toward the station.
+- **Evidence:** the failing case passed at once (`experiments/20261002_014523_cmc_verify07_capture`, on station in
+  9.5 s); at the third location **0 retries in 14 captures** (8 truth + 6 drive-test) vs 5 in 14 before the fix
+  (`results/20261002_third_location/WORKLOG.md`).

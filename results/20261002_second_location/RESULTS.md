@@ -42,3 +42,6 @@ nothing here is evidence about real terrain.
 - Simulation only; one second location; one start/goal pair; DINOv2 seed 0 map for R2; 3 drives per path.
 - The map under-predicts rock and gravel at the new place (it learned Region A's label range).
 - Captures (~3 GB) are in `experiments/20261002_*_ttc_*`, `*_cmc_*` and not in git; datasets in `datasets/` not in git.
+
+**Update (same day):** replicated again at a third location (flat ground) — `results/20261002_third_location/RESULTS.md`:
+R1 9/9 and 9/9, R2 −87 % (one drone-tilt gate failure at 10.03° vs 10.0°).

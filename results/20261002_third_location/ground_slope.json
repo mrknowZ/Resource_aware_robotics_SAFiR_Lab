@@ -1,0 +1,24 @@
+{
+ "note": "plane fit to the collision ground grid (before spawning); rows north->south from sample_origin; up = -ground_z",
+ "Region A": {
+  "rise_toward_north_deg": -0.91,
+  "rise_toward_east_deg": -0.24,
+  "plane_tilt_deg": 0.94,
+  "bump_std_m": 0.146,
+  "height_range_m": 1.0
+ },
+ "Track C": {
+  "rise_toward_north_deg": 2.59,
+  "rise_toward_east_deg": -1.47,
+  "plane_tilt_deg": 2.98,
+  "bump_std_m": 0.347,
+  "height_range_m": 1.69
+ },
+ "Track D": {
+  "rise_toward_north_deg": 0.62,
+  "rise_toward_east_deg": 0.03,
+  "plane_tilt_deg": 0.62,
+  "bump_std_m": 0.01,
+  "height_range_m": 0.19
+ }
+}
