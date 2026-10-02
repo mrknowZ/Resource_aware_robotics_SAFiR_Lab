@@ -1,13 +1,13 @@
 # [ValueError & sha256()] Cluster
 
-> 127 nodes · cohesion 0.03
+> 151 nodes · cohesion 0.03
 
 ## Key Concepts
 
 - **ValueError** (68 connections)
 - [sha256()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L12) (28 connections)
+- [load()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39) (27 connections)
 - [build()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L123) (24 connections)
-- [j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1) (17 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L107) (16 connections)
 - [evaluate()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L149) (15 connections)
 - [train()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L90) (15 connections)
@@ -24,12 +24,12 @@
 - [test_fixture_training_evaluation_and_integrity()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_regressor.py#L41) (10 connections)
 - [load_manifest()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L29) (9 connections)
 - [Patches](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L43) (9 connections)
+- [test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L1) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L85) (9 connections)
 - [build_model()](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L97) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/split_cv.py#L59) (9 connections)
 - [regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L1) (8 connections)
-- [regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py#L1) (8 connections)
-- [DinoV2Regressor](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py#L64) (8 connections)
-- [test_fixture_training_evaluation_and_integrity()](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py#L25) (8 connections)
-- *... and 102 more nodes in this community*
+- *... and 126 more nodes in this community*
 
 ## Class Diagram
 
@@ -40,18 +40,6 @@ classDiagram
         +.__init__()
         +.__len__()
         +.__getitem__()
-    }
-    class Predictor {
-        +build_costmap.py()
-        +.__init__()
-        +.tensor()
-        +.__call__()
-    }
-    class LifecycleNodeReadiness {
-        +j100_first_motion_watchdog.py()
-    }
-    class LifecycleReadinessStatus {
-        +j100_first_motion_watchdog.py()
     }
     class DinoV2Regressor {
         +regressor.py()
@@ -96,6 +84,7 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/dinov2/regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/regressor.py)
 - [/home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py)
@@ -105,16 +94,18 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/capture_rgb.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/represent.py)
 - [/home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py](file:///home/holetown/resource_aware_exploration/scripts/aerial_demo/tests/test_demo.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py)
+- [/home/holetown/resource_aware_exploration/scripts/front_camera_logger.py](file:///home/holetown/resource_aware_exploration/scripts/front_camera_logger.py)
+- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/diagnose_and_set_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/diagnose_and_set_spawn.py)
 
 ## Audit Trail
 
-- EXTRACTED: 369 (52%)
-- INFERRED: 337 (48%)
+- EXTRACTED: 386 (49%)
+- INFERRED: 394 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

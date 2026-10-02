@@ -24,10 +24,10 @@ sequenceDiagram
     participant P15 as .sample()
     participant P16 as ._poll_entry()
     participant P17 as main()
-    participant P18 as .run()
-    participant P19 as main()
-    participant P20 as stage()
-    participant P21 as main()
+    participant P18 as main()
+    participant P19 as .run()
+    participant P20 as main()
+    participant P21 as stage()
     participant P22 as .connect()
     participant P23 as inspect_bag()
     participant P24 as load_nadir_camera_intrinsics()
@@ -426,10 +426,10 @@ sequenceDiagram
     P130-->>- P0: return
     P0->>+ P17: calls
     P17-->>- P0: return
+    P0->>+ P18: calls
+    P18-->>- P0: return
     P0->>+ P131: calls
     P131-->>- P0: return
-    P0->>+ P21: calls
-    P21-->>- P0: return
     P0->>+ P132: calls
     P132-->>- P0: return
     P0->>+ P27: calls
@@ -478,8 +478,8 @@ sequenceDiagram
 - [[export_evaluation_artifacts()]] `INFERRED`
 - [[log()]] `INFERRED`
 - [[main()]] `INFERRED`
-- [[stage_tables()]] `INFERRED`
 - [[main()]] `INFERRED`
+- [[stage_tables()]] `INFERRED`
 - [[make_hercules_fixture()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[drive()]] `INFERRED`

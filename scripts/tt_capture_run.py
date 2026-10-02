@@ -37,7 +37,16 @@ sys.path.insert(0, str(REPO / "scripts"))
 import run_route_session as rrs  # noqa: E402
 
 LAYOUT_DIR_DEFAULT = REPO / "results/20260926_test_track"
-N_SOUTH, N_NORTH = 13.5, 44.5          # lane ends (outside every strip; fence: starts >= N_f(E) + 2.5)
+LANE_MARGIN_M = 1.5    # lane ends = strip extent +- 1.5 m (Region A tracks: N 15-43 -> 13.5 / 44.5, as before)
+
+
+def lane_ends(layout, direction):
+    """(start, end) of a straight lane along the layout's strips: northings for north/south, eastings for east/west.
+    2026-10-02: was fixed at N 13.5 / 44.5 (Region A); derived from the strips so a track at another place works."""
+    k = 0 if direction in ("north", "south") else 1
+    vals = [pt[k] for st in layout["strips"] for pt in st["polygon_ne_m"]]
+    lo, hi = min(vals) - LANE_MARGIN_M, max(vals) + LANE_MARGIN_M
+    return (lo, hi) if direction in ("north", "east") else (hi, lo)
 
 
 def inside(n, e, poly):
@@ -53,7 +62,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=int, required=True)
     ap.add_argument("--lane-e", type=float, default=None, help="straight lanes: lane easting (m)")
-    ap.add_argument("--direction", choices=["north", "south"], default=None, help="straight lanes: direction")
+    ap.add_argument("--lane-n", type=float, default=None, help="east/west lanes: lane northing (m)")
+    ap.add_argument("--direction", choices=["north", "south", "east", "west"], default=None,
+                    help="straight lanes: direction (north/south need --lane-e, east/west need --lane-n)")
     ap.add_argument("--waypoints", type=Path, default=None, help="drive_plan.json from plan_drive_paths.py")
     ap.add_argument("--path-name", default=None, help="path inside --waypoints (straight, planned)")
     ap.add_argument("--steer-kp", type=float, default=None, help="passed to drive_straight_capture.py (default 0.9)")
@@ -74,6 +85,11 @@ def main():
                     help="folder with layout.json / layout_objects.json (default: results/20260926_test_track, "
                          "the seed-0 track; e.g. results/20260926_test_track_heldout for the H6 held-out track)")
     a = ap.parse_args()
+    layout_dir = a.layout_dir if a.layout_dir.is_absolute() else REPO / a.layout_dir
+    LAYOUT = layout_dir / "layout.json"
+    LAYOUT_OBJ = layout_dir / "layout_objects.json"
+    layout = json.loads(LAYOUT.read_text())
+    lo = json.loads(LAYOUT_OBJ.read_text()) if LAYOUT_OBJ.exists() else {}
     extra = []
     if a.waypoints:
         from path_follow import PathFollower
@@ -87,25 +103,25 @@ def main():
         extra = ["--waypoints", str(wp_file), "--path-name", a.path_name]
         if a.lookahead is not None:
             extra += ["--lookahead", f"{a.lookahead:g}"]
-    elif a.lane_e is None or a.direction is None:
-        ap.error("give --lane-e and --direction, or --waypoints and --path-name")
+    elif a.direction is None or (a.direction in ("north", "south") and a.lane_e is None) \
+            or (a.direction in ("east", "west") and a.lane_n is None):
+        ap.error("give --direction with --lane-e (north/south) or --lane-n (east/west), or --waypoints and --path-name")
     else:
-        heading = 0.0 if a.direction == "north" else 180.0
-        n0, n1 = (N_SOUTH, N_NORTH) if a.direction == "north" else (N_NORTH, N_SOUTH)
-        length = abs(n1 - n0)
+        heading = {"north": 0.0, "east": 90.0, "south": 180.0, "west": -90.0}[a.direction]
+        c0, c1 = lane_ends(layout, a.direction)
+        if a.direction in ("north", "south"):
+            n0, n1, e0, e1 = c0, c1, a.lane_e, a.lane_e
+        else:
+            n0, n1, e0, e1 = a.lane_n, a.lane_n, c0, c1
+        length = abs(c1 - c0)
     tag = f"{a.tag_prefix}{a.run:02d}"
-    layout_dir = a.layout_dir if a.layout_dir.is_absolute() else REPO / a.layout_dir
-    LAYOUT = layout_dir / "layout.json"
-    LAYOUT_OBJ = layout_dir / "layout_objects.json"
-    layout = json.loads(LAYOUT.read_text())
-    lo = json.loads(LAYOUT_OBJ.read_text()) if LAYOUT_OBJ.exists() else {}
     log = lambda m: print(m, flush=True)  # noqa: E731
 
     if not a.no_place:
         rig = rrs.Rig(a.agl, 4.0)
         if not rig.drone.isApiControlEnabled("Drone1"):
             rig.drone.enableApiControl(True, "Drone1")
-        err = rig.place(n0, a.lane_e, math.radians(heading), log)
+        err = rig.place(n0, e0, math.radians(heading), log)
         if err:
             log(f"PLACE FAILED: {err}")
             return 2
@@ -147,11 +163,11 @@ def main():
     route = {"run": tag, "capture_dir": str(cap.relative_to(REPO)), "created": datetime.now().isoformat(timespec="seconds"),
              "frame": layout["frame"], "map": layout["map"], "layout": str(LAYOUT.relative_to(REPO)),
              "layout_version": lo.get("spec", {}).get("name"), "layout_seed": layout["seed"],
-             "start_ne_planned": [n0, a.lane_e], "end_ne_planned": [n1, e1 if a.waypoints else a.lane_e],
+             "start_ne_planned": [n0, e0], "end_ne_planned": [n1, e1],
              "heading_deg": heading,
              **({"waypoints_file": str(wp_file.relative_to(REPO)), "path_name": a.path_name,
                  "path_length_m": round(length, 2)} if a.waypoints else {}),
-             "length_m": length, "direction": a.direction, "lane_e_m": a.lane_e,
+             "length_m": length, "direction": a.direction, "lane_e_m": a.lane_e, "lane_n_m": a.lane_n,
              "start_ne_actual": [round(float(pose[0, 1]), 3), round(float(pose[0, 2]), 3)],
              "end_ne_actual": [round(float(pose[-1, 1]), 3), round(float(pose[-1, 2]), 3)],
              "travel_m": round(float(s[-1]), 2), "strips_crossed": crossed,

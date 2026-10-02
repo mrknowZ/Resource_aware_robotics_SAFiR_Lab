@@ -138,3 +138,11 @@
   `drive_straight_capture.py --min-throttle 0.02` (never exactly 0, never negative). Whether the Husky can hold
   0.5/0.7 m/s that way must be measured before the 0.5/0.7 m/s drives are run.
 - **Evidence:** `results/20261001_step3_outcome_drives/WORKLOG.md` Step 6; `experiments/20261001_143705_s3_t04_capture/Husky1/control.txt`.
+
+### A second test location loses more dataset windows to the motion gates (2026-10-02)
+- On Track C (steeper 3°, bumpier σ 0.35 m ground) the same builder settings as the Region A held-out set gave 84
+  samples from 7 runs (6–16 per run; acceptance FAILED: one run < 10) vs 142 (17–22 per run). Rejections "speed
+  variation exceeds window assumption" 34 vs 2, "invalid motion inside label window" 47 vs 31. The gates were not
+  relaxed; the medians per strip were still usable for scoring. Expect this on rough or sloped real ground too.
+- Evidence: `datasets/20261002_second_location_trackC_wingates/dataset/dataset.json` (`rejected`),
+  `results/20261002_second_location/WORKLOG.md` Step 4.

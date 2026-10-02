@@ -1,0 +1,118 @@
+{
+ "name": "tt_v3_locC_EW_smooth-coarse_rock-fine_gravel",
+ "strips": [
+  {
+   "name": "S1",
+   "surface": "smooth",
+   "polygon_ne_m": [
+    [
+     -91.0,
+     106.5
+    ],
+    [
+     -79.0,
+     106.5
+    ],
+    [
+     -79.0,
+     114.5
+    ],
+    [
+     -91.0,
+     114.5
+    ]
+   ],
+   "fill": null
+  },
+  {
+   "name": "S2",
+   "surface": "coarse_rock",
+   "polygon_ne_m": [
+    [
+     -91.0,
+     116.5
+    ],
+    [
+     -79.0,
+     116.5
+    ],
+    [
+     -79.0,
+     124.5
+    ],
+    [
+     -91.0,
+     124.5
+    ]
+   ],
+   "fill": {
+    "mix": [
+     {
+      "asset": "SM_Rock_S_02",
+      "scale": [
+       0.32,
+       0.36
+      ],
+      "weight": 0.5
+     },
+     {
+      "asset": "SM_Rock_S_01",
+      "scale": [
+       0.13,
+       0.145
+      ],
+      "weight": 0.5
+     }
+    ],
+    "density_per_m2": 4.0,
+    "min_spacing_m": 0.3,
+    "sink_m": 0.01
+   }
+  },
+  {
+   "name": "S3",
+   "surface": "fine_gravel",
+   "polygon_ne_m": [
+    [
+     -91.0,
+     126.5
+    ],
+    [
+     -79.0,
+     126.5
+    ],
+    [
+     -79.0,
+     134.5
+    ],
+    [
+     -91.0,
+     134.5
+    ]
+   ],
+   "fill": {
+    "mix": [
+     {
+      "asset": "SM_Rock_S_02",
+      "scale": [
+       0.15,
+       0.19
+      ],
+      "weight": 0.5
+     },
+     {
+      "asset": "SM_Rock_S_01",
+      "scale": [
+       0.06,
+       0.075
+      ],
+      "weight": 0.5
+     }
+    ],
+    "density_per_m2": 18.0,
+    "min_spacing_m": 0.12,
+    "sink_m": 0.01
+   }
+  }
+ ]
+}

@@ -159,3 +159,9 @@ Two separate causes, both measured on `experiments/20261001_143705_s3_t04_captur
   "minimum throttle" drives; (c) brake mode (stop-and-go, rejected). Recommendation: (a).
 - After the drives: drone follower restarted (`drone_follow.py --agl 10 --lead 4 --vmax 5 --duration 0`, PID 3638045,
   `log/drone_follow_*.log`), RViz reopened (`rae rviz start`, `log/rviz_terrain_20261002_004202.log`).
+
+## Step 11 — 2026-10-02: correction to Step 10 (found at a second location)
+Step 10's "below ≈ 0.8 m/s the speed is set by the terrain, not the throttle" and F1/F2's "top speed ≈ 0.87–0.89 m/s"
+hold only for Region A's ≈ 0.9° uphill smooth strip with the Husky already moving. At the second location
+(`results/20261002_second_location/WORKLOG.md` Step 9) throttle 0.55 gave 1.33 m/s on a 1.6° downhill smooth strip, and
+throttle 0.02 from rest did not move the Husky. The Step 3 speed design must account for slope and for starting from rest.

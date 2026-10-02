@@ -54,10 +54,10 @@ sequenceDiagram
     participant P45 as .sample()
     participant P46 as ._poll_entry()
     participant P47 as main()
-    participant P48 as .run()
-    participant P49 as main()
-    participant P50 as stage()
-    participant P51 as main()
+    participant P48 as main()
+    participant P49 as .run()
+    participant P50 as main()
+    participant P51 as stage()
     participant P52 as .connect()
     participant P53 as inspect_bag()
     participant P54 as main()
@@ -500,8 +500,8 @@ sequenceDiagram
     P38-->>- P0: return
     P0->>+ P43: calls
     P43-->>- P0: return
-    P0->>+ P51: calls
-    P51-->>- P0: return
+    P0->>+ P48: calls
+    P48-->>- P0: return
     P0->>+ P5: calls
     P5-->>- P0: return
     P0->>+ P151: calls

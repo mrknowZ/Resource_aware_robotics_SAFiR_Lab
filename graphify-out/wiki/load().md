@@ -24,10 +24,10 @@ sequenceDiagram
     participant P15 as .sample()
     participant P16 as ._poll_entry()
     participant P17 as main()
-    participant P18 as .run()
-    participant P19 as main()
-    participant P20 as stage()
-    participant P21 as main()
+    participant P18 as main()
+    participant P19 as .run()
+    participant P20 as main()
+    participant P21 as stage()
     participant P22 as .connect()
     participant P23 as inspect_bag()
     participant P24 as load_nadir_camera_intrinsics()
@@ -471,8 +471,8 @@ sequenceDiagram
     P142-->>- P0: return
     P0->>+ P13: calls
     P13-->>- P0: return
-    P0->>+ P19: calls
-    P19-->>- P0: return
+    P0->>+ P20: calls
+    P20-->>- P0: return
     P0->>+ P143: calls
     P143-->>- P0: return
     P0->>+ P144: calls

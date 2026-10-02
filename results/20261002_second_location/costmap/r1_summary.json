@@ -1,0 +1,141 @@
+{
+ "rows": [
+  {
+   "model": "resnet18",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.242,
+    "fine_gravel": 0.689,
+    "coarse_rock": 1.017
+   },
+   "rmse": 0.59,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.266,
+   "regionA_const": 0.552,
+   "outside": 0.244
+  },
+  {
+   "model": "resnet18",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.262,
+    "fine_gravel": 0.667,
+    "coarse_rock": 1.008
+   },
+   "rmse": 0.598,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.273,
+   "regionA_const": 0.552,
+   "outside": 0.271
+  },
+  {
+   "model": "resnet18",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.253,
+    "fine_gravel": 0.65,
+    "coarse_rock": 1.046
+   },
+   "rmse": 0.583,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.219,
+   "regionA_const": 0.552,
+   "outside": 0.254
+  },
+  {
+   "model": "dinov2",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.219,
+    "fine_gravel": 0.538,
+    "coarse_rock": 1.142
+   },
+   "rmse": 0.557,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.198,
+   "regionA_const": 0.552,
+   "outside": 0.252
+  },
+  {
+   "model": "dinov2",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.21,
+    "fine_gravel": 0.539,
+    "coarse_rock": 1.185
+   },
+   "rmse": 0.537,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.188,
+   "regionA_const": 0.552,
+   "outside": 0.242
+  },
+  {
+   "model": "dinov2",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.197,
+    "fine_gravel": 0.536,
+    "coarse_rock": 1.168
+   },
+   "rmse": 0.548,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.199,
+   "regionA_const": 0.552,
+   "outside": 0.237
+  },
+  {
+   "model": "dinov3",
+   "seed": 0,
+   "pred": {
+    "smooth": 0.247,
+    "fine_gravel": 0.637,
+    "coarse_rock": 1.062
+   },
+   "rmse": 0.577,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.223,
+   "regionA_const": 0.552,
+   "outside": 0.267
+  },
+  {
+   "model": "dinov3",
+   "seed": 1,
+   "pred": {
+    "smooth": 0.243,
+    "fine_gravel": 0.643,
+    "coarse_rock": 1.083
+   },
+   "rmse": 0.566,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.217,
+   "regionA_const": 0.552,
+   "outside": 0.262
+  },
+  {
+   "model": "dinov3",
+   "seed": 2,
+   "pred": {
+    "smooth": 0.236,
+    "fine_gravel": 0.642,
+    "coarse_rock": 1.058
+   },
+   "rmse": 0.576,
+   "const": 0.908,
+   "order": true,
+   "regionA_rmse": 0.218,
+   "regionA_const": 0.552,
+   "outside": 0.259
+  }
+ ],
+ "order_correct": 9,
+ "beats_constant": 9
+}

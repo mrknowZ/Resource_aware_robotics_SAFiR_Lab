@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--point", action="append", required=True, help="NAME:X:Y")
     ap.add_argument("--alt", type=float, default=60.0)
     ap.add_argument("--settle-timeout", type=float, default=90.0)
+    ap.add_argument("--move-timeout", type=float, default=240.0,
+                    help="seconds to reach each point (the RPC timeout of 20 s alone ends a join after ~100 m)")
     a = ap.parse_args()
 
     car = airsim.CarClient(port=41452, timeout_value=15); car.confirmConnection()
@@ -53,9 +55,20 @@ def main():
         if out.exists():
             print(f"{name}: exists, skipping"); continue
         tz = h.z_val - a.alt - OFF[2]
-        d.moveToPositionAsync(cx - OFF[0], cy - OFF[1], tz, 5.0,
-                              drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
-                              yaw_mode=airsim.YawMode(False, 0.0), vehicle_name="Drone1").join()
+        # 2026-10-02: join() returned when the 20 s RPC timeout expired, so points > ~100 m away were photographed
+        # short of the target (e.g. asked N150 E0, got N87). Re-issue the move until within 1 m or --move-timeout.
+        t_move = time.time()
+        while True:
+            try:
+                d.moveToPositionAsync(cx - OFF[0], cy - OFF[1], tz, 5.0,
+                                      drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                                      yaw_mode=airsim.YawMode(False, 0.0), vehicle_name="Drone1").join()
+            except Exception as exc:      # an RPC timeout during a long move: keep going
+                print(f"{name}: move still running ({type(exc).__name__})", flush=True)
+            p = d.simGetVehiclePose(vehicle_name="Drone1").position
+            miss = math.dist((p.x_val, p.y_val, p.z_val), (cx - OFF[0], cy - OFF[1], tz))
+            if miss < 1.0 or time.time() - t_move > a.move_timeout:
+                break
         d.hoverAsync(vehicle_name="Drone1")
         t0 = time.time(); calm = 0
         while time.time() - t0 < a.settle_timeout:
@@ -79,12 +92,14 @@ def main():
                 "alt_above_husky": ground_alt,
                 "alt_source": "median DepthPlanar at image centre (ground under the camera)",
                 "tilt_deg": tilt, "speed_m_s": spd, "settled": calm >= 4,
+                "requested_centre": [cx, cy], "reached": miss < 1.0, "miss_m": round(miss, 2),
                 "scene_wh": [rs[0].width, rs[0].height], "depth_wh": [rs[1].width, rs[1].height],
                 "fov_deg": 60, "yaw_deg": 0.0}
         (out / "top_meta.json").write_text(json.dumps(meta, indent=1))
         print(f"{name}: centre ({g[0]:.1f},{g[1]:.1f}), {ground_alt:.1f} m above ground "
               f"(Husky ground ref {h.z_val - g[2]:.1f} m), tilt {tilt:.2f} deg, "
-              f"{'settled' if calm >= 4 else 'NOT SETTLED'}", flush=True)
+              f"{'settled' if calm >= 4 else 'NOT SETTLED'}"
+              f"{'' if miss < 1.0 else f'; NOT REACHED: {miss:.1f} m from the requested point'}", flush=True)
 
     tz = h.z_val - 10.0 - OFF[2]
     d.moveToPositionAsync(h.x_val + 4.0 - OFF[0], h.y_val - OFF[1], tz, 5.0,

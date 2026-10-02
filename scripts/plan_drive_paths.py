@@ -64,6 +64,10 @@ def main():
     ap.add_argument('--fence', type=float, nargs=3, default=[7.5, -0.8085, 9.1], metavar=('N0', 'SLOPE', 'E0'),
                     help='fence line N = N0 + SLOPE * (E - E0) (scripts/build_test_track.py:68)')
     ap.add_argument('--fence-margin', type=float, default=2.5)
+    ap.add_argument('--no-fence', action='store_true', help='do not apply the Region A --fence line')
+    ap.add_argument('--no-go', nargs=4, action='append', default=[], metavar=('N0', 'SLOPE', 'E0', 'SIDE'),
+                    help='extra no-go line N = N0 + SLOPE * (E - E0); SIDE north|south = the side that is blocked '
+                         '(plus --fence-margin). Repeatable. 2026-10-02: second test location (fences north and west)')
     ap.add_argument('--waypoint-spacing', type=float, default=1.0)
     a = ap.parse_args()
 
@@ -82,7 +86,12 @@ def main():
     gx, gy = grid.centres()
     driven = (gx >= a.driven_area[0]) & (gx <= a.driven_area[1]) & (gy >= a.driven_area[2]) & (gy <= a.driven_area[3])
     obstacles = inflate(raw & ~driven, grid.cell, a.inflate) & ~driven
-    fence = gy < a.fence[0] + a.fence[1] * (gx - a.fence[2]) + a.fence_margin
+    fence = np.zeros_like(gx, dtype=bool) if a.no_fence else gy < a.fence[0] + a.fence[1] * (gx - a.fence[2]) + a.fence_margin
+    for n0, slope, e0, side in a.no_go:
+        line = float(n0) + float(slope) * (gx - float(e0))
+        if side not in ('north', 'south'):
+            raise SystemExit(f'--no-go SIDE must be north or south, got {side!r}')
+        fence |= (gy > line - a.fence_margin) if side == 'north' else (gy < line + a.fence_margin)
     unknown = ~np.isfinite(z['mean']) | ~seen
     blocked = obstacles | fence | unknown
     cost = np.where(blocked, np.nan, z['mean'])
@@ -97,7 +106,7 @@ def main():
     surface = z['surface']
     plan = {'costmap_dir': str(a.costmap_dir), 'frames': [str(p) for p in a.frames], 'settings': {
                 k: getattr(a, k) for k in ('start', 'goal', 'distance_weight', 'depth_hfov', 'tall', 'sharp', 'steep',
-                                           'inflate', 'driven_area', 'fence', 'fence_margin', 'waypoint_spacing')},
+                                           'inflate', 'driven_area', 'fence', 'fence_margin', 'no_fence', 'no_go', 'waypoint_spacing')},
             'blocked_cells': {'obstacle': int(obstacles.sum()), 'fence': int(fence.sum()), 'unknown': int(unknown.sum()),
                               'total': int(blocked.sum()), 'of': int(blocked.size)},
             'frame_note': 'E,N = AirSim NED y,x of the session (Husky frame); ned = [N, E]', 'paths': {}}

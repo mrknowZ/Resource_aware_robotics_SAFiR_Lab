@@ -1,6 +1,6 @@
 # [SpawnGuard & Vehicle] Cluster
 
-> 81 nodes · cohesion 0.06
+> 90 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - [.arrest_all()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L796) (11 connections)
 - [.note()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L712) (11 connections)
 - [.takeoff_drone()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1127) (11 connections)
+- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (10 connections)
 - [classify_step()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L278) (10 connections)
 - [.check_budget()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L723) (10 connections)
 - [.connect()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L728) (10 connections)
@@ -28,8 +29,7 @@
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
 - [.hold()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L926) (6 connections)
 - [Stepper](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L470) (6 connections)
-- [quat_to_rpy()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L340) (5 connections)
-- *... and 56 more nodes in this community*
+- *... and 65 more nodes in this community*
 
 ## Class Diagram
 
@@ -90,12 +90,14 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
+- [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 
 ## Audit Trail
 
-- EXTRACTED: 388 (97%)
-- INFERRED: 10 (3%)
+- EXTRACTED: 408 (95%)
+- INFERRED: 22 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

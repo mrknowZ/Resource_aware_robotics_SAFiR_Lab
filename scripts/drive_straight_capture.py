@@ -210,6 +210,16 @@ def main():
         err = math.dist((ds.position.x_val, ds.position.y_val, ds.position.z_val), (sx0, sy0, target_z))
         spd = math.hypot(ds.linear_velocity.x_val, ds.linear_velocity.y_val)
         calm = calm + 1 if (err < 1.0 and spd < 0.35 and tilt < 3.0) else 0   # 0.2 m/s was too strict: hover drift at 20 m sat at 0.21
+        # 2026-10-02: the drone often stopped 1.0-1.2 m short and stayed there (moveToPositionAsync ignores short
+        # moves), so 5 captures in one session failed "did not settle" (all at the start of long sideways moves).
+        # Close the last metres with 1 s velocity commands after 6 s, as Rig.place does (run_route_session.py).
+        if calm == 0 and err >= 0.5 and time.time() - t_set > 6.0:
+            dxy = math.hypot(sx0 - ds.position.x_val, sy0 - ds.position.y_val)
+            if dxy > 0.05:
+                v = max(0.3, min(1.0, 0.6 * dxy))
+                drone.moveByVelocityZAsync(v * (sx0 - ds.position.x_val) / dxy, v * (sy0 - ds.position.y_val) / dxy,
+                                           target_z, 1.0, drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
+                                           yaw_mode=airsim.YawMode(False, math.degrees(hold)), vehicle_name="Drone1")
         if calm >= 4:
             settled = True
             break

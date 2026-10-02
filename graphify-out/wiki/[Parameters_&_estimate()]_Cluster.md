@@ -1,6 +1,6 @@
 # [Parameters & estimate()] Cluster
 
-> 39 nodes · cohesion 0.10
+> 41 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_known_ramp_measures_grade_and_threshold()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_geometry.py#L24) (3 connections)
 - [test_vertical_obstacle_and_step_are_hazardous()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_geometry.py#L32) (3 connections)
 - [mapper()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py#L14) (3 connections)
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,6 +55,7 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ml/dinov3/regressor.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/regressor.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/core.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/core.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py)
@@ -64,8 +65,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 91 (54%)
-- INFERRED: 79 (46%)
+- EXTRACTED: 93 (53%)
+- INFERRED: 81 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

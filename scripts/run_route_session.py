@@ -244,7 +244,11 @@ class Rig:
                                            drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,
                                            yaw_mode=airsim.YawMode(False, yaw_deg), vehicle_name="Drone1")
         go(math.degrees(heading))
-        t0 = time.time(); stable, last = 0, None; t_cmd, n_cmd = t0, 1
+        # 2026-10-02: a start 140 m away (second test location) failed: after 6 s the slow velocity closing (<= 1.5 m/s)
+        # took over and 60 s ran out. Far away: keep re-sending the move; allow ~4 m/s travel time on top of wait_s.
+        d0 = self.drone.simGetVehiclePose("Drone1").position
+        wait_s += math.hypot(sx - d0.x_val, sy - d0.y_val) / 3.0
+        t0 = time.time(); stable, last = 0, None; t_cmd, n_cmd = t0, 1; t_go = t0
         while time.time() - t0 < wait_s:
             d = self.drone.simGetVehiclePose("Drone1").position
             # 2026-10-01: the drone often settles 2-5 m short of the station and stays there (moveToPositionAsync
@@ -252,7 +256,10 @@ class Rig:
             # the last metres with velocity commands instead (as drive_straight_capture.py does for station keeping):
             # after the first 6 s, a 1 s velocity command every loop pass (~1 s) while > 0.75 m from the station.
             err = math.hypot(sx - d.x_val, sy - d.y_val)
-            if err >= drone_tol_m * 0.5 and time.time() - t_cmd > 6.0:
+            if err > 10.0:
+                if time.time() - t_go > 15.0:
+                    go(math.degrees(heading)); t_go = time.time()
+            elif err >= drone_tol_m * 0.5 and time.time() - t_cmd > 6.0:
                 v = max(0.4, min(1.5, 0.6 * err))
                 self.drone.moveByVelocityZAsync(v * (sx - d.x_val) / err, v * (sy - d.y_val) / err, sz, 1.0,
                                                 drivetrain=airsim.DrivetrainType.MaxDegreeOfFreedom,

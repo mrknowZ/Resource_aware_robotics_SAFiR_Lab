@@ -201,7 +201,7 @@
 - **Fix:** stop the simulator with `rae sim stop` (SIGTERM ended the hung process in 2 s), never by closing its window.
   `rae sim stop` now also stops a running `rae rviz`. Evidence: `results/20261001_step3_outcome_drives/WORKLOG.md` Step 7.
 
-### Below ≈ 0.8 m/s the HERCULES Husky's speed is set by the terrain, not the throttle (2026-10-02)
+### Below ≈ 0.8 m/s the HERCULES Husky's speed is set by the terrain, not the throttle (2026-10-02) — CORRECTED same day, see the next entry
 - **What happened:** a 0.5 m/s PI drive with the brake off held the throttle on its 0.02 floor the whole way and still
   ran 0.82 m/s on smooth uphill ground (0.60 rock, 0.48 flat gravel).
 - **Measured:** smooth-strip median speed 0.82 / 0.86 / 0.86 m/s at throttle 0.02 / 0.55 / 0.85 (seed-0 track, lane E 8,
@@ -216,4 +216,33 @@
   drives the Husky (0.4 m/s for 4 s → moved 4.6 m); Husky/drone odometry and Husky LiDAR publish at only **≈ 1.6 Hz**;
   `/drone/camera/downward/image_raw` and `/husky/camera/front/image_raw` published **nothing** within 7 s. Not
   investigated further (the capture pipeline does not use the bridge). Use `rae rviz` for live LiDAR (5 Hz).
-- Evidence: `log/bridge_test_20261002_004850.log`; `results/20261002_location_B_replication/WORKLOG.md` Step 1.
+- Evidence: `log/bridge_test_20261002_004850.log`; `results/20261002_second_location/WORKLOG.md` Step 1.
+
+### `rae survey` photographed far points short of the target (2026-10-02, fixed)
+- **What happened:** asked for N 150 E 0 → photo centred at N 87; asked N −89 E 121 → N −52 E 74.
+- **Why:** `survey_topview.py` waited with `moveToPositionAsync(...).join()`; the join returns when the client's 20 s RPC
+  timeout expires (≈ 100 m at 5 m/s), and the photo was taken where the drone was. The metadata always recorded the
+  true centre, so earlier surveys are not mislabelled — they were just not where asked.
+- **Fix:** re-issue the move until within 1 m (`--move-timeout`, 240 s); metadata `requested_centre`, `reached`,
+  `miss_m`; prints NOT REACHED. Evidence: re-run reached (−89.2, 121.3), miss 0.29 m
+  (`experiments/20261002_locC_survey/C/top_meta.json`); `results/20261002_second_location/WORKLOG.md` Step 2.
+
+### `Rig.place` could not place the Husky ~140 m away (2026-10-02, fixed; long-distance case verified separately)
+- **What happened:** `PLACE FAILED: no stable ground under the drone at the destination` for the first drive at the
+  second test location (Husky at spawn, start ≈ 140 m away).
+- **Why:** after 6 s `Rig.place` closes on the station with velocity commands of ≤ 1.5 m/s (meant for the last metres)
+  and gives up after 60 s.
+- **Fix:** beyond 10 m from the station keep re-sending the move (every 15 s) and add distance/3 s to the wait.
+  Behaviour within 10 m unchanged. Evidence: `results/20261002_second_location/WORKLOG.md` Step 4.
+
+### Correction: the "top speed ≈ 0.88 m/s / throttle hardly matters" finding holds only at Region A (2026-10-02)
+- **What happened:** at the second test location (Track C) a fixed throttle of 0.55 westbound gave **1.33 m/s** median on
+  the smooth strip (Region A: 0.86), and a fixed throttle of **0.02 from rest did not move the Husky at all** (0.1 m).
+- **Why:** the measured "top speed" and throttle-insensitivity came from Region A's ≈ 0.9° uphill smooth strip, with the
+  Husky already moving (the PI drive started at a high throttle and only then dropped to the 0.02 floor). On Track C
+  the lane falls 1.3°, climbs 5.9° through the coarse strip, then falls 1.6° over the smooth strip (from the drive's
+  own poses), and speed follows the local slope strongly. Low throttle can hold motion but not start it.
+- **How found:** the replication at a second location (user's request to test more than one place).
+- **Consequence:** do not plan speed levels from Region A's numbers; speed depends on slope and on whether the robot is
+  already moving. Evidence: `experiments/20261002_014713_cmc_throttle08_capture`,
+  `experiments/20261002_014908_cmc_throttle09_capture`; `results/20261002_second_location/WORKLOG.md` Step 9.
