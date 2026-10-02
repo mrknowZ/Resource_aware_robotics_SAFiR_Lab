@@ -51,3 +51,14 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   PID (`ps -eo pid,etimes,args | grep '[l]oro_cv'`) and watch `run.log` (Monitor tool, re-armed every 30 min).
   `loro_cv.py`/`split_cv.py` cannot resume (they refuse an existing work folder), so a killed run restarts from zero.
 - **Evidence:** `results/20261001_bev_vs_drone/WORKLOG.md` step 13.
+
+### `rae rviz stop` left the adapter, mapper and rviz2 running (2026-10-02, fixed the same day)
+- **What happened:** the first `rae rviz stop` printed "stopped (SIGTERM)" but `hercules_readonly`, `terrain_mapper` and
+  `rviz2` kept running as orphans (parent PID 2532), still polling the simulator.
+- **Why:** `rviz_start` used `setsid nohup … &`; bash starts `&` jobs with **SIGINT ignored**, so `ros2 launch` ignored the
+  SIGINT; the SIGTERM fallback then killed only the launch process, not its children.
+- **How found:** `ps` after the stop, then `/proc/<pid>/status` SigIgn of the processes.
+- **Fix:** start with `setsid -f nohup …` (no `&`; launch SigIgn `0x1001001`, SIGINT not ignored); `rviz_pids` also
+  matches the adapter, mapper and rviz2 by their own command lines, so orphans are found; stop = SIGINT to the launch,
+  then SIGTERM, then SIGKILL to every matched PID. **Evidence:** start → stop "RViz stopped (SIGINT, 1 s)", no process
+  left; `results/20261001_step3_outcome_drives/WORKLOG.md` Step 8.

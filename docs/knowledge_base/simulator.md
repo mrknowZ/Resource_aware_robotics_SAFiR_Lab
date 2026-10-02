@@ -200,3 +200,13 @@
   `log/rviz_terrain_20261001.log`.
 - **Fix:** stop the simulator with `rae sim stop` (SIGTERM ended the hung process in 2 s), never by closing its window.
   `rae sim stop` now also stops a running `rae rviz`. Evidence: `results/20261001_step3_outcome_drives/WORKLOG.md` Step 7.
+
+### Below ≈ 0.8 m/s the HERCULES Husky's speed is set by the terrain, not the throttle (2026-10-02)
+- **What happened:** a 0.5 m/s PI drive with the brake off held the throttle on its 0.02 floor the whole way and still
+  ran 0.82 m/s on smooth uphill ground (0.60 rock, 0.48 flat gravel).
+- **Measured:** smooth-strip median speed 0.82 / 0.86 / 0.86 m/s at throttle 0.02 / 0.55 / 0.85 (seed-0 track, lane E 8,
+  southbound). Gravel 0.48 at 0.02 vs 0.87 at 0.55. Top speed ≈ 0.87–0.89 m/s.
+- **Cause:** not located (C++ torque curve 400–500 N·m, MaxRPM 5700, automatic gears; the CPHusky Blueprint not checked).
+- **Consequence:** without a working brake, target speeds below ≈ 0.8 m/s cannot be held on smooth ground; brake mode
+  turns them into stop-and-go (`capture.md`). Vary throttle (open loop) rather than target speed.
+- **Evidence:** `results/20261001_step3_outcome_drives/WORKLOG.md` Step 10, `calib_summary.json`.

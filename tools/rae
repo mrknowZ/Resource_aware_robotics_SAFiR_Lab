@@ -864,11 +864,17 @@ cmd_backup() {
 }
 
 # --------------------------------------------------------------------------- rviz
-# PIDs of `ros2 launch terrain_geometry terrain.launch.py` (the launch process only;
-# its adapter, mapper and rviz2 are its children and stop with it).
+# PIDs of the RViz launch and of its three processes, also when orphaned (2026-10-02: a launch killed by SIGTERM
+# left its adapter, mapper and rviz2 running): `ros2 launch terrain_geometry terrain.launch.py`,
+# `python -m terrain_geometry.hercules_readonly`, `.../terrain_geometry/terrain_mapper`, `rviz2 -d .../terrain.rviz`.
 rviz_pids() {
-    ps -eo pid=,args= | awk '{ for (i = 2; i < NF; i++) if ($i == "launch" && $(i+1) == "terrain_geometry" &&
-                                   $(i+2) == "terrain.launch.py") { print $1; break } }'
+    ps -eo pid=,args= | awk '{
+        for (i = 2; i <= NF; i++) {
+            if (i + 2 <= NF && $i == "launch" && $(i+1) == "terrain_geometry" && $(i+2) == "terrain.launch.py") { print $1; next }
+            if ($i == "terrain_geometry.hercules_readonly" && $(i-1) == "-m") { print $1; next }
+            if ($i ~ /\/lib\/terrain_geometry\/terrain_mapper$/) { print $1; next }
+            if ($i ~ /\/terrain_geometry\/rviz\/terrain[.]rviz$/) { print $1; next }
+        } }'
 }
 
 cmd_rviz() {
@@ -885,7 +891,7 @@ cmd_rviz() {
 rviz_status() {
     local pids; mapfile -t pids < <(rviz_pids)
     if [ ${#pids[@]} -eq 0 ]; then say "RViz (terrain.launch.py) is not running."; return 1; fi
-    say "RViz launch running: PID ${pids[*]}"
+    say "RViz running: PID ${pids[*]} (launch, adapter, mapper, rviz2)"
     local log; log=$(ls -t log/rviz_terrain_*.log 2>/dev/null | head -1)
     [ -n "$log" ] && say "Latest log: $log"
     return 0
@@ -895,43 +901,55 @@ rviz_start() {
     wants_help "$@" && { help_rviz; return 0; }
     [ $# -eq 0 ] || die "rae rviz start takes no options"
     local pids; mapfile -t pids < <(rviz_pids)
-    [ ${#pids[@]} -eq 0 ] || die "RViz is already running (PID ${pids[*]}). Stop it first: rae rviz stop"
+    [ ${#pids[@]} -eq 0 ] || die "RViz (or a leftover of it) is already running (PID ${pids[*]}). Stop it first: rae rviz stop"
     require_sim
     [ -f "$ROS_SETUP" ] || die "ROS 2 not found: $ROS_SETUP"
     [ -f ros2_ws/install/setup.bash ] || die "ros2_ws is not built (no ros2_ws/install/setup.bash): cd ros2_ws && colcon build"
     mkdir -p log
     local logf; logf=log/rviz_terrain_$(date +%Y%m%d_%H%M%S).log
     local inner="source $ROS_SETUP && source ros2_ws/install/setup.bash && exec ros2 launch terrain_geometry terrain.launch.py simulator:=true"
-    show setsid nohup bash -c "$inner"
-    setsid nohup bash -c "$inner" >"$logf" 2>&1 < /dev/null &
+    # setsid -f, not `&`: bash starts `&` jobs with SIGINT ignored, so the launch could not be stopped cleanly
+    show setsid -f nohup bash -c "$inner"
+    setsid -f nohup bash -c "$inner" >"$logf" 2>&1 < /dev/null
     local i
     for i in $(seq 1 20); do
         sleep 1
         mapfile -t pids < <(rviz_pids)
-        [ ${#pids[@]} -gt 0 ] && grep -q "process started with pid" "$logf" 2>/dev/null && break
+        [ ${#pids[@]} -ge 4 ] && grep -q "rviz2-3.*process started" "$logf" 2>/dev/null && break
     done
     if [ ${#pids[@]} -eq 0 ]; then
         say "FAILED: the RViz launch is not running. Log: $logf"; tail -n 15 "$logf"; return 1
     fi
-    say "RViz started (launch PID ${pids[*]}). Log: $logf"
+    say "RViz started (PIDs ${pids[*]}: launch, adapter, mapper, rviz2). Log: $logf"
     say "Stop it with: rae rviz stop"
 }
 
 rviz_stop() {
     wants_help "$@" && { help_rviz; return 0; }
-    local pids p i; mapfile -t pids < <(rviz_pids)
+    local pids p i sig; mapfile -t pids < <(rviz_pids)
     [ ${#pids[@]} -gt 0 ] || { say "RViz (terrain.launch.py) is not running. Nothing to stop."; return 1; }
-    for p in "${pids[@]}"; do run kill -INT "$p"; done
-    for i in $(seq 1 15); do
-        sleep 1
+    # SIGINT first (the launch then stops its children itself), SIGTERM to every remaining matched PID
+    # (orphans included), SIGKILL last. Exact PIDs only, all matched by rviz_pids.
+    for sig in INT TERM KILL; do
         mapfile -t pids < <(rviz_pids)
-        [ ${#pids[@]} -eq 0 ] && { say "RViz stopped after ${i} s."; return 0; }
+        [ ${#pids[@]} -eq 0 ] && break
+        if [ "$sig" = INT ]; then
+            local launch; launch=$(ps -o pid=,args= -p "$(IFS=,; echo "${pids[*]}")" |
+                                   awk '/terrain[.]launch[.]py/ { print $1 }')
+            [ -n "$launch" ] || continue
+            for p in $launch; do run kill -INT "$p"; done
+        else
+            run kill "-$sig" "${pids[@]}"
+        fi
+        for i in $(seq 1 15); do
+            sleep 1
+            mapfile -t pids < <(rviz_pids)
+            [ ${#pids[@]} -eq 0 ] && { say "RViz stopped (SIG$sig, ${i} s)."; return 0; }
+        done
     done
-    for p in "${pids[@]}"; do run kill -TERM "$p"; done
-    sleep 3
     mapfile -t pids < <(rviz_pids)
-    [ ${#pids[@]} -eq 0 ] && { say "RViz stopped (SIGTERM)."; return 0; }
-    die "RViz launch still running (PID ${pids[*]}); stop it by hand: kill -KILL ${pids[*]}"
+    [ ${#pids[@]} -eq 0 ] && { say "RViz stopped."; return 0; }
+    die "RViz processes still running (PID ${pids[*]})"
 }
 
 # --------------------------------------------------------------------------- dispatch

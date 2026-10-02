@@ -114,3 +114,48 @@ Two separate causes, both measured on `experiments/20261001_143705_s3_t04_captur
 - Re-check with the new gate: F1/F2/F3 **unchanged** (0.825/0.87, 0.826/0.86, 0.872/0.87, PASS); t04 0.467 vs **0.55**
   (was 0.6) → still FAIL, correctly (limit cycle). t04 stays flagged; its stored `check.json` is not rewritten.
 - **Not yet verified:** that brake-off + floor 0.02 holds 0.5 / 0.7 m/s on this track. Needs two short calibration drives.
+
+## Step 10 — 2026-10-02: low-speed calibration drives (user approved; RViz closed during the drives)
+- **Question:** with the brake off and a throttle floor of 0.02, does the Husky hold 0.5 and 0.7 m/s on the uphill/flat
+  lane without the stop-and-go of t04?
+- **Design (fixed before driving):** seed-0 track rebuilt into `track_seed0_20261002/` and checked identical to
+  `results/20260926_test_track/layout_objects.json` (else no drives). Two drives, lane E 8 south (as F1/F2):
+  `s3_cal01` 0.5 m/s, `s3_cal02` 0.7 m/s; `--brake-kp 0 --min-throttle 0.02 --stuck-s 5 --front-hz 2 --lidar-hz 10`.
+  Pass criteria: no tick with negative or exactly-zero throttle; < 2 % of driving ticks below 0.2 m/s; no stall; the gate
+  speed check within ±10 %; mean speed per strip reported against the target (overspeed on smooth ground is possible
+  without a brake and is recorded, not hidden).
+- Script `calib.sh`, log `calib.log`.
+- **Step 8 addendum (bug in the new command, fixed):** the first `rae rviz stop` left the adapter, mapper and rviz2
+  running (`&` jobs ignore SIGINT; SIGTERM killed only the launch). Orphans stopped by exact PID (3629459/61/63).
+  Fixed in `tools/rae` (`setsid -f`, orphan matching, INT → TERM → KILL); re-test: started, then stopped by SIGINT in
+  1 s, nothing left. Knowledge base `tooling.md`.
+- **Ran 2026-10-02 04:38–04:41 UTC** (`calib.sh`, `calib.log`): track rebuilt (2112 objects in 4 groups, identical to the
+  record); `experiments/20261002_003856_s3_cal01_capture` (0.5) and `experiments/20261002_004032_s3_cal02_capture` (0.7),
+  both gates PASS (ground/reported 0.617/0.63 and 0.734/0.78). Analysis `calib_analyze.py` → `calib_summary.json`
+  (strip medians of the per-tick `control.txt` speed, N 14–43.5; t04, F1, F2 for comparison).
+
+| Drive | Control | Throttle mean | Throttle < 0 | Speed < 0.2 | Mean speed | Rock / smooth / gravel median speed | Throttle median (rock / smooth / gravel) |
+|---|---|---|---|---|---|---|---|
+| t04 | PI 0.5, brake kp 4 | 0.21 | **45 %** | **17 %** | 0.48 | 0.46 / 0.58 / 0.55 | 0.74 / −0.11 / −0.01 |
+| **cal01** | PI 0.5, brake off, floor 0.02 | 0.03 | 0 | 2.0 % | **0.62** | 0.60 / **0.82** / 0.48 | **0.02 / 0.02 / 0.02** |
+| **cal02** | PI 0.7, brake off, floor 0.02 | 0.06 | 0 | 0.9 % | 0.75 | 0.86 / 0.83 / 0.66 | 0.10 / 0.02 / 0.02 |
+| F2 | fixed throttle 0.55 | 0.55 | 0 | 3.2 % | 0.84 | 0.86 / 0.86 / 0.87 | 0.55 |
+| F1 | PI 1.3 (saturated 0.85) | 0.85 | 0 | 3.7 % | 0.83 | 0.86 / 0.86 / 0.88 | 0.85 |
+
+  (Speed < 0.2 includes the start acceleration; F1/F2 have 3–4 % from that alone. Medians here differ from the means
+  quoted for F1/F2 in Step 3 because dips pull the means down.)
+- **Finding 1 (fix works):** brake off + floor removes the stop-and-go: no negative or zero throttle, no stall, gate PASS.
+- **Finding 2 (new, important): the target speed is NOT held at 0.5.** In cal01 the throttle sat on the 0.02 floor on
+  every strip and the Husky still ran 0.82 m/s on the smooth uphill strip, 0.60 on rock, 0.48 on flat gravel. On smooth
+  ground the speed is nearly independent of throttle: 0.82 (0.02) · 0.86 (0.55) · 0.86 (0.85). Throttle matters more on
+  gravel (0.48 at 0.02 vs 0.87 at 0.55). So below ≈ 0.8 m/s the speed is set by the terrain, not by the controller: a
+  "0.5 m/s drive" is really a minimum-throttle drive, and 0.5 vs 0.7 are not two clean speed levels.
+- **Cause: not located.** `SkidVehiclePawn.cpp` sets a 400–500 N·m torque curve, MaxRPM 5700, automatic gears; the
+  CPHusky Blueprint may override these and was not inspected. Recorded as a measured vehicle property.
+- **Pass criteria (fixed beforehand):** cal01 PASS (2.0 % < 0.2 m/s, just under 2 %), cal02 PASS; but the criteria did not
+  test speed tracking, and tracking fails at 0.5 (mean 0.62, smooth 0.82). Reported, not hidden.
+- **Consequence for the Step 3 design (user decision):** (a) replace the 0.5/0.7 PI targets with fixed-throttle levels
+  (e.g. 0.02, 0.1, 0.3, 0.55) and use the measured speed as the outcome; (b) keep PI targets and record them as
+  "minimum throttle" drives; (c) brake mode (stop-and-go, rejected). Recommendation: (a).
+- After the drives: drone follower restarted (`drone_follow.py --agl 10 --lead 4 --vmax 5 --duration 0`, PID 3638045,
+  `log/drone_follow_*.log`), RViz reopened (`rae rviz start`, `log/rviz_terrain_20261002_004202.log`).
