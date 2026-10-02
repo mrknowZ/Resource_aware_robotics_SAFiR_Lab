@@ -164,18 +164,18 @@ sequenceDiagram
     participant P155 as main()
     participant P156 as dijkstra()
     participant P157 as path_profile()
-    participant P158 as wait_for_gpu()
-    participant P159 as run_checked()
-    participant P160 as fuse_footprints()
-    participant P161 as .cell_of()
-    participant P162 as git_tracked_counts()
-    participant P163 as unreal_processes()
-    participant P164 as straight_path()
-    participant P165 as .xy_of()
-    participant P166 as port_owners()
-    participant P167 as patch_inside()
-    participant P168 as _get_git_commit()
-    participant P169 as surface_map()
+    participant P158 as surface_map()
+    participant P159 as wait_for_gpu()
+    participant P160 as run_checked()
+    participant P161 as fuse_footprints()
+    participant P162 as .cell_of()
+    participant P163 as git_tracked_counts()
+    participant P164 as unreal_processes()
+    participant P165 as straight_path()
+    participant P166 as .xy_of()
+    participant P167 as port_owners()
+    participant P168 as patch_inside()
+    participant P169 as _get_git_commit()
     participant P170 as ground_footprint()
     participant P171 as rec_status_loop()
     participant P172 as truth_medians()
@@ -543,42 +543,42 @@ sequenceDiagram
     P158-->>- P1: return
     P1->>+ P159: calls
     P159-->>- P1: return
-    P1->>+ P55: calls
-    P55-->>- P1: return
     P1->>+ P160: calls
     P160-->>- P1: return
+    P1->>+ P55: calls
+    P55-->>- P1: return
     P1->>+ P161: calls
     P161-->>- P1: return
+    P1->>+ P162: calls
+    P162-->>- P1: return
     P1->>+ P66: calls
     P66-->>- P1: return
     P1->>+ P62: calls
     P62-->>- P1: return
     P1->>+ P71: calls
     P71-->>- P1: return
-    P1->>+ P162: calls
-    P162-->>- P1: return
     P1->>+ P163: calls
     P163-->>- P1: return
     P1->>+ P164: calls
     P164-->>- P1: return
     P1->>+ P165: calls
     P165-->>- P1: return
+    P1->>+ P166: calls
+    P166-->>- P1: return
     P1->>+ P81: calls
     P81-->>- P1: return
     P1->>+ P96: calls
     P96-->>- P1: return
-    P1->>+ P166: calls
-    P166-->>- P1: return
+    P1->>+ P167: calls
+    P167-->>- P1: return
     P1->>+ P105: calls
     P105-->>- P1: return
     P1->>+ P107: calls
     P107-->>- P1: return
-    P1->>+ P167: calls
-    P167-->>- P1: return
-    P1->>+ P109: calls
-    P109-->>- P1: return
     P1->>+ P168: calls
     P168-->>- P1: return
+    P1->>+ P109: calls
+    P109-->>- P1: return
     P1->>+ P169: calls
     P169-->>- P1: return
     P1->>+ P170: calls

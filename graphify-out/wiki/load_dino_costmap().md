@@ -25,27 +25,27 @@ sequenceDiagram
     participant P16 as path_profile()
     participant P17 as sh()
     participant P18 as load_frames()
-    participant P19 as wait_for_gpu()
-    participant P20 as run_checked()
-    participant P21 as cmd_run()
-    participant P22 as fuse_footprints()
-    participant P23 as .cell_of()
-    participant P24 as path_label_fractions()
-    participant P25 as test_views_field_and_dino_path_with_stub()
-    participant P26 as first_git_date()
-    participant P27 as git_tracked_counts()
-    participant P28 as unreal_processes()
-    participant P29 as straight_path()
-    participant P30 as .xy_of()
-    participant P31 as test_paper_table1_paired_comparison()
-    participant P32 as main()
-    participant P33 as port_owners()
-    participant P34 as main()
+    participant P19 as surface_map()
+    participant P20 as wait_for_gpu()
+    participant P21 as run_checked()
+    participant P22 as cmd_run()
+    participant P23 as fuse_footprints()
+    participant P24 as .cell_of()
+    participant P25 as path_label_fractions()
+    participant P26 as test_views_field_and_dino_path_with_stub()
+    participant P27 as first_git_date()
+    participant P28 as git_tracked_counts()
+    participant P29 as unreal_processes()
+    participant P30 as straight_path()
+    participant P31 as .xy_of()
+    participant P32 as test_paper_table1_paired_comparison()
+    participant P33 as main()
+    participant P34 as port_owners()
     participant P35 as main()
-    participant P36 as patch_inside()
-    participant P37 as git_commit()
-    participant P38 as _get_git_commit()
-    participant P39 as surface_map()
+    participant P36 as main()
+    participant P37 as patch_inside()
+    participant P38 as git_commit()
+    participant P39 as _get_git_commit()
     participant P40 as ground_footprint()
     participant P41 as rec_status_loop()
     participant P42 as truth_medians()
@@ -391,8 +391,8 @@ sequenceDiagram
     P87-->>- P1: return
     P1->>+ P88: calls
     P88-->>- P1: return
-    P1->>+ P21: calls
-    P21-->>- P1: return
+    P1->>+ P22: calls
+    P22-->>- P1: return
     P1->>+ P89: calls
     P89-->>- P1: return
     P1->>+ P90: calls
@@ -405,16 +405,16 @@ sequenceDiagram
     P93-->>- P1: return
     P1->>+ P18: calls
     P18-->>- P1: return
-    P1->>+ P25: calls
-    P25-->>- P1: return
+    P1->>+ P26: calls
+    P26-->>- P1: return
     P1->>+ P94: calls
     P94-->>- P1: return
     P1->>+ P95: calls
     P95-->>- P1: return
     P1->>+ P96: calls
     P96-->>- P1: return
-    P1->>+ P24: calls
-    P24-->>- P1: return
+    P1->>+ P25: calls
+    P25-->>- P1: return
     P1->>+ P97: calls
     P97-->>- P1: return
     P1->>+ P98: calls
@@ -423,8 +423,8 @@ sequenceDiagram
     P99-->>- P1: return
     P1->>+ P100: calls
     P100-->>- P1: return
-    P1->>+ P26: calls
-    P26-->>- P1: return
+    P1->>+ P27: calls
+    P27-->>- P1: return
     P1->>+ P101: calls
     P101-->>- P1: return
     P1->>+ P102: calls
@@ -443,8 +443,8 @@ sequenceDiagram
     P108-->>- P1: return
     P1->>+ P109: calls
     P109-->>- P1: return
-    P1->>+ P31: calls
-    P31-->>- P1: return
+    P1->>+ P32: calls
+    P32-->>- P1: return
     P1->>+ P110: calls
     P110-->>- P1: return
     P1->>+ P111: calls
@@ -473,8 +473,8 @@ sequenceDiagram
     P122-->>- P1: return
     P1->>+ P123: calls
     P123-->>- P1: return
-    P1->>+ P32: calls
-    P32-->>- P1: return
+    P1->>+ P33: calls
+    P33-->>- P1: return
     P1->>+ P124: calls
     P124-->>- P1: return
     P1->>+ P125: calls
@@ -491,16 +491,16 @@ sequenceDiagram
     P130-->>- P1: return
     P1->>+ P131: calls
     P131-->>- P1: return
-    P1->>+ P34: calls
-    P34-->>- P1: return
-    P1->>+ P132: calls
-    P132-->>- P1: return
     P1->>+ P35: calls
     P35-->>- P1: return
+    P1->>+ P132: calls
+    P132-->>- P1: return
+    P1->>+ P36: calls
+    P36-->>- P1: return
     P1->>+ P133: calls
     P133-->>- P1: return
-    P1->>+ P37: calls
-    P37-->>- P1: return
+    P1->>+ P38: calls
+    P38-->>- P1: return
     P1->>+ P134: calls
     P134-->>- P1: return
     P1->>+ P135: calls

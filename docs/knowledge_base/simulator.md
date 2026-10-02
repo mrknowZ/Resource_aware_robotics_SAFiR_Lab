@@ -256,3 +256,21 @@
 - **Workaround (verified):** `moveToZAsync` to the station height, then `simSetVehiclePose(station, ignore_collision=True)`,
   then `hoverAsync` → 9.9 m above the Husky, follower and `drivecheck` PASS (`results/20261002_paper_completion/WORKLOG.md`).
 - **Open:** make the survey's return leg re-issue its move like the outbound legs, and detect a collision there.
+- **Update 2026-10-02 evening (E4 site search):** the wall also blocks the drone at LOW altitude south-west of the
+  play area: a 60 m survey of (−150, −300) stopped at (−121, −238, z −49), collision `BlockingVolume_1`; a 60 m survey of
+  (−325, 40) stopped 34 m short. The same point (−150, −300) WAS reached at 120 m (over the wall). The actor reports
+  centre (134, 118, z −39) and scale 229 × 229 × 56 (`simGetObjectPose/Scale`), which does not by itself give its shape.
+  **Rule:** choose test sites only where a survey at the working altitude (≤ 60 m) reaches the point (`reached: true`);
+  P5 was rejected for E4 for this reason (`results/20261002_paper_completion/WORKLOG.md`, "resumed 19:20").
+
+### The "purple line" south of Locations D / E is a raised object, 2.5–6 m above the ground (2026-10-02)
+- **What:** the thin purplish line seen in surveys near N −290…−310 (Track D no-go line) stands **2.5–5.8 m above the
+  ground** in the 60 m survey depth (`experiments/20261002_e4site_survey/W/top_depth.npy`) — a pipe or wire, not paint.
+  It runs N ≈ −290 at E −10 → −294 at E −1 → −298 at E 17 → −300 at E 26. Keep it as a no-go line
+  (`plan_drive_paths.py --no-go`).
+- **Depth geometry (a mistake made and corrected while finding this):** the survey's DepthPlanar image is NOT the 60°
+  scene camera: camera "3" in `settings.json` configures only ImageType 0 (Scene, 1280², 60°), so DepthPlanar uses
+  AirSim's default **256 × 144, 90° horizontal FOV, square pixels** (f = 128 px; at 60 m it covers 120 × 67 m). This is
+  what `plan_drive_paths.py --depth-hfov 90` already assumes. Mapping it with the 60° scene FOV puts features in the
+  wrong place (the line appeared ~6 m north of where the photo shows it); a first "fix" (60° horizontal, stretched
+  vertical) only happened to fit the line's slope and was wrong. With 90° / square pixels, depth and photo agree.

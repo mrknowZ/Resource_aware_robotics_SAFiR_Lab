@@ -1,6 +1,6 @@
 # run()
 
-> God node · 43 connections · [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L174)
+> God node · 43 connections · [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L191)
 
 ## Call Trace Diagram
 
@@ -189,18 +189,18 @@ sequenceDiagram
     participant P180 as main()
     participant P181 as dijkstra()
     participant P182 as path_profile()
-    participant P183 as wait_for_gpu()
-    participant P184 as run_checked()
-    participant P185 as fuse_footprints()
-    participant P186 as .cell_of()
-    participant P187 as git_tracked_counts()
-    participant P188 as unreal_processes()
-    participant P189 as straight_path()
-    participant P190 as .xy_of()
-    participant P191 as port_owners()
-    participant P192 as patch_inside()
-    participant P193 as _get_git_commit()
-    participant P194 as surface_map()
+    participant P183 as surface_map()
+    participant P184 as wait_for_gpu()
+    participant P185 as run_checked()
+    participant P186 as fuse_footprints()
+    participant P187 as .cell_of()
+    participant P188 as git_tracked_counts()
+    participant P189 as unreal_processes()
+    participant P190 as straight_path()
+    participant P191 as .xy_of()
+    participant P192 as port_owners()
+    participant P193 as patch_inside()
+    participant P194 as _get_git_commit()
     participant P195 as ground_footprint()
     participant P196 as rec_status_loop()
     participant P197 as truth_medians()
@@ -613,42 +613,42 @@ sequenceDiagram
     P183-->>- P0: return
     P0->>+ P184: calls
     P184-->>- P0: return
-    P0->>+ P84: calls
-    P84-->>- P0: return
     P0->>+ P185: calls
     P185-->>- P0: return
+    P0->>+ P84: calls
+    P84-->>- P0: return
     P0->>+ P186: calls
     P186-->>- P0: return
+    P0->>+ P187: calls
+    P187-->>- P0: return
     P0->>+ P94: calls
     P94-->>- P0: return
     P0->>+ P90: calls
     P90-->>- P0: return
     P0->>+ P99: calls
     P99-->>- P0: return
-    P0->>+ P187: calls
-    P187-->>- P0: return
     P0->>+ P188: calls
     P188-->>- P0: return
     P0->>+ P189: calls
     P189-->>- P0: return
     P0->>+ P190: calls
     P190-->>- P0: return
+    P0->>+ P191: calls
+    P191-->>- P0: return
     P0->>+ P108: calls
     P108-->>- P0: return
     P0->>+ P123: calls
     P123-->>- P0: return
-    P0->>+ P191: calls
-    P191-->>- P0: return
+    P0->>+ P192: calls
+    P192-->>- P0: return
     P0->>+ P132: calls
     P132-->>- P0: return
     P0->>+ P134: calls
     P134-->>- P0: return
-    P0->>+ P192: calls
-    P192-->>- P0: return
-    P0->>+ P136: calls
-    P136-->>- P0: return
     P0->>+ P193: calls
     P193-->>- P0: return
+    P0->>+ P136: calls
+    P136-->>- P0: return
     P0->>+ P194: calls
     P194-->>- P0: return
     P0->>+ P195: calls
@@ -681,9 +681,9 @@ sequenceDiagram
 - [[path_profile()]] `INFERRED`
 - [[sh()]] `INFERRED`
 - [[load_frames()]] `EXTRACTED`
+- [[surface_map()]] `EXTRACTED`
 - [[wait_for_gpu()]] `INFERRED`
 - [[run_checked()]] `INFERRED`
-- [[cmd_run()]] `INFERRED`
 
 ### contains
 - [[build_costmap.py]] `EXTRACTED`

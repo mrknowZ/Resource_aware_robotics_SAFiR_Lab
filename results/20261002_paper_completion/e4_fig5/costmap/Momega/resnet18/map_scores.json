@@ -1,0 +1,59 @@
+{
+ "metric": "Momega",
+ "truth_source": "datasets/20261002_paper_pair_drone_ACD_r7",
+ "truth": {
+  "fine_gravel": {
+   "n": 251,
+   "median": 0.19883163913500512,
+   "mean": 0.20219299104970787
+  },
+  "boundary": {
+   "n": 601,
+   "median": 0.10437746397769955,
+   "mean": 0.14359363797338867
+  },
+  "smooth": {
+   "n": 287,
+   "median": 0.034883579522271044,
+   "mean": 0.04327717988917812
+  },
+  "coarse_rock": {
+   "n": 241,
+   "median": 0.3718066665521282,
+   "mean": 0.38507934767977636
+  }
+ },
+ "regions": {
+  "coarse_rock": {
+   "cells": 1501,
+   "pred_mean": 0.2763346599568856,
+   "pred_p10": 0.16588360842373986,
+   "pred_p90": 0.36598418556835727,
+   "measured_median": 0.3718066665521282
+  },
+  "fine_gravel": {
+   "cells": 1504,
+   "pred_mean": 0.1806284460653532,
+   "pred_p10": 0.1508993218639528,
+   "pred_p90": 0.20984008780007574,
+   "measured_median": 0.19883163913500512
+  },
+  "outside": {
+   "cells": 19432,
+   "pred_mean": 0.1557289797989785,
+   "pred_p10": 0.090632806692619,
+   "pred_p90": 0.23615967823914755,
+   "measured_median": null
+  },
+  "smooth": {
+   "cells": 7621,
+   "pred_mean": 0.13050639440813125,
+   "pred_p10": 0.08618420255118582,
+   "pred_p90": 0.17724934906167708,
+   "measured_median": 0.034883579522271044
+  }
+ },
+ "strip_cells_rmse_vs_measured_median": 0.10150556325657391,
+ "constant_rmse_vs_measured_median": 0.1395510783371155,
+ "strip_order_correct": true
+}

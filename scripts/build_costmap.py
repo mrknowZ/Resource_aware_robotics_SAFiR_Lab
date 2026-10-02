@@ -154,11 +154,28 @@ def surface_map(grid, layout):
     hi_n = max(max(p[0] for p in s['polygon_ne_m']) for s in layout['strips'])
     lo_e = min(min(p[1] for p in s['polygon_ne_m']) for s in layout['strips'])
     hi_e = max(max(p[1] for p in s['polygon_ne_m']) for s in layout['strips'])
-    lab[(gy >= lo_n) & (gy <= hi_n) & (gx >= lo_e) & (gx <= hi_e)] = 'gap'   # between strips, inside the track
+    # Field layouts (scripts/make_field_spec.py: round blobs, no smooth strip): the bare ground between blobs IS the
+    # smooth surface (build_test_track fills 'smooth' with nothing), so it is labelled 'smooth', not 'gap'.
+    field = not any(s['surface'] == 'smooth' for s in layout['strips'])
+    lab[(gy >= lo_n) & (gy <= hi_n) & (gx >= lo_e) & (gx <= hi_e)] = 'smooth' if field else 'gap'
     for s in layout['strips']:
-        n = [p[0] for p in s['polygon_ne_m']]; e = [p[1] for p in s['polygon_ne_m']]
-        lab[(gy >= min(n)) & (gy <= max(n)) & (gx >= min(e)) & (gx <= max(e))] = s['surface']
+        poly = s['polygon_ne_m']; n = [p[0] for p in poly]; e = [p[1] for p in poly]
+        if len(poly) == 4:   # axis-aligned strip rectangle: bounding box, as before
+            lab[(gy >= min(n)) & (gy <= max(n)) & (gx >= min(e)) & (gx <= max(e))] = s['surface']
+        else:                # blob polygon: point-in-polygon
+            lab[_inside_polygon(gy, gx, poly)] = s['surface']
     return lab
+
+
+def _inside_polygon(gy, gx, poly):
+    """Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...]."""
+    inside = np.zeros(np.shape(gy), dtype=bool)
+    for (n1, e1), (n2, e2) in zip(poly, poly[1:] + poly[:1]):
+        crosses = (n1 > gy) != (n2 > gy)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            e_at = e1 + (gy - n1) * (e2 - e1) / (n2 - n1)
+        inside ^= crosses & (gx < e_at)
+    return inside
 
 
 def truth_medians(dataset_dir, metric):

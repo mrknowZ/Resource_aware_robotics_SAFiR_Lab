@@ -12,6 +12,11 @@ so its paths can cross trees or the fence. Before driving a path, cells are bloc
   * they lie south of the fence line + --fence-margin (the track's lane-start rule);
   * the cost map or the depth has no data there.
 Planning cost = predicted label (as in build_costmap.py); edge = length * (w + mean cell cost).
+  --normalise-cost: cost = (prediction - train min) / (train max - train min), the model's own [0, 1] sigmoid scale
+  (min/max from <costmap_dir>/patches.json train_config.normalization), so different metrics plan on the same scale
+  against the same distance weight (E4, paper Fig. 5).
+Paths: 'straight' (start-goal line), 'planned' (Dijkstra on the cost) and 'shortest' (Dijkstra on distance only,
+avoiding the same obstacle / no-go / no-data cells: the shortest FEASIBLE path, the E4 baseline).
 
 Inputs : <costmap_dir>/costmap.npz (from build_costmap.py), the same survey frames (.png name; .json and .depth.npy
          beside it), start/goal (E, N).
@@ -69,6 +74,7 @@ def main():
                     help='extra no-go line N = N0 + SLOPE * (E - E0); SIDE north|south = the side that is blocked '
                          '(plus --fence-margin). Repeatable. 2026-10-02: second test location (fences north and west)')
     ap.add_argument('--waypoint-spacing', type=float, default=1.0)
+    ap.add_argument('--normalise-cost', action='store_true', help='plan on the min-max normalised prediction [0, 1]')
     a = ap.parse_args()
 
     z = np.load(a.costmap_dir / 'costmap.npz', allow_pickle=False)
@@ -94,7 +100,11 @@ def main():
         fence |= (gy > line - a.fence_margin) if side == 'north' else (gy < line + a.fence_margin)
     unknown = ~np.isfinite(z['mean']) | ~seen
     blocked = obstacles | fence | unknown
-    cost = np.where(blocked, np.nan, z['mean'])
+    pred = z['mean']
+    if a.normalise_cost:
+        norm = json.loads((a.costmap_dir / 'patches.json').read_text())['train_config']['normalization']
+        pred = (pred - norm['min']) / (norm['max'] - norm['min'])
+    cost = np.where(blocked, np.nan, pred)
     start, goal = grid.cell_of(a.start), grid.cell_of(a.goal)
     for name, c in (('start', start), ('goal', goal)):
         why = [k for k, m in (('obstacle', obstacles), ('fence', fence), ('unknown', unknown)) if m[c]]
@@ -106,12 +116,14 @@ def main():
     surface = z['surface']
     plan = {'costmap_dir': str(a.costmap_dir), 'frames': [str(p) for p in a.frames], 'settings': {
                 k: getattr(a, k) for k in ('start', 'goal', 'distance_weight', 'depth_hfov', 'tall', 'sharp', 'steep',
-                                           'inflate', 'driven_area', 'fence', 'fence_margin', 'no_fence', 'no_go', 'waypoint_spacing')},
+                                           'inflate', 'driven_area', 'fence', 'fence_margin', 'no_fence', 'no_go', 'waypoint_spacing',
+                                           'normalise_cost')},
             'blocked_cells': {'obstacle': int(obstacles.sum()), 'fence': int(fence.sum()), 'unknown': int(unknown.sum()),
                               'total': int(blocked.sum()), 'of': int(blocked.size)},
             'frame_note': 'E,N = AirSim NED y,x of the session (Husky frame); ned = [N, E]', 'paths': {}}
     paths = {'straight': straight_path(start, goal),
-             'planned': dijkstra(cost, start, goal, grid.cell, a.distance_weight)[0]}
+             'planned': dijkstra(cost, start, goal, grid.cell, a.distance_weight)[0],
+             'shortest': dijkstra(np.where(blocked, np.nan, 0.0), start, goal, grid.cell, 1.0)[0]}
     for name, path in paths.items():
         wp, length = waypoints(grid, path, a.waypoint_spacing)
         crossed = {k: int(sum(bool(m[p]) for p in path)) for k, m in
@@ -121,6 +133,8 @@ def main():
                'blocked_cells_crossed': crossed}
         if not unknown[tuple(np.array(path).T)].any():
             rec['predicted'] = path_profile(path, z['mean'], grid.cell)
+            if a.normalise_cost:
+                rec['predicted_normalised'] = path_profile(path, pred, grid.cell)
         plan['paths'][name] = rec
     (a.out / 'drive_plan.json').write_text(json.dumps(plan, indent=1))
     print(json.dumps({'blocked': plan['blocked_cells'], 'paths': {k: {kk: v[kk] for kk in
@@ -131,7 +145,7 @@ def main():
     ax.imshow(np.ma.masked_invalid(z['mean']), origin='lower', extent=grid.extent(), cmap='magma', vmin=0, vmax=1.6)
     over = np.zeros(grid.shape + (4,)); over[obstacles] = [0, 1, 1, .55]; over[fence] = [1, 1, 1, .45]
     ax.imshow(over, origin='lower', extent=grid.extent())
-    for name, st in (('straight', 'w--'), ('planned', 'c-')):
+    for name, st in (('straight', 'w--'), ('planned', 'c-'), ('shortest', 'y:')):
         wp = np.array(plan['paths'][name]['waypoints_en'])
         ax.plot(wp[:, 0], wp[:, 1], st, lw=2.2, label=f"{name} ({plan['paths'][name]['length_m']:.1f} m)")
     ax.plot(*a.start, 'o', c='lime', ms=8, mec='k'); ax.plot(*a.goal, '*', c='yellow', ms=14, mec='k')

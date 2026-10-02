@@ -25,27 +25,27 @@ sequenceDiagram
     participant P16 as path_profile()
     participant P17 as sh()
     participant P18 as load_frames()
-    participant P19 as wait_for_gpu()
-    participant P20 as run_checked()
-    participant P21 as cmd_run()
-    participant P22 as fuse_footprints()
-    participant P23 as .cell_of()
-    participant P24 as path_label_fractions()
-    participant P25 as test_views_field_and_dino_path_with_stub()
-    participant P26 as first_git_date()
-    participant P27 as git_tracked_counts()
-    participant P28 as unreal_processes()
-    participant P29 as straight_path()
-    participant P30 as .xy_of()
-    participant P31 as test_paper_table1_paired_comparison()
-    participant P32 as main()
-    participant P33 as port_owners()
-    participant P34 as main()
+    participant P19 as surface_map()
+    participant P20 as wait_for_gpu()
+    participant P21 as run_checked()
+    participant P22 as cmd_run()
+    participant P23 as fuse_footprints()
+    participant P24 as .cell_of()
+    participant P25 as path_label_fractions()
+    participant P26 as test_views_field_and_dino_path_with_stub()
+    participant P27 as first_git_date()
+    participant P28 as git_tracked_counts()
+    participant P29 as unreal_processes()
+    participant P30 as straight_path()
+    participant P31 as .xy_of()
+    participant P32 as test_paper_table1_paired_comparison()
+    participant P33 as main()
+    participant P34 as port_owners()
     participant P35 as main()
-    participant P36 as patch_inside()
-    participant P37 as git_commit()
-    participant P38 as _get_git_commit()
-    participant P39 as surface_map()
+    participant P36 as main()
+    participant P37 as patch_inside()
+    participant P38 as git_commit()
+    participant P39 as _get_git_commit()
     participant P40 as ground_footprint()
     participant P41 as rec_status_loop()
     participant P42 as truth_medians()
@@ -341,10 +341,10 @@ sequenceDiagram
     P90-->>- P1: return
     P1->>+ P91: calls
     P91-->>- P1: return
+    P1->>+ P24: calls
+    P24-->>- P1: return
     P1->>+ P23: calls
     P23-->>- P1: return
-    P1->>+ P22: calls
-    P22-->>- P1: return
     P1->>+ P92: calls
     P92-->>- P1: return
     P1->>+ P93: calls

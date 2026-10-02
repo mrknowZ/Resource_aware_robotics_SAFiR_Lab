@@ -339,3 +339,58 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
     (view the sheets) and `scripts/dataset_stats.py`. Builds are CPU only (no simulator, no GPU).
 - 16:10 UTC (main): session PAUSED by the user. GPU_HOLD removed (no GPU job running). W5 and W6 stopped at safe points; their PAUSED entries above hold the exact resume commands.
 - 16:15 UTC (main): drone stuck on the invisible map wall `BlockingVolume_1` after the E4 survey; freed by teleport (knowledge base `simulator.md`); follower PID 43845; `drivecheck` PASS (Husky 3.15 m, drone 10.0 m).
+- 19:21 UTC (main): RESUMED by the user. W5 remaining builds started in background (CPU; registration/logs/resume_1920.log). GPU_HOLD set for E4 simulator work (site E closer survey).
+
+## Main session — resumed 19:20 UTC (E4 site, W5 builds, final models)
+- 19:20: simulator found hung in its exit (window closed 17:55 UTC; RPC ports closed; log ends "Tearing down SDL") →
+  `rae sim stop`, `scripts/run_australia_simulation.sh all` → PASS (drone 10.0 m, Husky at rest). Track D objects gone
+  (not needed: D data complete).
+- 19:21–19:27: W5 resume (`registration/logs/resume_1920.log`): loc_tilt A / C / D_r7 + merge all completed. Tilt
+  builds A 514 / C 429 / D_r7 500 samples, H4 oracle PASS each, robot check removes 0 (level builds needed exclusions).
+  Merged: `20261002_paper_pair_{drone,front}_ACD_r7` 1380 (A 493, C 405, D 482), `_mpsim` 1379, `_ACD_r7_tiltreg` 1443
+  (A 514, C 429, D 500), `_tiltreg_mpsim` 1442.
+- **E4 site E — P5 (N −150, E −300) rejected:** a 60 m survey stopped 71 m short: the drone hit `BlockingVolume_1` at
+  (−121, −238, z −49) — P5 lies beyond the map's invisible wall (reached at 120 m only by flying over it). A second
+  candidate S (−325, 40) also stopped 34 m short (same wall, south of the purple line). Sites outside the wall would need
+  teleports for every drone leg → not used.
+- **Site E = W (N −280, E 25)**, 60 m survey `experiments/20261002_e4site_survey/W/` (reached, miss 0.46 m): open flat
+  bare ground west of Track D, never driven. Survey depth (AirSim default DepthPlanar: 256×144, 90° HFOV, square
+  pixels — first mapped with the scene camera's 60° by mistake, corrected; knowledge base `simulator.md`) gives ground
+  heights −0.1…+0.2 m everywhere in the box; trees north of N −266 (one at ≈ (−263, 42), ≈ 3 m from the NE corner);
+  the "purple line" (also seen at D) is a RAISED object 2.5–5.8 m above the ground (pipe/wire) running N −290 (E −10)
+  → −294 (E −1) → −300 (E 26), ≥ 5 m south of the box → no-go line, as at D.
+- **Field E:** `make_field_spec.py --box -286 -269 0 44 --rock 3 --gravel 3 --radius 3.2 --gap 2.5 --seed 4`
+  (`e4_fig5/field_E_spec.json`). **Declared deviation from the pre-registered ≈40×30 m box:** 17 × 44 m (canopy north,
+  raised line south, ≥ 3 m clearance kept); first try E 2…40 could not fit 6 blobs → widened east to E 44 (ground clear
+  to E 47), blob size/gap/seed unchanged. Blobs: gravel B1 (−277.7, 6.6), B2 (−282.6, 23.9), B3 (−279.7, 40.4); rock B4
+  (−273.1, 27.1, under deep tree shadow), B5 (−272.6, 13.9), B6 (−282.7, 14.7).
+- **Start/goal fixed from the layout only, before any prediction:** start (N −273, E −3) → goal (N −273, E 47), 50 m
+  straight crossing rock B5 and B4 (the N −277.5 line would cross gravel only). Deviation: 50 m vs ≈35–40 m planned.
+- Build `e4_fig5/field_E/` (`field_E_build.txt`): 2067 objects (564 per gravel, 125 per rock blob), collision ground
+  survey NaN 0, parked IMU 54.4/s (OK ≥ 33; lower than D's 105/s — W5 CPU builds + RViz were running).
+- Frames `e4_fig5/take_frames.sh` → `field_E/frames/` 8 frames (N −273/−282 × E 6/17/28/39), 20.7–20.9 m, 18.7–18.8
+  mm/px, tilt 0.10°, all settled; all 6 blobs visible. Follower restarted (PID 196357).
+- 19:45: GPU_HOLD removed (simulator idle, no capture). Final ResNet18 models Mz / Momega (ACD_r7) and Mp_sim
+  (ACD_r7_mpsim), level registration, seed 0, 100 epochs → `models/20261002_paper_final/` (`train_final.sh`, `.log`).
+- 19:45–19:50: final models (`models/20261002_paper_final/train_final.log`; 90/10 split by patch, best epoch):
+  Mz val RMSE 0.351 vs constant 0.687 (best epoch 77); Momega 0.0797 vs 0.151 (60); Mp_sim 0.115 vs 0.353 (100 — still
+  improving). Mp_sim's skill is NOT evidence of terrain sensing (the proxy follows the controller; scored against the
+  prior-throttle baseline in the W6 queue). ~1.5 min per model.
+- Code (opt-in / field-only, strip behaviour unchanged): `build_costmap.surface_map` — blob polygons by point-in-polygon,
+  bare ground inside a field (no smooth strip) = 'smooth' (test `scripts/tests/test_build_costmap_surface_map.py`, 2
+  pass); `plan_drive_paths.py --normalise-cost` (plan on the model's [0, 1] scale from patches.json train min/max) and a
+  'shortest' path (distance-only Dijkstra with the same blocked cells = the pre-registered E4 baseline).
+- 20:01: Mz map of field E (`e4_fig5/costmap/Mz/resnet18/`): order smooth 0.26 < gravel 0.76 < rock 0.98 (correct on an
+  unseen field); RMSE vs the TRAINING sites' surface medians 0.38 (constant 0.65); compressed (rock under-, smooth
+  over-predicted). **False positive:** the deep tree shadow N −262…−275, E 18–33 is predicted rough (≈ 1.2–1.4); it
+  overlaps rock B4. The raised line (SW corner) is also predicted rough (it is blocked as no-go anyway).
+- 20:05 UTC (main): W6 resume queue lanes 1 (E1 P pooled ACD_r7) and 2 (E1 S LOLO) started (`w6_queue/resume_queue.sh`, logs `w6_queue/resume_lane*.log`); jobs pause on GPU_HOLD.
+- 20:24 UTC (main): Momega map order correct, RMSE vs training medians 0.102 (const 0.140); Mp_sim map RMSE 0.376 vs const 0.129 — worse than constant: training-site Mp_sim medians are smooth 0.84 > gravel 0.77 > rock 0.75 (faster driving on smooth), the map predicts rock highest. Plans (`run_plan.sh`, `plan_*/`): baseline 'shortest' = straight 50.0 m (12.5 m rock); Mz 53.5 m all bare; Momega 53.5 m (0.35 m gravel); Mp_sim 55.2 m (2.8 m gravel); 0 obstacle cells crossed. GPU_HOLD set for the drive test.
+- 20:25 UTC (main): pre-drive live check: drivecheck PASS (Husky 3.19 m, drone 10.0 m); training yielding (GPU_HOLD); parked IMU 52.6–53.8/s (gate ≥ 33; already 54.4 at build — scene-related, not GPU: RViz stopped, no change). Drive test `run_drive_test.sh` started (log `run_drive_test.log`).
+- 20:26–20:49 UTC (main): **E4 drive test 12/12 PASS, 0 retries** (`e4_fig5/run_drive_test.log`). Analysis
+  `e4_fig5/drive_test_analysis/` + `E4_REPORT.md` (`e4_report.py`), figure `e4_fig5/fig5_field_E.png`, write-up
+  `e4_fig5/RESULTS.md`. Mz path Mz×m ratio ≤ 0.003 → PASS; Momega path 0.07–0.08 → PASS. **Mp_sim prediction ("no
+  saving") FAILED:** Mp_sim path 0.70–0.79 of baseline commanded energy — but Mz/Momega paths also save 0.77–0.87, so
+  the saving is from avoiding rock; baseline bare-ground windows next to rock cost 2.10 vs 1.41–1.73 (controller
+  recovery after rock, not proven). Recorded as a failed prediction, not as Mp_sim map skill.
+- 20:50 UTC (main): post-drive live check PASS (drone 10.0 m, Husky at rest), follower PID 253122. GPU_HOLD removed; lanes 3 (Region A + pooled tiltreg) and 4 (per-location A/C/D_r7, then tiltreg LOLO) started.

@@ -62,3 +62,10 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   matches the adapter, mapper and rviz2 by their own command lines, so orphans are found; stop = SIGINT to the launch,
   then SIGTERM, then SIGKILL to every matched PID. **Evidence:** start → stop "RViz stopped (SIGINT, 1 s)", no process
   left; `results/20261001_step3_outcome_drives/WORKLOG.md` Step 8.
+
+### `pkill -f <script>` inside a one-line command kills that command's own shell (2026-10-02)
+- **What happened:** `pkill -INT -f drone_follow.py; sleep 2; run_drive_test.sh ...` exited 1 at once, no log written.
+- **Why:** `pkill -f` matches full command lines; the agent's `bash -c '... drone_follow.py ...'` wrapper contains the
+  pattern, so pkill signalled its own shell (same cause as W6's "spurious GPU-guard pauses" from `pgrep -f`).
+- **Fix:** stop processes by PID (`pgrep -f` → check → `kill <pid>`), or a pattern that cannot match the caller
+  (e.g. `pkill -f '[d]rone_follow.py'`). Evidence: `results/20261002_paper_completion/WORKLOG.md` (E4 drive start).
