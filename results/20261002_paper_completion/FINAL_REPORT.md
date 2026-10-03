@@ -1,5 +1,7 @@
 # Fortin et al. (arXiv 2409.18253) reproduced in simulation — final report (2026-10-03)
 
+_Corrected 2026-10-03 evening: four statements that said more than their tables (found by the paper-outline review, verified against the tables) were narrowed; see WORKLOG._
+
 **Simulation only** (HERCULES / Cosys-AirSim, Unreal 5.4, map RuralAustralia_Example_01, Clearpath Husky + drone).
 Nothing here is a real-robot result. Plan fixed before the data: `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.md`;
 every step: `WORKLOG.md` (this folder); agents: `AGENTS_REPORT.md`. Commits 7a49b60 … 2e7a919 (not pushed).
@@ -19,15 +21,15 @@ every step: `WORKLOG.md` (this folder); agents: `AGENTS_REPORT.md`. Commits 7a49
 
 | Paper | Our result | Verdict |
 |---|---|---|
-| **Table I**: drone (UAV) beats the front camera (UGV) | Region A, P: front better (ResNet18 Mz −31 %). Pooled A/C/D, P: front better for ResNet18 (−26 %), tie for DINO. Strict S: tie for every model | **Not reproduced** with the uncorrected drone images |
-| (cause found) | The simulated drone camera has **no gimbal**: when the drone tilts, patches land in the wrong place. Tilt-aware registration lowers drone error on every split (e.g. strict Mz: ResNet18 0.516 → 0.490, DINOv3 0.486 → 0.450, CIs exclude 0) | Cause confirmed (prediction 1 ✔) |
+| **Table I**: drone (UAV) beats the front camera (UGV) | Region A, P: front better (ResNet18 Mz −31 %). Pooled A/C/D, P: front better for ResNet18 (−26 %), tie for DINO. Strict S: no reliable difference on Mz for any model; on Mω DINOv2 already favours the drone (+9.7 % [+0.3, +18.7]) | **Not reproduced** with the uncorrected drone images |
+| (cause found) | The simulated drone camera has **no gimbal**: when the drone tilts, patches land in the wrong place. Tilt-aware registration lowers drone error wherever it is reliable: all three models on strict Mz (ResNet18 0.516 → 0.490, DINOv3 0.486 → 0.450, CIs exclude 0), ResNet18 on every split; for DINO under P and for most DINO Mω rows the difference is not reliable | Cause confirmed (prediction 1 ✔) |
 | Table I with tilt-corrected drone images | Front lead shrinks (P pooled: −26 % → −18 %; Region A Mz: −31 % → −17 %). Strict S: tie for Mz; **Mω: drone better with DINOv2 (+14 %) and DINOv3 (+12 %)** — the paper's direction | **Partly reproduced** (prediction 2 ✔) |
-| **Fig. 3**: front camera good only close to the robot | DINOv2/v3 front camera better than drone up to ~4–5 m and reliably worse from 5–6 m (Mz); ResNet18 front stays better to ~9 m | **Reproduced** for DINO; not for ResNet18 |
+| **Fig. 3**: front camera good only close to the robot | DINOv2/v3 front camera not reliably different from the drone up to ~5 m and reliably worse from 5–6 m (Mz); ResNet18 front stays better to ~9 m | **Reproduced** for DINO; not for ResNet18 |
 | **Fig. 4**: blurring drone images hurts | Blur **helps** the drone model (best ≈ 3–8 m equivalent: −0.03 RMSE), with and without tilt correction | **Opposite**; not explained by misregistration (prediction 3 ✘) |
 | **Fig. 5**: per-metric maps from aerial images give paths that avoid rough ground | Unseen field E, final models trained on A/C/D: Mz path Mz × m ≤ 0.3 % and Mω path Mω × m 7–8 % of the straight path, in all 3 rounds; 3–7 % longer; 12/12 drives PASS | **Reproduced** (Mz, Mω) |
 | Fig. 5, power (Mp) | Mp_sim map worse than a constant; Mp_sim path saved 21–30 % commanded energy, but the Mz / Mω paths saved 13–23 % too → the saving comes from avoiding rock, not from the map | **Not reproducible** (no power in the simulator) |
 | Power predicted from images | A regression on the previous 5 s of throttle predicts Mp_sim far better (strict: 0.115) than any image model (0.44–0.45, worse than constant) | Mp_sim is a controller signal, not terrain |
-| Transfer to new places (not in paper) | Mz and Mω beat the constant at every held-out location, both cameras, all models | **Works** |
+| Transfer to new places (not in paper) | Drone view: Mz and Mω beat the constant at every held-out location, all models. Front view fails at Location C (ResNet18 Mz and Mω, DINOv2 Mω) | **Works for the drone view** |
 
 Pre-registered predictions were scored unedited: (1) holds, (2) holds (strongly for Mz, weakly for Mω under P),
 (3) fails.
