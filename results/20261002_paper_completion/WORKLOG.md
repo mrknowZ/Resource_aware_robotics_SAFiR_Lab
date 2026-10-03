@@ -409,3 +409,13 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
   100·(UGV−UAV)/UGV ResNet18 −31.0 % [−41.9, −20.9] → −16.7 % [−25.7, −8.3]; DINOv2 −8.6 → −2.6 % (no reliable
   difference); DINOv3 −8.2 → −2.6 %. Moves toward the paper as predicted → HOLDS (direction), but does not reverse
   (front still better for ResNet18). Caveat: tiltreg pair 1501 samples vs 1437 (the 64 patches the level build dropped).
+- 03:15 UTC 2026-10-03 (main): simulator window closed 03:11 UTC (clean exit this time: 'Exiting', daemon exited without errors); drone follower stopped at the user's request to free memory. Nothing in the remaining queue needs the simulator. To drive field E again: `rae sim australia`, then rebuild with `build_test_track.py --spec e4_fig5/field_E_spec.json --seed 4` (seeded, identical).
+- 03:57 UTC (main): H_mis prediction (2), Momega (`e1_table1/regionA_p15_tiltreg/table1/TABLE1.md`): ResNet18 −25.3 % [−38.5, −12.5] → −21.7 % [−34.9, −9.6]; DINOv2 −7.8 → −3.2 %; DINOv3 −6.6 → −1.0 % — same direction as Mz but small (intervals overlap heavily). Queue 03:55: lane 1 5/6 (front_Mp_sim left), lane 3 pooled tiltreg drone Mz done, lane 4 D_r7 drone+front Mz done, blur 5/11 levels.
+- 04:10 UTC (main): lane 1 complete. **E1 (P) pooled A/C/D_r7** (`e1_table1/ACD_r7_p15/table1/TABLE1.md`), 100·(UGV−UAV)/UGV:
+  Mz ResNet18 −25.6 % [−38.7, −14.6] (UGV better), DINOv2 −1.6 %, DINOv3 −3.6 % (no reliable difference); Momega
+  ResNet18 −26.8 % [−41.4, −14.8] (UGV better), DINOv2 +1.2 %, DINOv3 −0.6 %. Per location the ResNet18 front advantage
+  is largest at D (−51 %). **Contrast with (S):** ResNet18 Mz −5.5 % [−18, +6] → the front camera's advantage appears
+  when test patches come from trained-on sites (P), and largely vanishes under transfer to an unseen location (S).
+- **Mp_sim (P)** (`mp_sim/P/`, `mp_sim_P.log`): image models beat the constant within sites (ResNet18 0.124 vs 0.336),
+  but the prior-throttle baseline 0.109 still matches/beats every model (model − prior ResNet18 drone +0.015 [−0.002,
+  +0.033], DINOv2 +0.095, DINOv3 +0.086; front similar) → no image skill beyond the controller, as under (S).
