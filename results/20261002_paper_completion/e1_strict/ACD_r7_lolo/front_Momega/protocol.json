@@ -1,0 +1,88 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261002_paper_pair_front_ACD_r7/dataset/dataset.json",
+      "sha256": "0a07a8c15734cf2d24354949a364e6d6130da13f4fc5f26a213f8a0809f5d590",
+      "domain": "synthetic",
+      "n_samples": 1380,
+      "units": "rad/s"
+    }
+  ],
+  "out": "results/20261002_paper_completion/e1_strict/ACD_r7_lolo/front_Momega",
+  "metric": "Momega",
+  "models": [
+    "resnet18",
+    "dinov2",
+    "dinov3"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "n_folds": 5,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "patch_id",
+  "folds_json": "results/20261002_paper_completion/e1_strict/folds_lolo_ACD.json",
+  "views_field": "views",
+  "blur_sigma_px": 0.0,
+  "record_fields": [],
+  "test_all_views": false,
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "threads": 4,
+  "allow_fixture": false,
+  "note": "W6 E1 pooled A/C/D_r7",
+  "no_yield": false,
+  "git_commit": "ecfc8a17996acedf0c5b91aba35f46b2e7e18120",
+  "git_dirty_tracked": true,
+  "domain": "synthetic",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "torch": "2.10.0+cu128",
+  "n_samples": 1380,
+  "n_unique_images": 7716,
+  "stored_patch_shape": [
+    3,
+    64,
+    64
+  ],
+  "views_per_sample": {
+    "min": 1,
+    "max": 7,
+    "mean": 5.591304347826087
+  },
+  "protocol": {
+    "backbone_resnet18": "ImageNet init (local weights), fully fine-tuned; head 512-256-64-1 + sigmoid",
+    "backbone_dino": "frozen, mean-pooled patch tokens standardised on the training split; head 384-256-64-1 + sigmoid",
+    "optimizer": "Adam",
+    "loss": "MSE on train-min-max-normalised labels",
+    "label_normalisation": "min-max over the fold training split (90 % part) only",
+    "pixel_preprocessing": "stored patch -> optional vertical blur -> antialiased bilinear resize -> ImageNet mean/std",
+    "selection": "best validation RMSE (normalised) over a fixed number of epochs; test never used",
+    "constant_baseline": "mean of the fold training labels",
+    "folds": "explicit (--folds-json)",
+    "view_sampling": "one of views per sample per step",
+    "eval_view": "canonical image"
+  },
+  "dino": {
+    "dinov2": {
+      "variant": "dinov2_vits14",
+      "weights_path": "/home/holetown/.cache/aerial_demo/dinov2_vits14_pretrain.pth",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+    },
+    "dinov3": {
+      "variant": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "hf_offline": "1",
+      "hf_commit": "114c1379950215c8b35dfcd4e90a5c251dde0d32"
+    }
+  }
+}

@@ -394,3 +394,18 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
   the saving is from avoiding rock; baseline bare-ground windows next to rock cost 2.10 vs 1.41–1.73 (controller
   recovery after rock, not proven). Recorded as a failed prediction, not as Mp_sim map skill.
 - 20:50 UTC (main): post-drive live check PASS (drone 10.0 m, Husky at rest), follower PID 253122. GPU_HOLD removed; lanes 3 (Region A + pooled tiltreg) and 4 (per-location A/C/D_r7, then tiltreg LOLO) started.
+- 21:17 UTC (main): first W6 result — E1 (S) LOLO drone Mz (`e1_strict/ACD_r7_lolo/drone_Mz/`): every model × seed beats the constant at every held-out location: test A const 0.683 / ResNet18 0.46–0.50 / DINOv2 0.43–0.46 / DINOv3 0.43–0.44; test C 0.706 / 0.58–0.65 / 0.58–0.59 / 0.57; test D 0.743 / 0.48–0.51 / 0.46–0.47 / 0.46–0.47. Bootstrap in `BOOTSTRAP.md`; table after the front-view job.
+- 23:55 UTC (main): **H_mis prediction (1) HOLDS** (pre-registered 15:42, scored unedited): Region A drone, same 1437 samples, paired cluster bootstrap (`e1_table1/regionA_p15_tiltreg/compare_std_vs_tiltreg_drone_{Mz,Momega}`): Mz ResNet18 0.359 → 0.310, Δ −0.048 [−0.076, −0.022]; DINOv2 Δ −0.026 [−0.048, −0.004]; DINOv3 Δ −0.021 [−0.042, −0.001]. Momega ResNet18 Δ −0.008 [−0.013, −0.003]; DINOv2/v3 no reliable difference. (2) awaits the tiltreg front eval (running); (3) awaits a tiltreg blur run. Queue state 23:52: 11 jobs done, 0 errors (`w6_queue/resume_lane*.log`).
+- 01:55 UTC 2026-10-03 (main): lane 2 complete. **E1 (S) strict LOLO, pooled A/C/D_r7** (`e1_strict/ACD_r7_lolo/table1/TABLE1.md`):
+  Mz and Momega — both views beat the constant at every held-out location; UAV vs UGV whole: ResNet18 Mz −5.5 %
+  [−18, +6], DINOv2 −0.4 %, DINOv3 −0.9 % (no reliable difference); Momega ResNet18 +2.1 %, DINOv2 +9.7 % [+0.3, +18.7]
+  (UAV better), DINOv3 +6.5 %. Per location, D: ResNet18 Mz UGV better −29 %. So under strict transfer the Region A
+  "front camera 31 % better" disappears. **Mp_sim does not transfer:** every model, both views, worse than the constant
+  under LOLO (✗).
+- **Mp_sim vs prior-throttle baseline (S)** (`mp_sim/S/`, `mp_sim_S.log`): OLS on the prior 5 s throttle RMSE 0.115
+  (constant 0.404); image models 0.44–0.45; model − prior +0.33 [+0.29, +0.39] for all three models, every location and
+  surface → **no image skill for Mp_sim; it is a controller signal** (as pre-stated: skill only if model − prior CI < 0).
+- **H_mis prediction (2), Mz** (`e1_table1/regionA_p15_tiltreg/table1_Mz/TABLE1.md` vs W3's `regionA_p15/table1`):
+  100·(UGV−UAV)/UGV ResNet18 −31.0 % [−41.9, −20.9] → −16.7 % [−25.7, −8.3]; DINOv2 −8.6 → −2.6 % (no reliable
+  difference); DINOv3 −8.2 → −2.6 %. Moves toward the paper as predicted → HOLDS (direction), but does not reverse
+  (front still better for ResNet18). Caveat: tiltreg pair 1501 samples vs 1437 (the 64 patches the level build dropped).
