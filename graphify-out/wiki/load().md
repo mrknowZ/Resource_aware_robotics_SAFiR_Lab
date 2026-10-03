@@ -16,17 +16,17 @@ sequenceDiagram
     participant P7 as build_images_manifest()
     participant P8 as main()
     participant P9 as main()
-    participant P10 as .run_cli()
-    participant P11 as train()
-    participant P12 as load_backbone()
-    participant P13 as train()
-    participant P14 as analyze_capture()
-    participant P15 as main()
+    participant P10 as main()
+    participant P11 as .run_cli()
+    participant P12 as train()
+    participant P13 as load_backbone()
+    participant P14 as train()
+    participant P15 as analyze_capture()
     participant P16 as main()
-    participant P17 as export_evaluation_artifacts()
-    participant P18 as .sample()
-    participant P19 as ._poll_entry()
-    participant P20 as main()
+    participant P17 as main()
+    participant P18 as export_evaluation_artifacts()
+    participant P19 as .sample()
+    participant P20 as ._poll_entry()
     participant P21 as main()
     participant P22 as .run()
     participant P23 as main()
@@ -545,10 +545,10 @@ sequenceDiagram
     P168-->>- P1: return
     P0->>+ P8: calls
     P8-->>- P0: return
-    P0->>+ P12: calls
-    P12-->>- P0: return
-    P0->>+ P15: calls
-    P15-->>- P0: return
+    P0->>+ P13: calls
+    P13-->>- P0: return
+    P0->>+ P16: calls
+    P16-->>- P0: return
     P0->>+ P169: calls
     P169-->>- P0: return
     P0->>+ P23: calls

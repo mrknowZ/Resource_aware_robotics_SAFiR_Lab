@@ -1,6 +1,6 @@
 # [convert() & build_images_manifest()] Cluster
 
-> 114 nodes · cohesion 0.03
+> 120 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [tilt_deg_of()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L364) (6 connections)
 - [write_pipeline_config()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L620) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py#L38) (6 connections)
-- *... and 89 more nodes in this community*
+- *... and 95 more nodes in this community*
 
 ## Relationships
 
@@ -46,12 +46,14 @@
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_contact_sheet.py](file:///home/holetown/resource_aware_exploration/scripts/pc_contact_sheet.py)
+- [/home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py](file:///home/holetown/resource_aware_exploration/scripts/run_cesium_cold_test.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
+- [/home/holetown/resource_aware_exploration/scripts/tt_strip_stats.py](file:///home/holetown/resource_aware_exploration/scripts/tt_strip_stats.py)
 
 ## Audit Trail
 
-- EXTRACTED: 333 (65%)
-- INFERRED: 183 (35%)
+- EXTRACTED: 348 (65%)
+- INFERRED: 185 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -50,16 +50,16 @@ sequenceDiagram
     participant P41 as main()
     participant P42 as main()
     participant P43 as main()
-    participant P44 as .run_cli()
-    participant P45 as train()
-    participant P46 as load_backbone()
-    participant P47 as train()
-    participant P48 as analyze_capture()
-    participant P49 as main()
-    participant P50 as export_evaluation_artifacts()
-    participant P51 as .sample()
-    participant P52 as ._poll_entry()
-    participant P53 as main()
+    participant P44 as main()
+    participant P45 as .run_cli()
+    participant P46 as train()
+    participant P47 as load_backbone()
+    participant P48 as train()
+    participant P49 as analyze_capture()
+    participant P50 as main()
+    participant P51 as export_evaluation_artifacts()
+    participant P52 as .sample()
+    participant P53 as ._poll_entry()
     participant P54 as main()
     participant P55 as .run()
     participant P56 as main()
@@ -307,10 +307,10 @@ sequenceDiagram
     P47-->>- P1: return
     P1->>+ P48: calls
     P48-->>- P1: return
-    P1->>+ P5: calls
-    P5-->>- P1: return
     P1->>+ P49: calls
     P49-->>- P1: return
+    P1->>+ P5: calls
+    P5-->>- P1: return
     P1->>+ P50: calls
     P50-->>- P1: return
     P1->>+ P51: calls
@@ -585,10 +585,10 @@ sequenceDiagram
     P177-->>- P0: return
     P0->>+ P178: calls
     P178-->>- P0: return
-    P0->>+ P44: calls
-    P44-->>- P0: return
-    P0->>+ P49: calls
-    P49-->>- P0: return
+    P0->>+ P45: calls
+    P45-->>- P0: return
+    P0->>+ P50: calls
+    P50-->>- P0: return
     P0->>+ P54: calls
     P54-->>- P0: return
     P0->>+ P7: calls

@@ -47,6 +47,7 @@ from pathlib import Path
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
 from drive_control import lane_reference, speed_command
+import gimbal
 
 DRONE_KP, DRONE_VMAX, DRONE_DEADBAND, DRONE_SMOOTH = 0.8, 5.0, 0.35, 0.30
 
@@ -124,6 +125,10 @@ def main():
     ap.add_argument("--lidar-hz", type=float, default=0.0,
                     help="also log the Husky LiDAR at this polling rate in its own process (lidar_logger.py); "
                          "0 = off (default). Driving never uses the LiDAR.")
+    ap.add_argument("--gimbal", action="store_true",
+                    help="software gimbal (E5, 2026-10-03): before every drone image, turn camera '3' so it points "
+                         "straight down with the drone's yaw whatever the drone's roll/pitch (scripts/gimbal.py); "
+                         "logs the render-time camera pose per image (ImageResponse) to Drone1/camera_pose.txt. Off = body-fixed camera.")
     a = ap.parse_args()
     follower, path_info = None, {}
     if a.waypoints is not None:
@@ -280,6 +285,12 @@ def main():
     car.enableApiControl(True, "Husky1")
     ctl = airsim.CarControls()
     f_dp = open(out / "Drone1" / "pose_world_frame.txt", "w")
+    f_cam = None
+    cam_tilts = []
+    if a.gimbal:
+        f_cam = open(out / "Drone1" / "camera_pose.txt", "w")
+        f_cam.write("# t_img n e d qw qx qy qz tilt_from_nadir_deg drone_tilt_deg  (camera '3' world pose at render "
+                    "time, from the ImageResponse; software gimbal)\n")
     f_ctl = open(out / "Husky1" / "control.txt", "w")
     f_ctl.write("# t n e yaw_deg ref_n ref_e ref_yaw_deg v_ref speed throttle brake steering rpm xte new_collision\n")
     coll_last, coll_count = None, {}
@@ -406,6 +417,17 @@ def main():
                     vehicle_name="Drone1")
 
             if i % img_every == 0:
+                if a.gimbal:
+                    # Software gimbal (2026-10-03): read the attitude, turn the camera so its world orientation is nadir
+                    # with the drone's yaw, then take the photo. The pose reported WITH the image (ImageResponse
+                    # camera_orientation) is the render-time pose: live test 0.00-0.03 deg from nadir at 8-12 deg drone
+                    # tilt. (Pausing the simulator was tried and rejected: its clock keeps running while physics
+                    # freezes, which put frozen stretches into the IMU/pose logs.)
+                    gq = drone.getMultirotorState("Drone1").kinematics_estimated.orientation
+                    q_body = (gq.w_val, gq.x_val, gq.y_val, gq.z_val)
+                    w_, x_, y_, z_ = gimbal.gimbal_relative(q_body)
+                    drone.simSetCameraPose("3", airsim.Pose(airsim.Vector3r(0.0, 0.0, 0.1),
+                                                            airsim.Quaternionr(x_, y_, z_, w_)), "Drone1")
                 r = drone.simGetImages(
                     [airsim.ImageRequest("3", airsim.ImageType.Scene, False, True)],
                     vehicle_name="Drone1")
@@ -414,6 +436,16 @@ def main():
                     (out / "Drone1" / "rgb" / f"{t_img:.6f}.png").write_bytes(
                         bytes(r[0].image_data_uint8))
                     nimg += 1
+                    if a.gimbal:
+                        cp = airsim.Pose(r[0].camera_position, r[0].camera_orientation)   # render-time camera pose
+                        cq = (cp.orientation.w_val, cp.orientation.x_val, cp.orientation.y_val, cp.orientation.z_val)
+                        tilt = gimbal.optical_axis_tilt_deg(cq)
+                        dtilt = gimbal.optical_axis_tilt_deg(gimbal.qmul(q_body, gimbal.q_axis('y', math.radians(-90))))
+                        cam_tilts.append(tilt)
+                        f_cam.write(f"{t_img:.6f} {cp.position.x_val:.4f} {cp.position.y_val:.4f} "
+                                    f"{cp.position.z_val:.4f} {cq[0]:.6f} {cq[1]:.6f} {cq[2]:.6f} {cq[3]:.6f} "
+                                    f"{tilt:.3f} {dtilt:.3f}\n")
+                        f_cam.flush()
                 ms = drone.getMultirotorState("Drone1")
                 kp = ms.kinematics_estimated; dq = kp.orientation
                 t_dp = (int(ms.timestamp) - t0_ns) * 1e-9
@@ -447,6 +479,14 @@ def main():
             pass
         f_dp.close()
         f_ctl.close()
+        if a.gimbal:
+            f_cam.close()
+            try:   # hand the camera back in its body-fixed mount
+                drone.simSetCameraPose("3", airsim.Pose(airsim.Vector3r(0.0, 0.0, 0.1),
+                                                        airsim.Quaternionr(*gimbal.q_axis('y', math.radians(-90))[[1, 2, 3, 0]])),
+                                       "Drone1")
+            except Exception as exc:
+                print(f"camera reset failed: {exc}")
         drone.moveByVelocityZAsync(0, 0, target_z, 1.0,
                                    yaw_mode=airsim.YawMode(False, 0.0),
                                    vehicle_name="Drone1")
@@ -522,6 +562,11 @@ def main():
             "control_log": "Husky1/control.txt",
             "collisions": coll_count,
             "lidar_hz": a.lidar_hz,
+            "drone_camera": ("software gimbal: nadir with drone yaw, roll/pitch removed before every image "
+                             "(scripts/gimbal.py); world pose per image in Drone1/camera_pose.txt" if a.gimbal
+                             else "body-fixed (settings.json camera '3', no gimbal)"),
+            "gimbal_tilt_deg": ({"median": round(float(sorted(cam_tilts)[len(cam_tilts) // 2]), 3),
+                                 "max": round(max(cam_tilts), 3), "n": len(cam_tilts)} if cam_tilts else None),
             "lidar_scans": (len(list((out / "Husky1" / "lidar").glob("*.npy")))
                             if (out / "Husky1" / "lidar").exists() else 0),
             "stuck": stuck_reason,

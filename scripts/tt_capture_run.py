@@ -79,6 +79,9 @@ def main():
     ap.add_argument("--fixed-throttle", type=float, default=None,
                     help="drive at this constant throttle instead of speed control (drive_straight_capture.py)")
     ap.add_argument("--agl", type=float, default=20.0)
+    ap.add_argument("--gimbal", action="store_true",
+                    help="passed to drive_straight_capture.py: software gimbal, the drone camera points straight down "
+                         "whatever the drone's tilt (E5, 2026-10-03)")
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
     ap.add_argument("--layout-dir", type=Path, default=LAYOUT_DIR_DEFAULT,
@@ -130,6 +133,8 @@ def main():
         log(f"Husky at ({p.x_val:.2f},{p.y_val:.2f}) heading {math.degrees(yaw):.1f} (off {off:+.1f})")
         if abs(off) > 2.0:
             subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:g}"], cwd=REPO, check=False)
+    if a.gimbal:
+        extra = extra + ["--gimbal"]
     # with --waypoints the drive stops at the path end; --distance then only sets rae's time limit (length/speed + 25 s)
     cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
            "--distance", f"{(length + 10 if a.waypoints else length):.1f}",

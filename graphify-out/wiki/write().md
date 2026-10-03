@@ -16,17 +16,17 @@ sequenceDiagram
     participant P7 as build_images_manifest()
     participant P8 as main()
     participant P9 as main()
-    participant P10 as .run_cli()
-    participant P11 as train()
-    participant P12 as load_backbone()
-    participant P13 as train()
-    participant P14 as analyze_capture()
-    participant P15 as main()
+    participant P10 as main()
+    participant P11 as .run_cli()
+    participant P12 as train()
+    participant P13 as load_backbone()
+    participant P14 as train()
+    participant P15 as analyze_capture()
     participant P16 as main()
-    participant P17 as export_evaluation_artifacts()
-    participant P18 as .sample()
-    participant P19 as ._poll_entry()
-    participant P20 as main()
+    participant P17 as main()
+    participant P18 as export_evaluation_artifacts()
+    participant P19 as .sample()
+    participant P20 as ._poll_entry()
     participant P21 as main()
     participant P22 as .run()
     participant P23 as main()
@@ -500,8 +500,8 @@ sequenceDiagram
     P0-->>- P1: return
     P1->>+ P7: calls
     P7-->>- P1: return
-    P1->>+ P15: calls
-    P15-->>- P1: return
+    P1->>+ P16: calls
+    P16-->>- P1: return
     P1->>+ P26: calls
     P26-->>- P1: return
     P1->>+ P150: calls
@@ -568,14 +568,14 @@ sequenceDiagram
     P173-->>- P1: return
     P1->>+ P174: calls
     P174-->>- P1: return
-    P0->>+ P17: calls
-    P17-->>- P0: return
+    P0->>+ P10: calls
+    P10-->>- P0: return
+    P0->>+ P18: calls
+    P18-->>- P0: return
     P0->>+ P175: calls
     P175-->>- P0: return
     P0->>+ P176: calls
     P176-->>- P0: return
-    P0->>+ P20: calls
-    P20-->>- P0: return
     P0->>+ P21: calls
     P21-->>- P0: return
     P0->>+ P177: calls
@@ -628,10 +628,10 @@ sequenceDiagram
 
 ### calls
 - [[convert()]] `INFERRED`
+- [[main()]] `INFERRED`
 - [[export_evaluation_artifacts()]] `INFERRED`
 - [[make_hercules_fixture()]] `INFERRED`
 - [[log()]] `INFERRED`
-- [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[stage_tables()]] `INFERRED`
 - [[main()]] `INFERRED`

@@ -274,3 +274,14 @@
   what `plan_drive_paths.py --depth-hfov 90` already assumes. Mapping it with the 60° scene FOV puts features in the
   wrong place (the line appeared ~6 m north of where the photo shows it); a first "fix" (60° horizontal, stretched
   vertical) only happened to fit the line's slope and was wrong. With 90° / square pixels, depth and photo agree.
+
+### `simPause` freezes physics but NOT the simulator clock; ImageResponse carries the render-time camera pose (2026-10-03)
+- **What happened:** a software-gimbal version that paused the simulation for each drone photo made pgD_run01 fail the
+  speed gate (ground speed 0.669 vs 0.87 m/s) with the car reporting 0.87 m/s.
+- **Why:** time stamps (`getCarState().timestamp`, IMU) keep advancing during `simPause(True)` while the vehicles are
+  frozen, so each 0.26 s pause became a frozen stretch in the logs (sim-time speed 0.667 = 0.87 × the unpaused share).
+- **Fix:** never pause during a capture. For the gimbal, set the camera before the photo without pausing: the pose in
+  the `ImageResponse` (`camera_position`/`camera_orientation`) is the render-time pose (body-fixed camera: equals the
+  drone attitude read just before; gimballed: 0.00–0.03° from nadir). A `simGetCameraInfo` read AFTER `simGetImages`
+  is ~250 ms late (image encoding) and over-states the tilt.
+- **Evidence:** `results/20261003_gimbal_experiment/WORKLOG.md`; invalid pilots `experiments/20261003_*_PILOT_*`.
