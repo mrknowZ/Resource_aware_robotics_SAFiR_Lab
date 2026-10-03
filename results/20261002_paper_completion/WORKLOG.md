@@ -419,3 +419,14 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
 - **Mp_sim (P)** (`mp_sim/P/`, `mp_sim_P.log`): image models beat the constant within sites (ResNet18 0.124 vs 0.336),
   but the prior-throttle baseline 0.109 still matches/beats every model (model − prior ResNet18 drone +0.015 [−0.002,
   +0.033], DINOv2 +0.095, DINOv3 +0.086; front similar) → no image skill beyond the controller, as under (S).
+- 06:10 UTC (main): lanes 3 and 4 complete (05:37 / 05:40, 0 errors). Tables: `e1_table1/ACD_r7_tiltreg_p15/table1`,
+  `e1_strict/ACD_r7_tiltreg_lolo/table1`, `e1_table1/loc{A,C,D_r7}_p15/table1`; std vs tiltreg drone comparisons in
+  `*/compare_std_vs_tiltreg_drone_{Mz,Momega}`.
+  - **H_mis (1) holds on the pooled sets:** P ResNet18 Mz 0.383 → 0.359, Δ −0.024 [−0.044, −0.003]; Momega Δ −0.007
+    [−0.011, −0.002]. S (strict): Mz all three models better (ResNet18 −0.026 [−0.048, −0.001], DINOv2 −0.032
+    [−0.055, −0.007], DINOv3 −0.036 [−0.063, −0.009]); Momega ResNet18 −0.005 [−0.008, −0.001], DINO no reliable diff.
+  - **H_mis (2) holds:** pooled P ResNet18 UGV advantage Mz −25.6 → −17.8 %, Momega −26.8 → −17.5 %. Strict S with
+    tiltreg: Mz no reliable difference for all models (ResNet18 −0.3 %); **Momega DINOv2 +13.6 % [+4.8, +21.1] and
+    DINOv3 +11.8 % [+3.7, +19.3] — UAV better, the paper's Table I direction.**
+  - Per location (P, level registration): ResNet18 UGV better at A (Mz −27 %) and D (−62 %), C no reliable difference;
+    DINOv2/v3 no reliable difference except DINOv2 at A UAV better (Mz +10.7 %, Momega +11.2 %).
