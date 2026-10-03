@@ -1,30 +1,23 @@
-# Handoff — 2026-10-02 (≈ 20:55 UTC) — paper completion: E4 done, W6 evaluation queue running
+# Handoff — 2026-10-03 (≈ 06:30 UTC) — Fortin et al. reproduction in simulation: COMPLETE
 
 Overwrite at the end of every session (rule in `AGENTS.md`); older handoffs in `docs/handoffs/`.
-Plan: `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.md`. Step record: `results/20261002_paper_completion/WORKLOG.md`.
 
 ## Verified (with evidence)
-- **E4 = paper Fig. 5 (commit 853508b):** unseen field E (W of Track D), final ResNet18 per metric trained on A/C/D_r7;
-  12/12 drives PASS. Mz path Mz×m ≤ 0.3 % of baseline, Momega path 7–8 % (pre-registered < 50 %: PASS). Mp_sim
-  "no saving" prediction FAILED (0.70–0.79) but all rock-avoiding paths save → from avoiding rock; Mp_sim map worse
-  than constant. `results/20261002_paper_completion/e4_fig5/RESULTS.md`, `fig5_field_E.png`.
-- Final models `models/20261002_paper_final/resnet18_{Mz,Momega,Mp_sim}` (val RMSE 0.351 / 0.080 / 0.115 vs constant
-  0.687 / 0.151 / 0.353; `train_final.log`; weights not in git).
-- W5 tilt-registered datasets A/C/D_r7 and merged `20261002_paper_pair_{drone,front}_ACD_r7[_tiltreg][_mpsim]`.
-- Earlier today (commits 1bb7c14, b9178d7): Region A Table I inverted, Fig. 3 reproduced, Fig. 4 inverted; tilt cause.
-- Live check 20:50 UTC: drone 10.0 m, Husky at rest; tests scripts 66 pass; graph CURRENT.
+- **Final report:** `results/20261002_paper_completion/FINAL_REPORT.md` (results vs paper, problems → fixes, limits).
+- Fig. 5 reproduced for Mz / Mω on an unseen field (commit 853508b, `e4_fig5/RESULTS.md`).
+- Table I: uncorrected drone loses to the front camera; cause = no-gimbal drone camera; tilt-aware registration lowers
+  drone error on every split and gives the paper's direction for Mω with DINO under strict transfer (commit 2e7a919).
+- Fig. 3 reproduced for DINO; Fig. 4 opposite (blur helps, also after tilt correction); Mp not reproducible, Mp_sim is
+  a controller signal (prior-throttle baseline beats every image model).
+- Pre-registered tilt predictions: (1) holds, (2) holds, (3) fails — scored unedited (`WORKLOG.md`).
+- Tests: scripts 66 pass; Graphify CURRENT at commit time.
 
-## Running now
-- W6 queue (GPU, 4 lanes, `results/20261002_paper_completion/w6_queue/resume_queue.sh lane1..4`, logs
-  `w6_queue/resume_lane*.log`): lane1 E1 (P) pooled ACD_r7; lane2 E1 (S) LOLO; lane3 Region A + pooled tiltreg; lane4
-  per-location A/C/D_r7 then tiltreg LOLO. ~1 h per job; lanes 1–3 ≈ 6–8 h, lane 4 overnight. Jobs pause while
-  `results/20261002_paper_completion/GPU_HOLD` exists — create it before ANY simulator capture.
-- Simulator RA01 up with field E spawned; follower PID 253122. RViz stopped. Stop all: `scripts/run_australia_simulation.sh stop`.
+## Running / left open
+- Nothing running: training queue finished 06:22 UTC; simulator OFF (closed 03:11 UTC, clean exit).
+- Not in git: captures `experiments/20261002_*`, datasets `datasets/20261002_paper_*`, weights
+  `models/20261002_paper_final/`, per-fold predictions.
 
-## Next gate (when the queue finishes)
-1. Tables: `scripts/paper_table1.py` per root (commands in WORKLOG, W6 PAUSED entry, step 4); Mp_sim vs prior throttle
-   (`scripts/mpsim_prior_throttle_baseline.py`); std vs tiltreg (`compare_evals_common.py`); score H_mis against the
-   pre-registered prediction (WORKLOG 15:42) unedited; E3 blur with tiltreg if lane 3 shows tiltreg helps.
-2. Final report to the user (results, problems, solutions). Not reproducible here: measured Mp, real field run.
-## Open decisions for the user
-Push local commits when asked (not pushed).
+## Next gate / open decisions for the user
+- Push the local commits to GitHub when asked (none pushed).
+- Possible follow-ups (not started): why blur helps (patch resolution vs label smoothness); shadows in training data;
+  a gimballed drone camera in `settings.json` to remove the tilt problem at the source; real Jackal field run.

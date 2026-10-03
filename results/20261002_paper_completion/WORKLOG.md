@@ -430,3 +430,4 @@ Plan (fixed before data/training): `docs/plans/PAPER_COMPLETION_PLAN_2026-10-02.
     DINOv3 +11.8 % [+3.7, +19.3] — UAV better, the paper's Table I direction.**
   - Per location (P, level registration): ResNet18 UGV better at A (Mz −27 %) and D (−62 %), C no reliable difference;
     DINOv2/v3 no reliable difference except DINOv2 at A UAV better (Mz +10.7 %, Momega +11.2 %).
+- 06:22 UTC (main): E3 blur with tiltreg done (`e3_blur/regionA_p15_tiltreg/BLUR_REPORT.md`): blur still helps ResNet18 — RMSE − RMSE(0) −0.014 [−0.022, −0.007] at d 3, −0.030 [−0.037, −0.022] at d 6, −0.015 at d 10 (uncorrected: −0.032 / −0.031 / −0.016). **H_mis prediction (3) FAILS**: the blur benefit is not explained by misregistration. All queued work finished; GPU idle. Final report `FINAL_REPORT.md`.
