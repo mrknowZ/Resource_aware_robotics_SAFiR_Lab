@@ -2463,3 +2463,14 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Metrics: bag 4.1 GiB / 1061 s (0.26 GB/min); idle 58–63 W; grass driving 106–128 W ("back" ≈ 20 W more, likely uphill); max pitch 11.9°, roll 7.6°; battery 26.39 → 26.10 V. CPU/GPU/RAM/temperature not logged (robot load ≈ 1.2).
 - Deviations: `/j100_0751/tf` not recorded (QoS mismatch; odom and tf_static present); camera fixed level; clock −3.49 s unsynchronized; strip length, robot geometry, e-stop test not logged.
 - Evidence: [session notes](../../experiments/20261004_jackal_outdoor_s2/SESSION_NOTES.md); data in release `field-outdoor-s2-20261004`.
+
+## 2026-10-04 — Real Jackal labels for sessions 1 (asphalt) and 2 (grass), supervisor's input/output list
+
+- Branch `field/jackal-s1-s2-labels-20261004`; offline on the desktop; real robot data (j100_0751); no robot contact.
+- Result: **labels built for both sessions with the same code** (per 1.5 m patch and 2.5 m segment: time, battery and
+  motor energy, Mz 1–20 Hz, Mω, v_ref vs wheel speed, roll/pitch, gyro peaks, LiDAR d_min and area, D435 frames).
+  Grass (out, matched pitch) vs asphalt: Mz +0.33 (≈ 2.2×), Mω +0.13 (≈ 2.8×), motor energy ≈ +60 %; uphill on grass
+  adds energy (+113 J per 2.5 m) but hardly vibration. One site per surface on different days → not a validated terrain
+  result. Speed loss not measurable (wheel odometry, no drone); no gravel, no drone video.
+- Releases verified by SHA256; s2 LiDAR converted with velodyne_pointcloud; clock offsets fitted (s2 ≈ −3.46 s).
+- Evidence: [results](../../results/20261004_jackal_s1_s2_labels/README.md), [worklog](../../results/20261004_jackal_s1_s2_labels/WORKLOG.md).

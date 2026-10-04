@@ -1,0 +1,2078 @@
+{
+ "n_units": {
+  "asphalt": [
+   65,
+   62
+  ],
+  "grass": [
+   71,
+   66
+  ]
+ },
+ "summary": {
+  "asphalt/outbound": {
+   "Mz": {
+    "n": 43,
+    "median": 0.2556
+   },
+   "Mz_1_15": {
+    "n": 43,
+    "median": 0.2186
+   },
+   "Momega": {
+    "n": 43,
+    "median": 0.0742
+   },
+   "E_batt_drive_J": {
+    "n": 43,
+    "median": 113.08
+   },
+   "E_motor_J": {
+    "n": 43,
+    "median": 127.67
+   },
+   "E_batt_J": {
+    "n": 43,
+    "median": 405.33
+   },
+   "T_s": {
+    "n": 43,
+    "median": 4.673
+   },
+   "v_wheel": {
+    "n": 43,
+    "median": 0.535
+   },
+   "dV_wheel": {
+    "n": 43,
+    "median": 0.0649
+   },
+   "pitch_mean_deg": {
+    "n": 43,
+    "median": 1.39
+   },
+   "pitch_max_deg": {
+    "n": 43,
+    "median": 2.63
+   },
+   "roll_max_deg": {
+    "n": 43,
+    "median": 3.85
+   },
+   "gy_peak": {
+    "n": 43,
+    "median": 0.2045
+   },
+   "gx_peak": {
+    "n": 43,
+    "median": 0.1263
+   }
+  },
+  "asphalt/return": {
+   "Mz": {
+    "n": 19,
+    "median": 0.2503
+   },
+   "Mz_1_15": {
+    "n": 19,
+    "median": 0.1872
+   },
+   "Momega": {
+    "n": 19,
+    "median": 0.0659
+   },
+   "E_batt_drive_J": {
+    "n": 19,
+    "median": 168.03
+   },
+   "E_motor_J": {
+    "n": 19,
+    "median": 143.69
+   },
+   "E_batt_J": {
+    "n": 19,
+    "median": 460.84
+   },
+   "T_s": {
+    "n": 19,
+    "median": 4.671
+   },
+   "v_wheel": {
+    "n": 19,
+    "median": 0.5353
+   },
+   "dV_wheel": {
+    "n": 19,
+    "median": 0.0647
+   },
+   "pitch_mean_deg": {
+    "n": 19,
+    "median": 1.45
+   },
+   "pitch_max_deg": {
+    "n": 19,
+    "median": 2.57
+   },
+   "roll_max_deg": {
+    "n": 19,
+    "median": 2.02
+   },
+   "gy_peak": {
+    "n": 19,
+    "median": 0.1625
+   },
+   "gx_peak": {
+    "n": 19,
+    "median": 0.1188
+   }
+  },
+  "grass/back": {
+   "Mz": {
+    "n": 31,
+    "median": 0.6326
+   },
+   "Mz_1_15": {
+    "n": 31,
+    "median": 0.6184
+   },
+   "Momega": {
+    "n": 31,
+    "median": 0.2242
+   },
+   "E_batt_drive_J": {
+    "n": 31,
+    "median": 306.48
+   },
+   "E_motor_J": {
+    "n": 31,
+    "median": 326.56
+   },
+   "E_batt_J": {
+    "n": 31,
+    "median": 585.92
+   },
+   "T_s": {
+    "n": 31,
+    "median": 4.643
+   },
+   "v_wheel": {
+    "n": 31,
+    "median": 0.5384
+   },
+   "dV_wheel": {
+    "n": 31,
+    "median": 0.0616
+   },
+   "pitch_mean_deg": {
+    "n": 31,
+    "median": -3.76
+   },
+   "pitch_max_deg": {
+    "n": 31,
+    "median": 8.78
+   },
+   "roll_max_deg": {
+    "n": 31,
+    "median": 4.28
+   },
+   "gy_peak": {
+    "n": 31,
+    "median": 0.603
+   },
+   "gx_peak": {
+    "n": 31,
+    "median": 0.2942
+   }
+  },
+  "grass/out": {
+   "Mz": {
+    "n": 35,
+    "median": 0.5836
+   },
+   "Mz_1_15": {
+    "n": 35,
+    "median": 0.5696
+   },
+   "Momega": {
+    "n": 35,
+    "median": 0.2018
+   },
+   "E_batt_drive_J": {
+    "n": 35,
+    "median": 224.18
+   },
+   "E_motor_J": {
+    "n": 35,
+    "median": 213.6
+   },
+   "E_batt_J": {
+    "n": 35,
+    "median": 504.7
+   },
+   "T_s": {
+    "n": 35,
+    "median": 4.662
+   },
+   "v_wheel": {
+    "n": 35,
+    "median": 0.5363
+   },
+   "dV_wheel": {
+    "n": 35,
+    "median": 0.0637
+   },
+   "pitch_mean_deg": {
+    "n": 35,
+    "median": 1.9
+   },
+   "pitch_max_deg": {
+    "n": 35,
+    "median": 6.35
+   },
+   "roll_max_deg": {
+    "n": 35,
+    "median": 3.35
+   },
+   "gy_peak": {
+    "n": 35,
+    "median": 0.5399
+   },
+   "gx_peak": {
+    "n": 35,
+    "median": 0.3103
+   }
+  }
+ },
+ "effects": {
+  "slope: grass back \u2212 grass out": {
+   "Mz": {
+    "pass": {
+     "diff": 0.0489,
+     "ci": [
+      0.0233,
+      0.1384
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0489,
+     "ci": [
+      -0.1048,
+      0.1644
+     ],
+     "excludes_0": false,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "Mz_1_15": {
+    "pass": {
+     "diff": 0.0488,
+     "ci": [
+      0.0167,
+      0.1327
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0488,
+     "ci": [
+      -0.1034,
+      0.1566
+     ],
+     "excludes_0": false,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "Momega": {
+    "pass": {
+     "diff": 0.0224,
+     "ci": [
+      -0.0025,
+      0.076
+     ],
+     "excludes_0": false,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0224,
+     "ci": [
+      -0.0154,
+      0.0435
+     ],
+     "excludes_0": false,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "E_batt_drive_J": {
+    "pass": {
+     "diff": 82.3,
+     "ci": [
+      78.52,
+      102.09
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 82.3,
+     "ci": [
+      24.8283,
+      169.735
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "E_motor_J": {
+    "pass": {
+     "diff": 112.96,
+     "ci": [
+      87.79,
+      159.01
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 112.96,
+     "ci": [
+      50.1945,
+      157.45
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "E_batt_J": {
+    "pass": {
+     "diff": 81.22,
+     "ci": [
+      77.2,
+      101.18
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 81.22,
+     "ci": [
+      24.8944,
+      167.1205
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "T_s": {
+    "pass": {
+     "diff": -0.019,
+     "ci": [
+      -0.023,
+      -0.017
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": -0.019,
+     "ci": [
+      -0.026,
+      -0.01
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "v_wheel": {
+    "pass": {
+     "diff": 0.0021,
+     "ci": [
+      0.002,
+      0.0026
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0021,
+     "ci": [
+      0.0011,
+      0.003
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "dV_wheel": {
+    "pass": {
+     "diff": -0.0021,
+     "ci": [
+      -0.0026,
+      -0.0019
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": -0.0021,
+     "ci": [
+      -0.003,
+      -0.0012
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "pitch_mean_deg": {
+    "pass": {
+     "diff": -5.66,
+     "ci": [
+      -7.465,
+      -4.99
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": -5.66,
+     "ci": [
+      -7.91,
+      -3.99
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "pitch_max_deg": {
+    "pass": {
+     "diff": 2.43,
+     "ci": [
+      1.775,
+      3.575
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 2.43,
+     "ci": [
+      1.15,
+      4.32
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "roll_max_deg": {
+    "pass": {
+     "diff": 0.93,
+     "ci": [
+      0.19,
+      2.54
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.93,
+     "ci": [
+      0.0946,
+      1.54
+     ],
+     "excludes_0": true,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "gy_peak": {
+    "pass": {
+     "diff": 0.0631,
+     "ci": [
+      0.033,
+      0.1921
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0631,
+     "ci": [
+      -0.0383,
+      0.142
+     ],
+     "excludes_0": false,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   },
+   "gx_peak": {
+    "pass": {
+     "diff": -0.0161,
+     "ci": [
+      -0.0305,
+      0.067
+     ],
+     "excludes_0": false,
+     "groups": [
+      2,
+      3
+     ]
+    },
+    "block": {
+     "diff": -0.0161,
+     "ci": [
+      -0.0731,
+      0.0937
+     ],
+     "excludes_0": false,
+     "groups": [
+      12,
+      12
+     ]
+    }
+   }
+  },
+  "slope: asphalt return \u2212 asphalt outbound": {
+   "Mz": {
+    "pass": {
+     "diff": -0.0053,
+     "ci": [
+      -0.026,
+      0.0021
+     ],
+     "excludes_0": false,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.0053,
+     "ci": [
+      -0.0421,
+      0.0386
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "Mz_1_15": {
+    "pass": {
+     "diff": -0.0314,
+     "ci": [
+      -0.0572,
+      -0.0129
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.0314,
+     "ci": [
+      -0.0659,
+      0.0252
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "Momega": {
+    "pass": {
+     "diff": -0.0083,
+     "ci": [
+      -0.0085,
+      -0.0072
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.0083,
+     "ci": [
+      -0.0104,
+      -0.0016
+     ],
+     "excludes_0": true,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "E_batt_drive_J": {
+    "pass": {
+     "diff": 54.95,
+     "ci": [
+      16.26,
+      70.18
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": 54.95,
+     "ci": [
+      -2.8,
+      81.77
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "E_motor_J": {
+    "pass": {
+     "diff": 16.02,
+     "ci": [
+      14.81,
+      17.01
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": 16.02,
+     "ci": [
+      9.67,
+      32.655
+     ],
+     "excludes_0": true,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "E_batt_J": {
+    "pass": {
+     "diff": 55.51,
+     "ci": [
+      23.78,
+      70.63
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": 55.51,
+     "ci": [
+      -3.1818,
+      82.07
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "T_s": {
+    "pass": {
+     "diff": -0.002,
+     "ci": [
+      -0.003,
+      -0.0005
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.002,
+     "ci": [
+      -0.071,
+      0.007
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "v_wheel": {
+    "pass": {
+     "diff": 0.0003,
+     "ci": [
+      0.0001,
+      0.0004
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": 0.0003,
+     "ci": [
+      -0.0008,
+      0.0083
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "dV_wheel": {
+    "pass": {
+     "diff": -0.0002,
+     "ci": [
+      -0.0003,
+      -0.0001
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.0002,
+     "ci": [
+      -0.0083,
+      0.0008
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "pitch_mean_deg": {
+    "pass": {
+     "diff": 0.06,
+     "ci": [
+      0.02,
+      0.105
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": 0.06,
+     "ci": [
+      -0.25,
+      0.15
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "pitch_max_deg": {
+    "pass": {
+     "diff": -0.06,
+     "ci": [
+      -0.25,
+      -0.015
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.06,
+     "ci": [
+      -0.45,
+      0.29
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "roll_max_deg": {
+    "pass": {
+     "diff": -1.83,
+     "ci": [
+      -1.86,
+      -1.8
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -1.83,
+     "ci": [
+      -2.15,
+      -0.98
+     ],
+     "excludes_0": true,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "gy_peak": {
+    "pass": {
+     "diff": -0.042,
+     "ci": [
+      -0.0602,
+      -0.0319
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.042,
+     "ci": [
+      -0.0689,
+      -0.0048
+     ],
+     "excludes_0": true,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   },
+   "gx_peak": {
+    "pass": {
+     "diff": -0.0075,
+     "ci": [
+      -0.0112,
+      -0.001
+     ],
+     "excludes_0": true,
+     "groups": [
+      2,
+      1
+     ]
+    },
+    "block": {
+     "diff": -0.0075,
+     "ci": [
+      -0.0196,
+      0.0091
+     ],
+     "excludes_0": false,
+     "groups": [
+      15,
+      7
+     ]
+    }
+   }
+  },
+  "surface: grass out \u2212 asphalt (all)": {
+   "Mz": {
+    "pass": {
+     "diff": 0.33,
+     "ci": [
+      0.2669,
+      0.3474
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.33,
+     "ci": [
+      0.2582,
+      0.382
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "Mz_1_15": {
+    "pass": {
+     "diff": 0.3604,
+     "ci": [
+      0.2893,
+      0.3824
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.3604,
+     "ci": [
+      0.2933,
+      0.4149
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "Momega": {
+    "pass": {
+     "diff": 0.1289,
+     "ci": [
+      0.1275,
+      0.1357
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.1289,
+     "ci": [
+      0.1177,
+      0.1569
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_batt_drive_J": {
+    "pass": {
+     "diff": 98.375,
+     "ci": [
+      55.59,
+      126.33
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 98.375,
+     "ci": [
+      9.0914,
+      150.23
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_motor_J": {
+    "pass": {
+     "diff": 79.435,
+     "ci": [
+      63.98,
+      91.665
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 79.435,
+     "ci": [
+      50.4947,
+      131.945
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_batt_J": {
+    "pass": {
+     "diff": 88.73,
+     "ci": [
+      43.82,
+      114.49
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 88.73,
+     "ci": [
+      0.07,
+      138.0686
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "T_s": {
+    "pass": {
+     "diff": -0.0105,
+     "ci": [
+      -0.012,
+      -0.008
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": -0.0105,
+     "ci": [
+      -0.016,
+      -0.003
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "v_wheel": {
+    "pass": {
+     "diff": 0.0012,
+     "ci": [
+      0.001,
+      0.0014
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.0012,
+     "ci": [
+      0.0003,
+      0.0019
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "dV_wheel": {
+    "pass": {
+     "diff": -0.0012,
+     "ci": [
+      -0.0013,
+      -0.001
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": -0.0012,
+     "ci": [
+      -0.0018,
+      -0.0002
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "pitch_mean_deg": {
+    "pass": {
+     "diff": 0.49,
+     "ci": [
+      0.29,
+      0.635
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.49,
+     "ci": [
+      -1.3,
+      1.6352
+     ],
+     "excludes_0": false,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "pitch_max_deg": {
+    "pass": {
+     "diff": 3.735,
+     "ci": [
+      3.53,
+      3.86
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 3.735,
+     "ci": [
+      2.46,
+      4.555
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "roll_max_deg": {
+    "pass": {
+     "diff": -0.23,
+     "ci": [
+      -0.585,
+      1.33
+     ],
+     "excludes_0": false,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": -0.23,
+     "ci": [
+      -0.64,
+      0.48
+     ],
+     "excludes_0": false,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "gy_peak": {
+    "pass": {
+     "diff": 0.3455,
+     "ci": [
+      0.3086,
+      0.3722
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.3455,
+     "ci": [
+      0.3185,
+      0.4458
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "gx_peak": {
+    "pass": {
+     "diff": 0.1876,
+     "ci": [
+      0.1746,
+      0.193
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      2
+     ]
+    },
+    "block": {
+     "diff": 0.1876,
+     "ci": [
+      0.1326,
+      0.2293
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   }
+  },
+  "surface: grass back \u2212 asphalt (all)": {
+   "Mz": {
+    "pass": {
+     "diff": 0.3789,
+     "ci": [
+      0.3492,
+      0.4391
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.3789,
+     "ci": [
+      0.2361,
+      0.458
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "Mz_1_15": {
+    "pass": {
+     "diff": 0.4092,
+     "ci": [
+      0.3717,
+      0.4643
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.4092,
+     "ci": [
+      0.2691,
+      0.4928
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "Momega": {
+    "pass": {
+     "diff": 0.1514,
+     "ci": [
+      0.1272,
+      0.2041
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.1514,
+     "ci": [
+      0.1249,
+      0.1708
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_batt_drive_J": {
+    "pass": {
+     "diff": 180.675,
+     "ci": [
+      142.24,
+      208.63
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 180.675,
+     "ci": [
+      137.0391,
+      214.98
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_motor_J": {
+    "pass": {
+     "diff": 192.395,
+     "ci": [
+      168.0294,
+      237.925
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 192.395,
+     "ci": [
+      162.2486,
+      224.5301
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "E_batt_J": {
+    "pass": {
+     "diff": 169.95,
+     "ci": [
+      125.335,
+      195.71
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 169.95,
+     "ci": [
+      126.3159,
+      202.5821
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "T_s": {
+    "pass": {
+     "diff": -0.0295,
+     "ci": [
+      -0.033,
+      -0.026
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": -0.0295,
+     "ci": [
+      -0.034,
+      -0.0215
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "v_wheel": {
+    "pass": {
+     "diff": 0.0033,
+     "ci": [
+      0.003,
+      0.0038
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.0033,
+     "ci": [
+      0.0025,
+      0.0039
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "dV_wheel": {
+    "pass": {
+     "diff": -0.0033,
+     "ci": [
+      -0.0038,
+      -0.003
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": -0.0033,
+     "ci": [
+      -0.0039,
+      -0.0024
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "pitch_mean_deg": {
+    "pass": {
+     "diff": -5.17,
+     "ci": [
+      -6.945,
+      -4.52
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": -5.17,
+     "ci": [
+      -7.045,
+      -4.775
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "pitch_max_deg": {
+    "pass": {
+     "diff": 6.165,
+     "ci": [
+      5.435,
+      7.31
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 6.165,
+     "ci": [
+      5.3,
+      7.39
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "roll_max_deg": {
+    "pass": {
+     "diff": 0.7,
+     "ci": [
+      -0.04,
+      2.31
+     ],
+     "excludes_0": false,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.7,
+     "ci": [
+      -0.02,
+      1.415
+     ],
+     "excludes_0": false,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "gy_peak": {
+    "pass": {
+     "diff": 0.4086,
+     "ci": [
+      0.3706,
+      0.5355
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.4086,
+     "ci": [
+      0.3662,
+      0.4892
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   },
+   "gx_peak": {
+    "pass": {
+     "diff": 0.1715,
+     "ci": [
+      0.16,
+      0.254
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      3
+     ]
+    },
+    "block": {
+     "diff": 0.1715,
+     "ci": [
+      0.1312,
+      0.2529
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      12
+     ]
+    }
+   }
+  },
+  "surface: grass (all) \u2212 asphalt (all)": {
+   "Mz": {
+    "pass": {
+     "diff": 0.3457,
+     "ci": [
+      0.2852,
+      0.3844
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.3457,
+     "ci": [
+      0.2684,
+      0.3986
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "Mz_1_15": {
+    "pass": {
+     "diff": 0.3704,
+     "ci": [
+      0.3154,
+      0.4183
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.3704,
+     "ci": [
+      0.3063,
+      0.4312
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "Momega": {
+    "pass": {
+     "diff": 0.1361,
+     "ci": [
+      0.1281,
+      0.1593
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.1361,
+     "ci": [
+      0.1222,
+      0.1591
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "E_batt_drive_J": {
+    "pass": {
+     "diff": 136.96,
+     "ci": [
+      82.325,
+      196.74
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 136.96,
+     "ci": [
+      84.97,
+      181.6302
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "E_motor_J": {
+    "pass": {
+     "diff": 161.375,
+     "ci": [
+      79.435,
+      196.06
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 161.375,
+     "ci": [
+      106.2991,
+      188.83
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "E_batt_J": {
+    "pass": {
+     "diff": 127.425,
+     "ci": [
+      68.27,
+      183.87
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 127.425,
+     "ci": [
+      71.02,
+      169.9711
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "T_s": {
+    "pass": {
+     "diff": -0.0215,
+     "ci": [
+      -0.03,
+      -0.01
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": -0.0215,
+     "ci": [
+      -0.03,
+      -0.011
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "v_wheel": {
+    "pass": {
+     "diff": 0.0024,
+     "ci": [
+      0.0012,
+      0.0034
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.0024,
+     "ci": [
+      0.0013,
+      0.0034
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "dV_wheel": {
+    "pass": {
+     "diff": -0.0024,
+     "ci": [
+      -0.0033,
+      -0.0011
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": -0.0024,
+     "ci": [
+      -0.0034,
+      -0.0012
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "pitch_mean_deg": {
+    "pass": {
+     "diff": -2.89,
+     "ci": [
+      -5.3,
+      0.37
+     ],
+     "excludes_0": false,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": -2.89,
+     "ci": [
+      -4.83,
+      -0.14
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "pitch_max_deg": {
+    "pass": {
+     "diff": 4.915,
+     "ci": [
+      3.78,
+      6.29
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 4.915,
+     "ci": [
+      4.0699,
+      5.915
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "roll_max_deg": {
+    "pass": {
+     "diff": 0.235,
+     "ci": [
+      -0.43,
+      1.55
+     ],
+     "excludes_0": false,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.235,
+     "ci": [
+      -0.37,
+      0.9151
+     ],
+     "excludes_0": false,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "gy_peak": {
+    "pass": {
+     "diff": 0.3819,
+     "ci": [
+      0.3447,
+      0.4779
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.3819,
+     "ci": [
+      0.3434,
+      0.4617
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   },
+   "gx_peak": {
+    "pass": {
+     "diff": 0.184,
+     "ci": [
+      0.1645,
+      0.2218
+     ],
+     "excludes_0": true,
+     "groups": [
+      3,
+      5
+     ]
+    },
+    "block": {
+     "diff": 0.184,
+     "ci": [
+      0.1428,
+      0.2265
+     ],
+     "excludes_0": true,
+     "groups": [
+      22,
+      24
+     ]
+    }
+   }
+  }
+ }
+}
