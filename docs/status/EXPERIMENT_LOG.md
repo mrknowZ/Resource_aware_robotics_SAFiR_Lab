@@ -2447,3 +2447,11 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Metrics: IMU vertical band power 1–20 Hz median 0.294–0.304 (m/s²)² moving vs 0.000408 stationary; GNSS standalone, HDOP 0.94, 10 sats; battery 28.77 → 28.48 V. CPU/GPU/RAM/temperature not measured.
 - Deviations: plain `ros2 bag record` on the robot; `imu_0_link` TF conflict present; D435 via manual `rs_launch.py`, no extrinsics; one surface; no UAV video; lane tape length not measured.
 - Evidence: [experiment](../../experiments/20260926_jackal_outdoor_s1/README.md), [results](../../results/20260926_jackal_outdoor_s1/README.md); dataset release `field-outdoor-s1-20260926`.
+
+## 2026-10-04 — Jackal live inspection + independent check of outdoor session 1
+
+- Branch `field/jackal-inspection-20261004`; field laptop → robot `cpr-j100-0751` over Ethernet; read-only (no publishing, no config change); robot indoors, parked.
+- Live: IMU/odom/joint_states/motor feedback 50 Hz; power and BMS 1 Hz; VLP16 9.9 Hz; `gps_0` NMEA running, status −1 indoors; GQ7 `gps_1` not on USB (driver exits at boot); D435 (no IMU) on USB with no driver; robot clock 3.49 s behind laptop, unsynchronized; `imu_0_link` double parent persists.
+- Session 1 recheck (numpy, from clean_v1 tables): 291.7 m driven, 561.8 s moving; battery 63.4 W parked vs 99.4 W moving; per-side motor current sum tracks MCU drive current (r = 0.80, ratio 0.97), so it works as a 50 Hz power proxy; right motor ≈ 2× left current; no negative current; GPS standalone σ ≈ 3.8 m with gaps up to 33 s; one surface only.
+- CPU/GPU/RAM/temperature of the robot not logged (load 0.4, 14 GB free RAM at inspection).
+- Evidence: [report](../../results/20261004_jackal_field_inspection/FIELD_REPORT.md), [outdoor plan](../../results/20261004_jackal_field_inspection/OUTDOOR_PLAN.md), script `scripts/field/check_outdoor_tables.py`.

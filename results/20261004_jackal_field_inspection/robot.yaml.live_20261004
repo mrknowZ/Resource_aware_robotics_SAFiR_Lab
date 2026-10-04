@@ -1,0 +1,98 @@
+serial_number: j100-0751
+version: 0
+system:
+  hosts:
+    - hostname: cpr-j100-0751
+      ip: 192.168.131.1
+  ros2:
+    namespace: j100_0751
+platform:
+  controller: ps4
+  attachments:
+    - name: front_fender
+      type: j100.fender
+    - name: rear_fender
+      type: j100.fender
+      rpy: [0.0, 0.0, 3.1415]
+  extras:
+   ros_parameters:
+     teleop_twist_joy_node:
+       scale_linear.x: 0.6
+       scale_angular.yaw: 0.75
+       scale_linear_turbo.x: 1.2
+       scale_angular_turbo.yaw: 0.9
+
+     ekf_node:
+       odom_frame: odom
+       base_link_frame: base_link
+       world_frame: odom
+       publish_tf: true
+       two_d_mode: true
+       use_sim_time: false
+       frequency: 50.0
+
+       odom0: platform/odom
+       odom0_config: [true, true, false,
+                       false, false, true,
+                       true, true, false,
+                       false, false, true,
+                       false, false, false]
+       odom0_differential: false
+       odom0_queue_size: 10
+
+       imu0: sensors/imu_0/data
+       imu0_config: [false, false, false,
+                      false, false, false,
+                      false, false, false,
+                      false, false, true,
+                      false, false, false]
+       imu0_differential: false
+       imu0_queue_size: 10
+       imu0_remove_gravitational_acceleration: true
+
+       imu1: sensors/gps_1/imu/data
+       imu1_config: [false, false, false,
+                      false, false, true,
+                      false, false, false,
+                      false, false, true,
+                      false, false, false]
+       imu1_differential: false
+       imu1_relative: true
+       imu1_queue_size: 10
+       imu1_remove_gravitational_acceleration: true
+sensors:
+
+  # Model VLP16
+  lidar3d:
+    - model: velodyne_lidar
+      urdf_enabled: true
+      launch_enabled: true
+      parent: base_link
+      xyz: [0.0, 0.0, 0.0]
+      rpy: [0.0, 0.0, 0.0]
+      ros_parameters:
+        velodyne_driver_node:
+          frame_id: lidar3d_0_laser
+          device_ip: 192.168.131.20
+          port: 2368
+          model: VLP16
+          rpm: 600.0
+        velodyne_transform_node:
+          model: VLP16
+          fixed_frame: lidar3d_0_laser
+          target_frame: lidar3d_0_laser
+
+  gps:
+    - model: microstrain_gq7
+      urdf_enabled: true
+      launch_enabled: true
+      parent: rear_0_mount
+      xyz: [0.0, 0.0, 0.0]
+      rpy: [0.0, 0.0, 0.0]
+      ros_parameters:
+        microstrain_inertial_driver:
+          port: "/dev/microstrain_main"
+          baudrate: 115200
+          gnss1_frame_id: "left_antenna_link"
+          gnss2_frame_id: "right_antenna_link"
+
