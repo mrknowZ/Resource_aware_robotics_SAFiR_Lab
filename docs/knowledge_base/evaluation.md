@@ -85,3 +85,17 @@
 - **Effect:** short spurious pauses only (fails safe); no fix needed. Check `GPU_HOLD` and the matched command lines
   before assuming a capture is running.
 - **Evidence:** W6 section of `results/20261002_paper_completion/WORKLOG.md`.
+
+### Deep cast shadow is outside the training distribution: maps pull shadowed patches toward the training mean (2026-10-03)
+- **What happened:** on the unseen field E (paper Fig. 5 test) all three final maps predicted flat bare ground under a
+  tree shadow as rough, and the shadowed rock blob B4 as smoother than sunlit rock.
+- **Why:** no training patch contains a cast shadow (8356 training views: max 39 % dark pixels, darkest mean luminance
+  117; 495 of 498 shadowed field-E patches are darker than that). In deep shadow, bare ground AND rock are predicted
+  near each metric's training mean (Mz ≈ 0.64) — a false positive on bare ground and an under-prediction on rock.
+- **Size (bare ground, shadow − sun, block bootstrap):** Mz +0.38 [0.16, 0.56] (3.1×), Momega +0.10 [0.05, 0.14],
+  Mp_sim +0.32 [0.30, 0.34]; robust to the darkness threshold (70–140) except one Mz setting touching 0.
+- **Consequence:** none on the driven routes (re-planning with the shadow neutralised gave identical paths), but the
+  Mz route choice had only a ~1.6 % margin without the shadow. One tree, one sun angle, one field.
+- **Fix (not done):** add shadowed patches to training (other times of day / shadowed tracks), or mask/flag
+  out-of-distribution luminance at map time.
+- **Evidence:** `results/20261002_paper_completion/e4_fig5/shadow_analysis/RESULTS.md`, `shadow_results.json`.

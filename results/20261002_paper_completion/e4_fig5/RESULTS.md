@@ -51,3 +51,9 @@ here: measured power (Mp needs current × voltage; the simulator has no motor po
 ## Deviations from the pre-registration (all recorded before the drives)
 Field 17 × 44 m (not ≈ 40 × 30: canopy north, raised pipe/wire south); 50 m path (not ≈ 35–40); site P5 rejected
 (beyond the map's invisible wall). Parked IMU 52.6–53.8 /s at this site (gate ≥ 33; scene-related).
+
+## Addendum 2026-10-03 — shadow analysis (`shadow_analysis/RESULTS.md`)
+Training data contain no cast shadows; in deep shadow predictions collapse toward the training mean: bare ground
+shadow − sun Mz +0.38 [0.16, 0.56], Momega +0.10 [0.05, 0.14], Mp_sim +0.32 [0.30, 0.34]; shadowed rock B4 predicted
+0.63 vs 1.25 for sunlit rock (measured 1.48 vs 1.93). Re-planning with the shadow neutralised gives the SAME three
+paths (so the Fig. 5 result does not depend on it), but the Mz route margin was only ~1.6 %.

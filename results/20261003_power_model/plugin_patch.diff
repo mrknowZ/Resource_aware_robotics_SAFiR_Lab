@@ -1,0 +1,369 @@
+diff --git a/AirLib/include/vehicles/car/api/CarApiBase.hpp b/AirLib/include/vehicles/car/api/CarApiBase.hpp
+index 3fe64a67..5666c0a3 100644
+--- a/AirLib/include/vehicles/car/api/CarApiBase.hpp
++++ b/AirLib/include/vehicles/car/api/CarApiBase.hpp
+@@ -11,6 +11,7 @@
+ #include "sensors/SensorBase.hpp"
+ #include "sensors/SensorCollection.hpp"
+ #include "sensors/SensorFactory.hpp"
++#include <array>
+ 
+ namespace msr
+ {
+@@ -63,6 +64,33 @@ namespace airlib
+             Kinematics::State kinematics_estimated;
+             uint64_t timestamp;
+ 
++            // ---- Wheel quantities and wheel-energy counters (branch wheel-energy-counters, 2026-10-04) ----
++            // Filled only by the skid-steer pawn (SkidVehiclePawnApi); every other producer leaves the defaults
++            // (wheel_count 0, counters 0). READ-ONLY observations of the Chaos vehicle: nothing here is fed back.
++            // Fixed-size arrays (not std::vector) on purpose: PhysXCarApi::updateCarState() assigns this struct on
++            // the game thread while the RPC thread copies it without a lock; a vector could be re-allocated during
++            // that copy. Arrays have no heap storage, so a concurrent copy can at worst mix values of two ticks,
++            // exactly like the scalar fields above. The RPC adaptor sends only the first wheel_count entries.
++            // Units SI. Wheel index i = the Chaos wheel index (WheelSetups order of the pawn).
++            static constexpr int kMaxWheels = 8;
++            int wheel_count = 0; // number of valid entries in the wheel_* arrays (<= kMaxWheels)
++            std::array<float, kMaxWheels> wheel_drive_torque{}; // N*m, Chaos FWheelStatus::DriveTorque: commanded drive torque, BEFORE the grip clip; + = forward
++            std::array<float, kMaxWheels> wheel_brake_torque{}; // N*m, FWheelStatus::BrakeTorque (>= 0; includes engine braking)
++            std::array<float, kMaxWheels> wheel_omega{}; // rad/s, wheel angular velocity incl. slip; + = rolling forward
++            std::array<float, kMaxWheels> wheel_radius{}; // m, effective wheel radius (Chaos cm / 100)
++            std::array<float, kMaxWheels> wheel_load{}; // N, suspension spring force (Chaos SpringForce / 100)
++            std::array<float, kMaxWheels> wheel_slip{}; // m/s, Chaos SlipMagnitude / 100 = omega*Re - ground speed
++            std::array<float, kMaxWheels> wheel_friction{}; // -, mirror of the Chaos wheel SurfaceFriction: Friction of the last contact material (1.0 = Chaos default before any)
++            std::array<float, kMaxWheels> wheel_friction_mult{}; // -, UChaosVehicleWheel::FrictionForceMultiplier (config)
++            std::array<int, kMaxWheels> wheel_slipping{}; // 0/1, FWheelStatus::bIsSlipping
++            std::array<int, kMaxWheels> wheel_contact{}; // 0/1, FWheelStatus::bInContact
++            // Cumulative counters, integrated once per game tick (rectangle rule, tick delta), reset by reset():
++            double energy_shaft_j = 0; // J, sum over ticks of dt * sum_i drive_torque_i * omega_i (signed, net)
++            double energy_brake_j = 0; // J, sum over ticks of dt * sum_i brake_torque_i * |omega_i| (>= 0)
++            double energy_trac_est_j = 0; // J, ESTIMATE: dt * sum_i sign(tau_i) * min(|tau_i|/Re_i, mu_i*load_i*mult_i) * omega_i*Re_i
++            double energy_time_s = 0; // s, sum of the tick deltas that were integrated
++            uint64_t energy_ticks = 0; // number of integrated ticks
++
+             CarState()
+             {
+             }
+diff --git a/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp b/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp
+index b6c88984..de7f01a6 100644
+--- a/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp
++++ b/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp
+@@ -64,7 +64,30 @@ namespace airlib_rpclib
+             KinematicsState kinematics_estimated;
+             uint64_t timestamp;
+ 
+-            MSGPACK_DEFINE_MAP(speed, gear, rpm, maxrpm, handbrake, kinematics_estimated, timestamp);
++            // Wheel quantities + wheel-energy counters (see CarApiBase::CarState for units and meaning).
++            // On the wire the per-wheel arrays are plain lists of length wheel_count.
++            int wheel_count = 0;
++            std::vector<float> wheel_drive_torque;
++            std::vector<float> wheel_brake_torque;
++            std::vector<float> wheel_omega;
++            std::vector<float> wheel_radius;
++            std::vector<float> wheel_load;
++            std::vector<float> wheel_slip;
++            std::vector<float> wheel_friction;
++            std::vector<float> wheel_friction_mult;
++            std::vector<int> wheel_slipping;
++            std::vector<int> wheel_contact;
++            double energy_shaft_j = 0;
++            double energy_brake_j = 0;
++            double energy_trac_est_j = 0;
++            double energy_time_s = 0;
++            uint64_t energy_ticks = 0;
++
++            MSGPACK_DEFINE_MAP(speed, gear, rpm, maxrpm, handbrake, kinematics_estimated, timestamp,
++                               wheel_count, wheel_drive_torque, wheel_brake_torque, wheel_omega, wheel_radius,
++                               wheel_load, wheel_slip, wheel_friction, wheel_friction_mult, wheel_slipping,
++                               wheel_contact, energy_shaft_j, energy_brake_j, energy_trac_est_j, energy_time_s,
++                               energy_ticks);
+ 
+             CarState()
+             {
+@@ -79,11 +102,62 @@ namespace airlib_rpclib
+                 handbrake = s.handbrake;
+                 timestamp = s.timestamp;
+                 kinematics_estimated = s.kinematics_estimated;
++
++                // s may be updated concurrently by the game thread (see CarApiBase::CarState); clamp the count
++                // so the copies below can never read past the fixed arrays.
++                int n = s.wheel_count;
++                if (n < 0) n = 0;
++                if (n > msr::airlib::CarApiBase::CarState::kMaxWheels) n = msr::airlib::CarApiBase::CarState::kMaxWheels;
++                wheel_count = n;
++                wheel_drive_torque.assign(s.wheel_drive_torque.begin(), s.wheel_drive_torque.begin() + n);
++                wheel_brake_torque.assign(s.wheel_brake_torque.begin(), s.wheel_brake_torque.begin() + n);
++                wheel_omega.assign(s.wheel_omega.begin(), s.wheel_omega.begin() + n);
++                wheel_radius.assign(s.wheel_radius.begin(), s.wheel_radius.begin() + n);
++                wheel_load.assign(s.wheel_load.begin(), s.wheel_load.begin() + n);
++                wheel_slip.assign(s.wheel_slip.begin(), s.wheel_slip.begin() + n);
++                wheel_friction.assign(s.wheel_friction.begin(), s.wheel_friction.begin() + n);
++                wheel_friction_mult.assign(s.wheel_friction_mult.begin(), s.wheel_friction_mult.begin() + n);
++                wheel_slipping.assign(s.wheel_slipping.begin(), s.wheel_slipping.begin() + n);
++                wheel_contact.assign(s.wheel_contact.begin(), s.wheel_contact.begin() + n);
++                energy_shaft_j = s.energy_shaft_j;
++                energy_brake_j = s.energy_brake_j;
++                energy_trac_est_j = s.energy_trac_est_j;
++                energy_time_s = s.energy_time_s;
++                energy_ticks = s.energy_ticks;
+             }
+             msr::airlib::CarApiBase::CarState to() const
+             {
+-                return msr::airlib::CarApiBase::CarState(
++                msr::airlib::CarApiBase::CarState s(
+                     speed, gear, rpm, maxrpm, handbrake, kinematics_estimated.to(), timestamp);
++
++                // Client side: a message from an older server has no wheel keys -> wheel_count 0, counters 0.
++                const int max_n = msr::airlib::CarApiBase::CarState::kMaxWheels;
++                int n = wheel_count < 0 ? 0 : (wheel_count > max_n ? max_n : wheel_count);
++                auto copy_f = [n](const std::vector<float>& src, std::array<float, msr::airlib::CarApiBase::CarState::kMaxWheels>& dst) {
++                    for (int i = 0; i < n && i < static_cast<int>(src.size()); ++i)
++                        dst[i] = src[i];
++                };
++                auto copy_i = [n](const std::vector<int>& src, std::array<int, msr::airlib::CarApiBase::CarState::kMaxWheels>& dst) {
++                    for (int i = 0; i < n && i < static_cast<int>(src.size()); ++i)
++                        dst[i] = src[i];
++                };
++                s.wheel_count = n;
++                copy_f(wheel_drive_torque, s.wheel_drive_torque);
++                copy_f(wheel_brake_torque, s.wheel_brake_torque);
++                copy_f(wheel_omega, s.wheel_omega);
++                copy_f(wheel_radius, s.wheel_radius);
++                copy_f(wheel_load, s.wheel_load);
++                copy_f(wheel_slip, s.wheel_slip);
++                copy_f(wheel_friction, s.wheel_friction);
++                copy_f(wheel_friction_mult, s.wheel_friction_mult);
++                copy_i(wheel_slipping, s.wheel_slipping);
++                copy_i(wheel_contact, s.wheel_contact);
++                s.energy_shaft_j = energy_shaft_j;
++                s.energy_brake_j = energy_brake_j;
++                s.energy_trac_est_j = energy_trac_est_j;
++                s.energy_time_s = energy_time_s;
++                s.energy_ticks = energy_ticks;
++                return s;
+             }
+         };
+     };
+diff --git a/PythonClient/hercules_cosysairsim/types.py b/PythonClient/hercules_cosysairsim/types.py
+index 511689c4..174940a8 100644
+--- a/PythonClient/hercules_cosysairsim/types.py
++++ b/PythonClient/hercules_cosysairsim/types.py
+@@ -425,6 +425,27 @@ class CarState(MsgpackMixin):
+     collision = CollisionInfo()
+     kinematics_estimated = KinematicsState()
+     timestamp = np.uint64(0)
++    # Wheel quantities and wheel-energy counters (skid-steer pawn only, branch wheel-energy-counters 2026-10-04).
++    # SI units; per-wheel lists have wheel_count entries (Chaos wheel order). The counters are cumulative since the
++    # last reset, integrated once per game tick in the plugin; use differences between two calls.
++    # These class defaults exist for every server; to know whether the SERVER sent them, test
++    # 'energy_shaft_j' in vars(state) (an older plugin sends no such key).
++    wheel_count = 0
++    wheel_drive_torque = ()   # N*m, commanded drive torque before the grip clip
++    wheel_brake_torque = ()   # N*m
++    wheel_omega = ()          # rad/s, + = rolling forward, includes slip
++    wheel_radius = ()         # m
++    wheel_load = ()           # N, suspension spring force
++    wheel_slip = ()           # m/s, omega*Re - ground speed
++    wheel_friction = ()       # friction of the last contact material (Chaos SurfaceFriction; 1.0 before any)
++    wheel_friction_mult = ()  # wheel FrictionForceMultiplier
++    wheel_slipping = ()       # 0/1
++    wheel_contact = ()        # 0/1
++    energy_shaft_j = 0.0      # J, integral of sum(drive_torque * omega) dt
++    energy_brake_j = 0.0      # J, integral of sum(brake_torque * |omega|) dt
++    energy_trac_est_j = 0.0   # J, ESTIMATE: integral of sum(sign(tau) min(|tau|/Re, mu N mult) omega Re) dt
++    energy_time_s = 0.0       # s, integrated tick time
++    energy_ticks = 0          # integrated ticks
+ 
+ class MultirotorState(MsgpackMixin):
+     collision = CollisionInfo()
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
+index bff40f5a..d1360a58 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp
+@@ -3,10 +3,15 @@
+ #include "SkidVehiclePawnApi.h"
+ #include "AirBlueprintLib.h"
+ #include "ChaosVehicleManager.h"
++#include "ChaosVehicleWheel.h"
++#include "ChaosVehicleManagerAsyncCallback.h"
++#include "PhysicalMaterials/PhysicalMaterial.h"
++#include <cmath>
+ 
+ SkidVehiclePawnApi::SkidVehiclePawnApi(ASkidVehiclePawn* pawn, const msr::airlib::Kinematics::State* pawn_kinematics, msr::airlib::CarApiBase* vehicle_api)
+ 	: pawn_(pawn), pawn_kinematics_(pawn_kinematics), vehicle_api_(vehicle_api)
+ {
++	resetWheelEnergy();
+ }
+ 
+ UChaosWheeledVehicleMovementComponent* SkidVehiclePawnApi::getMovementComponent() const
+@@ -123,9 +128,133 @@ msr::airlib::CarApiBase::CarState SkidVehiclePawnApi::getCarState() const
+ 		last_controls_.handbrake,
+ 		*pawn_kinematics_,
+ 		vehicle_api_->clock()->nowNanos());
++
++	// wheel quantities and energy counters from the last integrateWheelEnergy() (same game tick when called from update())
++	state.wheel_count = wheel_energy_.wheel_count;
++	state.wheel_drive_torque = wheel_energy_.wheel_drive_torque;
++	state.wheel_brake_torque = wheel_energy_.wheel_brake_torque;
++	state.wheel_omega = wheel_energy_.wheel_omega;
++	state.wheel_radius = wheel_energy_.wheel_radius;
++	state.wheel_load = wheel_energy_.wheel_load;
++	state.wheel_slip = wheel_energy_.wheel_slip;
++	state.wheel_friction = wheel_energy_.wheel_friction;
++	state.wheel_friction_mult = wheel_energy_.wheel_friction_mult;
++	state.wheel_slipping = wheel_energy_.wheel_slipping;
++	state.wheel_contact = wheel_energy_.wheel_contact;
++	state.energy_shaft_j = wheel_energy_.energy_shaft_j;
++	state.energy_brake_j = wheel_energy_.energy_brake_j;
++	state.energy_trac_est_j = wheel_energy_.energy_trac_est_j;
++	state.energy_time_s = wheel_energy_.energy_time_s;
++	state.energy_ticks = wheel_energy_.energy_ticks;
+ 	return state;
+ }
+ 
++void SkidVehiclePawnApi::resetWheelEnergy()
++{
++	wheel_energy_ = msr::airlib::CarApiBase::CarState(); // in-class defaults: wheel_count 0, arrays 0, counters 0
++	surface_friction_.fill(1.0f); // Chaos FSimpleWheelSim default SurfaceFriction (WheelSystem.cpp:35)
++}
++
++// READ-ONLY. Called once per game tick from update(). Reads the latest Chaos physics output exposed to game code
++// and integrates it over the tick delta. It calls only const getters and reads public members/structs; it never
++// calls a Set*/Reset*/Add* function, never writes to the movement component, its wheels or the physics state.
++//
++// Sources (UE 5.4 ChaosVehicles):
++//   GetWheelState(i)                     FWheelStatus, filled by FillWheelOutputState() from the physics output
++//     .DriveTorque  N*m   (already converted from Chaos cm units with TorqueCmToM)
++//     .BrakeTorque  N*m   (>= 0; engine braking also arrives here)
++//     .SpringForce  Chaos force units kg*cm/s^2 -> /100 = N
++//     .SlipMagnitude cm/s = omega*Re - longitudinal ground speed -> /100 = m/s
++//     .bInContact, .bIsSlipping, .PhysMaterial
++//   PhysicsVehicleOutput()->Wheels[i]    the struct UChaosVehicleWheel::GetWheelAngularVelocity()/GetWheelRadius()
++//     .AngularVelocity rad/s                 return; read directly because those getters check() the pointer
++//     .WheelRadius     cm -> /100 = m        (an assert in Development builds) and we prefer a silent skip.
++//   Wheels[i]->FrictionForceMultiplier   wheel configuration (Chaos default 2.0)
++//
++// Sign conventions: omega > 0 = wheel rolling forward (Chaos sets omega = ground speed / Re + slip). DriveTorque > 0
++// pushes forward (reverse gear gives < 0). So drive_torque*omega > 0 = the drivetrain delivers power to the wheel;
++// < 0 = the wheel is turned against the commanded torque. Brake torque is a magnitude; its power is counted as
++// dissipation brake_torque*|omega| >= 0.
++//
++// Traction estimate (an ESTIMATE, not the Chaos internal force, which is not exposed): per wheel in contact and
++// not braking (Chaos: Braking = BrakeTorque > |DriveTorque| -> drive force ignored),
++//   F = min(|tau|/Re, mu*N*FrictionForceMultiplier) with the sign of tau, power = F * omega*Re.
++// Differences to Chaos (WheelSystem.cpp:54-245): Chaos's load is WheelLoadRatio*SpringForce+(1-WheelLoadRatio)*
++// RestingForce (RestingForce not readable; SpringForce used here); traction control scales a clipped force by 0.98;
++// the friction circle with the lateral force and SideSlipModifier is ignored; omega*Re includes the wheel-spin speed,
++// so F*omega*Re >= F*ground speed when the wheel slips.
++void SkidVehiclePawnApi::integrateWheelEnergy(float delta)
++{
++	using CarState = msr::airlib::CarApiBase::CarState;
++
++	UChaosWheeledVehicleMovementComponent* movement = getMovementComponent();
++	if (!movement) return;
++	const TUniquePtr<FPhysicsVehicleOutput>& output = movement->PhysicsVehicleOutput(); // read only
++	if (!output.IsValid()) return;
++	const int n_all = FMath::Min3(movement->GetNumWheels(), output->Wheels.Num(), movement->Wheels.Num());
++	if (n_all <= 0) return;
++	for (int i = 0; i < n_all; ++i) {
++		if (!movement->GetWheelState(i).bIsValid) return; // no physics output yet (first frames): skip the tick
++	}
++	const int n = FMath::Min(n_all, CarState::kMaxWheels);
++
++	double p_shaft = 0.0, p_brake = 0.0, p_trac = 0.0; // W, summed over ALL wheels (also beyond kMaxWheels)
++	for (int i = 0; i < n_all; ++i) {
++		const FWheelStatus& ws = movement->GetWheelState(i);
++		const FWheelsOutput& wo = output->Wheels[i];
++		const UChaosVehicleWheel* wheel = movement->Wheels[i].Get();
++
++		const double tau = ws.DriveTorque; // N*m
++		const double tau_b = ws.BrakeTorque; // N*m
++		const double omega = wo.AngularVelocity; // rad/s
++		const double re = wo.WheelRadius * 0.01; // m
++		const double load = ws.SpringForce * 0.01; // N
++		const double mult = wheel ? wheel->FrictionForceMultiplier : 0.0;
++
++		// mirror Chaos: SurfaceFriction is updated only while in contact with a valid material, else it keeps its value
++		float mu = 1.0f;
++		const UPhysicalMaterial* mat = ws.PhysMaterial.Get();
++		if (i < CarState::kMaxWheels) {
++			if (ws.bInContact && mat) surface_friction_[i] = mat->Friction;
++			mu = surface_friction_[i];
++		}
++		else if (ws.bInContact && mat) {
++			mu = mat->Friction;
++		}
++
++		p_shaft += tau * omega;
++		p_brake += tau_b * std::fabs(omega);
++		const bool braking = tau_b > std::fabs(tau);
++		if (ws.bInContact && !braking && re > 1e-6 && load > 0.0 && tau != 0.0) {
++			const double f = FMath::Min(std::fabs(tau) / re, static_cast<double>(mu) * load * mult);
++			p_trac += std::copysign(f, tau) * omega * re;
++		}
++
++		if (i < n) {
++			wheel_energy_.wheel_drive_torque[i] = static_cast<float>(tau);
++			wheel_energy_.wheel_brake_torque[i] = static_cast<float>(tau_b);
++			wheel_energy_.wheel_omega[i] = static_cast<float>(omega);
++			wheel_energy_.wheel_radius[i] = static_cast<float>(re);
++			wheel_energy_.wheel_load[i] = static_cast<float>(load);
++			wheel_energy_.wheel_slip[i] = ws.SlipMagnitude * 0.01f;
++			wheel_energy_.wheel_friction[i] = mu;
++			wheel_energy_.wheel_friction_mult[i] = static_cast<float>(mult);
++			wheel_energy_.wheel_slipping[i] = ws.bIsSlipping ? 1 : 0;
++			wheel_energy_.wheel_contact[i] = ws.bInContact ? 1 : 0;
++		}
++	}
++	wheel_energy_.wheel_count = n;
++
++	// Rectangle rule over the game-tick delta (world time, i.e. simulation time incl. clock speed; ~0 while paused).
++	if (std::isfinite(delta) && delta > 0.0f && std::isfinite(p_shaft) && std::isfinite(p_brake) && std::isfinite(p_trac)) {
++		wheel_energy_.energy_shaft_j += p_shaft * delta;
++		wheel_energy_.energy_brake_j += p_brake * delta;
++		wheel_energy_.energy_trac_est_j += p_trac * delta;
++		wheel_energy_.energy_time_s += delta;
++		wheel_energy_.energy_ticks += 1;
++	}
++}
++
+ void SkidVehiclePawnApi::reset()
+ {
+ 	vehicle_api_->reset();
+@@ -134,6 +263,7 @@ void SkidVehiclePawnApi::reset()
+ 	if (!pawn_.IsValid()) return;
+ 	auto phys_comps = UAirBlueprintLib::getPhysicsComponents(pawn_.Get());
+ 	UAirBlueprintLib::RunCommandOnGameThread([this, &phys_comps]() {
++		resetWheelEnergy(); // on the game thread, like integrateWheelEnergy()
+ 		for (auto* phys_comp : phys_comps) {
+ 			if (phys_comp && IsValid(phys_comp)) {
+ 				phys_comp->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+@@ -157,6 +287,7 @@ void SkidVehiclePawnApi::reset()
+ 
+ void SkidVehiclePawnApi::update(float delta)
+ {
++	integrateWheelEnergy(delta); // read-only observation, before the state is published for this tick
+ 	vehicle_api_->updateCarState(getCarState());
+ 	vehicle_api_->update(delta);
+ }
+diff --git a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
+index f65ca2b2..25901172 100644
+--- a/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
++++ b/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.h
+@@ -29,6 +29,16 @@ public:
+ private:
+ 	UChaosWheeledVehicleMovementComponent* getMovementComponent() const;
+ 
++	// Wheel-energy counters (branch wheel-energy-counters, 2026-10-04). READ-ONLY observation of the Chaos
++	// vehicle: reads the latest physics output once per game tick and integrates it; never sets anything on the
++	// movement component. Runs on the game thread (called from update()).
++	void integrateWheelEnergy(float delta);
++	void resetWheelEnergy();
++	// Holds only the wheel_* and energy_* fields (the other fields are unused); copied into getCarState().
++	msr::airlib::CarApiBase::CarState wheel_energy_;
++	// Mirror of the Chaos wheel's SurfaceFriction state (1.0 = Chaos default, updated on contact with a valid material).
++	std::array<float, msr::airlib::CarApiBase::CarState::kMaxWheels> surface_friction_;
++
+ 	msr::airlib::CarApiBase::CarControls last_controls_;
+ 	bool turn_started_ = false;
+ 	bool move_started_ = false;

@@ -1,10 +1,13 @@
 """Software gimbal for the drone's nadir camera (E5, 2026-10-03).
 
 Why: camera "3" is fixed to the drone body, so when the drone tilts the image tilts with it and ground patches land
-in the wrong place (results/20261002_paper_completion/FINAL_REPORT.md). This Cosys-AirSim build parses a `Gimbal`
-settings block but never applies it (PIPCamera.cpp sets gimbal_stabilization_ = 0), so the camera is stabilised from
-the client instead: before each image, set the camera's orientation RELATIVE to the drone so that its WORLD
-orientation is nadir with the drone's yaw (what a 2-axis roll/pitch gimbal does).
+in the wrong place (results/20261002_paper_completion/FINAL_REPORT.md). The camera is stabilised from the client:
+before each image, set the camera's orientation RELATIVE to the drone so that its WORLD orientation is nadir with the
+drone's yaw (what a 2-axis roll/pitch gimbal does), and log the render-time pose from the ImageResponse.
+(Correction 2026-10-03: a `Gimbal` settings block IS applied by the plugin — PIPCamera::setupCameraFromSettings,
+PIPCamera.cpp:585 — contrary to the first note here. The client-side gimbal was kept because it needs no settings
+change or restart and its result is measured per image. Do not combine the two: with Stabilization > 0,
+setCameraPose only stores the rotator and Tick applies it as a WORLD rotation (PIPCamera.cpp:420-435).)
 
 Quaternions are (w, x, y, z) in AirSim NED (x north, y east, z down); body frame x forward, y right, z down.
 Pure numpy; no simulator connection (tests: scripts/tests/test_gimbal.py).

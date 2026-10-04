@@ -1,0 +1,1116 @@
+{
+ "what": "Power-signal physics validation (P_mech); FIXTURE (synthetic, code test only - NOT a result)",
+ "domain": "fixture",
+ "signal": "P_mech",
+ "primary_throttle": 0.15,
+ "thresholds": {
+  "gate_rate_hz": 20.0,
+  "gate_max_gap_s": 0.25,
+  "gate_coverage": 0.95,
+  "gate_pmech_rel": 0.01,
+  "gate_pmech_abs_w": 0.5,
+  "gate_speed_ratio": [
+   0.9,
+   1.1
+  ],
+  "t0_mean_abs": [
+   1.0,
+   0.02
+  ],
+  "t0_p95_abs": [
+   2.0,
+   0.05
+  ],
+  "t0_counter_drift_j_per_s": 1.0,
+  "t1_mass_ratio_tol": 0.15,
+  "t1_ci_band": [
+   0.7,
+   1.3
+  ],
+  "t1_site_tol": 0.2,
+  "t1_speed_window": 0.2,
+  "t2_ratio_band": [
+   0.8,
+   1.25
+  ],
+  "t2_each_band": [
+   0.6,
+   1.6
+  ],
+  "t2_min_dv2": 0.16,
+  "t3_negligible_grade": 0.005,
+  "t4a_rel_tol": 0.25,
+  "t4a_ci_band": 0.5,
+  "t4a_slope_tol": 0.1,
+  "t5_negligible_grade": 0.005,
+  "t6_tol_frac": 0.05,
+  "t6_share": 0.95,
+  "t6_hard_mult": 3.0,
+  "t6_crr_band": [
+   -0.005,
+   0.5
+  ],
+  "t7_rel_tol": 0.1
+ },
+ "n_captures": 53,
+ "n_used": 53,
+ "excluded": [],
+ "gates": {
+  "FIXTURE_parked01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 45.23333333333333,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": NaN,
+   "diag_counter_vs_sampled_energy": -1.104,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C2_up1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05330490405117,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9996313579094717,
+   "diag_counter_vs_sampled_energy": 0.9946,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C2_up2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05330490405117,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9987180981237621,
+   "diag_counter_vs_sampled_energy": 0.9946,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C2_up3_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05330490405117,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9988157127870371,
+   "diag_counter_vs_sampled_energy": 0.9946,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C1_up1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.053248136315226,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0011460647877441,
+   "diag_counter_vs_sampled_energy": 0.9926,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C1_up2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.053248136315226,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0012840603438184,
+   "diag_counter_vs_sampled_energy": 0.9926,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C1_up3_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.053248136315226,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0007035998129963,
+   "diag_counter_vs_sampled_energy": 0.9926,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C4_up1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05341880341879,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0002423112767942,
+   "diag_counter_vs_sampled_energy": 1.0022,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C4_up2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05341880341879,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9995751367710387,
+   "diag_counter_vs_sampled_energy": 1.0022,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C2_up_t60_1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.053648068669524,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 0.9994638069705093,
+   "pose_speed_ratio": 1.0005937028000473,
+   "diag_counter_vs_sampled_energy": 0.997,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_slope_C2_up_t60_2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.053648068669524,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 0.9994638069705093,
+   "pose_speed_ratio": 1.001966965220426,
+   "diag_counter_vs_sampled_energy": 0.997,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_15_east_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02774694783574,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0002367181760785,
+   "diag_counter_vs_sampled_energy": 0.9913,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_15_west_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.04578754578755,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 0.9995423340961098,
+   "pose_speed_ratio": 0.9998716803378545,
+   "diag_counter_vs_sampled_energy": 0.8908,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_30_east_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02790178571429,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.000545160545161,
+   "diag_counter_vs_sampled_energy": 0.9498,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_30_west_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.04587155963303,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0000593861349005,
+   "diag_counter_vs_sampled_energy": 0.9577,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_60_east_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02790178571429,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9993920166128294,
+   "diag_counter_vs_sampled_energy": 0.9498,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_60_west_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.04587155963303,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9996091386721863,
+   "diag_counter_vs_sampled_energy": 0.9577,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_pi_east_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02790178571429,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0003753320244833,
+   "diag_counter_vs_sampled_energy": 0.9498,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_flat_pi_west_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.04587155963303,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999629836569351,
+   "diag_counter_vs_sampled_energy": 0.9577,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R3_cw1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.030432136335975,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9960398145294246,
+   "diag_counter_vs_sampled_energy": 1.0241,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R3_cw2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.030432136335975,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9961935845704719,
+   "diag_counter_vs_sampled_energy": 1.0241,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R3_ccw1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.030432136335975,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9967690655058223,
+   "diag_counter_vs_sampled_energy": 1.0241,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R3_ccw2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.030432136335975,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9966210157521518,
+   "diag_counter_vs_sampled_energy": 1.0241,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R6_cw1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0152392563243,
+   "max_gap_s": 0.020000000000010232,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9990590873780871,
+   "diag_counter_vs_sampled_energy": 1.0071,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R6_cw2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0152392563243,
+   "max_gap_s": 0.020000000000010232,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.999406706700903,
+   "diag_counter_vs_sampled_energy": 1.0071,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R6_ccw1_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0152392563243,
+   "max_gap_s": 0.020000000000010232,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9992422046204588,
+   "diag_counter_vs_sampled_energy": 1.0071,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_turn_R6_ccw2_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0152392563243,
+   "max_gap_s": 0.020000000000010232,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.999053921325989,
+   "diag_counter_vs_sampled_energy": 1.0071,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.027731558513594,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0009955855018577,
+   "diag_counter_vs_sampled_energy": 1.0606,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.03176620076239,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0001735718058995,
+   "diag_counter_vs_sampled_energy": 0.7257,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.027731558513594,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0010498486192232,
+   "diag_counter_vs_sampled_energy": 0.9116,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.00000000000001,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.999874665775401,
+   "diag_counter_vs_sampled_energy": 1.7742,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.027731558513594,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0017459387039716,
+   "diag_counter_vs_sampled_energy": 1.1561,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx15_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 49.93642720915449,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999155618102346,
+   "diag_counter_vs_sampled_energy": 1.1791,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx30_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9997989601386479,
+   "diag_counter_vs_sampled_energy": 1.1072,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx30_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 49.99999999999999,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0000865650969544,
+   "diag_counter_vs_sampled_energy": 0.8128,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx30_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0025011584800745,
+   "diag_counter_vs_sampled_energy": 0.9373,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx30_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 49.968091895341416,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 0.9996810207336524,
+   "pose_speed_ratio": 1.0001891694890448,
+   "diag_counter_vs_sampled_energy": 0.7582,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx60_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9991898442008097,
+   "diag_counter_vs_sampled_energy": 1.0597,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx60_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999074448376588,
+   "diag_counter_vs_sampled_energy": 0.5987,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx60_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0005339805825249,
+   "diag_counter_vs_sampled_energy": 1.1729,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fx60_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.032051282051285,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9988550998319561,
+   "diag_counter_vs_sampled_energy": 0.8136,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_pi_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9990772779700106,
+   "diag_counter_vs_sampled_energy": 0.9126,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_pi_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 49.90694789081887,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.999511887229119,
+   "diag_counter_vs_sampled_energy": 0.9996,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_pi_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.02788622420525,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0002830733679957,
+   "diag_counter_vs_sampled_energy": 1.1323,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_pi_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.03109452736319,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0000731203793114,
+   "diag_counter_vs_sampled_energy": 1.2771,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fps40_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.027731558513594,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.0003345720187165,
+   "diag_counter_vs_sampled_energy": 1.2626,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrD_fps40_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9987695312499985,
+   "diag_counter_vs_sampled_energy": 0.9834,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.03819709702063,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999937496544377,
+   "diag_counter_vs_sampled_energy": 1.0678,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05050505050505,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9997315918367349,
+   "diag_counter_vs_sampled_energy": 1.0223,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.0381679389313,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9994767368553777,
+   "diag_counter_vs_sampled_energy": 0.9152,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05050505050505,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9998656744360196,
+   "diag_counter_vs_sampled_energy": 1.6628,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 49.96186117467582,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9997915064513364,
+   "diag_counter_vs_sampled_energy": 0.9169,
+   "fails": [],
+   "pass": true
+  },
+  "FIXTURE_terrC_fx15_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 50.05055611729019,
+   "max_gap_s": 0.020000000000003126,
+   "coverage": 1.0,
+   "pose_speed_ratio": 1.000214183547187,
+   "diag_counter_vs_sampled_energy": 1.4446,
+   "fails": [],
+   "pass": true
+  }
+ },
+ "tests": {
+  "T0_parked": {
+   "verdict": "PASS",
+   "P_flat_median_W": 30.4923,
+   "limit_mean_W": 1.0,
+   "limit_p95_W": 2.0,
+   "rows": [
+    {
+     "capture": "FIXTURE_parked01_capture",
+     "n": 1501,
+     "mean_P": 0.0003,
+     "p95_abs_P": 0.0999,
+     "counter_drift_W": -0.0004
+    }
+   ]
+  },
+  "T1_slope": {
+   "verdict": "PASS",
+   "m_sim_kg": 500.0,
+   "m_g_kg": 505.6348,
+   "ratio": 1.0113,
+   "ratio_ci": [
+    1.0103,
+    1.0124
+   ],
+   "F0_N": 15.4971,
+   "v_ref": 0.8571,
+   "v_ref_source": "median steady speed of fixed-throttle slope drives",
+   "per_site": {
+    "C1": {
+     "m_site": 510.4197,
+     "ratio": 1.0208,
+     "ci": [
+      1.0193,
+      1.0226
+     ],
+     "n": 3,
+     "mean_grade_deg": 7.4374
+    },
+    "C2": {
+     "m_site": 499.3562,
+     "ratio": 0.9987,
+     "ci": [
+      0.9982,
+      0.9993
+     ],
+     "n": 3,
+     "mean_grade_deg": 6.4595
+    },
+    "C4": {
+     "m_site": 505.117,
+     "ratio": 1.0102,
+     "ci": [
+      1.0095,
+      1.011
+     ],
+     "n": 2,
+     "mean_grade_deg": 4.5959
+    }
+   },
+   "missing_replication_sites": [],
+   "skipped": [
+    {
+     "capture": "FIXTURE_flat_15_west_capture",
+     "why": "mean speed 1.73 vs reference 0.86 m/s (> 0.2): different regime"
+    }
+   ],
+   "rows": [
+    {
+     "capture": "FIXTURE_slope_C2_up1_capture",
+     "site": "C2",
+     "y": 570.1674,
+     "g_sin": 1.1109,
+     "grade_deg": 6.4607,
+     "vbar": 0.8571,
+     "m_sim": 500.0,
+     "P_mean": 488.6196
+    },
+    {
+     "capture": "FIXTURE_slope_C2_up2_capture",
+     "site": "C2",
+     "y": 570.1008,
+     "g_sin": 1.1103,
+     "grade_deg": 6.4573,
+     "vbar": 0.8571,
+     "m_sim": 500.0,
+     "P_mean": 488.6196
+    },
+    {
+     "capture": "FIXTURE_slope_C2_up3_capture",
+     "site": "C2",
+     "y": 570.1114,
+     "g_sin": 1.1109,
+     "grade_deg": 6.4605,
+     "vbar": 0.8571,
+     "m_sim": 500.0,
+     "P_mean": 488.6196
+    },
+    {
+     "capture": "FIXTURE_slope_C1_up1_capture",
+     "site": "C1",
+     "y": 669.1836,
+     "g_sin": 1.2821,
+     "grade_deg": 7.4462,
+     "vbar": 0.8562,
+     "m_sim": 500.0,
+     "P_mean": 572.9694
+    },
+    {
+     "capture": "FIXTURE_slope_C1_up2_capture",
+     "site": "C1",
+     "y": 669.1069,
+     "g_sin": 1.2807,
+     "grade_deg": 7.4379,
+     "vbar": 0.8562,
+     "m_sim": 500.0,
+     "P_mean": 572.9694
+    },
+    {
+     "capture": "FIXTURE_slope_C1_up3_capture",
+     "site": "C1",
+     "y": 669.1353,
+     "g_sin": 1.279,
+     "grade_deg": 7.4281,
+     "vbar": 0.8562,
+     "m_sim": 500.0,
+     "P_mean": 572.9694
+    },
+    {
+     "capture": "FIXTURE_slope_C4_up1_capture",
+     "site": "C4",
+     "y": 413.7554,
+     "g_sin": 0.7885,
+     "grade_deg": 4.5953,
+     "vbar": 0.8587,
+     "m_sim": 500.0,
+     "P_mean": 355.3553
+    },
+    {
+     "capture": "FIXTURE_slope_C4_up2_capture",
+     "site": "C4",
+     "y": 413.8959,
+     "g_sin": 0.7887,
+     "grade_deg": 4.5965,
+     "vbar": 0.8587,
+     "m_sim": 500.0,
+     "P_mean": 355.3553
+    },
+    {
+     "capture": "FIXTURE_flat_15_east_capture",
+     "site": "flat",
+     "y": 70.74,
+     "g_sin": 0.1026,
+     "grade_deg": 0.5993,
+     "vbar": 0.8621,
+     "m_sim": 500.0,
+     "P_mean": 60.9847
+    }
+   ]
+  },
+  "T2_accel": {
+   "verdict": "PASS",
+   "median_ratio_by_throttle": {
+    "0.15": 0.9017,
+    "0.3": 0.9785,
+    "0.6": 0.8017
+   },
+   "band": [
+    0.8,
+    1.25
+   ],
+   "v_ref": 0.8571,
+   "v_ref_source": "median steady speed of fixed-throttle slope drives",
+   "rows": [
+    {
+     "capture": "FIXTURE_flat_15_east_capture",
+     "throttle": 0.15,
+     "m_eff": 500.0,
+     "m_eff_known": true,
+     "m_a": 450.8588,
+     "ratio": 0.9017,
+     "dv2": 0.7122,
+     "phase_s": 0.86,
+     "F_res_steady": 19.4319
+    },
+    {
+     "capture": "FIXTURE_flat_30_east_capture",
+     "throttle": 0.3,
+     "m_eff": 500.0,
+     "m_eff_known": true,
+     "m_a": 489.2352,
+     "ratio": 0.9785,
+     "dv2": 0.6875,
+     "phase_s": 0.82,
+     "F_res_steady": 16.3924
+    },
+    {
+     "capture": "FIXTURE_flat_60_east_capture",
+     "throttle": 0.6,
+     "m_eff": 500.0,
+     "m_eff_known": true,
+     "m_a": 400.8336,
+     "ratio": 0.8017,
+     "dv2": 0.6898,
+     "phase_s": 0.82,
+     "F_res_steady": 17.8539
+    }
+   ],
+   "skipped": [
+    {
+     "capture": "FIXTURE_flat_15_west_capture",
+     "why": "steady speed 1.73 vs reference 0.86 m/s: different regime"
+    },
+    {
+     "capture": "FIXTURE_flat_30_west_capture",
+     "why": "steady speed 1.73 vs reference 0.86 m/s: different regime"
+    },
+    {
+     "capture": "FIXTURE_flat_60_west_capture",
+     "why": "steady speed 1.73 vs reference 0.86 m/s: different regime"
+    }
+   ]
+  },
+  "T3_terrain": {
+   "verdict": "PASS",
+   "replicated": true,
+   "per_track": {
+    "C": {
+     "n_captures": 6,
+     "coarse_rock": {
+      "dF_res_N": 155.5938,
+      "ci": [
+       136.574,
+       187.4961
+      ],
+      "grade_equiv": 0.0317,
+      "F_res_smooth_N": 46.3108,
+      "speed_surface": 1.7618,
+      "speed_smooth": 2.3616,
+      "n": 6,
+      "positive": true,
+      "negligible": false
+     },
+     "fine_gravel": {
+      "dF_res_N": 27.1623,
+      "ci": [
+       -3.7396,
+       52.1958
+      ],
+      "grade_equiv": 0.0055,
+      "F_res_smooth_N": 46.3108,
+      "speed_surface": 1.1347,
+      "speed_smooth": 2.3616,
+      "n": 6,
+      "positive": false,
+      "negligible": false
+     },
+     "verdict": "PASS"
+    },
+    "D": {
+     "n_captures": 6,
+     "coarse_rock": {
+      "dF_res_N": 134.589,
+      "ci": [
+       110.0928,
+       151.5481
+      ],
+      "grade_equiv": 0.0274,
+      "F_res_smooth_N": 21.2629,
+      "speed_surface": 0.8848,
+      "speed_smooth": 1.0308,
+      "n": 6,
+      "positive": true,
+      "negligible": false
+     },
+     "fine_gravel": {
+      "dF_res_N": 69.0461,
+      "ci": [
+       59.7979,
+       78.2312
+      ],
+      "grade_equiv": 0.0141,
+      "F_res_smooth_N": 21.2629,
+      "speed_surface": 0.8621,
+      "speed_smooth": 1.0308,
+      "n": 6,
+      "positive": true,
+      "negligible": false
+     },
+     "verdict": "PASS"
+    }
+   }
+  },
+  "T4a_throttle_invariance": {
+   "levels": [
+    0.15,
+    0.3,
+    0.6
+   ],
+   "verdict": "PASS",
+   "throttle_effect_over_terrain_effect": 0.0058,
+   "ci": [
+    -0.1092,
+    0.1464
+   ],
+   "slope_part": {
+    "levels": [
+     0.15,
+     0.6
+    ],
+    "rel_diff": 0.019,
+    "ok": true
+   },
+   "mean_speed": {
+    "C/coarse_rock@0.15": 1.7618,
+    "C/fine_gravel@0.15": 1.1347,
+    "C/smooth@0.15": 2.3616,
+    "D/coarse_rock@0.15": 0.8848,
+    "D/coarse_rock@0.3": 0.8884,
+    "D/coarse_rock@0.6": 0.8888,
+    "D/fine_gravel@0.15": 0.8621,
+    "D/fine_gravel@0.3": 0.8664,
+    "D/fine_gravel@0.6": 0.8661,
+    "D/smooth@0.15": 1.0308,
+    "D/smooth@0.3": 1.0359,
+    "D/smooth@0.6": 1.0384
+   },
+   "diag_pi_vs_fixed": {
+    "D/coarse_rock": {
+     "F_pi": 166.4945,
+     "F_fixed": 155.8519
+    },
+    "D/fine_gravel": {
+     "F_pi": 85.5324,
+     "F_fixed": 90.309
+    },
+    "D/smooth": {
+     "F_pi": 21.5922,
+     "F_fixed": 21.2629
+    }
+   }
+  },
+  "T4b_prior_throttle": {
+   "verdict": "PASS",
+   "n_windows": 240,
+   "n_captures": 20,
+   "targets": {
+    "y_energy": {
+     "rmse_terrain": 121.0158,
+     "rmse_prior": 247.4564,
+     "rmse_constant": 242.704,
+     "terrain_minus_prior": -126.4406,
+     "ci": [
+      -196.3488,
+      -42.7833
+     ],
+     "terrain_wins": true
+    },
+    "y_mpsim": {
+     "rmse_terrain": 5.0764,
+     "rmse_prior": 0.1423,
+     "rmse_constant": 5.2546,
+     "terrain_minus_prior": 4.9341,
+     "ci": [
+      3.4709,
+      6.1232
+     ],
+     "terrain_wins": false
+    }
+   },
+   "diag_r2_signal_vs_mpsim": 0.0057,
+   "diag_pi_protocol": {
+    "verdict": "PASS",
+    "n_windows": 48,
+    "n_captures": 4,
+    "targets": {
+     "y_energy": {
+      "rmse_terrain": 74.2755,
+      "rmse_prior": 130.411,
+      "rmse_constant": 123.372,
+      "terrain_minus_prior": -56.1355,
+      "ci": [
+       -72.8112,
+       -43.4429
+      ],
+      "terrain_wins": true
+     },
+     "y_mpsim": {
+      "rmse_terrain": 1.9787,
+      "rmse_prior": 2.5056,
+      "rmse_constant": 6.7851,
+      "terrain_minus_prior": -0.5269,
+      "ci": [
+       -1.2365,
+       0.6716
+      ],
+      "terrain_wins": false
+     }
+    },
+    "diag_r2_signal_vs_mpsim": 0.1745
+   }
+  },
+  "T5_turning": {
+   "verdict": "LIMIT_CONFIRMED",
+   "F_res_straight_N": 27.3369,
+   "per_radius": {
+    "R3": {
+     "dF_res_N": -10.7519,
+     "ci": [
+      -18.8188,
+      -2.685
+     ],
+     "grade_equiv": -0.0022,
+     "turn_cost_present": false,
+     "R_eff_m": 3.0,
+     "n": 4,
+     "P_yaw_ctrl_mean_W": null
+    },
+    "R6": {
+     "dF_res_N": -10.5369,
+     "ci": [
+      -18.5711,
+      -2.5021
+     ],
+     "grade_equiv": -0.0021,
+     "turn_cost_present": false,
+     "R_eff_m": 6.0,
+     "n": 4,
+     "P_yaw_ctrl_mean_W": null
+    }
+   },
+   "meaning": "LIMIT_CONFIRMED = turning costs no wheel energy (as SIM_SIGNALS.md predicts); PRESENT = it does (contradicts the source reading: investigate before using)"
+  },
+  "T6_energy_closure": {
+   "verdict": "PASS",
+   "n_segments": 169,
+   "share_D_nonneg": 1.0,
+   "n_hard_violations": 0,
+   "crr_equiv_median": 0.0046,
+   "crr_n": 28,
+   "worst": [
+    {
+     "capture": "FIXTURE_slope_C2_up1_capture",
+     "D": 9.1219,
+     "tol": 280.748
+    },
+    {
+     "capture": "FIXTURE_terrD_fx60_01_capture",
+     "D": 28.816,
+     "tol": 28.5751
+    },
+    {
+     "capture": "FIXTURE_slope_C2_up2_capture",
+     "D": 31.0917,
+     "tol": 279.6495
+    },
+    {
+     "capture": "FIXTURE_slope_C2_up3_capture",
+     "D": 31.7472,
+     "tol": 279.6167
+    },
+    {
+     "capture": "FIXTURE_flat_pi_east_capture",
+     "D": 35.9713,
+     "tol": 28.3267
+    }
+   ]
+  },
+  "T7_frame_rate": {
+   "verdict": "FAIL",
+   "max_abs_rel_diff": 0.3072,
+   "rows": [
+    {
+     "capture": "FIXTURE_terrD_fps40_01_capture",
+     "surface": "coarse_rock",
+     "epm_capped": 251.3587,
+     "epm_normal": 222.4711,
+     "rel_to_coarse": 0.1298
+    },
+    {
+     "capture": "FIXTURE_terrD_fps40_01_capture",
+     "surface": "smooth",
+     "epm_capped": 46.653,
+     "epm_normal": 74.6453,
+     "rel_to_coarse": -0.1258
+    },
+    {
+     "capture": "FIXTURE_terrD_fps40_01_capture",
+     "surface": "fine_gravel",
+     "epm_capped": 223.675,
+     "epm_normal": 155.3245,
+     "rel_to_coarse": 0.3072
+    },
+    {
+     "capture": "FIXTURE_terrD_fps40_02_capture",
+     "surface": "fine_gravel",
+     "epm_capped": 18.6642,
+     "epm_normal": 24.9,
+     "rel_to_coarse": -0.0912
+    },
+    {
+     "capture": "FIXTURE_terrD_fps40_02_capture",
+     "surface": "smooth",
+     "epm_capped": 0.0,
+     "epm_normal": 0.0,
+     "rel_to_coarse": 0.0
+    },
+    {
+     "capture": "FIXTURE_terrD_fps40_02_capture",
+     "surface": "coarse_rock",
+     "epm_capped": 65.2758,
+     "epm_normal": 68.3818,
+     "rel_to_coarse": -0.0454
+    }
+   ]
+  }
+ },
+ "decision": {
+  "physics_consistent": false,
+  "controller_independent": true,
+  "terrain_sensitive": true,
+  "physical_signal_validated": false,
+  "usable_as_Mp_for_terrain_maps": false,
+  "turning_cost": "LIMIT_CONFIRMED",
+  "rule": "physics_consistent = T0_parked, T1_slope, T2_accel, T6_energy_closure, T7_frame_rate PASS; controller_independent = T4a_throttle_invariance, T4b_prior_throttle PASS (both are judged against the terrain effect, so a terrain-blind signal cannot pass them); validated = both; usable for terrain Mp maps = validated AND T3 PASS; T5 is a model-limit check (LIMIT_CONFIRMED expected), reported, never corrected"
+ }
+}

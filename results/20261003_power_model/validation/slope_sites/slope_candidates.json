@@ -1,0 +1,2288 @@
+{
+ "what": "OFFLINE slope candidates from existing survey depth (no simulator contact). Session NED.",
+ "params": {
+  "length": 16.0,
+  "width": 2.0,
+  "cell": 1.0,
+  "raised": 0.2,
+  "edge": 6.0,
+  "min_slope": 3.0,
+  "max_rms": 0.06,
+  "max_grade_change": 0.03,
+  "nms": 10.0
+ },
+ "surveys": {
+  "20260924_ra01_survey/C": {
+   "centre_ne": [
+    -0.02,
+    -0.0
+   ],
+   "alt_m": 60.6,
+   "reached": null,
+   "cell_m": 1.0,
+   "n_corridors": 2330,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 4.86
+  },
+  "20260924_ra03_survey/C": {
+   "centre_ne": [
+    -0.02,
+    0.0
+   ],
+   "alt_m": 60.6,
+   "reached": null,
+   "cell_m": 1.0,
+   "n_corridors": 31760,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 1.15
+  },
+  "20261002_e4E_survey/E": {
+   "centre_ne": [
+    -117.38,
+    -237.35
+   ],
+   "alt_m": 51.0,
+   "reached": false,
+   "cell_m": 1.0,
+   "n_corridors": 20039,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 1.16
+  },
+  "20261002_e4search_survey/P1": {
+   "centre_ne": [
+    -300.8,
+    73.29
+   ],
+   "alt_m": 26.5,
+   "reached": false,
+   "cell_m": 1.0,
+   "n_corridors": 375,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 0.33
+  },
+  "20261002_e4search_survey/P2": {
+   "centre_ne": [
+    -299.32,
+    65.77
+   ],
+   "alt_m": 32.3,
+   "reached": false,
+   "cell_m": 1.0,
+   "n_corridors": 1694,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 0.43
+  },
+  "20261002_e4search_survey/P3": {
+   "centre_ne": [
+    300.43,
+    49.99
+   ],
+   "alt_m": 115.7,
+   "reached": true,
+   "cell_m": 1.37,
+   "n_corridors": 13511,
+   "n_good": 328,
+   "max_abs_slope_any_deg": 5.52
+  },
+  "20261002_e4search_survey/P4": {
+   "centre_ne": [
+    49.73,
+    300.26
+   ],
+   "alt_m": 120.2,
+   "reached": true,
+   "cell_m": 1.39,
+   "n_corridors": 16536,
+   "n_good": 415,
+   "max_abs_slope_any_deg": 7.12
+  },
+  "20261002_e4search_survey/P5": {
+   "centre_ne": [
+    -150.13,
+    -300.34
+   ],
+   "alt_m": 120.7,
+   "reached": true,
+   "cell_m": 1.41,
+   "n_corridors": 123873,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 1.99
+  },
+  "20261002_e4site_survey/S": {
+   "centre_ne": [
+    -292.42,
+    29.21
+   ],
+   "alt_m": 60.7,
+   "reached": false,
+   "cell_m": 1.0,
+   "n_corridors": 34912,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 1.08
+  },
+  "20261002_e4site_survey/W": {
+   "centre_ne": [
+    -280.37,
+    25.04
+   ],
+   "alt_m": 59.9,
+   "reached": true,
+   "cell_m": 1.0,
+   "n_corridors": 26330,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 1.24
+  },
+  "20261002_locB_survey/B": {
+   "centre_ne": [
+    35.54,
+    82.6
+   ],
+   "alt_m": 56.9,
+   "reached": null,
+   "cell_m": 1.0,
+   "n_corridors": 3135,
+   "n_good": 68,
+   "max_abs_slope_any_deg": 7.3
+  },
+  "20261002_locC_survey/C": {
+   "centre_ne": [
+    -89.25,
+    121.29
+   ],
+   "alt_m": 59.0,
+   "reached": true,
+   "cell_m": 1.0,
+   "n_corridors": 11777,
+   "n_good": 279,
+   "max_abs_slope_any_deg": 7.61
+  },
+  "20261002_locD_survey/D": {
+   "centre_ne": [
+    -285.35,
+    80.1
+   ],
+   "alt_m": 60.8,
+   "reached": true,
+   "cell_m": 1.0,
+   "n_corridors": 30917,
+   "n_good": 0,
+   "max_abs_slope_any_deg": 4.95
+  },
+  "20261002_locsearch2_survey/NE2": {
+   "centre_ne": [
+    180.07,
+    160.3
+   ],
+   "alt_m": 122.1,
+   "reached": true,
+   "cell_m": 1.4,
+   "n_corridors": 20131,
+   "n_good": 615,
+   "max_abs_slope_any_deg": 9.17
+  },
+  "20261002_locsearch2_survey/NW2": {
+   "centre_ne": [
+    120.29,
+    -150.17
+   ],
+   "alt_m": 119.6,
+   "reached": true,
+   "cell_m": 1.41,
+   "n_corridors": 19712,
+   "n_good": 262,
+   "max_abs_slope_any_deg": 9.11
+  },
+  "20261002_locsearch2_survey/S2": {
+   "centre_ne": [
+    -250.12,
+    59.71
+   ],
+   "alt_m": 121.1,
+   "reached": true,
+   "cell_m": 1.42,
+   "n_corridors": 46630,
+   "n_good": 2,
+   "max_abs_slope_any_deg": 4.81
+  },
+  "20261002_locsearch2_survey/SE2": {
+   "centre_ne": [
+    -200.28,
+    200.24
+   ],
+   "alt_m": 118.7,
+   "reached": true,
+   "cell_m": 1.41,
+   "n_corridors": 27198,
+   "n_good": 350,
+   "max_abs_slope_any_deg": 4.7
+  },
+  "20261002_locsearch2_survey/W2": {
+   "centre_ne": [
+    -20.15,
+    -250.27
+   ],
+   "alt_m": 119.9,
+   "reached": true,
+   "cell_m": 1.42,
+   "n_corridors": 56217,
+   "n_good": 7,
+   "max_abs_slope_any_deg": 3.76
+  },
+  "20261002_locsearch_survey/E150": {
+   "centre_ne": [
+    24.98,
+    134.71
+   ],
+   "alt_m": 112.3,
+   "reached": null,
+   "cell_m": 1.34,
+   "n_corridors": 22371,
+   "n_good": 1128,
+   "max_abs_slope_any_deg": 7.66
+  },
+  "20261002_locsearch_survey/N150": {
+   "centre_ne": [
+    87.22,
+    -0.01
+   ],
+   "alt_m": 71.1,
+   "reached": null,
+   "cell_m": 1.0,
+   "n_corridors": 2138,
+   "n_good": 2,
+   "max_abs_slope_any_deg": 5.62
+  },
+  "20261002_locsearch_survey/NE": {
+   "centre_ne": [
+    104.98,
+    85.69
+   ],
+   "alt_m": 106.4,
+   "reached": null,
+   "cell_m": 1.25,
+   "n_corridors": 10239,
+   "n_good": 389,
+   "max_abs_slope_any_deg": 11.14
+  },
+  "20261002_locsearch_survey/S150": {
+   "centre_ne": [
+    -121.43,
+    40.61
+   ],
+   "alt_m": 118.1,
+   "reached": null,
+   "cell_m": 1.38,
+   "n_corridors": 30052,
+   "n_good": 432,
+   "max_abs_slope_any_deg": 7.52
+  },
+  "20261002_locsearch_survey/SE": {
+   "centre_ne": [
+    -67.04,
+    117.85
+   ],
+   "alt_m": 116.3,
+   "reached": null,
+   "cell_m": 1.38,
+   "n_corridors": 35589,
+   "n_good": 420,
+   "max_abs_slope_any_deg": 7.61
+  },
+  "20261002_locsearch_survey/W150": {
+   "centre_ne": [
+    -70.86,
+    -38.74
+   ],
+   "alt_m": 116.7,
+   "reached": null,
+   "cell_m": 1.39,
+   "n_corridors": 23076,
+   "n_good": 263,
+   "max_abs_slope_any_deg": 8.35
+  }
+ },
+ "candidates": [
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -69.81,
+    89.43
+   ],
+   "uphill_heading_deg": 75,
+   "abs_slope_deg": 7.54,
+   "rms_m": 0.056,
+   "grade_change": -0.0274,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -71.88,
+    81.71
+   ],
+   "uphill_end_ne": [
+    -67.74,
+    97.16
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 6.54,
+    "20261002_locsearch_survey/SE": 7.2
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -86.81,
+    112.43
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 6.19,
+   "rms_m": 0.053,
+   "grade_change": -0.0165,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -94.54,
+    110.36
+   ],
+   "uphill_end_ne": [
+    -79.08,
+    114.5
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 6.2,
+    "20261002_locsearch_survey/SE": 5.8
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -92.81,
+    129.43
+   ],
+   "uphill_heading_deg": 105,
+   "abs_slope_deg": 4.52,
+   "rms_m": 0.051,
+   "grade_change": 0.0064,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -90.74,
+    121.71
+   ],
+   "uphill_end_ne": [
+    -94.88,
+    137.16
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 3.57,
+    "20261002_locsearch_survey/SE": 4.36
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -77.81,
+    107.43
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 4.37,
+   "rms_m": 0.032,
+   "grade_change": 0.0003,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -85.54,
+    105.36
+   ],
+   "uphill_end_ne": [
+    -70.08,
+    109.5
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 4.38,
+    "20261002_locsearch_survey/SE": 4.06
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -103.81,
+    116.43
+   ],
+   "uphill_heading_deg": 120,
+   "abs_slope_deg": 3.84,
+   "rms_m": 0.055,
+   "grade_change": 0.009,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -99.81,
+    109.5
+   ],
+   "uphill_end_ne": [
+    -107.81,
+    123.36
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 3.34,
+    "20261002_locsearch_survey/SE": 3.82
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locB_survey/B",
+   "survey_alt_m": 56.9,
+   "survey_reached": null,
+   "alt_ok": true,
+   "centre_ne": [
+    36.1,
+    102.21
+   ],
+   "uphill_heading_deg": 120,
+   "abs_slope_deg": 7.25,
+   "rms_m": 0.057,
+   "grade_change": 0.015,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    40.1,
+    95.28
+   ],
+   "uphill_end_ne": [
+    32.1,
+    109.14
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/E150": 7.23
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locB_survey/B",
+   "survey_alt_m": 56.9,
+   "survey_reached": null,
+   "alt_ok": true,
+   "centre_ne": [
+    32.1,
+    91.21
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 6.81,
+   "rms_m": 0.057,
+   "grade_change": 0.0194,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    32.1,
+    83.21
+   ],
+   "uphill_end_ne": [
+    32.1,
+    99.21
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/E150": 6.76
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locB_survey/B",
+   "survey_alt_m": 56.9,
+   "survey_reached": null,
+   "alt_ok": true,
+   "centre_ne": [
+    45.1,
+    107.21
+   ],
+   "uphill_heading_deg": 105,
+   "abs_slope_deg": 6.46,
+   "rms_m": 0.056,
+   "grade_change": -0.0237,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    47.17,
+    99.48
+   ],
+   "uphill_end_ne": [
+    43.03,
+    114.94
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/E150": 6.5
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locC_survey/C",
+   "survey_alt_m": 59.0,
+   "survey_reached": true,
+   "alt_ok": true,
+   "centre_ne": [
+    -72.81,
+    142.43
+   ],
+   "uphill_heading_deg": 30,
+   "abs_slope_deg": 4.24,
+   "rms_m": 0.058,
+   "grade_change": -0.0015,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    -79.74,
+    138.43
+   ],
+   "uphill_end_ne": [
+    -65.88,
+    146.43
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/SE": 3.86
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locB_survey/B",
+   "survey_alt_m": 56.9,
+   "survey_reached": null,
+   "alt_ok": true,
+   "centre_ne": [
+    59.1,
+    122.21
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 3.89,
+   "rms_m": 0.051,
+   "grade_change": 0.022,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    59.1,
+    114.21
+   ],
+   "uphill_end_ne": [
+    59.1,
+    130.21
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locB_survey/B",
+   "survey_alt_m": 56.9,
+   "survey_reached": null,
+   "alt_ok": true,
+   "centre_ne": [
+    55.1,
+    103.21
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 3.08,
+   "rms_m": 0.046,
+   "grade_change": -0.0148,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    55.1,
+    95.21
+   ],
+   "uphill_end_ne": [
+    55.1,
+    111.21
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -71.96,
+    89.01
+   ],
+   "uphill_heading_deg": 60,
+   "abs_slope_deg": 7.3,
+   "rms_m": 0.058,
+   "grade_change": 0.0094,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -75.96,
+    82.08
+   ],
+   "uphill_end_ne": [
+    -67.96,
+    95.94
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locC_survey/C": 7.23,
+    "20261002_locsearch_survey/S150": 6.89
+   },
+   "n_agree": 2
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    132.96,
+    47.01
+   ],
+   "uphill_heading_deg": 30,
+   "abs_slope_deg": 7.74,
+   "rms_m": 0.056,
+   "grade_change": 0.007,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    126.03,
+    43.01
+   ],
+   "uphill_end_ne": [
+    139.89,
+    51.01
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch2_survey/NE2": 7.8
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -68.1,
+    86.28
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 7.27,
+   "rms_m": 0.06,
+   "grade_change": -0.0205,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -73.75,
+    80.62
+   ],
+   "uphill_end_ne": [
+    -62.44,
+    91.94
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/SE": 7.28
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    38.25,
+    104.4
+   ],
+   "uphill_heading_deg": 105,
+   "abs_slope_deg": 7.25,
+   "rms_m": 0.058,
+   "grade_change": 0.0005,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    40.32,
+    96.68
+   ],
+   "uphill_end_ne": [
+    36.18,
+    112.13
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locB_survey/B": 7.21
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -29.17,
+    5.47
+   ],
+   "uphill_heading_deg": 180,
+   "abs_slope_deg": 7.04,
+   "rms_m": 0.059,
+   "grade_change": 0.0211,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -21.17,
+    5.47
+   ],
+   "uphill_end_ne": [
+    -37.17,
+    5.47
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/SE": 7.03
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -87.48,
+    112.58
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 6.48,
+   "rms_m": 0.048,
+   "grade_change": -0.0104,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -95.48,
+    112.58
+   ],
+   "uphill_end_ne": [
+    -79.48,
+    112.58
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/SE": 5.87
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -89.86,
+    113.79
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 6.36,
+   "rms_m": 0.053,
+   "grade_change": -0.023,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -97.86,
+    113.79
+   ],
+   "uphill_end_ne": [
+    -81.86,
+    113.79
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 6.25
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    51.7,
+    101.71
+   ],
+   "uphill_heading_deg": 60,
+   "abs_slope_deg": 5.79,
+   "rms_m": 0.055,
+   "grade_change": -0.0256,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    47.7,
+    94.79
+   ],
+   "uphill_end_ne": [
+    55.7,
+    108.64
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locB_survey/B": 5.89
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -87.34,
+    -18.08
+   ],
+   "uphill_heading_deg": 285,
+   "abs_slope_deg": 4.66,
+   "rms_m": 0.041,
+   "grade_change": 0.016,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -89.41,
+    -10.35
+   ],
+   "uphill_end_ne": [
+    -85.27,
+    -25.81
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 4.79
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -77.79,
+    107.05
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 4.65,
+   "rms_m": 0.038,
+   "grade_change": -0.0213,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -85.79,
+    107.05
+   ],
+   "uphill_end_ne": [
+    -69.79,
+    107.05
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/SE": 4.15
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -93.01,
+    102.89
+   ],
+   "uphill_heading_deg": 330,
+   "abs_slope_deg": 4.61,
+   "rms_m": 0.053,
+   "grade_change": -0.0139,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -99.94,
+    106.89
+   ],
+   "uphill_end_ne": [
+    -86.08,
+    98.89
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locC_survey/C": 4.39
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -80.22,
+    108.29
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 4.39,
+   "rms_m": 0.044,
+   "grade_change": 0.0002,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -87.94,
+    106.22
+   ],
+   "uphill_end_ne": [
+    -72.49,
+    110.36
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 4.56
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -93.99,
+    128.94
+   ],
+   "uphill_heading_deg": 105,
+   "abs_slope_deg": 4.39,
+   "rms_m": 0.048,
+   "grade_change": -0.0098,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -91.92,
+    121.21
+   ],
+   "uphill_end_ne": [
+    -96.06,
+    136.67
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locC_survey/C": 4.48,
+    "20261002_locsearch_survey/S150": 3.37
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -81.8,
+    -7.0
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 4.19,
+   "rms_m": 0.051,
+   "grade_change": -0.0113,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -89.8,
+    -7.0
+   ],
+   "uphill_end_ne": [
+    -73.8,
+    -7.0
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/S150": 3.68
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch_survey/N150",
+   "survey_alt_m": 71.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    73.85,
+    -55.79
+   ],
+   "uphill_heading_deg": 270,
+   "abs_slope_deg": 3.01,
+   "rms_m": 0.027,
+   "grade_change": 0.0107,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    73.85,
+    -47.79
+   ],
+   "uphill_end_ne": [
+    73.85,
+    -63.79
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch2_survey/NW2": 3.07
+   },
+   "n_agree": 1
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    131.48,
+    51.96
+   ],
+   "uphill_heading_deg": 30,
+   "abs_slope_deg": 7.94,
+   "rms_m": 0.057,
+   "grade_change": 0.0113,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    124.55,
+    47.96
+   ],
+   "uphill_end_ne": [
+    138.41,
+    55.96
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    131.71,
+    58.22
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 7.75,
+   "rms_m": 0.056,
+   "grade_change": 0.0186,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    123.99,
+    56.15
+   ],
+   "uphill_end_ne": [
+    139.44,
+    60.29
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    28.84,
+    168.95
+   ],
+   "uphill_heading_deg": 270,
+   "abs_slope_deg": 7.65,
+   "rms_m": 0.06,
+   "grade_change": -0.0203,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    28.84,
+    176.95
+   ],
+   "uphill_end_ne": [
+    28.84,
+    160.95
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    33.02,
+    320.16
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 7.07,
+   "rms_m": 0.058,
+   "grade_change": -0.0232,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    27.36,
+    314.5
+   ],
+   "uphill_end_ne": [
+    38.67,
+    325.82
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    179.24,
+    146.08
+   ],
+   "uphill_heading_deg": 270,
+   "abs_slope_deg": 6.86,
+   "rms_m": 0.053,
+   "grade_change": -0.021,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    179.24,
+    154.08
+   ],
+   "uphill_end_ne": [
+    179.24,
+    138.08
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    30.18,
+    92.3
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 6.86,
+   "rms_m": 0.06,
+   "grade_change": -0.0102,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    30.18,
+    84.3
+   ],
+   "uphill_end_ne": [
+    30.18,
+    100.3
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    197.5,
+    193.84
+   ],
+   "uphill_heading_deg": 300,
+   "abs_slope_deg": 6.67,
+   "rms_m": 0.058,
+   "grade_change": -0.0079,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    193.5,
+    200.77
+   ],
+   "uphill_end_ne": [
+    201.5,
+    186.92
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    141.68,
+    42.03
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 6.4,
+   "rms_m": 0.048,
+   "grade_change": -0.004,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    136.02,
+    36.37
+   ],
+   "uphill_end_ne": [
+    147.34,
+    47.68
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    121.75,
+    56.98
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 6.29,
+   "rms_m": 0.054,
+   "grade_change": -0.0164,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    116.09,
+    51.32
+   ],
+   "uphill_end_ne": [
+    127.4,
+    62.63
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    59.77,
+    155.5
+   ],
+   "uphill_heading_deg": 210,
+   "abs_slope_deg": 6.23,
+   "rms_m": 0.054,
+   "grade_change": -0.0286,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    66.7,
+    159.5
+   ],
+   "uphill_end_ne": [
+    52.84,
+    151.5
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -27.89,
+    10.52
+   ],
+   "uphill_heading_deg": 150,
+   "abs_slope_deg": 6.23,
+   "rms_m": 0.055,
+   "grade_change": -0.0051,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -20.96,
+    6.52
+   ],
+   "uphill_end_ne": [
+    -34.82,
+    14.52
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    177.84,
+    219.13
+   ],
+   "uphill_heading_deg": 135,
+   "abs_slope_deg": 6.21,
+   "rms_m": 0.05,
+   "grade_change": 0.0125,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    183.49,
+    213.47
+   ],
+   "uphill_end_ne": [
+    172.18,
+    224.79
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    146.93,
+    154.51
+   ],
+   "uphill_heading_deg": 255,
+   "abs_slope_deg": 6.17,
+   "rms_m": 0.053,
+   "grade_change": -0.0011,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    149.0,
+    162.24
+   ],
+   "uphill_end_ne": [
+    144.86,
+    146.78
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    142.93,
+    2.16
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 6.17,
+   "rms_m": 0.056,
+   "grade_change": -0.0002,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    135.2,
+    0.09
+   ],
+   "uphill_end_ne": [
+    150.65,
+    4.23
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NE2",
+   "survey_alt_m": 122.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    235.43,
+    243.01
+   ],
+   "uphill_heading_deg": 60,
+   "abs_slope_deg": 5.77,
+   "rms_m": 0.058,
+   "grade_change": -0.0003,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    231.43,
+    236.08
+   ],
+   "uphill_end_ne": [
+    239.43,
+    249.94
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    165.83,
+    -218.63
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 5.64,
+   "rms_m": 0.049,
+   "grade_change": -0.0287,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    165.83,
+    -226.63
+   ],
+   "uphill_end_ne": [
+    165.83,
+    -210.63
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/E150",
+   "survey_alt_m": 112.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    39.6,
+    159.54
+   ],
+   "uphill_heading_deg": 255,
+   "abs_slope_deg": 5.59,
+   "rms_m": 0.039,
+   "grade_change": 0.0028,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    41.67,
+    167.27
+   ],
+   "uphill_end_ne": [
+    37.53,
+    151.81
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    267.3,
+    0.28
+   ],
+   "uphill_heading_deg": 15,
+   "abs_slope_deg": 5.52,
+   "rms_m": 0.057,
+   "grade_change": -0.0175,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    259.58,
+    -1.79
+   ],
+   "uphill_end_ne": [
+    275.03,
+    2.35
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    257.69,
+    143.18
+   ],
+   "uphill_heading_deg": 255,
+   "abs_slope_deg": 5.31,
+   "rms_m": 0.053,
+   "grade_change": -0.0111,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    259.76,
+    150.91
+   ],
+   "uphill_end_ne": [
+    255.62,
+    135.45
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    38.59,
+    394.03
+   ],
+   "uphill_heading_deg": 315,
+   "abs_slope_deg": 5.29,
+   "rms_m": 0.053,
+   "grade_change": 0.0222,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    32.93,
+    399.69
+   ],
+   "uphill_end_ne": [
+    44.25,
+    388.37
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/NE",
+   "survey_alt_m": 106.4,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    129.22,
+    37.04
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 5.22,
+   "rms_m": 0.047,
+   "grade_change": 0.0244,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    121.22,
+    37.04
+   ],
+   "uphill_end_ne": [
+    137.22,
+    37.04
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    42.77,
+    315.98
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 5.15,
+   "rms_m": 0.058,
+   "grade_change": -0.0175,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    37.12,
+    310.32
+   ],
+   "uphill_end_ne": [
+    48.43,
+    321.63
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    3.75,
+    207.26
+   ],
+   "uphill_heading_deg": 210,
+   "abs_slope_deg": 5.14,
+   "rms_m": 0.047,
+   "grade_change": 0.0248,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    10.67,
+    211.26
+   ],
+   "uphill_end_ne": [
+    -3.18,
+    203.26
+   ],
+   "other_surveys_slope_deg": {
+    "20261002_locsearch_survey/E150": 3.73
+   },
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -86.09,
+    -18.92
+   ],
+   "uphill_heading_deg": 270,
+   "abs_slope_deg": 5.13,
+   "rms_m": 0.057,
+   "grade_change": 0.0207,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -86.09,
+    -10.92
+   ],
+   "uphill_end_ne": [
+    -86.09,
+    -26.92
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    59.5,
+    318.77
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 5.08,
+   "rms_m": 0.036,
+   "grade_change": -0.0065,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    53.84,
+    313.11
+   ],
+   "uphill_end_ne": [
+    65.16,
+    324.42
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P4",
+   "survey_alt_m": 120.2,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    88.77,
+    401.0
+   ],
+   "uphill_heading_deg": 300,
+   "abs_slope_deg": 5.08,
+   "rms_m": 0.057,
+   "grade_change": -0.0199,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    84.77,
+    407.93
+   ],
+   "uphill_end_ne": [
+    92.77,
+    394.07
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    141.89,
+    -204.55
+   ],
+   "uphill_heading_deg": 30,
+   "abs_slope_deg": 4.97,
+   "rms_m": 0.037,
+   "grade_change": -0.005,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    134.96,
+    -208.55
+   ],
+   "uphill_end_ne": [
+    148.82,
+    -200.55
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    276.92,
+    -5.22
+   ],
+   "uphill_heading_deg": 60,
+   "abs_slope_deg": 4.67,
+   "rms_m": 0.059,
+   "grade_change": -0.0065,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    272.92,
+    -12.14
+   ],
+   "uphill_end_ne": [
+    280.92,
+    1.71
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    94.0,
+    -172.15
+   ],
+   "uphill_heading_deg": 105,
+   "abs_slope_deg": 4.61,
+   "rms_m": 0.043,
+   "grade_change": -0.008,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    96.07,
+    -179.88
+   ],
+   "uphill_end_ne": [
+    91.93,
+    -164.42
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -80.41,
+    -112.26
+   ],
+   "uphill_heading_deg": 90,
+   "abs_slope_deg": 4.61,
+   "rms_m": 0.053,
+   "grade_change": 0.0094,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -80.41,
+    -120.26
+   ],
+   "uphill_end_ne": [
+    -80.41,
+    -104.26
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    270.05,
+    14.02
+   ],
+   "uphill_heading_deg": 0,
+   "abs_slope_deg": 4.59,
+   "rms_m": 0.04,
+   "grade_change": 0.0005,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    262.05,
+    14.02
+   ],
+   "uphill_end_ne": [
+    278.05,
+    14.02
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/S150",
+   "survey_alt_m": 118.1,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -70.86,
+    95.97
+   ],
+   "uphill_heading_deg": 45,
+   "abs_slope_deg": 4.54,
+   "rms_m": 0.044,
+   "grade_change": -0.0172,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -76.52,
+    90.31
+   ],
+   "uphill_end_ne": [
+    -65.21,
+    101.63
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/SE",
+   "survey_alt_m": 116.3,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -60.94,
+    90.39
+   ],
+   "uphill_heading_deg": 75,
+   "abs_slope_deg": 4.44,
+   "rms_m": 0.059,
+   "grade_change": -0.0268,
+   "tilt_bias_deg": 0.15,
+   "uphill_start_ne": [
+    -63.01,
+    82.66
+   ],
+   "uphill_end_ne": [
+    -58.87,
+    98.11
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    70.06,
+    -182.01
+   ],
+   "uphill_heading_deg": 120,
+   "abs_slope_deg": 4.42,
+   "rms_m": 0.052,
+   "grade_change": 0.0233,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    74.06,
+    -188.94
+   ],
+   "uphill_end_ne": [
+    66.06,
+    -175.08
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    352.49,
+    148.67
+   ],
+   "uphill_heading_deg": 255,
+   "abs_slope_deg": 4.28,
+   "rms_m": 0.059,
+   "grade_change": -0.0196,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    354.56,
+    156.4
+   ],
+   "uphill_end_ne": [
+    350.42,
+    140.95
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -121.96,
+    -124.73
+   ],
+   "uphill_heading_deg": 120,
+   "abs_slope_deg": 4.26,
+   "rms_m": 0.049,
+   "grade_change": 0.0219,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -117.96,
+    -131.65
+   ],
+   "uphill_end_ne": [
+    -125.96,
+    -117.8
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    88.37,
+    -182.01
+   ],
+   "uphill_heading_deg": 135,
+   "abs_slope_deg": 4.13,
+   "rms_m": 0.057,
+   "grade_change": -0.0086,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    94.03,
+    -187.67
+   ],
+   "uphill_end_ne": [
+    82.71,
+    -176.35
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch_survey/W150",
+   "survey_alt_m": 116.7,
+   "survey_reached": null,
+   "alt_ok": false,
+   "centre_ne": [
+    -70.72,
+    -115.03
+   ],
+   "uphill_heading_deg": 150,
+   "abs_slope_deg": 3.99,
+   "rms_m": 0.055,
+   "grade_change": 0.014,
+   "tilt_bias_deg": 0.14,
+   "uphill_start_ne": [
+    -63.79,
+    -119.03
+   ],
+   "uphill_end_ne": [
+    -77.65,
+    -111.03
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/NW2",
+   "survey_alt_m": 119.6,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    84.14,
+    -63.7
+   ],
+   "uphill_heading_deg": 270,
+   "abs_slope_deg": 3.98,
+   "rms_m": 0.046,
+   "grade_change": 0.0194,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    84.14,
+    -55.7
+   ],
+   "uphill_end_ne": [
+    84.14,
+    -71.7
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_e4search_survey/P3",
+   "survey_alt_m": 115.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    254.94,
+    11.27
+   ],
+   "uphill_heading_deg": 75,
+   "abs_slope_deg": 3.95,
+   "rms_m": 0.056,
+   "grade_change": -0.0122,
+   "tilt_bias_deg": 0.09,
+   "uphill_start_ne": [
+    252.87,
+    3.54
+   ],
+   "uphill_end_ne": [
+    257.01,
+    19.0
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/S2",
+   "survey_alt_m": 121.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -198.51,
+    124.99
+   ],
+   "uphill_heading_deg": 120,
+   "abs_slope_deg": 3.56,
+   "rms_m": 0.058,
+   "grade_change": -0.0236,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -194.51,
+    118.06
+   ],
+   "uphill_end_ne": [
+    -202.51,
+    131.92
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -243.34,
+    180.08
+   ],
+   "uphill_heading_deg": 345,
+   "abs_slope_deg": 3.54,
+   "rms_m": 0.033,
+   "grade_change": 0.0266,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -251.07,
+    182.16
+   ],
+   "uphill_end_ne": [
+    -235.61,
+    178.01
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -215.23,
+    208.19
+   ],
+   "uphill_heading_deg": 315,
+   "abs_slope_deg": 3.52,
+   "rms_m": 0.029,
+   "grade_change": 0.0044,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -220.89,
+    213.85
+   ],
+   "uphill_end_ne": [
+    -209.57,
+    202.54
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/S2",
+   "survey_alt_m": 121.1,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -248.12,
+    1.69
+   ],
+   "uphill_heading_deg": 300,
+   "abs_slope_deg": 3.42,
+   "rms_m": 0.051,
+   "grade_change": 0.0195,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -252.12,
+    8.62
+   ],
+   "uphill_end_ne": [
+    -244.12,
+    -5.24
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -233.5,
+    184.3
+   ],
+   "uphill_heading_deg": 330,
+   "abs_slope_deg": 3.33,
+   "rms_m": 0.028,
+   "grade_change": -0.004,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -240.43,
+    188.3
+   ],
+   "uphill_end_ne": [
+    -226.57,
+    180.3
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/W2",
+   "survey_alt_m": 119.9,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    35.88,
+    -162.33
+   ],
+   "uphill_heading_deg": 75,
+   "abs_slope_deg": 3.24,
+   "rms_m": 0.051,
+   "grade_change": -0.0044,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    33.81,
+    -170.06
+   ],
+   "uphill_end_ne": [
+    37.95,
+    -154.6
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -223.66,
+    201.17
+   ],
+   "uphill_heading_deg": 300,
+   "abs_slope_deg": 3.12,
+   "rms_m": 0.032,
+   "grade_change": 0.0165,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -227.66,
+    208.1
+   ],
+   "uphill_end_ne": [
+    -219.66,
+    194.24
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -220.85,
+    216.63
+   ],
+   "uphill_heading_deg": 315,
+   "abs_slope_deg": 3.12,
+   "rms_m": 0.027,
+   "grade_change": -0.0011,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -226.51,
+    222.28
+   ],
+   "uphill_end_ne": [
+    -215.2,
+    210.97
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/SE2",
+   "survey_alt_m": 118.7,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -206.8,
+    219.44
+   ],
+   "uphill_heading_deg": 315,
+   "abs_slope_deg": 3.09,
+   "rms_m": 0.027,
+   "grade_change": -0.0119,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -212.45,
+    225.1
+   ],
+   "uphill_end_ne": [
+    -201.14,
+    213.78
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/W2",
+   "survey_alt_m": 119.9,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -59.12,
+    -257.33
+   ],
+   "uphill_heading_deg": 30,
+   "abs_slope_deg": 3.06,
+   "rms_m": 0.037,
+   "grade_change": 0.0004,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -66.05,
+    -261.33
+   ],
+   "uphill_end_ne": [
+    -52.2,
+    -253.33
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  },
+  {
+   "survey": "20261002_locsearch2_survey/W2",
+   "survey_alt_m": 119.9,
+   "survey_reached": true,
+   "alt_ok": false,
+   "centre_ne": [
+    -30.77,
+    -169.42
+   ],
+   "uphill_heading_deg": 195,
+   "abs_slope_deg": 3.06,
+   "rms_m": 0.056,
+   "grade_change": -0.0228,
+   "tilt_bias_deg": 0.12,
+   "uphill_start_ne": [
+    -23.04,
+    -167.35
+   ],
+   "uphill_end_ne": [
+    -38.49,
+    -171.49
+   ],
+   "other_surveys_slope_deg": {},
+   "n_agree": 0
+  }
+ ]
+}

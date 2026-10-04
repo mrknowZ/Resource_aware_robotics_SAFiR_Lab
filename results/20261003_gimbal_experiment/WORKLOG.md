@@ -70,3 +70,23 @@ Main session owns the simulator (capture script running). Agents: no simulator a
 - **Shadow-analyst** (general-purpose, CPU): shadow false positives on the field E maps → `results/20261002_paper_completion/e4_fig5/shadow_analysis/`.
 - **Paper-outliner** (docs-writer): paper outline with claims ↔ evidence → `docs/paper/`.
 - 21:38 UTC: **Location D done: 8/8 PASS** (pgD_run05 retried once: 'IMU logger did not start' before driving — same transient as W1's 2026-10-02 note; nothing driven). C started (track C rebuild identical).
+- 21:5x UTC: **Code review** (Gimbal-reviewer; full text `REVIEW_gimbal.md`): nothing blocks using the gimballed
+  captures/datasets; maths, frames, relative-pose semantics and render-time pose verified against the plugin source.
+  **Correction to the design's "Why" (line 8 above, left unedited as pre-registered text): the plugin DOES apply a
+  `Gimbal` settings block** (`PIPCamera::setupCameraFromSettings`, PIPCamera.cpp:585; my search only saw the BeginPlay
+  default at :164). The software gimbal remains valid (it is measured per image) but my stated reason was wrong.
+  Declared differences from W1 (finding M2): (a) pre-drive IMU-rate probe threshold 45/s instead of 55/s (observed
+  E5 D drive rates 72–80/s, W1 D 59–79/s — no practical effect); (b) E5 Location D has 8 lanes incl. −290 east, which
+  the 2026-10-02 D_r7 set lacks (its pcD_run03 stalled) → D results reported with and without pgD_run03.
+  Finding M3: the 2026-10-02 tilt-corrected sets used the `husky_track` ground model; E5's standard build uses the flat
+  plane → E5-builder also builds a level + husky_track variant for that comparison. Comparison with the UNcorrected
+  2026-10-02 sets (level + plane) is clean. M1 (camera can stay in a gimbal pose after a killed capture; default-mode
+  metadata does not check) → fix after the E5 recordings (no code edits to the capture script while it runs).
+  Empty aborted folder renamed `20261003_173252_pgD_run05_INVALID_imu_logger_did_not_start_capture` (L5).
+- 21:50 UTC: **Location C done: 8/8 PASS, no retries**; A started (track A rebuild identical).
+- 22:02 UTC 2026-10-03: **Location A done: 7/8 PASS** — pgA_run03 (lane E 7 north) stuck in the rock strip
+  (0.06 m in 3 s at throttle 0.85, t = 27.5 s): a real outcome (W1 had the same kind of stall), kept as FAIL, not
+  retried (the script retries only when nothing was driven). **E5 captures: D 8, C 8, A 7 = 23 valid.**
+- 22:0x UTC: the account's usage limit stopped E5-builder (variant script `build_datasets_htrack.sh` written; no
+  dataset built), Blur-investigator and Power-validation-designer mid-task. Resumed 2026-10-04 05:45 UTC.
+  GPU_HOLD removed (no recording running).
