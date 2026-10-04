@@ -1,35 +1,35 @@
 # [main() & PathFollower] Cluster
 
-> 65 nodes · cohesion 0.05
+> 69 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L60) (16 connections)
-- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (12 connections)
-- [gimbal_relative()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L57) (9 connections)
-- [qmul()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L19) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L106) (18 connections)
+- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (14 connections)
+- [gimbal_relative()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L60) (9 connections)
+- [qmul()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L22) (9 connections)
 - [gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L1) (9 connections)
 - [test_drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py#L1) (8 connections)
 - [speed_command()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L34) (7 connections)
-- [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L33) (7 connections)
+- [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L36) (7 connections)
 - [body()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L12) (7 connections)
-- [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L65) (6 connections)
-- [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L46) (6 connections)
+- [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L68) (6 connections)
+- [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (6 connections)
 - [test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (6 connections)
 - [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (6 connections)
 - [test_gimbal_cancels_roll_and_pitch_and_keeps_yaw()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L24) (6 connections)
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L10) (6 connections)
 - [gate_reported_speed()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L55) (5 connections)
-- [nadir_world()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L52) (5 connections)
+- [wheel_energy_build_info()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L63) (5 connections)
+- [nadir_world()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L55) (5 connections)
 - [test_gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L1) (5 connections)
 - [.point_at()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L40) (5 connections)
 - [test_body_fixed_mount_is_nadir_only_when_level()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L18) (5 connections)
 - [gate_speed_floor()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L50) (4 connections)
 - [lane_reference()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L65) (4 connections)
+- [wheel_energy_line()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L82) (4 connections)
 - [drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L1) (4 connections)
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L56) (4 connections)
-- [test_level_drone_needs_the_normal_mount()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L34) (4 connections)
-- *... and 40 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Class Diagram
 
@@ -61,8 +61,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 158 (68%)
-- INFERRED: 73 (32%)
+- EXTRACTED: 170 (68%)
+- INFERRED: 80 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

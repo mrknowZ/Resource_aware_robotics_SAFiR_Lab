@@ -114,3 +114,66 @@ speed) through a sourced electrical model — never from terrain labels or hand-
   Code checked on 5 labelled fixture variants: the ideal signal passes, each artefact fails ≥ 1 test
   (`validation/fixture_reports/`).
   Plan: 55 drives, ≈ 1 h 35 min of simulator time (≈ 2 h with retries), plus the plugin rebuild and re-verification.
+- (main) Validation plan committed (0918871) BEFORE any power data. Open integration items: (1) logger writes
+  `Husky1/wheel_energy.txt` (implementer) vs analysis expects `Husky1/power.txt` + `power_info.json` (designer) → a
+  small converter after deploy; (2) the designer predicts T7 (frame rate) FAILS with once-per-game-tick counters
+  (governor torque pulses ≈ 5 ms vs frame Δt) — the implemented C1 counters are per game tick, so C3 (per physics
+  substep) may be needed; T7 decides. Plugin deploy waits for the Plugin-reviewer verdict.
+- 06:08 UTC 2026-10-04 (main): **Plugin-reviewer verdict: deploy after one fix.** HIGH-1: integrateWheelEnergy also runs on AirLib's PhysicsWorld async thread (SimMode Hero), reading game-thread Chaos state off-thread (crash risk on physics-state rebuild) → guard with IsInGameThread(). MEDIUM-2: game Δt not clamped while Chaos clamps physics to 0.1 s per frame → energy over-counted on long frames → integrate with the clamped step, export clamped-tick count. MEDIUM-3: substep output can be interpolated (fractional governor pulses) → T7 gates any use. LOWs: brake label, reset detection, abort metadata, commit branch before deploy, rollback checks. Units/signs/msgpack/scripts verified OK; 134 tests pass. Implementer resumed to apply fixes + commit the HERCULES54 branch + write a wheel_energy→power converter; deploy after.
+- (Power-implementer, handback 1 delivered.) Plugin-reviewer verdict "deploy after one fix" → revision 2:
+  - HIGH-1 confirmed in source. settings.json `"SimMode": "Hero"` = `ASimModeWorldHero : ASimModeWorldBase`, so
+    `World::worldUpdatorAsync` calls `update(0)` on AirLib's thread. Fix: `if (IsInGameThread()) integrateWheelEnergy(delta)`.
+    The comments (.h, .cpp `reset()`, CarApiBase, adaptor) and the KB "Trap 1" entry now say that two threads write
+    `last_car_state_` (game thread and the AirLib physics thread) and the RPC thread reads it.
+  - MEDIUM-2: dt = min(delta, MaxSubsteps·MaxSubstepDeltaTime) with substepping, else min(delta, MaxPhysicsDeltaTime)
+    (`UPhysicsSettings::Get()`; mirrors `FChaosScene::SetUpForFrame`, `ChaosScene.cpp:342-349`; Blocks: 0.01 × 10 =
+    0.1 s). New counters `energy_clamped_ticks` and `energy_max_dt_s` (raw delta).
+  - MEDIUM-3: IMPLEMENTATION.md §5.2 documents the interpolated output (`OutputInterpAlpha`; Chaos sets the next
+    output "when substepping", `ChaosVehicleMovementComponent.cpp:1691-1698`): governor samples can be fractional, and
+    T7 must pass first.
+  - LOW-1: `energy_brake_j` relabelled "commanded brake torque × |ω|" everywhere.
+  - LOW-2: the client raises (ends the drive) if `energy_ticks` decreases.
+  - LOW-3: metadata `wheel_energy_log` gets rows/aborted/error, a note per speed_control, and exit code 3. The
+    top-level note no longer says closed loop under `--fixed-throttle`.
+  - LOW-4: `deploy_plugin.sh` refuses a dirty tree, logs `git rev-parse HEAD` and writes the stamp
+    `Plugins/AirSim/WHEEL_ENERGY_BUILD.json` (commit, .so/.a md5). The client copies it into metadata and checks the
+    .so on disk against it.
+  - LOW-5: rollback also md5-checks `AirLib/lib` (both copies), the plugin `lib/x64/Release` and
+    `build_release/output/lib` (3 libs). It removes the stamp and documents Blocks/Intermediate: not backed up, the
+    Blocks module has no AirSim dependency, delete Makefile.bin if a later build misbehaves.
+  - LOW-6: `wheel_friction_mult` is commented as the configured value (grep: nothing calls `SetWheelFrictionMultiplier`
+    in the plugin Source or the Content .uassets).
+  - Item 5: the analyser needs per-wheel cumulative E_fl..E_rr and wheel names, and a converter cannot split a
+    total honestly. So the plugin now also exports `energy_shaft_wheel_j[i]` and `wheel_axle`, plus
+    `wheel_pos_x/y` from `LocateBoneOffset(BoneName, Offset + AdditionalOffset)`, the same expression as Chaos's
+    protected `GetWheelRestingPosition`. (`UChaosVehicleWheel::Location` is a stub that is never updated, so it
+    cannot be used.)
+    - New `validation/wheel_energy_to_power.py` keeps the client's wheel_energy.txt and writes power.txt and
+      power_info.json. The wheel map comes from the positions, cross-checked with the axles. Mass 500, governor and
+      radius come from route B; g = 9.80 from DefaultGravityZ.
+    - `--self-test` on a labelled FIXTURE → PASS, including refusals of a reset and of missing positions. End to end,
+      client row writer → converter, on the C++-packed message (fixture, scratchpad): OK.
+  - `make AirLib` → 0 errors, libAirLib.a md5 983ff85d52c61df5b7163a07a0fb54e1. msgpack round trip with the new fields
+    OK.
+  - **HERCULES54 commit a1c0b145** on `wheel-energy-counters` (message = problem/cause/fix, no AI attribution). The
+    tree is clean. `plugin_patch.diff` was regenerated (`git diff ue54`, 5 files, +353 −2). IMPLEMENTATION.md was
+    rewritten as revision 2.
+  - The deploy script's read-only preconditions were checked by hand: branch, clean tree, Blocks copies == ue54,
+    deployed .so == backup.
+  - Still NOT deployed, Blocks NOT built, simulator NOT started. No commit in resource_aware_exploration.
+- 06:18 UTC (main): deploy started (HERCULES54 a1c0b145; IsInGameThread guard verified at SkidVehiclePawnApi.cpp:337).
+- 06:18 UTC 2026-10-04 (main): **deployed** HERCULES54 a1c0b145 (deploy_plugin.sh: UBT 15 actions, 0 errors, 15 s;
+  .so md5 ef25ef11…, libAirLib.a 983ff85d…; stamp WHEEL_ENERGY_BUILD.json). Backup b5becbdd… kept for rollback.
+- 06:20 UTC: simulator start with the new plugin: drone 10.0 m, Husky at rest — PASS. Parked getCarState: 4 wheels,
+  radius 0.15, friction mult 2.0, axles 1,1,2,2, positions x ±0.252 / y ±0.278 (2 front + 2 rear), drive torque 0,
+  parked 5 s: energy +0.000 J, energy_time_s +5.01 s = timestamp +5.01 s, 151 ticks/s, clamped 0, per-wheel sum = total.
+- 06:21 UTC: pv_governor01 (Region A, heading 0, fixed throttle 0.85, --log-wheel-energy): stopped at N 14.66 — the
+  Region A roadside fence line (N = 7.5 − 0.81·(E − 9.1) → 14.8 at E 0); no collision logged; wheel-energy log OK
+  (298 rows, stamp matches). Not a plugin issue; downhill lane, not a governor test.
+- 06:24 UTC: **pv_governor02** (Location D bare ground N −290, heading 90, fixed throttle 0.85): PASS; steady ground
+  speed **0.865 m/s** (governor unchanged vs pre-deploy D drives ≈ 0.87) → behaviour unchanged. Rear wheels mean drive
+  torque 12.4 N·m, front 0 (RWD). **Flag for validation (not interpreted):** counter steady shaft power ≈ 582 W vs mean
+  of 20 Hz-sampled τ·ω ≈ 145 W — the governor-pulse sampling issue T7 tests; counters are cumulative since simulator
+  start (include governor01's fence push) → always use differences. Converter `wheel_energy_to_power.py` → power.txt +
+  power_info.json OK (wheel map fl/fr/rl/rr from positions, counter/clock 1.000015).
+- GPU_HOLD removed so E5 training resumes; the power validation sessions (≈ 2 h, GPU_HOLD) run after E5 training.

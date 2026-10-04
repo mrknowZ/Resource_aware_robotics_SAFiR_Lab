@@ -214,3 +214,23 @@
   interpolated attitude is uncertain while the drone pitches; a time-offset scan has its minimum near +0.2 s, not used
   (choosing it with the fiducial would fit the test). Proper fix for future captures: log the drone state
   immediately BEFORE and AFTER each `simGetImages`, or read `ImageResponse.camera_orientation`/`camera_position`.
+
+### Gimballed drone camera (E5): level projection now registers; a constant ~0.3 m along-track fiducial offset remains (2026-10-04)
+- **What happened:** the E5 captures (`experiments/20261003_*_pg{A,C,D}_run*`, software gimbal, `scripts/gimbal.py`) were
+  built with the unchanged W2 recipe and the level projection.
+- **Result:** render-time camera tilt from nadir is median 0.008°, p95 0.17°, max 0.71° over 669 images, while the
+  drone body reaches 9.5°. Bumper error with the level projection: p95 0.41 / 0.55 / 0.47 m (D / C / A), down from
+  2.2–2.6 m without the gimbal. The error no longer tracks drone tilt: slope 0.05–0.06 along-track and −0.01…−0.22
+  lateral, against 0.78–1.38 before. Robot-in-patch flags: 0 (2026-10-02 level sets: A 21, C 24, D 9 samples).
+- **Do not use `drone_tilt_registration_check.py`'s `tilt_*` columns on gimballed captures.** They apply the drone
+  body attitude to a camera that is already nadir (double correction, p95 1.2–1.8 m). Use the `level_*` numbers.
+- **Open (cause not found):** the level error has a near-constant along-track mean of −0.29…−0.33 m (SD ≤ 0.13 m).
+  Tilt-corrected 2026-10-02 frames gave −0.12…−0.23 m.
+  - Excluded: the drone position. The render-time `ImageResponse.camera_position` equals the importer's interpolated
+    drone pose to 3–4 cm along-track.
+  - Excluded: the camera mount offset, which is (0, 0, 0.1) in both the settings and the gimbal call.
+  - About 0.1–0.2 m on a 1.5 m patch. It is constant, so it is not tilt-driven.
+- **Also seen:** Location C had 20 isolated 51–84 ms genuine-IMU gaps over 8 runs (D 1, A 1). The per-window policy
+  rejected 71 windows, mostly on fine gravel, so C yields fewer fine-gravel samples. Labels are unaffected.
+- **Evidence:** `results/20261003_gimbal_experiment/registration/g1_camera_tilt.json`, `g2_registration.md`,
+  `datasets/README.md`, WORKLOG section "E5-builder".

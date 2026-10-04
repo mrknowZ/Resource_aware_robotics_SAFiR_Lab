@@ -2,195 +2,277 @@
 
 Date 2026-10-04. Author: Power-implementer. Folder: `results/20261003_power_model/`. **SIMULATION ONLY.**
 Spec: `SIM_SIGNALS.md` §2, §4, §5 C1. User approval: C1 with a backup (WORKLOG, 2026-10-03).
-Status: **code written and AirLib compiled; NOT deployed, Blocks plugin NOT built, nothing run in the simulator.**
-A reviewer checks `plugin_patch.diff` first. Then `deploy_plugin.sh` deploys and builds; `rollback_plugin.sh` restores.
+
+**Status (revision 2, after the Plugin-reviewer's "deploy after one fix"):**
+- The code is committed and AirLib compiles.
+- **Not deployed.** The Blocks plugin is **not built**, and nothing has run in the simulator.
+- The plugin C++ has **not been compiled**; only the UBT build in `deploy_plugin.sh` will do that.
+
+The review findings are folded in: HIGH-1, MEDIUM-2, MEDIUM-3, LOW-1 to LOW-6, and item 5 (the converter).
 
 | Item | Where |
 |---|---|
-| Source change | `/home/holetown/hercules_ws/HERCULES54`, branch `wheel-energy-counters` (from `ue54` @ 62d6dbbc), **uncommitted** |
-| Reviewable patch | `plugin_patch.diff` (= `git diff ue54`, 5 files, +266 −2) |
+| Source change | `/home/holetown/hercules_ws/HERCULES54`, branch `wheel-energy-counters`, **commit a1c0b145** (parent `ue54` @ 62d6dbbc) |
+| Reviewable patch | `plugin_patch.diff` (= `git diff ue54`, 5 files, +353 −2) |
 | Backup of the deployed plugin | `/home/holetown/hercules_ws/backup_plugin_20261004/` (README.md, md5 lists) |
-| Deploy + build (prepared, not run) | `deploy_plugin.sh` |
+| Deploy + build (prepared, not run) | `deploy_plugin.sh` (deploys only a committed tree; writes the stamp `Plugins/AirSim/WHEEL_ENERGY_BUILD.json`) |
 | Rollback (prepared, not run) | `rollback_plugin.sh` |
 | Client logging (opt-in) | `scripts/drive_straight_capture.py --log-wheel-energy`, `scripts/tt_capture_run.py --log-wheel-energy` |
+| Converter to the validation interface | `validation/wheel_energy_to_power.py` (`--self-test` on a labelled fixture) |
 
 ## 1. What changed, file by file
 
-**`AirLib/include/vehicles/car/api/CarApiBase.hpp`**: `CarState` gains these fields. All have in-class defaults,
-so the existing 7-argument constructor and every other producer compile unchanged (`CarPawnApi`, `ArduRoverApi`,
-`PhysXCarApi`, ROS wrapper). Those producers keep `wheel_count = 0` and the counters at 0.
-- Per wheel, in `std::array<·, 8>` plus `wheel_count`:
-  - `wheel_drive_torque` (N·m), `wheel_brake_torque` (N·m), `wheel_omega` (rad/s), `wheel_radius` (m)
-  - `wheel_load` (N), `wheel_slip` (m/s), `wheel_friction` (μ), `wheel_friction_mult`
-  - `wheel_slipping` (0/1), `wheel_contact` (0/1)
-- Counters (double): `energy_shaft_j`, `energy_brake_j`, `energy_trac_est_j`, `energy_time_s`, `energy_ticks` (uint64).
-- **Why fixed arrays and not `std::vector`.** The game thread assigns `PhysXCarApi::updateCarState()`
-  (`last_car_state_ = car_state`). At the same time the RPC thread copies the returned reference without a lock
-  (`CarRpcLibServer.cpp:45-46`). A vector can be re-allocated in the middle of that copy, which risks a crash.
-  Fixed arrays have no heap storage. The worst a racing copy can do is mix the values of two ticks, which is the
-  same benign race the existing float fields already have.
+**`AirLib/include/vehicles/car/api/CarApiBase.hpp`**: `CarState` gains new fields. All have in-class defaults, so
+the existing 7-argument constructor and every other producer compile unchanged (`CarPawnApi`, `ArduRoverApi`,
+`PhysXCarApi`, the ROS wrapper). Those producers keep `wheel_count = 0` and the counters at 0.
 
-**`AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp`**: the same fields in the RPC adaptor.
-- The per-wheel values become `std::vector` of length `wheel_count`. They are built on the RPC thread from that
-  thread's private copy, and the count is clamped to [0, 8].
-- The fields are added to `MSGPACK_DEFINE_MAP`, and both conversions (`CarState(const&)` and `to()`) are extended.
-- Map encoding, checked in rpclib 2.3.1 `cpp11_define_map.hpp:31-38`: a key that is missing on unpack is skipped.
-  So an old server with a new client gives `wheel_count` 0, and a new server with an old client ignores the extra keys.
+Per wheel, in `std::array<·, 8>` plus `wheel_count`:
 
-**`PythonClient/hercules_cosysairsim/types.py`**: `CarState` gets class defaults for the new attributes.
-- To tell whether the **server** sent a field, use `'energy_shaft_j' in vars(state)`. Class defaults make
-  `hasattr` true even against an old plugin.
-- The capture scripts import `HERCULES/PythonClient`, not HERCULES54. That `types.py` is byte-identical before the
-  change, and `MsgpackMixin.from_msgpack` copies unknown keys. So the capture client needs no change.
+| Field | Unit | Note |
+|---|---|---|
+| `wheel_drive_torque` | N·m | commanded, before the grip clip |
+| `wheel_brake_torque` | N·m | |
+| `wheel_omega` | rad/s | |
+| `wheel_radius` | m | |
+| `wheel_load` | N | suspension spring force |
+| `wheel_slip` | m/s | ω·Re − ground speed |
+| `wheel_friction` | μ | Chaos SurfaceFriction mirror |
+| `wheel_friction_mult` | – | the **configured** multiplier; nothing in the plugin calls `SetWheelFrictionMultiplier` (LOW-6) |
+| `wheel_slipping`, `wheel_contact` | 0/1 | |
+| `wheel_axle` | 0/1/2 | Chaos `AxleType`: undefined / front / rear |
+| `wheel_pos_x`, `wheel_pos_y` | m | Resting position in the vehicle frame: x + = forward, **y + = right**. Computed with Chaos's own `GetWheelRestingPosition` expression, `LocateBoneOffset(BoneName, Offset + AdditionalOffset)`. It lets a client name the wheels FL/FR/RL/RR. |
+| `energy_shaft_wheel_j` | J | per-wheel part of `energy_shaft_j`; the validation interface needs per-wheel counters |
+
+Counters:
+- double: `energy_shaft_j`, `energy_brake_j`, `energy_trac_est_j`, `energy_time_s`, `energy_max_dt_s`;
+- uint64: `energy_ticks`, `energy_clamped_ticks`.
+
+**Why fixed arrays and not `std::vector`.** `PhysXCarApi::updateCarState()` assigns `last_car_state_` from two
+writers, and the RPC thread copies the reference (`CarRpcLibServer.cpp:45-46`). None of them takes a lock:
+- the **game thread**, from the pawn tick;
+- **AirLib's PhysicsWorld async updater thread**, in SimMode "Hero" (`ASimModeWorldBase`). It calls `update(0)`
+  every few ms (`SimModeWorldBase.cpp:13-23`, `World.hpp:147-152`).
+
+A vector can be re-allocated during such a copy, which risks a crash. Fixed arrays have no heap storage. A racing
+copy can at worst mix the values of two ticks, the same benign race the scalar fields already have.
+
+**`CarRpcLibAdaptors.hpp`**: the same fields in the RPC adaptor.
+- The per-wheel values become `std::vector` of length `wheel_count`, built on the RPC thread. The count is clamped
+  to [0, 8].
+- The fields are in `MSGPACK_DEFINE_MAP`, and both conversions are extended.
+- A key that is missing on unpack is skipped (rpclib 2.3.1 `cpp11_define_map.hpp:31-38`). So old and new clients and
+  servers interoperate.
+
+**`PythonClient/hercules_cosysairsim/types.py`**: `CarState` gets class defaults.
+- Use `'energy_shaft_j' in vars(state)` to tell whether the **server** sent a field. With class defaults,
+  `hasattr` is true even against an old plugin.
+- The capture scripts import `HERCULES/PythonClient`. Its `from_msgpack` copies unknown keys, so that client needs
+  no change.
 
 **`Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.{h,cpp}`**:
-- New members: `wheel_energy_` (a `CarState` used only for its wheel/energy fields) and `surface_friction_`.
-- New private methods: `integrateWheelEnergy(float delta)` and `resetWheelEnergy()`.
-- `update(delta)` calls `integrateWheelEnergy(delta)` first, then publishes the state as before.
-- `getCarState()` copies the wheel/energy fields into the state it already built.
-- `reset()` zeroes the counters inside its existing game-thread lambda.
-- The constructor initialises them.
-- The non-skid car (`Vehicles/Car/*`) is not touched. It uses the defaults.
+- members `wheel_energy_` and `surface_friction_`;
+- `integrateWheelEnergy(delta)` and `resetWheelEnergy()`;
+- `update(delta)` runs the integration **only if `IsInGameThread()`** (HIGH-1), then publishes the state as before;
+- `getCarState()` copies the fields into the state it already built;
+- `reset()` zeroes the counters inside its game-thread lambda.
 
-## 2. Why every added line is read-only (no behaviour change)
+The non-skid car is not touched.
 
-`integrateWheelEnergy` uses only these calls:
-- `getMovementComponent()` (existing);
-- `GetNumWheels()` and `GetWheelState(i)` (const getters returning a const ref to `WheelStatus`);
-- `PhysicsVehicleOutput()` (it returns a reference to the output struct and is only read);
-- the public `Wheels[i]` array, read through `->FrictionForceMultiplier`;
-- `FWheelStatus::PhysMaterial.Get()->Friction`.
+## 2. Why every added line is read-only, and why it runs only on the game thread
 
-It writes only its own members (`wheel_energy_`, `surface_friction_`). It contains no `Set*`, `Reset*` or `Add*`
-call, no write to the movement component, its wheels, the physics state or the controls. You can check this with
-`grep -n '^+' plugin_patch.diff | grep -E 'Set[A-Z]|Reset|->Add'`, which returns only the comment line
-that states this rule. The setters
-`SetPhysics*Velocity` in the diff context are pre-existing lines of `reset()`.
+`integrateWheelEnergy` reads only through const getters and public members:
+- `GetNumWheels()` and `GetWheelState(i)`;
+- `PhysicsVehicleOutput()->Wheels[i]`, which is the data that `GetWheelAngularVelocity()/GetWheelRadius()` return.
+  Those getters `check()` the pointer, which asserts in Development builds, so the struct is read directly with null
+  and bounds checks;
+- `Wheels[i]->FrictionForceMultiplier`, `->AxleType` and `->Offset`;
+- `WheelSetups[i]`;
+- `LocateBoneOffset(...)`, a const method that reads the mesh's reference pose;
+- `PhysMaterial.Get()->Friction`;
+- `UPhysicsSettings::Get()`, the class default object, read only.
 
-Two places differ from the wording of the spec, to avoid a side effect:
-- **ω and the radius are read from `PhysicsVehicleOutput()->Wheels[i]`, not from
-  `UChaosVehicleWheel::GetWheelAngularVelocity()/GetWheelRadius()`.** Those getters return exactly that struct
-  (`ChaosVehicleWheel.cpp:87-97`), but they `check()` the pointer, which asserts and stops the editor in Development
-  builds. The direct read with a null and bounds check skips the tick instead.
-- **The tick is skipped entirely until every wheel's `FWheelStatus::bIsValid` is true** (the first frames, before
-  any physics output). Such a tick is not counted.
+It writes only its own members. Running `grep -n '^+' plugin_patch.diff | grep -E 'Set[A-Z]|Reset|->Add'` matches
+only comment lines. The `SetPhysics*Velocity` lines in the diff context are pre-existing lines of `reset()`.
 
-`getCarState()` remains `const` and reads members only.
+**Thread (HIGH-1).** `SkidVehiclePawnApi::update()` is called from two places:
+- the pawn tick on the game thread, with the real delta;
+- in SimMode "Hero", AirLib's `World::worldUpdatorAsync` thread, with delta 0 (`PhysicsWorld.hpp:117-127`,
+  `UpdatableContainer.hpp:57-63`).
 
-## 3. Units and sign conventions (Chaos sources)
+Chaos state must be read on the game thread only. Revision 1 read it on both threads. With delta 0 nothing was
+integrated, but the per-wheel arrays and `surface_friction_` were written from the second thread. Revision 2 guards
+with `IsInGameThread()`. The async thread still publishes `getCarState()` (pre-existing behaviour), and the values it
+copies are the game thread's latest.
+
+The tick is skipped until every wheel's `FWheelStatus::bIsValid` is true (the first frames).
+
+## 3. Units and sign conventions
 
 | Field | Source | Conversion |
 |---|---|---|
-| drive torque | `FWheelStatus::DriveTorque` | already N·m (`TorqueCmToM`, `ChaosWheeledVehicleMovementComponent.cpp:1072`). This is the **commanded** torque, before the grip clip |
-| brake torque | `FWheelStatus::BrakeTorque` | N·m, ≥ 0. Engine braking also arrives here |
-| ω | `FWheelsOutput::AngularVelocity` | rad/s. In Chaos ω = ground speed/Re + slip ω (`WheelSystem.cpp:219-222`) |
-| radius | `FWheelsOutput::WheelRadius` (effective Re) | cm → ×0.01 m |
-| load | `FWheelStatus::SpringForce` | Chaos force units (kg·cm/s²) → ×0.01 N (the debug HUD uses `CmToM`, `:1799`) |
+| drive torque | `FWheelStatus::DriveTorque` | N·m already (`TorqueCmToM`, `ChaosWheeledVehicleMovementComponent.cpp:1072`); commanded, before the grip clip |
+| brake torque | `FWheelStatus::BrakeTorque` | N·m, ≥ 0, engine braking included |
+| ω | `FWheelsOutput::AngularVelocity` | rad/s; Chaos sets ω = ground speed/Re + slip ω (`WheelSystem.cpp:219-222`) |
+| radius | `FWheelsOutput::WheelRadius` | cm → ×0.01 m |
+| load | `FWheelStatus::SpringForce` | kg·cm/s² → ×0.01 N |
 | slip | `FWheelStatus::SlipMagnitude` = ω·Re − v_x | cm/s → ×0.01 m/s |
-| μ | the physical material's `Friction`, mirrored like the Chaos `SurfaceFriction` | It updates only in contact with a valid material and otherwise keeps its value. It starts at 1.0, the Chaos default (`WheelSystem.cpp:35`, `ChaosWheeledVehicleMovementComponent.cpp:510-513`) |
-| friction multiplier | `UChaosVehicleWheel::FrictionForceMultiplier` | configuration value (2.0 at runtime, route B) |
+| μ | the contact material's `Friction`, mirroring Chaos `SurfaceFriction` | 1.0 until the first contact (`WheelSystem.cpp:35`, `ChaosWheeledVehicleMovementComponent.cpp:510-513`) |
+| friction multiplier | `UChaosVehicleWheel::FrictionForceMultiplier` | configured value (2.0 at runtime, route B) |
+| position | `LocateBoneOffset(BoneName, Offset + AdditionalOffset)` | cm → m; x forward, y right (Unreal left-handed frame) |
 
 Signs:
-- ω > 0 means the wheel rolls forward. Drive torque > 0 pushes forward; reverse gear gives < 0.
-- τ·ω > 0 means the drivetrain delivers power to the wheel. τ·ω < 0 means the wheel turns against the commanded torque.
-- Brake power is counted as the dissipation τ_b·|ω| ≥ 0.
+- ω > 0 means the wheel rolls forward; τ > 0 pushes forward.
+- τ·ω > 0 means the drivetrain delivers power to the wheel.
+- **`energy_brake_j` = ∫Σ commanded brake torque·|ω| dt (LOW-1).** Chaos limits the applied brake force (ABS, the
+  stop clamp, grip, `WheelSystem.cpp:101-139`). So this is **neither the dissipated energy nor a bound on it**.
 
-## 4. How the counters are integrated
+## 4. How the counters are integrated (MEDIUM-2)
 
-Once per game tick, in `SkidVehiclePawnApi::update(delta)`. That is the pawn-tick path: `ASkidVehiclePawn::Tick` →
-`PawnSimApi::pawnTick` → `SkidVehiclePawnSimApi::update`. `delta` is the world delta, i.e. simulation time
-including clock speed. With the rectangle rule:
+Once per game-thread tick. The step is the tick delta **clamped like the Chaos physics step**:
+- dt = min(delta, MaxSubsteps·MaxSubstepDeltaTime) with substepping;
+- otherwise dt = min(delta, MaxPhysicsDeltaTime).
+
+These are `FChaosScene::SetUpForFrame` (`ChaosScene.cpp:342-349`) and the values come from `UPhysicsSettings::Get()`.
+Blocks has substepping on, 0.01 s × 10 (`DefaultEngine.ini:61-65`), so the clamp is 0.1 s.
 
 ```
-P_shaft = Σ_i τ_i·ω_i                 energy_shaft_j    += P_shaft·Δt   (signed net; front wheels have τ = 0, RWD)
-P_brake = Σ_i τb_i·|ω_i|              energy_brake_j    += P_brake·Δt
-P_trac  = Σ_i [contact ∧ ¬braking]·sign(τ_i)·min(|τ_i|/Re_i, μ_i·N_i·mult_i)·ω_i·Re_i
-                                      energy_trac_est_j += P_trac·Δt    (ESTIMATE)
-energy_time_s += Δt; energy_ticks += 1   (only when Δt > 0 and finite, and all powers are finite)
+P_shaft,i = τ_i·ω_i                   energy_shaft_wheel_j[i] += P_shaft,i·dt ; energy_shaft_j += Σ_i P_shaft,i·dt
+P_brake   = Σ_i τb_i·|ω_i|            energy_brake_j    += P_brake·dt     (commanded brake torque × |ω|)
+P_trac    = Σ_i [contact ∧ ¬braking]·sign(τ_i)·min(|τ_i|/Re_i, μ_i·N_i·mult_i)·ω_i·Re_i
+                                      energy_trac_est_j += P_trac·dt      (ESTIMATE)
+energy_time_s += dt; energy_ticks += 1; if delta > clamp: energy_clamped_ticks += 1; energy_max_dt_s = max(raw delta)
 ```
 
-- "Braking" follows Chaos: `BrakeTorque > |DriveTorque|` means the drive force is ignored (`WheelSystem.cpp:92`).
-- The counters are summed over all wheels; the arrays export the first 8.
-- Client use: the energy of an interval (a patch) = the counter at its last row − the counter at its first row.
-- `energy_time_s` should equal the timestamp difference over the same rows. This is a built-in sanity check.
+- "Braking" follows Chaos: `BrakeTorque > |DriveTorque|` (`WheelSystem.cpp:92`).
+- A long frame (a hitch) no longer adds energy for time the physics did not simulate.
+- Screen every capture for `energy_clamped_ticks > 0` (the physics ran slower than the clock) and for
+  `energy_time_s` ≠ the timestamp span.
+- Interval energy = the difference of the counters between two rows.
 
 ## 5. Known limits (state these wherever the numbers are used)
 
-1. **Game-tick integration, not physics-substep integration.**
-   - Physics runs in substeps of ≤ 10 ms (`Blocks/Config/DefaultEngine.ini:61-65`). Game code sees only the output
-     of the **last substep** of the previous physics step.
-   - Each tick's value therefore stands in for the whole frame (sample-and-hold). The values are not averaged over
-     the substeps.
-   - **C3** (subclass `UChaosWheeledVehicleSimulation` and accumulate inside the physics step) would integrate every
-     substep. It is more invasive and is not part of this change.
-2. **Aliasing expectation.**
-   - The 500 rpm governor switches the drive torque on and off at substep rate (`SIM_SIGNALS.md` §2.1, §3).
-   - If that switching is irregular relative to the frame, the per-tick sample is a random draw of on/off. Over a
-     patch of N ticks (≈ 3.5 s at 30–60 fps → 100–200 ticks), the relative error of the duty cycle shrinks roughly
-     as √(p(1−p)/N), i.e. a few percent.
-   - If the switching is **periodic and phase-locked** to the frame (constant substeps per frame), the sampling can be
-     **biased**, not just noisy.
-   - This is why the validation plan must compare runs at different frame rates (`SIM_SIGNALS.md` §6.3) before the
-     counters are trusted. It is still far better than the client's 20 Hz samples, which alias the same signal
-     without integration.
-3. **Lag of 1–2 frames.** The values are copied from the physics output at the next physics pre-tick
-   (`ChaosVehicleManager.cpp:174-176`, `ParallelUpdate`), so they trail the `getCarState` timestamp by about 1–2
-   frames. Each tick pairs the newest output with the current Δt, which is exact only at a steady frame rate. Both
-   effects are negligible for multi-second patches.
-4. **The traction estimate is approximate.** The applied (clipped) Chaos force is internal. Differences from Chaos
-   (`WheelSystem.cpp:54-245`):
-   - Load: Chaos uses `WheelLoadRatio·SpringForce + (1−WheelLoadRatio)·RestingForce`
-     (`ChaosWheeledVehicleMovementComponent.cpp:651`). RestingForce cannot be read, so SpringForce is used.
-   - Traction control scales a clipped force by 0.98. That factor is not applied.
-   - The friction circle with the lateral force and `SideSlipModifier` is ignored.
-   - ω·Re includes the wheel-spin speed, so the estimate is an upper bound of F·v_ground when a wheel slips.
-     `wheel_slip` (= ω·Re − v_x) is exported, so the slip part can be checked offline.
-   - The estimate is valid only as a comparison; report it as an estimate.
-5. **The drive torque is commanded, not applied.** τ·ω counts the torque before the grip clip. When the drive is
-   grip-limited, the excess torque spins the wheel and appears as a larger ω.
-6. **The model has no physics for some effects** (`SIM_SIGNALS.md` §4): rolling resistance; skid-steer turning
-   (a yaw torque on the chassis, so no wheel power); motor and electrical losses. The 500 kg simulated mass inflates
-   the forces about tenfold compared with a real Husky. **These are simulated mechanical quantities, not measured
-   electrical power.** Any Mp must be labelled "modelled from simulated mechanical power" (`ELECTRICAL_MODEL.md`).
-7. **Throttle coupling.** Shaft power is meaningful across terrain only at a fixed open-loop throttle
-   (`--fixed-throttle`). A speed loop re-introduces the controller.
-8. **Reset.** `reset()` zeroes the counters. A reset during a capture shows up as a drop in a counter, and a
-   client must not difference across it.
+1. **Game-tick integration, not physics-substep integration.** Game code sees only the physics output of one
+   (sub)step per frame. Each tick's value stands in for the whole frame. **C3** would integrate every substep inside
+   the physics step; it is not part of this change.
+2. **Interpolated output (MEDIUM-3).** With substepping, `ParallelUpdate` may hand game code an **interpolation**
+   between the current and next physics output (`OutputInterpAlpha`, `ChaosVehicleMovementComponent.cpp:1819-1851`).
+   Drive torque, ω and spring force are then lerped. So **a governor on/off sample can be fractional**: neither the
+   torque-on nor the torque-off value. Chaos sets the next output exactly "when substepping"
+   (`ChaosVehicleMovementComponent.cpp:1691-1698`), and Blocks substeps; otherwise the `else` branch (`:1860`) copies
+   the current output. Which branch runs at runtime has not been observed.
+3. **Aliasing expectation.** The 500 rpm governor switches the drive torque at substep rate.
+   - Irregular switching relative to the frame gives a noisy duty-cycle estimate: about √(p(1−p)/N), a few percent
+     over 100–200 ticks.
+   - Periodic, phase-locked switching can **bias** it.
+   - Interpolated samples (limit 2) change the sampling further.
+   - **T7 (frame-rate invariance, `VALIDATION_PLAN.md`) must pass before any J value is used.**
+4. **Lag of 1–2 frames.** The values are copied from the physics output at the physics pre-tick
+   (`ChaosVehicleManager.cpp:174-176`), so they trail the `getCarState` timestamp. This is negligible for
+   multi-second patches.
+5. **The traction estimate is approximate.** Differences from Chaos:
+   - the load uses SpringForce, while Chaos uses `WheelLoadRatio·SpringForce + (1−WheelLoadRatio)·RestingForce`;
+   - the 0.98 traction-control factor is not applied;
+   - the friction circle and `SideSlipModifier` are ignored;
+   - ω·Re includes wheel spin, so the value is an upper bound of F·v_ground when a wheel slips.
 
-## 6. Verification done so far (2026-10-04, simulator stopped)
+   Report it as an estimate.
+6. **The drive torque is commanded, not applied.** Excess torque spins the wheel and appears as a larger ω.
+7. **The model has no physics for some effects:** rolling resistance; skid-steer turning (a yaw torque on the
+   chassis); motor and electrical losses. The 500 kg mass inflates the forces about tenfold. **These are simulated
+   mechanical quantities, not measured electrical power**; any Mp is "modelled from simulated mechanical power".
+8. **Throttle coupling.** Shaft power is comparable across terrain only at a fixed open-loop throttle
+   (`--fixed-throttle`). The client's metadata note now says which mode a capture used (LOW-3).
+9. **Reset.** `reset()` zeroes the counters. The client ends the drive if `energy_ticks` decreases (LOW-2), and the
+   converter refuses such a log.
 
-- **AirLib compiles.** I ran `make AirLib` in `HERCULES54/build_release` (clang-12, Release). It recompiled
-  `CarRpcLibClient.cpp` and `CarRpcLibServer.cpp` with 0 errors. The only warnings are 4 pre-existing ones
-  (`VehicleApiBase.hpp:293/367`, sign-compare). Output: `build_release/output/lib/libAirLib.a` (md5
-  2deeeff8fc441054ef87017c4ceaaeec; the backup holds the previous build). `build.sh` was **not** run, so
-  `HERCULES54/AirLib/lib`, `Unreal/Plugins/AirSim/Source/AirLib` and the Blocks plugin are untouched.
-- **msgpack round trip.** A scratch C++ test packed and unpacked through the adaptor:
-  - new → new: every field survives, and only `wheel_count` entries are sent;
-  - an old-format map → the new client: `wheel_count` 0, counters 0.
-  The same bytes were decoded by the Python client: the fields arrive, and `'energy_shaft_j' in vars(cs)` is true;
-  an old-format map gives false. The test used synthetic values in the scratchpad only. It is a code test, not data.
-- **The capture client was tested offline** on that decoded message: the header has 46 columns and each row has 46
-  tokens (4 wheels), and a wheel-count mismatch raises.
-- **NOT verified:** the plugin C++ (`SkidVehiclePawnApi.cpp`) has not been compiled. It needs the UBT `BlocksEditor`
-  build, which `deploy_plugin.sh` runs after review. No runtime value exists yet.
+## 6. Client and converter
 
-## 7. After deploy: checks before any number is used (sim-operator, simulator only)
+**`drive_straight_capture.py --log-wheel-energy`**
+- **Before capturing**, it fails if the server does not send the fields or reports `wheel_count` ≤ 0.
+- Every control tick it appends one row to `Husky1/wheel_energy.txt`. The row comes from the same `getCarState`
+  response as `control.txt`, on the same clock. Columns: t, the 7 counters, and 14 per-wheel arrays as
+  `<field>_<i>` (64 columns for 4 wheels).
+- The row writer raises if the fields vanish, the wheel count changes, or `energy_ticks` decreases. The drive then
+  ends.
+- `metadata.json` `wheel_energy_log` records:
+  - `rows`, `aborted` and `error`;
+  - `plugin_build`: the deploy stamp (commit, `.so` md5) and whether the `.so` on disk still matches it (LOW-4);
+  - a note that says fixed throttle or closed loop (LOW-3).
+- The exit code is 3 if the log failed. The top-level metadata note also now says "open-loop fixed throttle" when
+  `--fixed-throttle` is used.
+- `tt_capture_run.py --log-wheel-energy` passes the flag through and writes `route.json` `log_wheel_energy`.
 
-1. **Behaviour is unchanged.** Repeat the UE 5.4 checks in `results/20260924_ue54_verification/`: clock, kinematics,
-   IMU rate, speed. Confirm the governor speed on flat ground is still ≈ 0.85 m/s, as the brake knowledge-base entry
-   requires after any plugin rebuild.
+**`validation/wheel_energy_to_power.py CAPTURE`** writes `Husky1/power.txt` and `power_info.json` in the interface of
+`analyze_power_validation.py`.
+
+Columns of `power.txt`:
+- t; `tau_*` and `w_*`;
+- `E_*` = the plugin's per-wheel counters, rebased to 0 at the first row;
+- `P_mech` = Σ τ·ω for that row;
+- `E_brake` and `brake_*`;
+- `E_trac_est`, and `P_trac_est` evaluated on the row;
+- `load_*`, `slip_*`, `contact_*`;
+- the screening columns `fps`, `counter_time_s`, `clamped_ticks`.
+
+Fields of `power_info.json`:
+
+| Field | Value and source |
+|---|---|
+| `mass_kg` | 500, the runtime value from route B |
+| `wheel_radius_m` | median of the log |
+| `governor_speed_m_s` | 500/(3.0·3.08)·r, from route B values |
+| `gravity_m_s2` | 9.80, from `DefaultGravityZ` (a config value) |
+| `wheel_inertia_kgm2` | `[]` (Chaos resets ω every step) |
+| `wheel_map` | wheel names from the plugin positions, cross-checked with the axle types |
+| `counter_screen` | clamped ticks, max raw dt, counter time over clock |
+| `plugin_build` | copied from the capture metadata |
+
+The converter refuses when:
+- the positions are missing (unless `--wheel-order` is given);
+- the domain is unlabelled;
+- the log was aborted, or the counters were reset;
+- the per-wheel counters do not add up to `energy_shaft_j`.
+
+## 7. Verification done so far (2026-10-04, simulator stopped)
+
+- **AirLib compiles at commit a1c0b145.** I ran `make AirLib` in `HERCULES54/build_release`: 0 errors, and only the 4
+  pre-existing sign-compare warnings. Output md5 983ff85d52c61df5b7163a07a0fb54e1 (the backup holds the previous
+  build). `build.sh` was not run, and the Blocks plugin is untouched.
+- **msgpack round trip** (scratch C++, synthetic values, code test only):
+  - new → new keeps every field, including the revision-2 ones, and sends only `wheel_count` entries;
+  - an old-format map → the new client gives `wheel_count` 0 and zero counters.
+  - The Python client decodes the C++ bytes. `'energy_shaft_j' in vars(cs)` is true, and false for an old map.
+- **Client** (offline, on the decoded message):
+  - the header has 48 columns and each row has 48 values. That was with the counters of this revision but before the
+    4 new arrays; the final layout of 64 columns is exercised end to end below;
+  - a wheel-count mismatch raises, and a decreasing `energy_ticks` raises;
+  - the build-stamp reader reports "no stamp" before deploy.
+- **Converter `--self-test` → PASS.** It is a FIXTURE: a synthetic capture labelled `domain: fixture`, generated in a
+  temporary folder. It checks:
+  - the wheel map from scrambled positions;
+  - front wheels have zero shaft energy;
+  - the analyser loads the files and integrates from the plugin counters (= the counter sum);
+  - radius 0.15 and governor 0.850 m/s;
+  - a reset and missing positions are refused.
+
+  End to end, client row writer → converter on the C++-packed test message (fixture, scratchpad) gives the mapping
+  fl, fr, rl, rr = 0, 1, 2, 3, consistent with the axle types.
+- **NOT verified:** the plugin C++ is not compiled (that needs the UBT build in `deploy_plugin.sh`). There are no
+  runtime values yet, and the runtime wheel order and positions of the CPHusky are unknown.
+
+## 8. After deploy: checks before any number is used (sim-operator, simulator only)
+
+1. **Behaviour is unchanged.** Repeat the UE 5.4 checks (`results/20260924_ue54_verification/`) and confirm the
+   governor speed on flat ground is still ≈ 0.85 m/s.
 2. **The counters are sane:**
-   - `energy_time_s` advances at the rate of `timestamp`;
-   - `energy_ticks` per second ≈ the frame rate;
-   - parked: τ ≈ 0, ω ≈ 0, counters flat;
-   - fixed-throttle flat drive: `energy_shaft_j` rises roughly linearly;
-   - `wheel_radius` = 0.15; `wheel_friction_mult` = 2.0; τ = 0 on the front wheels (RWD).
-3. **A frame-rate check for aliasing**, e.g. `t.MaxFPS 30` vs 60 on the same fixed-throttle drive, before the
-   validation tests in `VALIDATION_PLAN.md`.
+   - `energy_time_s` advances like `timestamp`, and `energy_clamped_ticks` is 0;
+   - ticks per second ≈ the frame rate;
+   - parked: the counters are flat;
+   - `wheel_radius` = 0.15, `wheel_friction_mult` = 2.0, τ = 0 on the front wheels, the axle types are 1/2;
+   - the positions give two front and two rear wheels;
+   - Σ `energy_shaft_wheel_j` = `energy_shaft_j`.
+3. **T7 frame-rate check** (e.g. `t.MaxFPS 30` vs 60 on the same fixed-throttle drive) before any other test in
+   `VALIDATION_PLAN.md`.
 
-Capture command (example):
-`tt_capture_run.py ... --fixed-throttle 0.3 --log-wheel-energy`, or
-`rae capture ... -- --fixed-throttle 0.3 --log-wheel-energy`.
-This writes `experiments/<ts>_<tag>_capture/Husky1/wheel_energy.txt`. Each row has t (the same clock as
-`control.txt`), the 5 counters, and the per-wheel arrays as `<field>_<i>`. The capture exits **before** capturing
-anything if the running plugin does not send the fields.
+Capture: `tt_capture_run.py ... --fixed-throttle 0.3 --log-wheel-energy`, then
+`python3 results/20261003_power_model/validation/wheel_energy_to_power.py experiments/<capture>`.

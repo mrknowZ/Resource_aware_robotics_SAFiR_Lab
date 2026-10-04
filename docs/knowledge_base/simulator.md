@@ -285,3 +285,36 @@
   drone attitude read just before; gimballed: 0.00–0.03° from nadir). A `simGetCameraInfo` read AFTER `simGetImages`
   is ~250 ms late (image encoding) and over-states the tilt.
 - **Evidence:** `results/20261003_gimbal_experiment/WORKLOG.md`; invalid pilots `experiments/20261003_*_PILOT_*`.
+
+### Rebuilding the HERCULES54 plugin: what links where, and two traps for new `getCarState` fields (2026-10-04)
+- **What:** route C1 of the power model (`results/20261003_power_model/IMPLEMENTATION.md`) adds wheel quantities and
+  wheel-energy counters to `CarState`. While preparing it (source reading, no build of Blocks yet) four facts mattered.
+- **How the plugin consumes AirLib:** `Blocks/Plugins/AirSim/Source/AirSim.Build.cs` uses `HeaderOnlyWithRpc`. The
+  plugin compiles against `Source/AirLib/include` and links `Source/AirLib/lib/libAirLib.a`, which holds the RPC
+  server and the adaptors. The `AirLib/src/*.cpp` copy in the plugin compiles to nothing (`#ifndef AIRLIB_HEADER_ONLY`).
+  → A change to `CarState` must deploy **the headers and the rebuilt `libAirLib.a` together**, or the struct layouts
+  differ.
+- **`HERCULES54/build.sh` does not touch the Blocks plugin.** It refreshes `AirLib/lib`, `AirLib/deps` and
+  `Unreal/Plugins/AirSim/Source/AirLib`. `Blocks/update_from_git.sh` does the Blocks sync, but it runs `clean.sh`,
+  which deletes `Saved/`. Never run it. Copy by hand (`results/20261003_power_model/deploy_plugin.sh`). To compile
+  AirLib alone: `make -C HERCULES54/build_release AirLib`.
+- **Trap 1, threads:** two threads write `PhysXCarApi::updateCarState` (`last_car_state_`) and the RPC thread reads
+  it, all without a lock:
+  - the **game thread** (pawn tick);
+  - **in SimMode "Hero", AirLib's PhysicsWorld async updater thread**. `ASimModeWorldBase` puts the skid SimApi in a
+    `PhysicsWorld`, and `World::worldUpdatorAsync` calls `update(0)` every few ms (`SimModeWorldBase.cpp:13-23`,
+    `PhysicsWorld.hpp:117-127`, `World.hpp:147-152`).
+
+  So `SkidVehiclePawnApi::update()` also runs off the game thread.
+  - Read Chaos or UObject state only under `IsInGameThread()`.
+  - Never put a `std::vector` in `CarApiBase::CarState`, because it can be re-allocated during a concurrent copy. Use
+    fixed `std::array` and convert to vectors in the RPC adaptor.
+
+  The Plugin-reviewer found this (2026-10-04). Revision 1 of C1 had it wrong.
+- **Trap 2, `check()`:** `UChaosVehicleWheel::GetWheelAngularVelocity()/GetWheelRadius()` `check()` the physics
+  output pointer, which asserts and stops the editor in Development builds. Read
+  `movement->PhysicsVehicleOutput()->Wheels[i]` with a null and bounds check instead.
+- **Python:** with class defaults in `types.py`, `hasattr` cannot tell an old plugin from a new one. Use
+  `'field' in vars(state)`.
+- **Evidence:** `results/20261003_power_model/WORKLOG.md` (Power-implementer), `plugin_patch.diff`; backup of the
+  pre-C1 plugin at `/home/holetown/hercules_ws/backup_plugin_20261004/`.

@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 62 nodes · cohesion 0.06
+> 60 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_mp_sim_absent_where_log_does_not_cover_window()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L162) (4 connections)
 - [test_mp_sim_constant_control_gives_known_value()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L148) (4 connections)
 - [test_multi_view_lists_every_valid_view()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L172) (4 connections)
-- *... and 37 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 150 (51%)
-- INFERRED: 145 (49%)
+- EXTRACTED: 148 (51%)
+- INFERRED: 141 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

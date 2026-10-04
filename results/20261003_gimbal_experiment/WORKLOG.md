@@ -90,3 +90,80 @@ Main session owns the simulator (capture script running). Agents: no simulator a
 - 22:0x UTC: the account's usage limit stopped E5-builder (variant script `build_datasets_htrack.sh` written; no
   dataset built), Blur-investigator and Power-validation-designer mid-task. Resumed 2026-10-04 05:45 UTC.
   GPU_HOLD removed (no recording running).
+
+## E5-builder (data-builder agent), 2026-10-03 21:40 UTC – 2026-10-04 ≈ 06:30 UTC
+No simulator access, no GPU, no commits. Outputs: `datasets/` (README.md = per-dataset table), `registration/`.
+1. Read AGENTS.md, CODEBASE_MAP, data_pipeline KB, this design. Wrote read-only analysis scripts before any data:
+   `registration/g1_camera_tilt.py` (G1, same capture selector as build_datasets.sh), `registration/g2_registration.py`
+   (G2; same detector-failure rule and slope definition as 2026-10-02 `aggregate_tiltcheck.py`; it reproduces the
+   2026-10-02 validation_table.md level numbers and slopes exactly), `datasets/dataset_stats.py` (profiles),
+   `datasets/darkest_tiles.py` (montage of darkest tiles).
+2. Polled `run_all.log`. The usage limit stopped me at 22:0x. Resumed 2026-10-04 05:42 UTC after "ALL LOCATIONS DONE
+   22:02:33". New track layouts are identical to the 2026-10-02 layouts (all keys).
+3. `build_datasets.sh D`, `C` and `A` (logs `datasets/build_{D,C,A}.log`, exit 0) and `merge` (`build_merge.log`).
+   Selector skipped `..._pgD_run05_INVALID_imu_logger_did_not_start_capture` (no check.json) and pgA_run03 (gate
+   failure: stuck).
+   - D 575 / C 440 / A 444 samples. Robot-in-patch flags were 0 everywhere (also 0 of 2015–2853 extra views per
+     location), so clean = raw.
+   - Pairs: D 575, C 440, A 441. Merged `20261003_gimbal_pair_{drone,front}_ACD` = 1456 (A 441, C 440, D 575).
+   - Acceptance was all true at every location, and the H4 oracle passed at every location. All labels are unique,
+     so variance is non-zero.
+4. Code-review M3 addition: wrote `build_datasets_htrack.sh` (copy of `build_datasets.sh` with only `--drone-projection
+   level --drone-ground husky_track` added; pairs with the standard front raw set, as W5 did). Built D, C and A plus
+   merge (logs `build_*_htrack.log`, exit 0). The samples and labels are identical to the standard sets, every patch
+   image differs, and the manifests record husky_track.
+   `20261003_gimbal_pair_{drone,front}_ACD_htrack` = 1456 (A 441, C 440, D 575).
+5. Checks:
+   - Dark-blob scan and contact sheets for every pair set, all views (`datasets/contact/`): drone max 3.0 % very dark
+     pixels, no Husky on any sheet (looked at all of them).
+   - Front sets: dark tiles are rock shadows, spinifex and BEV-smeared tall objects (looked at the darkest 12 per
+     location). Rates are similar to 2026-10-02.
+   - Per-run label outliers were explained in the README (lane geometry or small n; Mp_sim follows the controller).
+   - C has 71 windows rejected for gapped IMU (20 isolated 51–84 ms gaps over 8 runs; 13 such windows on
+     2026-10-02). These are mostly fine gravel. This is the declared per-window policy and not a label change.
+6. **G1** (`registration/g1_camera_tilt.json`), render-time camera tilt from nadir over all 669 drone images of the 23
+   valid captures (`camera_pose.txt` col 9):
+
+   | | median | p95 | max | drone body tilt median / p95 / max |
+   |---|---|---|---|---|
+   | D | 0.005° | 0.184° | 0.663° | 1.04 / 5.20 / 8.36° |
+   | C | 0.010° | 0.163° | 0.713° | 1.41 / 5.54 / 9.54° |
+   | A | 0.009° | 0.166° | 0.503° | 1.21 / 4.68 / 8.87° |
+   | all | 0.008° | 0.170° | 0.713° | 1.21 / 5.35 / 9.54° |
+
+   **G1 HOLDS** overall and at every location (median < 0.5°, p95 < 1.5°). Caveat: this tilt is the simulator's own
+   report of the camera pose (ImageResponse). G2 below is the independent image-based check.
+7. **G2** (`registration/g2_registration.md`/`.json`, from `tiltcheck_*.json`), bumper fiducial, LEVEL projection,
+   all detected frames:
+
+   | | n (det. fail) | level med / p95 / max | along slope (r) | lateral slope (r) | 2026-10-02 uncorrected med / p95, slopes |
+   |---|---|---|---|---|---|
+   | D | 234 (0) | 0.32 / 0.41 / 1.00 | 0.05 (0.65) | −0.01 (−0.02) | 0.37 / 2.60, 0.78 / 1.29 (4-run D) |
+   | C | 200 (0) | 0.29 / 0.55 / 1.00 | 0.06 (0.33) | −0.01 (−0.02) | 0.46 / 2.59, 0.98 / 1.16 |
+   | A | 197 (0) | 0.34 / 0.47 / 1.63 | 0.06 (0.48) | −0.22 (−0.51) | 0.43 / 2.24, 0.80 / 1.38 |
+
+   Patch-source frames (one per sample): p95 0.39 (D), 0.55 (C), 0.47 (A) m. Frames with drone body tilt > 3°: level
+   p95 0.47 / 0.65 / 0.68 m (2026-10-02: 2.67 / 3.16 / 2.59). **G2 HOLDS**: p95 ≤ 1.4 m at every location and all
+   |slopes| < 0.3.
+   - The A lateral slope (−0.22, r −0.51) is the closest to the threshold. Its sign is opposite to a body-fixed
+     camera, which suggests a slight over-correction. It is not explained.
+   - The script's `tilt_*` projections apply the drone body attitude to a camera that is already nadir (double
+     correction). Their errors (p95 1.2–1.8 m) are not a registration result and were not used.
+8. **Open observation (not resolved):** the level error has a near-constant along-track mean of −0.29 to −0.33 m
+   (SD 0.05–0.13 m) at all three sites. On near-level frames (body tilt ≤ 1°) the 2026-10-02 tilt-corrected mean was
+   −0.12 to −0.23 m, so E5 shows about 0.1–0.2 m more.
+   - It is not the drone position: the render-time camera position from the ImageResponse equals the importer's
+     interpolated drone pose to 3–4 cm along-track (lateral 0.0, down +0.10 m = mount Z).
+   - It is not the mount: the settings mount is (0, 0, 0.1) in both campaigns, the same position the gimbal sets.
+   - The cause is undetermined. Candidates are the fiducial's own geometry versus a small constant pointing or scale
+     bias of the gimballed camera.
+   - Size: about 0.1–0.2 m on a 1.5 m patch. It is constant, so it does not depend on tilt, and it is far below the
+     old 2–3 m tails.
+9. Location D with/without pgD_run03: 575 / **501** in every D set (`datasets/locD_counts_with_without_run03.txt`).
+**Ready for training:** `20261003_gimbal_pair_{drone,front}_ACD` and `_ACD_htrack`, 1456 each (A 441, C 440, D 575;
+D 501 without pgD_run03).
+- 06:03 UTC 2026-10-04 (main): E5-builder report checked (G1 json: overall median 0.008°, p95 0.170°, holds at
+  every location; merged pairs 1456 each, A 441 / C 440 / D 575, Mz sd 0.695). **G1 HOLDS, G2 HOLDS** (p95 0.41 / 0.55 /
+  0.47 m; slopes ≤ 0.06 along, −0.22 lateral at A). Noted: constant −0.3 m along-track offset (unexplained, not tilt);
+  C lost 71 label windows to IMU gaps (fewer fine-gravel samples). **Training for G3 started**: 4 lanes
+  (`run_training.sh P|S drone|front`, logs `train_*.log`).

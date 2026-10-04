@@ -51,6 +51,52 @@ import gimbal
 
 DRONE_KP, DRONE_VMAX, DRONE_DEADBAND, DRONE_SMOOTH = 0.8, 5.0, 0.35, 0.30
 
+# --log-wheel-energy (power model route C1): getCarState fields of the HERCULES54 plugin branch wheel-energy-counters
+WHEEL_ENERGY_COUNTERS = ("energy_ticks", "energy_clamped_ticks", "energy_max_dt_s", "energy_time_s", "energy_shaft_j",
+                         "energy_brake_j", "energy_trac_est_j")
+WHEEL_ENERGY_INT = ("energy_ticks", "energy_clamped_ticks", "wheel_slipping", "wheel_contact", "wheel_axle")
+# deploy_plugin.sh writes this stamp next to the plugin it built (commit, .so md5); rollback_plugin.sh removes it
+WHEEL_ENERGY_STAMP = Path("/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/WHEEL_ENERGY_BUILD.json")
+PLUGIN_SO = WHEEL_ENERGY_STAMP.parent / "Binaries" / "Linux" / "libUnrealEditor-AirSim.so"
+
+
+def wheel_energy_build_info():
+    """Which plugin build sent the counters: the deploy stamp, and whether the .so on disk is still the stamped one."""
+    import hashlib
+    info = {"stamp_file": str(WHEEL_ENERGY_STAMP)}
+    try:
+        info.update(json.loads(WHEEL_ENERGY_STAMP.read_text()))
+    except Exception as exc:
+        info["stamp_error"] = f"{type(exc).__name__}: {exc}"
+    try:
+        info["so_md5_now"] = hashlib.md5(PLUGIN_SO.read_bytes()).hexdigest()
+        info["so_matches_stamp"] = info.get("so_md5") == info["so_md5_now"]
+    except Exception as exc:
+        info["so_md5_now"] = f"unreadable: {exc}"
+    return info
+WHEEL_ENERGY_ARRAYS = ("wheel_drive_torque", "wheel_brake_torque", "wheel_omega", "wheel_radius", "wheel_load",
+                       "wheel_slip", "wheel_friction", "wheel_friction_mult", "wheel_slipping", "wheel_contact",
+                       "wheel_axle", "wheel_pos_x", "wheel_pos_y", "energy_shaft_wheel_j")
+
+
+def wheel_energy_line(cs, t, n_wheels, prev_ticks=None):
+    """One wheel_energy.txt row from a getCarState response; fails loudly if the fields vanish, the wheel count
+    changes (it cannot for one pawn, so either would mean the simulator changed under the capture) or energy_ticks
+    decreases (a vehicle reset during the capture: counters restarted, differences across it are meaningless)."""
+    d = vars(cs)
+    if any(k not in d for k in WHEEL_ENERGY_COUNTERS + WHEEL_ENERGY_ARRAYS):
+        raise RuntimeError("wheel-energy fields missing from getCarState during the capture")
+    if int(d["wheel_count"]) != n_wheels or any(len(d[k]) != n_wheels for k in WHEEL_ENERGY_ARRAYS):
+        raise RuntimeError(f"wheel count changed during the capture ({d['wheel_count']} != {n_wheels})")
+    if prev_ticks is not None and int(d["energy_ticks"]) < prev_ticks:
+        raise RuntimeError(f"energy_ticks decreased ({prev_ticks} -> {int(d['energy_ticks'])}): the vehicle was reset "
+                           "during the capture")
+    vals = [f"{t:.6f}"] + [str(int(d[k])) if k in WHEEL_ENERGY_INT else repr(float(d[k])) for k in WHEEL_ENERGY_COUNTERS]
+    for k in WHEEL_ENERGY_ARRAYS:
+        vals += [str(int(v)) if k in WHEEL_ENERGY_INT else repr(float(v)) if k.startswith("energy_") else f"{float(v):.6g}"
+                 for v in d[k]]
+    return " ".join(vals) + "\n"
+
 
 def yaw_of(q):
     return math.atan2(2 * (q.w_val * q.z_val + q.x_val * q.y_val),
@@ -129,6 +175,12 @@ def main():
                     help="software gimbal (E5, 2026-10-03): before every drone image, turn camera '3' so it points "
                          "straight down with the drone's yaw whatever the drone's roll/pitch (scripts/gimbal.py); "
                          "logs the render-time camera pose per image (ImageResponse) to Drone1/camera_pose.txt. Off = body-fixed camera.")
+    ap.add_argument("--log-wheel-energy", action="store_true",
+                    help="power model route C1 (2026-10-04): every control tick, append the plugin's cumulative wheel-energy "
+                         "counters and per-wheel torque/omega/radius/load/slip/friction/contact (getCarState, same response "
+                         "and clock as control.txt) to Husky1/wheel_energy.txt. Needs the HERCULES54 plugin built from "
+                         "branch wheel-energy-counters; exits before capturing if the simulator does not send these fields. "
+                         "Combine with --fixed-throttle for open-loop drives. Off = no file (default).")
     a = ap.parse_args()
     follower, path_info = None, {}
     if a.waypoints is not None:
@@ -160,6 +212,24 @@ def main():
     print(f"spawn offsets: {spawn} -> station shift {off}")
 
     st0 = car.getCarState("Husky1")
+    n_wheels, we_build = 0, None
+    we_error, we_prev_ticks, we_rows = None, None, 0
+    if a.log_wheel_energy:
+        # vars(): only the keys the SERVER sent (a client types.py may carry class defaults for these names)
+        missing = [k for k in WHEEL_ENERGY_COUNTERS + WHEEL_ENERGY_ARRAYS + ("wheel_count",) if k not in vars(st0)]
+        if missing:
+            raise SystemExit("--log-wheel-energy: getCarState('Husky1') has no " + ", ".join(missing) +
+                             " -- the running plugin was not built from HERCULES54 branch wheel-energy-counters "
+                             "(results/20261003_power_model/IMPLEMENTATION.md). Nothing captured.")
+        n_wheels = int(st0.wheel_count)
+        if n_wheels <= 0:
+            raise SystemExit(f"--log-wheel-energy: the plugin reports wheel_count={n_wheels} (no physics output yet, "
+                             "or not a skid-steer pawn). Nothing captured.")
+        we_build = wheel_energy_build_info()
+        print(f"wheel-energy plugin build: commit {we_build.get('commit', '?')}, .so matches the deploy stamp: "
+              f"{we_build.get('so_matches_stamp')}", flush=True)
+        print(f"wheel-energy fields present: {n_wheels} wheels, energy_shaft_j={float(st0.energy_shaft_j):.1f} J "
+              f"after {int(st0.energy_ticks)} ticks", flush=True)
     hp0 = car.simGetVehiclePose("Husky1")
     ground = hp0.position.z_val
     target_z = ground + off[2] - a.hover_agl
@@ -293,6 +363,17 @@ def main():
                     "time, from the ImageResponse; software gimbal)\n")
     f_ctl = open(out / "Husky1" / "control.txt", "w")
     f_ctl.write("# t n e yaw_deg ref_n ref_e ref_yaw_deg v_ref speed throttle brake steering rpm xte new_collision\n")
+    f_we = None
+    if a.log_wheel_energy:
+        f_we = open(out / "Husky1" / "wheel_energy.txt", "w")
+        f_we.write("# wheel-energy log (power model route C1; HERCULES54 plugin branch wheel-energy-counters). One row per "
+                   "control tick, same getCarState response and clock as control.txt (t = (timestamp - t0_ns) s). "
+                   "SIMULATION ONLY, Chaos vehicle quantities, not measured electrical power. Counters are cumulative "
+                   "since the last vehicle reset, integrated by the plugin once per game tick: energy per interval = "
+                   "difference of two rows. energy_trac_est_j is an ESTIMATE. Units: J, s, N*m, rad/s, m, N, m/s; "
+                   "wheel index i = Chaos wheel order. See results/20261003_power_model/IMPLEMENTATION.md\n")
+        cols = ["t"] + list(WHEEL_ENERGY_COUNTERS) + [f"{k}_{i}" for k in WHEEL_ENERGY_ARRAYS for i in range(n_wheels)]
+        f_we.write("# " + " ".join(cols) + "\n")
     coll_last, coll_count = None, {}
     dt = 1.0 / a.control_hz
     img_every = max(1, int(round(a.control_hz / a.image_hz)))
@@ -353,6 +434,14 @@ def main():
                         f"{math.degrees(hyaw):.3f} {ref_n:.4f} {ref_e:.4f} {math.degrees(want):.3f} "
                         f"{a.target_speed:.3f} {spd:.4f} {ctl.throttle:.4f} {brk:.4f} {ctl.steering:.4f} "
                         f"{float(cs.rpm):.1f} {xte_now:.4f} {new_coll}\n")
+            if f_we is not None:
+                try:
+                    f_we.write(wheel_energy_line(cs, (int(cs.timestamp) - t0_ns) * 1e-9, n_wheels, we_prev_ticks))
+                    we_prev_ticks, we_rows = int(cs.energy_ticks), we_rows + 1
+                except Exception as exc:   # requested log is broken: end the drive, record why (metadata)
+                    we_error = f"{type(exc).__name__}: {exc}"
+                    print(f"WHEEL-ENERGY LOG FAILED -- ending the drive: {we_error}", flush=True)
+                    break
 
             if 0.3 <= spd <= 1.5 and abs(err) < 0.2:
                 valid_s += dt
@@ -479,6 +568,8 @@ def main():
             pass
         f_dp.close()
         f_ctl.close()
+        if f_we is not None:
+            f_we.close()
         if a.gimbal:
             f_cam.close()
             try:   # hand the camera back in its body-fixed mount
@@ -537,7 +628,7 @@ def main():
             "drive_mode": "waypoints_pure_pursuit_no_lidar" if follower else "autonomous_straight_no_lidar",
             "human_teleop": False,
             "note": ("Path following (pure pursuit) " if follower else "Heading-hold driving ") +
-                    "with closed-loop speed. " +
+                    ("with an open-loop fixed throttle. " if a.fixed_throttle is not None else "with closed-loop speed. ") +
                     ("The LiDAR is logged by lidar_logger.py in its own process; driving never uses it."
                      if a.lidar_hz > 0 else
                      "No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault."),
@@ -560,6 +651,20 @@ def main():
             "speed_control": ("fixed_throttle" if a.fixed_throttle is not None else "pi"),
             "fixed_throttle": a.fixed_throttle,
             "control_log": "Husky1/control.txt",
+            "wheel_energy_log": ({"file": "Husky1/wheel_energy.txt", "wheels": n_wheels, "rows": we_rows,
+                                  "aborted": we_error is not None, "error": we_error,
+                                  "plugin_build": we_build,
+                                  "source": "getCarState wheel_*/energy_* fields, HERCULES54 branch wheel-energy-counters",
+                                  "note": "simulated Chaos wheel quantities, not measured electrical power; counters "
+                                          "integrated per game tick in the plugin (physics-clamped step); "
+                                          "energy_trac_est_j is an estimate; energy_brake_j = commanded brake torque x "
+                                          "|omega|. " + (f"Open-loop fixed throttle {a.fixed_throttle:g}: shaft power "
+                                                         "is comparable across terrain at this throttle only."
+                                                         if a.fixed_throttle is not None else
+                                                         "Closed-loop PI speed control: shaft power follows the "
+                                                         "controller's throttle (throttle^2 coupling), not terrain "
+                                                         "alone; use --fixed-throttle for terrain comparisons.")}
+                                 if a.log_wheel_energy else None),
             "collisions": coll_count,
             "lidar_hz": a.lidar_hz,
             "drone_camera": ("software gimbal: nadir with drone yaw, roll/pitch removed before every image "
@@ -584,6 +689,9 @@ def main():
         }, indent=2) + "\n")
         print(f"\nDONE frames={nimg} ({seen} with the Husky in frame) "
               f"imu_rows={n_imu} usable={valid_s:.1f}s -> {out}")
+    if we_error is not None:
+        print(f"capture ended early because the wheel-energy log failed: {we_error}")
+        return 3
     return 0
 
 

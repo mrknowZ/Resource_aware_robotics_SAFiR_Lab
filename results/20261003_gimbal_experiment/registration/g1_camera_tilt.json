@@ -1,0 +1,298 @@
+{
+ "rule": "G1 holds if median < 0.5 deg and p95 < 1.5 deg over all drone images",
+ "locations": {
+  "D": {
+   "n_runs": 8,
+   "n_images": 242,
+   "cam_tilt_median": 0.005,
+   "cam_tilt_p95": 0.18369999999999992,
+   "cam_tilt_max": 0.663,
+   "drone_tilt_median": 1.036,
+   "drone_tilt_p95": 5.198799999999999,
+   "drone_tilt_max": 8.361,
+   "frac_drone_tilt_gt3": 0.1115702479338843,
+   "spearman_cam_vs_drone_tilt": 0.22621307971477422,
+   "runs": {
+    "pgD_run01": {
+     "capture": "experiments/20261003_172732_pgD_run01_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.0085,
+     "cam_tilt_p95": 0.22309999999999977,
+     "cam_tilt_max": 0.28,
+     "drone_tilt_median": 0.9795,
+     "drone_tilt_max": 8.361
+    },
+    "pgD_run02": {
+     "capture": "experiments/20261003_172851_pgD_run02_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.004,
+     "cam_tilt_p95": 0.22419999999999987,
+     "cam_tilt_max": 0.427,
+     "drone_tilt_median": 1.167,
+     "drone_tilt_max": 7.656
+    },
+    "pgD_run03": {
+     "capture": "experiments/20261003_173011_pgD_run03_capture",
+     "n_rows": 31,
+     "n_rgb_files": 31,
+     "cam_tilt_median": 0.008,
+     "cam_tilt_p95": 0.16999999999999998,
+     "cam_tilt_max": 0.215,
+     "drone_tilt_median": 0.961,
+     "drone_tilt_max": 8.079
+    },
+    "pgD_run04": {
+     "capture": "experiments/20261003_173131_pgD_run04_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.005,
+     "cam_tilt_p95": 0.08039999999999999,
+     "cam_tilt_max": 0.148,
+     "drone_tilt_median": 0.9335,
+     "drone_tilt_max": 7.724
+    },
+    "pgD_run05": {
+     "capture": "experiments/20261003_173342_pgD_run05_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.0025,
+     "cam_tilt_p95": 0.16689999999999988,
+     "cam_tilt_max": 0.278,
+     "drone_tilt_median": 0.9465,
+     "drone_tilt_max": 8.241
+    },
+    "pgD_run06": {
+     "capture": "experiments/20261003_173502_pgD_run06_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.006500000000000001,
+     "cam_tilt_p95": 0.059099999999999875,
+     "cam_tilt_max": 0.25,
+     "drone_tilt_median": 1.06,
+     "drone_tilt_max": 8.308
+    },
+    "pgD_run07": {
+     "capture": "experiments/20261003_173622_pgD_run07_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.004,
+     "cam_tilt_p95": 0.15634999999999996,
+     "cam_tilt_max": 0.554,
+     "drone_tilt_median": 1.0135,
+     "drone_tilt_max": 8.246
+    },
+    "pgD_run08": {
+     "capture": "experiments/20261003_173741_pgD_run08_capture",
+     "n_rows": 31,
+     "n_rgb_files": 31,
+     "cam_tilt_median": 0.005,
+     "cam_tilt_p95": 0.1285,
+     "cam_tilt_max": 0.663,
+     "drone_tilt_median": 1.229,
+     "drone_tilt_max": 7.653
+    }
+   }
+  },
+  "C": {
+   "n_runs": 8,
+   "n_images": 222,
+   "cam_tilt_median": 0.010499999999999999,
+   "cam_tilt_p95": 0.16294999999999998,
+   "cam_tilt_max": 0.713,
+   "drone_tilt_median": 1.413,
+   "drone_tilt_p95": 5.543449999999998,
+   "drone_tilt_max": 9.539,
+   "frac_drone_tilt_gt3": 0.1981981981981982,
+   "spearman_cam_vs_drone_tilt": 0.19924710024594658,
+   "runs": {
+    "pgC_run01": {
+     "capture": "experiments/20261003_174025_pgC_run01_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.006,
+     "cam_tilt_p95": 0.1384499999999999,
+     "cam_tilt_max": 0.259,
+     "drone_tilt_median": 1.202,
+     "drone_tilt_max": 8.033
+    },
+    "pgC_run02": {
+     "capture": "experiments/20261003_174152_pgC_run02_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.0085,
+     "cam_tilt_p95": 0.056199999999999986,
+     "cam_tilt_max": 0.163,
+     "drone_tilt_median": 1.626,
+     "drone_tilt_max": 9.539
+    },
+    "pgC_run03": {
+     "capture": "experiments/20261003_174310_pgC_run03_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.007,
+     "cam_tilt_p95": 0.08389999999999999,
+     "cam_tilt_max": 0.269,
+     "drone_tilt_median": 1.655,
+     "drone_tilt_max": 8.358
+    },
+    "pgC_run04": {
+     "capture": "experiments/20261003_174438_pgC_run04_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.0155,
+     "cam_tilt_p95": 0.1378499999999999,
+     "cam_tilt_max": 0.186,
+     "drone_tilt_median": 1.4665,
+     "drone_tilt_max": 9.295
+    },
+    "pgC_run05": {
+     "capture": "experiments/20261003_174556_pgC_run05_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.012,
+     "cam_tilt_p95": 0.18565,
+     "cam_tilt_max": 0.224,
+     "drone_tilt_median": 1.502,
+     "drone_tilt_max": 8.664
+    },
+    "pgC_run06": {
+     "capture": "experiments/20261003_174714_pgC_run06_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.012,
+     "cam_tilt_p95": 0.08179999999999998,
+     "cam_tilt_max": 0.105,
+     "drone_tilt_median": 0.9530000000000001,
+     "drone_tilt_max": 9.363
+    },
+    "pgC_run07": {
+     "capture": "experiments/20261003_174832_pgC_run07_capture",
+     "n_rows": 27,
+     "n_rgb_files": 27,
+     "cam_tilt_median": 0.018,
+     "cam_tilt_p95": 0.24029999999999993,
+     "cam_tilt_max": 0.713,
+     "drone_tilt_median": 1.42,
+     "drone_tilt_max": 8.006
+    },
+    "pgC_run08": {
+     "capture": "experiments/20261003_175001_pgC_run08_capture",
+     "n_rows": 27,
+     "n_rgb_files": 27,
+     "cam_tilt_median": 0.013,
+     "cam_tilt_p95": 0.09349999999999997,
+     "cam_tilt_max": 0.44,
+     "drone_tilt_median": 1.469,
+     "drone_tilt_max": 8.467
+    }
+   }
+  },
+  "A": {
+   "n_runs": 7,
+   "n_images": 205,
+   "cam_tilt_median": 0.009,
+   "cam_tilt_p95": 0.16599999999999993,
+   "cam_tilt_max": 0.503,
+   "drone_tilt_median": 1.206,
+   "drone_tilt_p95": 4.675199999999997,
+   "drone_tilt_max": 8.869,
+   "frac_drone_tilt_gt3": 0.16585365853658537,
+   "spearman_cam_vs_drone_tilt": 0.28449292420224526,
+   "runs": {
+    "pgA_run01": {
+     "capture": "experiments/20261003_175209_pgA_run01_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.0085,
+     "cam_tilt_p95": 0.10699999999999991,
+     "cam_tilt_max": 0.376,
+     "drone_tilt_median": 1.3715,
+     "drone_tilt_max": 7.28
+    },
+    "pgA_run02": {
+     "capture": "experiments/20261003_175324_pgA_run02_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.0085,
+     "cam_tilt_p95": 0.13859999999999986,
+     "cam_tilt_max": 0.167,
+     "drone_tilt_median": 1.2530000000000001,
+     "drone_tilt_max": 7.425
+    },
+    "pgA_run04": {
+     "capture": "experiments/20261003_175602_pgA_run04_capture",
+     "n_rows": 30,
+     "n_rgb_files": 30,
+     "cam_tilt_median": 0.0085,
+     "cam_tilt_p95": 0.29639999999999983,
+     "cam_tilt_max": 0.503,
+     "drone_tilt_median": 1.2,
+     "drone_tilt_max": 7.777
+    },
+    "pgA_run05": {
+     "capture": "experiments/20261003_175730_pgA_run05_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.005,
+     "cam_tilt_p95": 0.09759999999999996,
+     "cam_tilt_max": 0.299,
+     "drone_tilt_median": 1.1855,
+     "drone_tilt_max": 7.787
+    },
+    "pgA_run06": {
+     "capture": "experiments/20261003_175855_pgA_run06_capture",
+     "n_rows": 32,
+     "n_rgb_files": 32,
+     "cam_tilt_median": 0.009999999999999998,
+     "cam_tilt_p95": 0.047299999999999995,
+     "cam_tilt_max": 0.407,
+     "drone_tilt_median": 1.0835,
+     "drone_tilt_max": 8.869
+    },
+    "pgA_run07": {
+     "capture": "experiments/20261003_180015_pgA_run07_capture",
+     "n_rows": 29,
+     "n_rgb_files": 29,
+     "cam_tilt_median": 0.011,
+     "cam_tilt_p95": 0.24579999999999957,
+     "cam_tilt_max": 0.327,
+     "drone_tilt_median": 1.345,
+     "drone_tilt_max": 7.875
+    },
+    "pgA_run08": {
+     "capture": "experiments/20261003_180150_pgA_run08_capture",
+     "n_rows": 28,
+     "n_rgb_files": 28,
+     "cam_tilt_median": 0.0125,
+     "cam_tilt_p95": 0.0848999999999999,
+     "cam_tilt_max": 0.116,
+     "drone_tilt_median": 1.0705,
+     "drone_tilt_max": 8.206
+    }
+   }
+  }
+ },
+ "not_selected": [
+  {
+   "capture": "experiments/20261003_173252_pgD_run05_INVALID_imu_logger_did_not_start_capture",
+   "reason": "no check.json"
+  },
+  {
+   "capture": "experiments/20261003_175442_pgA_run03_capture",
+   "reason": "gate failures ['stuck: no progress: 0.06 m in 3 s at throttle 0.85, t=27.5s']"
+  }
+ ],
+ "overall": {
+  "n_images": 669,
+  "cam_tilt_median": 0.008,
+  "cam_tilt_p95": 0.16960000000000003,
+  "cam_tilt_max": 0.713,
+  "drone_tilt_median": 1.208,
+  "drone_tilt_p95": 5.349600000000001,
+  "drone_tilt_max": 9.539
+ },
+ "G1_holds": true,
+ "G1_holds_every_location": true
+}

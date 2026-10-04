@@ -10,7 +10,8 @@
 #   2. builds AirLib with `make AirLib` in HERCULES54/build_release (does not run build.sh, so nothing else is synced);
 #   3. copies the 2 AirLib headers + libAirLib.a and the 2 SkidSteer sources into Blocks/Plugins/AirSim/Source;
 #   4. runs UE 5.4 Build.sh BlocksEditor Linux Development (last time: 126 s, 0 errors) with a log in this folder;
-#   5. prints the md5 of the new binaries.
+#   5. prints the md5 of the new binaries and writes the stamp Plugins/AirSim/WHEEL_ENERGY_BUILD.json (commit, md5).
+# It deploys only a COMMITTED state of branch wheel-energy-counters (refuses on uncommitted changes).
 # Never runs Blocks/update_from_git.sh or clean.sh (they delete Saved/). Rollback: rollback_plugin.sh.
 set -euo pipefail
 
@@ -28,6 +29,10 @@ die() { echo "DEPLOY ABORTED: $*" >&2; exit 1; }
 if pgrep -a UnrealEditor >/dev/null; then die "an UnrealEditor process is running (pgrep -a UnrealEditor); stop the simulator first"; fi
 branch=$(git -C "$H" rev-parse --abbrev-ref HEAD)
 [ "$branch" = "wheel-energy-counters" ] || die "HERCULES54 is on branch '$branch', expected wheel-energy-counters"
+git -C "$H" diff --quiet && git -C "$H" diff --cached --quiet \
+  || die "HERCULES54 has uncommitted changes; deploy only a committed state (the stamp records the commit)"
+COMMIT=$(git -C "$H" rev-parse HEAD)
+echo "deploying HERCULES54 commit $COMMIT (branch $branch)" | tee "$LOG"
 grep -q integrateWheelEnergy "$H/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp" \
   || die "SkidVehiclePawnApi.cpp in HERCULES54 does not contain the C1 change"
 [ -f "$B/MD5SUMS_so_a.txt" ] || die "backup $B missing"
@@ -61,12 +66,19 @@ cp -v "$LIB" "$P/Source/AirLib/lib/x64/Release/libAirLib.a"          # kept cons
 # ---- 4. rebuild the editor target ----
 echo "building BlocksEditor, log: $LOG"
 set +e
-"$UEBUILD" BlocksEditor Linux Development -Project="$UPROJECT" -WaitMutex 2>&1 | tee "$LOG"
+"$UEBUILD" BlocksEditor Linux Development -Project="$UPROJECT" -WaitMutex 2>&1 | tee -a "$LOG"
 rc=${PIPESTATUS[0]}
 set -e
 [ "$rc" -eq 0 ] || die "Build.sh exited with $rc (log $LOG). The plugin Source now holds the C1 files; run rollback_plugin.sh to restore the backup."
 
-# ---- 5. record ----
+# ---- 5. record: md5 + a stamp next to the plugin; drive_straight_capture.py --log-wheel-energy copies it into
+#      metadata.json (and checks the .so on disk still matches); rollback_plugin.sh removes it ----
+SO_MD5=$(md5sum "$P/Binaries/Linux/libUnrealEditor-AirSim.so" | cut -d' ' -f1)
+cat > "$P/WHEEL_ENERGY_BUILD.json" <<JSON
+{"commit": "$COMMIT", "branch": "$branch", "deployed_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+ "so_md5": "$SO_MD5", "libairlib_md5": "$(md5sum "$LIB" | cut -d' ' -f1)", "build_log": "$LOG"}
+JSON
+cat "$P/WHEEL_ENERGY_BUILD.json" | tee -a "$LOG"
 md5sum "$P/Binaries/Linux/libUnrealEditor-AirSim.so" "$H/Unreal/Environments/Blocks/Binaries/Linux/libUnrealEditor-Blocks.so" \
        "$P/Source/AirLib/lib/libAirLib.a" | tee -a "$LOG"
 echo "DEPLOYED. Next (sim-operator): start the simulator, then the re-verification of IMPLEMENTATION.md section 'After deploy'."

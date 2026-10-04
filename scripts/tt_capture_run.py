@@ -82,6 +82,9 @@ def main():
     ap.add_argument("--gimbal", action="store_true",
                     help="passed to drive_straight_capture.py: software gimbal, the drone camera points straight down "
                          "whatever the drone's tilt (E5, 2026-10-03)")
+    ap.add_argument("--log-wheel-energy", action="store_true",
+                    help="passed to drive_straight_capture.py: log the plugin's wheel-energy counters per control tick to "
+                         "Husky1/wheel_energy.txt (power model route C1; needs the wheel-energy-counters plugin build)")
     ap.add_argument("--tag-prefix", default="tt_run")
     ap.add_argument("--no-place", action="store_true", help="the Husky is already at the start")
     ap.add_argument("--layout-dir", type=Path, default=LAYOUT_DIR_DEFAULT,
@@ -135,6 +138,8 @@ def main():
             subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:g}"], cwd=REPO, check=False)
     if a.gimbal:
         extra = extra + ["--gimbal"]
+    if a.log_wheel_energy:
+        extra = extra + ["--log-wheel-energy"]
     # with --waypoints the drive stops at the path end; --distance then only sets rae's time limit (length/speed + 25 s)
     cmd = [str(REPO / "tools/rae"), "capture", "--heading", f"{heading:g}",
            "--distance", f"{(length + 10 if a.waypoints else length):.1f}",
@@ -177,6 +182,7 @@ def main():
              "end_ne_actual": [round(float(pose[-1, 1]), 3), round(float(pose[-1, 2]), 3)],
              "travel_m": round(float(s[-1]), 2), "strips_crossed": crossed,
              "check_segments": ",".join(segs), "hover_agl_m": a.agl, "speed_m_s": a.speed, "throttle_ki": 0.3, "fixed_throttle": a.fixed_throttle,
+             "log_wheel_energy": a.log_wheel_energy,
              "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"}
     (cap / "route.json").write_text(json.dumps(route, indent=1))
     log(f"route.json -> {cap / 'route.json'}; strips crossed: {[c['name'] for c in crossed]}")
