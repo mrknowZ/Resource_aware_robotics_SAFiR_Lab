@@ -167,3 +167,18 @@ D 501 without pgD_run03).
   0.47 m; slopes ≤ 0.06 along, −0.22 lateral at A). Noted: constant −0.3 m along-track offset (unexplained, not tilt);
   C lost 71 label windows to IMU gaps (fewer fine-gravel samples). **Training for G3 started**: 4 lanes
   (`run_training.sh P|S drone|front`, logs `train_*.log`).
+- 2026-10-04 07:42–08:27 UTC: all 4 training lanes done (`train_*.log`). 19:15 UTC tables: `e1_P/table1/TABLE1.md`,
+  `e1_S/table1/TABLE1.md` (pooled A/C/D, 1456 pairs). **G3 HOLDS — the paper's Table I direction is reproduced with the
+  stabilised drone camera.** 100·(UGV−UAV)/UGV, whole: P Mz ResNet18 **+25.0 % [+17.2, +31.8]**, DINOv2 +25.1 %,
+  DINOv3 +24.2 %; P Momega +24.2 / +25.0 / +23.8 %; S Mz +26.6 % [+18.1, +33.6] / +23.3 / +22.9 %; S Momega
+  +19.0 / +22.2 / +22.7 % — UAV better for every model, metric and protocol (G3 required only: P ResNet18 front advantage
+  < 18 %, and no reliable front advantage under S). Versus 2026-10-02 uncorrected, same protocol (P ResNet18 Mz): front
+  advantage −25.6 % → drone advantage +25.0 %; front RMSE barely changed (0.305 → 0.316) while drone RMSE fell
+  0.383 → 0.237 — the change is in the drone view, as the tilt hypothesis predicts. Front fails the constant at C under
+  S for ResNet18 Mz (✗), as on 2026-10-02.
+- **Declared D sensitivity (with/without pgD_run03)** (`locmap_D_run03_split.json`, `e1_{P,S}/table1_Dsplit/`):
+  D without run03 (501): P Mz +21.4 / +21.4 / +17.5 %, all UAV better; S Mz +14.2 % [−5.9, +34.7] (ResNet18, no
+  reliable difference), +24.6 / +20.7 % (DINO, UAV better); S Momega ResNet18 +8.2 % (no reliable difference), DINO
+  +21.0 / +19.3 %. Conclusion unchanged; run03 alone (74 samples) has no interval (one run).
+- 19:20 UTC: **STOPPED at the user's request** (robot going outside). Simulator, follower and all GPU jobs stopped.
+  Not yet done: htrack-variant comparison (M3), E5 write-up in FINAL_REPORT / PROJECT_BRIEFING / paper outline.

@@ -1,23 +1,28 @@
-# Handoff — 2026-10-03 (≈ 06:30 UTC) — Fortin et al. reproduction in simulation: COMPLETE
+# Handoff — 2026-10-04 (19:20 UTC) — STOPPED by the user (robot going outside)
 
-Overwrite at the end of every session (rule in `AGENTS.md`); older handoffs in `docs/handoffs/`.
+Overwrite at the end of every session (rule in `AGENTS.md`); older handoffs in `docs/handoffs/`. Shareable overview for
+another AI: `docs/PROJECT_BRIEFING.md` (written before the G3 result below — update it).
 
 ## Verified (with evidence)
-- **Final report:** `results/20261002_paper_completion/FINAL_REPORT.md` (results vs paper, problems → fixes, limits).
-- Fig. 5 reproduced for Mz / Mω on an unseen field (commit 853508b, `e4_fig5/RESULTS.md`).
-- Table I: uncorrected drone loses to the front camera; cause = no-gimbal drone camera; tilt-aware registration lowers
-  drone error on every split and gives the paper's direction for Mω with DINO under strict transfer (commit 2e7a919).
-- Fig. 3 reproduced for DINO; Fig. 4 opposite (blur helps, also after tilt correction); Mp not reproducible, Mp_sim is
-  a controller signal (prior-throttle baseline beats every image model).
-- Pre-registered tilt predictions: (1) holds, (2) holds, (3) fails — scored unedited (`WORKLOG.md`).
-- Tests: scripts 66 pass; Graphify CURRENT at commit time.
+- **E5 stabilised drone camera — all three pre-registered predictions hold** (`results/20261003_gimbal_experiment/WORKLOG.md`):
+  G1 camera tilt median 0.008° (p95 0.17°); G2 registration p95 0.41–0.55 m, no tilt dependence; **G3: the drone beats
+  the front camera for every model, metric and protocol (≈ +19 to +27 %) — the paper's Table I direction**, e.g. P
+  ResNet18 Mz +25.0 % [+17, +32] vs −25.6 % with the body-fixed camera (`e1_P/table1/`, `e1_S/table1/`). D sensitivity
+  without pgD_run03: same conclusion.
+- Simulator plugin with wheel-energy counters deployed and live-checked (HERCULES54 a1c0b145; drone + Husky PASS;
+  governor 0.865 m/s unchanged; front wheels undriven) — commit b733358; rollback `results/20261003_power_model/rollback_plugin.sh`.
+- Earlier: Fig. 5 reproduced (Mz/Mω paths > 90 % less vibration); shadow failure mode quantified; final report corrected.
 
 ## Running / left open
-- Nothing running: training queue finished 06:22 UTC; simulator OFF (closed 03:11 UTC, clean exit).
-- Not in git: captures `experiments/20261002_*`, datasets `datasets/20261002_paper_*`, weights
-  `models/20261002_paper_final/`, per-fold predictions.
+- **Nothing running.** Simulator OFF, follower OFF, GPU idle. No agents running.
+- Power validation (pre-registered, `results/20261003_power_model/VALIDATION_PLAN.md`, ≈ 2 h simulator): NOT run.
+  First: T7 frame-rate test (counter ≈ 582 W vs sampled τ·ω ≈ 145 W on pv_governor02 — governor-pulse sampling).
+- Blur investigation: partial (`results/20261003_blur_investigation/`), stopped by the usage limit; resume it.
+- To do: E5 htrack-variant comparison (datasets `*_ACD_htrack` exist, not trained); write E5 into FINAL_REPORT,
+  PROJECT_BRIEFING and `docs/paper/OUTLINE_2026-10-03.md`; fix review M1 (camera-reset check at capture start).
+- Not in git: captures, datasets, weights. Local commits not pushed since bea70fa — push when asked.
 
-## Next gate / open decisions for the user
-- Push the local commits to GitHub when asked (none pushed).
-- Possible follow-ups (not started): why blur helps (patch resolution vs label smoothness); shadows in training data;
-  a gimballed drone camera in `settings.json` to remove the tilt problem at the source; real Jackal field run.
+## Physical robot
+The user is taking the real robot outside. Nothing in this session commands a physical robot; field recording uses
+the field-laptop procedure (`docs/plans/REAL_DATA_READINESS_CHECKLIST.md`). A measured Jackal battery current would give
+a real Mp (`platform/motors/feedback`, `platform/mcu/status/power`).

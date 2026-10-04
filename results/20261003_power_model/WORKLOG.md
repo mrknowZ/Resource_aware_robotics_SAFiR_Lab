@@ -177,3 +177,8 @@ speed) through a sourced electrical model — never from terrain labels or hand-
   start (include governor01's fence push) → always use differences. Converter `wheel_energy_to_power.py` → power.txt +
   power_info.json OK (wheel map fl/fr/rl/rr from positions, counter/clock 1.000015).
 - GPU_HOLD removed so E5 training resumes; the power validation sessions (≈ 2 h, GPU_HOLD) run after E5 training.
+- 2026-10-04 19:20 UTC: **STOPPED at the user's request.** Plugin with wheel-energy counters is DEPLOYED (a1c0b145;
+  rollback: `rollback_plugin.sh`). Validation sessions (≈ 2 h, `validation/session1_bare.sh`, `session2_track.sh`, need
+  `--go` + GPU_HOLD) NOT run; first test = T7 frame rate (counter vs sampled power mismatch seen on pv_governor02).
+  Blur investigator stopped by the usage limit (its GPU jobs killed at 19:20; partial results in
+  `results/20261003_blur_investigation/`, no RESULTS.md yet).
