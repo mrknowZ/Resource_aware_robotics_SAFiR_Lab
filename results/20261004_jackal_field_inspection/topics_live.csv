@@ -1,0 +1,23 @@
+topic,type,rate_hz,jitter_std_s,frame_id,publisher,notes
+/j100_0751/sensors/imu_0/data,sensor_msgs/Imu,49.96,0.0061,imu_0_link,imu_filter_madgwick,Madgwick output; accel includes gravity (z~9.71 at rest); lin-acc cov 1.1e-6 diag
+/j100_0751/sensors/imu_0/data_raw,sensor_msgs/Imu,50.02,0.0062,imu_0_link,jackal_mcu (micro-ROS; name not resolved),raw MCU IMU; orientation unset (w=0); 50 Hz -> Nyquist 25 Hz
+/j100_0751/sensors/imu_0/magnetic_field,sensor_msgs/MagneticField,50.08,0.0060,imu_0_link,jackal_mcu,
+/j100_0751/platform/odom,nav_msgs/Odometry,50.00,0.0004,odom->base_link,platform_velocity_controller,wheel odometry only (diff-drive controller)
+/j100_0751/platform/joint_states,sensor_msgs/JointState,49.99,0.0003,base_link,joint_state_broadcaster,4 wheels: rear_left front_left front_right rear_right; pos/vel/effort
+/j100_0751/platform/dynamic_joint_states,control_msgs/DynamicJointState,47.37,0.024,,joint_state_broadcaster,
+/j100_0751/platform/motors/feedback,clearpath_platform_msgs/Feedback,50.09,0.0043,base_link,jackal_mcu,2 drivers (L/R): current A; duty; bridge+motor temp C; measured_velocity; measured_travel; driver_fault
+/j100_0751/platform/motors/cmd_drive,clearpath_platform_msgs/Drive,49.70,0.0065,,j100_hardware_interface,commanded wheel drive
+/j100_0751/platform/mcu/status,clearpath_platform_msgs/Status,1.01,0.010,base_link,jackal_mcu,hw J100 fw 1.0.0; MCU uptime; PCB/MCU temp; no battery %
+/j100_0751/platform/mcu/status/power,clearpath_platform_msgs/Power,1.00,0.0006,base_link,jackal_mcu,V[0]=battery V[1]=5V V[2]=12V; I[0]=total I[1]=computer I[2]=drive I[3]=user; idle 26.9 V x 1.75 A ~47 W; ONLY 1 Hz
+/j100_0751/sensors/lidar3d_0/points,sensor_msgs/PointCloud2,9.92,0.0015,lidar3d_0_laser,velodyne_transform_node,Velodyne
+/j100_0751/sensors/lidar3d_0/scan,sensor_msgs/LaserScan,9.92,0.0025,lidar3d_0_laser,velodyne_laserscan_node,898 beams
+/j100_0751/sensors/lidar3d_0/velodyne_packets,velodyne_msgs/VelodyneScan,not measured,,,velodyne_driver_node,compact alternative to points for recording
+/j100_0751/sensors/gps_0/fix,sensor_msgs/NavSatFix,publishing (rate not measured),,gps_0_link,nmea_topic_driver,status -1 = no fix (indoors); same receiver as 09-26
+/j100_0751/sensors/gps_1/fix,sensor_msgs/NavSatFix,0 (no publisher),,gps_1_link,none,GQ7 not on USB; driver exits at boot
+/j100_0751/sensors/gps_1/imu/data,sensor_msgs/Imu,0 (no publisher),,,none,ekf_node subscribes but nothing publishes
+/j100_0751/tf,tf2_msgs/TFMessage,100.2,0.024,,several,odom->base_link and odom->imu_0_link (Madgwick)
+/j100_0751/joy_teleop/joy,sensor_msgs/Joy,19.84,0.035,,joy_node,joystick connected
+/j100_0751/joy_teleop/cmd_vel,geometry_msgs/Twist,0 while idle,,,teleop_twist_joy_node,published only when deadman held
+/j100_0751/platform/cmd_vel_unstamped,geometry_msgs/Twist,0 while idle,,,twist_mux,
+/diagnostics,diagnostic_msgs/DiagnosticArray,10.62,0.086,,clearpath_diagnostics_updater,only warning: wlp3s0 Wi-Fi disconnected
+camera (RealSense D435 on USB),none,NO TOPICS,,,none,camera not in ROS graph; driver not launched / not in robot.yaml

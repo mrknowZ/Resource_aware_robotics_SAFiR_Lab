@@ -1,0 +1,51 @@
+== usb
+Bus 002 Device 002: ID 8086:0b07 Intel Corp. RealSense D435
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 002: ID 0483:5740 STMicroelectronics Virtual COM Port
+Bus 001 Device 003: ID 8087:0025 Intel Corp. Wireless-AC 9260 Bluetooth Adapter
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+ls: cannot access '/dev/microstrain*': No such file or directory
+crw-rw-rw- 1 root dialout 166, 0 Oct  4 21:03 /dev/ttyACM0
+crw-rw-rw- 1 root plugdev  81, 0 Oct  4 19:13 /dev/video0
+crw-rw-rw- 1 root plugdev  81, 1 Oct  4 19:13 /dev/video1
+crw-rw-rw- 1 root plugdev  81, 2 Oct  4 19:13 /dev/video2
+crw-rw-rw- 1 root plugdev  81, 3 Oct  4 19:13 /dev/video3
+crw-rw-rw- 1 root plugdev  81, 4 Oct  4 19:13 /dev/video4
+crw-rw-rw- 1 root plugdev  81, 5 Oct  4 19:13 /dev/video5
+/usr/bin/rs-enumerate-devices
+/usr/bin/realsense-viewer
+microstrain_inertial_description
+microstrain_inertial_driver
+microstrain_inertial_msgs
+realsense2_camera
+realsense2_camera_msgs
+realsense2_description
+== bags
+15G /home/administrator/calibration/bags/calibration_02
+33G /home/administrator/calibration/bags/calibration_03
+14G /home/administrator/calibration/bags/calibration_01
+863M /home/administrator/consumed_topics_chair
+20G /home/administrator/nawres/bags/rosbag2_2026_08_20-17_08_19
+137G /home/administrator/field_data/20260926_outdoor_s1/20260926T175216Z_s1_lane20m_passes/bag
+14G /home/administrator/onemap_smoketest_bags/onemap_run_20260826_111443
+5.6G /home/administrator/onemap_smoketest_bags/smoketest_20260826_143724
+4.5G /home/administrator/onemap_smoketest_bags/onemap_run_20260826_110526
+2.8G /home/administrator/rosbag2_2026_07_11-00_53_55
+16G /home/administrator/husky_run_01
+1.1G /home/administrator/consumed_topics_no_chair
+== journal gps
+Sep 28 16:06:43 cpr-j100-0751 clearpath-sensors-start[1745]: [microstrain_inertial_driver_node-4] [INFO] [1790611603.970373621] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Using MIP SDK version: v4.0.0
+Sep 28 16:06:43 cpr-j100-0751 clearpath-sensors-start[1745]: [microstrain_inertial_driver_node-4] [INFO] [1790611603.970514375] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Attempting to open serial port </dev/microstrain_main> at <115200>
+Sep 28 16:06:43 cpr-j100-0751 clearpath-sensors-start[1745]: [microstrain_inertial_driver_node-4] [ERROR] [1790611603.970535706] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to read configuration for node
+Sep 28 16:06:43 cpr-j100-0751 clearpath-sensors-start[1745]: [microstrain_inertial_driver_node-4] [ERROR] [1790611603.970561366] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to configure node base
+Sep 28 16:06:43 cpr-j100-0751 clearpath-sensors-start[1745]: [microstrain_inertial_driver_node-4] [FATAL] [1790611603.970571171] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to configure node
+Sep 28 16:06:44 cpr-j100-0751 clearpath-sensors-start[1745]: [ERROR] [microstrain_inertial_driver_node-4]: process has died [pid 1862, exit code 1, cmd '/opt/ros/humble/lib/microstrain_inertial_driver/microstrain_inertial_driver_node --ros-args -r __node:=microstrain_inertial_driver -r __ns:=/j100_0751/sensors/gps_1 --params-file /tmp/launch_params__732yoqb --params-file /etc/clearpath/sensors/config/gps_1.yaml --params-file /tmp/launch_params_zw01vclf -r /tf:=tf -r /tf_static:=/j100_0751/tf_static'].
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [INFO] [microstrain_inertial_driver_node-4]: process started with pid [1765]
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [INFO] [1791141329.229993859] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Timestamp source set to: 2
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [INFO] [1791141329.234964816] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Running microstrain_inertial_driver version: unknown
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [INFO] [1791141329.235449407] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Using MIP SDK version: v4.0.0
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [INFO] [1791141329.237158953] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Attempting to open serial port </dev/microstrain_main> at <115200>
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [ERROR] [1791141329.237653851] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to read configuration for node
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [ERROR] [1791141329.238002899] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to configure node base
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [microstrain_inertial_driver_node-4] [FATAL] [1791141329.238286795] [j100_0751.sensors.gps_1.microstrain_inertial_driver]: Failed to configure node
+Oct 04 19:15:29 cpr-j100-0751 clearpath-sensors-start[1643]: [ERROR] [microstrain_inertial_driver_node-4]: process has died [pid 1765, exit code 1, cmd '/opt/ros/humble/lib/microstrain_inertial_driver/microstrain_inertial_driver_node --ros-args -r __node:=microstrain_inertial_driver -r __ns:=/j100_0751/sensors/gps_1 --params-file /tmp/launch_params_hk8qpxn_ --params-file /etc/clearpath/sensors/config/gps_1.yaml --params-file /tmp/launch_params_jidqqonv -r /tf:=tf -r /tf_static:=/j100_0751/tf_static'].
