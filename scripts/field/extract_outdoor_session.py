@@ -28,7 +28,7 @@ from rosidl_runtime_py.utilities import get_message
 
 NS = '/j100_0751'
 SKIP_TABLE = {  # bulky sensor payloads handled by "media" or not useful as tables
-    'sensor_msgs/msg/Image', 'sensor_msgs/msg/PointCloud2', 'velodyne_msgs/msg/VelodyneScan',
+    'sensor_msgs/msg/Image', 'sensor_msgs/msg/CompressedImage', 'sensor_msgs/msg/PointCloud2', 'velodyne_msgs/msg/VelodyneScan',
     'realsense2_camera_msgs/msg/Metadata', 'sensor_msgs/msg/LaserScan',
     'visualization_msgs/msg/InteractiveMarkerUpdate', 'rosbag2_interfaces/msg/WriteSplitEvent',
 }
