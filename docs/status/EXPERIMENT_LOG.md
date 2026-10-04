@@ -2455,3 +2455,11 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Session 1 recheck (numpy, from clean_v1 tables): 291.7 m driven, 561.8 s moving; battery 63.4 W parked vs 99.4 W moving; per-side motor current sum tracks MCU drive current (r = 0.80, ratio 0.97), so it works as a 50 Hz power proxy; right motor ≈ 2× left current; no negative current; GPS standalone σ ≈ 3.8 m with gaps up to 33 s; one surface only.
 - CPU/GPU/RAM/temperature of the robot not logged (load 0.4, 14 GB free RAM at inspection).
 - Evidence: [report](../../results/20261004_jackal_field_inspection/FIELD_REPORT.md), [outdoor plan](../../results/20261004_jackal_field_inspection/OUTDOOR_PLAN.md), script `scripts/field/check_outdoor_tables.py`.
+
+## 2026-10-04 — Jackal outdoor session 2 (real robot, grass slope)
+
+- Branch `field/outdoor-s2-20261004`; robot `cpr-j100-0751`; human PS4 teleop, no planner; recorded on the robot.
+- Result: **capture success, partial**: grass only, 5 straight passes (3 complete ≈ 55–59 m, 2 short) at ≈ 0.54 m/s; ended when the PS4 controller battery died. No gravel/asphalt, no fast passes, no drone.
+- Metrics: bag 4.1 GiB / 1061 s (0.26 GB/min); idle 58–63 W; grass driving 106–128 W ("back" ≈ 20 W more, likely uphill); max pitch 11.9°, roll 7.6°; battery 26.39 → 26.10 V. CPU/GPU/RAM/temperature not logged (robot load ≈ 1.2).
+- Deviations: `/j100_0751/tf` not recorded (QoS mismatch; odom and tf_static present); camera fixed level; clock −3.49 s unsynchronized; strip length, robot geometry, e-stop test not logged.
+- Evidence: [session notes](../../experiments/20261004_jackal_outdoor_s2/SESSION_NOTES.md); data in release `field-outdoor-s2-20261004`.

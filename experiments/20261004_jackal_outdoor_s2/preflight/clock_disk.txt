@@ -1,0 +1,10 @@
+offset_s -3.240 rtt_s 0.566
+offset_s -3.488 rtt_s 0.056
+offset_s -3.488 rtt_s 0.055
+offset_s -3.488 rtt_s 0.054
+offset_s -3.496 rtt_s 0.064
+/dev/mapper/ubuntu--vg-ubuntu--lv  591G  349G  217G  62% /
+Bus 002 Device 002: ID 8086:0b07 Intel Corp. RealSense D435
+20644 bash -c df -h ~ | tail -1; lsusb | grep -i realsense; pgrep -af realsense2_camera | head -2; pgrep -af "ros2 bag record" | head -2
+20644 bash -c df -h ~ | tail -1; lsusb | grep -i realsense; pgrep -af realsense2_camera | head -2; pgrep -af "ros2 bag record" | head -2
+

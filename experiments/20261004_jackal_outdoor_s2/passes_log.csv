@@ -1,0 +1,6 @@
+pass,t_start,t_end,surface,direction,speed_target,strip_length_m,obstacle_beside,drone_filming,notes
+P1,1791151413.860281074,1791151564.031575113,grass,out,0.5,,no,unknown,go logged on user's word
+P2,1791151605.736249764,1791151744.655236192,grass,back,0.5,,no,unknown,
+P3,1791151744.655236192,1791151932.091402807,grass,out,0.5,,no,unknown,start logged at P2 stop; user confirmed third pass at 1791151794.810923222; exact start trimmed from odometry
+P4,1791151932.091402807,1791152086.344543758,grass,back,0.5,,no,unknown,"start logged at P3 stop; exact start trimmed from odometry; user said start at 22:12:43, robot already moving 0.54 m/s; PS4 controller died; robot stopped after ~17.8 m (odom); pass incomplete"
+P5,1791152080.000,1791152130.000,grass,back,0.5,,no,unknown,continuation of interrupted P4 (controller reconnected briefly); window set from odometry auto-segmentation 22:14:48-22:15:19

@@ -21,7 +21,8 @@ import rclpy
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import BatteryState, Image, Imu, NavSatFix
+from sensor_msgs.msg import BatteryState, CompressedImage, Imu, NavSatFix
+from geometry_msgs.msg import Twist
 
 LOCK = threading.Lock()
 S = {
@@ -44,10 +45,12 @@ class Listener(Node):
         super().__init__('field_dashboard_readonly')
         q = qos_profile_sensor_data
         self.create_subscription(Imu, f'{ns}/sensors/imu_0/data_raw', self.imu, q)
-        self.create_subscription(Odometry, f'{ns}/platform/odom/filtered', self.odom, q)
+        self.create_subscription(Odometry, f'{ns}/platform/odom', self.odom, q)
         self.create_subscription(NavSatFix, f'{ns}/sensors/gps_0/fix', self.gps, q)
         self.create_subscription(BatteryState, f'{ns}/platform/bms/state', self.bat, q)
-        self.create_subscription(Image, f'{ns}/sensors/camera_0/color/image_raw', self.img, q)
+        self.create_subscription(CompressedImage, f'{ns}/sensors/camera_0/color/image_raw/compressed', self.img, q)
+        self.create_subscription(Imu, f'{ns}/sensors/imu_0/data', self.att, q)
+        self.create_subscription(Twist, f'{ns}/joy_teleop/cmd_vel', self.cmd, 10)
         self.last_img = 0.0
 
     def imu(self, m):
@@ -92,18 +95,22 @@ class Listener(Node):
         if t - self.last_img < 0.5:
             return
         self.last_img = t
-        try:
-            a = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :m.width * 3]
-            a = a.reshape(m.height, m.width, 3)
-            if m.encoding.lower() == 'rgb8':
-                a = a[:, :, ::-1]
-            ok, buf = cv2.imencode('.jpg', a, [cv2.IMWRITE_JPEG_QUALITY, 70])
-            if ok:
-                with LOCK:
-                    S['jpeg'] = buf.tobytes()
-                    S['img_t'] = t
-        except Exception as e:  # keep dashboard alive on odd encodings
-            self.get_logger().warn(f'image decode: {e}')
+        with LOCK:
+            S['jpeg'] = bytes(m.data)
+            S['img_t'] = t
+
+    def att(self, m):
+        q = m.orientation
+        roll = math.degrees(math.atan2(2 * (q.w * q.x + q.y * q.z), 1 - 2 * (q.x * q.x + q.y * q.y)))
+        pitch = math.degrees(math.asin(max(-1.0, min(1.0, 2 * (q.w * q.y - q.z * q.x)))))
+        w = math.hypot(m.angular_velocity.x, m.angular_velocity.y)
+        with LOCK:
+            S['att'] = (roll, pitch, w)
+            S['att_max'] = max(S.get('att_max', 0.0), abs(roll), abs(pitch))
+
+    def cmd(self, m):
+        with LOCK:
+            S['vref'] = (time.time(), m.linear.x)
 
 
 def rec_status_loop(remote_cmd):
@@ -111,9 +118,9 @@ def rec_status_loop(remote_cmd):
     while True:
         try:
             out = subprocess.run(remote_cmd + [
-                'd=$(ls -td ~/field_data/20260926_outdoor_s1/*/ 2>/dev/null | head -1); '
-                'echo "$d"; tmux has-session -t rec 2>/dev/null && pgrep -f "ros2 bag record" >/dev/null '
-                '&& echo RECORDING || echo STOPPED; du -sh "$d/bag" 2>/dev/null | cut -f1; df -h ~ | tail -1 | awk "{print \\$4}"'],
+                'd=$(ls -td ~/field_data/*_s2_*/ 2>/dev/null | head -1); '
+                'echo "$d"; pgrep -f "[r]os2 bag record" >/dev/null '
+                '&& echo RECORDING || echo STOPPED; du -sh "$d" 2>/dev/null | cut -f1; df -h ~ | tail -1 | awk "{print \\$4}"'],
                 capture_output=True, text=True, timeout=15).stdout.split('\n')
             with LOCK:
                 S['rec'] = {'session': out[0].rstrip('/').split('/')[-1], 'state': out[1],
@@ -141,6 +148,8 @@ def snapshot():
             'track': [[round(p[1] - o0[0], 3), round(p[2] - o0[1], 3)] for p in od[::5]] if od else [],
             'vib': [[round(t - now, 2), round(r, 4)] for t, r in list(S['vib'])[::2]],
             'img_age_s': round(now - S['img_t'], 1) if S['img_t'] else None,
+            'att': S.get('att'), 'att_max': S.get('att_max'),
+            'vref': S['vref'][1] if S.get('vref') and now - S['vref'][0] < 1.0 else 0.0,
         }
 
 
@@ -156,28 +165,32 @@ h1{font-size:18px;margin:0}.pill{padding:3px 10px;border-radius:12px;background:
 .mut{color:var(--mut)}canvas,img{width:100%;background:#0b0d10;border-radius:6px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #2b313a;padding:5px;text-align:left;vertical-align:top}
 </style></head><body>
-<header><h1>Jackal J100 · Outdoor session 1</h1><span class=pill id=utc></span><span class=pill id=rec></span>
+<header><h1>Jackal J100 · Outdoor session 2 · grass / gravel</h1><span class=pill id=utc></span><span class=pill id=rec></span>
 <span class=pill>read-only · no motion commands</span></header>
 <div class=grid>
 <div class=card><h2>Recording (on robot)</h2><div id=recd></div></div>
 <div class=card><h2>Distance driven since dashboard start (odometry)</h2><div class=big><span id=dist>–</span> m</div>
 <div class=row><span class=mut>straight-line from start</span><span id=disp></span></div><div class=row><span class=mut>speed</span><span id=spd></span></div><div class=row><span class=mut>x, y from start</span><span id=xy></span></div>
-<div class=row><span class=mut>target</span><span>20 m between cones</span></div></div>
+<div class=row><span class=mut>target</span><span>20–50 m taped strip</span></div></div>
 <div class=card><h2>GNSS</h2><div id=gps></div></div>
 <div class=card><h2>Stream rates (Hz, last 5 s)</h2><div id=rates></div></div>
 <div class=card><h2>Battery</h2><div id=bat></div></div>
+<div class=card><h2>Live outputs (proxies)</h2><div id=outs></div></div>
 <div class=card><h2>D435 front camera</h2><img id=cam alt="no image yet"><div class=mut id=camage></div></div>
 <div class=card><h2>IMU vibration (label signal): RMS of a<sub>z</sub>, 1 s window</h2><canvas id=vib width=600 height=220></canvas>
 <div class=mut>Raw /sensors/imu_0/data_raw at ~50 Hz. Paper label = band power; here a live proxy only.</div></div>
 <div class=card><h2>Path (odom, top view)</h2><canvas id=trk width=600 height=300></canvas></div>
-<div class=card style="grid-column:1/-1"><h2>Inputs and outputs (for the paper)</h2><table>
-<tr><th>Stage</th><th>Input</th><th>Output</th><th>Status today</th></tr>
-<tr><td>1 Ground capture (Jackal)</td><td>IMU 50 Hz (raw+filtered), wheel/EKF odometry 50 Hz, VLP-16 10 Hz, D435 RGB+depth 30 Hz, GNSS ~1 Hz, battery, TF, joystick cmd</td><td>MCAP rosbag per session + session.json, topic list, robot.yaml snapshot</td><td>Recording</td></tr>
-<tr><td>2 Aerial capture (Mini 5 Pro)</td><td>Downward 4K/30 fps video over the 20 m lane, cones visible at both ends</td><td>Raw MP4 + LRF; sync events (robot start/stop visible)</td><td>Pilot; drone clock must be set</td></tr>
-<tr><td>3 Registration</td><td>Cone pixels ↔ cone GNSS/odometry; video↔robot clock fit</td><td>Per-frame image→ground homography; robot trace in image</td><td>Offline, after session</td></tr>
-<tr><td>4 Self-supervised label</td><td>IMU accel/gyro windows over each ground patch, speed from odometry</td><td>Vibration band power per patch (declared 1–20 Hz band: 50 Hz IMU cannot give 1–30 Hz)</td><td>Offline</td></tr>
-<tr><td>5 Model</td><td>Aerial image patches under the robot track</td><td>Predicted terrain cost; ResNet18 baseline vs DINOv2 features, same held-out split</td><td>Needs ≥2 surfaces, repeated passes</td></tr>
-<tr><td>6 Result</td><td>Held-out predictions vs IMU labels</td><td>Error/correlation, cost map, route comparison</td><td>Later</td></tr>
+<div class=card style="grid-column:1/-1"><h2>Paper inputs → model f → outputs (supervisor list; docs/field/PAPER_INPUTS_OUTPUTS.md)</h2><table>
+<tr><th>Item</th><th>Measured as</th><th>Recorded from</th></tr>
+<tr><td>IN 1 UAV aerial view</td><td>drone nadir, fixed altitude, cones visible; clean still per strip</td><td>drone files + UTC sync shot</td></tr>
+<tr><td>IN 2 reference trajectory</td><td>v_ref = cmd_vel; x_ref = taped lane, cones every 5 m</td><td>joy_teleop/cmd_vel, cmd_vel_unstamped; pass log</td></tr>
+<tr><td>IN 3/4 robot + sensors</td><td>Jackal j100_0751; IMU 50 Hz, VLP-16, D435, GNSS, battery</td><td>robot geometry in notes</td></tr>
+<tr><td>OUT time T</td><td>end − start per pass / segment</td><td>stamps + passes_log.csv</td></tr>
+<tr><td>OUT energy E</td><td>∫ V·I dt (battery) = idle·T + driving; motor V·(I_L+I_R)</td><td>mcu/status/power, bms/state (1 Hz), motors/feedback (50 Hz)</td></tr>
+<tr><td>OUT vibration Mz, bumpiness Mω</td><td>az band power 1–20 Hz; roll/pitch-rate norm</td><td>imu_0/data_raw</td></tr>
+<tr><td>OUT speed loss dV</td><td>v_ref − TRUE ground speed (wheels can't see slip)</td><td>cmd_vel + drone cone track + gps_0/fix</td></tr>
+<tr><td>OUT discovered area A</td><td>ground cells first seen by LiDAR within R</td><td>lidar3d_0/velodyne_packets</td></tr>
+<tr><td>OUT risk d_min, tip-over</td><td>closest LiDAR return; max roll/pitch vs static tip angle, peak gyro</td><td>velodyne_packets; imu_0/data</td></tr>
 </table></div>
 </div>
 <script>
@@ -199,6 +212,7 @@ async function tick(){try{const d=await (await fetch('/api')).json();$('utc').te
  $('gps').innerHTML=d.gps?`<div class=row><span class=mut>lat</span><span>${d.gps.lat.toFixed(7)}</span></div><div class=row><span class=mut>lon</span><span>${d.gps.lon.toFixed(7)}</span></div><div class=row><span class=mut>status</span><span>${d.gps.status>=0?'<span class=ok>fix</span>':'<span class=bad>no fix</span>'} (standalone, ±few m)</span></div>`:'waiting';
  const exp={imu:50,odom:50,camera:30,gps:1,battery:1};$('rates').innerHTML=Object.keys(exp).map(k=>{const v=(d.rates[k]||0);return `<div class=row><span>${k}</span><span class=${v>=0.7*exp[k]?'ok':'bad'}>${v} / ~${exp[k]}</span></div>`}).join('');
  $('bat').innerHTML=d.battery?`<div class=big>${d.battery.v.toFixed(2)} V</div><div class=row><span class=mut>current</span><span>${d.battery.a.toFixed(2)} A</span></div>`:'waiting';
+ const o=d.att;$('outs').innerHTML=`<div class=row><span class=mut>v_ref (cmd_vel)</span><span>${d.vref.toFixed(2)} m/s</span></div><div class=row><span class=mut>dV = v_ref − v_wheel</span><span>${d.odom?(d.vref-d.odom.v).toFixed(2):'–'} m/s (true dV offline: drone/GNSS)</span></div><div class=row><span class=mut>roll / pitch</span><span>${o?o[0].toFixed(1)+'° / '+o[1].toFixed(1)+'°':'–'}</span></div><div class=row><span class=mut>max |tilt| this run</span><span>${d.att_max!=null?d.att_max.toFixed(1)+'°':'–'}</span></div><div class=row><span class=mut>roll/pitch rate (Mω)</span><span>${o?o[2].toFixed(3)+' rad/s':'–'}</span></div><div class=row><span class=mut>energy E, area A, d_min</span><span>offline from bag (power 1 Hz, LiDAR packets)</span></div>`;
  $('camage').textContent=d.img_age_s==null?'':'frame age '+d.img_age_s+' s (dashboard shows 2 fps)';
  line($('vib'),d.vib,30,'#f0883e');track($('trk'),d.track)}catch(e){$('rec').textContent='dashboard offline'}}
 setInterval(tick,1000);tick();setInterval(()=>{$('cam').src='/cam.jpg?'+Date.now()},700);
