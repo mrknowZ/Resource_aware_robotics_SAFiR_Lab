@@ -45,7 +45,7 @@ everywhere, v_wheel ≈ 0.535 m/s in both sessions).
 - **Slope is separated by direction.** Asphalt pitch is +1.4° in both directions (IMU mounting offset, no slope).
   On grass, "back" is ≈ 5.7° more nose-up than "out" (back = uphill). Uphill (grass back − out): motor energy +113 J per
   2.5 m [88, 159], battery-drive energy +82 J [79, 102]; Mz +0.05 (CI includes 0 with block resampling); Mω +0.02 (n.s.).
-  → **the slope costs energy, hardly vibration.**
+  → **the slope costs energy, hardly vibration; grass costs both (surface row below).**
 - **Surface, at matched pitch (grass "out", +1.9°, vs asphalt, +1.4°):** Mz +0.33 [0.27, 0.35] (≈ 2.2×), Mω +0.13
   [0.13, 0.14] (≈ 2.8×), motor energy +79 J per segment [64, 92] (≈ +60 %), battery-drive +98 J [56, 126]; all CIs
   exclude 0 with both resampling schemes.
