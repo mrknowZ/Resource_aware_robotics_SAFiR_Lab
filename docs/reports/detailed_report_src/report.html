@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>UAV-assisted terrain awareness — detailed work report</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; color: #1a1a1a; }
+h1 { font-family: Cambria, serif; color: #1f3b2d; font-size: 22pt; margin-bottom: 4pt; }
+h2 { font-family: Cambria, serif; color: #1f3b2d; font-size: 16pt; margin-top: 18pt; }
+h3 { font-family: Cambria, serif; color: #2e7d5b; font-size: 13pt; margin-top: 12pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; font-size: 10pt; }
+th { background: #1f3b2d; color: #ffffff; text-align: left; padding: 4pt; }
+td { border: 1px solid #cccccc; padding: 4pt; vertical-align: top; }
+.cap { font-size: 9pt; color: #555555; font-style: italic; margin-bottom: 10pt; }
+.box { background: #eef3ef; padding: 6pt 8pt; margin: 8pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+img { max-width: 16cm; }
+</style></head><body>
+
+<h1>UAV-assisted self-supervised terrain awareness: detailed work report</h1>
+<p><b>Period:</b> Tuesday 29 September – Sunday 4 October 2026 &nbsp;·&nbsp; <b>Author:</b> Ali (mrknowZ) &nbsp;·&nbsp; <b>Repository:</b> <code>mrknowZ/Resource_aware_robotics_SAFiR_Lab</code>, branch <code>field/jackal-s1-s2-labels-20261004</code></p>
+
+<div class="box"><b>Note on evidence.</b> Every number in this report is taken from a file in the repository; the folder is given with each result. Simulation results come from the HERCULES simulator and are not real-robot results. Real-robot results come from two outdoor sessions with one Clearpath Jackal and are a first, unreplicated result.</div>
+
+<h2>1. Summary</h2>
+<p>This work reproduces Fortin et al., <i>UAV-Assisted Self-Supervised Terrain Awareness for Off-Road Navigation</i> (ICRA 2025, arXiv 2409.18253), first in simulation and then on a real Clearpath Jackal, and extends it toward the supervisor's trajectory-outcome model (decision D-016).</p>
+<ul>
+<li><b>Cost maps and paths (paper Fig. 5) — reproduced in simulation.</b> Paths planned on cost maps predicted from drone images reduced the measured vibration by 95 % (held-out track), 92 % (Location C), 87 % (Location D) and 99.7 % (unseen field E), for paths 3–44 % longer.</li>
+<li><b>Drone vs front camera (paper Table I) — reproduced after a fix.</b> With the simulator's body-fixed drone camera the front camera was as good or better (ResNet18 −26 to −31 %). The cause was found: the drone camera had no gimbal, so tilt misplaced the patches by 2–3 m. With a software gimbal, the drone is better than the front camera for every model, label and protocol, by 19–27 %.</li>
+<li><b>Other paper results.</b> Fig. 3 (front camera degrades with distance) reproduced for DINOv2/v3; Fig. 4 (blur hurts) came out opposite; the power metric could not be learned from the simulator's stand-in, so real wheel-energy measurement was added to the simulator plugin.</li>
+<li><b>Real Jackal.</b> Two outdoor sessions (asphalt, grass slope) were processed with one shared pipeline. At matched slope, grass gave 2.2× the vibration (Mz +0.33), 2.8× the bumpiness (Mω +0.13) and ≈ 60 % more motor energy than asphalt; driving uphill on grass added energy (+113 J per 2.5 m) but not vibration. This is one site per surface on different days, with no drone imagery and no gravel.</li>
+</ul>
+
+<h2>2. Objective and scope</h2>
+<p><b>Paper method.</b> A drone films the ground ahead of a ground robot. The robot's own sensors label each 1.5 m patch it drives over with three costs: vibration <i>Mz</i> = ln(1 + band power of vertical acceleration), bumpiness <i>Mω</i> = norm of roll and pitch rates, and energy <i>Mp</i> = ∫ battery current × voltage. A ResNet18 regressor learns these costs from the drone image of the patch; its predictions form a cost map on which a planner chooses a path. The paper's central comparison (Table I) is whether the drone's top-down view predicts these costs better than the robot's own front camera.</p>
+<p><b>Our additions.</b> (1) DINOv2 and DINOv3 frozen features compared with the paper's ResNet18. (2) A strict test the paper does not run: train on two locations, test on the third. (3) The supervisor's trajectory-outcome plan (D-016): from the drone view and a reference trajectory, predict time, energy, discovered area, vibration, speed loss and risk (closest obstacle, tip-over), per 2.5 m segment.</p>
+
+<h2>3. Experimental setup</h2>
+<h3>3.1 Simulation</h3>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Simulator</td><td>HERCULES / Cosys-AirSim on Unreal Engine 5.4, map RuralAustralia_Example_01</td></tr>
+<tr><td>Ground robot</td><td>Simulated Clearpath Husky (skid-steer). Runtime-verified: 500 kg, rear-wheel drive, 15 cm wheels, engine capped at 500 rpm (speed governor ≈ 0.85 m/s), steering by a chassis yaw torque</td></tr>
+<tr><td>Drone</td><td>Multirotor 20 m above the ground ahead of the robot; nadir camera 1280 × 1280 px, 60° field of view, 1 photo/s</td></tr>
+<tr><td>Terrain</td><td>Spawned props: strips of coarse rock, fine gravel and bare (smooth) ground; round patches for the unseen field</td></tr>
+<tr><td>Locations</td><td>Region A (tilt 0.9°, bumps σ 0.15 m), Location C (3.0°, 0.35 m), Location D (0.6°, 0.01 m), field E (unseen)</td></tr>
+<tr><td>Driving</td><td>Straight lanes at 0.9 m/s (PI speed control), 8 drives per location per experiment</td></tr>
+</table>
+<h3>3.2 Real robot</h3>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Robot</td><td>Clearpath Jackal j100_0751, human-driven with a PS4 joystick</td></tr>
+<tr><td>Sensors</td><td>IMU 50 Hz (vibration band limited to 1–20 Hz), wheel odometry 50 Hz, per-side motor current 50 Hz, battery voltage/current 1 Hz, Velodyne VLP-16 LiDAR 10 Hz, RealSense D435 front camera 30 Hz (level), standalone GNSS</td></tr>
+<tr><td>Session 1</td><td>26 September 2026, asphalt road, 3 straight passes of 50–58 m at 0.54 m/s, 137 GB recording</td></tr>
+<tr><td>Session 2</td><td>4 October 2026, sloped grass strip, 5 passes (3 full, 2 short) at 0.54 m/s, 4.1 GB recording</td></tr>
+</table>
+
+<h2>4. Methods</h2>
+<h3>4.1 Labels and patches</h3>
+<p>Labels follow the paper: 1.5 m patches every 0.3 m along the driven path, Mz from a Welch spectrum of vertical acceleration, Mω from roll and pitch rates, min-max normalised labels, ResNet18 with a 3-layer head and sigmoid output, batch 256, learning rate 5·10<sup>−5</sup>, 256 px input. <b>Declared deviation:</b> the label window is max(1.5 m / speed, 2 s) because the paper's 1.67 s window did not satisfy the label builder's minimum of two IMU cycles.</p>
+<h3>4.2 Evaluation</h3>
+<p>Protocol P = the paper's 5-fold split by patch; protocol S = leave one location out. Three seeds per model; 95 % confidence intervals by cluster bootstrap over drives. Every model is compared with a constant predictor, and predictions for new experiments were written and committed before any result was computed.</p>
+<h3>4.3 Cost maps and planning</h3>
+<p>Nadir frames at 20 m are cut into patches every 0.3 m; each patch's predicted cost is placed on a 0.25 m grid. An obstacle layer is built from the drone's depth (2.5 m inflation) and no-go lines; Dijkstra plans on the normalised predicted cost with a distance weight of 0.1. The planned path and the straight path are driven three times each and their vibration is measured from the robot's IMU.</p>
+<h3>4.4 Drone camera stabilisation</h3>
+<p>Before each drone photo, the camera's orientation relative to the drone is set so that it points straight down with the drone's heading (a software gimbal). The camera pose at render time, returned with the image, is logged to check it.</p>
+<h3>4.5 Simulated wheel energy</h3>
+<p>The simulator plugin (HERCULES54, branch <code>wheel-energy-counters</code>, commit a1c0b145) was extended to expose per-wheel drive torque, wheel speed and energy counters integrated every game tick with the physics-clamped time step. The change was code-reviewed before deployment, backed up, and verified live (top speed unchanged at 0.865 m/s).</p>
+<h3>4.6 Real-robot pipeline</h3>
+<p>The same code labels both real sessions per 1.5 m patch and per 2.5 m segment: time; battery energy ∫V·I (1 Hz) and the same minus idle power × time; motor energy ∫V<sub>battery</sub>·(I<sub>left</sub> + I<sub>right</sub>) (50 Hz); Mz (1–20 Hz) and Mω; commanded vs wheel speed; maximum roll and pitch and mean pitch; peak gyro rates; closest LiDAR obstacle and newly seen ground area; and the matching front-camera frame. Slow and turning segments are flagged, not dropped. Data were verified by SHA-256; session 2's LiDAR packets were converted with the official <code>velodyne_pointcloud</code> driver.</p>
+
+<h2>5. Results — simulation</h2>
+<h3>5.1 Cost-map paths (paper Fig. 5)</h3>
+{{IMG:results/20261004_charts/sim/S1_costmap_paths_vs_straight.png}}
+<p class="cap">Figure 1. Measured vibration (Mz × m) along the straight path and the path planned on the drone cost map, mean of 3 drives (dots: each drive). Sources: results/20260930_costmap_drive_test, 20261002_second_location, 20261002_third_location, 20261002_paper_completion/e4_fig5.</p>
+<table>
+<tr><th>Site</th><th>Straight (Mz × m)</th><th>Planned (Mz × m)</th><th>Reduction</th><th>Path length</th></tr>
+<tr><td>Region A, held-out track</td><td>24.07</td><td>1.22</td><td>−95 %</td><td>+21 %</td></tr>
+<tr><td>Location C</td><td>24.74</td><td>2.01</td><td>−92 %</td><td>+21 %</td></tr>
+<tr><td>Location D</td><td>15.05</td><td>1.98</td><td>−87 %</td><td>+44 %</td></tr>
+<tr><td>Field E (unseen)</td><td>20.7</td><td>0.05</td><td>−99.7 %</td><td>+3 %</td></tr>
+</table>
+<p>The cost maps ranked the surfaces correctly (smooth &lt; gravel &lt; rock) in 9/9 model checkpoints at every location, but their absolute values did not transfer between locations (calibration). On field E, a deep tree shadow was predicted as rough ground (§5.6); re-planning without it gave the same paths.</p>
+
+<h3>5.2 Drone vs front camera (paper Table I)</h3>
+{{IMG:results/20261004_charts/sim/S2_table1_drone_vs_front.png}}
+<p class="cap">Figure 2. Difference in prediction error between the front camera and the drone (positive = drone better), with 95 % intervals, for three drone-camera conditions, three models, two protocols and two labels. Source: table1.json in results/20261002_paper_completion and results/20261003_gimbal_experiment.</p>
+<p>With the body-fixed drone camera, the front camera was reliably better for ResNet18 (Mz −25.6 % under P) and tied for DINOv2/v3. Correcting the drone images for tilt afterwards reduced the gap (ResNet18 −17.8 %) and, in the strict test, made the drone reliably better for Mω with DINO (+12 to +14 %). With the stabilised camera (experiment E5, 23 new drives), the drone was reliably better in all 12 comparisons, by 19–27 % (for example ResNet18 Mz +25.0 % [17, 32] under P and +26.6 % [18, 34] under S). The front camera's own error was unchanged (0.305 → 0.316); the drone error fell from 0.383 to 0.237.</p>
+{{IMG:results/20261004_charts/sim/S3_gimbal_registration_error.png}}
+<p class="cap">Figure 3. Placement error of drone patches relative to the robot (95th percentile), measured independently by detecting the robot's bumper in the drone frames. Source: results/20261003_gimbal_experiment/registration.</p>
+<p><b>Pre-registered predictions.</b> Tilt correction: (1) drone error drops — held; (2) gap moves toward the paper — held; (3) blur stops helping — failed. Gimbal: G1 camera stays level (median 0.008°) — held; G2 placement error p95 ≤ 1.4 m and no longer related to tilt (0.41–0.55 m) — held; G3 drone catches up — held (it wins).</p>
+
+<h3>5.3 Camera distance (paper Fig. 3)</h3>
+{{IMG:results/20261004_charts/sim/S4_front_camera_vs_distance.png}}
+<p class="cap">Figure 4. Front-camera error minus drone error by distance of the patch ahead of the robot. Source: results/20261002_paper_completion/e2_distance.</p>
+<p>With DINOv2/v3, the front camera is never reliably better than the drone and becomes reliably worse from about 5–6 m ahead, as in the paper. ResNet18's front camera stays better than the (uncorrected) drone up to about 9 m.</p>
+
+<h3>5.4 Blur (paper Fig. 4)</h3>
+{{IMG:results/20261004_charts/sim/S5_blur_effect.png}}
+<p class="cap">Figure 5. Change in drone-model error when the drone images are blurred to simulate a higher altitude. Source: results/20261002_paper_completion/e3_blur.</p>
+<p>Blur lowers the error by about 0.03 at 3–8 m equivalent, with and without tilt correction — the opposite of the paper. Misregistration is therefore not the cause. Open hypotheses: patch resampling without anti-aliasing (patches are 23 mm/px from 18.8 mm/px images), label smoothness, and regularisation.</p>
+
+<h3>5.5 Power (paper Mp)</h3>
+{{IMG:results/20261004_charts/sim/S6_power_proxy_vs_throttle.png}}
+<p class="cap">Figure 6. Error on an unseen location for the simulator's power stand-in (commanded throttle × speed): constant, a regression on the previous 5 s of throttle, and image models. Source: results/20261002_paper_completion/mp_sim.</p>
+<p>The simulator has no battery model; the stand-in follows the speed controller, and throttle alone predicts it far better than any image model (0.115 vs 0.44–0.47, worse than constant). On the cost-map field the stand-in-based path still used 21–30 % less commanded energy, but the vibration-based paths saved 13–23 % too, so the saving came from avoiding rock. To obtain a physical signal, wheel-energy counters were added to the simulator plugin (§4.5). Their validation (nine tests with thresholds fixed in advance, including slope work m·g·v·sin θ and a frame-rate test) is planned, not yet run; an early drive showed a mismatch between counter and sampled power that the frame-rate test is designed to resolve.</p>
+
+<h3>5.6 Failure mode: shadows</h3>
+<p>No training patch contains a cast shadow. In deep shadow, predictions fall toward the training mean: bare ground in shadow was predicted rougher than in sun (Mz +0.38 [0.16, 0.56]) and a shadowed rock patch smoother than sunlit rock (0.63 vs 1.25). Re-planning with the shadow neutralised gave the same paths, but the Mz route margin was only about 1.6 %. Source: results/20261002_paper_completion/e4_fig5/shadow_analysis.</p>
+
+<h3>5.7 Trajectory-outcome plan in simulation (D-016)</h3>
+<ul>
+<li><b>Tilt:</b> rock rocks the Husky 5.4° more in pitch and 4.4–4.7° more in roll than smooth ground per 2.5 m window (results/20261001_outcome_labels_existing).</li>
+<li><b>Speed loss:</b> rock lowers mean speed only 2.2 % uphill; downhill, the simulated speed controller overspeeds because the simulated Husky cannot brake gradually.</li>
+<li><b>Risk and area:</b> LiDAR logging gives closest obstacle 3.0–3.5 m and discovered area 1255–1267 m² per 31 m drive (prototype; results/20261001_step2_brake_logging).</li>
+</ul>
+
+<h2>6. Results — real Jackal</h2>
+<h3>6.1 Data quality</h3>
+<ul>
+<li>All core streams were recorded without gaps at 50 Hz (IMU, odometry, motor feedback); battery power at 1 Hz. The per-side motor current × battery voltage tracks the battery's drive current (ratio 0.97) and serves as the high-rate energy signal.</li>
+<li>Robot clock vs GPS time: session 1 within about 0.3 s; session 2 about −3.46 s (the robot was not synchronised). Labels use the robot clock throughout.</li>
+<li>Session 2 did not record <code>/tf</code> (recorder setting); odometry and static transforms were sufficient. The session ended early when the joystick battery ran out.</li>
+<li>Session 1's independent check (<code>bag_checks.json</code>) was reproduced exactly from the released data.</li>
+</ul>
+<h3>6.2 Labels per pass</h3>
+<table>
+<tr><th>Pass</th><th>Direction</th><th>Wheel speed (m/s)</th><th>Battery power (W)</th><th>Mz</th><th>Mω</th><th>Motor energy (J/m)</th><th>Mean pitch</th></tr>
+<tr><td>Asphalt P1</td><td>out</td><td>0.535</td><td>84.3</td><td>0.287</td><td>0.075</td><td>51</td><td>+1.4°</td></tr>
+<tr><td>Asphalt P2</td><td>out</td><td>0.535</td><td>94.0</td><td>0.248</td><td>0.073</td><td>51</td><td>+1.4°</td></tr>
+<tr><td>Asphalt P3</td><td>return</td><td>0.535</td><td>99.2</td><td>0.252</td><td>0.066</td><td>57</td><td>+1.4°</td></tr>
+<tr><td>Grass P1</td><td>out (down)</td><td>0.536</td><td>106.6</td><td>0.531</td><td>0.203</td><td>88</td><td>+1.9°</td></tr>
+<tr><td>Grass P2</td><td>back (up)</td><td>0.538</td><td>127.8</td><td>0.633</td><td>0.224</td><td>129</td><td>−3.8°</td></tr>
+<tr><td>Grass P3</td><td>out (down)</td><td>0.536</td><td>109.3</td><td>0.599</td><td>0.204</td><td>84</td><td>+1.7°</td></tr>
+<tr><td>Grass P4</td><td>back (up)</td><td>0.539</td><td>124.1</td><td>0.720</td><td>0.261</td><td>120</td><td>−3.0°</td></tr>
+<tr><td>Grass P5</td><td>back (up)</td><td>0.538</td><td>126.0</td><td>0.557</td><td>0.206</td><td>146</td><td>−5.8°</td></tr>
+</table>
+<p class="cap">Table: medians over 2.5 m segments. Battery power includes the idle load (≈ 60–63 W). Per-pass battery power reproduces the earlier reports (field report and session notes). Source: results/20261004_jackal_s1_s2_labels.</p>
+{{IMG:results/20261004_charts/real/R1_labels_grass_vs_asphalt.png}}
+<p class="cap">Figure 7. Vibration, bumpiness, motor energy per metre and mean pitch per 2.5 m segment. Source: results/20261004_jackal_s1_s2_labels.</p>
+<h3>6.3 Surface vs slope</h3>
+<p>Asphalt shows +1.4° mean pitch in both directions, an IMU mounting offset rather than a slope. On grass, "back" is about 5.7° more nose-up than "out", so "back" is uphill. The surface was therefore compared at matched pitch (grass "out", +1.9°, vs asphalt, +1.4°).</p>
+{{IMG:results/20261004_charts/real/R2_surface_vs_slope_effects.png}}
+<p class="cap">Figure 8. Difference of medians with 95 % intervals (bootstrap over 3-segment blocks). Energies divided by 100. Source: grass_vs_asphalt.json.</p>
+<table>
+<tr><th>Effect</th><th>Mz</th><th>Mω</th><th>Motor energy (J / 2.5 m)</th><th>Battery − idle (J / 2.5 m)</th></tr>
+<tr><td>Surface: grass (downhill) − asphalt</td><td>+0.33 [0.26, 0.38]</td><td>+0.13 [0.12, 0.16]</td><td>+79 [50, 132]</td><td>+98 [9, 150]</td></tr>
+<tr><td>Slope: grass uphill − downhill</td><td>+0.05 [−0.10, 0.16]</td><td>+0.02 [−0.02, 0.04]</td><td>+113 [50, 157]</td><td>+82 [25, 170]</td></tr>
+</table>
+<p><b>Reading.</b> Grass raises both vibration and energy; the uphill slope raises energy but not vibration. Speed loss could not be measured: wheel speeds differ by millimetres per second and wheel odometry cannot see slip.</p>
+{{IMG:results/20261004_charts/real/R4_vibration_along_pass.png}}
+<p class="cap">Figure 9. Vibration label along one asphalt pass and two grass passes (patches every 0.3 m).</p>
+
+<h2>7. Problems encountered and solutions</h2>
+<table>
+<tr><th>#</th><th>Problem</th><th>Cause</th><th>Solution</th></tr>
+<tr><td>1</td><td>Drone lost to the front camera</td><td>Body-fixed drone camera; tilt misplaces patches 2–3 m</td><td>Tilt-aware projection, then a software gimbal (0.008°)</td></tr>
+<tr><td>2</td><td>Captures failed the sensor-rate gate</td><td>GPU training slowed the simulator (IMU 28/s)</td><td>Training pauses while recording; IMU-rate check before each drive</td></tr>
+<tr><td>3</td><td>Paper's label window kept no data</td><td>1.67 s shorter than two IMU cycles</td><td>Declared deviation: window ≥ 2 s</td></tr>
+<tr><td>4</td><td>Power stand-in not learnable from images</td><td>It follows the speed controller</td><td>Reported; real wheel-energy counters added to the plugin</td></tr>
+<tr><td>5</td><td>Simulated Husky overspeeds downhill</td><td>Skid-steer ignores the brake; zero throttle is a hard stop</td><td>Uphill/flat drives; throttle floor</td></tr>
+<tr><td>6</td><td>Top speed ≈ 0.85 m/s whatever the throttle</td><td>Engine capped at 500 rpm (500 kg robot)</td><td>Verified at runtime; used in the power model</td></tr>
+<tr><td>7</td><td>Drone stuck, sites unreachable</td><td>Invisible map wall</td><td>Only sites reachable at working altitude</td></tr>
+<tr><td>8</td><td>Simulator hung after closing its window</td><td>UE 5.4 standalone does not exit</td><td>Always stop with <code>rae sim stop</code></td></tr>
+<tr><td>9</td><td>Survey, placement and drone-station failures far away</td><td>One-shot moves and RPC timeouts</td><td>Re-issued moves, distance-scaled waits</td></tr>
+<tr><td>10</td><td>Pausing the simulator for photos corrupted logs</td><td>Pause freezes physics but not timestamps</td><td>Unpaused gimbal; render-time pose from the image</td></tr>
+<tr><td>11</td><td>Plugin energy code could crash the editor</td><td>It also ran on the physics thread</td><td>Game-thread guard; clamped time step; reviewed before deploy</td></tr>
+<tr><td>12</td><td>Tree shadows read as rough ground</td><td>No cast shadows in the training data</td><td>Quantified; requires shadowed training data</td></tr>
+<tr><td>13</td><td>Final report overstated four results</td><td>Summary from headline rows</td><td>Every row re-checked; wording corrected</td></tr>
+<tr><td>14</td><td>Real IMU only 50 Hz</td><td>Robot hardware/driver</td><td>Vibration band 1–20 Hz (declared)</td></tr>
+<tr><td>15</td><td>Real battery only 1 Hz</td><td>MCU topic rate</td><td>Motor current × voltage at 50 Hz (ratio 0.97)</td></tr>
+<tr><td>16</td><td>Session 2: no <code>/tf</code>, clock −3.49 s</td><td>Recorder setting; no time synchronisation</td><td>Odometry + static transforms; clock fitted with GPS time</td></tr>
+<tr><td>17</td><td>Session-2 LiDAR only raw packets; slow conversion</td><td>Packets need the driver; per-point Python</td><td>Official Velodyne converter + numpy decoding (2104 clouds)</td></tr>
+<tr><td>18</td><td>Command killed its own shell; long jobs stopped at 30 min</td><td>Pattern self-match; job time limit</td><td>Kill by process id; detached long jobs</td></tr>
+<tr><td>19</td><td>Agents stopped mid-task</td><td>Account usage limit</td><td>Resumed with their own context</td></tr>
+</table>
+
+<h2>8. Limitations</h2>
+<ul>
+<li>Simulation results use spawned props and a simulated robot that is ten times heavier than a real Husky and speed-capped; they are not real-robot evidence.</li>
+<li>The real comparison has one asphalt road and one grass strip, recorded on different days; the surface difference is confounded with site, day, battery voltage (28.6 V vs 26.4 V) and temperature. With 2–5 passes per group, intervals are indicative only.</li>
+<li>No drone imagery exists for the real robot yet, so the paper's main input — and the trajectory model — have not been tested on real data. No gravel, one speed (0.54 m/s).</li>
+<li>Speed loss and slip cannot be measured from wheel odometry; no obstacle was placed, so the real closest-obstacle values describe surrounding vegetation; the static tip-over angle is unknown (robot geometry not measured); the front camera was level in both sessions.</li>
+<li>Vibration band 1–20 Hz on the real robot (paper: 1–30 Hz); declared label-window deviation in simulation.</li>
+</ul>
+
+<h2>9. Remaining work</h2>
+<table>
+<tr><th>Workstream</th><th>Done</th><th>Remaining</th></tr>
+<tr><td>Paper experiments in simulation</td><td>4 / 6</td><td>Blur question; power validation</td></tr>
+<tr><td>Supervisor outputs on real data</td><td>6 / 10</td><td>Speed loss and drone input missing; closest obstacle and tip-over partial</td></tr>
+<tr><td>Field data coverage</td><td>2 / 6</td><td>Gravel, drone video, 0.9 m/s and 1.3 m/s</td></tr>
+<tr><td>Trajectory model on real data</td><td>0 / 1</td><td>Needs drone images and at least three surfaces</td></tr>
+</table>
+<p><b>Next steps.</b> (1) Field session 3: gravel plus a second grass and asphalt site in one interleaved session; drone nadir video at one fixed altitude with cones every 5 m and a UTC sync event; three speeds (0.5, 0.9, 1.3 m/s); robot geometry and camera height/tilt measured; camera tilted down; <code>/tf</code> recorded; robot clock synchronised. (2) Run the pre-registered simulator power validation (≈ 2 h). (3) Back up the 137 GB session-1 recording, which exists only on the robot. (4) Train and evaluate the trajectory model once real drone data exist. (5) Investigate the blur result; write the paper (outline in docs/paper/).</p>
+
+<h2>Appendix A. Where the evidence is</h2>
+<table>
+<tr><th>Topic</th><th>Folder / file</th></tr>
+<tr><td>Cost maps and drive tests</td><td>results/20260930_costmap_heldout, 20260930_costmap_drive_test, 20261002_second_location, 20261002_third_location</td></tr>
+<tr><td>Paper reproduction (Table I, Fig. 3–5, power)</td><td>results/20261002_paper_completion (FINAL_REPORT.md)</td></tr>
+<tr><td>Stabilised drone camera (E5)</td><td>results/20261003_gimbal_experiment</td></tr>
+<tr><td>Simulated wheel energy</td><td>results/20261003_power_model</td></tr>
+<tr><td>Trajectory-outcome plan</td><td>docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md; results/20261001_outcome_labels_existing, 20261001_step2_brake_logging</td></tr>
+<tr><td>Real Jackal</td><td>results/20260926_jackal_outdoor_s1, 20261004_jackal_field_inspection, 20261004_jackal_s1_s2_labels; experiments/20261004_jackal_outdoor_s2</td></tr>
+<tr><td>Problems and fixes</td><td>docs/knowledge_base/; docs/reports/WEEKLY_RECORD_2026-09-29_to_2026-10-04.md</td></tr>
+<tr><td>Charts and presentation</td><td>results/20261004_charts; results/20261004_presentation</td></tr>
+</table>
+</body></html>
