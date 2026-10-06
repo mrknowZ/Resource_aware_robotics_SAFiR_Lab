@@ -1,0 +1,260 @@
+{
+ "domain": "simulation-survey",
+ "git_commit": "23243d7",
+ "frames": [
+  "results/20260926_test_track_heldout/frames/heldout_N19_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N19_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N19_E8_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E8_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E8_20m.json"
+ ],
+ "height_map": {
+  "cell_m": 0.25,
+  "hfov_deg": 90.0,
+  "raised_m": 0.3,
+  "obstacle_m": 0.5,
+  "sharp_m": null,
+  "steep": 1.0,
+  "masked_cells": 72,
+  "mask_xy": [
+   [
+    5.95,
+    12.84
+   ]
+  ],
+  "mask_radius_m": 1.2,
+  "n_frames": 9,
+  "known_fraction": 0.9796799516908212
+ },
+ "lidar": {
+  "n_channels": 16,
+  "vfov_lower_deg": -10.0,
+  "vfov_upper_deg": 10.0,
+  "n_azimuth": 512,
+  "height_m": 0.37,
+  "area_range_m": 15.0,
+  "obstacle_range_m": 20.0,
+  "self_radius_m": 0.8,
+  "max_range_m": 50.0,
+  "step_m": 0.1
+ },
+ "attitude": "ground",
+ "every_nth_scan": 2,
+ "known_area_cells": 8098,
+ "drives": {
+  "to_H_lane_01": {
+   "capture": "experiments/20261006_152226_to_H_lane_01_capture",
+   "scans_used": 118,
+   "median_pose_spacing_m": 0.336,
+   "measured": {
+    "area_all_m2": 1219.5,
+    "area_known_m2": 1107.0,
+    "d_min_m": 2.864
+   },
+   "predicted": {
+    "area_known_m2": 1098.75,
+    "d_min_sim_m": 2.167,
+    "clearance_map_m": 2.188,
+    "unknown_beam_fraction": 0.1119,
+    "max_slope_deg": 9.07
+   },
+   "area_error_pct": -0.75,
+   "jaccard_cells": 0.86,
+   "d_min_error_m": -0.697,
+   "clearance_map_error_m": -0.675
+  },
+  "to_H_lane_02": {
+   "capture": "experiments/20261006_152359_to_H_lane_02_capture",
+   "scans_used": 119,
+   "median_pose_spacing_m": 0.332,
+   "measured": {
+    "area_all_m2": 1220.0,
+    "area_known_m2": 1109.25,
+    "d_min_m": 3.755
+   },
+   "predicted": {
+    "area_known_m2": 1097.25,
+    "d_min_sim_m": 3.58,
+    "clearance_map_m": 3.812,
+    "unknown_beam_fraction": 0.1266,
+    "max_slope_deg": 4.86
+   },
+   "area_error_pct": -1.08,
+   "jaccard_cells": 0.828,
+   "d_min_error_m": -0.175,
+   "clearance_map_error_m": 0.057
+  },
+  "to_H_lane_03": {
+   "capture": "experiments/20261006_152532_to_H_lane_03_capture",
+   "scans_used": 85,
+   "median_pose_spacing_m": 0.156,
+   "measured": {
+    "area_all_m2": 763.25,
+    "area_known_m2": 748.25,
+    "d_min_m": 3.027
+   },
+   "predicted": {
+    "area_known_m2": 689.0,
+    "d_min_sim_m": 2.659,
+    "clearance_map_m": 2.768,
+    "unknown_beam_fraction": 0.044,
+    "max_slope_deg": 2.39
+   },
+   "area_error_pct": -7.92,
+   "jaccard_cells": 0.823,
+   "d_min_error_m": -0.368,
+   "clearance_map_error_m": -0.258
+  },
+  "to_H_lane_04": {
+   "capture": "experiments/20261006_152934_to_H_lane_04_capture",
+   "scans_used": 117,
+   "median_pose_spacing_m": 0.184,
+   "measured": {
+    "area_all_m2": 900.75,
+    "area_known_m2": 848.0,
+    "d_min_m": 4.941
+   },
+   "predicted": {
+    "area_known_m2": 803.25,
+    "d_min_sim_m": 4.684,
+    "clearance_map_m": 4.423,
+    "unknown_beam_fraction": 0.1201,
+    "max_slope_deg": 7.02
+   },
+   "area_error_pct": -5.28,
+   "jaccard_cells": 0.809,
+   "d_min_error_m": -0.257,
+   "clearance_map_error_m": -0.518
+  },
+  "to_H_lane_05": {
+   "capture": "experiments/20261006_153110_to_H_lane_05_capture",
+   "scans_used": 117,
+   "median_pose_spacing_m": 0.336,
+   "measured": {
+    "area_all_m2": 1253.75,
+    "area_known_m2": 1131.75,
+    "d_min_m": 3.437
+   },
+   "predicted": {
+    "area_known_m2": 1107.5,
+    "d_min_sim_m": 3.053,
+    "clearance_map_m": 3.228,
+    "unknown_beam_fraction": 0.1177,
+    "max_slope_deg": 3.91
+   },
+   "area_error_pct": -2.14,
+   "jaccard_cells": 0.854,
+   "d_min_error_m": -0.384,
+   "clearance_map_error_m": -0.209
+  },
+  "to_H_curve_01": {
+   "capture": "experiments/20261006_153243_to_H_curve_01_capture",
+   "scans_used": 122,
+   "median_pose_spacing_m": 0.329,
+   "measured": {
+    "area_all_m2": 1211.5,
+    "area_known_m2": 1108.25,
+    "d_min_m": 3.447
+   },
+   "predicted": {
+    "area_known_m2": 1093.5,
+    "d_min_sim_m": 3.053,
+    "clearance_map_m": 3.228,
+    "unknown_beam_fraction": 0.1192,
+    "max_slope_deg": 3.78
+   },
+   "area_error_pct": -1.33,
+   "jaccard_cells": 0.839,
+   "d_min_error_m": -0.395,
+   "clearance_map_error_m": -0.219
+  },
+  "to_H_curve_02": {
+   "capture": "experiments/20261006_153412_to_H_curve_02_capture",
+   "scans_used": 145,
+   "median_pose_spacing_m": 0.327,
+   "measured": {
+    "area_all_m2": 1324.25,
+    "area_known_m2": 1171.25,
+    "d_min_m": 3.479
+   },
+   "predicted": {
+    "area_known_m2": 1152.5,
+    "d_min_sim_m": 3.053,
+    "clearance_map_m": 1.876,
+    "unknown_beam_fraction": 0.1568,
+    "max_slope_deg": 4.9
+   },
+   "area_error_pct": -1.6,
+   "jaccard_cells": 0.832,
+   "d_min_error_m": -0.426,
+   "clearance_map_error_m": -1.603
+  },
+  "to_H_curve_03": {
+   "capture": "experiments/20261006_153547_to_H_curve_03_capture",
+   "scans_used": 195,
+   "median_pose_spacing_m": 0.172,
+   "measured": {
+    "area_all_m2": 1138.75,
+    "area_known_m2": 1053.5,
+    "d_min_m": 3.468
+   },
+   "predicted": {
+    "area_known_m2": 1026.75,
+    "d_min_sim_m": 3.053,
+    "clearance_map_m": 3.228,
+    "unknown_beam_fraction": 0.1243,
+    "max_slope_deg": 4.89
+   },
+   "area_error_pct": -2.54,
+   "jaccard_cells": 0.805,
+   "d_min_error_m": -0.416,
+   "clearance_map_error_m": -0.24
+  },
+  "to_H_obst_01": {
+   "capture": "experiments/20261006_153737_to_H_obst_01_capture",
+   "scans_used": 103,
+   "median_pose_spacing_m": 0.337,
+   "measured": {
+    "area_all_m2": 1220.75,
+    "area_known_m2": 1031.5,
+    "d_min_m": 2.249
+   },
+   "predicted": {
+    "area_known_m2": 960.25,
+    "d_min_sim_m": 0.886,
+    "clearance_map_m": 1.636,
+    "unknown_beam_fraction": 0.1992,
+    "max_slope_deg": 5.46
+   },
+   "area_error_pct": -6.91,
+   "jaccard_cells": 0.856,
+   "d_min_error_m": -1.363,
+   "clearance_map_error_m": -0.613
+  },
+  "to_H_obst_02": {
+   "capture": "experiments/20261006_153853_to_H_obst_02_capture",
+   "scans_used": 114,
+   "median_pose_spacing_m": 0.267,
+   "measured": {
+    "area_all_m2": 1190.25,
+    "area_known_m2": 1035.25,
+    "d_min_m": 3.257
+   },
+   "predicted": {
+    "area_known_m2": 953.75,
+    "d_min_sim_m": 1.379,
+    "clearance_map_m": 2.631,
+    "unknown_beam_fraction": 0.1881,
+    "max_slope_deg": 4.52
+   },
+   "area_error_pct": -7.87,
+   "jaccard_cells": 0.849,
+   "d_min_error_m": -1.879,
+   "clearance_map_error_m": -0.627
+  }
+ }
+}

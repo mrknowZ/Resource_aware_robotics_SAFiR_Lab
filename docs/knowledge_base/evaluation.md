@@ -127,3 +127,14 @@
 - **How found:** mapped every `train_keys`, `val_keys` and `test_keys` entry in `results/20261003_gimbal_experiment/e1_S/drone_Mz/folds.json` to the combined dataset's `run_id` and `location`. Recomputed all six pooled E5 RMSE rows from saved three-seed predictions; the values match the published table after rounding.
 - **Fix / reporting rule:** retain the E5 held-out-location test result with this caveat. For any new training, split validation by whole run within the training locations; compare against the saved protocol before claiming a gain.
 - **Evidence:** `results/20261006_sprint/DATASET_AUDIT.json` and `RECOMPUTED_E5.json`.
+
+### Discovered-area label and predictor measured different regions (2026-10-06)
+- **What happened:** the pre-drive area predictor under-predicted LiDAR-discovered area by 15–24 % on the held-out
+  trajectory test, though it was within 3 % on the earlier diagnostic.
+- **Why:** `trajectory_outcomes.py` counts every 0.5 m cell the LiDAR sees; `geometric_predictors.py` can only ray-cast
+  inside the drone survey's height map. 10–17 % of the seen cells were outside the survey. The diagnostic that set the
+  tolerance compared against survey-region area only (every 2nd scan).
+- **How found:** `geometric_predictors.py validate --every 1|2` on the test captures reports `area_all` and `area_known`.
+- **Fix:** use one definition for label and prediction (survey-region cells) or survey ≥ R = 15 m around every route;
+  predict geometry only along the reachable part of a path when stalls are possible. Evidence:
+  `results/20261006_trajectory_test/WORKLOG.md` (22:00), `diag_area/`.
