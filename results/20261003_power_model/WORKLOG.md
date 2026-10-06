@@ -182,3 +182,4 @@ speed) through a sourced electrical model — never from terrain labels or hand-
   `--go` + GPU_HOLD) NOT run; first test = T7 frame rate (counter vs sampled power mismatch seen on pv_governor02).
   Blur investigator stopped by the usage limit (its GPU jobs killed at 19:20; partial results in
   `results/20261003_blur_investigation/`, no RESULTS.md yet).
+- 2026-10-06 02:35 UTC (main): simulator started (experiments/20261006_022409_sim_start); session-1 dry run OK; wrappers wired to --log-wheel-energy + converter (plan amendment 2026-10-06); user approved the scripted drives (Husky placed by the wrappers at the plan's sites).

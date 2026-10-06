@@ -228,3 +228,9 @@ Two design faults that the fixtures exposed were fixed **before** any data exist
 `validation/find_slopes.py`, `validation/slope_sites/`, `validation/make_plans.py`, `validation/plans/`,
 `validation/common.sh`, `validation/session1_bare.sh`, `validation/session2_track.sh`, `validation/run_analysis.sh`,
 `validation/README.md`.
+
+**Amendment 2026-10-06 02:35 UTC (before any validation drive; no data read):** implementation wiring only. The
+capture wrappers (`validation/common.sh`, `session1_bare.sh`) now pass `--log-wheel-energy` to every drive and run
+`validation/wheel_energy_to_power.py` on each capture, to write the `power.txt` / `power_info.json` interface of §2
+(the converter route §2 anticipated). The preflight now checks for this logger instead of a `power.txt` string. Tests,
+thresholds, sites, throttles and the decision rule are unchanged.

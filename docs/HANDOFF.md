@@ -14,8 +14,14 @@ main up to baf0862, and holds the Week-8 decks v1 to v3.
   inflates. The v3 deck uses map / drive results instead.
 
 ## Running now
-- **Simulator ON** (RA01, started 02:24 UTC, `experiments/20261006_022409_sim_start`). Drone on the ground (AGL
-  −0.17), follower OFF. No capture running, no GPU_HOLD.
+- **Simulator ON** (RA01, `experiments/20261006_022409_sim_start`). **Power validation session 1 RUNNING** since 02:26 UTC
+  (`validation/session1_bare.sh --go`, log `validation/session1_go.log`, manifest `validation/runs/*_s1_bare/`;
+  user approved the scripted drives). **GPU_HOLD present** (`results/20261002_paper_completion/GPU_HOLD`), so no GPU
+  training. Wrappers now log wheel energy and convert it (plan amendment 2026-10-06). T0 parked: 0.0 J over 30 s.
+  If the session was cut: check the log tail, then run `session2_track.sh --go D`, then `C`, then `run_analysis.sh`;
+  restart the drone follower after each session.
+- Planner drives prepared, not run: `results/20261006_planner_models/drive_models.sh` (ResNet18 + DINOv3 2.5 m-margin
+  plans; the DINOv2 re-plan reproduces 09-30, 41.59 m). Run it after the validation sessions.
 
 ## Next steps (in order, user asked: finish simulation work: power, planner, training)
 1. **Power validation** (`results/20261003_power_model/VALIDATION_PLAN.md`, ≈ 2 h, pre-registered; plugin a1c0b145

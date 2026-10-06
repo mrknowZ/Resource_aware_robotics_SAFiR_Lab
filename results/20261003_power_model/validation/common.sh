@@ -26,9 +26,11 @@ say() { echo "$(date -u +%T) $*"; }
 die() { echo "REFUSED: $*" >&2; exit 2; }
 
 preflight() {
-    if ! grep -q "power.txt" scripts/drive_straight_capture.py; then
-        [ $GO -eq 1 ] && die "the power logger (Husky1/power.txt, stage 2) is not in scripts/drive_straight_capture.py yet"
-        echo "WARNING (dry run): the power logger does not exist yet; --go will refuse until it does"
+    # The logger is drive_straight_capture.py --log-wheel-energy (Husky1/wheel_energy.txt, plugin counters);
+    # wheel_energy_to_power.py turns it into the Husky1/power.txt + power_info.json interface (plan section 2).
+    if ! grep -q "log-wheel-energy" scripts/drive_straight_capture.py || [ ! -f "$V/wheel_energy_to_power.py" ]; then
+        [ $GO -eq 1 ] && die "the wheel-energy logger or its converter is missing"
+        echo "WARNING (dry run): the wheel-energy logger or converter is missing; --go will refuse"
     fi
     [ -f "$PLANS/slope_paths.json" ] || die "run python3 $V/make_plans.py first"
     if [ $GO -eq 1 ]; then
@@ -57,9 +59,15 @@ wait_render() {
 }
 
 # run_tt TAG 'JSON fields' tt_capture_run.py-args...   (one retry if nothing was driven)
+convert() {     # wheel_energy.txt -> power.txt + power_info.json; a failure is logged, never repaired
+    local r
+    if r=$("$PY" "$V/wheel_energy_to_power.py" "$1" 2>&1); then say "  converted: $(echo "$r" | tail -1)"
+    else say "  CONVERT FAILED $1: $(echo "$r" | tail -2 | tr '\n' ' ')"; echo "CONVERT_FAILED $1" >> "$OUT/session.log"; fi
+}
+
 run_tt() {
     local tag=$1 fields=$2; shift 2
-    local cmd=("$PY" scripts/tt_capture_run.py --tag-prefix "$tag" "$@")
+    local cmd=("$PY" scripts/tt_capture_run.py --tag-prefix "$tag" "$@" --log-wheel-energy)
     if [ $GO -eq 0 ]; then echo "  [dry] ${cmd[*]}   -> manifest {$fields}"; return 0; fi
     local attempt out cap
     for attempt in 1 2; do
@@ -69,6 +77,7 @@ run_tt() {
         echo "$out" | grep -E "PLACE FAILED|CAPTURE FAILED|CAPTURE_DIR|STUCK|Traceback|Error" | tail -6
         cap=$(echo "$out" | sed -n 's/^CAPTURE_DIR \(.*\)$/\1/p' | tail -1)
         if [ -n "$cap" ]; then
+            convert "$cap"
             echo "{\"capture\": \"$cap\", $fields, \"domain\": \"sim\"}" >> "$MAN"
             return 0
         fi

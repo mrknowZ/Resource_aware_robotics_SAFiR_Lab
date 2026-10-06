@@ -15,12 +15,13 @@ LA=(--lookahead 1.5 --steer-kp 3.0)
 say "## T0 parked (30 s, throttle 0, at the spawn)"
 if [ $GO -eq 1 ]; then
     hd=$("$PY" scripts/sim_status.py --json | "$PY" -c 'import json,sys; print(json.load(sys.stdin)["sim"]["husky"]["heading_deg"])')
-    out=$(tools/rae capture --heading "$hd" --distance 1 --agl 20 --tag pv_parked01 -- --fixed-throttle 0 --duration 30 2>&1)
+    out=$(tools/rae capture --heading "$hd" --distance 1 --agl 20 --tag pv_parked01 -- --fixed-throttle 0 --duration 30 --log-wheel-energy 2>&1)
     echo "$out" >> "$OUT/session.log"
     cap=$(echo "$out" | sed -n 's/^.*Output folder: \(experiments\/[^ ]*_capture\).*$/\1/p' | tail -1)
+    [ -n "$cap" ] && convert "$cap"
     [ -n "$cap" ] && echo "{\"capture\": \"$cap\", \"test\": \"parked\", \"site\": \"spawn\", \"controller\": \"fixed\", \"fixed_throttle\": 0.0, \"domain\": \"sim\"}" >> "$MAN"
 else
-    echo "  [dry] tools/rae capture --heading <current> --distance 1 --agl 20 --tag pv_parked01 -- --fixed-throttle 0 --duration 30"
+    echo "  [dry] tools/rae capture --heading <current> --distance 1 --agl 20 --tag pv_parked01 -- --fixed-throttle 0 --duration 30 --log-wheel-energy"
 fi
 
 say "## T1 slope: uphill at the primary throttle (C2 x3, C1 x3, C4 x2), C2 at ${HIGH[1]} x2, C4 braked downhill x2"
