@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - [build_test_track.py](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L1) (22 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L395) (11 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L395) (12 connections)
 - [ground_survey()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L175) (6 connections)
 - [collision_z()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L284) (4 connections)
 - [depth_points()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L157) (4 connections)
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 92 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

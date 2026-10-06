@@ -1,0 +1,98 @@
+{
+  "domain": "synthetic",
+  "method": "pool saved strict S out-of-fold predictions; average 3 seeds per patch; RMSE on pooled patches",
+  "results": {
+    "drone_Mz": {
+      "resnet18": {
+        "n": 1456,
+        "rmse": 0.403494,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.256257
+      },
+      "dinov2": {
+        "n": 1456,
+        "rmse": 0.416632,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.288247
+      },
+      "dinov3": {
+        "n": 1456,
+        "rmse": 0.407093,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.280593
+      }
+    },
+    "drone_Momega": {
+      "resnet18": {
+        "n": 1456,
+        "rmse": 0.100383,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.072447
+      },
+      "dinov2": {
+        "n": 1456,
+        "rmse": 0.100075,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.071904
+      },
+      "dinov3": {
+        "n": 1456,
+        "rmse": 0.097961,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.070953
+      }
+    },
+    "front_Mz": {
+      "resnet18": {
+        "n": 1456,
+        "rmse": 0.549499,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.365948
+      },
+      "dinov2": {
+        "n": 1456,
+        "rmse": 0.54286,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.405305
+      },
+      "dinov3": {
+        "n": 1456,
+        "rmse": 0.528289,
+        "constant_rmse": 0.7008,
+        "label_sd": 0.69548,
+        "mae": 0.390165
+      }
+    },
+    "front_Momega": {
+      "resnet18": {
+        "n": 1456,
+        "rmse": 0.124002,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.08871
+      },
+      "dinov2": {
+        "n": 1456,
+        "rmse": 0.128597,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.096084
+      },
+      "dinov3": {
+        "n": 1456,
+        "rmse": 0.126779,
+        "constant_rmse": 0.160183,
+        "label_sd": 0.153297,
+        "mae": 0.094434
+      }
+    }
+  }
+}

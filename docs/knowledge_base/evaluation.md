@@ -111,3 +111,19 @@
 - **Fix / rule:** always report P numbers next to the leak baseline. For claims about generalisation, use run- or
   location-grouped folds (protocol S) or the map / drive tests.
 - **Evidence:** `results/20261003_blur_investigation/WORKLOG.md` Steps 9 to 10, `gpu/H8d_REPORT.md`.
+
+### Substep wheel-energy signals still fail the physical Mp gate (2026-10-06)
+
+- **What happened:** `P_shaft_ss` and `P_trac_ss` from the new physics-substep plugin are terrain-sensitive, but both fail the original slope, acceleration, energy-closure and frame-rate checks. Track C ended after five of six planned captures; one of the five also fails the existing 0.25 s power-gap gate. Slope-site B is missing.
+- **Why:** not established. The code integrates at each physics substep and the counter time tracks the simulation clock, but that does not prove the measured wheel quantities equal chassis work. Both signals account for about 0.193 of the mass × gravity climbing work, and frame-rate discrepancies remain well above the 0.10 limit. The shaft signal also carries a large throttle effect.
+- **How found:** compared `validation/ss_all.log`, `s3_trackC_ss.log` and the three session manifests, then ran `analyze_power_validation.py` with the pre-registered T0–T7 rules on each new signal (54 listed, 53 accepted). Both decisions are FAIL; an incomplete run cannot be called PASS.
+- **Fix to claims:** simulated Mp remains unavailable. Keep `Mp_sim` explicitly a proxy and the new counters unvalidated diagnostics. Investigate the force path and units before a fresh validation; do not rescale or substitute values to pass.
+- **Evidence:** `results/20261006_sprint/ENERGY_VERDICT.md` and its two `energy_partial/*/validation_report.json` reports; original criteria in `results/20261003_power_model/VALIDATION_PLAN.md`.
+
+### E5 strict test is location-disjoint, but validation shares training runs (2026-10-06)
+
+- **What happened:** the three E5 strict folds hold out A, C or D for testing with no run in both test and training/validation. Within the two training locations, every validation run also contributes other patches to training (16, 15 and 15 shared runs by fold).
+- **Why:** `paper_protocol_cv.py` uses a patch-level validation fraction inside the non-test locations; this is a narrower leakage path than protocol P's training/test overlap. It can make early stopping or hyperparameter selection optimistic, but cannot put held-out-location test patches into training.
+- **How found:** mapped every `train_keys`, `val_keys` and `test_keys` entry in `results/20261003_gimbal_experiment/e1_S/drone_Mz/folds.json` to the combined dataset's `run_id` and `location`. Recomputed all six pooled E5 RMSE rows from saved three-seed predictions; the values match the published table after rounding.
+- **Fix / reporting rule:** retain the E5 held-out-location test result with this caveat. For any new training, split validation by whole run within the training locations; compare against the saved protocol before claiming a gain.
+- **Evidence:** `results/20261006_sprint/DATASET_AUDIT.json` and `RECOMPUTED_E5.json`.

@@ -1,0 +1,74 @@
+{
+  "domain": "synthetic",
+  "n_samples": 1456,
+  "runs": 23,
+  "locations": {
+    "A": 441,
+    "C": 440,
+    "D": 575
+  },
+  "patch_size_m": 1.5,
+  "spacing_m": 0.3,
+  "min_label_window_s": 2.0,
+  "band_hz": [
+    1.0,
+    15.0
+  ],
+  "label_sd": {
+    "Mz": 0.6954802408444571,
+    "Momega": 0.15329725906526373
+  },
+  "folds": [
+    {
+      "name": "test_A",
+      "counts": {
+        "train": 913,
+        "val": 102,
+        "test": 441
+      },
+      "run_counts": {
+        "train": 16,
+        "val": 16,
+        "test": 7
+      },
+      "train_val_shared_runs": 16,
+      "test_locations": [
+        "A"
+      ]
+    },
+    {
+      "name": "test_C",
+      "counts": {
+        "train": 914,
+        "val": 102,
+        "test": 440
+      },
+      "run_counts": {
+        "train": 15,
+        "val": 15,
+        "test": 8
+      },
+      "train_val_shared_runs": 15,
+      "test_locations": [
+        "C"
+      ]
+    },
+    {
+      "name": "test_D",
+      "counts": {
+        "train": 793,
+        "val": 88,
+        "test": 575
+      },
+      "run_counts": {
+        "train": 15,
+        "val": 15,
+        "test": 8
+      },
+      "train_val_shared_runs": 15,
+      "test_locations": [
+        "D"
+      ]
+    }
+  ]
+}

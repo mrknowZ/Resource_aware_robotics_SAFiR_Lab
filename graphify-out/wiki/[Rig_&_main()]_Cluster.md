@@ -5,14 +5,14 @@
 ## Key Concepts
 
 - [Rig](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L125) (16 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L443) (14 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L443) (15 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py#L61) (13 connections)
 - [log()](file:///home/holetown/resource_aware_exploration/scripts/test_husky_physics.py#L37) (12 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py#L61) (12 connections)
 - [.husky()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L132) (11 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L228) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L50) (9 connections)
 - [unreal_create_validation_map.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L1) (8 connections)
 - [.rescue()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L152) (8 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L50) (8 connections)
 - [Planner](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L62) (7 connections)
 - [.ensure_airborne()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L166) (7 connections)
 - [require()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L31) (7 connections)
@@ -75,7 +75,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 212 (75%)
-- INFERRED: 69 (25%)
+- INFERRED: 72 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

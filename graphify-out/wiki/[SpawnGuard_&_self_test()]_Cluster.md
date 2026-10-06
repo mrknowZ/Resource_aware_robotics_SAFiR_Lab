@@ -27,8 +27,8 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1645) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
+- [.release()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L499) (7 connections)
 - [.hold()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L926) (6 connections)
-- [Stepper](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L470) (6 connections)
 - *... and 68 more nodes in this community*
 
 ## Class Diagram
@@ -98,7 +98,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 414 (94%)
-- INFERRED: 25 (6%)
+- INFERRED: 27 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

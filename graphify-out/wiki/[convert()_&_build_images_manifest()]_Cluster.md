@@ -1,6 +1,6 @@
 # [convert() & build_images_manifest()] Cluster
 
-> 125 nodes · cohesion 0.03
+> 122 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - [preflight()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L307) (10 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L375) (9 connections)
 - [projection()](file:///home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py#L59) (8 connections)
-- [quat_wxyz_to_matrix()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L23) (8 connections)
 - [interpolate_ned_pose()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L310) (8 connections)
 - [quat_wxyz_to_yaw_ned()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L181) (8 connections)
 - [ned_pose_row_to_enu()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L185) (7 connections)
@@ -28,8 +27,9 @@
 - [read_pose_world_frame()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L171) (6 connections)
 - [tilt_deg_of()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L364) (6 connections)
 - [write_pipeline_config()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L620) (6 connections)
+- [export_control_log()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L85) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py#L38) (6 connections)
-- *... and 100 more nodes in this community*
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
@@ -37,7 +37,6 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py)
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 359 (66%)
-- INFERRED: 187 (34%)
+- EXTRACTED: 353 (66%)
+- INFERRED: 182 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

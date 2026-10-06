@@ -8,121 +8,121 @@
 sequenceDiagram
     participant P0 as plan_astar()
     participant P1 as ValueError
-    participant P2 as run()
+    participant P2 as build()
     participant P3 as str
     participant P4 as save()
     participant P5 as sha256()
-    participant P6 as grid()
-    participant P7 as .run_cli()
-    participant P8 as main()
-    participant P9 as main()
-    participant P10 as aligned_patch()
-    participant P11 as Predictor
-    participant P12 as main()
-    participant P13 as main()
-    participant P14 as _run_cli()
-    participant P15 as dijkstra()
-    participant P16 as path_profile()
-    participant P17 as sh()
-    participant P18 as load_frames()
-    participant P19 as surface_map()
-    participant P20 as wait_for_gpu()
-    participant P21 as run_checked()
-    participant P22 as cmd_run()
-    participant P23 as fuse_footprints()
-    participant P24 as .cell_of()
-    participant P25 as path_label_fractions()
-    participant P26 as test_views_field_and_dino_path_with_stub()
-    participant P27 as first_git_date()
-    participant P28 as git_tracked_counts()
-    participant P29 as unreal_processes()
-    participant P30 as straight_path()
-    participant P31 as .xy_of()
-    participant P32 as test_paper_table1_paired_comparison()
-    participant P33 as main()
-    participant P34 as port_owners()
+    participant P6 as aligned_patch()
+    participant P7 as compute_mp_sim()
+    participant P8 as validate_splits()
+    participant P9 as test_fixture_training_evaluation_and_integrity()
+    participant P10 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P11 as test_fixture_training_evaluation_and_integrity()
+    participant P12 as gaussian_smooth_1d()
+    participant P13 as window_labels()
+    participant P14 as read_csv()
+    participant P15 as interpolate_pose()
+    participant P16 as test_view_ranking_projects_xy_not_yx()
+    participant P17 as finite_array()
+    participant P18 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P19 as test_hercules_import_feeds_pipeline_build()
+    participant P20 as test_mp_sim_constant_control_gives_known_value()
+    participant P21 as test_mp_sim_absent_where_log_does_not_cover_window()
+    participant P22 as test_multi_view_lists_every_valid_view()
+    participant P23 as fixture_dataset()
+    participant P24 as fixture_dataset()
+    participant P25 as test_fixture_end_to_end_reproducible()
+    participant P26 as test_unverified_calibration_rejected()
+    participant P27 as test_stationary_data_cannot_generate_dataset()
+    participant P28 as test_clock_offset_and_stale_images_are_rejected()
+    participant P29 as test_gap_during_travel_window_rejected()
+    participant P30 as test_mp_sim_absent_without_control_log()
+    participant P31 as test_min_label_window()
+    participant P32 as main()
+    participant P33 as load_dino_costmap()
+    participant P34 as run()
     participant P35 as main()
-    participant P36 as main()
-    participant P37 as patch_inside()
-    participant P38 as git_commit()
-    participant P39 as _get_git_commit()
-    participant P40 as ground_footprint()
-    participant P41 as rec_status_loop()
-    participant P42 as truth_medians()
-    participant P43 as main()
-    participant P44 as build()
-    participant P45 as load_dino_costmap()
-    participant P46 as main()
-    participant P47 as build_images_manifest()
-    participant P48 as main()
-    participant P49 as train()
-    participant P50 as load_backbone()
-    participant P51 as train()
-    participant P52 as main()
-    participant P53 as evaluate()
-    participant P54 as export_evaluation_artifacts()
-    participant P55 as welch_psd()
-    participant P56 as compute_mz()
-    participant P57 as nadir_world_to_pixel()
-    participant P58 as estimate()
-    participant P59 as audit_bag()
-    participant P60 as compute_mp_sim()
-    participant P61 as evaluate()
-    participant P62 as load_nadir_camera_intrinsics()
-    participant P63 as tilted_world_to_pixel()
-    participant P64 as compute_momega()
-    participant P65 as preprocess()
-    participant P66 as depth_heights()
-    participant P67 as validate_splits()
-    participant P68 as main()
-    participant P69 as main()
-    participant P70 as stitch_costmap_patches()
-    participant P71 as grid_size()
-    participant P72 as patch_tokens()
-    participant P73 as load_manifest()
-    participant P74 as load_samples()
-    participant P75 as make_kfold()
-    participant P76 as interpolate_ned_pose()
-    participant P77 as quat_wxyz_to_matrix()
-    participant P78 as camera_world_to_pixel()
-    participant P79 as .add()
-    participant P80 as make_explicit_folds()
-    participant P81 as validate_predictions()
-    participant P82 as project()
-    participant P83 as .__init__()
-    participant P84 as ._init_paper()
-    participant P85 as normalization()
-    participant P86 as window_labels()
-    participant P87 as .__init__()
-    participant P88 as transform()
-    participant P89 as _val_split()
-    participant P90 as ground_pixel_height()
-    participant P91 as .__getitem__()
-    participant P92 as errors()
-    participant P93 as quat_wxyz_to_matrix()
-    participant P94 as write_pipeline_config()
-    participant P95 as time_series()
-    participant P96 as interpolate_pose()
-    participant P97 as .__init__()
-    participant P98 as validate_node_names()
-    participant P99 as .receive()
-    participant P100 as decode_rgb()
-    participant P101 as astar()
-    participant P102 as .__getitem__()
-    participant P103 as _read_space_table()
-    participant P104 as finite_array()
-    participant P105 as normalize_namespace()
-    participant P106 as resolve_service_name()
-    participant P107 as ._validate_configuration()
-    participant P108 as rotation()
-    participant P109 as load_config()
-    participant P110 as cluster()
-    participant P111 as interp_1d()
-    participant P112 as .__init__()
-    participant P113 as _resolve()
-    participant P114 as nadir_world_to_pixel()
+    participant P36 as build_images_manifest()
+    participant P37 as main()
+    participant P38 as train()
+    participant P39 as load_backbone()
+    participant P40 as train()
+    participant P41 as main()
+    participant P42 as export_evaluation_artifacts()
+    participant P43 as evaluate()
+    participant P44 as welch_psd()
+    participant P45 as path_geometry()
+    participant P46 as depth_heights()
+    participant P47 as compute_mz()
+    participant P48 as score_path()
+    participant P49 as nadir_world_to_pixel()
+    participant P50 as estimate()
+    participant P51 as audit_bag()
+    participant P52 as evaluate()
+    participant P53 as search()
+    participant P54 as load_nadir_camera_intrinsics()
+    participant P55 as tilted_world_to_pixel()
+    participant P56 as compute_momega()
+    participant P57 as preprocess()
+    participant P58 as main()
+    participant P59 as main()
+    participant P60 as load_layout()
+    participant P61 as fit_homography()
+    participant P62 as stitch_costmap_patches()
+    participant P63 as grid_size()
+    participant P64 as patch_tokens()
+    participant P65 as .cell_of()
+    participant P66 as dijkstra()
+    participant P67 as load_manifest()
+    participant P68 as load_samples()
+    participant P69 as make_kfold()
+    participant P70 as interpolate_ned_pose()
+    participant P71 as quat_wxyz_to_matrix()
+    participant P72 as camera_world_to_pixel()
+    participant P73 as .add()
+    participant P74 as make_explicit_folds()
+    participant P75 as validate_predictions()
+    participant P76 as project()
+    participant P77 as .__init__()
+    participant P78 as ._init_paper()
+    participant P79 as path_profile()
+    participant P80 as normalization()
+    participant P81 as .__init__()
+    participant P82 as transform()
+    participant P83 as .receive()
+    participant P84 as _val_split()
+    participant P85 as ground_pixel_height()
+    participant P86 as parallax_correct()
+    participant P87 as step_lag()
+    participant P88 as .__getitem__()
+    participant P89 as fuse_footprints()
+    participant P90 as errors()
+    participant P91 as quat_wxyz_to_matrix()
+    participant P92 as write_pipeline_config()
+    participant P93 as time_series()
+    participant P94 as .__init__()
+    participant P95 as validate_node_names()
+    participant P96 as fit_clock()
+    participant P97 as xcorr_lag()
+    participant P98 as decode_rgb()
+    participant P99 as astar()
+    participant P100 as resample_path()
+    participant P101 as .__getitem__()
+    participant P102 as _read_space_table()
+    participant P103 as normalize_namespace()
+    participant P104 as resolve_service_name()
+    participant P105 as ._validate_configuration()
+    participant P106 as rotation()
+    participant P107 as load_config()
+    participant P108 as cluster()
+    participant P109 as .__post_init__()
+    participant P110 as interp_1d()
+    participant P111 as .__init__()
+    participant P112 as _resolve()
+    participant P113 as nadir_world_to_pixel()
+    participant P114 as .__init__()
     participant P115 as .__init__()
-    participant P116 as .__init__()
+    participant P116 as .__post_init__()
     participant P117 as .__post_init__()
     participant P118 as .add()
     participant P119 as .test_artifact_export_with_varied_parameters()
@@ -215,36 +215,38 @@ sequenceDiagram
     P31-->>- P2: return
     P2->>+ P32: calls
     P32-->>- P2: return
-    P2->>+ P33: calls
-    P33-->>- P2: return
-    P2->>+ P34: calls
-    P34-->>- P2: return
-    P2->>+ P35: calls
-    P35-->>- P2: return
-    P2->>+ P36: calls
-    P36-->>- P2: return
-    P2->>+ P37: calls
-    P37-->>- P2: return
-    P2->>+ P38: calls
-    P38-->>- P2: return
-    P2->>+ P39: calls
-    P39-->>- P2: return
-    P2->>+ P40: calls
-    P40-->>- P2: return
-    P2->>+ P41: calls
-    P41-->>- P2: return
-    P2->>+ P42: calls
-    P42-->>- P2: return
-    P2->>+ P43: calls
-    P43-->>- P2: return
+    P1->>+ P33: calls
+    P33-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
+    P1->>+ P34: calls
+    P34-->>- P1: return
+    P1->>+ P35: calls
+    P35-->>- P1: return
+    P1->>+ P36: calls
+    P36-->>- P1: return
+    P1->>+ P37: calls
+    P37-->>- P1: return
+    P1->>+ P38: calls
+    P38-->>- P1: return
+    P1->>+ P39: calls
+    P39-->>- P1: return
+    P1->>+ P40: calls
+    P40-->>- P1: return
+    P1->>+ P41: calls
+    P41-->>- P1: return
+    P1->>+ P42: calls
+    P42-->>- P1: return
+    P1->>+ P43: calls
+    P43-->>- P1: return
     P1->>+ P44: calls
     P44-->>- P1: return
     P1->>+ P45: calls
     P45-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
     P1->>+ P46: calls
     P46-->>- P1: return
+    P1->>+ P6: calls
+    P6-->>- P1: return
     P1->>+ P47: calls
     P47-->>- P1: return
     P1->>+ P48: calls
@@ -255,6 +257,8 @@ sequenceDiagram
     P50-->>- P1: return
     P1->>+ P51: calls
     P51-->>- P1: return
+    P1->>+ P7: calls
+    P7-->>- P1: return
     P1->>+ P52: calls
     P52-->>- P1: return
     P1->>+ P53: calls
@@ -267,6 +271,8 @@ sequenceDiagram
     P56-->>- P1: return
     P1->>+ P57: calls
     P57-->>- P1: return
+    P1->>+ P8: calls
+    P8-->>- P1: return
     P1->>+ P58: calls
     P58-->>- P1: return
     P1->>+ P59: calls
@@ -279,8 +285,6 @@ sequenceDiagram
     P62-->>- P1: return
     P1->>+ P63: calls
     P63-->>- P1: return
-    P1->>+ P10: calls
-    P10-->>- P1: return
     P1->>+ P64: calls
     P64-->>- P1: return
     P1->>+ P65: calls
@@ -315,6 +319,8 @@ sequenceDiagram
     P79-->>- P1: return
     P1->>+ P80: calls
     P80-->>- P1: return
+    P1->>+ P13: calls
+    P13-->>- P1: return
     P1->>+ P81: calls
     P81-->>- P1: return
     P1->>+ P82: calls
@@ -323,10 +329,6 @@ sequenceDiagram
     P83-->>- P1: return
     P1->>+ P84: calls
     P84-->>- P1: return
-    P1->>+ P15: calls
-    P15-->>- P1: return
-    P1->>+ P16: calls
-    P16-->>- P1: return
     P1->>+ P85: calls
     P85-->>- P1: return
     P1->>+ P86: calls
@@ -341,14 +343,12 @@ sequenceDiagram
     P90-->>- P1: return
     P1->>+ P91: calls
     P91-->>- P1: return
-    P1->>+ P24: calls
-    P24-->>- P1: return
-    P1->>+ P23: calls
-    P23-->>- P1: return
     P1->>+ P92: calls
     P92-->>- P1: return
     P1->>+ P93: calls
     P93-->>- P1: return
+    P1->>+ P15: calls
+    P15-->>- P1: return
     P1->>+ P94: calls
     P94-->>- P1: return
     P1->>+ P95: calls
@@ -367,6 +367,8 @@ sequenceDiagram
     P101-->>- P1: return
     P1->>+ P102: calls
     P102-->>- P1: return
+    P1->>+ P17: calls
+    P17-->>- P1: return
     P1->>+ P103: calls
     P103-->>- P1: return
     P1->>+ P104: calls

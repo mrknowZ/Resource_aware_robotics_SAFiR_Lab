@@ -1,5 +1,11 @@
 # UAV-Assisted Terrain Awareness — Project Briefing (as of 2026-10-04; updated 2026-10-06)
 
+**2026-10-06 audit update:** The current evidence and unresolved gates are consolidated in
+[`results/20261006_sprint/FINAL_REPORT.md`](../results/20261006_sprint/FINAL_REPORT.md). Both new simulated substep
+wheel-energy signals failed the unchanged validation criteria, so simulated Mp remains unavailable. E5's held-out
+test locations are disjoint, but its validation patches share runs with training patches. The 53-drive trajectory
+table is an outcome-label artifact, not a validated pre-drive trajectory predictor.
+
 **For:** another AI or researcher who needs the whole picture fast: the idea, what was done, what was found, and where
 the research is going. Everything here is backed by a file in this repository (paths given). **All results are from
 simulation**; none is a real-robot result. (Exception, marked: §6 lists the first real Jackal label result, which
