@@ -20,6 +20,9 @@ main up to baf0862, and holds the Week-8 decks v1 to v3.
   training. Wrappers now log wheel energy and convert it (plan amendment 2026-10-06). T0 parked: 0.0 J over 30 s.
   If the session was cut: check the log tail, then run `session2_track.sh --go D`, then `C`, then `run_analysis.sh`;
   restart the drone follower after each session.
+- **Screen video of every session (user request):** `tools/record_sim_screen.sh start experiments/20261006_power_validation_videos/<session>.webm`
+  before each session, `stop` after it. Session 1 is recording now (from 06:31 UTC; the earlier drives have only
+  the 1 Hz drone frames, which can be turned into a timelapse).
 - Planner drives prepared, not run: `results/20261006_planner_models/drive_models.sh` (ResNet18 + DINOv3 2.5 m-margin
   plans; the DINOv2 re-plan reproduces 09-30, 41.59 m). Run it after the validation sessions.
 
