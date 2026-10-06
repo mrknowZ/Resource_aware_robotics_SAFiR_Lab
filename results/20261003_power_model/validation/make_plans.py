@@ -25,6 +25,8 @@ SLOPES = {
     "C2": {"start": (-94.54, 110.36), "end": (-79.08, 114.50), "slope_deg": "6.19 / 6.2, 5.8 / 6.48 (collision)"},
     "C1": {"start": (-71.88, 81.71), "end": (-67.74, 97.16), "slope_deg": "7.54 / 6.54, 7.2 / not covered"},
     "C4": {"start": (-85.54, 105.36), "end": (-70.08, 109.50), "slope_deg": "4.37 / 4.38, 4.06 / 4.60 (collision, half)"},
+    # spare site of VALIDATION_PLAN.md section 3; replication site after the 2026-10-06 amendment (C1 stalls at 0.15)
+    "B": {"start": (32.1, 83.21), "end": (32.1, 99.21), "slope_deg": "6.81 / 6.76 (E150)"},
 }
 D0_CENTRE = (-290.0, 80.5)          # Track D site (flat 0.6 deg, bumps 0.01 m: results/20261002_third_location/ground_slope.json)
 

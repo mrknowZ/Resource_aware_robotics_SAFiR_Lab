@@ -234,3 +234,13 @@ capture wrappers (`validation/common.sh`, `session1_bare.sh`) now pass `--log-wh
 `validation/wheel_energy_to_power.py` on each capture, to write the `power.txt` / `power_info.json` interface of §2
 (the converter route §2 anticipated). The preflight now checks for this logger instead of a `power.txt` string. Tests,
 thresholds, sites, throttles and the decision rule are unchanged.
+
+**Amendment 2026-10-06 07:15 UTC (after session 1 drove; before any test was run on its data):** at the primary
+throttle 0.15, the replication site C1 (7.5°) stalls (3.4 m in 59 s, 0.06 m/s, all 3 drives). C4 (4.4°) crawls at
+0.20 m/s (both drives). Under the T1 exclusion rule (steady speed > 0.2 m/s below the governor) both sites drop out,
+so only C2 (6.2°, 0.74 m/s mean) and flat D0 remain. Per §3, the spare site **B** (6.8°) replaces C1 as the
+replication site: 3 uphill drives at the primary throttle, in a separate short session, with the same wrapper and
+logging. If B also stalls, T1 is reported INCONCLUSIVE (replication missing), as the plan already says. Disclosure:
+before this amendment I looked informally at three numbers, not the T1 statistic: C2 drive 1 energy (1,696 J) against
+m·g·Δh (8,056 J); the C2 drive 3 torque duty cycle; and the start-up energy of flat drive 1 (237 J against 190 J for
+½·m·v² at 500 kg). Thresholds, tests and the decision rule are unchanged.
