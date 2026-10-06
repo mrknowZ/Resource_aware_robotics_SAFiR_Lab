@@ -1,0 +1,92 @@
+== P_trac_ss: F0(flat, thr 0.15) = 4.76 N
+  C2 up   thr=0.15 ctl=fixed v=0.863 grade=6.25 f=0.192 H5=0.194
+  C2 up   thr=0.15 ctl=fixed v=0.862 grade=6.25 f=0.193 H5=0.194
+  C2 up   thr=0.15 ctl=fixed v=0.864 grade=6.25 f=0.192 H5=0.194
+  C4 up   thr=0.15 ctl=fixed v=0.865 grade=4.83 f=0.191 H5=0.194
+  C4 up   thr=0.15 ctl=fixed v=0.865 grade=4.83 f=0.194 H5=0.194
+  C2 up   thr=0.6 ctl=fixed v=0.853 grade=6.30 f=0.187 H5=0.192
+  C2 up   thr=0.6 ctl=fixed v=0.852 grade=6.29 f=0.187 H5=0.192
+  bin v 0.200-0.350: n=3 v=0.268 f_med=-1.530 IQR=-1.674..0.033 H5=0.000
+  bin v 0.350-0.447: n=8 v=0.398 f_med=0.946 IQR=0.208..1.957 H5=0.000
+  bin v 0.447-0.600: n=6 v=0.574 f_med=0.237 IQR=0.236..0.268 H5=0.129
+  bin v 0.820-0.900: n=237 v=0.860 f_med=0.190 IQR=0.176..0.201 H5=0.193
+== P_shaft_ss: F0(flat, thr 0.15) = 5.78 N
+  C2 up   thr=0.15 ctl=fixed v=0.863 grade=6.25 f=0.191 H5=0.194
+  C2 up   thr=0.15 ctl=fixed v=0.862 grade=6.25 f=0.194 H5=0.194
+  C2 up   thr=0.15 ctl=fixed v=0.864 grade=6.25 f=0.191 H5=0.194
+  C4 up   thr=0.15 ctl=fixed v=0.865 grade=4.83 f=0.198 H5=0.194
+  C4 up   thr=0.15 ctl=fixed v=0.865 grade=4.83 f=0.199 H5=0.194
+  C2 up   thr=0.6 ctl=fixed v=0.853 grade=6.30 f=19.287 H5=0.192
+  C2 up   thr=0.6 ctl=fixed v=0.852 grade=6.29 f=19.281 H5=0.192
+  bin v 0.200-0.350: n=3 v=0.268 f_med=0.098 IQR=0.045..1.135 H5=0.000
+  bin v 0.350-0.447: n=8 v=0.398 f_med=14.345 IQR=3.007..131.329 H5=0.000
+  bin v 0.447-0.600: n=6 v=0.574 f_med=0.531 IQR=0.500..0.571 H5=0.129
+  bin v 0.820-0.900: n=237 v=0.860 f_med=0.207 IQR=0.184..16.235 H5=0.193
+  DOWN 20261006_123819_pv_slope_C4_down_01_capt v=0.671 grade=3.81 f=0.142..0.157 H5=0.150
+  DOWN 20261006_123908_pv_slope_C4_down_02_capt v=0.670 grade=3.84 f=0.142..0.157 H5=0.150
+  T2 P_trac_ss pv_flat_01_capture thr=0.15 E=201 Ebrake=55 KE=195 ratio_reg=0.742 ratio_noEb=1.023
+  T2 P_trac_ss pv_flat_02_capture thr=0.15 E=201 Ebrake=9 KE=184 ratio_reg=1.042 ratio_noEb=1.090
+  T2 P_trac_ss pv_flat_03_capture thr=0.3 E=195 Ebrake=1042 KE=200 ratio_reg=-4.234 ratio_noEb=0.965
+  T2 P_trac_ss pv_flat_04_capture thr=0.3 E=187 Ebrake=422 KE=190 ratio_reg=-1.236 ratio_noEb=0.981
+  T2 P_trac_ss pv_flat_05_capture thr=0.6 E=189 Ebrake=814 KE=193 ratio_reg=-3.242 ratio_noEb=0.969
+  T2 P_trac_ss pv_flat_06_capture thr=0.6 E=182 Ebrake=793 KE=186 ratio_reg=-3.291 ratio_noEb=0.978
+  T2 P_shaft_ss pv_flat_01_capture thr=0.15 E=225 Ebrake=55 KE=195 ratio_reg=0.862 ratio_noEb=1.143
+  T2 P_shaft_ss pv_flat_02_capture thr=0.15 E=227 Ebrake=9 KE=184 ratio_reg=1.178 ratio_noEb=1.225
+  T2 P_shaft_ss pv_flat_03_capture thr=0.3 E=9620 Ebrake=1042 KE=200 ratio_reg=42.395 ratio_noEb=47.594
+  T2 P_shaft_ss pv_flat_04_capture thr=0.3 E=9488 Ebrake=422 KE=190 ratio_reg=47.310 ratio_noEb=49.527
+  T2 P_shaft_ss pv_flat_05_capture thr=0.6 E=35332 Ebrake=814 KE=193 ratio_reg=176.838 ratio_noEb=181.049
+  T2 P_shaft_ss pv_flat_06_capture thr=0.6 E=34301 Ebrake=793 KE=186 ratio_reg=178.846 ratio_noEb=183.115
+  20261006_122046_pv_parked01_capture      parked   T/clock=0.9863 dt=7.90ms ss/tick=1.064 fps=123.8 trac/wheel=[0, 0, 0, 0]
+  20261006_122253_pv_slope_C2_up_01_captur slope    T/clock=0.9984 dt=6.23ms ss/tick=1.794 fps=83.3 trac/wheel=[0, 0, 809, 805]
+  20261006_122352_pv_slope_C2_up_02_captur slope    T/clock=0.9956 dt=6.27ms ss/tick=1.759 fps=83.3 trac/wheel=[-1, -1, 808, 803]
+  20261006_122455_pv_slope_C2_up_03_captur slope    T/clock=0.9979 dt=6.27ms ss/tick=1.746 fps=83.3 trac/wheel=[-1, -1, 810, 804]
+  20261006_122605_pv_slope_C1_up_04_captur slope    T/clock=0.9486 dt=7.05ms ss/tick=1.408 fps=85.5 trac/wheel=[0, -1, 287, 532]
+  20261006_122749_pv_slope_C1_up_05_captur slope    T/clock=0.9548 dt=7.04ms ss/tick=1.422 fps=85.6 trac/wheel=[0, -1, 269, 524]
+  20261006_122931_pv_slope_C1_up_06_captur slope    T/clock=0.9537 dt=6.99ms ss/tick=1.433 fps=85.5 trac/wheel=[0, -1, 288, 534]
+  20261006_123117_pv_slope_C4_up_07_captur slope    T/clock=0.9352 dt=6.28ms ss/tick=1.666 fps=83.3 trac/wheel=[0, 0, 532, 740]
+  20261006_123302_pv_slope_C4_up_08_captur slope    T/clock=0.9323 dt=6.29ms ss/tick=1.667 fps=83.3 trac/wheel=[0, 0, 535, 740]
+  20261006_123445_pv_slope_C2_up_hi_01_cap slope    T/clock=0.9972 dt=6.28ms ss/tick=1.752 fps=83.3 trac/wheel=[-1, -1, 791, 786]
+  20261006_123550_pv_slope_C2_up_hi_02_cap slope    T/clock=0.9986 dt=6.32ms ss/tick=1.742 fps=83.3 trac/wheel=[-1, -1, 791, 787]
+  20261006_123819_pv_slope_C4_down_01_capt slope    T/clock=0.9880 dt=6.16ms ss/tick=1.802 fps=83.3 trac/wheel=[0, 0, -24, -14]
+  20261006_123908_pv_slope_C4_down_02_capt slope    T/clock=0.9877 dt=6.20ms ss/tick=1.756 fps=83.3 trac/wheel=[0, 0, -24, -14]
+  20261006_124102_pv_flat_01_capture       flat     T/clock=0.9994 dt=7.92ms ss/tick=1.092 fps=121.3 trac/wheel=[-1, -1, 83, 82]
+  20261006_124220_pv_flat_02_capture       flat     T/clock=0.9995 dt=7.81ms ss/tick=1.086 fps=124.7 trac/wheel=[-1, -1, 65, 66]
+  20261006_124339_pv_flat_03_capture       flat     T/clock=1.0000 dt=7.91ms ss/tick=1.094 fps=121.3 trac/wheel=[-1, -1, 79, 77]
+  20261006_124458_pv_flat_04_capture       flat     T/clock=1.0005 dt=7.73ms ss/tick=1.083 fps=125.0 trac/wheel=[-1, -1, 61, 60]
+  20261006_124617_pv_flat_05_capture       flat     T/clock=0.9997 dt=7.88ms ss/tick=1.091 fps=121.2 trac/wheel=[-1, -1, 79, 77]
+  20261006_124737_pv_flat_06_capture       flat     T/clock=0.9996 dt=7.80ms ss/tick=1.081 fps=123.9 trac/wheel=[-1, -1, 61, 60]
+  20261006_124855_pv_flat_07_capture       flat     T/clock=1.0009 dt=7.87ms ss/tick=1.094 fps=122.9 trac/wheel=[-1, -1, 68, 67]
+  20261006_125015_pv_flat_08_capture       flat     T/clock=1.0005 dt=7.86ms ss/tick=1.088 fps=123.0 trac/wheel=[-1, -1, 49, 51]
+  20261006_125136_pv_turn_01_capture       turn     T/clock=0.9999 dt=7.69ms ss/tick=1.112 fps=121.6 trac/wheel=[-2, 0, 153, 163]
+  20261006_125325_pv_turn_02_capture       turn     T/clock=1.0001 dt=7.80ms ss/tick=1.115 fps=120.4 trac/wheel=[-2, -4, 132, 120]
+  20261006_125505_pv_turn_03_capture       turn     T/clock=0.9999 dt=7.79ms ss/tick=1.115 fps=120.8 trac/wheel=[-2, 0, 181, 187]
+  20261006_125653_pv_turn_04_capture       turn     T/clock=1.0000 dt=7.76ms ss/tick=1.119 fps=121.0 trac/wheel=[-2, -3, 171, 163]
+  20261006_125846_pv_turn_05_capture       turn     T/clock=0.9999 dt=7.73ms ss/tick=1.113 fps=121.0 trac/wheel=[-2, 0, 154, 164]
+  20261006_130027_pv_turn_06_capture       turn     T/clock=0.9999 dt=7.74ms ss/tick=1.118 fps=121.1 trac/wheel=[-3, -4, 131, 119]
+  20261006_130208_pv_turn_07_capture       turn     T/clock=1.0004 dt=7.76ms ss/tick=1.112 fps=121.1 trac/wheel=[-2, 0, 181, 188]
+  20261006_130356_pv_turn_08_capture       turn     T/clock=1.0001 dt=7.77ms ss/tick=1.110 fps=122.0 trac/wheel=[-2, -4, 171, 162]
+  20261006_130604_pv_tD_fxP_01_capture     terrain  T/clock=1.0008 dt=7.02ms ss/tick=1.481 fps=85.8 trac/wheel=[-1, -1, 1004, 1084]
+  20261006_130723_pv_tD_fxP_02_capture     terrain  T/clock=0.9993 dt=7.67ms ss/tick=1.265 fps=111.1 trac/wheel=[-1, -1, 1498, 1645]
+  20261006_130843_pv_tD_fxP_03_capture     terrain  T/clock=1.0000 dt=6.70ms ss/tick=1.584 fps=83.9 trac/wheel=[-1, -1, 1957, 2186]
+  20261006_131003_pv_tD_fxP_04_capture     terrain  T/clock=0.9999 dt=7.65ms ss/tick=1.266 fps=111.1 trac/wheel=[-1, -1, 1138, 1092]
+  20261006_131122_pv_tD_fxP_05_capture     terrain  T/clock=0.9998 dt=6.97ms ss/tick=1.480 fps=87.6 trac/wheel=[-1, -1, 1758, 1830]
+  20261006_131242_pv_tD_fxP_06_capture     terrain  T/clock=1.0000 dt=7.73ms ss/tick=1.240 fps=111.1 trac/wheel=[-1, -1, 1738, 1690]
+  20261006_131400_pv_tD_fx3_01_capture     terrain  T/clock=1.0010 dt=6.88ms ss/tick=1.542 fps=83.5 trac/wheel=[-1, -1, 1489, 1617]
+  20261006_131520_pv_tD_fx3_02_capture     terrain  T/clock=0.9996 dt=7.62ms ss/tick=1.280 fps=111.1 trac/wheel=[-1, -1, 1094, 1253]
+  20261006_131639_pv_tD_fx3_03_capture     terrain  T/clock=1.0010 dt=6.84ms ss/tick=1.553 fps=83.4 trac/wheel=[-2, -2, 1928, 2123]
+  20261006_131801_pv_tD_fx3_04_capture     terrain  T/clock=1.0005 dt=7.69ms ss/tick=1.258 fps=111.1 trac/wheel=[-1, -1, 1247, 1395]
+  20261006_131921_pv_tD_fx6_01_capture     terrain  T/clock=1.0003 dt=6.85ms ss/tick=1.548 fps=84.0 trac/wheel=[-1, -1, 1366, 1531]
+  20261006_132040_pv_tD_fx6_02_capture     terrain  T/clock=0.9995 dt=7.58ms ss/tick=1.305 fps=111.1 trac/wheel=[-1, 0, 1114, 1034]
+  20261006_132156_pv_tD_fx6_03_capture     terrain  T/clock=0.9980 dt=6.82ms ss/tick=1.548 fps=84.2 trac/wheel=[-1, -1, 1959, 2100]
+  20261006_132317_pv_tD_fx6_04_capture     terrain  T/clock=1.0008 dt=7.63ms ss/tick=1.279 fps=111.1 trac/wheel=[-1, -1, 1994, 2236]
+  20261006_132437_pv_tD_pi_01_capture      terrain  T/clock=0.9997 dt=6.45ms ss/tick=1.718 fps=83.3 trac/wheel=[-1, -1, 1445, 1604]
+  20261006_132556_pv_tD_pi_02_capture      terrain  T/clock=0.9993 dt=7.24ms ss/tick=1.408 fps=95.3 trac/wheel=[-1, -1, 1442, 1544]
+  20261006_132716_pv_tD_pi_03_capture      terrain  T/clock=0.9755 dt=6.28ms ss/tick=1.890 fps=83.3 trac/wheel=[-2, -1, 228, 238]
+  20261006_132811_pv_tD_pi_04_capture      terrain  T/clock=0.9999 dt=6.43ms ss/tick=1.868 fps=83.3 trac/wheel=[-1, -1, 2024, 2320]
+  20261006_132932_pv_tD_fps40_01_capture   terrain  T/clock=0.9969 dt=8.33ms ss/tick=2.990 fps=40.5 trac/wheel=[-1, -1, 1193, 1169]
+  20261006_133051_pv_tD_fps40_02_capture   terrain  T/clock=0.9977 dt=8.33ms ss/tick=2.993 fps=41.7 trac/wheel=[-1, -1, 1021, 1073]
+  20261006_133318_pv_tC_fxP_01_capture     terrain  T/clock=0.9980 dt=6.41ms ss/tick=1.985 fps=82.7 trac/wheel=[-1, -1, 796, 844]
+  20261006_133443_pv_tC_fxP_02_capture     terrain  T/clock=0.9997 dt=6.33ms ss/tick=1.958 fps=83.3 trac/wheel=[-1, -1, 2943, 2936]
+  20261006_133602_pv_tC_fxP_03_capture     terrain  T/clock=0.9989 dt=6.44ms ss/tick=1.999 fps=81.7 trac/wheel=[-1, 0, 1772, 1944]
+  20261006_133730_pv_tC_fxP_04_capture     terrain  T/clock=0.9841 dt=6.30ms ss/tick=1.986 fps=83.3 trac/wheel=[-1, -1, 1702, 1944]
+  20261006_133844_pv_tC_fxP_05_capture     terrain  T/clock=0.9983 dt=6.45ms ss/tick=1.991 fps=81.4 trac/wheel=[-1, -1, 1776, 1883]

@@ -318,3 +318,21 @@
   `'field' in vars(state)`.
 - **Evidence:** `results/20261003_power_model/WORKLOG.md` (Power-implementer), `plugin_patch.diff`; backup of the
   pre-C1 plugin at `/home/holetown/hercules_ws/backup_plugin_20261004/`.
+
+### Simulated wheel energy sees only ~19 % of slope work: Chaos suspension "anti-slide" carries the rest (2026-10-06)
+- **What happened:** both substep energy signals failed the pre-registered slope test T1 (wheels saw 0.19 of m·g·Δh),
+  energy closure T6, acceleration T2 and frame-rate T7 (`results/20261006_sprint/ENERGY_VERDICT.md`).
+- **Why:** UE 5.4 Chaos `PBDSuspensionConstraints.cpp:384-401` blends the suspension's surface normal toward world-up
+  below `p.Chaos.Suspension.SlopeSpeedBlendThreshold` (10 mph = 4.47 m/s) on slopes flatter than the slope threshold
+  ("stop vehicles sliding slowly down steep slopes"). The suspension then holds part of gravity's along-slope pull; the
+  wheels do only ≈ v / 4.47 m/s of the climbing work. Prediction 0.192–0.194 at 0.86 m/s vs measured 0.187–0.194 uphill
+  (7 drives); 0.150 vs 0.142–0.157 downhill at 0.67 m/s — a speed-dependent fraction, not a unit or mass error (units and
+  force path checked correct). The per-tick signal (0.185) had the same cause. T2 traction passes (0.965–1.090) once the
+  pre-registered E_brake term is dropped (braking is already inside P_trac). The shaft signal is not physical above
+  throttle 0.15 (wheel spin reset each substep, `WheelSystem.cpp:209`). T7: physics dt varies 6.2–8.3 ms with frame rate;
+  effect size not established.
+- **How found:** source reading + `results/20261006_energy_rootcause/analyze_rootcause.py` on the preserved captures.
+- **Fix (proposed, not applied):** `p.Chaos.Suspension.SlopeThreshold=1.01` (disables the blend; check parked creep on
+  slopes), fixed physics dt, traction signal only with E_brake = 0 pre-registered; then a fresh full T0–T7 validation
+  (+ slope site B, Track-C run 6, slope speed sweep 0.3/0.6/0.85 m/s, ≥ 3 frame-rate repeats). Existing captures stay
+  failed evidence; never rescale them.
