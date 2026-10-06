@@ -42,3 +42,10 @@ area inside the survey region and all cells (`geometric_predictors.py validate`,
   (`scripts/trajectory_test.py run`, unchanged training set) predicting T, mean Mz, Momega, ΔV, tilt for these 12
   drives against the same baselines as the trajectory test. Reported, not a pass/fail gate (layout already used).
 - A failed hypothesis is reported as failed. A collision, stuck drive or gate failure is kept and reported.
+
+## Amendments
+- **A1 (2026-10-06 ≈ 23:00 UTC, before any drive).** The simulator had been closed after the trajectory test, so the
+  held-out layout no longer exists in the scene. It is rebuilt (seed 1, order coarse_rock,fine_gravel,smooth, ground
+  cache of the record) with the Husky parked at (9, 9), and the drives start only if the rebuilt object list is
+  identical to `results/20260926_test_track_heldout/layout_objects.json` (same check as the trajectory capture set).
+  The region labels then use the rebuilt layout folder. Nothing else changes.
