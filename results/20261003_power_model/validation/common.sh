@@ -51,7 +51,7 @@ start_out() {   # $1 = session name -> OUT folder with manifest + log
 wait_render() {
     [ $GO -eq 1 ] || return 0
     local w=0 r
-    until r=$("$PY" "$PROBE" 45 2>&1); do
+    until r=$("$PY" "$PROBE" "${RENDER_MIN:-45}" 2>&1); do   # RENDER_MIN: 35 under t.MaxFPS 40 (T7), else 45
         [ $((w % 10)) -eq 0 ] && say "  waiting for render rate: $(echo "$r" | tail -1)"
         w=$((w+1)); sleep 30
     done

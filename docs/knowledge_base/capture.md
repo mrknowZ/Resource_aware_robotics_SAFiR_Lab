@@ -174,3 +174,13 @@
 - **Evidence:** `experiments/20261002_032037_pcD_run06_capture`, `..._032152_pcD_run07_...`, `..._032307_pcD_run08_...`
   (check.json, FAIL imu 28.6/27.5/29.6 /s) vs `..._031921_pcD_run05_capture` (PASS 73.1/s);
   `results/20261002_paper_completion/WORKLOG.md` section W1.
+
+### A render-rate wait can never pass when the frame rate is capped below it (2026-10-06)
+
+- **What happened:** power-validation session 2 sat for 26 minutes in "waiting for render rate" at the T7 step.
+  Nothing was driven.
+- **Why:** the wrappers wait for ≥ 45 genuine IMU updates/s before each drive. T7 sets `t.MaxFPS 40`, which caps the
+  IMU near 40/s, so the condition can never be true.
+- **How it was found:** the session log showed the probe at 40.2/s every 6 minutes, and no capture process.
+- **Fix:** the wait threshold is `RENDER_MIN` (default 45) in `results/20261003_power_model/validation/common.sh`;
+  the T7 block sets 35. Any wait gate must be reachable under every condition the session sets.

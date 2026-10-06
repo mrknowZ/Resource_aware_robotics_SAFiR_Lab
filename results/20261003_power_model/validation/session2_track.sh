@@ -55,8 +55,10 @@ if [ "$LOC" = D ]; then
     for i in 1 2 3 4; do lane pv_tD_pi_ "\"controller\": \"pi\"" $i --min-throttle 0.02; done
     say "## T7 frame rate: lanes 1-2 again at fixed $PRIMARY with t.MaxFPS 40, then restore"
     console "t.MaxFPS 40"
+    RENDER_MIN=35   # the IMU rate is capped near 40/s at 40 fps; the default 45/s wait never ends (deadlock 2026-10-06)
     for i in 1 2; do lane pv_tD_fps40_ "\"controller\": \"fixed\", \"fixed_throttle\": $PRIMARY, \"fps_cap\": 40" $i --fixed-throttle $PRIMARY; done
     console "t.MaxFPS 0"
+    unset RENDER_MIN
 else
     say "## T3 replication at Track C: fixed $PRIMARY, 6 lanes"
     for i in 1 2 3 4 5 6; do lane pv_tC_fxP_ "\"controller\": \"fixed\", \"fixed_throttle\": $PRIMARY" $i --fixed-throttle $PRIMARY; done
