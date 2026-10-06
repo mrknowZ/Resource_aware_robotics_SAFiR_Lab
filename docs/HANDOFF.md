@@ -1,41 +1,19 @@
-# Handoff — 2026-10-06 (02:25 UTC) — session may stop (credit limit, resets ≈ 17 min)
+# Handoff — 2026-10-06 (18:43 UTC)
 
-Previous handoff: `docs/handoffs/HANDOFF_2026-10-04.md`. Branch for simulation work: **main** (local main has 6
-commits not pushed). Field/report work lives on `field/jackal-s1-s2-labels-20261004`; it is pushed, contains all of
-main up to baf0862, and holds the Week-8 decks v1 to v3.
+## Verified in this session
 
-## Verified (with evidence)
-- **Blur investigation H8(d) finished.** The runs ended 2026-10-04 08:35 UTC; the report was regenerated today.
-  With run-grouped folds the blur effect is −0.010 / +0.003 / +0.017 (G1 / G2 / G3). So E3's "blur helps" came from
-  the protocol-P same-run neighbour leak. Without the leak the drone ResNet18 only matches a surface oracle
-  (within-surface ρ ≈ 0). Evidence: `results/20261003_blur_investigation/WORKLOG.md` Steps 9 to 10,
-  `gpu/H8d_REPORT.md`; commit 3c55194; knowledge base `evaluation.md`.
-- **Caution for decks:** v2 slide 16 ("same site: ResNet18 lowest error") uses protocol-P numbers, which this leak
-  inflates. The v3 deck uses map / drive results instead.
+- **Energy gate FAIL, both substep signals.** `results/20261006_sprint/ENERGY_VERDICT.md` and `energy_partial/{P_shaft_ss,P_trac_ss}/validation_report.json`: 54 captures listed, 53 accepted, one failed power-gap gate; Track-C run 6 and slope-B session missing. Both fail T1/T2/T6/T7 unchanged criteria. No validated simulated Mp. Original sampled-wheel gate also failed.
+- **E5 strict synthetic test recomputed.** `results/20261006_sprint/recompute_e5.py` writes `RECOMPUTED_E5.json` from saved predictions: drone Mz RMSE 0.403/0.417/0.407 (ResNet18/DINOv2/DINOv3) versus front 0.549/0.543/0.528, constant 0.701. `DATASET_AUDIT.json`: test locations disjoint; training and validation share runs. Protocol P is not generalization evidence.
+- **Planner reproduction and targeted tests.** `scripts/plan_multiobjective.py reproduce` returned `REPRODUCED` for three saved plans (`results/20261006_sprint/planner_reproduction/reproduction.json`). `PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q scripts/tests/test_trajectory_outcomes.py ml/costmap/test_multiobjective.py`: 40 passed. Existing 53-drive table has 671 outcome windows, no LiDAR windows; pre-drive heads are not validated.
+- **Geometry and field limits.** `results/20261006_geometric_predictors/validation_seed0/validation.json` checks ray casting at measured poses, with clearance errors up to −1.024 m. Field branch `field/jackal-s1-s2-labels-20261004` at `33dafd6` was inspected read-only; asphalt/grass comparison is confounded by site/date, and raw bags were not rerun here.
+- **Graphify:** rebuilt offline and `scripts/build_knowledge_graph.py --check` returned `CURRENT: 225 source hashes match`. Graph artifacts reflect the current worktree, including pre-existing uncommitted source.
 
-## Running now
-- Simulator ON with the **new plugin** (HERCULES54 `substep-energy` ce52a62e, deployed 16:15 UTC; per-physics-substep
-  wheel energy `energy_ss_*`; live-checked: 169 substeps/s, integrated time = wall time, parked 0 J). Rollback to the
-  previous build: `results/20261006_substep_energy/rollback_to_c1.sh` (backup `~/hercules_ws/backup_plugin_20261006_c1`).
-- **Validation re-run with the new signals in progress:** `validation/run_all_sessions_ss.sh` → log `validation/ss_all.log`,
-  per-session `<name>_ss.log`, videos `experiments/20261006_power_validation_videos/ss_*.webm`, manifests `validation/runs/`.
-  Then: make-up drives for any missing ones (the `session_makeup.sh` pattern), restart the follower, and run
-  `analyze_power_validation.py --signal P_shaft_ss` (primary) and `--signal P_trac_ss` (secondary) on all new manifests
-  (plan amendment 2026-10-06 12:30 UTC; expectations to score unedited). GPU_HOLD present.
-- Done today: blur H8(d) analysed (3c55194); first power validation = NOT validated (bf88127); planner drives ResNet18 /
-  DINOv3 −95 % (aab7ea6); trajectory-model figure (a8525c2).
+## Changed and preserved
 
-## Next steps (in order, user asked: finish simulation work: power, planner, training)
-1. **Power validation** (`results/20261003_power_model/VALIDATION_PLAN.md`, ≈ 2 h, pre-registered; plugin a1c0b145
-   deployed). First the T7 frame-rate test (counter ≈ 582 W vs sampled ≈ 145 W on pv_governor02). Then session 1 bare
-   (`validation/session1_bare.sh`, dry run first, `--go` to drive; needs GPU_HOLD) and session 2 (`session2_track.sh D`,
-   then C). Analysis: `validation/run_analysis.sh`. Project rule: the drives place the Husky by script at the
-   pre-chosen sites; confirm with the user before driving; restart the drone follower after each session.
-2. If validated: wheel energy becomes the simulated Mp; build datasets and train the power model (DINO / ResNet18).
-3. **Planner:** drive the ResNet18 and DINOv3 planned paths
-   (`results/20261005_week08_presentation/plans/*_s0/drive_plan.json`; only DINOv2's was driven on 09-30); then
-   prototype Nav2 in simulation (drone cost map as a costmap layer).
-4. E5 htrack variant (datasets `*_ACD_htrack` exist, not trained); write E5 into FINAL_REPORT / briefing / outline.
+- Commit `b089e17` adds `results/20261006_sprint/` (final report, presentation, architecture, completion matrix, energy evidence, reproducibility commands, field checklist), knowledge-base entries, briefing pointer and refreshed Graphify artifacts. Nothing pushed.
+- Pre-existing modified `scripts/trajectory_outcomes.py` and `scripts/tests/test_trajectory_outcomes.py`, and the many untracked captures/scripts/results, remain in place. No branch switch, retraining, robot motion, simulator restart, or data deletion. The 2026-09-17 fabricated-data quarantine remains preserved.
+- UnrealEditor was still running at handoff; the substep validation wrapper was not running. No known scheduled job was started here.
 
-## Open blockers
-- None technical. Real-data training waits for drone video (field session 3).
+## Open blockers and next gate
+
+The trajectory and multiobjective acceptance gates need genuinely pre-drive held-out-layout predictions and matched driven outcomes. First freeze a grouped test and tolerances, capture independent LiDAR-enabled routes at varied speed/curvature, and compare learned time/speed/tilt and geometric area/clearance with the plan's baselines. Keep energy weight zero until a physics fix passes a fresh full T0–T7 validation. Real aerial evaluation needs operator-driven interleaved multisite Jackal data and registration. Original Phase 1/frontier/resource-reserve integration remains open. Start with `results/20261006_sprint/FINAL_REPORT.md` and `COMPLETION_MATRIX.md`.
