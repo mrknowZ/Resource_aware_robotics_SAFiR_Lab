@@ -1,0 +1,182 @@
+[
+ {
+  "plan": "results/20260930_costmap_drive_test/plan_dinov2_s0/drive_plan.json",
+  "costmap_dir": "results/20260930_costmap_heldout/seed0/dinov2",
+  "inflate": 1.5,
+  "layer_masks_identical_to_saved": {
+   "obstacles": true,
+   "fence": true,
+   "unknown": true,
+   "raw": true,
+   "seen": true
+  },
+  "results": {
+   "dijkstra": {
+    "length_m": 42.18,
+    "ref_length_m": 42.18,
+    "cost": 16.093476717229304,
+    "ref_cost_costmap_dijkstra": 16.093476717229304,
+    "cells_identical_to_costmap_dijkstra": true,
+    "waypoints_identical": true
+   },
+   "astar": {
+    "length_m": 42.18,
+    "ref_length_m": 42.18,
+    "cost": 16.093476717229304,
+    "ref_cost_costmap_dijkstra": 16.093476717229304,
+    "cells_identical_to_costmap_dijkstra": false,
+    "waypoints_identical": true
+   },
+   "dijkstra_vref0.9": {
+    "length_m": 42.18,
+    "waypoints_identical": true,
+    "cells_identical_to_costmap_dijkstra": true,
+    "reference_cost_of_this_path_minus_optimum": 0.0
+   }
+  }
+ },
+ {
+  "plan": "results/20260930_costmap_drive_test/plan_dinov2_s0_inflate2p5/drive_plan.json",
+  "costmap_dir": "results/20260930_costmap_heldout/seed0/dinov2",
+  "inflate": 2.5,
+  "layer_masks_identical_to_saved": {
+   "obstacles": true,
+   "fence": true,
+   "unknown": true,
+   "raw": true,
+   "seen": true
+  },
+  "results": {
+   "dijkstra": {
+    "length_m": 41.59,
+    "ref_length_m": 41.59,
+    "cost": 16.927127799417246,
+    "ref_cost_costmap_dijkstra": 16.927127799417246,
+    "cells_identical_to_costmap_dijkstra": true,
+    "waypoints_identical": true
+   },
+   "astar": {
+    "length_m": 41.59,
+    "ref_length_m": 41.59,
+    "cost": 16.927127799417246,
+    "ref_cost_costmap_dijkstra": 16.927127799417246,
+    "cells_identical_to_costmap_dijkstra": false,
+    "waypoints_identical": true
+   },
+   "dijkstra_vref0.9": {
+    "length_m": 41.59,
+    "waypoints_identical": true,
+    "cells_identical_to_costmap_dijkstra": true,
+    "reference_cost_of_this_path_minus_optimum": 0.0
+   }
+  }
+ },
+ {
+  "plan": "results/20261006_planner_models/plan_resnet18_s0_inflate2p5/drive_plan.json",
+  "costmap_dir": "results/20260930_costmap_heldout/seed0/resnet18",
+  "inflate": 2.5,
+  "layer_masks_identical_to_saved": {
+   "obstacles": true,
+   "fence": true,
+   "unknown": true,
+   "raw": true,
+   "seen": true
+  },
+  "results": {
+   "dijkstra": {
+    "length_m": 40.76,
+    "ref_length_m": 40.76,
+    "cost": 17.21731408449713,
+    "ref_cost_costmap_dijkstra": 17.21731408449713,
+    "cells_identical_to_costmap_dijkstra": true,
+    "waypoints_identical": true
+   },
+   "astar": {
+    "length_m": 40.76,
+    "ref_length_m": 40.76,
+    "cost": 17.21731408449713,
+    "ref_cost_costmap_dijkstra": 17.21731408449713,
+    "cells_identical_to_costmap_dijkstra": false,
+    "waypoints_identical": true
+   },
+   "dijkstra_vref0.9": {
+    "length_m": 40.76,
+    "waypoints_identical": true,
+    "cells_identical_to_costmap_dijkstra": true,
+    "reference_cost_of_this_path_minus_optimum": 0.0
+   }
+  }
+ },
+ {
+  "plan": "results/20261006_planner_models/plan_dinov2_s0_inflate2p5/drive_plan.json",
+  "costmap_dir": "results/20260930_costmap_heldout/seed0/dinov2",
+  "inflate": 2.5,
+  "layer_masks_identical_to_saved": {
+   "obstacles": true,
+   "fence": true,
+   "unknown": true,
+   "raw": true,
+   "seen": true
+  },
+  "results": {
+   "dijkstra": {
+    "length_m": 41.59,
+    "ref_length_m": 41.59,
+    "cost": 16.927127799417246,
+    "ref_cost_costmap_dijkstra": 16.927127799417246,
+    "cells_identical_to_costmap_dijkstra": true,
+    "waypoints_identical": true
+   },
+   "astar": {
+    "length_m": 41.59,
+    "ref_length_m": 41.59,
+    "cost": 16.927127799417246,
+    "ref_cost_costmap_dijkstra": 16.927127799417246,
+    "cells_identical_to_costmap_dijkstra": false,
+    "waypoints_identical": true
+   },
+   "dijkstra_vref0.9": {
+    "length_m": 41.59,
+    "waypoints_identical": true,
+    "cells_identical_to_costmap_dijkstra": true,
+    "reference_cost_of_this_path_minus_optimum": 0.0
+   }
+  }
+ },
+ {
+  "plan": "results/20261006_planner_models/plan_dinov3_s0_inflate2p5/drive_plan.json",
+  "costmap_dir": "results/20260930_costmap_heldout/seed0/dinov3",
+  "inflate": 2.5,
+  "layer_masks_identical_to_saved": {
+   "obstacles": true,
+   "fence": true,
+   "unknown": true,
+   "raw": true,
+   "seen": true
+  },
+  "results": {
+   "dijkstra": {
+    "length_m": 40.76,
+    "ref_length_m": 40.76,
+    "cost": 17.34505710231142,
+    "ref_cost_costmap_dijkstra": 17.34505710231142,
+    "cells_identical_to_costmap_dijkstra": true,
+    "waypoints_identical": true
+   },
+   "astar": {
+    "length_m": 40.76,
+    "ref_length_m": 40.76,
+    "cost": 17.34505710231142,
+    "ref_cost_costmap_dijkstra": 17.34505710231142,
+    "cells_identical_to_costmap_dijkstra": false,
+    "waypoints_identical": true
+   },
+   "dijkstra_vref0.9": {
+    "length_m": 40.76,
+    "waypoints_identical": true,
+    "cells_identical_to_costmap_dijkstra": false,
+    "reference_cost_of_this_path_minus_optimum": 0.0
+   }
+  }
+ }
+]
