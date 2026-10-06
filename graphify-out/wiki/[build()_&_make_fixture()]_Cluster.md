@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 61 nodes · cohesion 0.06
+> 66 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -24,12 +24,12 @@
 - [test_view_ranking_projects_xy_not_yx()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L110) (6 connections)
 - [loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L1) (5 connections)
 - [finite_array()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L16) (5 connections)
+- [test_scripted_import_does_not_certify_unknown_clock()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L79) (5 connections)
 - [write_fold()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L42) (4 connections)
-- [test_patches_match_ground_truth_texture()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py#L229) (4 connections)
 - [test_mp_sim_absent_where_log_does_not_cover_window()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L162) (4 connections)
 - [test_mp_sim_constant_control_gives_known_value()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L148) (4 connections)
 - [test_multi_view_lists_every_valid_view()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L172) (4 connections)
-- *... and 36 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
@@ -40,6 +40,7 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py)
 - [/home/holetown/resource_aware_exploration/scripts/loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py)
 - [/home/holetown/resource_aware_exploration/scripts/split_cv.py](file:///home/holetown/resource_aware_exploration/scripts/split_cv.py)
@@ -49,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 149 (51%)
-- INFERRED: 146 (49%)
+- EXTRACTED: 155 (50%)
+- INFERRED: 154 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

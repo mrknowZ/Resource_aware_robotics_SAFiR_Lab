@@ -69,3 +69,15 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   pattern, so pkill signalled its own shell (same cause as W6's "spurious GPU-guard pauses" from `pgrep -f`).
 - **Fix:** stop processes by PID (`pgrep -f` → check → `kill <pid>`), or a pattern that cannot match the caller
   (e.g. `pkill -f '[d]rone_follow.py'`). Evidence: `results/20261002_paper_completion/WORKLOG.md` (E4 drive start).
+
+### Screen video stopped after 0.8 s: X BadMatch in X_ShmGetImage (2026-10-06)
+- **What happened:** the model-demo video `experiments/20261006_193947_model_demo_video/demo.webm` holds 0.8 s; the
+  drives ran 3 min. `demo.gst.log`: `X Error … BadMatch … X_ShmGetImage`.
+- **Why:** `tools/record_sim_screen.sh` captured the Unreal window by xid; XShmGetImage on a window fails with BadMatch
+  when the window is moved, resized, minimised or partly off screen during the recording (the user had RViz open and
+  was switching windows). gst-launch then exits, and the script did not notice.
+- **How found:** gst log + `gst-discoverer-1.0` duration; an 8 s re-test by xid on the untouched window worked.
+- **Fix:** capture the window's screen rectangle from the root window (`ximagesrc startx/starty/endx/endy`), which
+  cannot hit that error, and check the recorder is still alive 2 s after start. **Caveat (both methods):** whatever is
+  on top of that rectangle is recorded — a re-test recorded a chat window that covered the simulator (deleted). Keep
+  the simulator window on top while recording. Evidence: 7 s 960×540 test file after the change.

@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -40,11 +41,20 @@ def reference_en(cap):
     return [[e0, n0], [e1, n1]], r
 
 
+def drive_key(name):
+    """Drive name as in trajectory_outcomes' CSVs: capture folder without the 'YYYYMMDD_HHMMSS_' prefix and '_capture'."""
+    n = Path(name).name
+    n = re.sub(r'^\d{8}_\d{6}_', '', n)
+    return n[:-len('_capture')] if n.endswith('_capture') else n
+
+
 def cmd_refs(a):
     out, plans = {}, {}
     for cap in a.captures:
         en, r = reference_en(cap)
-        name = Path(cap).name
+        name = drive_key(cap)
+        if name in out:
+            raise SystemExit(f'duplicate drive name {name}: {out[name]["capture"]} and {cap}')
         out[name] = dict(capture=cap, layout_seed=r.get('layout_seed'), v_ref=r.get('speed_m_s'),
                          fixed_throttle=r.get('fixed_throttle'), ref_en=en)
         plans.setdefault(str(r.get('layout_seed')), {'paths': {}})['paths'][name] = {'waypoints_en': en}
@@ -159,7 +169,7 @@ def cmd_run(a):
         by_drive.setdefault(r['drive'], []).append(r)
     skipped = 0
     for drive, R in by_drive.items():
-        ref = refs.get(Path(drive).name)
+        ref = refs.get(drive_key(drive))
         if ref is None or str(ref['layout_seed']) == '1':      # no reference, or held-out layout (never trains)
             skipped += 1; continue
         cm = cmaps.get(str(ref['layout_seed']))
@@ -192,14 +202,18 @@ def cmd_run(a):
     tseg = list(csv.DictReader(open(a.test_segments)))
     out_rows = []
     for drive, d in drives.items():
-        ref = refs[Path(drive).name]
+        ref = refs[drive_key(drive)]
         rows = ref_segments(ref['ref_en'], ref['v_ref'], ref['fixed_throttle'], cmaps.get(str(ref['layout_seed'])))
         Xt_ref = np.array([[q['v_reach'], q['kappa'], q['fixed'], q['first'], q['last']] for q in rows])
         Xt_img = np.c_[np.array([[q['cm_mean'], q['cm_max']] for q in rows]), Xt_ref]
         L = np.array([q['length'] for q in rows]); vr = np.array([q['v_reach'] for q in rows])
         pred = {}
+        no_cm = ~np.isfinite(Xt_img).all(1)       # segment outside the drone survey: image-free head (amendment A1)
         for kind, X in (('img', Xt_img), ('ref', Xt_ref)):
             P = {t: heads[(kind, t)](X) for t in TARGETS}
+            if kind == 'img' and no_cm.any():
+                for t in TARGETS:
+                    P[t][no_cm] = heads[('ref', t)](Xt_ref[no_cm])
             r_hat = np.clip(P['ratio_reach'], 0.05, 1.5)
             pred[kind] = dict(T=float((L / (r_hat * vr)).sum()), Mz=float((P['Mz'] * L).sum() / L.sum()),
                               Momega=float((P['Momega'] * L).sum() / L.sum()), dV=float(((1 - r_hat) * vr * L).sum() / L.sum()),
@@ -219,7 +233,8 @@ def cmd_run(a):
                     d_min=float(np.nanmin([fl(w, 'd_min') for w in W])) if any(np.isfinite(fl(w, 'd_min')) for w in W) else np.nan,
                     area=float(np.nansum([fl(w, 'area_new_m2') for w in W])))
         out_rows.append(dict(drive=drive, layout_seed=ref['layout_seed'], v_ref=ref['v_ref'], fixed=ref['fixed_throttle'],
-                             length_ref=float(L.sum()), n_seg=len(rows), meas=meas, pred=pred))
+                             length_ref=float(L.sum()), n_seg=len(rows), n_seg_no_costmap=int(no_cm.sum()), meas=meas, pred=pred))
+    info['segments_without_costmap'] = {drive_key(r['drive']): r['n_seg_no_costmap'] for r in out_rows if r['n_seg_no_costmap']}
 
     # ---- scores (pre-registered rule: image head vs EACH baseline, drive-level MAE, bootstrap by drive)
     scores = {}
@@ -240,13 +255,13 @@ def cmd_run(a):
         gp = {name: v for lab in g.values() for name, v in lab['paths'].items()}
         ok_a, ok_d, n_d, rows = 0, 0, 0, []
         for r in out_rows:
-            p = gp.get(Path(r['drive']).name)
+            p = gp.get(drive_key(r['drive']))
             if p is None:
                 continue
             ea = (p['area_m2'] - r['meas']['area']) / r['meas']['area'] * 100 if r['meas']['area'] else np.nan
             ed = (p['d_min_sim_m'] - r['meas']['d_min']) if (p.get('d_min_sim_m') is not None and np.isfinite(r['meas']['d_min'])) else np.nan
             ok_a += abs(ea) <= 10; n_d += np.isfinite(ed); ok_d += (np.isfinite(ed) and abs(ed) <= 0.75)
-            rows.append(dict(drive=Path(r['drive']).name, area_pred=p['area_m2'], area_meas=r['meas']['area'], area_err_pct=ea,
+            rows.append(dict(drive=drive_key(r['drive']), area_pred=p['area_m2'], area_meas=r['meas']['area'], area_err_pct=ea,
                              dmin_pred=p.get('d_min_sim_m'), dmin_meas=r['meas']['d_min'], dmin_err_m=ed))
         N = len(rows)
         scores['geometry'] = dict(n=N, area_within_10pct=ok_a, d_min_testable=int(n_d), d_min_within_075m=int(ok_d),
@@ -257,7 +272,7 @@ def cmd_run(a):
         w = csv.writer(f); w.writerow(['drive', 'v_ref', 'fixed', 'output', 'measured', 'img', 'ref_only', 'const', 'nominal'])
         for r in out_rows:
             for o in ('T', 'Mz', 'Momega', 'dV', 'tilt'):
-                w.writerow([Path(r['drive']).name, r['v_ref'], r['fixed'], o, r['meas'][o], r['pred']['img'][o], r['pred']['ref'][o],
+                w.writerow([drive_key(r['drive']), r['v_ref'], r['fixed'], o, r['meas'][o], r['pred']['img'][o], r['pred']['ref'][o],
                             r['pred']['const'].get(o), r['pred']['nominal'].get(o)])
     print(json.dumps({'info': info, 'scores': {k: ({kk: vv for kk, vv in v.items() if kk != 'rows'}) for k, v in scores.items()}}, indent=1, default=float))
 

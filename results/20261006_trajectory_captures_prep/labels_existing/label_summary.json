@@ -1,0 +1,946 @@
+{
+ "n_drives": 53,
+ "n_windows": 671,
+ "phases": {
+  "start": 53,
+  "cruise": 522,
+  "end": 46,
+  "tail": 46,
+  "stall": 4
+ },
+ "flags": {
+  "turning": 216,
+  "steep": 79,
+  "slow": 10,
+  "stopped": 18,
+  "stall": 4
+ },
+ "groups": {
+  "flat fixed 0.15": {
+   "drives": 2,
+   "windows": 26,
+   "stall_windows": 0,
+   "flagged": 0,
+   "v_real_med_min_max": [
+    0.865,
+    0.854,
+    0.88
+   ],
+   "ratio_reach": [
+    1.017,
+    1.005,
+    1.036
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.0,
+    0.0,
+    0.001
+   ],
+   "grade_deg": [
+    0.002,
+    -0.144,
+    0.155
+   ],
+   "tilt_max": [
+    2.019,
+    1.803,
+    2.271
+   ],
+   "Mz": [
+    0.0,
+    0.0,
+    0.002
+   ],
+   "xte_max": [
+    0.004,
+    0.002,
+    0.005
+   ],
+   "e_shaft_ss_J_m": [
+    6.995,
+    0.0,
+    59.851
+   ],
+   "e_trac_ss_J_m": [
+    5.77
+   ],
+   "zero_energy_windows": 5
+  },
+  "flat fixed 0.3": {
+   "drives": 2,
+   "windows": 26,
+   "stall_windows": 0,
+   "flagged": 1,
+   "v_real_med_min_max": [
+    0.865,
+    0.853,
+    0.877
+   ],
+   "ratio_reach": [
+    1.017,
+    1.003,
+    1.032
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grade_deg": [
+    0.003,
+    -0.143,
+    0.154
+   ],
+   "tilt_max": [
+    1.949,
+    1.803,
+    2.274
+   ],
+   "Mz": [
+    0.001,
+    0.0,
+    0.003
+   ],
+   "xte_max": [
+    0.004,
+    0.002,
+    0.005
+   ],
+   "e_shaft_ss_J_m": [
+    157.686,
+    0.0,
+    1764.432
+   ],
+   "e_trac_ss_J_m": [
+    5.912
+   ],
+   "zero_energy_windows": 7
+  },
+  "flat fixed 0.6": {
+   "drives": 2,
+   "windows": 26,
+   "stall_windows": 0,
+   "flagged": 0,
+   "v_real_med_min_max": [
+    0.865,
+    0.851,
+    0.87
+   ],
+   "ratio_reach": [
+    1.017,
+    1.001,
+    1.024
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grade_deg": [
+    0.002,
+    -0.143,
+    0.151
+   ],
+   "tilt_max": [
+    1.972,
+    1.786,
+    2.271
+   ],
+   "Mz": [
+    0.001,
+    0.0,
+    0.002
+   ],
+   "xte_max": [
+    0.004,
+    0.003,
+    0.005
+   ],
+   "e_shaft_ss_J_m": [
+    614.138,
+    0.0,
+    6961.069
+   ],
+   "e_trac_ss_J_m": [
+    5.753
+   ],
+   "zero_energy_windows": 5
+  },
+  "flat pi": {
+   "drives": 2,
+   "windows": 26,
+   "stall_windows": 0,
+   "flagged": 1,
+   "v_real_med_min_max": [
+    0.864,
+    0.853,
+    0.874
+   ],
+   "ratio_reach": [
+    1.016,
+    1.004,
+    1.028
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.0,
+    0.0,
+    0.001
+   ],
+   "grade_deg": [
+    -0.019,
+    -0.147,
+    0.147
+   ],
+   "tilt_max": [
+    1.957,
+    1.802,
+    2.389
+   ],
+   "Mz": [
+    0.0,
+    0.0,
+    0.002
+   ],
+   "xte_max": [
+    0.004,
+    0.002,
+    0.006
+   ],
+   "e_shaft_ss_J_m": [
+    409.77,
+    0.0,
+    8596.416
+   ],
+   "e_trac_ss_J_m": [
+    5.387
+   ],
+   "zero_energy_windows": 7
+  },
+  "planner planned": {
+   "drives": 6,
+   "windows": 96,
+   "stall_windows": 0,
+   "flagged": 49,
+   "v_real_med_min_max": [
+    0.923,
+    0.799,
+    1.168
+   ],
+   "ratio_reach": [
+    1.085,
+    0.94,
+    1.374
+   ],
+   "kappa_ref": [
+    0.079,
+    0.0,
+    0.416
+   ],
+   "kappa_drv": [
+    0.056,
+    0.001,
+    0.167
+   ],
+   "grade_deg": [
+    -1.883,
+    -4.025,
+    4.953
+   ],
+   "tilt_max": [
+    5.888,
+    1.63,
+    11.399
+   ],
+   "Mz": [
+    0.012,
+    0.003,
+    0.116
+   ],
+   "xte_max": [
+    0.233,
+    0.067,
+    0.507
+   ],
+   "e_shaft_ss_J_m": null,
+   "e_trac_ss_J_m": null,
+   "zero_energy_windows": 0
+  },
+  "planner straight": {
+   "drives": 2,
+   "windows": 28,
+   "stall_windows": 0,
+   "flagged": 0,
+   "v_real_med_min_max": [
+    0.932,
+    0.711,
+    1.181
+   ],
+   "ratio_reach": [
+    1.096,
+    0.837,
+    1.389
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.006,
+    0.0,
+    0.067
+   ],
+   "grade_deg": [
+    -0.871,
+    -2.539,
+    1.52
+   ],
+   "tilt_max": [
+    5.399,
+    2.652,
+    10.953
+   ],
+   "Mz": [
+    0.469,
+    0.0,
+    2.368
+   ],
+   "xte_max": [
+    0.049,
+    0.01,
+    0.284
+   ],
+   "e_shaft_ss_J_m": null,
+   "e_trac_ss_J_m": null,
+   "zero_energy_windows": 0
+  },
+  "slope C1-up fixed 0.15": {
+   "drives": 3,
+   "windows": 6,
+   "stall_windows": 0,
+   "flagged": 6,
+   "v_real_med_min_max": [
+    0.853,
+    0.851,
+    0.861
+   ],
+   "ratio_reach": [
+    1.004,
+    1.002,
+    1.012
+   ],
+   "kappa_ref": [
+    0.003,
+    0.003,
+    0.003
+   ],
+   "kappa_drv": [
+    0.005,
+    0.005,
+    0.006
+   ],
+   "grade_deg": [
+    7.68,
+    7.677,
+    7.7
+   ],
+   "tilt_max": [
+    8.013,
+    7.919,
+    8.048
+   ],
+   "Mz": [
+    0.14,
+    0.137,
+    0.163
+   ],
+   "xte_max": [
+    0.026,
+    0.025,
+    0.029
+   ],
+   "e_shaft_ss_J_m": [
+    185.925,
+    171.865,
+    192.258
+   ],
+   "e_trac_ss_J_m": [
+    184.876
+   ],
+   "zero_energy_windows": 0
+  },
+  "slope C2-up fixed 0.15": {
+   "drives": 3,
+   "windows": 21,
+   "stall_windows": 0,
+   "flagged": 21,
+   "v_real_med_min_max": [
+    0.863,
+    0.851,
+    0.869
+   ],
+   "ratio_reach": [
+    1.015,
+    1.001,
+    1.022
+   ],
+   "kappa_ref": [
+    0.003,
+    0.002,
+    0.004
+   ],
+   "kappa_drv": [
+    0.003,
+    0.001,
+    0.008
+   ],
+   "grade_deg": [
+    5.946,
+    3.614,
+    8.441
+   ],
+   "tilt_max": [
+    6.33,
+    5.625,
+    8.276
+   ],
+   "Mz": [
+    0.072,
+    0.023,
+    0.145
+   ],
+   "xte_max": [
+    0.016,
+    0.004,
+    0.026
+   ],
+   "e_shaft_ss_J_m": [
+    116.325,
+    56.388,
+    159.051
+   ],
+   "e_trac_ss_J_m": [
+    116.151
+   ],
+   "zero_energy_windows": 0
+  },
+  "slope C2-up fixed 0.6": {
+   "drives": 2,
+   "windows": 14,
+   "stall_windows": 0,
+   "flagged": 14,
+   "v_real_med_min_max": [
+    0.851,
+    0.841,
+    0.858
+   ],
+   "ratio_reach": [
+    1.002,
+    0.989,
+    1.009
+   ],
+   "kappa_ref": [
+    0.003,
+    0.002,
+    0.004
+   ],
+   "kappa_drv": [
+    0.002,
+    0.001,
+    0.005
+   ],
+   "grade_deg": [
+    5.947,
+    3.625,
+    8.415
+   ],
+   "tilt_max": [
+    6.076,
+    5.711,
+    8.19
+   ],
+   "Mz": [
+    0.06,
+    0.019,
+    0.117
+   ],
+   "xte_max": [
+    0.014,
+    0.004,
+    0.022
+   ],
+   "e_shaft_ss_J_m": [
+    11165.046,
+    6181.927,
+    15982.951
+   ],
+   "e_trac_ss_J_m": [
+    113.192
+   ],
+   "zero_energy_windows": 0
+  },
+  "slope C4-down brake": {
+   "drives": 2,
+   "windows": 4,
+   "stall_windows": 2,
+   "flagged": 4,
+   "v_real_med_min_max": [
+    0.667,
+    0.664,
+    0.669
+   ],
+   "ratio_reach": [
+    1.111,
+    1.107,
+    1.115
+   ],
+   "kappa_ref": [
+    0.003,
+    0.003,
+    0.003
+   ],
+   "kappa_drv": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "grade_deg": [
+    -3.716,
+    -3.724,
+    -3.708
+   ],
+   "tilt_max": [
+    6.461,
+    6.457,
+    6.465
+   ],
+   "Mz": [
+    0.01,
+    0.009,
+    0.01
+   ],
+   "xte_max": [
+    0.009,
+    0.009,
+    0.01
+   ],
+   "e_shaft_ss_J_m": [
+    2395.878,
+    1628.119,
+    3163.636
+   ],
+   "e_trac_ss_J_m": [
+    -23.643
+   ],
+   "zero_energy_windows": 0
+  },
+  "slope C4-up fixed 0.15": {
+   "drives": 2,
+   "windows": 10,
+   "stall_windows": 0,
+   "flagged": 10,
+   "v_real_med_min_max": [
+    0.864,
+    0.855,
+    0.867
+   ],
+   "ratio_reach": [
+    1.016,
+    1.006,
+    1.02
+   ],
+   "kappa_ref": [
+    0.003,
+    0.003,
+    0.003
+   ],
+   "kappa_drv": [
+    0.001,
+    0.0,
+    0.004
+   ],
+   "grade_deg": [
+    4.839,
+    3.474,
+    6.069
+   ],
+   "tilt_max": [
+    5.75,
+    4.681,
+    7.304
+   ],
+   "Mz": [
+    0.076,
+    0.018,
+    0.119
+   ],
+   "xte_max": [
+    0.009,
+    0.006,
+    0.015
+   ],
+   "e_shaft_ss_J_m": [
+    106.611,
+    61.044,
+    124.199
+   ],
+   "e_trac_ss_J_m": [
+    104.437
+   ],
+   "zero_energy_windows": 0
+  },
+  "terrain fixed 0.15": {
+   "drives": 6,
+   "windows": 78,
+   "stall_windows": 0,
+   "flagged": 3,
+   "v_real_med_min_max": [
+    0.873,
+    0.758,
+    0.962
+   ],
+   "ratio_reach": [
+    1.027,
+    0.892,
+    1.132
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.008,
+    0.0,
+    0.116
+   ],
+   "grade_deg": [
+    -0.009,
+    -0.253,
+    0.274
+   ],
+   "tilt_max": [
+    2.616,
+    1.76,
+    10.396
+   ],
+   "Mz": [
+    0.564,
+    0.0,
+    2.894
+   ],
+   "xte_max": [
+    0.329,
+    0.003,
+    2.944
+   ],
+   "e_shaft_ss_J_m": [
+    149.719,
+    0.0,
+    1118.979
+   ],
+   "e_trac_ss_J_m": [
+    94.61
+   ],
+   "zero_energy_windows": 12
+  },
+  "terrain fixed 0.3": {
+   "drives": 4,
+   "windows": 52,
+   "stall_windows": 0,
+   "flagged": 3,
+   "v_real_med_min_max": [
+    0.866,
+    0.686,
+    0.909
+   ],
+   "ratio_reach": [
+    1.018,
+    0.808,
+    1.069
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.009,
+    0.001,
+    0.113
+   ],
+   "grade_deg": [
+    0.0,
+    -0.439,
+    0.458
+   ],
+   "tilt_max": [
+    2.74,
+    1.69,
+    9.316
+   ],
+   "Mz": [
+    0.573,
+    0.0,
+    2.373
+   ],
+   "xte_max": [
+    0.618,
+    0.006,
+    3.749
+   ],
+   "e_shaft_ss_J_m": [
+    2273.784,
+    0.0,
+    15104.166
+   ],
+   "e_trac_ss_J_m": [
+    88.458
+   ],
+   "zero_energy_windows": 7
+  },
+  "terrain fixed 0.6": {
+   "drives": 4,
+   "windows": 49,
+   "stall_windows": 1,
+   "flagged": 3,
+   "v_real_med_min_max": [
+    0.864,
+    0.501,
+    0.917
+   ],
+   "ratio_reach": [
+    1.017,
+    0.589,
+    1.079
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.009,
+    0.001,
+    0.122
+   ],
+   "grade_deg": [
+    0.02,
+    -0.455,
+    0.582
+   ],
+   "tilt_max": [
+    2.386,
+    1.781,
+    9.458
+   ],
+   "Mz": [
+    0.271,
+    0.0,
+    2.817
+   ],
+   "xte_max": [
+    0.613,
+    0.007,
+    2.078
+   ],
+   "e_shaft_ss_J_m": [
+    10663.527,
+    0.0,
+    90549.272
+   ],
+   "e_trac_ss_J_m": [
+    96.803
+   ],
+   "zero_energy_windows": 6
+  },
+  "terrain pi": {
+   "drives": 3,
+   "windows": 28,
+   "stall_windows": 1,
+   "flagged": 1,
+   "v_real_med_min_max": [
+    0.866,
+    0.814,
+    0.91
+   ],
+   "ratio_reach": [
+    1.019,
+    0.958,
+    1.071
+   ],
+   "kappa_ref": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kappa_drv": [
+    0.007,
+    0.001,
+    0.023
+   ],
+   "grade_deg": [
+    -0.036,
+    -0.816,
+    0.814
+   ],
+   "tilt_max": [
+    2.402,
+    1.846,
+    12.964
+   ],
+   "Mz": [
+    0.071,
+    0.0,
+    2.542
+   ],
+   "xte_max": [
+    0.406,
+    0.006,
+    1.063
+   ],
+   "e_shaft_ss_J_m": [
+    2380.493,
+    0.0,
+    11452.178
+   ],
+   "e_trac_ss_J_m": [
+    73.144
+   ],
+   "zero_energy_windows": 4
+  },
+  "turn R3 fixed 0.15": {
+   "drives": 4,
+   "windows": 85,
+   "stall_windows": 0,
+   "flagged": 85,
+   "v_real_med_min_max": [
+    0.912,
+    0.814,
+    1.132
+   ],
+   "ratio_reach": [
+    1.073,
+    0.958,
+    1.332
+   ],
+   "kappa_ref": [
+    0.333,
+    0.205,
+    0.335
+   ],
+   "kappa_drv": [
+    0.184,
+    0.102,
+    0.214
+   ],
+   "grade_deg": [
+    0.149,
+    -0.871,
+    0.806
+   ],
+   "tilt_max": [
+    1.806,
+    1.162,
+    2.953
+   ],
+   "Mz": [
+    0.001,
+    0.0,
+    0.005
+   ],
+   "xte_max": [
+    3.191,
+    0.151,
+    4.872
+   ],
+   "e_shaft_ss_J_m": [
+    0.0,
+    0.0,
+    66.97
+   ],
+   "e_trac_ss_J_m": [
+    0.0
+   ],
+   "zero_energy_windows": 44
+  },
+  "turn R6 fixed 0.15": {
+   "drives": 4,
+   "windows": 96,
+   "stall_windows": 0,
+   "flagged": 90,
+   "v_real_med_min_max": [
+    0.902,
+    0.82,
+    1.076
+   ],
+   "ratio_reach": [
+    1.061,
+    0.965,
+    1.266
+   ],
+   "kappa_ref": [
+    0.167,
+    0.139,
+    0.168
+   ],
+   "kappa_drv": [
+    0.159,
+    0.056,
+    0.196
+   ],
+   "grade_deg": [
+    0.235,
+    -0.75,
+    0.892
+   ],
+   "tilt_max": [
+    1.881,
+    1.062,
+    3.047
+   ],
+   "Mz": [
+    0.001,
+    0.0,
+    0.005
+   ],
+   "xte_max": [
+    0.272,
+    0.072,
+    1.152
+   ],
+   "e_shaft_ss_J_m": [
+    6.585,
+    0.0,
+    60.886
+   ],
+   "e_trac_ss_J_m": [
+    5.218
+   ],
+   "zero_energy_windows": 43
+  }
+ },
+ "windows_with_any_flag": 291,
+ "windows_with_energy": 537,
+ "windows_with_lidar": 0
+}

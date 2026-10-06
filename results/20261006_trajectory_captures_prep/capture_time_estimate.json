@@ -1,0 +1,307 @@
+{
+ "method": "OFFLINE: simulator-time estimate of capture_set.sh from measured wall times (no simulator contact).",
+ "measured_overhead_s": {
+  "slope": {
+   "n": 12,
+   "median_s": 40.2,
+   "max_s": 89.8
+  },
+  "track": {
+   "n": 14,
+   "median_s": 37.8,
+   "max_s": 38.3
+  },
+  "flat_turn": {
+   "n": 16,
+   "median_s": 37.5,
+   "max_s": 88.6
+  }
+ },
+ "n_drives": 30,
+ "drives_s": 2300,
+ "fixed_s": {
+  "destroy_props_s": 15,
+  "park_plus_rebuild_s_each": 80,
+  "rebuilds": 2
+ },
+ "base_min": 41.2,
+ "with_margin_min": 51.6,
+ "margin": "x1.25: retries (one per drive allowed; 3-4 of 55 power-validation drives needed one), render-rate waits",
+ "per_block_min": {
+  "S": 7.5,
+  "T": 17.2,
+  "H": 13.6
+ },
+ "plan": [
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.9,
+   "L_m": 15.6,
+   "drive_s": 21.1,
+   "overhead_s": 40.2,
+   "total_s": 61.3
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.5,
+   "L_m": 15.6,
+   "drive_s": 28.2,
+   "overhead_s": 40.2,
+   "total_s": 68.4
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.9,
+   "L_m": 15.6,
+   "drive_s": 21.1,
+   "overhead_s": 40.2,
+   "total_s": 61.3
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.5,
+   "L_m": 15.6,
+   "drive_s": 28.2,
+   "overhead_s": 40.2,
+   "total_s": 68.4
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.9,
+   "L_m": 15.6,
+   "drive_s": 21.1,
+   "overhead_s": 40.2,
+   "total_s": 61.3
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.9,
+   "L_m": 15.6,
+   "drive_s": 21.1,
+   "overhead_s": 40.2,
+   "total_s": 61.3
+  },
+  {
+   "block": "S",
+   "kind": "slope",
+   "v": 0.5,
+   "L_m": 15.6,
+   "drive_s": 28.2,
+   "overhead_s": 40.2,
+   "total_s": 68.4
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.9,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.9,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.9,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.5,
+   "L_m": 31.0,
+   "drive_s": 53.0,
+   "overhead_s": 37.8,
+   "total_s": 90.8
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.7,
+   "L_m": 31.0,
+   "drive_s": 44.3,
+   "overhead_s": 37.8,
+   "total_s": 82.1
+  },
+  {
+   "block": "T",
+   "kind": "straight",
+   "v": 0.85,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "T",
+   "kind": "curve",
+   "v": 0.9,
+   "L_m": 31.4,
+   "drive_s": 39.5,
+   "overhead_s": 37.8,
+   "total_s": 77.3
+  },
+  {
+   "block": "T",
+   "kind": "curve",
+   "v": 0.9,
+   "L_m": 33.0,
+   "drive_s": 41.4,
+   "overhead_s": 37.8,
+   "total_s": 79.2
+  },
+  {
+   "block": "T",
+   "kind": "curve",
+   "v": 0.9,
+   "L_m": 34.6,
+   "drive_s": 43.2,
+   "overhead_s": 37.8,
+   "total_s": 81.0
+  },
+  {
+   "block": "T",
+   "kind": "curve",
+   "v": 0.5,
+   "L_m": 33.0,
+   "drive_s": 56.2,
+   "overhead_s": 37.8,
+   "total_s": 94.0
+  },
+  {
+   "block": "T",
+   "kind": "obstacle",
+   "v": 0.9,
+   "L_m": 28.5,
+   "drive_s": 36.1,
+   "overhead_s": 37.8,
+   "total_s": 73.9
+  },
+  {
+   "block": "T",
+   "kind": "obstacle",
+   "v": 0.9,
+   "L_m": 28.5,
+   "drive_s": 36.1,
+   "overhead_s": 37.8,
+   "total_s": 73.9
+  },
+  {
+   "block": "T",
+   "kind": "obstacle",
+   "v": 0.9,
+   "L_m": 28.5,
+   "drive_s": 36.1,
+   "overhead_s": 37.8,
+   "total_s": 73.9
+  },
+  {
+   "block": "H",
+   "kind": "straight",
+   "v": 0.9,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "H",
+   "kind": "straight",
+   "v": 0.9,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "H",
+   "kind": "straight",
+   "v": 0.5,
+   "L_m": 31.0,
+   "drive_s": 53.0,
+   "overhead_s": 37.8,
+   "total_s": 90.8
+  },
+  {
+   "block": "H",
+   "kind": "straight",
+   "v": 0.7,
+   "L_m": 31.0,
+   "drive_s": 44.3,
+   "overhead_s": 37.8,
+   "total_s": 82.1
+  },
+  {
+   "block": "H",
+   "kind": "straight",
+   "v": 0.85,
+   "L_m": 31.0,
+   "drive_s": 39.0,
+   "overhead_s": 37.8,
+   "total_s": 76.8
+  },
+  {
+   "block": "H",
+   "kind": "curve",
+   "v": 0.9,
+   "L_m": 31.4,
+   "drive_s": 39.5,
+   "overhead_s": 37.8,
+   "total_s": 77.3
+  },
+  {
+   "block": "H",
+   "kind": "curve",
+   "v": 0.9,
+   "L_m": 34.6,
+   "drive_s": 43.2,
+   "overhead_s": 37.8,
+   "total_s": 81.0
+  },
+  {
+   "block": "H",
+   "kind": "curve",
+   "v": 0.5,
+   "L_m": 33.0,
+   "drive_s": 56.2,
+   "overhead_s": 37.8,
+   "total_s": 94.0
+  },
+  {
+   "block": "H",
+   "kind": "obstacle",
+   "v": 0.9,
+   "L_m": 28.5,
+   "drive_s": 36.1,
+   "overhead_s": 37.8,
+   "total_s": 73.9
+  },
+  {
+   "block": "H",
+   "kind": "obstacle",
+   "v": 0.5,
+   "L_m": 28.5,
+   "drive_s": 49.0,
+   "overhead_s": 37.8,
+   "total_s": 86.8
+  }
+ ]
+}

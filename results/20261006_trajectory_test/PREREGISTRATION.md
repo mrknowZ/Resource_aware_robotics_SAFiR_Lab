@@ -53,3 +53,10 @@ Energy is NOT tested (the substep energy signals failed validation; `results/202
 ## 5. What would invalidate the run
 A drive driven on the wrong layout (rebuild not identical to its record), LiDAR missing from a test drive, or a
 training/test leak (any seed-1 window in training). Each is checked and logged in `WORKLOG.md` before scoring.
+
+## Amendments
+- **A1 (2026-10-06 ≈ 20:05 UTC, after labelling, BEFORE any image-head test error was computed or seen).** Missing
+  cost-map value: one reference segment (to_H_lane_01, last 1.0 m, E 6 N 43.5–44.5) lies outside the held-out survey
+  coverage, so the image head returned NaN and the drive-level image MAE was undefined. Rule: a segment without a
+  cost-map value takes the image-free head's prediction (the image head has no image input there). Sensitivity: the
+  scores are also reported with that drive excluded. Nothing else changes.

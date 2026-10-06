@@ -1,6 +1,6 @@
 # [welch_psd() & compute_mz()] Cluster
 
-> 73 nodes · cohesion 0.05
+> 70 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_band_power_sine_in_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L89) (4 connections)
 - [test_band_power_sine_out_of_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L96) (4 connections)
 - [_inside()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L32) (3 connections)
-- *... and 48 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
@@ -37,8 +37,6 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/__init__.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/__init__.py)
-- [/home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py)
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py)
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py)
 - [/home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py)
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 179 (63%)
+- EXTRACTED: 173 (63%)
 - INFERRED: 103 (37%)
 - AMBIGUOUS: 0 (0%)
 

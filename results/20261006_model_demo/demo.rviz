@@ -1,0 +1,61 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+    Background Color: 30; 30; 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (1 m)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 60
+      Color: 70; 70; 70
+    - Class: rviz_default_plugins/Map
+      Name: Drone cost map (predicted vibration)
+      Enabled: true
+      Topic:
+        Value: /demo/costmap
+        Durability Policy: Transient Local
+      Color Scheme: costmap
+      Alpha: 0.9
+    - Class: rviz_default_plugins/Map
+      Name: Planner no-go cells (obstacles + 2.5 m)
+      Enabled: true
+      Topic:
+        Value: /demo/obstacles
+        Durability Policy: Transient Local
+      Color Scheme: map
+      Alpha: 0.35
+    - Class: rviz_default_plugins/Path
+      Name: Straight path (33.5 m)
+      Enabled: true
+      Topic:
+        Value: /demo/path_straight
+        Durability Policy: Transient Local
+      Color: 255; 80; 80
+      Line Style: Billboards
+      Line Width: 0.25
+    - Class: rviz_default_plugins/Path
+      Name: Model-planned path (40.8 m)
+      Enabled: true
+      Topic:
+        Value: /demo/path_planned
+        Durability Policy: Transient Local
+      Color: 80; 220; 255
+      Line Style: Billboards
+      Line Width: 0.25
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Start (green) / Goal (red)
+      Enabled: true
+      Topic:
+        Value: /demo/markers
+        Durability Policy: Transient Local
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top
+      X: 9
+      Y: 28
+      Scale: 14

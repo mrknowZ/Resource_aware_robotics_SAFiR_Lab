@@ -1,6 +1,6 @@
 # [SpawnGuard & self_test()] Cluster
 
-> 93 nodes · cohesion 0.05
+> 97 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -25,11 +25,11 @@
 - [.final_verify()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1323) (8 connections)
 - [.advance()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L491) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1645) (7 connections)
+- [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
 - [.release()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L499) (7 connections)
-- [.hold()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L926) (6 connections)
-- *... and 68 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Class Diagram
 
@@ -48,6 +48,12 @@ classDiagram
     class Sample {
         +spawn_guard.py()
         +.contact_age()
+    }
+    class SettleTracker {
+        +spawn_guard.py()
+        +.__init__()
+        +.reset()
+        +.update()
     }
     class SpawnGuard {
         +spawn_guard.py()
@@ -97,8 +103,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 414 (94%)
-- INFERRED: 27 (6%)
+- EXTRACTED: 428 (94%)
+- INFERRED: 29 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

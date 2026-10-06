@@ -12,7 +12,8 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
 | 3 | Planner drives on ResNet18 and DINOv3 cost maps: paths cross only smooth ground, ≈ 95 % less vibration than straight drives, 18–20 % longer | Reproduced for 3 backbones | `results/20261006_planner_models/RESULTS.md` |
 | 4 | Stabilised drone camera result recomputed independently on the strict new-location test: drone Mz error 0.403 / 0.417 / 0.407 vs front 0.549 / 0.543 / 0.528 (ResNet18 / DINOv2 / DINOv3) | Holds; protocol P alone is not generalisation evidence | `results/20261006_sprint/RECOMPUTED_E5.json`, `DATASET_AUDIT.json` |
 | 5 | Real Jackal field results re-run from the raw releases: key outputs byte-identical | Reproducible | `results/20261006_sprint/FIELD_REPRODUCTION.md` |
-| 6 | Held-out-layout trajectory test (time, vibration, speed loss, tilt, area, clearance predicted before driving) | **Running** — pre-registered 6 Oct 18:51 | `results/20261006_trajectory_test/` |
+| 6 | Held-out-layout trajectory test (predicted before driving, 10 fresh held-out drives) | **Vibration, angular vibration, tilt PASS**; time and speed loss not shown; area FAIL (2/10 within 10 %), clearance 9/10 | `results/20261006_trajectory_test/RESULTS.md` |
+| 7 | Model demo: held-out track, straight vs ResNet18-planned path | −94.7 % vibration (18.40 → 0.97 Mz·m), both reached the goal | `results/20261006_model_demo/analysis/DRIVES.md` |
 
 ## Day log
 
@@ -34,6 +35,12 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
 - 18:51 30-drive capture set started (slopes 7, training layout 13, held-out layout 10; LiDAR on).
   Scoring script `scripts/trajectory_test.py` written; reference-path extraction checked on the 53 existing drives.
 
+- 20:10 **Trajectory test scored** (pre-registered rule): image head beats constant and speed-only heads on Mz
+  (0.148 vs 0.273 / 0.272), Momega and max tilt → PASS; time T and speed loss: CI touches 0 vs the speed-only head →
+  not shown; geometry FAIL (area under-predicted 15–24 %; d_min 9/10 within 0.75 m). Mz pass fragile (one drive
+  excluded → CI +0.005). 3/10 test drives stuck on the strips at 0.5–0.7 m/s. Amendment A1 (segment outside the
+  survey → image-free head) added before any image-head error was seen. Secondary set (8 earlier drives): all 5 pass.
+
 ## Problems and solutions (this week)
 | Problem | Cause | Solution | Evidence |
 |---|---|---|---|
@@ -42,10 +49,14 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
 | Random "logger did not start" capture failures | Start-up race in the capture loggers | Fixed start handshake | 4144a3f |
 | Validation render-wait deadlock (frame-rate test T7) | Wait loop never released | Fixed | 9c967e3 |
 | Simulated energy not physical (slope mass ratio 0.19) | Chaos wheel torque/energy model (open: torque scale, governor pulses) | Not fixed — energy weight kept at zero | ENERGY_VERDICT.md |
+| Scoring script would have matched no training drive | Label CSVs name drives `to_H_lane_01`, refs used folder names | `drive_key()` in trajectory_test.py, fixed before any result | trajectory_test WORKLOG |
+| Image head NaN on one test drive | Last 1 m of a lane outside the drone survey | Amendment A1: image-free head for that segment | PREREGISTRATION.md A1 |
+| Area predictor 15–24 % low | Partly scan spacing (0.35 vs 0.09 m); rest open (validation used every 2nd scan) | Open — diagnosis only, verdict unchanged | RESULTS.md |
 | Test-plan time written wrongly (≈19:10 vs 18:51:33) | Typed estimate | Commit time is authoritative; correction logged, plan body unchanged | trajectory_test WORKLOG |
 
 ## Open items (for the "what is left" slide)
-- Finish and score the trajectory test (labels, training-layout cost map, geometric predictor, scores).
+- Trajectory test: diagnose the area failure; add a stuck predictor; more held-out drives to tighten time/speed CIs.
+- Re-record the model-demo video (first recording 0.8 s; recorder fixed).
 - Energy: root cause of the failed physics tests; physics fix; fresh full validation.
 - Real Jackal field session 3: gravel + second sites interleaved, drone video with cones, three speeds, robot geometry.
 - Multiobjective planner: same-session shortest / vibration / multiobjective drives.
@@ -56,3 +67,24 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
 - Sprint package: `results/20261006_sprint/` (PRESENTATION.md, COMPLETION_MATRIX.md)
 - Planner drives: `results/20261006_planner_models/`
 - Trajectory model flow chart: `results/20261006_trajectory_model_figure/`
+- 19:15 Model demo prepared at the user's request ("open the model and test it in simulation"): `results/20261006_model_demo/run_demo.sh`
+  drives the held-out track straight vs along the ResNet18 cost-map plan (40.8 m, smooth ground only) with screen video
+  (`tools/record_sim_screen.sh`); queued to start automatically after the trajectory capture set.
+- 19:15 Roadmap given to the user: Part A (finish the paper — field session 3 with drone, real drone pipeline, real Table I,
+  real Mp, real planned drive, write-up); Part B (resource-aware robotics — trajectory model, resource monitor, energy
+  model, frontier exploration, resource-aware planner with return reserve, degraded mode, Nav2 integration and the
+  original phase gates).
+- 19:28 RViz view of the demo map at the user's request: `results/20261006_model_demo/rviz_view.py` publishes the
+  ResNet18 drone cost map (`results/20260930_costmap_heldout/seed0/resnet18/costmap.npz`), the planner's no-go cells,
+  the straight (33.5 m) and planned (40.8 m) paths and start/goal to `/demo/*`; `rviz2 -d demo.rviz`. Files only, no
+  simulator access. Note: the demo itself does not use ROS/Nav2 — the path comes from Dijkstra on the cost map and the
+  simulated Husky follows its waypoints with pure pursuit through the AirSim API.
+- 19:39 Trajectory capture set finished: 30/30 drives (slopes 7, training layout 13, held-out 10); 7 STUCK warnings
+  (brief no-progress spells on slopes and three held-out drives) kept and flagged as pre-registered.
+- 19:39 Model demo started (straight first), screen video `experiments/20261006_193947_model_demo_video/demo.webm`.
+- 19:43 **Model demo result** (held-out track, ResNet18 cost map): both drives reached the goal, gates PASS. Straight
+  33.2 m: measured vibration 18.40 Mz·m (rock 1.53, gravel 0.46 mean Mz); planned 39.2 m: 0.97 Mz·m → **−94.7 %**,
+  same as the 8 planner drives earlier today (−95.4 %). `results/20261006_model_demo/analysis/DRIVES.md`. The model
+  over-predicts the off-track ground (predicted 0.42 vs measured 0.03 mean Mz) and under-predicts coarse rock (1.00 vs 1.53).
+- 19:43 Problem: demo video only 0.8 s (X BadMatch when the window changed during recording). Fix: recorder captures
+  the screen rectangle and checks it is alive (`tools/record_sim_screen.sh`, KB `tooling.md`). Drone follower restarted.
