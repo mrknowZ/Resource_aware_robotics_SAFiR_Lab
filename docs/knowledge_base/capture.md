@@ -184,3 +184,15 @@
 - **How it was found:** the session log showed the probe at 40.2/s every 6 minutes, and no capture process.
 - **Fix:** the wait threshold is `RENDER_MIN` (default 45) in `results/20261003_power_model/validation/common.sh`;
   the T7 block sets 35. Any wait gate must be reachable under every condition the session sets.
+
+### Wheel-energy log written in the control loop misses the 20 Hz gate; log it from its own process (2026-10-06)
+
+- **What happened:** all 55 power-validation captures failed the pre-registered gate: 16.5 genuine rows/s (< 20) and
+  0.3 s gaps (> 0.25 s).
+- **Why:** `drive_straight_capture.py` wrote one wheel-energy row per control tick, and each drone image request
+  (`simGetImages`) blocks that loop for about 0.3 s.
+- **How it was found:** the analysis exclusion list, then `wheel_energy.txt` time steps (median 0.051 s, max 0.309 s).
+- **Fix:** `scripts/wheel_energy_logger.py` runs as its own process, like `imu_logger.py`. It polls `getCarState` at
+  40 Hz, writes new plugin samples only, and uses the same row writer and clock origin. `drive_straight_capture.py
+  --log-wheel-energy` starts it. Live test `experiments/20261006_042204_pv_logtest_01_capture`: 40.0 rows/s, max gap
+  0.033 s, gate passed.

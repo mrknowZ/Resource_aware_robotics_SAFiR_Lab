@@ -363,17 +363,29 @@ def main():
                     "time, from the ImageResponse; software gimbal)\n")
     f_ctl = open(out / "Husky1" / "control.txt", "w")
     f_ctl.write("# t n e yaw_deg ref_n ref_e ref_yaw_deg v_ref speed throttle brake steering rpm xte new_collision\n")
-    f_we = None
+    f_we = None        # the in-loop writer is no longer used: image requests stall the loop ~0.3 s (2026-10-06)
+    we_proc = None
     if a.log_wheel_energy:
-        f_we = open(out / "Husky1" / "wheel_energy.txt", "w")
-        f_we.write("# wheel-energy log (power model route C1; HERCULES54 plugin branch wheel-energy-counters). One row per "
-                   "control tick, same getCarState response and clock as control.txt (t = (timestamp - t0_ns) s). "
-                   "SIMULATION ONLY, Chaos vehicle quantities, not measured electrical power. Counters are cumulative "
-                   "since the last vehicle reset, integrated by the plugin once per game tick: energy per interval = "
-                   "difference of two rows. energy_trac_est_j is an ESTIMATE. Units: J, s, N*m, rad/s, m, N, m/s; "
-                   "wheel index i = Chaos wheel order. See results/20261003_power_model/IMPLEMENTATION.md\n")
-        cols = ["t"] + list(WHEEL_ENERGY_COUNTERS) + [f"{k}_{i}" for k in WHEEL_ENERGY_ARRAYS for i in range(n_wheels)]
-        f_we.write("# " + " ".join(cols) + "\n")
+        # Own process at 40 Hz (scripts/wheel_energy_logger.py), as imu_logger.py: the power-validation gate needs
+        # >= 20 genuine rows/s with no 0.3 s gaps, which the control loop cannot give.
+        we_proc = subprocess.Popen(
+            [sys.executable, "-u", str(Path(__file__).with_name("wheel_energy_logger.py")),
+             str(out / "Husky1" / "wheel_energy.txt"), "--t0-ns", str(t0_ns), "--n-wheels", str(n_wheels),
+             "--hz", "40", "--duration", str(a.duration + 4.0), "--port", str(a.car_port)],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        import select as _sel
+        we_ready, we_deadline, we_seen = False, time.time() + 20.0, []
+        while time.time() < we_deadline and not we_ready:
+            if we_proc.poll() is not None:
+                break
+            r, _, _ = _sel.select([we_proc.stdout], [], [], 0.5)
+            if r:
+                line = we_proc.stdout.readline(); we_seen.append(line.rstrip())
+                we_ready = "simulator-clock origin" in line
+        if not we_ready:
+            we_proc.kill(); imu_proc.kill()
+            raise SystemExit("wheel-energy logger did not start: " + " | ".join(we_seen[-5:]))
+        print("wheel_energy_logger ready: " + we_seen[-1], flush=True)
     coll_last, coll_count = None, {}
     dt = 1.0 / a.control_hz
     img_every = max(1, int(round(a.control_hz / a.image_hz)))
@@ -570,6 +582,19 @@ def main():
         f_ctl.close()
         if f_we is not None:
             f_we.close()
+        if we_proc is not None:
+            if we_proc.poll() is None:
+                we_proc.terminate()
+            try:
+                we_out, _ = we_proc.communicate(timeout=15.0)
+                print(we_out.strip()[-300:])
+                if we_proc.returncode not in (0, None) and we_error is None:
+                    we_error = "wheel_energy_logger exit " + str(we_proc.returncode) + ": " + we_out.strip()[-200:]
+            except Exception as exc:
+                print(f"wheel-energy logger wait: {exc}"); we_proc.kill()
+                we_error = we_error or f"logger wait failed: {exc}"
+            we_path = out / "Husky1" / "wheel_energy.txt"
+            we_rows = sum(1 for ln in we_path.open() if not ln.startswith("#")) if we_path.exists() else 0
         if a.gimbal:
             f_cam.close()
             try:   # hand the camera back in its body-fixed mount
@@ -655,6 +680,7 @@ def main():
                                   "aborted": we_error is not None, "error": we_error,
                                   "plugin_build": we_build,
                                   "source": "getCarState wheel_*/energy_* fields, HERCULES54 branch wheel-energy-counters",
+                                  "logger": "scripts/wheel_energy_logger.py, own process, 40 Hz poll, new samples only",
                                   "note": "simulated Chaos wheel quantities, not measured electrical power; counters "
                                           "integrated per game tick in the plugin (physics-clamped step); "
                                           "energy_trac_est_j is an estimate; energy_brake_j = commanded brake torque x "
