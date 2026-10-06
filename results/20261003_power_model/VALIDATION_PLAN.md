@@ -244,3 +244,22 @@ logging. If B also stalls, T1 is reported INCONCLUSIVE (replication missing), as
 before this amendment I looked informally at three numbers, not the T1 statistic: C2 drive 1 energy (1,696 J) against
 m·g·Δh (8,056 J); the C2 drive 3 torque duty cycle; and the start-up energy of flat drive 1 (237 J against 190 J for
 ½·m·v² at 500 kg). Thresholds, tests and the decision rule are unchanged.
+
+**Amendment 2026-10-06 12:30 UTC (new signals, before any data with them exist).** The first validation (RESULTS in
+`validation_results/RESULTS.md`) rejected the per-game-tick counters: T7 frame rate, T1 slope 18 %, T6 closure, and
+T2/T4 spin at high throttle. The plugin now also integrates per PHYSICS SUBSTEP (HERCULES54 branch substep-energy,
+ce52a62e; `results/20261006_substep_energy/`). Two new signals are pre-registered here, with the **same tests, thresholds
+and decision rule** (§4), on new captures driven by the same wrappers:
+- **Primary `P_shaft_ss`:** Σ_i DriveTorque_i·ω_i, integrated every substep (counters `Ess_*`). It is the direct successor
+  of P_mech.
+- **Secondary `P_trac_ss`:** Σ_i Fx_friction_i·road_speed_i, integrated every substep (counters `Etr_*`). This is the
+  work the tyres do on the chassis, so wheel-spin work is excluded.
+
+Expectations, written now and to be scored unedited:
+1. T7 passes for both (no frame-rate aliasing per substep).
+2. T1 passes for both at throttle 0.15 (|m_g / m_sim − 1| ≤ 0.15).
+3. P_shaft_ss still fails T2 / T4a at throttles 0.3 and 0.6 (Chaos wheel-spin work); P_trac_ss passes T2 and T4a.
+4. T3 coarse > smooth holds for both.
+5. T5 stays LIMIT_CONFIRMED.
+
+Only a live logging check (a counter that runs while parked; not a test statistic) was looked at before this amendment.

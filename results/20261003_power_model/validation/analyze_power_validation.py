@@ -66,7 +66,9 @@ THRESHOLDS = {
 REQUIRED = ["t", "tau_fl", "tau_fr", "tau_rl", "tau_rr", "w_fl", "w_fr", "w_rl", "w_rr",
             "E_fl", "E_fr", "E_rl", "E_rr", "P_mech"]
 WHEELS = ["fl", "fr", "rl", "rr"]
-COUNTERS = {"P_mech": ["E_fl", "E_fr", "E_rl", "E_rr"], "P_trac_est": ["E_trac_est"], "P_elec": ["E_elec"]}
+COUNTERS = {"P_mech": ["E_fl", "E_fr", "E_rl", "E_rr"], "P_trac_est": ["E_trac_est"], "P_elec": ["E_elec"],
+            # per-physics-substep counters (plugin branch substep-energy; plan amendment 2026-10-06 12:30 UTC)
+            "P_shaft_ss": ["Ess_fl", "Ess_fr", "Ess_rl", "Ess_rr"], "P_trac_ss": ["Etr_fl", "Etr_fr", "Etr_rl", "Etr_rr"]}
 
 
 def read_table(path):

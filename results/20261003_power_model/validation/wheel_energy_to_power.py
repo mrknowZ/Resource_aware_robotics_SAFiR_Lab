@@ -158,6 +158,18 @@ def convert(cap, force=False, mass_kg=MASS_KG_RUNTIME, order_arg=None):
         f = np.minimum(np.abs(tau) / np.where(re > 1e-6, re, 1.0), grip)
         p_trac += np.where(ok, np.sign(tau) * f * om * re, 0.0)
     cols.append("P_trac_est"); out.append(p_trac)
+    # per-physics-substep counters (plugin branch substep-energy): cumulative per wheel, and power as their time derivative
+    if f"energy_ss_shaft_wheel_j_0" in d and np.all(d.get("energy_ss_available", np.zeros(1)) == 1):
+        if np.any(np.diff(d["energy_ss_substeps"]) < 0):
+            raise SystemExit(f"{src}: energy_ss_substeps decreases (physics vehicle recreated); substep counters not usable")
+        for pre, k, pc in (("Ess", "energy_ss_shaft_wheel_j", "P_shaft_ss"), ("Etr", "energy_ss_trac_wheel_j", "P_trac_ss")):
+            tot = np.zeros_like(t)
+            for w in WHEELS:
+                e = rebased(f"{k}_{m[w]}"); cols.append(f"{pre}_{w}"); out.append(e); tot = tot + e
+            p = np.r_[np.nan, np.diff(tot) / np.diff(t)]
+            p[0] = p[1] if len(p) > 1 else 0.0
+            cols.append(pc); out.append(p)
+        cols.append("ss_substeps"); out.append(rebased("energy_ss_substeps"))
     for pre, k in (("load", "wheel_load"), ("slip", "wheel_slip"), ("contact", "wheel_contact")):
         for w in WHEELS:
             cols.append(f"{pre}_{w}"); out.append(d[f"{k}_{m[w]}"])

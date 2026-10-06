@@ -53,8 +53,11 @@ DRONE_KP, DRONE_VMAX, DRONE_DEADBAND, DRONE_SMOOTH = 0.8, 5.0, 0.35, 0.30
 
 # --log-wheel-energy (power model route C1): getCarState fields of the HERCULES54 plugin branch wheel-energy-counters
 WHEEL_ENERGY_COUNTERS = ("energy_ticks", "energy_clamped_ticks", "energy_max_dt_s", "energy_time_s", "energy_shaft_j",
-                         "energy_brake_j", "energy_trac_est_j")
-WHEEL_ENERGY_INT = ("energy_ticks", "energy_clamped_ticks", "wheel_slipping", "wheel_contact", "wheel_axle")
+                         "energy_brake_j", "energy_trac_est_j",
+                         # per-physics-substep counters (HERCULES54 branch substep-energy, 2026-10-06)
+                         "energy_ss_available", "energy_ss_substeps", "energy_ss_time_s")
+WHEEL_ENERGY_INT = ("energy_ticks", "energy_clamped_ticks", "wheel_slipping", "wheel_contact", "wheel_axle",
+                    "energy_ss_available", "energy_ss_substeps")
 # deploy_plugin.sh writes this stamp next to the plugin it built (commit, .so md5); rollback_plugin.sh removes it
 WHEEL_ENERGY_STAMP = Path("/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/WHEEL_ENERGY_BUILD.json")
 PLUGIN_SO = WHEEL_ENERGY_STAMP.parent / "Binaries" / "Linux" / "libUnrealEditor-AirSim.so"
@@ -76,7 +79,8 @@ def wheel_energy_build_info():
     return info
 WHEEL_ENERGY_ARRAYS = ("wheel_drive_torque", "wheel_brake_torque", "wheel_omega", "wheel_radius", "wheel_load",
                        "wheel_slip", "wheel_friction", "wheel_friction_mult", "wheel_slipping", "wheel_contact",
-                       "wheel_axle", "wheel_pos_x", "wheel_pos_y", "energy_shaft_wheel_j")
+                       "wheel_axle", "wheel_pos_x", "wheel_pos_y", "energy_shaft_wheel_j",
+                       "energy_ss_shaft_wheel_j", "energy_ss_trac_wheel_j")
 
 
 def wheel_energy_line(cs, t, n_wheels, prev_ticks=None):
