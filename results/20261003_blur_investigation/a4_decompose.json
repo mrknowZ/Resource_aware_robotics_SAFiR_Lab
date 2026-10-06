@@ -1,0 +1,276 @@
+{
+ "regionA_p15": {
+  "oracle": {
+   "rmse": 0.4596380247110562,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.45918840242979253,
+   "within_surface_spearman": {
+    "smooth": -0.09544481866022399,
+    "fine_gravel": -0.1128110252498736,
+    "coarse_rock": 0.014998863421790482,
+    "boundary": -0.06862487231762514
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.0005270050236878553,
+    "fine_gravel": 0.004950574721171401,
+    "coarse_rock": 0.007634473428742604,
+    "boundary": 0.012422471818112872
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.00014305697202409394,
+    "fine_gravel": 0.0008508965258910983,
+    "coarse_rock": -0.0003578689767533838,
+    "boundary": 0.0006601530201192918
+   },
+   "rmse_ci": [
+    0.4239749798003094,
+    0.4945875018806949
+   ]
+  },
+  "d0": {
+   "rmse": 0.3588732087416351,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.4628983629025073,
+   "within_surface_spearman": {
+    "smooth": 0.10275386370708434,
+    "fine_gravel": 0.45070134975496606,
+    "coarse_rock": 0.4897524922791531,
+    "boundary": 0.663298214153528
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.07594033112015207,
+    "fine_gravel": 0.1852947556754514,
+    "coarse_rock": 0.3280405417735956,
+    "boundary": 0.46168666330925257
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.0716660127095881,
+    "fine_gravel": -0.06534240571158467,
+    "coarse_rock": -0.08829396908081377,
+    "boundary": -0.009512827971933258
+   },
+   "minus_oracle": -0.1007648159694211,
+   "minus_oracle_ci": [
+    -0.13790340212605126,
+    -0.06320459186912515
+   ]
+  },
+  "d3": {
+   "rmse": 0.3267985996832759,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46180723588944533,
+   "within_surface_spearman": {
+    "smooth": 0.11831002210112261,
+    "fine_gravel": 0.5205712716286734,
+    "coarse_rock": 0.5882535419760829,
+    "boundary": 0.6723429271871781
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.051945443810390166,
+    "fine_gravel": 0.19883740199730462,
+    "coarse_rock": 0.3434778209914605,
+    "boundary": 0.4683390533194536
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.060138502977369696,
+    "fine_gravel": -0.04837608413036598,
+    "coarse_rock": -0.0771127053298244,
+    "boundary": -0.016510516434477207
+   },
+   "minus_oracle": -0.1328394250277803,
+   "minus_oracle_ci": [
+    -0.17173054521322384,
+    -0.09571537576318948
+   ]
+  },
+  "d5": {
+   "rmse": 0.32622263661432754,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46064229198287004,
+   "within_surface_spearman": {
+    "smooth": 0.15330120558831273,
+    "fine_gravel": 0.5504032057921332,
+    "coarse_rock": 0.6206795413467543,
+    "boundary": 0.6730458802009183
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.04973296287248535,
+    "fine_gravel": 0.19627559707305192,
+    "coarse_rock": 0.341160709151891,
+    "boundary": 0.48419371949896134
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.04646989343962726,
+    "fine_gravel": -0.037779491465734893,
+    "coarse_rock": -0.04893767481002853,
+    "boundary": -0.01933630230073574
+   },
+   "minus_oracle": -0.13341538809672865,
+   "minus_oracle_ci": [
+    -0.17365899625830336,
+    -0.09417132156390001
+   ]
+  },
+  "d8": {
+   "rmse": 0.33525129839354384,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46157645728048585,
+   "within_surface_spearman": {
+    "smooth": 0.13532708863587403,
+    "fine_gravel": 0.5291707891715172,
+    "coarse_rock": 0.5748133266335506,
+    "boundary": 0.673646199158123
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.05418897453716172,
+    "fine_gravel": 0.19828793535056274,
+    "coarse_rock": 0.3505909013894439,
+    "boundary": 0.4621235503898454
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.05532272267792157,
+    "fine_gravel": -0.047455861768860186,
+    "coarse_rock": -0.07289908656791644,
+    "boundary": -0.018862200288815134
+   },
+   "minus_oracle": -0.12438672631751235,
+   "minus_oracle_ci": [
+    -0.16201217043507304,
+    -0.08589576538733346
+   ]
+  },
+  "label_within_surface_variance_share": 0.46224776807331824
+ },
+ "regionA_p15_tiltreg": {
+  "oracle": {
+   "rmse": 0.4617152437216538,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.4609200806311076,
+   "within_surface_spearman": {
+    "smooth": -0.06688512977080817,
+    "fine_gravel": -0.07011349116575417,
+    "coarse_rock": -0.04862578376460284,
+    "boundary": -0.01572777172182238
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.00018065539746679838,
+    "fine_gravel": 0.007387884313529422,
+    "coarse_rock": 0.027193942366678926,
+    "boundary": 0.00686619429757676
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 6.521841024180984e-05,
+    "fine_gravel": -0.002229378691880335,
+    "coarse_rock": 0.011274448842094609,
+    "boundary": -0.0006821637180470241
+   },
+   "rmse_ci": [
+    0.4273970725349748,
+    0.49479778148382747
+   ]
+  },
+  "d0": {
+   "rmse": 0.3140369640087296,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.4624747990358053,
+   "within_surface_spearman": {
+    "smooth": 0.10808101526906211,
+    "fine_gravel": 0.4927838529113316,
+    "coarse_rock": 0.6819181662936864,
+    "boundary": 0.7501191263355793
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.05506286108435628,
+    "fine_gravel": 0.19052774618707835,
+    "coarse_rock": 0.3581704489693023,
+    "boundary": 0.47468438818156256
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.03570137307281845,
+    "fine_gravel": -0.013322435216837403,
+    "coarse_rock": -0.07240993507316751,
+    "boundary": -0.02345704425239109
+   },
+   "minus_oracle": -0.1476782797129242,
+   "minus_oracle_ci": [
+    -0.17633884557073518,
+    -0.12099327564172238
+   ]
+  },
+  "d3": {
+   "rmse": 0.29969253279333236,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46188889866640775,
+   "within_surface_spearman": {
+    "smooth": 0.1445721436298903,
+    "fine_gravel": 0.5622780980429705,
+    "coarse_rock": 0.7337476187834063,
+    "boundary": 0.7461709094530131
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.03792574147399135,
+    "fine_gravel": 0.19329143034746166,
+    "coarse_rock": 0.3659751911799789,
+    "boundary": 0.4826210524266251
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.03362418018556937,
+    "fine_gravel": -0.004049454551605214,
+    "coarse_rock": -0.05396636044684189,
+    "boundary": -0.020043501517038376
+   },
+   "minus_oracle": -0.16202271092832143,
+   "minus_oracle_ci": [
+    -0.19162669985414238,
+    -0.13317702174740706
+   ]
+  },
+  "d5": {
+   "rmse": 0.2855045921425454,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46190948991503933,
+   "within_surface_spearman": {
+    "smooth": 0.17607068253184824,
+    "fine_gravel": 0.6475410016486502,
+    "coarse_rock": 0.7470004377123058,
+    "boundary": 0.7587530253783883
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.03268058374804611,
+    "fine_gravel": 0.2027562184256653,
+    "coarse_rock": 0.37641237577198533,
+    "boundary": 0.4846182467975954
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.025334820224032516,
+    "fine_gravel": -0.020963774231284482,
+    "coarse_rock": -0.05270417979870312,
+    "boundary": -0.023109908394669254
+   },
+   "minus_oracle": -0.17621065157910837,
+   "minus_oracle_ci": [
+    -0.2060691519417233,
+    -0.14764514122208675
+   ]
+  },
+  "d8": {
+   "rmse": 0.285205948443212,
+   "rmse_if_pred_replaced_by_its_surface_mean": 0.46189950776035943,
+   "within_surface_spearman": {
+    "smooth": 0.2256917514018066,
+    "fine_gravel": 0.6749404592889011,
+    "coarse_rock": 0.7585825519243928,
+    "boundary": 0.7458682153715261
+   },
+   "within_surface_pred_sd": {
+    "smooth": 0.03232950404941768,
+    "fine_gravel": 0.1896652401976003,
+    "coarse_rock": 0.36980574465161764,
+    "boundary": 0.48959494488306476
+   },
+   "surface_mean_pred_minus_target": {
+    "smooth": 0.025311634460456915,
+    "fine_gravel": -0.027399002962181895,
+    "coarse_rock": -0.05196122856541674,
+    "boundary": -0.018728901479769633
+   },
+   "minus_oracle": -0.17650929527844178,
+   "minus_oracle_ci": [
+    -0.20429950419920997,
+    -0.15055038652492433
+   ]
+  },
+  "label_within_surface_variance_share": 0.44039192751567824
+ }
+}

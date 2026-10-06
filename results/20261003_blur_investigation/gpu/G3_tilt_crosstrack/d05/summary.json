@@ -1,0 +1,82 @@
+{
+  "n_tested": 552,
+  "metric": "Mz",
+  "domain": "synthetic",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.671703188118384,
+  "constant": {
+    "n": 552,
+    "rmse": 0.6718308136721333,
+    "mae": 0.5500808146333325
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.4743967026562654,
+      "mae_mean_over_seeds": 0.32972942137480277,
+      "rmse_norm_mean_over_seeds": 0.16440658906646508,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 552,
+          "rmse": 0.4904099660789775,
+          "mae": 0.34871554618382017,
+          "rmse_norm": 0.1699561344246217
+        },
+        {
+          "seed": 1,
+          "n": 552,
+          "rmse": 0.4666230868817789,
+          "mae": 0.3149764645376287,
+          "rmse_norm": 0.16171257022729404
+        },
+        {
+          "seed": 2,
+          "n": 552,
+          "rmse": 0.46615705500803967,
+          "mae": 0.3254962534029595,
+          "rmse_norm": 0.16155106254747945
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "test_heldout_track",
+      "counts": {
+        "train": 875,
+        "val": 74,
+        "test": 552
+      },
+      "norm": {
+        "min": 0.0006267284710894486,
+        "max": 2.886135790790239,
+        "constant": 0.6207976946623234
+      },
+      "constant": {
+        "n": 552,
+        "rmse": 0.6718308136721333,
+        "mae": 0.5500808146333325
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.4904099660789775,
+          "best_epoch": 23,
+          "wall_s": 148.63656091690063
+        },
+        "resnet18_s1": {
+          "rmse": 0.4666230868817789,
+          "best_epoch": 22,
+          "wall_s": 212.08409428596497
+        },
+        "resnet18_s2": {
+          "rmse": 0.46615705500803967,
+          "best_epoch": 36,
+          "wall_s": 228.25534558296204
+        }
+      }
+    }
+  ],
+  "wall_s": 592.8179752826691,
+  "gpu_yield_wait_s": 140.2512767314911
+}

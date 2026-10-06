@@ -1,0 +1,44 @@
+[
+ {
+  "name": "test_heldout_track",
+  "test_keys": [
+   "bev_tth_run01",
+   "bev_tth_run02",
+   "bev_tth_run03",
+   "bev_tth_run04",
+   "bev_tth_run05",
+   "bev_tth_run06",
+   "bev_tth_run07",
+   "bev_tth_run08"
+  ],
+  "val_keys": [
+   "bev_tt_run02"
+  ],
+  "train_keys": [
+   "bev_tt_run01",
+   "bev_tt_run03",
+   "bev_tt_run04",
+   "bev_tt_run05",
+   "bev_tt_run06",
+   "bev_tt_run07",
+   "bev_tt_run08",
+   "bev_tt_run09",
+   "bev_tt_run10",
+   "bev_tt_run11",
+   "bev_tt_run12",
+   "bev_tt_run13",
+   "bev_tt_run14"
+  ],
+  "group_field": "run_id",
+  "spec": {
+   "name": "test_heldout_track",
+   "field": "source_dataset",
+   "test": [
+    "20261002_paper_regA_pair_drone_heldout_tiltreg"
+   ],
+   "train": [
+    "20261002_paper_regA_pair_drone_seed0_tiltreg"
+   ]
+  }
+ }
+]

@@ -99,3 +99,15 @@
 - **Fix (not done):** add shadowed patches to training (other times of day / shadowed tracks), or mask/flag
   out-of-distribution luminance at map time.
 - **Evidence:** `results/20261002_paper_completion/e4_fig5/shadow_analysis/RESULTS.md`, `shadow_results.json`.
+
+### Protocol P (5-fold by patch) leaks same-run neighbours; the blur gain disappears without it (2026-10-06)
+
+- **What happened:** E3 showed that vertical blur *helps* the drone ResNet18 (−0.03 RMSE), opposite to paper Fig. 4.
+- **Why:** with 1.5 m patches every 0.3 m, neighbouring patches of the same run land in training and test. A no-image
+  baseline (mean label of same-run training patches within 0.5 m) beats the image model (blur Step 9). Blur pushes the
+  model toward that smooth neighbour average.
+- **How it was found:** run-grouped folds (no same-run neighbours) give a blur effect of −0.010 / +0.003 / +0.017
+  (G1 / G2 / G3). Without the leak, the model only matches a surface-type oracle (within-surface ρ ≈ 0).
+- **Fix / rule:** always report P numbers next to the leak baseline. For claims about generalisation, use run- or
+  location-grouped folds (protocol S) or the map / drive tests.
+- **Evidence:** `results/20261003_blur_investigation/WORKLOG.md` Steps 9 to 10, `gpu/H8d_REPORT.md`.
