@@ -49,3 +49,8 @@ area inside the survey region and all cells (`geometric_predictors.py validate`,
   cache of the record) with the Husky parked at (9, 9), and the drives start only if the rebuilt object list is
   identical to `results/20260926_test_track_heldout/layout_objects.json` (same check as the trajectory capture set).
   The region labels then use the rebuilt layout folder. Nothing else changes.
+- **A2 (2026-10-06 ≈ 23:30 UTC, after run 1, before run 2).** Run 1 (look-ahead 1.5 m) did not follow the planned
+  paths (errors up to 3.7 m, vibration_close stalled ×3 off-path); its pre-registered verdicts stand and are reported
+  in RESULTS.md. Run 2 repeats the identical design (same paths, order, rounds, hypotheses, analysis) with the
+  controller of all earlier planner drives on this layout: look-ahead 3.0 m, steering gain 3.0. Run 2 is scored with the
+  same H1–H4 and reported separately; neither run replaces the other.

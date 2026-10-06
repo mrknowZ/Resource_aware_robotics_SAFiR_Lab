@@ -6,15 +6,15 @@
 source /home/holetown/resource_aware_exploration/results/20261003_power_model/validation/common.sh
 D=results/20261006_step6_planner_drives
 WP=$D/drive_paths.json
-L=results/20260930_costmap_drive_test/track_rebuild2
-COMMON=(--stuck-s 5 --lidar-hz 10 --speed 0.9 --brake-kp 0 --min-throttle 0.02 --lookahead 1.5 --steer-kp 3.0)
+L=results/20261006_step6_planner_drives/track_seed1
+COMMON=(--stuck-s 5 --lidar-hz 10 --speed 0.9 --brake-kp 0 --min-throttle 0.02 --lookahead ${LOOKAHEAD:-1.5} --steer-kp 3.0)
 
 start_out() { OUT=$D/runs/$(date -u +%Y%m%d_%H%M%S)_$1; if [ $GO -eq 1 ]; then mkdir -p "$OUT"; else OUT=$D/runs/DRYRUN_$1; fi
               MAN=$OUT/manifest.jsonl; say "output folder: $OUT"; }
 
 preflight
 [ -f "$WP" ] || die "run python3 $D/make_paths.py first"
-start_out step6
+start_out step6_la${LOOKAHEAD:-1.5}
 ORDER=(fast balanced vibration_safe vibration_close)
 k=0
 for round in 0 1 2; do
