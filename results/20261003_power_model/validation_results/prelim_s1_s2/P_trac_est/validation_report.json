@@ -1,0 +1,948 @@
+{
+ "what": "Power-signal physics validation (P_trac_est); simulation",
+ "domain": "sim",
+ "signal": "P_trac_est",
+ "primary_throttle": 0.15,
+ "thresholds": {
+  "gate_rate_hz": 20.0,
+  "gate_max_gap_s": 0.25,
+  "gate_coverage": 0.95,
+  "gate_pmech_rel": 0.01,
+  "gate_pmech_abs_w": 0.5,
+  "gate_speed_ratio": [
+   0.9,
+   1.1
+  ],
+  "t0_mean_abs": [
+   1.0,
+   0.02
+  ],
+  "t0_p95_abs": [
+   2.0,
+   0.05
+  ],
+  "t0_counter_drift_j_per_s": 1.0,
+  "t1_mass_ratio_tol": 0.15,
+  "t1_ci_band": [
+   0.7,
+   1.3
+  ],
+  "t1_site_tol": 0.2,
+  "t1_speed_window": 0.2,
+  "t2_ratio_band": [
+   0.8,
+   1.25
+  ],
+  "t2_each_band": [
+   0.6,
+   1.6
+  ],
+  "t2_min_dv2": 0.16,
+  "t3_negligible_grade": 0.005,
+  "t4a_rel_tol": 0.25,
+  "t4a_ci_band": 0.5,
+  "t4a_slope_tol": 0.1,
+  "t5_negligible_grade": 0.005,
+  "t6_tol_frac": 0.05,
+  "t6_share": 0.95,
+  "t6_hard_mult": 3.0,
+  "t6_crr_band": [
+   -0.005,
+   0.5
+  ],
+  "t7_rel_tol": 0.1
+ },
+ "n_captures": 49,
+ "n_used": 0,
+ "excluded": [
+  {
+   "capture": "20261006_022655_pv_parked01_capture",
+   "why": "genuine power rate 15.7/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_022839_pv_slope_C2_up_01_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_022943_pv_slope_C2_up_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_023046_pv_slope_C2_up_03_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_023155_pv_slope_C1_up_04_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_023338_pv_slope_C1_up_05_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_023519_pv_slope_C1_up_06_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_023704_pv_slope_C4_up_07_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_023850_pv_slope_C4_up_08_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_024032_pv_slope_C2_up_hi_01_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_024137_pv_slope_C2_up_hi_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_024404_pv_slope_C4_down_01_capture",
+   "why": "genuine power rate 16.3/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_024513_pv_slope_C4_down_02_capture",
+   "why": "genuine power rate 16.3/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_024707_pv_flat_01_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_024825_pv_flat_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_024943_pv_flat_03_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_025101_pv_flat_04_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_025221_pv_flat_05_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_025340_pv_flat_06_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_025458_pv_flat_07_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_025617_pv_flat_08_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_025738_pv_turn_01_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_025919_pv_turn_02_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_030100_pv_turn_03_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_030249_pv_turn_04_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_030440_pv_turn_05_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_030621_pv_turn_06_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.26 s"
+  },
+  {
+   "capture": "20261006_030852_pv_turn_07_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_031041_pv_turn_08_capture",
+   "why": "genuine power rate 16.6/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_031339_pv_tD_fxP_01_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_031458_pv_tD_fxP_02_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_031617_pv_tD_fxP_03_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_031737_pv_tD_fxP_04_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_031857_pv_tD_fxP_05_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_032015_pv_tD_fxP_06_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_032133_pv_tD_fx3_01_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_032252_pv_tD_fx3_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_032412_pv_tD_fx3_03_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.32 s"
+  },
+  {
+   "capture": "20261006_032533_pv_tD_fx3_04_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.29 s"
+  },
+  {
+   "capture": "20261006_032653_pv_tD_fx6_01_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_032812_pv_tD_fx6_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_032933_pv_tD_fx6_03_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_033055_pv_tD_fx6_04_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_033215_pv_tD_pi_01_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_033332_pv_tD_pi_02_capture",
+   "why": "genuine power rate 16.5/s < 20.0; power gap 0.27 s"
+  },
+  {
+   "capture": "20261006_033454_pv_tD_pi_03_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  },
+  {
+   "capture": "20261006_033614_pv_tD_pi_04_capture",
+   "why": "genuine power rate 16.3/s < 20.0; power gap 0.31 s"
+  },
+  {
+   "capture": "20261006_040508_pv_tD_fps40_01_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.28 s"
+  },
+  {
+   "capture": "20261006_040627_pv_tD_fps40_02_capture",
+   "why": "genuine power rate 16.4/s < 20.0; power gap 0.30 s"
+  }
+ ],
+ "gates": {
+  "20261006_022655_pv_parked01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 15.689119365390475,
+   "max_gap_s": 0.29841499999999854,
+   "coverage": 1.0,
+   "pose_speed_ratio": NaN,
+   "diag_counter_vs_sampled_energy": null,
+   "fails": [
+    "genuine power rate 15.7/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_022839_pv_slope_C2_up_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.525739142699926,
+   "max_gap_s": 0.2749220000000001,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9879808892617972,
+   "diag_counter_vs_sampled_energy": 1.1582,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_022943_pv_slope_C2_up_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.534925523156197,
+   "max_gap_s": 0.27345499999999845,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9922013800161227,
+   "diag_counter_vs_sampled_energy": 0.913,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_023046_pv_slope_C2_up_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.46731999561461,
+   "max_gap_s": 0.2782510000000009,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9880690467666116,
+   "diag_counter_vs_sampled_energy": 0.61,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_023155_pv_slope_C1_up_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.37908687465892,
+   "max_gap_s": 0.3041499999999999,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9875149935905493,
+   "diag_counter_vs_sampled_energy": 1.5075,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_023338_pv_slope_C1_up_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.432500850337266,
+   "max_gap_s": 0.26507599999999965,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9879110492318173,
+   "diag_counter_vs_sampled_energy": 1.1212,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_023519_pv_slope_C1_up_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.39865230945007,
+   "max_gap_s": 0.27580900000000064,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9847050636996265,
+   "diag_counter_vs_sampled_energy": 0.938,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_023704_pv_slope_C4_up_07_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.415444865164893,
+   "max_gap_s": 0.2807720000000007,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9936584275058035,
+   "diag_counter_vs_sampled_energy": 1.0212,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_023850_pv_slope_C4_up_08_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.419124982486565,
+   "max_gap_s": 0.30206599999999995,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9959367225602715,
+   "diag_counter_vs_sampled_energy": 1.0513,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_024032_pv_slope_C2_up_hi_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.52274314424179,
+   "max_gap_s": 0.2791800000000002,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9910540476515892,
+   "diag_counter_vs_sampled_energy": 0.7574,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_024137_pv_slope_C2_up_hi_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.519449648772355,
+   "max_gap_s": 0.27357299999999896,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9918381693356842,
+   "diag_counter_vs_sampled_energy": 1.0811,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_024404_pv_slope_C4_down_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.31179151855174,
+   "max_gap_s": 0.2734279999999991,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9969412697229091,
+   "diag_counter_vs_sampled_energy": 1.077,
+   "fails": [
+    "genuine power rate 16.3/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_024513_pv_slope_C4_down_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.28031534970832,
+   "max_gap_s": 0.2727850000000007,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9961407967420277,
+   "diag_counter_vs_sampled_energy": 0.9189,
+   "fails": [
+    "genuine power rate 16.3/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_024707_pv_flat_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.576087809328772,
+   "max_gap_s": 0.28799800000000175,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9998121948664602,
+   "diag_counter_vs_sampled_energy": 0.4042,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_024825_pv_flat_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.452098696988127,
+   "max_gap_s": 0.2954270000000001,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9997700106818584,
+   "diag_counter_vs_sampled_energy": 1.5393,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_024943_pv_flat_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.517868669526834,
+   "max_gap_s": 0.29451099999999997,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999452387122689,
+   "diag_counter_vs_sampled_energy": 1.8006,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_025101_pv_flat_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.501956803162212,
+   "max_gap_s": 0.27272400000000374,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9995817149465088,
+   "diag_counter_vs_sampled_energy": 2.521,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_025221_pv_flat_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.53949150164579,
+   "max_gap_s": 0.28570699999999505,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9998195092441513,
+   "diag_counter_vs_sampled_energy": 0.8732,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_025340_pv_flat_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.464659763726495,
+   "max_gap_s": 0.2875930000000011,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9999137769488302,
+   "diag_counter_vs_sampled_energy": 1.1154,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_025458_pv_flat_07_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.49010535793736,
+   "max_gap_s": 0.30692900000000023,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.99969172210759,
+   "diag_counter_vs_sampled_energy": 2.5583,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_025617_pv_flat_08_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.500386024415608,
+   "max_gap_s": 0.27224999999999966,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.99979148489334,
+   "diag_counter_vs_sampled_energy": 0.9158,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_025738_pv_turn_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.566780902203966,
+   "max_gap_s": 0.28876100000000093,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9988487366810298,
+   "diag_counter_vs_sampled_energy": 0.9799,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_025919_pv_turn_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.56188600621224,
+   "max_gap_s": 0.2764819999999997,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9988836658230748,
+   "diag_counter_vs_sampled_energy": null,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_030100_pv_turn_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.589695275598775,
+   "max_gap_s": 0.27456499999999906,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9993638788856712,
+   "diag_counter_vs_sampled_energy": 0.8297,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_030249_pv_turn_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.58719157577562,
+   "max_gap_s": 0.28912900000000263,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9991551948689479,
+   "diag_counter_vs_sampled_energy": 1.2497,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_030440_pv_turn_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.53694103703192,
+   "max_gap_s": 0.27188299999999543,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9994445006881465,
+   "diag_counter_vs_sampled_energy": 1.2165,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_030621_pv_turn_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.54445060528829,
+   "max_gap_s": 0.26493900000000536,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9988141084851515,
+   "diag_counter_vs_sampled_energy": 1.1775,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.26 s"
+   ],
+   "pass": false
+  },
+  "20261006_030852_pv_turn_07_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.540908312182424,
+   "max_gap_s": 0.3072430000000068,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.999000006564823,
+   "diag_counter_vs_sampled_energy": 0.9699,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_031041_pv_turn_08_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.5844035628237,
+   "max_gap_s": 0.27520600000000073,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9996328655804207,
+   "diag_counter_vs_sampled_energy": 5.3776,
+   "fails": [
+    "genuine power rate 16.6/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_031339_pv_tD_fxP_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.375968373334263,
+   "max_gap_s": 0.30910600000000166,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9996529995338581,
+   "diag_counter_vs_sampled_energy": 1.0518,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_031458_pv_tD_fxP_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.41576682875852,
+   "max_gap_s": 0.28167799999999943,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9984340430955526,
+   "diag_counter_vs_sampled_energy": 0.871,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_031617_pv_tD_fxP_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.407811988941965,
+   "max_gap_s": 0.29982299999999995,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9982181621772879,
+   "diag_counter_vs_sampled_energy": 0.9272,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_031737_pv_tD_fxP_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.364327284858653,
+   "max_gap_s": 0.3012769999999989,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9982638357785945,
+   "diag_counter_vs_sampled_energy": 0.8724,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_031857_pv_tD_fxP_05_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.46756091706106,
+   "max_gap_s": 0.2778760000000009,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.998006230152295,
+   "diag_counter_vs_sampled_energy": 1.3857,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_032015_pv_tD_fxP_06_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.41052756208727,
+   "max_gap_s": 0.29612900000000053,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9991001404776201,
+   "diag_counter_vs_sampled_energy": 1.1529,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_032133_pv_tD_fx3_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.409377773311718,
+   "max_gap_s": 0.3080770000000008,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9979489465040846,
+   "diag_counter_vs_sampled_energy": 0.9453,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_032252_pv_tD_fx3_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.497339877474232,
+   "max_gap_s": 0.30049999999999955,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9983259041308782,
+   "diag_counter_vs_sampled_energy": 0.9508,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_032412_pv_tD_fx3_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.382487174747734,
+   "max_gap_s": 0.3203130000000005,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9982927539140602,
+   "diag_counter_vs_sampled_energy": 0.9241,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.32 s"
+   ],
+   "pass": false
+  },
+  "20261006_032533_pv_tD_fx3_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.455323852385607,
+   "max_gap_s": 0.2929320000000004,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9980891094649966,
+   "diag_counter_vs_sampled_energy": 0.8537,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.29 s"
+   ],
+   "pass": false
+  },
+  "20261006_032653_pv_tD_fx6_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.43188533113085,
+   "max_gap_s": 0.31239099999999986,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9991980173274111,
+   "diag_counter_vs_sampled_energy": 1.131,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_032812_pv_tD_fx6_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.454278875411976,
+   "max_gap_s": 0.30151799999999795,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9998943260276671,
+   "diag_counter_vs_sampled_energy": 1.1679,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_032933_pv_tD_fx6_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.383341300002503,
+   "max_gap_s": 0.30101099999999903,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.99701522449883,
+   "diag_counter_vs_sampled_energy": 1.0072,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_033055_pv_tD_fx6_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.426499972133122,
+   "max_gap_s": 0.3061019999999992,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9972857521884424,
+   "diag_counter_vs_sampled_energy": 0.916,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_033215_pv_tD_pi_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.39761153855408,
+   "max_gap_s": 0.31277899999999903,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9982260603537603,
+   "diag_counter_vs_sampled_energy": 0.8938,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_033332_pv_tD_pi_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.45951220450007,
+   "max_gap_s": 0.27204799999999807,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9966511936317465,
+   "diag_counter_vs_sampled_energy": 1.7405,
+   "fails": [
+    "genuine power rate 16.5/s < 20.0",
+    "power gap 0.27 s"
+   ],
+   "pass": false
+  },
+  "20261006_033454_pv_tD_pi_03_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.406102287276052,
+   "max_gap_s": 0.30334700000000225,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9959311560605174,
+   "diag_counter_vs_sampled_energy": 1.053,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  },
+  "20261006_033614_pv_tD_pi_04_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.34267933450598,
+   "max_gap_s": 0.3101180000000028,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.99853041423218,
+   "diag_counter_vs_sampled_energy": 1.1962,
+   "fails": [
+    "genuine power rate 16.3/s < 20.0",
+    "power gap 0.31 s"
+   ],
+   "pass": false
+  },
+  "20261006_040508_pv_tD_fps40_01_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.406384451483405,
+   "max_gap_s": 0.2841290000000001,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9998203014207643,
+   "diag_counter_vs_sampled_energy": 0.9324,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.28 s"
+   ],
+   "pass": false
+  },
+  "20261006_040627_pv_tD_fps40_02_capture": {
+   "pmech_consistent_share": 1.0,
+   "genuine_rate_hz": 16.389848139327,
+   "max_gap_s": 0.30345700000000164,
+   "coverage": 1.0,
+   "pose_speed_ratio": 0.9994472317820353,
+   "diag_counter_vs_sampled_energy": 0.9604,
+   "fails": [
+    "genuine power rate 16.4/s < 20.0",
+    "power gap 0.30 s"
+   ],
+   "pass": false
+  }
+ },
+ "tests": {
+  "T0_parked": {
+   "verdict": "INCONCLUSIVE",
+   "why": "no parked capture"
+  },
+  "T1_slope": {
+   "verdict": "INCONCLUSIVE",
+   "why": "0 usable rows, slope sites []",
+   "skipped": []
+  },
+  "T2_accel": {
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable acceleration",
+   "skipped": []
+  },
+  "T3_terrain": {
+   "verdict": "INCONCLUSIVE",
+   "why": "no terrain captures"
+  },
+  "T4a_throttle_invariance": {
+   "levels": [],
+   "verdict": "INCONCLUSIVE",
+   "why": "need terrain strips at >= 2 fixed throttles"
+  },
+  "T4b_prior_throttle": {
+   "verdict": "INCONCLUSIVE",
+   "why": "0 captures (< 4)",
+   "diag_pi_protocol": {
+    "verdict": "INCONCLUSIVE",
+    "why": "0 captures (< 4)"
+   }
+  },
+  "T5_turning": {
+   "verdict": "INCONCLUSIVE",
+   "why": "need >= 2 flat fixed-throttle drives and turn drives"
+  },
+  "T6_energy_closure": {
+   "verdict": "INCONCLUSIVE",
+   "why": "no segments"
+  },
+  "T7_frame_rate": {
+   "verdict": "INCONCLUSIVE",
+   "why": "no FPS-capped capture"
+  }
+ },
+ "decision": {
+  "physics_consistent": false,
+  "controller_independent": false,
+  "terrain_sensitive": false,
+  "physical_signal_validated": false,
+  "usable_as_Mp_for_terrain_maps": false,
+  "turning_cost": "INCONCLUSIVE",
+  "rule": "physics_consistent = T0_parked, T1_slope, T2_accel, T6_energy_closure, T7_frame_rate PASS; controller_independent = T4a_throttle_invariance, T4b_prior_throttle PASS (both are judged against the terrain effect, so a terrain-blind signal cannot pass them); validated = both; usable for terrain Mp maps = validated AND T3 PASS; T5 is a model-limit check (LIMIT_CONFIRMED expected), reported, never corrected"
+ }
+}

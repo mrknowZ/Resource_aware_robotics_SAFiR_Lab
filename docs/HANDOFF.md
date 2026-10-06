@@ -14,17 +14,14 @@ main up to baf0862, and holds the Week-8 decks v1 to v3.
   inflates. The v3 deck uses map / drive results instead.
 
 ## Running now
-- **Simulator ON** (RA01, `experiments/20261006_022409_sim_start`). **Power validation session 1 RUNNING** since 02:26 UTC
-  (`validation/session1_bare.sh --go`, log `validation/session1_go.log`, manifest `validation/runs/*_s1_bare/`;
-  user approved the scripted drives). **GPU_HOLD present** (`results/20261002_paper_completion/GPU_HOLD`), so no GPU
-  training. Wrappers now log wheel energy and convert it (plan amendment 2026-10-06). T0 parked: 0.0 J over 30 s.
-  If the session was cut: check the log tail, then run `session2_track.sh --go D`, then `C`, then `run_analysis.sh`;
-  restart the drone follower after each session.
-- **Screen video of every session (user request):** `tools/record_sim_screen.sh start experiments/20261006_power_validation_videos/<session>.webm`
-  before each session, `stop` after it. Session 1 is recording now (from 06:31 UTC; the earlier drives have only
-  the 1 Hz drone frames, which can be turned into a timelapse).
-- Planner drives prepared, not run: `results/20261006_planner_models/drive_models.sh` (ResNet18 + DINOv3 2.5 m-margin
-  plans; the DINOv2 re-plan reproduces 09-30, 41.59 m). Run it after the validation sessions.
+- Simulator ON (RA01). Drone follower ON. No capture running. GPU_HOLD present (remove it before GPU training).
+- **Power validation, first pass: all 3 sessions driven (29 + 20 + 6 captures, videos in
+  `experiments/20261006_power_validation_videos/`), but every capture fails the pre-registered data gate (power log
+  16.5/s < 20/s, gaps 0.3 s > 0.25 s), so all tests are INCONCLUSIVE.** Details:
+  `results/20261003_power_model/WORKLOG.md` (08:20 UTC entry), `validation_results/prelim_s1_s2/`.
+- Fix in progress: log the energy counters at a steady >= 20 Hz independent of the control loop, then re-run all
+  sessions (session1_bare.sh, session2_track.sh D, session2_T7 is now inside session2_track.sh, C, session_slopeB.sh)
+  with `tools/record_sim_screen.sh`. Do not lower the gate.
 
 ## Next steps (in order, user asked: finish simulation work: power, planner, training)
 1. **Power validation** (`results/20261003_power_model/VALIDATION_PLAN.md`, ≈ 2 h, pre-registered; plugin a1c0b145
