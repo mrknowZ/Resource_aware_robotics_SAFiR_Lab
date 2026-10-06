@@ -234,3 +234,15 @@
   rejected 71 windows, mostly on fine gravel, so C yields fewer fine-gravel samples. Labels are unaffected.
 - **Evidence:** `results/20261003_gimbal_experiment/registration/g1_camera_tilt.json`, `g2_registration.md`,
   `datasets/README.md`, WORKLOG section "E5-builder".
+
+### Session-1 D435 MP4: random seeking fails past ~36 k frames (2026-10-05)
+
+- **What happened:** reading `datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/d435_color.mp4` with OpenCV
+  `cap.set(CAP_PROP_POS_FRAMES, f)` returned no image for `f` ≥ ~50 000 (frame 35 641 worked; 50 000, 60 000, 69 127
+  failed).
+- **Why:** the file is complete (sequential `grab()` reaches all 82 036 frames, the same count as
+  `d435_color_frames.csv.gz`). Only the seek fails, most likely from sparse keyframes or the container index. Not
+  investigated further.
+- **Fix:** read frames in increasing order with `grab()` up to the wanted index, then `read()`. See `s1_frame()` in
+  `results/20261005_week08_presentation/make_ugv_samples.py`. ffmpeg is not installed on the desktop.
+- **Evidence:** the probe in the 2026-10-05 session; `real/real_ugv_ground_patches.png` shows frames 35 k–69 k.
