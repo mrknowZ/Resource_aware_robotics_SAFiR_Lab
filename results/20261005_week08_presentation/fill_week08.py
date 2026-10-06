@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the Week-8 deck (25 slides: title, project idea, method, simulation samples, planners, inputs/outputs table, real-Jackal samples, then the Week 08 report with BEV and model comparison): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
+"""Fill the Week-8 deck (26 slides: title, project idea, method, ResNet18 layers, simulation samples, planners, inputs/outputs table, real-Jackal samples, then the Week 08 report with BEV and model comparison): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
 pictures; fonts, bullets, colours, logos and positions of the template's text boxes are kept.
 Usage: fill_week08.py <base.pptx> <out.pptx> <hero_and_photos_dir>"""
 import copy
@@ -297,5 +297,18 @@ table(s, [['Task', 'Why', 'Status', 'Next step'],
 pageno(s, 24)
 
 pageno(S[24], 25)
+
+# ResNet18 layer diagram: filled on the extra template slide (last in the base deck), then moved after
+# 'Simulation: feature extraction'; every page number is rewritten for the final order
+s = S[25]
+title(s, 'ResNet18 in our pipeline, layer by layer')
+drop(s, 'Picture 5')
+bullets(s, ['Input: one 1.5 m drone patch. Output: one number (Mz or Mω)',
+            'DINOv2 / DINOv3: same idea, frozen backbone, head 384→256→64→1'], 0.6, 5.85, 12.1, 1.1)
+pic(s, W8 / 'resnet18/resnet18_layers.png', 0.35, 1.1, 12.6, 4.65)
+lst = p.slides._sldIdLst
+el = lst[25]; lst.remove(el); lst.insert(6, el)
+for n, sl in enumerate(p.slides, start=1):
+    pageno(sl, n)
 p.save(OUT)
 print('saved', OUT)

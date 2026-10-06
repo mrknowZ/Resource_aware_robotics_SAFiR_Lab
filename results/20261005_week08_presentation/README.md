@@ -1,12 +1,12 @@
 # Week-8 presentation (template: Ali_sher_Week_07.pptx)
 
-`Ali_sher_Week_08.pptx` (+ PDF preview) — 25 slides built ON the Week-7 template: its own slides were duplicated
+`Ali_sher_Week_08.pptx` (+ PDF preview) — 26 slides built ON the Week-7 template: its own slides were duplicated
 (skill `add_slide.py`), reordered, and only text, pictures and native tables were added (`fill_week08.py`); fonts,
 colours, logos, bullet styles and layout are the template's. Copies: `~/Desktop/ali/`. No en/em dashes in slide text
 (user request 2026-10-05).
 
 Order: title → project idea from the paper only (paper Fig. 2 pipeline + paper facts; user request 2026-10-06) → how it works (flow chart, step 4 = obstacle-aware ResNet18 plan) →
-simulation: annotated UAV + UGV views, same patch from both views, DINOv3 features → path extraction with obstacles
+simulation: annotated UAV + UGV views, same patch from both views, DINOv3 features → ResNet18 layer by layer (`make_resnet18_diagram.py`: shapes and weight counts measured from `ml/traversability/baseline.py::model` at the 256 px training input; settings from `scripts/paper_protocol_cv.py`) → path extraction with obstacles
 (3 models) → planners (global Dijkstra, local pure pursuit) → model inputs/outputs table → real Jackal (separate):
 ground crops, DINOv3 features → "Week 08 Report" agenda → drone map paths, front camera BEV, drone vs front, model
 comparison table, gimbal fix, unseen field, battery, grass session, grass vs asphalt, surface vs slope → what is left
