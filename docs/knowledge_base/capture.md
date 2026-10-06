@@ -196,3 +196,17 @@
   40 Hz, writes new plugin samples only, and uses the same row writer and clock origin. `drive_straight_capture.py
   --log-wheel-energy` starts it. Live test `experiments/20261006_042204_pv_logtest_01_capture`: 40.0 rows/s, max gap
   0.033 s, gate passed.
+
+### "logger did not start" at random: select() + readline() loses lines that arrive together (2026-10-06)
+
+- **What happened:** 7 of 58 re-run captures failed twice with "wheel-energy logger did not start: Connected!", and
+  earlier the same happened with the IMU logger. The logger had clearly connected.
+- **Why:** `drive_straight_capture.py` waited for the ready line with `select()` on the pipe, then `readline()`.
+  When "Connected!", the version line and the ready line arrive in one burst, `readline()` returns only the first
+  and keeps the rest in Python's buffer. `select()` then waits on the file descriptor for data that never comes, and
+  the wait times out after 20 s. Whether it happens depends on timing, so it is random; more logger processes make it
+  more frequent.
+- **How it was found:** the failure messages showed the logger's own "Connected!" lines. An offline fake logger that
+  prints three lines at once reproduces the timeout every time.
+- **Fix:** `wait_ready()` in `drive_straight_capture.py` reads the pipe with `os.read()` (unbuffered) and waits for the
+  marker. The offline test gives ready in 0.01 s; the old code timed out.

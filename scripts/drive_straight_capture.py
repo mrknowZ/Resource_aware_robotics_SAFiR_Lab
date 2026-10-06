@@ -98,6 +98,27 @@ def wheel_energy_line(cs, t, n_wheels, prev_ticks=None):
     return " ".join(vals) + "\n"
 
 
+def wait_ready(proc, marker, timeout_s=20.0):
+    """Wait until a logger subprocess prints `marker`. Reads the pipe with os.read (unbuffered): mixing select() with
+    readline() loses lines that arrived in one burst (they sit in Python's buffer while select() waits on the fd),
+    which made loggers "not start" at random (2026-10-06). Returns (ready, last lines)."""
+    import os, select
+    fd, buf, deadline = proc.stdout.fileno(), "", time.time() + timeout_s
+    while time.time() < deadline:
+        if marker in buf:
+            break
+        if proc.poll() is not None:
+            break
+        r, _, _ = select.select([fd], [], [], 0.5)
+        if r:
+            chunk = os.read(fd, 4096)
+            if not chunk:
+                break
+            buf += chunk.decode(errors="replace")
+    lines = [ln for ln in buf.splitlines() if ln.strip()]
+    return marker in buf, lines
+
+
 def yaw_of(q):
     return math.atan2(2 * (q.w_val * q.z_val + q.x_val * q.y_val),
                       1 - 2 * (q.y_val ** 2 + q.z_val ** 2))
@@ -323,20 +344,11 @@ def main():
     # check compares two RPC reads taken a fraction of a millisecond apart; on
     # a moving vehicle at 56 fps they differ by ~1 mm and the logger aborts
     # (2026-09-24: a whole run captured with imu_rows=0). Parked, they agree.
-    import select
-    ready, deadline, seen_lines = False, time.time() + 20.0, []
-    while time.time() < deadline and not ready:
-        if imu_proc.poll() is not None:
-            break
-        r, _, _ = select.select([imu_proc.stdout], [], [], 0.5)
-        if r:
-            line = imu_proc.stdout.readline()
-            seen_lines.append(line.rstrip())
-            ready = "simulator-clock origin" in line
+    ready, seen_lines = wait_ready(imu_proc, "simulator-clock origin")
     if not ready:
         imu_proc.kill()
         raise SystemExit("IMU logger did not start: " + " | ".join(seen_lines[-5:]))
-    print("imu_logger ready: " + seen_lines[-1], flush=True)
+    print("imu_logger ready: " + next(ln for ln in seen_lines if "simulator-clock origin" in ln), flush=True)
     front_proc = None
     if a.front_hz > 0:
         front_proc = subprocess.Popen(
@@ -373,19 +385,11 @@ def main():
              str(out / "Husky1" / "wheel_energy.txt"), "--t0-ns", str(t0_ns), "--n-wheels", str(n_wheels),
              "--hz", "40", "--duration", str(a.duration + 4.0), "--port", str(a.car_port)],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        import select as _sel
-        we_ready, we_deadline, we_seen = False, time.time() + 20.0, []
-        while time.time() < we_deadline and not we_ready:
-            if we_proc.poll() is not None:
-                break
-            r, _, _ = _sel.select([we_proc.stdout], [], [], 0.5)
-            if r:
-                line = we_proc.stdout.readline(); we_seen.append(line.rstrip())
-                we_ready = "simulator-clock origin" in line
+        we_ready, we_seen = wait_ready(we_proc, "simulator-clock origin")
         if not we_ready:
             we_proc.kill(); imu_proc.kill()
             raise SystemExit("wheel-energy logger did not start: " + " | ".join(we_seen[-5:]))
-        print("wheel_energy_logger ready: " + we_seen[-1], flush=True)
+        print("wheel_energy_logger ready: " + next(ln for ln in we_seen if "simulator-clock origin" in ln), flush=True)
     coll_last, coll_count = None, {}
     dt = 1.0 / a.control_hz
     img_every = max(1, int(round(a.control_hz / a.image_hz)))
