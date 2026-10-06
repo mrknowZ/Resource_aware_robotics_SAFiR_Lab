@@ -50,7 +50,7 @@ git show field/jackal-s1-s2-labels-20261004:results/20261004_jackal_s1_s2_labels
 git show field/jackal-s1-s2-labels-20261004:results/20261004_jackal_s1_s2_labels/grass_vs_asphalt.json
 ```
 
-The field branch's `results/20261004_jackal_s1_s2_labels/run_all.sh` contains raw-release commands. It was **not executed** in this audit; it requires verified raw releases in `datasets/field/` and its own branch files. No physical robot commands appear here.
+The field branch's `results/20261004_jackal_s1_s2_labels/run_all.sh` contains raw-release commands. It was executed in a detached worktree with the local releases, and five key CSV/JSON artifacts were byte-identical to the branch's tracked versions ([FIELD_REPRODUCTION.md](FIELD_REPRODUCTION.md)). It requires the verified raw releases in `datasets/field/` and the branch's source files. No physical robot commands appear here.
 
 ## Integrity checks before reuse
 

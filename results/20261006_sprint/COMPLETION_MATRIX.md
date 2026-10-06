@@ -28,7 +28,7 @@ The substep validation wrapper completed 29 bare-ground captures and 20 Track-D 
 | Trajectory labels | 53 drives / 671 windows; slow/stuck preserved; 40 targeted tests pass | Offline label construction checked; 0 LiDAR windows in the 53-drive table | Held-out-layout pre-drive learned heads and baseline comparisons by drive |
 | Geometry | Survey ray caster and path API exist | Measured-pose seed-0 diagnostic: area close; clearance misses proposed tolerance on cal01 and gate-failed t04 | Freeze acceptance tolerance and test proposed-path predictions on held-out layouts |
 | Multiobjective | Hard blocked cells, vibration/time and prototype clearance/area/tilt terms | Offline plan reproduction and predicted sweeps only | Same-session shortest/vibration/multiobjective driven comparison; validated layers only |
-| Real Jackal | Shared branch pipeline, session-1 and session-2 tables | Branch report reviewed; raw rerun not performed here; site/date confounded | Interleaved multisite passes, ground speed, TF/timing/calibration, aerial imagery |
+| Real Jackal | Shared branch pipeline, session-1 and session-2 tables | Raw-release rerun in detached worktree; key CSV/JSON outputs byte-identical; site/date confounded | Interleaved multisite passes, ground speed, TF/timing/calibration, aerial imagery |
 | Original frontier/resource plan | No integrated frontier/resource/return-reserve implementation found | Original Phase 1 remains unpassed | Follow original ordered simulation/field acceptance; energy/resource calibration |
 
 Detailed claims and evidence: [FINAL_REPORT.md](FINAL_REPORT.md). Reproduction commands: [REPRODUCE.md](REPRODUCE.md).
