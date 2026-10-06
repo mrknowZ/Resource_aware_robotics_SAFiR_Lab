@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the Week-8 deck (21 slides: title, project idea + simulation samples, real-Jackal samples, then the Week-08 report): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
+"""Fill the Week-8 deck (25 slides: title, project idea, method, simulation samples, planners, inputs/outputs table, real-Jackal samples, then the Week 08 report with BEV and model comparison): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
 pictures; fonts, bullets, colours, logos and positions of the template's text boxes are kept.
 Usage: fill_week08.py <base.pptx> <out.pptx> <hero_and_photos_dir>"""
 import copy
@@ -16,7 +16,8 @@ from pptx.util import Inches, Pt
 BASE, OUT, IMG = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 REPO = Path('/home/holetown/resource_aware_exploration')
 CH = REPO / 'results/20261004_charts'
-US = REPO / 'results/20261005_week08_presentation/ugv_samples'
+W8 = REPO / 'results/20261005_week08_presentation'
+US = W8 / 'ugv_samples'
 p = Presentation(BASE)
 S = list(p.slides)
 
@@ -84,52 +85,88 @@ def bullets(slide, lines, x=None, y=None, w=None, h=None):
     return sh
 
 
-# 1 title — only the date changes
+NAVY, GOLD, DARK = RGBColor(0x0E, 0x1E, 0x35), RGBColor(0xC5, 0xA3, 0x44), RGBColor(0x1A, 0x1A, 0x1A)
+
+
+def text_box(slide, x, y, w, h, lines, size=14, bold=False, colour=DARK, align=PP_ALIGN.LEFT):
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame; tf.word_wrap = True
+    for i, line in enumerate(lines):
+        para = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        para.alignment = align
+        r = para.add_run(); r.text = line
+        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = 'Arial', Pt(size), bold, colour
+    return tb
+
+
+def table(slide, rows, x, y, w, col_w, size=12, row_h=0.36, bold_first_col=True):
+    """Native table in the template's Arial and navy; header row navy with white text, body rows banded."""
+    shp = slide.shapes.add_table(len(rows), len(rows[0]), Inches(x), Inches(y), Inches(w), Inches(row_h * len(rows)))
+    t = shp.table
+    for j, cw in enumerate(col_w):
+        t.columns[j].width = Inches(cw)
+    for i, row in enumerate(rows):
+        t.rows[i].height = Inches(row_h)
+        for j, val in enumerate(row):
+            c = t.cell(i, j)
+            c.fill.solid(); c.fill.fore_color.rgb = NAVY if i == 0 else (RGBColor(0xF2, 0xF2, 0xF2) if i % 2 else RGBColor(0xFF, 0xFF, 0xFF))
+            c.margin_top = c.margin_bottom = Inches(0.03)
+            para = c.text_frame.paragraphs[0]
+            para.text = ''
+            r = para.add_run(); r.text = str(val)
+            r.font.name, r.font.size = 'Arial', Pt(size)
+            r.font.bold = i == 0 or (bold_first_col and j == 0)
+            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF) if i == 0 else DARK
+    return shp
+
+
+# 1 title: only the date changes
 set_lines(shape(S[0], 'Text 6'), ['05-Oct-2026'])
 hero = next(sh for sh in S[0].shapes if sh.name == 'Picture 13')
 hero_path = IMG / 'hero.jpg'
 hero_path.write_bytes(hero.image.blob)
 
-# 11 agenda (comes after the project overview and the sample images)
-title(S[10], 'Week – 08 Report')
-ag = shape(S[10], 'Text 1')
-set_lines(ag, ['1- Drone-map paths (simulation)', '2- Stabilised drone camera', '3- Battery power in the simulator',
-               '4- Outdoor session 2 (grass)', '5- Grass vs asphalt results', '6- What is left'])
-ag.height = Inches(3.2)
-pageno(S[10], 11)
+# 12 agenda (after the project overview and the sample images)
+title(S[11], 'Week 08 Report')
+ag = shape(S[11], 'Text 1')
+set_lines(ag, ['1. Drone map paths (simulation)', '2. Front camera BEV', '3. Drone vs front camera', '4. Model comparison',
+               '5. Stabilised drone camera', '6. Battery power in the simulator', '7. Outdoor session 2 (grass)',
+               '8. Grass vs asphalt results', '9. What is left'])
+ag.height = Inches(4.6)
+pageno(S[11], 12)
 
 content = [
     # (slide index, title, bullets, bullet box geometry, pictures [(path, x, y, w, h)])
-    (1, 'Project idea', ['UAV looks from above → map of the area', 'UGV feels the ground → free labels', 'Model: image → cost → safe path'],
-     (0.6, 5.65, 12.1, 1.35), [(hero_path, 0.45, 1.05, 12.4, 4.45)]),
-    (3, 'Simulation – what UAV and UGV see', ['UAV: 20 m above, whole area', 'UGV: front camera, ground ahead'],
-     (0.6, 6.15, 12.1, 0.8), [(US / 'sim/sim_drone_view.png', 0.6, 1.15, 4.9, 4.9), (US / 'sim/sim_front_camera_rock.png', 5.8, 1.15, 7.1, 4.9)]),
-    (4, 'Simulation – same patch, two views', ['Patch: 1.5 m × 1.5 m', 'Label: vibration Mz', 'Rock > gravel > smooth'],
+    (1, 'Project idea', ['UAV looks from above: map of the area', 'UGV feels the ground: free labels', 'Model: image → cost → safe path'],
+     (0.6, 4.2, 7.4, 2.2), [(hero_path, 0.45, 1.1, 7.7, 2.8), (W8 / 'paper_fig/fortin2024_fig1.png', 8.45, 1.05, 4.5, 3.5)]),
+    (3, 'Simulation: what UAV and UGV see', ['Same 1.5 m patches drawn in both views', 'Far patches shrink in the UGV camera'],
+     (0.6, 6.2, 12.1, 0.8), [(US / 'sim/annotated_uav_view.png', 0.6, 1.1, 5.0, 5.0), (US / 'sim/annotated_ugv_view.png', 5.85, 1.1, 7.1, 5.0)]),
+    (4, 'Simulation: same patch, two views', ['Patch: 1.5 m × 1.5 m', 'Label: vibration Mz', 'Rock > gravel > smooth'],
      (10.2, 1.6, 2.9, 3.4), [(US / 'sim/sim_patch_pairs_uav_vs_ugv.png', 0.4, 1.15, 9.7, 5.7)]),
-    (5, 'Simulation – feature extraction', ['DINOv3, no training', 'Same colour = same terrain', 'Sky, plants, ground split'],
+    (5, 'Simulation: feature extraction', ['DINOv3, no training', 'Same colour = same terrain', 'Sky, plants, ground split'],
      (9.3, 1.6, 3.8, 3.4), [(US / 'sim/sim_ugv_features.png', 0.4, 1.15, 8.8, 5.8)]),
-    (6, 'Path extraction', ['Drone image → 1.5 m patches', 'Model → cost map', 'Planner → smooth path'],
-     (0.6, 6.0, 12.1, 0.9), [(REPO / 'results/20260930_costmap_heldout/costmaps_heldout.png', 0.4, 1.1, 12.5, 4.9)]),
-    (7, 'Model inputs and outputs', ['Inputs: drone image, path + speed', 'Robot and sensors fixed',
-                                     'Outputs: time, energy, vibration', 'Speed loss, area seen, risk'],
-     (0.6, 1.4, 5.6, 3.6), [(REPO / 'results/20261002_paper_completion/e4_fig5/plan_Mz/drive_plan.png', 6.4, 1.2, 6.6, 5.4)]),
-    (8, 'Real Jackal – what the UGV sees', ['Session 1: asphalt · Session 2: grass', 'Grass: higher vibration Mz'],
+    (6, 'Path extraction (obstacles included)', ['Cyan = obstacles, avoided', 'Path avoids rock and gravel', '41 to 42 m vs 33.5 m straight', 'Same result for all 3 models'],
+     (9.75, 1.6, 3.4, 3.6), [(W8 / 'plans/plans_3models_obstacles.png', 0.4, 1.15, 9.2, 5.7)]),
+    (9, 'Real Jackal: what the UGV sees', ['Session 1: asphalt, Session 2: grass', 'Grass: higher vibration Mz'],
      (0.6, 6.05, 12.1, 0.9), [(US / 'real/real_ugv_ground_patches.png', 0.4, 1.1, 12.5, 4.85)]),
-    (9, 'Real Jackal – feature extraction', ['Same DINOv3 model', 'Sky, trees, ground split', 'Model on real data: next'],
+    (10, 'Real Jackal: feature extraction', ['Same DINOv3 model', 'Sky, trees, ground split', 'Model on real data: next'],
      (9.3, 1.6, 3.8, 3.4), [(US / 'real/real_ugv_features.png', 0.4, 1.15, 8.8, 5.8)]),
-    (11, 'Drone-map paths (simulation)', ['−87 to −99.8 % vibration', 'Paths only 3–44 % longer', '4 sites tested'],
+    (12, 'Drone map paths (simulation)', ['87 to 99.8 % less vibration', 'Paths only 3 to 44 % longer', '4 sites tested'],
      (9.2, 1.6, 3.9, 3.0), [(CH / 'sim/S1_costmap_paths_vs_straight.png', 0.4, 1.2, 8.7, 5.5)]),
-    (12, 'Drone vs front camera', ['Fixed camera: front wins', 'Gimbal: drone wins', '+19 to +27 %', 'Matches paper'],
+    (13, "Front camera BEV (bird's eye view)", ['Yes, the UGV baseline uses BEV', 'Front camera projected on flat ground',
+                                              'Camera pose from simulator, 0.78 m high', 'Same patch as drone: 9 of 9 spots match'],
+     (0.6, 4.75, 12.1, 2.0), [(REPO / 'results/20261001_bev_vs_drone/check_same_patch_front_vs_drone.png', 0.4, 1.15, 12.5, 3.4)]),
+    (14, 'Drone vs front camera', ['Fixed camera: front wins', 'Gimbal: drone wins', '+19 to +27 %', 'Matches paper'],
      (10.0, 1.6, 3.1, 3.4), [(CH / 'sim/S2_table1_drone_vs_front.png', 0.3, 1.2, 9.6, 5.4)]),
-    (13, 'Fix: stabilised drone camera', ['Tilt moved patches 2–3 m', 'Software gimbal: 0.008°', 'Error 2.6 m → 0.4 m'],
+    (16, 'Fix: stabilised drone camera', ['Tilt moved patches 2 to 3 m', 'Software gimbal: 0.008°', 'Error 2.6 m → 0.4 m'],
      (8.6, 1.6, 4.4, 3.0), [(CH / 'sim/S3_gimbal_registration_error.png', 0.4, 1.2, 8.1, 5.5)]),
-    (14, 'Unseen field test', ['Field never seen in training', '12 / 12 drives passed', 'Vibration −99.8 %', 'Tree shadow fools map'],
+    (17, 'Unseen field test', ['Field never seen in training', '12 / 12 drives passed', '99.8 % less vibration', 'Tree shadow fools map'],
      (8.4, 1.6, 4.6, 3.6), [(REPO / 'results/20261002_paper_completion/e4_fig5/fig5_field_E.png', 2.6, 1.05, 5.6, 6.0)]),
-    (15, 'Battery power in the simulator', ['Old power label = controller', 'Added wheel-energy sensor', 'Validation test next'],
+    (18, 'Battery power in the simulator', ['Old power label = controller', 'Added wheel energy sensor', 'Validation test next'],
      (8.4, 1.6, 4.6, 3.0), [(CH / 'sim/S6_power_proxy_vs_throttle.png', 0.4, 1.2, 7.9, 5.5)]),
-    (17, 'Grass vs asphalt', ['Grass: 2.2× vibration', 'Grass: +60 % motor energy'],
+    (20, 'Grass vs asphalt', ['Grass: 2.2× vibration', 'Grass: +60 % motor energy'],
      (0.6, 5.95, 12.1, 0.9), [(CH / 'real/R1_labels_grass_vs_asphalt.png', 0.3, 1.2, 12.7, 4.6)]),
-    (18, 'Surface vs slope', ['Grass: more vibration + energy', 'Uphill: more energy only', 'One site each (first result)'],
+    (21, 'Surface vs slope', ['Grass: more vibration + energy', 'Uphill: more energy only', 'One site each (first result)'],
      (8.8, 1.6, 4.3, 3.4), [(CH / 'real/R2_surface_vs_slope_effects.png', 0.4, 1.2, 8.3, 5.5)]),
 ]
 for i, t, bl, geo, pics in content:
@@ -140,31 +177,82 @@ for i, t, bl, geo, pics in content:
     for path_, x, y, w, h in pics:
         pic(s, path_, x, y, w, h)
     pageno(s, i + 1)
+text_box(S[1], 8.45, 4.6, 4.5, 0.7, ['Paper: Fortin et al. 2025, arXiv 2409.18253, Fig. 1'], size=11, colour=RGBColor(0x6E, 0x7A, 0x96), align=PP_ALIGN.CENTER)
 
-# 3 method flow chart (simulation images; arrows and labels drawn as native shapes in the template's Arial / dark grey)
+# 3 method flow chart (simulation images; native arrows and labels in the template's Arial / dark grey)
 s = S[2]
 title(s, 'How it works (simulation)')
 drop(s, 'Picture 5')
-bullets(s, ['Labels are free: the robot drives, its IMU measures'], 0.6, 6.35, 12.1, 0.6)
+bullets(s, ['Labels are free: the robot drives, its IMU measures', 'Obstacles (cyan) from the drone survey are blocked'], 0.6, 6.15, 12.1, 0.9)
 FL = US / 'flow'
 steps = [('1  Drone image', FL / '1_drone_view_patches.png'), ('2  Cut 1.5 m patches', FL / '2_patches.png'),
-         ('3  Label (robot IMU)', FL / '3_labels.png'), ('4  Traversability cost → path', FL / '4_traversability_costmap.png')]
-col_w, gap, x0, y_img, h_img = 2.75, 0.45, 0.45, 1.2, 4.3
+         ('3  Label (robot IMU)', FL / '3_labels.png'), ('4  Cost map → safe path', W8 / 'plans/resnet18_s0/drive_plan.png')]
+col_w, gap, x0, y_img, h_img = 2.75, 0.45, 0.45, 1.15, 4.3
 for k, (label, path_) in enumerate(steps):
     x = x0 + k * (col_w + gap)
     pic(s, path_, x, y_img, col_w, h_img)
-    tb = s.shapes.add_textbox(Inches(x), Inches(y_img + h_img + 0.1), Inches(col_w), Inches(0.5))
-    para = tb.text_frame.paragraphs[0]; para.alignment = PP_ALIGN.CENTER
-    run = para.add_run(); run.text = label
-    run.font.name, run.font.size, run.font.bold, run.font.color.rgb = 'Arial', Pt(15), True, RGBColor(0x1A, 0x1A, 0x1A)
+    text_box(s, x - 0.2, y_img + h_img + 0.08, col_w + 0.4, 0.5, [label], size=15, bold=True, align=PP_ALIGN.CENTER)
     if k < len(steps) - 1:
         ar = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + col_w + 0.07), Inches(y_img + h_img / 2 - 0.2), Inches(gap - 0.14), Inches(0.4))
-        ar.fill.solid(); ar.fill.fore_color.rgb = RGBColor(0x1A, 0x1A, 0x1A); ar.line.fill.background()
+        ar.fill.solid(); ar.fill.fore_color.rgb = DARK; ar.line.fill.background()
 pageno(s, 3)
 
-# 17 real world (template slide 14 frame)
-s = S[16]
-title(s, 'Real World Experiment – Grass')
+# 8 planners
+s = S[7]
+title(s, 'Planners: global and local')
+drop(s, 'Picture 5')
+table(s, [['', 'Global planner', 'Local planner'],
+          ['Method', 'Dijkstra on the drone cost map', 'Pure pursuit path follower'],
+          ['Input', 'Predicted cost map (0.25 m cells) + obstacle layer', 'Planned waypoints (every 1 m) + robot pose'],
+          ['Rule', 'Edge cost = length × (0.1 + predicted Mz)', 'Steer to the path point 3 m ahead'],
+          ['Obstacles', 'From drone depth, grown 1.5 m, blocked', 'None (no reactive avoidance yet)'],
+          ['When', 'Once, before driving', 'Every control step while driving'],
+          ['Code', 'scripts/plan_drive_paths.py', 'scripts/path_follow.py']],
+      0.6, 1.3, 12.1, [2.1, 5.0, 5.0], size=14, row_h=0.55)
+bullets(s, ['Nav2 not used yet (later, on the real Jackal)', 'Same planner for ResNet18, DINOv2 and DINOv3 maps'], 0.6, 5.4, 12.1, 1.2)
+pageno(s, 8)
+
+# 9 model inputs and outputs (supervisor's list, docs/field/PAPER_INPUTS_OUTPUTS.md); status from results/20261004_jackal_s1_s2_labels
+s = S[8]
+title(s, 'Model inputs and outputs')
+drop(s, 'Picture 5')
+shape(s, 'Text 2')._element.getparent().remove(shape(s, 'Text 2')._element)
+table(s, [['', 'Item', 'How we get it', 'Real Jackal now'],
+          ['Input', 'Drone view (UAV, 15 to 20 m)', 'Drone camera straight down', 'Missing (no flight yet)'],
+          ['Input', 'Reference path + speed', 'Joystick command, taped lane', 'Done'],
+          ['Input', 'Robot (fixed)', 'Jackal J100', 'Done (geometry not measured)'],
+          ['Input', 'Sensors (fixed)', 'IMU, LiDAR, D435, GNSS, battery', 'Done'],
+          ['Output', 'Time T', 'Pass time stamps', 'Done'],
+          ['Output', 'Energy E', 'Battery V × I, motor current', 'Done'],
+          ['Output', 'Vibration Mz', 'IMU vertical acceleration', 'Done'],
+          ['Output', 'Bumpiness Mω', 'IMU roll / pitch rate', 'Done'],
+          ['Output', 'Speed loss dV', 'Command vs true speed', 'Partial (wheels miss slip)'],
+          ['Output', 'Area seen A', 'New LiDAR cells', 'Done'],
+          ['Output', 'Risk: closest obstacle', 'LiDAR distance', 'Done'],
+          ['Output', 'Risk: tip over', 'Roll / pitch + robot geometry', 'Partial (geometry missing)']],
+      0.6, 1.2, 12.1, [1.3, 3.4, 3.9, 3.5], size=13, row_h=0.43)
+pageno(s, 9)
+
+# 16 model comparison
+s = S[15]
+title(s, 'Model comparison: ResNet18 vs DINOv2 vs DINOv3')
+drop(s, 'Picture 5')
+table(s, [['Model', 'Type', 'Error, same site', 'Error, new site', 'Drone better than front', 'Map error', 'Path with obstacles'],
+          ['Constant', 'Guess the mean', '0.696', '0.701', '', '0.552', 'Straight 33.5 m'],
+          ['ResNet18', 'CNN, fine tuned', '0.237', '0.403', '+26.6 %', '0.253', '40.9 m, no rock'],
+          ['DINOv2', 'ViT S/14 frozen + head', '0.360', '0.417', '+23.3 %', '0.195', '42.2 m, no rock'],
+          ['DINOv3', 'ViT S/16 frozen + head', '0.356', '0.407', '+22.9 %', '0.219', '42.2 m, no rock']],
+      0.4, 1.3, 12.5, [1.4, 2.6, 1.6, 1.6, 1.9, 1.4, 2.0], size=13, row_h=0.55)
+bullets(s, ['Same site: ResNet18 lowest error', 'New site: all three about equal', 'Cost map: DINOv2 closest to measured',
+            'All three avoid rock and obstacles'], 0.6, 4.3, 7.5, 2.3)
+text_box(s, 0.6, 6.55, 12.0, 0.5, ['Error = RMSE of vibration Mz, drone view, gimbal camera (E5), lower is better. Same site = paper 5 fold split, '
+                                   'new site = leave one location out. Map error = held out track, mean of 3 seeds.'], size=10,
+         colour=RGBColor(0x6E, 0x7A, 0x96))
+pageno(s, 16)
+
+# 20 real world (template slide 14 frame)
+s = S[19]
+title(s, 'Real World Experiment: Grass')
 bullets(s, ['Drive a Jackal on grass'])
 drop(s, 'Picture 5'); drop(s, 'Picture 7')
 pic(s, IMG / 's2_grass_collage.jpg', 0.6, 1.75, 5.04, 5.5)
@@ -176,17 +264,35 @@ for name, big, small in (('TextBox 9', '5', 'grass passes'), ('TextBox 10', '2.2
         runs[0].text = txt
         for r in runs[1:]:
             r._r.getparent().remove(r._r)
-pageno(s, 17)
-
-# 20 what is left
-s = S[19]
-title(s, 'What is left')
-drop(s, 'Picture 5')
-bullets(s, ['Paper experiments (sim): 4 / 6 done', 'Supervisor outputs (real): 6 / 10 done', 'Field data: 2 / 6 done (gravel, drone, speeds)',
-            'Model on real data: not started', 'Next: session 3 — gravel + drone + 3 speeds'], 0.6, 1.4, 7.6, 4.2)
-pic(s, IMG / 'ugv_grass_view.jpg', 8.5, 1.5, 4.4, 3.3)
 pageno(s, 20)
 
-pageno(S[20], 21)
+# 23 what is left (summary)
+s = S[22]
+title(s, 'What is left')
+drop(s, 'Picture 5')
+bullets(s, ['Paper experiments (sim): 4 of 6 done', 'Outputs on real Jackal: 6 of 8 done, 2 partial', 'Field data: 2 of 6 done (gravel, drone, speeds)',
+            'Model on real data: not started', 'Next: session 3, gravel + drone + 3 speeds'], 0.6, 1.4, 7.6, 4.2)
+pic(s, IMG / 'ugv_grass_view.jpg', 8.5, 1.5, 4.4, 3.3)
+pageno(s, 23)
+
+# 24 what is left (details)
+s = S[23]
+title(s, 'What is left: details')
+drop(s, 'Picture 5')
+shape(s, 'Text 2')._element.getparent().remove(shape(s, 'Text 2')._element)
+table(s, [['Task', 'Why', 'Status', 'Next step'],
+          ['Field session 3', 'No gravel, one speed so far', 'Planned', 'Gravel + 3 speeds (0.5, 0.9, 1.3 m/s)'],
+          ['Drone video (real)', 'Model input 1 is missing', 'Not recorded', 'Fly 15 to 20 m, cones every 5 m'],
+          ['Speed loss (slip)', 'Wheel odometry cannot see slip', 'Partial', 'Track cones in drone video + GNSS'],
+          ['Tip over risk', 'Needs robot geometry', 'Partial', 'Measure track width, CoM height'],
+          ['Simulator power test', 'Energy label in simulation', 'Sensor added, not tested', 'About 2 h test, frame rate first'],
+          ['Blur question (Fig. 4)', 'Our result is opposite', 'Partial', 'Finish the investigation'],
+          ['Model on real data', 'Final goal of the project', 'Not started', 'After session 3 data'],
+          ['Back up session 1 bag', '137 GB only on the robot', 'Open', 'Copy to the desktop disk'],
+          ['Paper writing', 'Outline exists', 'In progress', 'Add gimbal result (E5)']],
+      0.4, 1.2, 12.5, [2.8, 3.4, 2.4, 3.9], size=13, row_h=0.52, bold_first_col=True)
+pageno(s, 24)
+
+pageno(S[24], 25)
 p.save(OUT)
 print('saved', OUT)

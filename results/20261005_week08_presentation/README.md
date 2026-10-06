@@ -1,13 +1,36 @@
 # Week-8 presentation (template: Ali_sher_Week_07.pptx)
 
-`Ali_sher_Week_08.pptx` (+ PDF preview) — 21 slides built ON the Week-7 template: its own slides were duplicated
-(skill `add_slide.py`), reordered, and only text and pictures were changed (`fill_week08.py`); fonts, colours, logos,
-bullet styles and layout are the template's. Copies: `~/Desktop/ali/`.
+`Ali_sher_Week_08.pptx` (+ PDF preview) — 25 slides built ON the Week-7 template: its own slides were duplicated
+(skill `add_slide.py`), reordered, and only text, pictures and native tables were added (`fill_week08.py`); fonts,
+colours, logos, bullet styles and layout are the template's. Copies: `~/Desktop/ali/`. No en/em dashes in slide text
+(user request 2026-10-05).
 
-Order: title → project idea → **how it works (simulation flow chart: drone image → 1.5 m patches → IMU label →
-traversability cost map / path)** → simulation: what UAV and UGV see, same patch from both views, DINOv3 feature
-extraction → path extraction, model inputs/outputs → **real Jackal (kept separate)**: front-camera ground crops with
-labels, DINOv3 feature extraction → "Week – 08 Report" agenda → the week's results → what is left → thanks.
+Order: title → project idea (+ paper Fig. 1) → how it works (flow chart, step 4 = obstacle-aware ResNet18 plan) →
+simulation: annotated UAV + UGV views, same patch from both views, DINOv3 features → path extraction with obstacles
+(3 models) → planners (global Dijkstra, local pure pursuit) → model inputs/outputs table → real Jackal (separate):
+ground crops, DINOv3 features → "Week 08 Report" agenda → drone map paths, front camera BEV, drone vs front, model
+comparison table, gimbal fix, unseen field, battery, grass session, grass vs asphalt, surface vs slope → what is left
+(summary + detail table) → thanks.
+
+Sources of the new slides:
+- `paper_fig/fortin2024_fig1.png`: Fig. 1 of Fortin et al. 2025, arXiv 2409.18253 (cropped at 300 dpi from the arXiv
+  PDF; the PDF itself is not committed).
+- `plans/`: `run_plans.sh` re-runs `scripts/plan_drive_paths.py` (obstacle layer from the survey depth, inflated 1.5 m;
+  fence; Dijkstra, cost = length × (0.1 + predicted Mz)) on the held-out-track maps of ResNet18, DINOv2, DINOv3
+  (seed 0). The DINOv2 run reproduces `results/20260930_costmap_drive_test/plan_dinov2_s0` exactly (planned 42.18 m).
+  Planned: ResNet18 40.91 m, DINOv2 42.18 m, DINOv3 42.18 m; straight 33.5 m; 0 m of rock/gravel and 0 blocked cells
+  crossed by any planned path. The earlier flow-chart/path images (`costmaps_heldout.png`) had no obstacle layer.
+- `ugv_samples/sim/annotated_{uav,ugv}_view.png` (`make_annotated_views.py`): the dataset's own 1.5 m patches
+  (non-overlapping subset) of run pgD_run02 drawn with each frame's import-manifest homography; labels = measured Mz.
+- Planner facts: `scripts/plan_drive_paths.py`, `scripts/path_follow.py`, cell 0.25 m (`costmap.npz` grid),
+  lookahead 3 m (`results/20260930_costmap_drive_test/final.sh`). Nav2 is not used.
+- BEV: `results/20261001_bev_vs_drone/RESULTS.md` and `check_same_patch_front_vs_drone.png`.
+- Model comparison: `results/20261003_gimbal_experiment/e1_{P,S}/table1/TABLE1.md` (Mz, drone, whole rows),
+  `results/20260930_costmap_heldout/RESULTS.md` (map RMSE, mean of seeds 0–2), `plans/` (paths). "Same site: ResNet18
+  lowest" = its RMSE-minus-constant CI does not overlap the DINO ones (not a paired test); new-site values overlap.
+- Inputs/outputs table: `docs/field/PAPER_INPUTS_OUTPUTS.md`; "Real Jackal now" column from
+  `results/20261004_jackal_s1_s2_labels/` (what the label CSVs contain).
+- What is left: `docs/reports/WEEKLY_RECORD_2026-09-29_to_2026-10-04.md` §6.
 
 ## `ugv_samples/` — images and feature-extraction samples (made by `make_ugv_samples.py`)
 
