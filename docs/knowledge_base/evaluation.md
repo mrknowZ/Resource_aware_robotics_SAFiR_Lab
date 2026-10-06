@@ -156,3 +156,12 @@
   chosen after seeing the test stalls → a hypothesis for a pre-registered test, not a result.
 - **Fix (proposed):** keep P(stall) as a separate output (Brier vs constant); score time on completed drives; test the
   table model pre-registered on a fresh layout at 5 speeds; inspect the C1/C4 terrain.
+
+### Real Jackal: battery and motor energy are the same measurement; drive efficiency cannot be fitted from them (2026-10-06)
+- **What happened:** fitting a battery model to sessions 1–2, "battery energy ≈ idle + motor energy" fit very well.
+- **Why:** the battery current is the sum of the rail currents and the drive-rail current is the sum of the two motor
+  drivers, so the relation is an identity, not an efficiency. The BMS charge counter drops only 0.30× / 0.48× of the
+  integrated current and its percentage is not monotone, so capacity and the SoC axis cannot be anchored. One speed only.
+- **How found:** `results/20261006_battery_model/` (fit_battery_jackal.py, RESULTS.md).
+- **Fix:** fitted only what is identifiable (R_int 0.0706 Ω, idle 61.3 W); drive efficiency stays PLACEHOLDER until
+  runs at several speeds/slopes with known robot mass and a logged full discharge (field session 3 plan).
