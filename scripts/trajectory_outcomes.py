@@ -18,8 +18,24 @@ Step 1 of docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md. Each drive is cut in
              one (captures from 2026-10-01 Step 2 on); None otherwise
   phase      'start' (first window, from standstill), 'end' (last complete window, braking), 'cruise'; a stuck drive
              ends with a partial 'stall' window that runs to the last pose; a finished drive's remainder >= 0.5 m is 'tail'
+  (2026-10-06, Step 3 preparation; columns appended after the earlier ones, which are unchanged)
+  reference  v_ref_reach = min(v_ref, governor 0.85 m/s: the simulated Husky cannot exceed it on level ground,
+             results/20261003_power_model/SIM_SIGNALS.md), ratio_reach = v_real / v_ref_reach;
+             kappa_ref = mean |curvature| of the reference polyline at the vertices nearest to the window's poses (1/m;
+             0 for a straight lane); kappa_drv = |heading change| / window length (driven, 1/m)
+  slope      grade_deg = climb angle along the driven track from the pose height (NED z down; + = uphill);
+             pitch_mean (deg, from the quaternions)
+  energy     E_shaft_ss_J, E_trac_ss_J = wheel energy in the window, summed over the 4 wheels, from the per-physics-substep
+             counters Husky1/power.txt Ess_* / Etr_* (wheel_energy_to_power.py; plugin branch substep-energy), linear
+             between rows; e_shaft_ss_J_m = per metre; P_shaft_ss_W = mean power. None when the capture has no substep
+             counters. energy_status = 'unvalidated': simulated Chaos wheel shaft/traction energy, NOT battery energy;
+             its validation (results/20261003_power_model/VALIDATION_PLAN.md) is still running
+  flags      ';'-joined, never used to drop a window: slow (ratio_reach < 0.5), stopped (1 s speed < 0.05 m/s inside),
+             stall (stuck drive's last window), turning (kappa_drv >= 0.1 1/m), steep (|grade| >= 3 deg), collision
 Per drive: driven length L, time T from motion start to the stop (to the last pose when stuck), nominal time
-L / v_ref, time lost T - nominal, time lost inside cruise windows, completed / stuck.
+L / v_ref, time lost T - nominal, time lost inside cruise windows, completed / stuck; total substep wheel energy
+(E_shaft_ss_J, E_trac_ss_J, energy_status) and, with --manifest, the manifest fields of the capture (prefixed m_).
+A layout without strips (bare ground, e.g. the power-validation slope and flat drives) labels every window 'bare'.
 
 No speed gates: slow, stalled and accelerating windows are kept and flagged. The dataset label gates
 (ml/aerial_features/pipeline.py: 0.3-1.5 m/s, <= 15 % speed change, yaw rate) are deliberately not applied.
@@ -28,6 +44,8 @@ No speed gates: slow, stalled and accelerating windows are kept and flagged. The
 against --reference-surface (default smooth) from the same resamples.
 
 Inputs : capture folders (Husky1/pose_world_frame.txt, Husky1/imu.txt, metadata.json, route.json with the layout path).
+        --manifest FILE.jsonl (repeatable): captures listed in capture-wrapper manifests ({"capture": ..., fields});
+        given captures and manifest captures are combined.
 Outputs: <out>/segments.csv, <out>/drives.csv, <out>/outcomes.json; with --summary also <out>/by_surface.json and
          <out>/OUTCOMES.md.
 Interpreter: /home/holetown/hercules_ws/herculesvenv/bin/python (check_capture imports the AirSim client module; no
@@ -48,6 +66,9 @@ REPO = Path(__file__).resolve().parent.parent
 MOTION_M = 0.05     # track distance that counts as moving (a parked Husky jitters ~1e-6 m, steps < 1 mm are ignored)
 MIN_TAIL_M = 0.5    # a finished drive's remainder shorter than this is dropped
 LIDAR_CELL_M, LIDAR_AREA_R_M, LIDAR_OBST_H_M, LIDAR_SELF_R_M, LIDAR_OBST_R_M = 0.5, 15.0, 0.5, 0.8, 20.0
+GOVERNOR_M_S = 0.85    # MaxRPM 500 / (gear 3.0 x final 3.08) x wheel radius 0.15 m (SIM_SIGNALS.md; power_info.json)
+TURN_KAPPA, SLOW_RATIO, STOP_V, STEEP_DEG = 0.1, 0.5, 0.05, 3.0
+ENERGY_STATUS = "unvalidated"   # simulated wheel energy; validation running (VALIDATION_PLAN.md amendment 2026-10-06)
 SUMMARY_VARS = ["ratio", "dv", "v_min_1s", "v_sd_1s", "Mz", "Momega", "w_peak", "roll_range", "pitch_range",
                 "tilt_max", "xte_max", "throttle_mean", "brake_mean", "d_min", "area_new_m2"]
 CONTROL_COLS = ["t", "n", "e", "yaw_deg", "ref_n", "ref_e", "ref_yaw_deg", "v_ref", "speed", "throttle", "brake",
@@ -162,6 +183,81 @@ def distance_to_polyline(p, poly):
     return np.sqrt(((p[:, None, :] - proj) ** 2).sum(2)).min(1)
 
 
+def polyline_curvature(poly):
+    """|curvature| (1/m) at every vertex of a polyline (three-point circumcircle; 0 at the two ends and if M < 3)."""
+    p = np.asarray(poly, float)
+    k = np.zeros(len(p))
+    if len(p) < 3:
+        return k
+    a, b, c = p[:-2], p[1:-1], p[2:]
+    den = np.linalg.norm(b - a, axis=1) * np.linalg.norm(c - b, axis=1) * np.linalg.norm(c - a, axis=1)
+    cross = np.abs((b - a)[:, 0] * (c - a)[:, 1] - (b - a)[:, 1] * (c - a)[:, 0])
+    k[1:-1] = np.where(den > 1e-12, 2 * cross / np.maximum(den, 1e-12), 0.0)
+    return k
+
+
+def window_ref_curvature(ref_line, kappa_v, pts):
+    """Mean reference curvature at the polyline vertices nearest to the window's poses pts (N x 2)."""
+    pts = np.atleast_2d(np.asarray(pts, float))
+    if len(pts) == 0:
+        return None
+    ref = np.asarray(ref_line, float)
+    j = np.argmin(((pts[:, None, :] - ref[None]) ** 2).sum(2), axis=1)
+    return float(np.mean(kappa_v[j]))
+
+
+def heading_curvature(yaw, s):
+    """Driven curvature: |unwrapped heading change| / track length over the samples (1/m); None if < 0.1 m."""
+    yaw, s = np.asarray(yaw, float), np.asarray(s, float)
+    if len(yaw) < 2 or s[-1] - s[0] < 0.1:
+        return None
+    return float(abs(np.unwrap(yaw)[-1] - np.unwrap(yaw)[0]) / (s[-1] - s[0]))
+
+
+def read_power(h):
+    """Husky1/power.txt columns as a dict (header '# t ...'); None if absent or without substep counters."""
+    f = h / "power.txt"
+    if not f.exists():
+        return None
+    with open(f) as fh:
+        cols = fh.readline().lstrip("#").split()
+    if not all(f"{p}_{w}" in cols for p in ("Ess", "Etr") for w in ("fl", "fr", "rl", "rr")):
+        return None
+    d = np.loadtxt(f, comments="#", ndmin=2)
+    out = {c: d[:, i] for i, c in enumerate(cols)}
+    if "ss_substeps" in out and not np.nanmax(out["ss_substeps"]) > 0:
+        return None
+    out["Ess_sum"] = sum(out[f"Ess_{w}"] for w in ("fl", "fr", "rl", "rr"))
+    out["Etr_sum"] = sum(out[f"Etr_{w}"] for w in ("fl", "fr", "rl", "rr"))
+    return out
+
+
+def energy_between(pw, key, t0, t1):
+    """Increase of the cumulative counter pw[key] between t0 and t1 (linear between rows); None outside the log."""
+    t = pw["t"]
+    if t0 < t[0] or t1 > t[-1]:
+        return None
+    return float(np.interp(t1, t, pw[key]) - np.interp(t0, t, pw[key]))
+
+
+def window_flags(row):
+    """Flags of one window row (never used to drop it)."""
+    f = []
+    if row.get("ratio_reach") is not None and np.isfinite(row["ratio_reach"]) and row["ratio_reach"] < SLOW_RATIO:
+        f.append("slow")
+    if row.get("v_min_1s") is not None and row["v_min_1s"] < STOP_V:
+        f.append("stopped")
+    if row.get("phase") == "stall":
+        f.append("stall")
+    if row.get("kappa_drv") is not None and row["kappa_drv"] >= TURN_KAPPA:
+        f.append("turning")
+    if row.get("grade_deg") is not None and abs(row["grade_deg"]) >= STEEP_DEG:
+        f.append("steep")
+    if row.get("collisions"):
+        f.append("collision")
+    return ";".join(f)
+
+
 def surface_of(labels):
     """One label when the window's sampled regions agree, else 'boundary'."""
     return labels[0] if len(set(labels)) == 1 else "boundary"
@@ -237,6 +333,10 @@ def analyze_capture(cap, window_m):
     ci = {c: i for i, c in enumerate(CONTROL_COLS)}
     yaw = np.array([math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) for w, x, y, z in pose[:, 4:8]])
     scans = lidar_scan_outcomes(cap / "Husky1", t, pose[:, 1:3], yaw) if (cap / "Husky1/lidar").exists() else None
+    kappa_v = polyline_curvature(ref_line)
+    pw = read_power(cap / "Husky1")
+    v_reach = min(v_ref, GOVERNOR_M_S)
+    zpos = pose[:, 3]
     seen = set()
     wins = windows_from_track(t, s, window_m, stuck)
     name = cap.name.split("_", 2)[2].removesuffix("_capture")
@@ -245,7 +345,7 @@ def analyze_capture(cap, window_m):
         dt = w["t1"] - w["t0"]
         v_real = (w["b"] - w["a"]) / dt if dt > 0 else float("nan")
         pts = [float(np.interp(x, s, pose[:, c])) for x in (w["a"], (w["a"] + w["b"]) / 2, w["b"]) for c in (1, 2)]
-        regions = [region_of(pts[i], pts[i + 1], layout) for i in (0, 2, 4)]
+        regions = [region_of(pts[i], pts[i + 1], layout) if layout.get("strips") else "bare" for i in (0, 2, 4)]
         st = segment_stats(upd, s_upd, w["a"], w["b"] + (1e-6 if w["phase"] == "stall" else 0.0))
         ku = (s_upd >= w["a"]) & (s_upd < w["b"] + (1e-6 if w["phase"] == "stall" else 0.0))
         wn = np.hypot(upd[ku, 4], upd[ku, 5])
@@ -285,6 +385,24 @@ def analyze_capture(cap, window_m):
             "d_min": d_w,
             "area_new_m2": round(new_cells * LIDAR_CELL_M ** 2, 2) if new_cells is not None else None,
             "n_pose": int(kp.sum()), "note": st.get("note")})
+        r = rows[-1]
+        za, zb = (float(np.interp(x, s, zpos)) for x in (w["a"], w["b"]))
+        ks = window_ref_curvature(ref_line, kappa_v, pose[kp, 1:3])
+        kd = heading_curvature(yaw[kp], s[kp])
+        e_sh = energy_between(pw, "Ess_sum", w["t0"], w["t1"]) if pw is not None else None
+        e_tr = energy_between(pw, "Etr_sum", w["t0"], w["t1"]) if pw is not None else None
+        r.update({
+            "v_ref_reach": v_reach, "ratio_reach": round(v_real / v_reach, 4),
+            "kappa_ref": round(ks, 4) if ks is not None else None,
+            "kappa_drv": round(kd, 4) if kd is not None else None,
+            "grade_deg": round(math.degrees(math.atan2(-(zb - za), w["b"] - w["a"])), 3) if w["b"] > w["a"] else None,
+            "pitch_mean": round(float(p_w.mean()), 3) if len(p_w) else None,
+            "E_shaft_ss_J": round(e_sh, 3) if e_sh is not None else None,
+            "E_trac_ss_J": round(e_tr, 3) if e_tr is not None else None,
+            "e_shaft_ss_J_m": round(e_sh / (w["b"] - w["a"]), 3) if e_sh is not None and w["b"] > w["a"] else None,
+            "P_shaft_ss_W": round(e_sh / dt, 3) if e_sh is not None and dt > 0 else None,
+            "energy_status": ENERGY_STATUS if e_sh is not None else None})
+        r["flags"] = window_flags(r)
     drive = {"drive": name, "capture": str(cap.relative_to(REPO)) if cap.is_relative_to(REPO) else str(cap),
              "layout_seed": route.get("layout_seed"), "mode": meta.get("drive_mode"), "path": path.get("path_name"),
              "v_ref": v_ref, "stuck": meta.get("stuck"),
@@ -305,12 +423,37 @@ def analyze_capture(cap, window_m):
         "tilt_max": round(float(max(np.abs(roll).max(), np.abs(pitch).max())), 3),
         "xte_max": round(float(xte[(t >= wins[0]["t0"]) & (t <= wins[-1]["t1"])].max()), 3) if wins else None,
         "Mz_x_m": round(float(sum(r["Mz"] * (r["b_m"] - r["a_m"]) for r in rows if r["Mz"] is not None)), 3)})
+    e_tot = (energy_between(pw, "Ess_sum", wins[0]["t0"], wins[-1]["t1"]) if pw is not None and wins else None)
+    et_tot = (energy_between(pw, "Etr_sum", wins[0]["t0"], wins[-1]["t1"]) if pw is not None and wins else None)
+    drive.update({
+        "v_ref_reach": v_reach, "kappa_ref_max": round(float(kappa_v.max()), 4),
+        "E_shaft_ss_J": round(e_tot, 2) if e_tot is not None else None,
+        "E_trac_ss_J": round(et_tot, 2) if et_tot is not None else None,
+        "energy_status": ENERGY_STATUS if e_tot is not None else None,
+        "n_flagged": sum(bool(r["flags"]) for r in rows),
+        "flag_counts": ";".join(f"{k}={sum(k in r['flags'].split(';') for r in rows)}"
+                                for k in ("slow", "stopped", "stall", "turning", "steep", "collision")
+                                if any(k in r["flags"].split(";") for r in rows))})
     return rows, drive
 
 
+def read_manifests(paths):
+    """{capture path: manifest fields} from capture-wrapper manifest.jsonl files (common.sh run_tt format)."""
+    out = {}
+    for p in paths:
+        for line in Path(p).read_text().splitlines():
+            if line.strip():
+                d = json.loads(line)
+                out[str((REPO / d["capture"]).resolve())] = {k: v for k, v in d.items() if k != "capture"}
+    return out
+
+
 def write_csv(path, rows):
+    keys = list(rows[0].keys())
+    for r in rows[1:]:
+        keys += [k for k in r if k not in keys]
     with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(rows)
 
@@ -335,16 +478,31 @@ def summary_markdown(by_surface, n_drives, reference):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("captures", type=Path, nargs="+")
+    ap.add_argument("captures", type=Path, nargs="*")
+    ap.add_argument("--manifest", type=Path, action="append", default=[],
+                    help="capture-wrapper manifest.jsonl; its captures are added and its fields copied (m_*)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--window-m", type=float, default=2.5)
     ap.add_argument("--summary", action="store_true", help="per-surface cluster-bootstrap summary of cruise windows")
     ap.add_argument("--reference-surface", default="smooth")
     ap.add_argument("--n-boot", type=int, default=5000)
     a = ap.parse_args()
-    all_rows, drives = [], []
-    for cap in sorted(c.resolve() for c in a.captures):
+    man = read_manifests(a.manifest)
+    caps = sorted({c.resolve() for c in a.captures} | {Path(c) for c in man})
+    if not caps:
+        ap.error("give capture folders and/or --manifest")
+    all_rows, drives, skipped = [], [], []
+    for cap in caps:
+        if not (cap / "route.json").exists() or not (cap / "metadata.json").exists():
+            skipped.append({"capture": str(cap), "reason": "no route.json or metadata.json (not a route capture)"})
+            print(f"SKIPPED {cap.name}: {skipped[-1]['reason']}")
+            continue
         rows, drive = analyze_capture(cap, a.window_m)
+        if not rows:
+            skipped.append({"capture": str(cap), "reason": f"driven < {a.window_m} m: no window"})
+            print(f"SKIPPED {cap.name}: {skipped[-1]['reason']}")
+            continue
+        drive.update({f"m_{k}": v for k, v in man.get(str(cap), {}).items()})
         all_rows += rows
         drives.append(drive)
         print(f"{drive['drive']}: L {drive['L_m']:.1f} m, T {drive['T_s']:.1f} s (nominal {drive['T_nominal_s']:.1f}), "
@@ -354,8 +512,12 @@ def main():
     write_csv(a.out / "segments.csv", all_rows)
     write_csv(a.out / "drives.csv", drives)
     method = {"window_m": a.window_m, "motion_m": MOTION_M, "min_tail_m": MIN_TAIL_M, "band_hz": [1.0, 15.0],
-              "script": "scripts/trajectory_outcomes.py", "speed_gates": "none (slow and stalled windows kept)"}
-    (a.out / "outcomes.json").write_text(json.dumps({"method": method, "drives": drives, "windows": all_rows}, indent=1))
+              "script": "scripts/trajectory_outcomes.py", "speed_gates": "none (slow and stalled windows kept)",
+              "governor_m_s": GOVERNOR_M_S, "flags": {"slow_ratio_reach_below": SLOW_RATIO, "stopped_v_below": STOP_V,
+                                                     "turning_kappa_drv_at_least": TURN_KAPPA,
+                                                     "steep_grade_deg_at_least": STEEP_DEG},
+              "energy": "per-substep wheel counters Ess_*/Etr_* of Husky1/power.txt, status " + ENERGY_STATUS}
+    (a.out / "outcomes.json").write_text(json.dumps({"method": method, "drives": drives, "skipped": skipped, "windows": all_rows}, indent=1))
     if a.summary:
         cruise = [r for r in all_rows if r["phase"] == "cruise"]
         surfaces = sorted({r["surface"] for r in cruise})
