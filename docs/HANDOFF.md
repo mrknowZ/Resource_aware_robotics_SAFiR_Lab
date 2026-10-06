@@ -14,14 +14,15 @@ main up to baf0862, and holds the Week-8 decks v1 to v3.
   inflates. The v3 deck uses map / drive results instead.
 
 ## Running now
-- Simulator ON (RA01). Drone follower ON. No capture running. GPU_HOLD present (remove it before GPU training).
-- **Power validation, first pass: all 3 sessions driven (29 + 20 + 6 captures, videos in
-  `experiments/20261006_power_validation_videos/`), but every capture fails the pre-registered data gate (power log
-  16.5/s < 20/s, gaps 0.3 s > 0.25 s), so all tests are INCONCLUSIVE.** Details:
-  `results/20261003_power_model/WORKLOG.md` (08:20 UTC entry), `validation_results/prelim_s1_s2/`.
-- Fix in progress: log the energy counters at a steady >= 20 Hz independent of the control loop, then re-run all
-  sessions (session1_bare.sh, session2_track.sh D, session2_T7 is now inside session2_track.sh, C, session_slopeB.sh)
-  with `tools/record_sim_screen.sh`. Do not lower the gate.
+- Simulator ON (RA01). GPU_HOLD present (remove it before GPU training). Follower OFF during the re-run.
+- **Power validation RE-RUN in progress** (started about 08:27 UTC): `results/20261003_power_model/validation/run_all_sessions.sh`
+  → sessions s1_bare, s2_trackD, s3_trackC, s1b_slopeB; master log `validation/rerun_all.log`, per-session
+  `<name>_rerun.log`, videos `experiments/20261006_power_validation_videos/rerun_*.webm`, manifests `validation/runs/`.
+- Why a re-run: the first pass (all 55 captures) failed the pre-registered 20 Hz log gate. Fixed by
+  `scripts/wheel_energy_logger.py` (own process, 40 Hz; live test 40.0/s, gate PASS; commit 3a8cd5a).
+- When done: restart the drone follower; run `validation/run_analysis.sh results/20261003_power_model/validation_results/rerun <the 5 new manifests>`
+  (s1, s2 D, s3 C, B; the T7 drives are inside s2 D now); write RESULTS.md; then the planner drives
+  (`results/20261006_planner_models/drive_models.sh`).
 
 ## Next steps (in order, user asked: finish simulation work: power, planner, training)
 1. **Power validation** (`results/20261003_power_model/VALIDATION_PLAN.md`, ≈ 2 h, pre-registered; plugin a1c0b145
