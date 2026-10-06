@@ -1,8 +1,9 @@
-# UAV-Assisted Terrain Awareness — Project Briefing (as of 2026-10-04)
+# UAV-Assisted Terrain Awareness — Project Briefing (as of 2026-10-04; updated 2026-10-06)
 
 **For:** another AI or researcher who needs the whole picture fast: the idea, what was done, what was found, and where
 the research is going. Everything here is backed by a file in this repository (paths given). **All results are from
-simulation**; none is a real-robot result.
+simulation**; none is a real-robot result. (Exception, marked: §6 lists the first real Jackal label result, which
+lives on branch `field/jackal-s1-s2-labels-20261004`.) Update log: `results/20261006_docs_update/CHANGELOG.md`.
 
 **One-paragraph summary.** We reproduced Fortin et al., *UAV-Assisted Self-Supervised Terrain Awareness for Off-Road
 Navigation* (ICRA 2025, arXiv 2409.18253, `literature/UAV-assited-paper.pdf`) in the HERCULES / Cosys-AirSim simulator
@@ -12,7 +13,11 @@ cost map for path planning. **The paper's main claim reproduces:** on an unseen 
 had > 90 % less measured vibration than the straight path for 3–7 % more distance. **One claim did not reproduce at
 first:** the paper finds drone images better than the robot's own front camera; in simulation the front camera won.
 We traced this to the simulated drone camera having **no gimbal** (it tilts with the drone, so patches are misplaced);
-correcting for tilt moves the result toward the paper. A direct test with a stabilised camera is running now.
+correcting for tilt moves the result toward the paper. **The direct test (E5, stabilised camera) reproduced the
+paper's direction:** the drone beats the front camera by +19 to +27 % for every model and metric under the strict
+leave-one-location-out test. A caution found on 2026-10-06: the paper's own 5-fold split (protocol P) leaks labels
+between neighbouring patches, so P numbers are inflated; the strict split and the map/drive tests are the evidence to
+quote.
 
 ---
 
@@ -29,7 +34,8 @@ correcting for tilt moves the result toward the paper. A direct test with a stab
 - **Paper's experiments:** Table I (drone vs front camera), Fig. 3 (front-camera accuracy vs distance), Fig. 4 (blur
   on drone images = higher altitude), Fig. 5 (maps → planned paths on a field).
 - **Why simulation:** repeatable terrain, exact robot and drone poses, cheap repeated drives, and no risk to hardware.
-  Real Jackal field data is the next phase (not started for lack of time).
+  Real Jackal data: two field sessions exist (asphalt 2026-09-26, grass 2026-10-04; §6); no drone video was recorded,
+  so the paper's drone-vs-front comparison has not been run on real data.
 
 ## 2. Setup
 
@@ -73,12 +79,20 @@ Start the simulator with `scripts/run_australia_simulation.sh all` (or `rae sim 
 | (cause) | Drone camera is body-fixed; tilt-aware registration halves the misplacement (p95 2.27 → 1.31 m) and lowers drone error (strict Mz: all three models, CIs < 0) | Cause confirmed on re-processed data | `results/20261002_paper_completion/registration/validation_table.md` |
 | Table I, tilt-corrected drone | ResNet18 front lead 26 % → 18 % (P); strict S: tie for Mz, **drone better for Mω with DINOv2 (+13.6 %) and DINOv3 (+11.8 %)** — the paper's direction | **Partly reproduced** | `e1_table1/ACD_r7_tiltreg_p15/table1/`, `e1_strict/ACD_r7_tiltreg_lolo/table1/` |
 | **Fig. 3** — front camera good only close to the robot | DINO front camera never reliably better than the drone; reliably worse from 5–6 m. ResNet18 front stays better to ~9 m | Reproduced for DINO only | `e2_distance/regionA_p15/*/report/DISTANCE_REPORT.md` |
-| **Fig. 4** — blurring drone images hurts | Blur **helps** (≈ −0.03 RMSE at 3–8 m), also after tilt correction | **Opposite**; under investigation | `e3_blur/regionA_p15[_tiltreg]/BLUR_REPORT.md` |
-| **Mp** (power) | Not measurable (no battery model). Mp_sim follows the speed controller: a throttle-only regression (RMSE 0.115) beats every image model (0.44–0.45 under S, worse than constant) | **Not reproducible yet** | `results/20261002_paper_completion/mp_sim/` |
+| **Fig. 4** — blurring drone images hurts | Under P, blur **helps** (≈ −0.03 RMSE). *Corrected 2026-10-06:* this gain came from the protocol-P neighbour leak; with run-grouped or cross-track folds there is no reliable blur effect (−0.010 / +0.003 / +0.017) | **Neither contradicted nor confirmed** | `e3_blur/...`; `results/20261003_blur_investigation/WORKLOG.md` Steps 9–10 |
+| **Table I with a stabilised (gimballed) drone (E5)** | 1456 paired patches, 23 new drives. UAV better for every model, metric and protocol. S (leak-free): Mz +26.6 % [+18.1, +33.6] / +23.3 / +22.9 %, Mω +19.0 / +22.2 / +22.7 % (ResNet18 / DINOv2 / DINOv3). P (leak caveat): +23.8 to +25.1 % | **Reproduced** (pre-registered G1–G3 hold) | `results/20261003_gimbal_experiment/e1_S/table1/TABLE1.md`, `e1_P/table1/TABLE1.md`, `WORKLOG.md` |
+| **Mp** (power) | Not measurable (no battery model). *2026-10-06:* plugin wheel-energy counters failed pre-registered validation (T0, T3 pass; T1, T2, T4a, T4b, T6, T7 fail; `results/20261003_power_model/validation_results/RESULTS.md`); a per-substep re-validation is in progress. Mp_sim follows the speed controller: a throttle-only regression (RMSE 0.115) beats every image model (0.44–0.45 under S, worse than constant) | **Not reproducible yet** | `results/20261002_paper_completion/mp_sim/` |
 | Transfer to an unseen location (not in the paper) | Drone view beats the constant at every held-out location, all models; front view fails at Location C | Works for the drone view | `e1_strict/ACD_r7_lolo/table1/TABLE1.md` |
 
 Pre-registered tilt predictions (written before the results): (1) drone error drops — **held**; (2) gap moves toward
-the paper — **held** (strongly for Mz, weakly for Mω); (3) blur stops helping — **failed**.
+the paper — **held** (strongly for Mz, weakly for Mω); (3) blur stops helping — **failed** (later traced to the
+protocol-P leak, not to tilt). E5 predictions G1–G3 (camera stays level; registration p95 ≤ 1.4 m; front advantage
+gone) — **all held** (`results/20261003_gimbal_experiment/WORKLOG.md`).
+
+**Protocol-P leak (2026-10-06).** Under P, a test patch's same-run neighbours (0.3 m away, overlapping label windows)
+are in training. A no-image baseline that averages them beats the drone ResNet18 (Region A Mz 0.292 vs 0.359). With
+leak-free splits the drone ResNet18 only matches a surface-type oracle; within-surface Spearman ρ ≈ 0 (except at strip
+boundaries). Every P number above carries this caveat (`results/20261003_blur_investigation/WORKLOG.md` Steps 9–10).
 
 ## 5. Problems met and how they were solved
 
@@ -94,37 +108,47 @@ the paper — **held** (strongly for Mz, weakly for Mω); (3) blur stops helping
 | Pausing the simulator for photos corrupted logs | `simPause` freezes physics but not time stamps | Never pause during a capture | `docs/knowledge_base/simulator.md` |
 | Tree shadows read as rough ground | No cast shadows in training data; predictions fall to the training mean | Not fixed (needs shadowed training data); did not change the Fig. 5 paths | `e4_fig5/shadow_analysis/RESULTS.md` |
 | Report overstated four results | Wording from headline rows | Corrected after an independent check of every row | `FINAL_REPORT.md` (corrected) |
+| "Blur helps" (Fig. 4 opposite) | Protocol P folds by patch: same-run neighbours with near-identical labels sit in training | Run-grouped and cross-track folds; P reported only next to the leak baseline | `results/20261003_blur_investigation/WORKLOG.md` Steps 9–10, knowledge base `evaluation.md` |
+| Wheel-energy counters not physical | Counter adds τ·ω once per game tick, from the last substep; wheel spin counted as energy | Per-substep integration in the plugin; re-validation running | `results/20261003_power_model/validation_results/RESULTS.md` |
 
-## 6. Work in progress (2026-10-04)
+## 6. Status on 2026-10-06 (supersedes the 2026-10-04 "work in progress" list; git keeps the old text)
 
-- **E5 — stabilised drone camera** (`results/20261003_gimbal_experiment/`). A software gimbal keeps the camera nadir
-  (render-time tilt median 0.009°, max 0.28°, while the drone tilts up to 8°). 23 valid drives recorded (D 8, C 8, A 7).
-  Pre-registered predictions G1 (camera stays level), G2 (registration error ≤ 1.4 m p95 and no longer tracks tilt), G3
-  (front-camera advantage < 18 % under P; none under S). Next: datasets → training → scoring.
-- **Battery / current (paper Mp)** (`results/20261003_power_model/`). Unreal's Chaos physics computes per-wheel drive
-  torque and wheel speed every step; nothing exposes them yet. Plan (approved): a small plugin change adding wheel
-  energy counters (∫ Σ τ·ω dt) to the Husky state, with a backup and rollback; then an electrical model (gearbox, DC
-  motor, driver, battery, constant electronics load; `ELECTRICAL_MODEL.md`); then pre-registered physics tests (uphill
-  power ≈ m·g·v·sin θ, rock vs smooth at fixed throttle, controller independence). Limits: the simulated Husky has no
-  rolling resistance and turning costs no wheel power; the label will be called "electrical energy modelled from
-  simulated mechanical power", never "measured power".
-- **Why blur helps** (`results/20261003_blur_investigation/`): hypotheses include aliasing (patches are point-sampled
-  at 23 mm/px from 18.8 mm/px images, then upsampled 64 → 256 px), label smoothness, and regularisation.
-- **Paper outline** (`docs/paper/OUTLINE_2026-10-03.md`): claims table linked to evidence.
+- **E5 — stabilised drone camera: DONE.** See §4. Not yet done: training the husky_track-ground variant; the cause of a
+  constant −0.3 m along-track registration offset is unexplained. Location D without pgD_run03: S ResNet18 Mz +14.2 %
+  [−5.9, +34.7] (no reliable difference). `results/20261003_gimbal_experiment/WORKLOG.md`.
+- **Blur investigation: DONE.** Cause = protocol-P neighbour leak (§4). `results/20261003_blur_investigation/`.
+- **Battery / power (paper Mp): first validation FAILED; re-validation IN PROGRESS.** The per-game-tick wheel-energy
+  counters react to terrain (T3: rock > smooth, replicated) but miss most climbing work (T1: 0.185 of m·g·h), depend
+  on frame rate (T7) and on throttle (T2, T4a, T4b). Decision rule: not usable as Mp
+  (`results/20261003_power_model/validation_results/RESULTS.md`). A plugin that integrates every physics substep is
+  deployed; the same tests on new signals `P_shaft_ss` / `P_trac_ss` were pre-registered (`VALIDATION_PLAN.md` §9,
+  2026-10-06 12:30 UTC) and are running. **No result yet.**
+- **Planner drives (all three models): DONE in simulation.** Planned paths on the ResNet18 and DINOv3 maps had −95.4 %
+  and −95.7 % Mz × m against same-session straight drives, ~18–20 % longer (DINOv2: −95 % on 2026-09-30). One track,
+  2–3 drives each, no CIs (`results/20261006_planner_models/RESULTS.md`). Map error on that held-out track (3-seed mean,
+  no CI): DINOv2 0.195, DINOv3 0.219, ResNet18 0.253, constant 0.552; ResNet18 under-predicts rock (0.96 vs 1.29)
+  (`results/20261005_week08_presentation/model_check/pred_vs_measured.json`, branch `field/jackal-s1-s2-labels-20261004`).
+- **Real Jackal labels (REAL robot, branch `field/jackal-s1-s2-labels-20261004`).** One asphalt road vs one grass strip:
+  grass Mz ≈ 2.2×, motor energy ≈ +60 % at matched pitch; uphill costs energy, hardly vibration. One site per surface,
+  different days (confounded); no drone video; no gravel. Indicative only
+  (`results/20261004_jackal_s1_s2_labels/README.md` on that branch).
+- **Paper outline** (`docs/paper/OUTLINE_2026-10-03.md`): updated with E5, blur, power and planner.
 
 ## 7. Research direction
 
-1. **Close the camera question** with the gimbal experiment (E5). If the stabilised drone matches or beats the front
-   camera, the paper's Table I holds and the gimbal is a key design requirement.
+1. **Camera question — answered in simulation (E5):** the stabilised drone beats the front camera, so the gimbal is a
+   key design requirement. Remaining: htrack variant, the −0.3 m offset, real-drone data.
 2. **Add physical power** to the simulator and test whether energy cost is learnable from images (the paper's Mp).
-3. **Explain or fix Fig. 4** (blur): resolution and anti-aliasing of patches; higher-resolution patches.
+   First signal failed validation; per-substep re-validation running (§6).
+3. **Fig. 4 (blur): explained** as the protocol-P leak. Open: a clean leak-free blur test with more data (G3 was
+   inconclusive). Bigger open point: the drone model ≈ surface oracle; within-surface ranking is not learned.
 4. **Robustness:** shadows (train with shadows or flag dark patches), other altitudes and speeds, more locations.
 5. **DINOv2/v3 vs ResNet18:** DINO transfers better across locations; no robust overall winner yet.
 6. **Real data:** Jackal field runs with drone footage (field checklist `docs/plans/REAL_DATA_READINESS_CHECKLIST.md`);
    measured battery current from the Jackal would give a real Mp. Physical robot motion always needs human approval.
 7. **Paper:** a reproduction study, "what transfers and why the camera gimbal matters". Main weakness: simulation only
-   (spawned props, 22–23 drives per experiment); the tilt explanation was formed after seeing the inverted result, so
-   E5 is its first test on new data.
+   (spawned props, 22–23 drives per experiment); the tilt explanation was formed after seeing the inverted result;
+   E5 tested it on new data and it held. Report S and map/drive results first; P numbers only with the leak caveat.
 
 ## 8. Notes for an AI picking this up
 
@@ -135,6 +159,6 @@ the paper — **held** (strongly for Mz, weakly for Mω); (3) blur stops helping
   training while it records; never auto-command a physical robot; commit by path, never data or weights.
 - **Where things live:** captures `experiments/`, datasets `datasets/`, evaluations `results/`, weights `models/`
   (not in git). Each results folder has a `WORKLOG.md` with every step.
-- **Pitfalls:** the simulated Husky is 10× heavier than a real one and governed at ~0.85 m/s; the drone camera is
+- **Pitfalls:** protocol-P (5-fold by patch) numbers leak same-run neighbour labels; the simulated Husky is 10× heavier than a real one and governed at ~0.85 m/s; the drone camera is
   body-fixed unless `--gimbal` is used; Region A front camera pitch differs from the other locations; Mp_sim is not
   power.

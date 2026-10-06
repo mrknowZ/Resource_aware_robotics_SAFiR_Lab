@@ -1,5 +1,25 @@
 # Current status
 
+## Simulation reproduction and first real-surface labels — update 2026-10-06
+
+**Simulation only unless marked REAL.** Full list with evidence: `results/20261002_paper_completion/FINAL_REPORT.md`
+§2b; change log `results/20261006_docs_update/CHANGELOG.md`.
+- **E5, stabilised drone camera (verified):** drone beats front camera for every model/metric/protocol; strict S
+  +19.0 to +26.6 % (`results/20261003_gimbal_experiment/e1_S/table1/TABLE1.md`; commit baf0862).
+- **Protocol-P leak (verified):** 5-fold-by-patch splits leak same-run neighbour labels; the "blur helps" result was this
+  leak; leak-free, the drone ResNet18 ≈ surface-type oracle (within-surface ρ ≈ 0). P numbers need the leak caveat
+  (`results/20261003_blur_investigation/WORKLOG.md` Steps 9–10; commit 3c55194).
+- **Power (Mp):** per-tick wheel-energy counters **not validated** (T0, T3 pass; T1, T2, T4a, T4b, T6, T7 fail;
+  `results/20261003_power_model/validation_results/RESULTS.md`; commit bf88127). Per-substep re-validation **in
+  progress, no result**.
+- **Planner drives:** ResNet18 / DINOv3 planned paths −95.4 / −95.7 % Mz × m vs same-session straight drives; one
+  track, 2–3 drives each, no CI (`results/20261006_planner_models/RESULTS.md`; commit aab7ea6).
+- **REAL Jackal (branch `field/jackal-s1-s2-labels-20261004`, not on main):** one grass strip vs one asphalt road,
+  grass Mz ≈ 2.2×, motor energy ≈ +60 %; one site per surface, different days, no drone video, no gravel — indicative,
+  not a terrain-discrimination result (`results/20261004_jackal_s1_s2_labels/README.md` on that branch).
+- No model superiority is established: DINOv2 has the lowest held-out map error as a point estimate (0.195 vs ResNet18
+  0.253, no CI; `results/20261005_week08_presentation/model_check/pred_vs_measured.json`, same branch).
+
 ## First real outdoor recording — Jackal session 1, 2026-09-26 (analysed 2026-09-28)
 
 Real Jackal `/j100_0751` on asphalt outside 3IT, human joystick teleop only: 45.9 min, 137 GB MCAP
