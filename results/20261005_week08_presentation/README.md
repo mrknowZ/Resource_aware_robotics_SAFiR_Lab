@@ -1,6 +1,17 @@
 # Week-8 presentation (template: Ali_sher_Week_07.pptx)
 
-`Ali_sher_Week_08.pptx` (+ PDF preview) — 26 slides built ON the Week-7 template: its own slides were duplicated
+**Versions** (each with a PDF preview; copies in `~/Desktop/ali/`):
+- `Ali_sher_Week_08_v2.pptx` (2026-10-06, current) — 28 slides: v1 + "Top view and features extracted from it" (slide 8)
+  and "Which model maps best? Predicted vs measured" (slide 10).
+- `Ali_sher_Week_08_v1.pptx` — 26 slides, the version before 2026-10-06 (git history keeps the earlier states).
+
+v2 sources: `topview/` (`make_topview.py`: plain stitched top view, 0.05 m/px, and a 64 px per 1.5 m copy;
+`features_patches.py`: DINOv3 mean-pooled features of 1.5 m patches every 0.75 m, PCA colours + 4 k-means groups,
+unsupervised. A first try that fed the whole top view to DINOv3 at once gave colours that followed image position, not
+ground type, and was discarded), `model_check/` (`make_pred_vs_measured.py`: strip means of the 09-30 held-out cost
+maps, 3 seeds, vs the measured strip medians; map models use 5 m patches).
+
+v1/v2 build: 26 / 28 slides built ON the Week-7 template: its own slides were duplicated
 (skill `add_slide.py`), reordered, and only text, pictures and native tables were added (`fill_week08.py`); fonts,
 colours, logos, bullet styles and layout are the template's. Copies: `~/Desktop/ali/`. No en/em dashes in slide text
 (user request 2026-10-05).

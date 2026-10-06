@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fill the Week-8 deck (26 slides: title, project idea, method, ResNet18 layers, simulation samples, planners, inputs/outputs table, real-Jackal samples, then the Week 08 report with BEV and model comparison): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
+"""Fill the Week-8 deck (28 slides: title, project idea, method, ResNet18 layers, top view + features, predicted vs measured, simulation samples, planners, inputs/outputs table, real-Jackal samples, then the Week 08 report with BEV and model comparison): the Week-7 template's own slides (duplicated by add_slide.py, reordered) get new text and
 pictures; fonts, bullets, colours, logos and positions of the template's text boxes are kept.
 Usage: fill_week08.py <base.pptx> <out.pptx> <hero_and_photos_dir>"""
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -306,8 +307,35 @@ drop(s, 'Picture 5')
 bullets(s, ['Input: one 1.5 m drone patch. Output: one number (Mz or Mω)',
             'DINOv2 / DINOv3: same idea, frozen backbone, head 384→256→64→1'], 0.6, 5.85, 12.1, 1.1)
 pic(s, W8 / 'resnet18/resnet18_layers.png', 0.35, 1.1, 12.6, 4.65)
+# top view + DINOv3 features of it (before the path slide) and predicted vs measured (after it)
+s = S[26]
+title(s, 'Top view and features extracted from it')
+drop(s, 'Picture 5')
+bullets(s, ['Same area as the cost maps (held out track)', 'Cut into 1.5 m patches, DINOv3 per patch',
+            'Rock and gravel strips stand out, no labels used', 'Trees and shadows form their own groups'], 9.55, 1.6, 3.6, 4.4)
+pic(s, W8 / 'topview/dino_patches/figure.png', 0.35, 1.05, 9.1, 6.0)
+s = S[27]
+title(s, 'Which model maps best? Predicted vs measured')
+drop(s, 'Picture 5')
+pm = json.loads((W8 / 'model_check/pred_vs_measured.json').read_text())
+ms = pm['measured']; mo = pm['models']
+f2 = lambda v: f'{v:.2f}'
+table(s, [['Vibration Mz', 'Smooth', 'Gravel', 'Rock', 'Map error', 'Path'],
+          ['Measured (IMU)', f2(ms['smooth']), f2(ms['fine_gravel']), f2(ms['coarse_rock']), '', ''],
+          *[[nm, f2(mo[k]['smooth']), f2(mo[k]['fine_gravel']), f2(mo[k]['coarse_rock']), f'{mo[k]["map_rmse"]:.3f}',
+             f'{mo[k]["planned_path_m"]:.1f} m'] for k, nm in (('resnet18', 'ResNet18'), ('dinov2', 'DINOv2'), ('dinov3', 'DINOv3'))],
+          ['Constant', '', '', '', f'{pm["constant_map_rmse"]:.3f}', '33.5 m straight']],
+      0.4, 1.2, 7.5, [1.9, 1.0, 1.0, 1.0, 1.2, 1.4], size=13, row_h=0.5)
+pic(s, W8 / 'model_check/pred_vs_measured.png', 8.05, 1.15, 5.0, 3.3)
+bullets(s, ['Best map: DINOv2 (lowest error, rock 1.23 vs 1.29)', 'ResNet18: good on smooth + gravel, rock too low',
+            'All 3: right order, same safe path around rock'], 0.6, 4.45, 12.1, 1.8)
+text_box(s, 0.6, 6.45, 12.0, 0.55, ['Measured = median IMU Mz of driven patches per strip. Predicted = mean map value on the strip, 3 seeds. '
+                                    'Map error = RMSE vs measured, lower is better (no CI: neighbouring cells are correlated). '
+                                    'Map models: 5 m patches, trained on the other track.'], size=10, colour=RGBColor(0x6E, 0x7A, 0x96))
 lst = p.slides._sldIdLst
-el = lst[25]; lst.remove(el); lst.insert(6, el)
+el = lst[25]; lst.remove(el); lst.insert(6, el)          # ResNet18 layers after 'Simulation: feature extraction'
+el = lst[26]; lst.remove(el); lst.insert(7, el)          # top view + features before 'Path extraction'
+el = lst[27]; lst.remove(el); lst.insert(9, el)          # predicted vs measured after 'Path extraction'
 for n, sl in enumerate(p.slides, start=1):
     pageno(sl, n)
 p.save(OUT)

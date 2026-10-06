@@ -1,0 +1,21 @@
+{
+ "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+ "patch_m": 1.5,
+ "stride_m": 0.75,
+ "patch_px": 64,
+ "dino_px": 224,
+ "grid": [
+  37,
+  59
+ ],
+ "patches_used": 1948,
+ "patches_skipped_nodata": 235,
+ "pooling": "mean of patch tokens",
+ "clusters": 4,
+ "cluster_sizes": [
+  613,
+  425,
+  495,
+  415
+ ]
+}
