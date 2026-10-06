@@ -47,7 +47,8 @@ Area is under-predicted by 15–24 % on the completed drives (d_min fine). Diagn
 ## Area failure — cause found (post-hoc, verdict unchanged; WORKLOG 22:00)
 The label counted every LiDAR cell, but 10–17 % of them lie outside the drone survey, which the predictor cannot see;
 the tolerance had been set on survey-region area. Measured on the survey region (every 2nd scan, as the tolerance),
-reference-path predictions are within 8 % on all 8 completed drives; the 2 stalled drives miss (+45.5 %, +12.3 %).
+reference-path predictions are within 8 % on all 7 completed drives (−2.6 … −7.9 %); of the 3 stalled drives two miss
+(+45.5 %, +12.3 %). With every scan the completed drives are −6.6 … −10.3 % (≈ −8 % bias), 8/10 within ±10 %.
 `diag_area/`. Next test: one area definition for label and prediction, pre-registered before new drives.
 
 ## Inputs and checks

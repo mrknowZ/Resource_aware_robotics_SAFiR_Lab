@@ -1,0 +1,201 @@
+{
+ "n_train_segments_with_costmap": 367,
+ "n_train_events_with_costmap": 3,
+ "n_train_drives_with_costmap": 30,
+ "n_train_segments_all": 708,
+ "n_train_events_all": 13,
+ "n_test_segments": 243,
+ "n_test_events": 3,
+ "n_test_drives": 18,
+ "test_segments_without_costmap": 1,
+ "lodo_cv_train": {
+  "M0": {
+   "brier": 0.008154226986756297,
+   "logloss": 0.050841208914031724
+  },
+  "M1": {
+   "brier": 0.008306420606310429,
+   "logloss": 0.04579107345346778
+  },
+  "M2": {
+   "brier": 0.008913457863540183,
+   "logloss": 0.05344626740908156
+  }
+ },
+ "M1_coef_standardised": {
+  "intercept": -5.710191801139794,
+  "cm_max": 1.2742178764856371,
+  "v_reach": -0.015531212609965643,
+  "fixed": -0.19194920713273475
+ },
+ "M2_table": {
+  "smooth,v>=0.85": {
+   "p": 0.0036,
+   "segments": 136,
+   "stalls": 0
+  },
+  "smooth,v<0.85": {
+   "p": 0.05,
+   "segments": 9,
+   "stalls": 0
+  },
+  "rough,v>=0.85": {
+   "p": 0.0124,
+   "segments": 201,
+   "stalls": 2
+  },
+  "rough,v<0.85": {
+   "p": 0.0682,
+   "segments": 21,
+   "stalls": 1
+  }
+ },
+ "M0_base_rate": 0.008174386920980926,
+ "test_segment": {
+  "M0": {
+   "brier": 0.012210662899781293,
+   "logloss": 0.06744923447917071
+  },
+  "M1": {
+   "brier": 0.012113323760384133,
+   "logloss": 0.06143971281766207,
+   "logloss_minus_M0_ci95": [
+    -0.019057189225084193,
+    0.0037367091838770156
+   ]
+  },
+  "M2": {
+   "brier": 0.011314291854254342,
+   "logloss": 0.04871023369957128,
+   "logloss_minus_M0_ci95": [
+    -0.04696792894428014,
+    0.0012516019964653497
+   ]
+  }
+ },
+ "test_drive": {
+  "M0": {
+   "brier": 0.14355413222222224
+  },
+  "M1": {
+   "brier": 0.12681676277777776
+  },
+  "M2": {
+   "brier": 0.050690064444444446
+  }
+ },
+ "test_drive_constant_drive_rate": {
+  "rate": 0.1,
+  "brier": 0.14333333333333334
+ },
+ "test_drives": {
+  "to_H_lane_01": {
+   "stalled": 0,
+   "M0": 0.1012,
+   "M1": 0.1572,
+   "M2": 0.1074
+  },
+  "to_H_lane_02": {
+   "stalled": 0,
+   "M0": 0.1012,
+   "M1": 0.1438,
+   "M2": 0.119
+  },
+  "to_H_lane_03": {
+   "stalled": 1,
+   "M0": 0.1012,
+   "M1": 0.1752,
+   "M2": 0.5686
+  },
+  "to_H_lane_04": {
+   "stalled": 1,
+   "M0": 0.1012,
+   "M1": 0.1236,
+   "M2": 0.5686
+  },
+  "to_H_lane_05": {
+   "stalled": 0,
+   "M0": 0.1012,
+   "M1": 0.1125,
+   "M2": 0.119
+  },
+  "to_H_curve_01": {
+   "stalled": 0,
+   "M0": 0.1012,
+   "M1": 0.1572,
+   "M2": 0.119
+  },
+  "to_H_curve_02": {
+   "stalled": 0,
+   "M0": 0.1158,
+   "M1": 0.1672,
+   "M2": 0.1331
+  },
+  "to_H_curve_03": {
+   "stalled": 1,
+   "M0": 0.1158,
+   "M1": 0.179,
+   "M2": 0.6181
+  },
+  "to_H_obst_01": {
+   "stalled": 0,
+   "M0": 0.0938,
+   "M1": 0.018,
+   "M2": 0.0679
+  },
+  "to_H_obst_02": {
+   "stalled": 0,
+   "M0": 0.0938,
+   "M1": 0.0222,
+   "M2": 0.4901
+  },
+  "pm_resnet18_straight01": {
+   "stalled": 0,
+   "M0": 0.1086,
+   "M1": 0.1476,
+   "M2": 0.1222
+  },
+  "pm_resnet18_planned02": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  },
+  "pm_dinov3_planned03": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  },
+  "pm_resnet18_planned04": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  },
+  "pm_dinov3_planned05": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  },
+  "pm_resnet18_straight06": {
+   "stalled": 0,
+   "M0": 0.1086,
+   "M1": 0.1476,
+   "M2": 0.1222
+  },
+  "pm_resnet18_planned07": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  },
+  "pm_dinov3_planned08": {
+   "stalled": 0,
+   "M0": 0.1231,
+   "M1": 0.0294,
+   "M2": 0.0894
+  }
+ }
+}

@@ -6,6 +6,16 @@ Subcommands
          seed (geometric predictor input: scripts/geometric_predictors.py plans --plan L=<file>)
   run    fit ridge heads on TRAINING windows and predict TEST drives PRE-DRIVE (reference path only), score against the
          pre-registered baselines and tolerances; writes predictions.csv, scores.json, RESULTS.md
+  reach-plans  DIAGNOSTIC (uses POST-DRIVE information): one drive_plan-style JSON per layout seed with each reference
+         cut at the arc length the robot actually reached (final logged pose projected on the reference) for drives
+         that did not complete. Feed it to geometric_predictors.py plans, then to `run --geometry ...
+         --allow-post-drive-geometry`. Never a pre-drive prediction.
+
+Geometric area definition (`run --area-label`): `all` (default) = the label's area, every 0.5 m cell the LiDAR saw
+within 15 m (as pre-registered for results/20261006_trajectory_test; unchanged). `known` = the measured area restricted
+to cells inside the drone survey height map (`area_known_m2` of a `geometric_predictors.py validate --every 1` output,
+--area-known-json), the only region the ray-cast predictor can see (docs/knowledge_base/evaluation.md, "Discovered-area
+label and predictor measured different regions (2026-10-06)"). Notes: results/20261006_area_definition/README.md.
 
 Pre-drive features per 2.5 m reference segment: drone cost-map Mz (mean, max over a 1.0 m corridor; the layout's own
 cost map), v_ref_reach = min(v_ref, 0.85), kappa_ref (reference curvature), fixed-throttle flag, first / last segment
@@ -46,6 +56,86 @@ def drive_key(name):
     n = Path(name).name
     n = re.sub(r'^\d{8}_\d{6}_', '', n)
     return n[:-len('_capture')] if n.endswith('_capture') else n
+
+
+def project_s(ref_en, e, n, step=0.05):
+    """Arc length (m) along the reference polyline of the point closest to (e, n)."""
+    p, s = resample(ref_en, step)
+    return float(s[int(np.argmin((p[:, 0] - e) ** 2 + (p[:, 1] - n) ** 2))])
+
+
+def truncate_polyline(en, s_cut):
+    """The polyline from its start up to arc length s_cut (interpolated end vertex); the full line if s_cut >= length."""
+    p = np.asarray(en, float)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
+    if s_cut >= s[-1]:
+        return [list(map(float, q)) for q in p]
+    k = int(np.searchsorted(s, s_cut, side='right'))       # vertices with s < s_cut ... s[k] > s_cut
+    t = (s_cut - s[k - 1]) / (s[k] - s[k - 1])
+    end = p[k - 1] + t * (p[k] - p[k - 1])
+    out = [list(map(float, q)) for q in p[:k]]
+    if s_cut - s[k - 1] > 1e-9:
+        out.append([float(end[0]), float(end[1])])
+    return out
+
+
+POST_DRIVE_NOTE = ('DIAGNOSTIC, uses post-drive information: each non-completed reference is cut at the arc length the '
+                   'robot actually reached (final logged pose projected on the reference). Not a pre-drive prediction.')
+
+
+def final_pose_en(cap):
+    """(E, N) of the last logged vehicle pose of a capture (Husky1/pose_world_frame.txt rows: t, N, E, z, q)."""
+    v = np.loadtxt(Path(cap) / 'Husky1' / 'pose_world_frame.txt', ndmin=2)
+    return float(v[-1, 2]), float(v[-1, 1])
+
+
+def cmd_reach_plans(a):
+    refs = json.loads(Path(a.refs).read_text())
+    drives = list(csv.DictReader(open(a.drives)))
+    plans, info = {}, {}
+    for d in drives:
+        name = drive_key(d['drive']); ref = refs[name]
+        L = float(resample(ref['ref_en'], 0.05)[1][-1])
+        completed = str(d.get('completed', '')).strip().lower() == 'true'
+        if completed:
+            s_reach, en = L, ref['ref_en']
+        else:
+            s_reach = project_s(ref['ref_en'], *final_pose_en(d.get('capture') or ref['capture']))
+            en = truncate_polyline(ref['ref_en'], s_reach)
+        if len(en) < 2 or s_reach < 0.5:
+            raise SystemExit(f'{name}: reached only {s_reach:.2f} m of the reference; nothing to predict')
+        info[name] = {'completed': completed, 'ref_length_m': round(L, 3), 'reached_s_m': round(s_reach, 3)}
+        p = plans.setdefault(str(ref['layout_seed']), {'post_drive_information': POST_DRIVE_NOTE, 'reach': {}, 'paths': {}})
+        p['paths'][name] = {'waypoints_en': en}; p['reach'][name] = info[name]
+    a.out.mkdir(parents=True, exist_ok=True)
+    for seed, p in plans.items():
+        (a.out / f'reach_plan_seed{seed}.json').write_text(json.dumps(p, indent=1))
+    print(POST_DRIVE_NOTE)
+    for k, v in info.items():
+        print(f"{k:16s} {'completed' if v['completed'] else 'NOT completed'}  reached {v['reached_s_m']:6.2f} of {v['ref_length_m']:6.2f} m")
+
+
+def load_known_area(path):
+    """{drive name: measured survey-region area (m2)} from a geometric_predictors.py validate output (every scan)."""
+    v = json.loads(Path(path).read_text())
+    if v.get('every_nth_scan') != 1:
+        raise SystemExit(f'{path}: every_nth_scan = {v.get("every_nth_scan")}; the label uses every scan, so the '
+                         'known-region area must come from `validate --every 1`')
+    out = {}
+    for label, rec in v['drives'].items():
+        out[drive_key(rec.get('capture') or label)] = rec['measured']
+        out.setdefault(drive_key(label), rec['measured'])
+    return out
+
+
+def post_drive_plans(g):
+    """Labels in a plans.json whose source drive_plan carries the post-drive marker (reach-plans output)."""
+    flagged = []
+    for lab, rec in g.items():
+        src = rec.get('drive_plan')
+        if src and Path(src).exists() and 'post_drive_information' in json.loads(Path(src).read_text()):
+            flagged.append(lab)
+    return flagged
 
 
 def cmd_refs(a):
@@ -156,6 +246,46 @@ def boot_diff(err_a, err_b, n=5000, seed=0):
     return float(d.mean()), [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
 
 
+def geometry_scores(out_rows, g, known=None, known_src=None, post=()):
+    """Pre-registered geometric rule: area within +-10 % and d_min within 0.75 m on >= 80 % of drives.
+    out_rows: per-drive dicts with 'drive' and 'meas' (area = label all-cell area, d_min). g: plans.json 'plans'.
+    known: None (area = label, default) or {drive: validate 'measured' dict} (area = survey-region area_known_m2).
+    post: plan labels cut at the driven distance (post-drive DIAGNOSTIC; recorded in the output)."""
+    gp = {name: v for lab in g.values() for name, v in lab['paths'].items()}
+    ok_a, ok_d, n_d, rows = 0, 0, 0, []
+    for r in out_rows:
+        p = gp.get(drive_key(r['drive']))
+        if p is None:
+            continue
+        if known is not None:
+            k = known.get(drive_key(r['drive']))
+            if k is None:
+                raise SystemExit(f'{known_src}: no validate record for {drive_key(r["drive"])}')
+            a_meas = k['area_known_m2']
+        else:
+            a_meas = r['meas']['area']
+        ea = (p['area_m2'] - a_meas) / a_meas * 100 if a_meas else np.nan
+        ed = (p['d_min_sim_m'] - r['meas']['d_min']) if (p.get('d_min_sim_m') is not None and np.isfinite(r['meas']['d_min'])) else np.nan
+        ok_a += abs(ea) <= 10; n_d += np.isfinite(ed); ok_d += (np.isfinite(ed) and abs(ed) <= 0.75)
+        row = dict(drive=drive_key(r['drive']), area_pred=p['area_m2'], area_meas=a_meas, area_err_pct=ea,
+                   dmin_pred=p.get('d_min_sim_m'), dmin_meas=r['meas']['d_min'], dmin_err_m=ed)
+        if known is not None:
+            row.update(area_meas_label_all=r['meas']['area'], area_meas_validate_all=k.get('area_all_m2'))
+        rows.append(row)
+    N = len(rows)
+    out = dict(n=N, area_within_10pct=ok_a, d_min_testable=int(n_d), d_min_within_075m=int(ok_d),
+               PASS=bool(N and ok_a >= 0.8 * N and n_d and ok_d >= 0.8 * n_d), rows=rows)
+    if known is not None:
+        out.update(area_label='known', area_known_json=str(known_src),
+                   area_definition='measured 0.5 m cells within 15 m inside the drone survey height map, every scan '
+                                   '(geometric_predictors.py validate --every 1)',
+                   area_label_note='not the label pre-registered for results/20261006_trajectory_test (all cells); a '
+                                   'verdict under this definition counts only in a test pre-registered with it')
+    if post:
+        out.update(post_drive_diagnostic=True, post_drive_plans=list(post), note=POST_DRIVE_NOTE)
+    return out
+
+
 def cmd_run(a):
     refs = json.loads(Path(a.refs).read_text())
     cmaps = {str(k): CostMap(v) for k, v in (s.split('=', 1) for s in a.costmap)}
@@ -252,20 +382,12 @@ def cmd_run(a):
     # geometric
     if a.geometry:
         g = json.loads(Path(a.geometry).read_text())['plans']
-        gp = {name: v for lab in g.values() for name, v in lab['paths'].items()}
-        ok_a, ok_d, n_d, rows = 0, 0, 0, []
-        for r in out_rows:
-            p = gp.get(drive_key(r['drive']))
-            if p is None:
-                continue
-            ea = (p['area_m2'] - r['meas']['area']) / r['meas']['area'] * 100 if r['meas']['area'] else np.nan
-            ed = (p['d_min_sim_m'] - r['meas']['d_min']) if (p.get('d_min_sim_m') is not None and np.isfinite(r['meas']['d_min'])) else np.nan
-            ok_a += abs(ea) <= 10; n_d += np.isfinite(ed); ok_d += (np.isfinite(ed) and abs(ed) <= 0.75)
-            rows.append(dict(drive=drive_key(r['drive']), area_pred=p['area_m2'], area_meas=r['meas']['area'], area_err_pct=ea,
-                             dmin_pred=p.get('d_min_sim_m'), dmin_meas=r['meas']['d_min'], dmin_err_m=ed))
-        N = len(rows)
-        scores['geometry'] = dict(n=N, area_within_10pct=ok_a, d_min_testable=int(n_d), d_min_within_075m=int(ok_d),
-                                  PASS=bool(N and ok_a >= 0.8 * N and n_d and ok_d >= 0.8 * n_d), rows=rows)
+        post = post_drive_plans(g)
+        if post and not a.allow_post_drive_geometry:
+            raise SystemExit(f'{a.geometry}: plans {post} were cut at the driven distance (post-drive information); '
+                             'pass --allow-post-drive-geometry to score them as a DIAGNOSTIC')
+        known = load_known_area(a.area_known_json) if a.area_label == 'known' else None
+        scores['geometry'] = geometry_scores(out_rows, g, known, a.area_known_json, post)
     a.out.mkdir(parents=True, exist_ok=True)
     json.dump({'info': info, 'scores': scores}, open(a.out / 'scores.json', 'w'), indent=1, default=float)
     with open(a.out / 'predictions.csv', 'w', newline='') as f:
@@ -285,8 +407,19 @@ def main():
     q.add_argument('--refs', required=True); q.add_argument('--costmap', nargs='+', required=True, metavar='SEED=costmap.npz')
     q.add_argument('--train-segments', required=True); q.add_argument('--test-segments', required=True)
     q.add_argument('--test-drives', required=True); q.add_argument('--geometry'); q.add_argument('--out', type=Path, required=True)
+    q.add_argument('--area-label', choices=('all', 'known'), default='all',
+                   help='measured area for the geometric score: all = the label (every LiDAR cell, default, as '
+                        'pre-registered 2026-10-06); known = survey-region cells from --area-known-json')
+    q.add_argument('--area-known-json', type=Path, help='geometric_predictors.py validate --every 1 output (validation.json)')
+    q.add_argument('--allow-post-drive-geometry', action='store_true',
+                   help='accept --geometry plans made from reach-plans (cut at the driven distance): DIAGNOSTIC only')
+    c = sub.add_parser('reach-plans', help='DIAGNOSTIC: references cut at the reached arc length (post-drive information)')
+    c.add_argument('--refs', required=True); c.add_argument('--drives', required=True, help='trajectory_outcomes drives.csv')
+    c.add_argument('--out', type=Path, required=True)
     a = ap.parse_args()
-    {'refs': cmd_refs, 'run': cmd_run}[a.cmd](a)
+    if a.cmd == 'run' and a.area_label == 'known' and not a.area_known_json:
+        ap.error('--area-label known needs --area-known-json')
+    {'refs': cmd_refs, 'run': cmd_run, 'reach-plans': cmd_reach_plans}[a.cmd](a)
 
 
 if __name__ == '__main__':

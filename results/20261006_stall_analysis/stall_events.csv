@@ -1,0 +1,17 @@
+drive,kind,layout_seed,path,v_ref,fixed_throttle,s_stall_m,L_route_m,n,e,surface_last_window,Mz_last_window,grade_deg_last,pitch_mean_last,kappa_ref_last,strip_at_stall,strip_entry_m,depth_into_strip_m,collisions_flagged_drive,collisions_within_2s_of_onset,t_onset_s,v_1s_before,v_3to1s_before,thr_3s_before,thr_max_after,v_cmd_mean_drive,v_at_strip_entry,thr_at_strip_entry
+to_S_C4_03,detector,none,up_C4,0.9,PI,11.35,16.004730782584804,-75.2,108.12,bare,0.01727,3.729,2.347,0.0036,,,,0,0,14.3,0.162,0.86,0.608,0.85,0.854,,
+to_S_C4_04,detector,none,up_C4,0.5,PI,11.35,16.004730782584804,-75.2,108.13,bare,0.02393,3.638,1.936,0.0035,,,,0,0,20.3,0.152,0.469,0.075,0.85,0.585,,
+to_S_C1_05,detector,none,up_C1,0.9,PI,3.16,15.995071062211217,-71.16,84.46,bare,0.0332,7.468,7.374,0.0037,,,,0,0,4.62,0.178,0.858,0.529,0.85,0.839,,
+to_T_lane_05,detector,0,lane,0.7,PI,5.84,31.0,39.33,10.07,coarse_rock,1.423,0.567,0.673,0.0,coarse_rock,1.62,4.22,0,0,7.05,0.166,0.866,0.198,0.85,0.707,0.883,0.22
+to_H_lane_03,detector,1,lane,0.5,PI,13.21,31.0,31.63,7.0,fine_gravel,0.4778,1.019,0.153,0.0,fine_gravel,11.56,1.65,0,0,18.09,0.157,0.295,0.08,0.85,0.756,0.684,0.02
+to_H_lane_04,detector,1,lane,0.7,PI,22.16,31.0,23.47,12.14,boundary,0.6952,1.035,0.488,0.0,coarse_rock,21.68,0.48,0,0,29.67,0.158,0.743,0.131,0.85,0.743,0.496,0.03
+to_H_curve_03,detector,1,s_k025,0.5,PI,33.16,35.45178240112047,16.35,9.43,coarse_rock,0.5492,-1.589,-7.123,0.0637,coarse_rock,25.57,7.59,0,0,55.18,0.156,0.512,0.105,0.85,0.662,0.642,0.02
+pv_slope_C1_up_04,timeout(no detector; fixed throttle),none,up_C1,0.85,0.15,3.3,15.995071062211217,-71.15,84.53,bare,0.003014,6.847,8.712,0.0038,,,,0,0,4.56,0.173,0.868,0.15,0.15,0.871,,
+pv_slope_C1_up_05,timeout(no detector; fixed throttle),none,up_C1,0.85,0.15,3.3,15.995071062211217,-71.15,84.53,bare,0.004453,6.901,9.169,0.0038,,,,0,0,4.56,0.174,0.866,0.15,0.15,0.873,,
+pv_slope_C1_up_06,timeout(no detector; fixed throttle),none,up_C1,0.85,0.15,3.3,15.995071062211217,-71.15,84.53,bare,0.002459,6.805,8.811,0.0038,,,,0,0,4.53,0.174,0.873,0.15,0.15,0.871,,
+pv_slope_C4_up_07,timeout(no detector; fixed throttle),none,up_C4,0.85,0.15,11.48,16.004730782584804,-75.14,108.14,bare,0.002765,3.614,2.92,0.0038,,,,0,0,14.1,0.183,0.876,0.15,0.15,0.866,,
+pv_slope_C4_up_08,timeout(no detector; fixed throttle),none,up_C4,0.85,0.15,11.47,16.004730782584804,-75.14,108.14,bare,0.003999,3.642,2.786,0.0038,,,,0,0,14.05,0.172,0.868,0.15,0.15,0.868,,
+pv_slope_C4_down_01,detector,none,down_C4,0.6,PI,3.45,16.0047307825848,-72.98,108.72,bare,0.03389,-4.44,-6.135,0.0039,,,,0,0,5.98,0.155,0.672,0.187,0.85,0.667,,
+pv_slope_C4_down_02,detector,none,down_C4,0.6,PI,3.45,16.0047307825848,-72.98,108.72,bare,0.03837,-4.457,-6.291,0.0039,,,,0,0,5.98,0.157,0.672,0.186,0.85,0.668,,
+pv_tD_fx6_02,detector,3,lane,0.85,0.6,24.81,31.0,-288.73,72.33,coarse_rock,1.271,-0.011,-1.588,0.0,coarse_rock,21.6,3.21,0,0,29.62,0.183,0.797,0.6,0.6,0.862,0.857,0.6
+pv_tD_pi_03,detector,3,lane,0.85,PI,3.89,31.0,-289.98,68.22,coarse_rock,0.7714,-0.964,-8.616,0.0,coarse_rock,1.65,2.24,0,0,5.58,0.182,0.866,0.481,0.85,0.828,0.852,0.363

@@ -19,13 +19,13 @@
 - [band_power()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L132) (6 connections)
 - [analyse()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L48) (6 connections)
 - [_sine()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L32) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L109) (5 connections)
 - [check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L1) (5 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L109) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L78) (5 connections)
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L42) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
 - [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
 - [analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L1) (4 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L78) (4 connections)
 - [test_band_power_sine_in_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L89) (4 connections)
 - [test_band_power_sine_out_of_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L96) (4 connections)
 - [_inside()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L32) (3 connections)
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 173 (63%)
-- INFERRED: 103 (37%)
+- EXTRACTED: 173 (62%)
+- INFERRED: 106 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

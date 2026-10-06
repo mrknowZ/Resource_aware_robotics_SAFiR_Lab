@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py#L1) (0 connections)
+- [add_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/add_player_start.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py)
+- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/add_player_start.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/add_player_start.py)
 
 ## Audit Trail
 

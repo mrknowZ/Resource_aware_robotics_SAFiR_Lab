@@ -1,0 +1,272 @@
+{
+ "info": {
+  "n_train_windows": 748,
+  "n_train_windows_with_image": 367,
+  "n_train_drives": 65,
+  "skipped_drives_no_ref_or_seed1": 18,
+  "alpha": {
+   "img_Mz": 1,
+   "ref_Mz": 1000,
+   "img_Momega": 1,
+   "ref_Momega": 100,
+   "img_ratio_reach": 10,
+   "ref_ratio_reach": 10,
+   "img_tilt_max": 1,
+   "ref_tilt_max": 100
+  },
+  "train_mean": {
+   "Mz": 0.28553178824732617,
+   "Momega": 0.08799052139037432,
+   "ratio_reach": 1.0170585561497327,
+   "tilt_max": 3.569985294117647
+  },
+  "segments_without_costmap": {
+   "to_H_lane_01": 1
+  }
+ },
+ "scores": {
+  "T": {
+   "mae_img": 4.5378802624507735,
+   "baselines": {
+    "nominal": {
+     "mae": 7.6210243697479,
+     "mae_img_minus_b": -3.083144107297126,
+     "ci": [
+      -6.466160948275715,
+      -0.16376603917825272
+     ],
+     "beats": true
+    },
+    "ref": {
+     "mae": 5.69285097663018,
+     "mae_img_minus_b": -1.1549707141794059,
+     "ci": [
+      -2.320246786749483,
+      0.023564893226914213
+     ],
+     "beats": false
+    }
+   },
+   "PASS": false
+  },
+  "Mz": {
+   "mae_img": 0.14807863889450895,
+   "baselines": {
+    "const": {
+     "mae": 0.27293232079432295,
+     "mae_img_minus_b": -0.12485368189981397,
+     "ci": [
+      -0.22255997936022226,
+      -0.0030794895049829117
+     ],
+     "beats": true
+    },
+    "ref": {
+     "mae": 0.27218434085010357,
+     "mae_img_minus_b": -0.12410570195559464,
+     "ci": [
+      -0.2202869065144508,
+      -0.010418736943634353
+     ],
+     "beats": true
+    }
+   },
+   "PASS": true
+  },
+  "Momega": {
+   "mae_img": 0.028778914190976883,
+   "baselines": {
+    "const": {
+     "mae": 0.06588256233279392,
+     "mae_img_minus_b": -0.03710364814181705,
+     "ci": [
+      -0.06098272120534885,
+      -0.00835511510009091
+     ],
+     "beats": true
+    },
+    "ref": {
+     "mae": 0.0622672653084394,
+     "mae_img_minus_b": -0.033488351117462525,
+     "ci": [
+      -0.05566961173540713,
+      -0.008892999573340176
+     ],
+     "beats": true
+    }
+   },
+   "PASS": true
+  },
+  "dV": {
+   "mae_img": 0.05849292570744198,
+   "baselines": {
+    "const": {
+     "mae": 0.09222184852503527,
+     "mae_img_minus_b": -0.03372892281759331,
+     "ci": [
+      -0.07555147358981286,
+      0.00402546712816362
+     ],
+     "beats": false
+    },
+    "ref": {
+     "mae": 0.07458569446029789,
+     "mae_img_minus_b": -0.016092768752855913,
+     "ci": [
+      -0.03264613473417567,
+      0.001675869335311546
+     ],
+     "beats": false
+    }
+   },
+   "PASS": false
+  },
+  "tilt": {
+   "mae_img": 4.268343447437883,
+   "baselines": {
+    "const": {
+     "mae": 6.685811764705882,
+     "mae_img_minus_b": -2.4174683172680007,
+     "ci": [
+      -3.475990072005635,
+      -0.8029598534817343
+     ],
+     "beats": true
+    },
+    "ref": {
+     "mae": 5.477061288809862,
+     "mae_img_minus_b": -1.2087178413719804,
+     "ci": [
+      -1.980345803710826,
+      -0.37641554131293903
+     ],
+     "beats": true
+    }
+   },
+   "PASS": true
+  },
+  "geometry": {
+   "n": 10,
+   "area_within_10pct": 8,
+   "d_min_testable": 10,
+   "d_min_within_075m": 9,
+   "PASS": true,
+   "rows": [
+    {
+     "drive": "to_H_lane_01",
+     "area_pred": 1078.0,
+     "area_meas": 1155.25,
+     "area_err_pct": -6.686864315083316,
+     "dmin_pred": 2.167,
+     "dmin_meas": 2.779,
+     "dmin_err_m": -0.6120000000000001,
+     "area_meas_label_all": 1276.25,
+     "area_meas_validate_all": 1284.25
+    },
+    {
+     "drive": "to_H_lane_02",
+     "area_pred": 1070.0,
+     "area_meas": 1153.75,
+     "area_err_pct": -7.258938244853738,
+     "dmin_pred": 3.58,
+     "dmin_meas": 3.838,
+     "dmin_err_m": -0.258,
+     "area_meas_label_all": 1268.0,
+     "area_meas_validate_all": 1277.75
+    },
+    {
+     "drive": "to_H_lane_03",
+     "area_pred": 1088.75,
+     "area_meas": 772.5,
+     "area_err_pct": 40.93851132686084,
+     "dmin_pred": 2.659,
+     "dmin_meas": 3.027,
+     "dmin_err_m": -0.3680000000000003,
+     "area_meas_label_all": 791.75,
+     "area_meas_validate_all": 793.0
+    },
+    {
+     "drive": "to_H_lane_04",
+     "area_pred": 952.0,
+     "area_meas": 880.75,
+     "area_err_pct": 8.0896962815782,
+     "dmin_pred": 4.897,
+     "dmin_meas": 4.991,
+     "dmin_err_m": -0.09399999999999942,
+     "area_meas_label_all": 940.75,
+     "area_meas_validate_all": 947.5
+    },
+    {
+     "drive": "to_H_lane_05",
+     "area_pred": 1097.25,
+     "area_meas": 1183.5,
+     "area_err_pct": -7.2877059569074785,
+     "dmin_pred": 3.053,
+     "dmin_meas": 3.503,
+     "dmin_err_m": -0.4500000000000002,
+     "area_meas_label_all": 1313.5,
+     "area_meas_validate_all": 1321.0
+    },
+    {
+     "drive": "to_H_curve_01",
+     "area_pred": 1079.75,
+     "area_meas": 1156.25,
+     "area_err_pct": -6.616216216216215,
+     "dmin_pred": 3.053,
+     "dmin_meas": 3.467,
+     "dmin_err_m": -0.41400000000000015,
+     "area_meas_label_all": 1270.75,
+     "area_meas_validate_all": 1274.75
+    },
+    {
+     "drive": "to_H_curve_02",
+     "area_pred": 1127.0,
+     "area_meas": 1225.75,
+     "area_err_pct": -8.05629206608199,
+     "dmin_pred": 3.053,
+     "dmin_meas": 3.501,
+     "dmin_err_m": -0.44799999999999995,
+     "area_meas_label_all": 1385.75,
+     "area_meas_validate_all": 1395.75
+    },
+    {
+     "drive": "to_H_curve_03",
+     "area_pred": 1135.0,
+     "area_meas": 1096.0,
+     "area_err_pct": 3.5583941605839415,
+     "dmin_pred": 3.053,
+     "dmin_meas": 3.468,
+     "dmin_err_m": -0.41500000000000004,
+     "area_meas_label_all": 1192.0,
+     "area_meas_validate_all": 1194.0
+    },
+    {
+     "drive": "to_H_obst_01",
+     "area_pred": 956.0,
+     "area_meas": 1058.75,
+     "area_err_pct": -9.704840613931523,
+     "dmin_pred": 1.576,
+     "dmin_meas": 2.247,
+     "dmin_err_m": -0.6709999999999998,
+     "area_meas_label_all": 1262.25,
+     "area_meas_validate_all": 1271.0
+    },
+    {
+     "drive": "to_H_obst_02",
+     "area_pred": 953.25,
+     "area_meas": 1063.25,
+     "area_err_pct": -10.345638372913237,
+     "dmin_pred": 1.379,
+     "dmin_meas": 3.255,
+     "dmin_err_m": -1.876,
+     "area_meas_label_all": 1231.75,
+     "area_meas_validate_all": 1245.0
+    }
+   ],
+   "area_label": "known",
+   "area_known_json": "results/20261006_trajectory_test/diag_area/every1/validation.json",
+   "area_definition": "measured 0.5 m cells within 15 m inside the drone survey height map, every scan (geometric_predictors.py validate --every 1)",
+   "area_label_note": "not the label pre-registered for results/20261006_trajectory_test (all cells); a verdict under this definition counts only in a test pre-registered with it"
+  }
+ }
+}

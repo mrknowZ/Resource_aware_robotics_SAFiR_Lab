@@ -9,16 +9,16 @@
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
 - [.measure_ground()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L945) (15 connections)
 - [self_test()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1490) (13 connections)
+- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (13 connections)
 - [Vehicle](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L508) (13 connections)
 - [.sample()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L527) (13 connections)
+- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (12 connections)
 - [.escape_latch()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1065) (12 connections)
 - [.guard_vehicle()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1239) (12 connections)
-- [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (12 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L553) (12 connections)
 - [.arrest_all()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L796) (11 connections)
 - [.note()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L712) (11 connections)
 - [.takeoff_drone()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1127) (11 connections)
-- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (10 connections)
 - [classify_step()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L278) (10 connections)
 - [.check_budget()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L723) (10 connections)
 - [.connect()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L728) (10 connections)
@@ -103,8 +103,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 428 (94%)
-- INFERRED: 29 (6%)
+- EXTRACTED: 428 (93%)
+- INFERRED: 34 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

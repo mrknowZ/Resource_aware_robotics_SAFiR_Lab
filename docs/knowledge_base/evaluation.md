@@ -138,3 +138,21 @@
 - **Fix:** use one definition for label and prediction (survey-region cells) or survey ≥ R = 15 m around every route;
   predict geometry only along the reachable part of a path when stalls are possible. Evidence:
   `results/20261006_trajectory_test/WORKLOG.md` (22:00), `diag_area/`.
+- **Implemented (offline):** `trajectory_test.py run --area-label known --area-known-json <validate --every 1>` scores
+  area on the survey region; `reach-plans` + `--allow-post-drive-geometry` is a labelled post-drive diagnostic. Default
+  output byte-identical to the committed scores. Post-hoc on the 6 Oct drives (not a verdict): 8/10, with a ≈ −8 % bias
+  on completed drives. `results/20261006_area_definition/README.md`.
+
+### Simulated Husky stalls: two kinds, slope stalls at fixed places, strip stalls mostly at low reference speed (2026-10-06)
+- **What happened:** 16 stalls in the 83 trajectory drives (7 of today's 30): 10 on slope paths, 6 on rough strips
+  (5 coarse rock, 1 fine gravel). They dominate time-prediction errors; the pre-drive model has no stall term.
+- **Why (inferred, not proven):** slope stalls recur at fixed spots (C1 ≈ 3.2 m 4/4, C4 up ≈ 11.4 m 4/4, C4 down
+  3.45 m 2/2) regardless of speed — likely a terrain step (camera not inspected). Strip stalls: slow speed-controlled
+  drives (0.5–0.7 m/s) stalled in 4/6 strip crossings vs 1/15 at 0.85–0.9; the controller enters the strip at low throttle
+  and, once stopped on rock, even throttle 0.85 cannot restart the 500 kg simulated Husky. Some stalls are random
+  (identical Track D drives differ).
+- **How found:** `results/20261006_stall_analysis/` (stall_events.csv, WORKLOG steps 1–4). A rough-strip × slow table
+  ranked the 3 held-out stalled drives highest (Brier 0.051 vs 0.143 constant, CI −0.21…+0.01), but the slow split was
+  chosen after seeing the test stalls → a hypothesis for a pre-registered test, not a result.
+- **Fix (proposed):** keep P(stall) as a separate output (Brier vs constant); score time on completed drives; test the
+  table model pre-registered on a fresh layout at 5 speeds; inspect the C1/C4 terrain.

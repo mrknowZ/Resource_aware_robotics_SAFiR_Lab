@@ -1,0 +1,175 @@
+{
+ "domain": "simulation-survey",
+ "git_commit": "1543ad1",
+ "frames": [
+  "results/20260926_test_track_heldout/frames/heldout_N19_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N19_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N19_E8_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N29_E8_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E11_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E5_20m.json",
+  "results/20260926_test_track_heldout/frames/heldout_N39_E8_20m.json"
+ ],
+ "height_map": {
+  "cell_m": 0.25,
+  "hfov_deg": 90.0,
+  "raised_m": 0.3,
+  "obstacle_m": 0.5,
+  "sharp_m": null,
+  "steep": 1.0,
+  "masked_cells": 72,
+  "mask_xy": [
+   [
+    5.95,
+    12.84
+   ]
+  ],
+  "mask_radius_m": 1.2,
+  "n_frames": 9,
+  "known_fraction": 0.9796799516908212
+ },
+ "lidar": {
+  "n_channels": 16,
+  "vfov_lower_deg": -10.0,
+  "vfov_upper_deg": 10.0,
+  "n_azimuth": 512,
+  "height_m": 0.37,
+  "area_range_m": 15.0,
+  "obstacle_range_m": 20.0,
+  "self_radius_m": 0.8,
+  "max_range_m": 50.0,
+  "step_m": 0.1
+ },
+ "pose_spacing_m": 0.35,
+ "attitude": "ground",
+ "segment_m": 2.5,
+ "plans": {
+  "seed1": {
+   "drive_plan": "results/20261006_area_definition/reach_plans/reach_plan_seed1.json",
+   "paths": {
+    "to_H_lane_01": {
+     "length_m": 31.0,
+     "n_poses": 90.0,
+     "area_m2": 1078.0,
+     "d_min_sim_m": 2.167,
+     "clearance_map_m": 2.187,
+     "max_slope_deg": 8.137,
+     "max_abs_roll_deg": 7.156,
+     "max_abs_pitch_deg": 4.123,
+     "unknown_beam_fraction": 0.103,
+     "attitude": "ground"
+    },
+    "to_H_lane_02": {
+     "length_m": 31.0,
+     "n_poses": 90.0,
+     "area_m2": 1070.0,
+     "d_min_sim_m": 3.58,
+     "clearance_map_m": 3.796,
+     "max_slope_deg": 4.635,
+     "max_abs_roll_deg": 4.63,
+     "max_abs_pitch_deg": 3.287,
+     "unknown_beam_fraction": 0.112,
+     "attitude": "ground"
+    },
+    "to_H_lane_03": {
+     "length_m": 13.0,
+     "n_poses": 39.0,
+     "area_m2": 659.75,
+     "d_min_sim_m": 2.659,
+     "clearance_map_m": 2.767,
+     "max_slope_deg": 2.325,
+     "max_abs_roll_deg": 1.636,
+     "max_abs_pitch_deg": 1.674,
+     "unknown_beam_fraction": 0.071,
+     "attitude": "ground"
+    },
+    "to_H_lane_04": {
+     "length_m": 21.75,
+     "n_poses": 64.0,
+     "area_m2": 777.5,
+     "d_min_sim_m": 4.897,
+     "clearance_map_m": 4.419,
+     "max_slope_deg": 5.813,
+     "max_abs_roll_deg": 4.458,
+     "max_abs_pitch_deg": 5.644,
+     "unknown_beam_fraction": 0.102,
+     "attitude": "ground"
+    },
+    "to_H_lane_05": {
+     "length_m": 31.0,
+     "n_poses": 90.0,
+     "area_m2": 1097.25,
+     "d_min_sim_m": 3.053,
+     "clearance_map_m": 3.226,
+     "max_slope_deg": 4.347,
+     "max_abs_roll_deg": 3.127,
+     "max_abs_pitch_deg": 3.026,
+     "unknown_beam_fraction": 0.109,
+     "attitude": "ground"
+    },
+    "to_H_curve_01": {
+     "length_m": 31.508,
+     "n_poses": 92.0,
+     "area_m2": 1079.75,
+     "d_min_sim_m": 3.053,
+     "clearance_map_m": 3.226,
+     "max_slope_deg": 3.813,
+     "max_abs_roll_deg": 3.765,
+     "max_abs_pitch_deg": 2.93,
+     "unknown_beam_fraction": 0.111,
+     "attitude": "ground"
+    },
+    "to_H_curve_02": {
+     "length_m": 37.679,
+     "n_poses": 109.0,
+     "area_m2": 1127.0,
+     "d_min_sim_m": 3.053,
+     "clearance_map_m": 3.226,
+     "max_slope_deg": 5.511,
+     "max_abs_roll_deg": 4.102,
+     "max_abs_pitch_deg": 4.717,
+     "unknown_beam_fraction": 0.116,
+     "attitude": "ground"
+    },
+    "to_H_curve_03": {
+     "length_m": 32.1,
+     "n_poses": 93.0,
+     "area_m2": 989.0,
+     "d_min_sim_m": 3.053,
+     "clearance_map_m": 3.226,
+     "max_slope_deg": 4.741,
+     "max_abs_roll_deg": 4.554,
+     "max_abs_pitch_deg": 3.355,
+     "unknown_beam_fraction": 0.105,
+     "attitude": "ground"
+    },
+    "to_H_obst_01": {
+     "length_m": 28.5,
+     "n_poses": 83.0,
+     "area_m2": 956.0,
+     "d_min_sim_m": 1.576,
+     "clearance_map_m": 1.63,
+     "max_slope_deg": 6.183,
+     "max_abs_roll_deg": 3.924,
+     "max_abs_pitch_deg": 6.152,
+     "unknown_beam_fraction": 0.197,
+     "attitude": "ground"
+    },
+    "to_H_obst_02": {
+     "length_m": 28.5,
+     "n_poses": 83.0,
+     "area_m2": 953.25,
+     "d_min_sim_m": 1.379,
+     "clearance_map_m": 2.628,
+     "max_slope_deg": 4.725,
+     "max_abs_roll_deg": 3.075,
+     "max_abs_pitch_deg": 4.724,
+     "unknown_beam_fraction": 0.187,
+     "attitude": "ground"
+    }
+   }
+  }
+ }
+}

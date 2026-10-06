@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [inspect_map.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_map.py#L1) (0 connections)
+- [__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_map.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_map.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py)
 
 ## Audit Trail
 

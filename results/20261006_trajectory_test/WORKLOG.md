@@ -31,6 +31,9 @@ pre-registration §4 these drives stay in the test, flagged. Which run each warn
 - Against the validation's definition (known cells, every 2nd scan) the reference-path predictions are within 8 % on all
   8 drives that completed (−7.9 … +7.7 %); the two stalled drives miss by +45.5 % (to_H_lane_03, stalled at 13 of
   31 m) and +12.3 % (to_H_lane_04): the path was predicted in full, the robot never drove it.
+  **Correction (same evening):** only 7 test drives completed — to_H_lane_04 and to_H_curve_03 also stalled. Exact
+  numbers, survey region: every 2nd scan — completed −2.6 … −7.9 %, stalled lane_03 +45.5 %, lane_04 +12.3 %,
+  curve_03 +7.7 %; every scan — completed −6.6 … −10.3 % (a ≈ −8 % bias), 8/10 within ±10 %.
 - Predictions from the MEASURED poses are within 8 % on all 10 (−7.9 … −0.8 %).
 Fix for the next test (to be pre-registered before new drives): one area definition for label and prediction — cells
 inside the survey footprint — or a survey that covers range R = 15 m around every route; and stall prediction for
