@@ -1,0 +1,54 @@
+digraph G {
+  graph [rankdir=TB, splines=ortho, nodesep=0.4, ranksep=0.5, fontname="DejaVu Sans", fontsize=13, pad=0.25, newrank=true, compound=true, forcelabels=true];
+  node [shape=box, fontname="DejaVu Sans", fontsize=11.5, margin="0.12,0.05", color="#0e1e35", penwidth=1.3];
+  edge [color="#0e1e35", penwidth=1.3, arrowsize=0.75, fontname="DejaVu Sans", fontsize=10];
+  uav [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>UAV aerial view</B></TD></TR><TR><TD><I>I</I><SUB>UAV</SUB>: nadir RGB + height / obstacle map</TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">sim: gimballed drone at 20 m · real: not yet recorded</FONT></TD></TR></TABLE>>];
+  ref [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Reference trajectory</B></TD></TR><TR><TD>τ<SUB>ref</SUB> = { <I>x</I><SUB>ref</SUB>(<I>t</I>), <I>v</I><SUB>ref</SUB>(<I>t</I>) }</TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">speed and curvature varied (planned captures)</FONT></TD></TR></TABLE>>];
+  rob [fillcolor="#eef1f6", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Robot ℛ (fixed)</B></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">kinodynamics; one model per platform</FONT></TD></TR></TABLE>>];
+  sen [fillcolor="#eef1f6", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Sensors 𝒮 (fixed)</B></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">IMU · LiDAR · camera · battery</FONT></TD></TR></TABLE>>];
+  seg [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(b) Segmentation</B></TD></TR><TR><TD>τ<SUB>ref</SUB> → { <I>s</I><SUB><I>k</I></SUB> }<SUB><I>k</I>=1…<I>K</I></SUB>,   Δ<I>s</I> = 2.5 m</TD></TR><TR><TD>patch <I>P</I><SUB><I>k</I></SUB> = crop(<I>I</I><SUB>UAV</SUB>, <I>s</I><SUB><I>k</I></SUB>),   context <I>c</I><SUB><I>k</I></SUB> = (<I>v</I><SUB>ref,<I>k</I></SUB>, κ<SUB><I>k</I></SUB>)</TD></TR></TABLE>>];
+  enc [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Visual encoder  φ(<I>P</I><SUB><I>k</I></SUB>)</B></TD></TR><TR><TD>ResNet18 (fine-tuned) · DINOv2 / DINOv3 (frozen)</TD></TR></TABLE>>];
+  hv [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Learned heads  <I>f</I><SUB>θ</SUB>(φ, <I>c</I><SUB><I>k</I></SUB>)</B></TD></TR><TR><TD>vibration  <I>M̂</I><SUB><I>z,k</I></SUB>,  <I>M̂</I><SUB>ω,<I>k</I></SUB></TD></TR></TABLE>>];
+  hp [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Learned heads (planned)</B></TD></TR><TR><TD>speed ratio <I>r̂</I><SUB><I>k</I></SUB> · max tilt θ̂<SUB><I>k</I></SUB></TD></TR></TABLE>>];
+  he [fillcolor="#fde3c8", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Energy head  <I>ê</I><SUB><I>k</I></SUB> [J/m]</B></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">sim label failed validation (2026-10-06)</FONT></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">real: battery V·I measured</FONT></TD></TR></TABLE>>];
+  geo [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Geometric model  <I>g</I>(<I>I</I><SUB>UAV</SUB>, <I>s</I><SUB><I>k</I></SUB>)</B></TD></TR><TR><TD>LiDAR footprint <I>A</I><SUB><I>k</I></SUB> (ray-cast on height map)</TD></TR><TR><TD>obstacle distance <I>d</I><SUB><I>k</I></SUB> · slope α<SUB><I>k</I></SUB></TD></TR></TABLE>>];
+  agg [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(d) Trajectory aggregation</B></TD></TR><TR><TD><I>T̂</I> = Σ<SUB><I>k</I></SUB> Δ<I>s</I> / (<I>r̂</I><SUB><I>k</I></SUB> <I>v</I><SUB>ref,<I>k</I></SUB>)      <I>Ê</I> = <I>P</I><SUB>idle</SUB> <I>T̂</I> + Σ<SUB><I>k</I></SUB> <I>ê</I><SUB><I>k</I></SUB> Δ<I>s</I>      <I>Â</I> = | ∪<SUB><I>k</I></SUB> <I>A</I><SUB><I>k</I></SUB> |</TD></TR><TR><TD><I>M̂</I><SUB><I>z</I></SUB> = mean<SUB><I>k</I></SUB> <I>M̂</I><SUB><I>z,k</I></SUB>      Δ<I>V̂</I> = <I>v</I><SUB>ref</SUB> (1 − <I>r̂</I>)      risk:  min<SUB><I>k</I></SUB> <I>d</I><SUB><I>k</I></SUB>,   max<SUB><I>k</I></SUB> θ̂<SUB><I>k</I></SUB> / θ<SUB>tip</SUB></TD></TR></TABLE>>];
+  plan [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(e) Multi-objective global planner</B></TD></TR><TR><TD>τ* = argmin<SUB>τ</SUB>   <I>w</I><SUB><I>T</I></SUB><I>T̂</I> + <I>w</I><SUB><I>E</I></SUB><I>Ê</I> − <I>w</I><SUB><I>A</I></SUB><I>Â</I> + <I>w</I><SUB><I>M</I></SUB><I>M̂</I><SUB><I>z</I></SUB> + λ<SUB>1</SUB>·[min <I>d</I> &lt; <I>d</I><SUB>safe</SUB>] + λ<SUB>2</SUB>·[θ̂ / θ<SUB>tip</SUB> &gt; ρ]</TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">weights w chosen by the mission (e.g. energy-saving vs fast exploration)</FONT></TD></TR></TABLE>>];
+  now [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Implemented special case (w = w_M only)</B></TD></TR><TR><TD>Dijkstra, 0.25 m grid, edge cost = ℓ·(0.1 + <I>M̂</I><SUB><I>z</I></SUB>)</TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">obstacles from drone depth, inflated 1.5–2.5 m</FONT></TD></TR></TABLE>>];
+  exe [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(f) Execution: local control</B></TD></TR><TR><TD>sim: pure pursuit, look-ahead 3 m</TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">real Jackal: Nav2 controller, human-supervised (planned)</FONT></TD></TR></TABLE>>];
+  mi [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>IMU</B></TD></TR><TR><TD><I>M</I><SUB><I>z</I></SUB> = ln(1 + band power of <I>a</I><SUB><I>z</I></SUB>)</TD></TR><TR><TD><I>M</I><SUB>ω</SUB> = ‖(ω<SUB><I>x</I></SUB>, ω<SUB><I>y</I></SUB>)‖ · tilt</TD></TR></TABLE>>];
+  ml [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>LiDAR</B></TD></TR><TR><TD><I>d</I><SUB>min</SUB> · newly seen area <I>A</I></TD></TR></TABLE>>];
+  mt [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Pose / time</B></TD></TR><TR><TD><I>T</I> · Δ<I>V</I> = <I>v</I><SUB>ref</SUB> − <I>v</I><SUB>true</SUB></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">real: slip needs drone video / GNSS</FONT></TD></TR></TABLE>>];
+  me [fillcolor="#fde3c8", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Battery</B></TD></TR><TR><TD><I>E</I> = ∫ <I>V</I>·<I>I</I> d<I>t</I></TD></TR><TR><TD><FONT POINT-SIZE="9.5" COLOR="#3a4252">real: measured · sim: not yet valid</FONT></TD></TR></TABLE>>];
+  ev [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(h) Evaluation</B></TD></TR><TR><TD>predicted vs measured per drive; cluster bootstrap by drive</TD></TR><TR><TD>baselines: constant · speed-only · geometry-only · straight path</TD></TR></TABLE>>];
+  subgraph cluster_in { label=<<B>(a) Inputs</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; uav ref rob sen; }
+  subgraph cluster_pred { label=<<B>(c) Segment-level prediction</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; enc hv hp he geo; }
+  subgraph cluster_meas { label=<<B>(g) Measured outcomes = self-supervised labels</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; mi ml mt me; }
+  {rank=same; uav; ref; rob; sen;}
+  {rank=same; hv; hp; he; geo;}
+  {rank=same; plan; now;}
+  {rank=same; mi; ml; mt; me;}
+  uav -> seg; ref -> seg;
+  seg -> enc; seg -> geo;
+  enc -> hv; enc -> hp; enc -> he;
+  hv -> agg; hp -> agg; he -> agg; geo -> agg;
+  agg -> plan; plan -> exe;
+  plan -> now [style=dashed, arrowhead=none];
+  exe -> mi; exe -> ml; exe -> mt; exe -> me;
+  mi -> ev; ml -> ev; mt -> ev; me -> ev;
+  uav -> ref -> rob -> sen [style=invis];
+  hv -> hp -> he -> geo [style=invis];
+  mi -> ml -> mt -> me [style=invis];
+  mi -> hv [color="#b8902a", penwidth=2.2, constraint=false];
+  mt -> hp [color="#b8902a", penwidth=2.2, constraint=false];
+  me -> he [color="#b8902a", penwidth=2.2, constraint=false];
+  subgraph cluster_leg { label=<<B>Status (2026-10-06)</B>>; style="rounded"; color="#9aa5b8"; fontsize=11; margin=8;
+    l1 [style="rounded,filled", fillcolor="#dcefe3", label="implemented, tested in simulation", fontsize=10];
+    l2 [style="rounded,dashed,filled", fillcolor="#ffffff", label="planned", fontsize=10];
+    l3 [style="rounded,filled", fillcolor="#fde3c8", label="blocked / not yet valid", fontsize=10];
+    l4 [style="rounded,filled", fillcolor="#eef1f6", label="fixed per model", fontsize=10];
+    l5 [shape=plaintext, label=<<FONT COLOR="#b8902a"><B>━━▶</B></FONT>  self-supervised loop: measured outcomes train θ>, fontsize=10];
+    {rank=same; l1; l2; l3; l4; l5;}
+    l1 -> l2 -> l3 -> l4 -> l5 [style=invis]; }
+  ev -> l3 [style=invis];
+}
