@@ -1,7 +1,14 @@
 # Week-8 presentation (template: Ali_sher_Week_07.pptx)
 
 **Versions** (each with a PDF preview; copies in `~/Desktop/ali/`):
-- `Ali_sher_Week_08_v2.pptx` (2026-10-06, current) — 28 slides: v1 + "Top view and features extracted from it" (slide 8)
+- `Ali_sher_Week_08_v3.pptx` (2026-10-06, current) — 18 slides, one story with no repeats and 2 to 3 word bullets
+  (user request): title → paper baseline → outline → simulation (setup, image to label, ResNet18, top view features,
+  drone vs robot camera, which model is best) → planner check (UAV image → cost map + path → drive + measure, from
+  `results/20260930_costmap_drive_test/`) → safer paths result → real world (Jackal, grass vs asphalt, robot camera)
+  → planner simulation vs real (real column is a plan: Nav2 not built) → where we are (`v3/progress.png`) → what we
+  will achieve → thanks. Built by `v3/fill_week08_v3.py` on an 18-slide template base (template title, agenda,
+  content, real-world and thanks slides).
+- `Ali_sher_Week_08_v2.pptx` (2026-10-06) — 28 slides: v1 + "Top view and features extracted from it" (slide 8)
   and "Which model maps best? Predicted vs measured" (slide 10).
 - `Ali_sher_Week_08_v1.pptx` — 26 slides, the version before 2026-10-06 (git history keeps the earlier states).
 
