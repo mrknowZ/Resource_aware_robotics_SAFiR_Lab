@@ -5,7 +5,7 @@
 colours, logos, bullet styles and layout are the template's. Copies: `~/Desktop/ali/`. No en/em dashes in slide text
 (user request 2026-10-05).
 
-Order: title → project idea (+ paper Fig. 1) → how it works (flow chart, step 4 = obstacle-aware ResNet18 plan) →
+Order: title → project idea from the paper only (paper Fig. 2 pipeline + paper facts; user request 2026-10-06) → how it works (flow chart, step 4 = obstacle-aware ResNet18 plan) →
 simulation: annotated UAV + UGV views, same patch from both views, DINOv3 features → path extraction with obstacles
 (3 models) → planners (global Dijkstra, local pure pursuit) → model inputs/outputs table → real Jackal (separate):
 ground crops, DINOv3 features → "Week 08 Report" agenda → drone map paths, front camera BEV, drone vs front, model
@@ -13,7 +13,7 @@ comparison table, gimbal fix, unseen field, battery, grass session, grass vs asp
 (summary + detail table) → thanks.
 
 Sources of the new slides:
-- `paper_fig/fortin2024_fig1.png`: Fig. 1 of Fortin et al. 2025, arXiv 2409.18253 (cropped at 300 dpi from the arXiv
+- `paper_fig/fortin2024_fig2_pipeline.png` (slide 2): Fig. 2 of the paper, image supplied by the user. `paper_fig/fortin2024_fig1.png` (not used now): Fig. 1 of Fortin et al. 2025, arXiv 2409.18253 (cropped at 300 dpi from the arXiv
   PDF; the PDF itself is not committed).
 - `plans/`: `run_plans.sh` re-runs `scripts/plan_drive_paths.py` (obstacle layer from the survey depth, inflated 1.5 m;
   fence; Dijkstra, cost = length × (0.1 + predicted Mz)) on the held-out-track maps of ResNet18, DINOv2, DINOv3

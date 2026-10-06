@@ -137,8 +137,11 @@ pageno(S[11], 12)
 
 content = [
     # (slide index, title, bullets, bullet box geometry, pictures [(path, x, y, w, h)])
-    (1, 'Project idea', ['UAV looks from above: map of the area', 'UGV feels the ground: free labels', 'Model: image → cost → safe path'],
-     (0.6, 4.2, 7.4, 2.2), [(hero_path, 0.45, 1.1, 7.7, 2.8), (W8 / 'paper_fig/fortin2024_fig1.png', 8.45, 1.05, 4.5, 3.5)]),
+    # slide 2 = the paper only (Fortin et al. 2025, Fig. 2 + abstract / Sec. III facts), no project images
+    (1, 'Project idea (paper)', ['UGV and UAV images: 1.5 m patches along the robot path', 'ResNet18 + MLP learns terrain labels, no hand labelling',
+                                 'Labels from the robot: Mz (vertical shaking), Mω (roll and pitch rate), Mp (battery power)',
+                                 'Paper result: drone view 21.37 % better than the robot camera'],
+     (0.6, 4.6, 12.1, 2.3), [(W8 / 'paper_fig/fortin2024_fig2_pipeline.png', 0.45, 1.1, 12.4, 3.05)]),
     (3, 'Simulation: what UAV and UGV see', ['Same 1.5 m patches drawn in both views', 'Far patches shrink in the UGV camera'],
      (0.6, 6.2, 12.1, 0.8), [(US / 'sim/annotated_uav_view.png', 0.6, 1.1, 5.0, 5.0), (US / 'sim/annotated_ugv_view.png', 5.85, 1.1, 7.1, 5.0)]),
     (4, 'Simulation: same patch, two views', ['Patch: 1.5 m × 1.5 m', 'Label: vibration Mz', 'Rock > gravel > smooth'],
@@ -177,7 +180,7 @@ for i, t, bl, geo, pics in content:
     for path_, x, y, w, h in pics:
         pic(s, path_, x, y, w, h)
     pageno(s, i + 1)
-text_box(S[1], 8.45, 4.6, 4.5, 0.7, ['Paper: Fortin et al. 2025, arXiv 2409.18253, Fig. 1'], size=11, colour=RGBColor(0x6E, 0x7A, 0x96), align=PP_ALIGN.CENTER)
+text_box(S[1], 0.45, 4.12, 12.4, 0.4, ['Fortin et al. 2025, UAV assisted self supervised terrain awareness, arXiv 2409.18253, Fig. 2'], size=11, colour=RGBColor(0x6E, 0x7A, 0x96), align=PP_ALIGN.CENTER)
 
 # 3 method flow chart (simulation images; native arrows and labels in the template's Arial / dark grey)
 s = S[2]
