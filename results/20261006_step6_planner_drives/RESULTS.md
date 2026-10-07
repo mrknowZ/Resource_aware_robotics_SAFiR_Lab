@@ -24,3 +24,29 @@ after the start the route crosses a mound (Husky z 0.24 → 0.64 m at E 16, N 13
 beside an obstacle (one drive 26° tilt). The earlier planner drives on the same layout used look-ahead 3.0 m and stayed
 within 0.45–0.50 m. The pre-registered look-ahead 1.5 m (copied from the trajectory capture set, tuned for 3 m circles)
 is the cause. Run 1 therefore measures the controller, not the trade-off. → Amendment A2, run 2.
+
+## Run 2 (look-ahead 3.0 m, amendment A2) — 12 drives 23:57–00:14 UTC, `runs/20261006_235744_step6_la3.0/`
+No stall, no collision. Path error max 0.22 m (fast) and 1.6–2.3 m (planned paths). The planned drives fail the
+speed gate (1.38–1.43 m/s vs 1.18–1.29 allowed: overspeed downhill without braking); kept, as pre-registered.
+
+| Path | Driven length | Mean T (s) | Measured ∫Mz (mean) | Mean LiDAR d_min | Planner prediction (L, ∫Mz, d_min) |
+|---|---|---|---|---|---|
+| fast | 33.3 | 38.0 | 18.72 / 24.88 / 23.68 (22.43) | 3.36 m | 33.5, 20.58, 3.0 |
+| balanced | 38.2 | 28.4 | 4.66 / 4.85 / 4.54 (4.68) | 3.01 m | 38.5, 13.96, 3.0 |
+| vibration_safe | 40.9 | 29.4 | 1.31 / 1.42 / 1.50 (1.41) | 2.77 m | 40.8, 13.09, 2.5 |
+| vibration_close | 43.3 | 33.2 | 1.97 / 1.72 / 1.56 (1.75) | 1.64 m | 42.4, 11.83, 1.03 |
+
+- **H1 time: FAIL.** Order of mean T: balanced < vibration_safe < vibration_close < fast. The shortest path is the
+  slowest: rock slows the Husky, while the smooth detours run at up to 1.4 m/s. The planner's time model
+  (length / v_ref, speed ratio 1 everywhere) is wrong on rough ground — the learned speed-ratio head is needed.
+- **H2 vibration: PASS in all 3 rounds** (balanced −79 %, vibration_safe −94 %, vibration_close −92 % vs fast).
+- **H3 clearance: PASS** (vibration_close 1.64 m vs vibration_safe 2.77 m; difference 1.14 m ≥ 0.5 m).
+- **H4 trade-off:** vibration_close is dominated by vibration_safe (slower, more vibration, closer to obstacles),
+  although the planner predicted it to have the least vibration (11.83 vs 13.09). balanced and vibration_safe trade
+  1 s against 3.3 Mz·m; fast is dominated on time and vibration and better only on clearance.
+- The cost map over-predicts off-strip vibration ≈ 3–9× on the detours (predicted ∫Mz 12–14 vs measured 1.4–4.7), but
+  it ranks fast ≫ balanced > the detours correctly.
+
+**Conclusion (simulation, one layout, 3 drives per path, no CI):** the multi-objective planner's vibration and clearance
+trade-offs hold when driven; its time model does not. Next: replace the constant speed ratio by the trajectory model's
+learned speed-ratio head (and a stall probability) before a time-weighted test.
