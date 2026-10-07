@@ -328,8 +328,9 @@ def cmd_run(a):
         info.setdefault('train_mean', {})[t] = float(Y[:, j].mean())
 
     # ---- test drives: predictions from the reference path only
-    drives = {r['drive']: r for r in csv.DictReader(open(a.test_drives))}
-    tseg = list(csv.DictReader(open(a.test_segments)))
+    drives = ({name: None for name, ref in refs.items() if str(ref['layout_seed']) == str(a.test_layout_seed)}
+              if a.predict_only else {r['drive']: r for r in csv.DictReader(open(a.test_drives))})
+    tseg = [] if a.predict_only else list(csv.DictReader(open(a.test_segments)))
     out_rows = []
     for drive, d in drives.items():
         ref = refs[drive_key(drive)]
@@ -352,6 +353,10 @@ def cmd_run(a):
         pred['const'] = dict(T=float((L / vr).sum()), Mz=tm['Mz'], Momega=tm['Momega'],
                              dV=float(((1 - tm['ratio_reach']) * vr * L).sum() / L.sum()), tilt=tm['tilt_max'])
         pred['nominal'] = dict(T=float((L / vr).sum()))
+        if a.predict_only:
+            out_rows.append(dict(drive=drive_key(drive), layout_seed=ref['layout_seed'], length_ref=float(L.sum()),
+                                 n_seg=len(rows), n_seg_no_costmap=int(no_cm.sum()), pred=pred))
+            continue
         W = [w for w in tseg if w['drive'] == drive]
         lw = np.array([fl(w, 'b_m') - fl(w, 'a_m') for w in W])
         mz = np.array([fl(w, 'Mz') for w in W]); mo = np.array([fl(w, 'Momega') for w in W])
@@ -366,6 +371,17 @@ def cmd_run(a):
                              completed=str(d.get('completed', '')).strip().lower() == 'true',
                              length_ref=float(L.sum()), n_seg=len(rows), n_seg_no_costmap=int(no_cm.sum()), meas=meas, pred=pred))
     info['segments_without_costmap'] = {drive_key(r['drive']): r['n_seg_no_costmap'] for r in out_rows if r['n_seg_no_costmap']}
+
+    if a.predict_only:
+        a.out.mkdir(parents=True, exist_ok=True)
+        (a.out / 'predictions_frozen.json').write_text(json.dumps({
+            'domain': 'simulation', 'test_layout_seed': str(a.test_layout_seed),
+            'train_segments': a.train_segments, 'refs': a.refs, 'costmaps': a.costmap,
+            'source': 'pre-drive reference paths and existing training labels only',
+            'info': info, 'drives': {r['drive']: {k: v for k, v in r.items() if k != 'drive'} for r in out_rows}
+        }, indent=1, default=float) + '\n')
+        print(f'{len(out_rows)} pre-drive time and outcome predictions frozen at {a.out}')
+        return
 
     # ---- scores (pre-registered rule: image head vs EACH baseline, drive-level MAE, bootstrap by drive)
     scores = {}
@@ -414,8 +430,9 @@ def main():
     q.add_argument('--refs', required=True); q.add_argument('--costmap', nargs='+', required=True, metavar='SEED=costmap.npz')
     q.add_argument('--test-layout-seed', default='1', help='exclude this layout from training (default: original seed 1)')
     q.add_argument('--time-completed-only', action='store_true', help='score full-route time only on completed drives; stalled drives remain in other outputs')
-    q.add_argument('--train-segments', required=True); q.add_argument('--test-segments', required=True)
-    q.add_argument('--test-drives', required=True); q.add_argument('--geometry'); q.add_argument('--out', type=Path, required=True)
+    q.add_argument('--train-segments', required=True); q.add_argument('--test-segments')
+    q.add_argument('--test-drives'); q.add_argument('--geometry'); q.add_argument('--out', type=Path, required=True)
+    q.add_argument('--predict-only', action='store_true', help='freeze all test-layout predictions before new captures; no test labels read')
     q.add_argument('--area-label', choices=('all', 'known'), default='all',
                    help='measured area for the geometric score: all = the label (every LiDAR cell, default, as '
                         'pre-registered 2026-10-06); known = survey-region cells from --area-known-json')
@@ -428,6 +445,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'run' and a.area_label == 'known' and not a.area_known_json:
         ap.error('--area-label known needs --area-known-json')
+    if a.cmd == 'run' and not a.predict_only and (not a.test_segments or not a.test_drives):
+        ap.error('run needs --test-segments and --test-drives unless --predict-only')
     {'refs': cmd_refs, 'run': cmd_run, 'reach-plans': cmd_reach_plans}[a.cmd](a)
 
 

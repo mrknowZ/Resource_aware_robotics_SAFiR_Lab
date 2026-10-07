@@ -1,0 +1,14 @@
+# Time/stall/area gate — work log
+
+## Before seed-4 drives (2026-10-07)
+
+- Registered the design at `a98643d` and corrected its nine-frame survey count at `dcc22d0`, both before seed-4 captures. `specs.json` fixes the 30 route names, positions, speeds and 10 area-primary drives.
+- Stopped only the related `drone_follow.py` process for exclusive simulator use; set `results/20261002_paper_completion/GPU_HOLD`. Parked the simulated Husky at N9/E9, then built seed 4 (`build_track.log`): 2,112 terrain objects, parked IMU 52.6/s. Layout and raw captures are under `results/20261007_time_area_gate/track_seed4/` and `experiments/`, respectively.
+- Captured nine RGB/depth survey frames under `experiments/20261007_seed4_survey/frames/`. `SURVEY_CHECK.json`: all nine files have different image hashes, settled drone pose, tilt <0.5° and valid depth. No drone frame is a fixture.
+- Initial `build_costmap.py` run wrote a map then failed at its optional Dijkstra demo path: the default start E8/N9 was masked around the parked robot (`build_costmap.log`). Re-ran with mapped demo start E8/N13.5 and goal E8/N44.5; command completed (`build_costmap_complete.log`). Every array in the two costmap NPZs is identical. The complete DINOv2 map has predicted strip means smooth 0.174, fine gravel 0.593, coarse rock 1.197. This map order is a plausibility check, not a new test result.
+- `trajectory_stall_test.py fit` used 610 mapped segments from 48 existing drives, with six noncompletion events. `predict` wrote route risks for all 30 seed-4 references; no map gap. The minimum and maximum route risks are 0.076 and 0.670. All source labels predate this layout.
+- `trajectory_test.py run --predict-only` fitted on 993 existing windows from 83 drives and wrote time/outcome predictions for all 30 seed-4 references; no cost-map gap. To verify that the new predict-only path did not change the original model, ran it for seed 1 and compared 50 image predictions with the saved primary results (maximum absolute difference 5.2e-14).
+- `geometric_predictors.py plans --restrict-known` wrote 30 survey-region area/clearance predictions (`geometry_pre_drive/`). The 15 m footprint of every reference is 81.4% or more within known survey cells (`COVERAGE_CHECK.json`); all labels will use precisely those known cells. This does not retrospectively change the old all-cell FAIL.
+- Targeted tests: 47 passed with `PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q scripts/tests/test_trajectory_test_area.py scripts/tests/test_trajectory_stall_test.py scripts/tests/test_trajectory_outcomes.py ml/costmap/test_multiobjective.py`.
+
+The predicted outputs and their SHA-256 hashes are in `FREEZE.json`. No seed-4 outcome capture existed when they were written. Next: run `drive_set.sh --go`, retain every capture and failure, label drives, then score the unchanged gates.

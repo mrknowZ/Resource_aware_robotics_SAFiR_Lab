@@ -1,0 +1,81 @@
+{
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "seed": 4,
+ "order": [
+  "coarse_rock",
+  "fine_gravel",
+  "smooth"
+ ],
+ "strips": [
+  {
+   "name": "S1",
+   "surface": "coarse_rock",
+   "polygon_ne_m": [
+    [
+     15.0,
+     2.0
+    ],
+    [
+     15.0,
+     14.0
+    ],
+    [
+     23.0,
+     14.0
+    ],
+    [
+     23.0,
+     2.0
+    ]
+   ],
+   "objects": 384
+  },
+  {
+   "name": "S2",
+   "surface": "fine_gravel",
+   "polygon_ne_m": [
+    [
+     25.0,
+     2.0
+    ],
+    [
+     25.0,
+     14.0
+    ],
+    [
+     33.0,
+     14.0
+    ],
+    [
+     33.0,
+     2.0
+    ]
+   ],
+   "objects": 1728
+  },
+  {
+   "name": "S3",
+   "surface": "smooth",
+   "polygon_ne_m": [
+    [
+     35.0,
+     2.0
+    ],
+    [
+     35.0,
+     14.0
+    ],
+    [
+     43.0,
+     14.0
+    ],
+    [
+     43.0,
+     2.0
+    ]
+   ],
+   "objects": 0
+  }
+ ]
+}

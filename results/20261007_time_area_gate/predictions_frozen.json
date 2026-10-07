@@ -1,0 +1,249 @@
+{
+  "domain": "simulation",
+  "model": "results/20261007_time_area_gate/stall_model.json",
+  "specs": "results/20261007_time_area_gate/specs.json",
+  "costmap": "results/20261007_time_area_gate/costmap_complete/dinov2/costmap.npz",
+  "source": "pre-drive reference paths; no capture labels",
+  "drives": {
+    "ta_s4_l01_v05_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 4.88
+    },
+    "ta_s4_l02_v06_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 6.39
+    },
+    "ta_s4_l03_v07_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 7.401
+    },
+    "ta_s4_l04_v08_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 8.764
+    },
+    "ta_s4_l05_v09_01": {
+      "p_stall": 0.0820952406170894,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 9.732
+    },
+    "ta_s4_l06_v05_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 10.972
+    },
+    "ta_s4_l01_v06_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 4.908
+    },
+    "ta_s4_l02_v07_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 6.355
+    },
+    "ta_s4_l03_v08_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 7.296
+    },
+    "ta_s4_l04_v09_01": {
+      "p_stall": 0.0820952406170894,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 8.438
+    },
+    "ta_s4_l05_v05_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 9.668
+    },
+    "ta_s4_l06_v06_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 10.828
+    },
+    "ta_s4_l01_v07_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 5.048
+    },
+    "ta_s4_l02_v08_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 6.397
+    },
+    "ta_s4_l03_v09_01": {
+      "p_stall": 0.07599284433113984,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 7.266
+    },
+    "ta_s4_l04_v05_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 8.733
+    },
+    "ta_s4_l05_v06_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 9.8
+    },
+    "ta_s4_l06_v07_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 11.19
+    },
+    "ta_s4_l01_v08_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 4.955
+    },
+    "ta_s4_l02_v09_01": {
+      "p_stall": 0.07599284433113984,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 6.259
+    },
+    "ta_s4_l03_v05_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 7.208
+    },
+    "ta_s4_l04_v06_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 8.621
+    },
+    "ta_s4_l05_v07_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 9.747
+    },
+    "ta_s4_l06_v08_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 11.076
+    },
+    "ta_s4_l01_v09_01": {
+      "p_stall": 0.07599284433113984,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 4.805
+    },
+    "ta_s4_l02_v05_01": {
+      "p_stall": 0.6353510736066732,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.5,
+      "lane_e": 6.373
+    },
+    "ta_s4_l03_v06_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.6,
+      "lane_e": 7.564
+    },
+    "ta_s4_l04_v07_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.7,
+      "lane_e": 8.496
+    },
+    "ta_s4_l05_v08_01": {
+      "p_stall": 0.6702207154259345,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.8,
+      "lane_e": 9.706
+    },
+    "ta_s4_l06_v09_01": {
+      "p_stall": 0.0820952406170894,
+      "p_constant_drive": 0.125,
+      "n_segments": 13,
+      "n_segments_without_costmap": 0,
+      "v_ref": 0.9,
+      "lane_e": 10.928
+    }
+  }
+}

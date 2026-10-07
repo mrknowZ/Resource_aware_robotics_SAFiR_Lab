@@ -22,3 +22,7 @@ Any unrecorded LiDAR, wrong layout, duplicate frame, missing pre-drive predictio
 ## Amendment A1 (2026-10-07, before any seed-4 capture)
 
 The first draft said "six depth frames" while specifying the Cartesian grid N 19/29/39 × E 5/8/11, which has **nine** positions. The grid and all test criteria are unchanged; survey all nine positions so the edge lanes have coverage. This correction was made after building seed 4, before its survey or any outcome capture.
+
+## Amendment A2 (2026-10-07, before any seed-4 capture)
+
+`scripts/trajectory_test.py run --predict-only --test-layout-seed 4` was added to freeze time-head outputs without reading test labels. The source's original seed-1 predictions were reproduced against 50 saved primary prediction rows (max absolute difference 5.2e-14). The time model, baselines, test splits and acceptance criteria above are unchanged. The seed-4 predictions are saved and hashed in `FREEZE.json` before any drive.
