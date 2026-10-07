@@ -1,0 +1,552 @@
+{
+  "domain": "simulation",
+  "random_seed": 20261007,
+  "layout_seed": 4,
+  "layout_order": [
+    "coarse_rock",
+    "fine_gravel",
+    "smooth"
+  ],
+  "drives": [
+    {
+      "name": "ta_s4_l01_v05_01",
+      "lane_e": 4.88,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          4.88,
+          44.5
+        ],
+        [
+          4.88,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l02_v06_01",
+      "lane_e": 6.39,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          6.39,
+          44.5
+        ],
+        [
+          6.39,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l03_v07_01",
+      "lane_e": 7.401,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          7.401,
+          44.5
+        ],
+        [
+          7.401,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l04_v08_01",
+      "lane_e": 8.764,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          8.764,
+          44.5
+        ],
+        [
+          8.764,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l05_v09_01",
+      "lane_e": 9.732,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          9.732,
+          44.5
+        ],
+        [
+          9.732,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l06_v05_01",
+      "lane_e": 10.972,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          10.972,
+          44.5
+        ],
+        [
+          10.972,
+          13.5
+        ]
+      ],
+      "round": 1,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l01_v06_01",
+      "lane_e": 4.908,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          4.908,
+          44.5
+        ],
+        [
+          4.908,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l02_v07_01",
+      "lane_e": 6.355,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          6.355,
+          44.5
+        ],
+        [
+          6.355,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l03_v08_01",
+      "lane_e": 7.296,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          7.296,
+          44.5
+        ],
+        [
+          7.296,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l04_v09_01",
+      "lane_e": 8.438,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          8.438,
+          44.5
+        ],
+        [
+          8.438,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l05_v05_01",
+      "lane_e": 9.668,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          9.668,
+          44.5
+        ],
+        [
+          9.668,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l06_v06_01",
+      "lane_e": 10.828,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          10.828,
+          44.5
+        ],
+        [
+          10.828,
+          13.5
+        ]
+      ],
+      "round": 2,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l01_v07_01",
+      "lane_e": 5.048,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          5.048,
+          44.5
+        ],
+        [
+          5.048,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l02_v08_01",
+      "lane_e": 6.397,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          6.397,
+          44.5
+        ],
+        [
+          6.397,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l03_v09_01",
+      "lane_e": 7.266,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          7.266,
+          44.5
+        ],
+        [
+          7.266,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l04_v05_01",
+      "lane_e": 8.733,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          8.733,
+          44.5
+        ],
+        [
+          8.733,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l05_v06_01",
+      "lane_e": 9.8,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          9.8,
+          44.5
+        ],
+        [
+          9.8,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l06_v07_01",
+      "lane_e": 11.19,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          11.19,
+          44.5
+        ],
+        [
+          11.19,
+          13.5
+        ]
+      ],
+      "round": 3,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l01_v08_01",
+      "lane_e": 4.955,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          4.955,
+          44.5
+        ],
+        [
+          4.955,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l02_v09_01",
+      "lane_e": 6.259,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          6.259,
+          44.5
+        ],
+        [
+          6.259,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l03_v05_01",
+      "lane_e": 7.208,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          7.208,
+          44.5
+        ],
+        [
+          7.208,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l04_v06_01",
+      "lane_e": 8.621,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          8.621,
+          44.5
+        ],
+        [
+          8.621,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l05_v07_01",
+      "lane_e": 9.747,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          9.747,
+          44.5
+        ],
+        [
+          9.747,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l06_v08_01",
+      "lane_e": 11.076,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          11.076,
+          44.5
+        ],
+        [
+          11.076,
+          13.5
+        ]
+      ],
+      "round": 4,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l01_v09_01",
+      "lane_e": 4.805,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          4.805,
+          44.5
+        ],
+        [
+          4.805,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": true
+    },
+    {
+      "name": "ta_s4_l02_v05_01",
+      "lane_e": 6.373,
+      "v_ref": 0.5,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          6.373,
+          44.5
+        ],
+        [
+          6.373,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l03_v06_01",
+      "lane_e": 7.564,
+      "v_ref": 0.6,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          7.564,
+          44.5
+        ],
+        [
+          7.564,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l04_v07_01",
+      "lane_e": 8.496,
+      "v_ref": 0.7,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          8.496,
+          44.5
+        ],
+        [
+          8.496,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l05_v08_01",
+      "lane_e": 9.706,
+      "v_ref": 0.8,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          9.706,
+          44.5
+        ],
+        [
+          9.706,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": false
+    },
+    {
+      "name": "ta_s4_l06_v09_01",
+      "lane_e": 10.928,
+      "v_ref": 0.9,
+      "layout_seed": 4,
+      "ref_en": [
+        [
+          10.928,
+          44.5
+        ],
+        [
+          10.928,
+          13.5
+        ]
+      ],
+      "round": 5,
+      "area_primary": true
+    }
+  ]
+}

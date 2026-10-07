@@ -300,7 +300,7 @@ def cmd_run(a):
     skipped = 0
     for drive, R in by_drive.items():
         ref = refs.get(drive_key(drive))
-        if ref is None or str(ref['layout_seed']) == '1':      # no reference, or held-out layout (never trains)
+        if ref is None or str(ref['layout_seed']) == str(a.test_layout_seed):
             skipped += 1; continue
         cm = cmaps.get(str(ref['layout_seed']))
         p, s = resample(ref['ref_en'], 0.1)
@@ -363,6 +363,7 @@ def cmd_run(a):
                     d_min=float(np.nanmin([fl(w, 'd_min') for w in W])) if any(np.isfinite(fl(w, 'd_min')) for w in W) else np.nan,
                     area=float(np.nansum([fl(w, 'area_new_m2') for w in W])))
         out_rows.append(dict(drive=drive, layout_seed=ref['layout_seed'], v_ref=ref['v_ref'], fixed=ref['fixed_throttle'],
+                             completed=str(d.get('completed', '')).strip().lower() == 'true',
                              length_ref=float(L.sum()), n_seg=len(rows), n_seg_no_costmap=int(no_cm.sum()), meas=meas, pred=pred))
     info['segments_without_costmap'] = {drive_key(r['drive']): r['n_seg_no_costmap'] for r in out_rows if r['n_seg_no_costmap']}
 
@@ -370,11 +371,17 @@ def cmd_run(a):
     scores = {}
     base_for = {'T': ['nominal', 'ref'], 'Mz': ['const', 'ref'], 'Momega': ['const', 'ref'], 'dV': ['const', 'ref'], 'tilt': ['const', 'ref']}
     for o, bl in base_for.items():
-        e_img = [abs(r['pred']['img'][o] - r['meas'][o]) for r in out_rows]
+        scored = [r for r in out_rows if o != 'T' or not a.time_completed_only or r['completed']]
+        if not scored:
+            scores[o] = {'n': 0, 'PASS': False, 'reason': 'no testable drives'}
+            continue
+        e_img = [abs(r['pred']['img'][o] - r['meas'][o]) for r in scored]
         sc = {'mae_img': float(np.mean(e_img)), 'baselines': {}}
+        if a.time_completed_only:
+            sc['n'] = len(scored)
         passed = True
         for b in bl:
-            e_b = [abs(r['pred'][b][o] - r['meas'][o]) for r in out_rows]
+            e_b = [abs(r['pred'][b][o] - r['meas'][o]) for r in scored]
             diff, ci = boot_diff(e_img, e_b)
             sc['baselines'][b] = {'mae': float(np.mean(e_b)), 'mae_img_minus_b': diff, 'ci': ci, 'beats': ci[1] < 0}
             passed &= ci[1] < 0
@@ -405,6 +412,8 @@ def main():
     r = sub.add_parser('refs'); r.add_argument('captures', nargs='+'); r.add_argument('--out', type=Path, required=True)
     q = sub.add_parser('run')
     q.add_argument('--refs', required=True); q.add_argument('--costmap', nargs='+', required=True, metavar='SEED=costmap.npz')
+    q.add_argument('--test-layout-seed', default='1', help='exclude this layout from training (default: original seed 1)')
+    q.add_argument('--time-completed-only', action='store_true', help='score full-route time only on completed drives; stalled drives remain in other outputs')
     q.add_argument('--train-segments', required=True); q.add_argument('--test-segments', required=True)
     q.add_argument('--test-drives', required=True); q.add_argument('--geometry'); q.add_argument('--out', type=Path, required=True)
     q.add_argument('--area-label', choices=('all', 'known'), default='all',

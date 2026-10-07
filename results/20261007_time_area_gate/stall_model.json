@@ -1,0 +1,83 @@
+{
+  "model": "M2_rough_x_slow_Jeffreys",
+  "table": [
+    {
+      "n": 249,
+      "events": 0,
+      "p": 0.002
+    },
+    {
+      "n": 31,
+      "events": 0,
+      "p": 0.015625
+    },
+    {
+      "n": 290,
+      "events": 2,
+      "p": 0.00859106529209622
+    },
+    {
+      "n": 40,
+      "events": 4,
+      "p": 0.10975609756097561
+    }
+  ],
+  "segment_constant": 0.009836065573770493,
+  "drive_constant": 0.125,
+  "train_segments": 610,
+  "train_events": 6,
+  "train_drives": 48,
+  "train_drive_failures": 6,
+  "train_drive_names": [
+    "pm_dinov3_planned03",
+    "pm_dinov3_planned05",
+    "pm_dinov3_planned08",
+    "pm_resnet18_planned02",
+    "pm_resnet18_planned04",
+    "pm_resnet18_planned07",
+    "pm_resnet18_straight01",
+    "pm_resnet18_straight06",
+    "pv_tD_fx3_01",
+    "pv_tD_fx3_02",
+    "pv_tD_fx3_03",
+    "pv_tD_fx3_04",
+    "pv_tD_fx6_01",
+    "pv_tD_fx6_02",
+    "pv_tD_fx6_03",
+    "pv_tD_fx6_04",
+    "pv_tD_fxP_01",
+    "pv_tD_fxP_02",
+    "pv_tD_fxP_03",
+    "pv_tD_fxP_04",
+    "pv_tD_fxP_05",
+    "pv_tD_fxP_06",
+    "pv_tD_pi_01",
+    "pv_tD_pi_02",
+    "pv_tD_pi_03",
+    "to_H_curve_01",
+    "to_H_curve_02",
+    "to_H_curve_03",
+    "to_H_lane_01",
+    "to_H_lane_02",
+    "to_H_lane_03",
+    "to_H_lane_04",
+    "to_H_lane_05",
+    "to_H_obst_01",
+    "to_H_obst_02",
+    "to_T_curve_01",
+    "to_T_curve_02",
+    "to_T_curve_03",
+    "to_T_curve_04",
+    "to_T_lane_01",
+    "to_T_lane_02",
+    "to_T_lane_03",
+    "to_T_lane_04",
+    "to_T_lane_05",
+    "to_T_lane_06",
+    "to_T_obst_01",
+    "to_T_obst_02",
+    "to_T_obst_03"
+  ],
+  "source": "results/20261006_stall_analysis/stall_analysis.py seg_rows; existing 83-drive corpus",
+  "note": "thresholds were selected after seeing the old held-out stalls; only a fresh layout can test them"
+}
