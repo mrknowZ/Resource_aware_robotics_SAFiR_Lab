@@ -1,6 +1,20 @@
 # Current status
 
-## Simulation reproduction and first real-surface labels — update 2026-10-06
+## Latest gate — 2026-10-07
+
+The fresh-layout HERCULES simulation test is complete: 30/30 seed-4 captures (28 completed, two stalled), frozen
+before driving. **Stall risk FAILS** against a constant baseline (Brier 0.321 vs 0.066), and **full-route time FAILS**
+against the image-free speed head (MAE 3.109 vs 2.450 s on completed drives). Survey-known discovered area was
+numerically within ±10% on 10/10 named drives, but its **strict gate FAILS** because three captures failed quality
+checks. Secondary d_min passes only 5/10. Eight of 30 captures failed a speed/stall quality gate. All outputs and
+limitations: [`results/20261007_time_area_gate/RESULTS.md`](../../results/20261007_time_area_gate/RESULTS.md).
+
+Per-substep simulated power also **FAILS** the retained validation gates; no measured or validated simulated Mp is
+available (`results/20261006_sprint/ENERGY_VERDICT.md`). No field Jackal evaluation is established by these Husky
+simulation runs. Next: diagnose risk and time residuals, the speed gate and the repeated d_min offset; preregister a
+new untouched-layout test before claiming predictive capability.
+
+## Previous simulation and first real-surface labels — update 2026-10-06
 
 **Simulation only unless marked REAL.** Full list with evidence: `results/20261002_paper_completion/FINAL_REPORT.md`
 §2b; change log `results/20261006_docs_update/CHANGELOG.md`.
@@ -10,8 +24,8 @@
   leak; leak-free, the drone ResNet18 ≈ surface-type oracle (within-surface ρ ≈ 0). P numbers need the leak caveat
   (`results/20261003_blur_investigation/WORKLOG.md` Steps 9–10; commit 3c55194).
 - **Power (Mp):** per-tick wheel-energy counters **not validated** (T0, T3 pass; T1, T2, T4a, T4b, T6, T7 fail;
-  `results/20261003_power_model/validation_results/RESULTS.md`; commit bf88127). Per-substep re-validation **in
-  progress, no result**.
+  `results/20261003_power_model/validation_results/RESULTS.md`; commit bf88127). The later per-substep re-validation
+  also failed (`results/20261006_sprint/ENERGY_VERDICT.md`).
 - **Planner drives:** ResNet18 / DINOv3 planned paths −95.4 / −95.7 % Mz × m vs same-session straight drives; one
   track, 2–3 drives each, no CI (`results/20261006_planner_models/RESULTS.md`; commit aab7ea6).
 - **REAL Jackal (branch `field/jackal-s1-s2-labels-20261004`, not on main):** one grass strip vs one asphalt road,

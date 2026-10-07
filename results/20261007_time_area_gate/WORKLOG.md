@@ -11,4 +11,38 @@
 - `geometric_predictors.py plans --restrict-known` wrote 30 survey-region area/clearance predictions (`geometry_pre_drive/`). The 15 m footprint of every reference is 81.4% or more within known survey cells (`COVERAGE_CHECK.json`); all labels will use precisely those known cells. This does not retrospectively change the old all-cell FAIL.
 - Targeted tests: 47 passed with `PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q scripts/tests/test_trajectory_test_area.py scripts/tests/test_trajectory_stall_test.py scripts/tests/test_trajectory_outcomes.py ml/costmap/test_multiobjective.py`.
 
-The predicted outputs and their SHA-256 hashes are in `FREEZE.json`. No seed-4 outcome capture existed when they were written. Next: run `drive_set.sh --go`, retain every capture and failure, label drives, then score the unchanged gates.
+The predicted outputs and their SHA-256 hashes are in `FREEZE.json`. No seed-4 outcome capture existed when they were written.
+
+## Captures and scores (2026-10-07 UTC)
+
+- `bash results/20261007_time_area_gate/drive_set.sh --go` finished at 03:08 UTC with 30/30 manifest entries and no
+  missing or duplicate frozen route. Raw recordings are in `experiments/20261006_*_ta_s4_*_capture/` (local-time names),
+  manifest in `runs/20261007_022104_seed4/`, console output in `drive_set_go.log`. Two real simulator stalls were
+  retained; eight `check.json` files have gate failures. The first two speed failures were inspected during capture.
+- Area scorer was committed as `95d5715` while captures were underway; it implements the registered 10-name area
+  rule. Scoring code commit `f2a89d5` then made both area and stall scorers enforce the **already registered** capture
+  gate and made the stall score require an observed event. This was after observing the first two speed-check failures,
+  before aggregate outcomes were scored. No model, tolerance, drive, map, prediction or capture check was changed.
+- Labels: `/home/holetown/hercules_ws/herculesvenv/bin/python scripts/trajectory_outcomes.py --manifest
+  results/20261007_time_area_gate/runs/20261007_022104_seed4/manifest.jsonl --out
+  results/20261007_time_area_gate/labels`. Thirty drives, 385 measured segments; 28 complete, two stalled.
+- Risk: `/home/holetown/ros2_env/bin/python3 scripts/trajectory_stall_test.py score --predictions
+  results/20261007_time_area_gate/predictions_frozen.json --drives
+  results/20261007_time_area_gate/labels/drives.csv --manifest
+  results/20261007_time_area_gate/runs/20261007_022104_seed4/manifest.jsonl --out
+  results/20261007_time_area_gate/stall_scores.json` — FAIL, Brier difference +0.256 (95% CI +0.138 to +0.352).
+- Time: `trajectory_test.py run --test-layout-seed 4 --time-completed-only` with the frozen reference/costmaps and
+  `labels/{segments,drives}.csv` wrote `time_scores/` (`time_scores.log` has the full command output). FAIL on 28
+  complete drives; image MAE 3.109 s vs speed-only 2.450 s. Every post-drive prediction equals its frozen value.
+- Area: `geometry_validate_command.json` is the exact `.venv-terrain/bin/python
+  scripts/geometric_predictors.py validate` invocation with nine survey frames, ten named captures and `--every 1`.
+  It wrote `geometry_measured/` and `geometry_validate.log`; `python3 score_area.py --manifest
+  runs/20261007_022104_seed4/manifest.jsonl` wrote `area_scores.json`. Raw area errors pass 10/10; strict area
+  FAILS due three failed capture gates. d_min passes 5/10.
+- `AUDIT.json` rechecked all 11 `FREEZE.json` SHA-256 hashes, names, captures, LiDAR scan counts and label variance.
+  No hashes changed; 150 scored prediction rows match frozen predictions exactly. Full interpretation: `RESULTS.md`.
+- Four generated CSVs were normalized from CRLF to LF before committing; CSV parsing before and after produced
+  identical logical rows and values. The raw captures and frozen pre-drive files were not altered.
+- Restarted the simulated drone follower (PID 670773, log `log/drone_follow_20261006_230943.log`) and cleared the
+  capture-only `GPU_HOLD`. No physical robot commands were sent. Other untracked captures and the pre-existing
+  modified weekly record were left untouched.

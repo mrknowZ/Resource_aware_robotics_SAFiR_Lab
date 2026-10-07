@@ -1,0 +1,59 @@
+{
+  "domain": "simulation",
+  "manifest": "results/20261007_time_area_gate/runs/20261007_022104_seed4/manifest.jsonl",
+  "n_planned": 30,
+  "n_manifest": 30,
+  "n_unique": 30,
+  "missing": [],
+  "extra": [],
+  "frozen_file_hash_mismatches": [],
+  "n_capture_gate_pass": 22,
+  "capture_gate_failures": {
+    "ta_s4_l01_v05_01": [
+      "speed 0.586 vs 0.71"
+    ],
+    "ta_s4_l02_v06_01": [
+      "speed 0.635 vs 0.83"
+    ],
+    "ta_s4_l06_v05_01": [
+      "stuck: no progress: 0.02 m in 5 s at throttle 0.85, t=50.5s",
+      "speed 0.515 vs 0.6"
+    ],
+    "ta_s4_l02_v07_01": [
+      "speed 0.715 vs 0.85"
+    ],
+    "ta_s4_l05_v05_01": [
+      "speed 0.548 vs 0.8"
+    ],
+    "ta_s4_l05_v06_01": [
+      "speed 0.658 vs 0.74"
+    ],
+    "ta_s4_l06_v07_01": [
+      "stuck: no progress: 0.00 m in 5 s at throttle 0.85, t=40.4s",
+      "speed 0.568 vs 0.79"
+    ],
+    "ta_s4_l05_v07_01": [
+      "speed 0.716 vs 0.8"
+    ]
+  },
+  "stalls": [
+    "ta_s4_l06_v05_01",
+    "ta_s4_l06_v07_01"
+  ],
+  "lidar_scan_min": 237,
+  "lidar_scan_max": 360,
+  "n_labeled_drives": 30,
+  "n_labeled_segments": 385,
+  "n_completed": 28,
+  "Mz_range": [
+    0.0008481,
+    2.74
+  ],
+  "Momega_range": [
+    0.02195,
+    0.79618
+  ],
+  "n_scored_prediction_values": 480,
+  "max_abs_frozen_prediction_difference": 0,
+  "cpu_gpu_ram_temperature": "not logged per drive; no resource claim"
+}

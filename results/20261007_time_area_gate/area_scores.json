@@ -1,0 +1,158 @@
+{
+  "domain": "simulation",
+  "definition": "0.5 m return cells within 15 m and known to the drone survey; every LiDAR scan",
+  "n": 10,
+  "n_area_within_10pct": 10,
+  "area_PASS": false,
+  "n_dmin_within_075m": 5,
+  "rows": [
+    {
+      "drive": "ta_s4_l01_v05_01",
+      "area_pred_m2": 1110.25,
+      "area_meas_known_m2": 1141.75,
+      "area_meas_all_m2": 1253.75,
+      "area_error_pct": -2.7589227063717976,
+      "area_within_10pct": true,
+      "d_min_pred_m": 1.773,
+      "d_min_meas_m": 2.79,
+      "d_min_error_m": -1.0170000000000001,
+      "d_min_within_075m": false,
+      "unknown_beam_fraction": 0.092,
+      "capture_gate_failures": [
+        "speed 0.586 vs 0.71"
+      ]
+    },
+    {
+      "drive": "ta_s4_l06_v05_01",
+      "area_pred_m2": 981.5,
+      "area_meas_known_m2": 970.25,
+      "area_meas_all_m2": 1060.75,
+      "area_error_pct": 1.1594949755217727,
+      "area_within_10pct": true,
+      "d_min_pred_m": 4.784,
+      "d_min_meas_m": 4.928,
+      "d_min_error_m": -0.14400000000000013,
+      "d_min_within_075m": true,
+      "unknown_beam_fraction": 0.104,
+      "capture_gate_failures": [
+        "stuck: no progress: 0.02 m in 5 s at throttle 0.85, t=50.5s",
+        "speed 0.515 vs 0.6"
+      ]
+    },
+    {
+      "drive": "ta_s4_l01_v06_01",
+      "area_pred_m2": 1106.5,
+      "area_meas_known_m2": 1164.75,
+      "area_meas_all_m2": 1278.5,
+      "area_error_pct": -5.001073191672033,
+      "area_within_10pct": true,
+      "d_min_pred_m": 1.773,
+      "d_min_meas_m": 2.792,
+      "d_min_error_m": -1.019,
+      "d_min_within_075m": false,
+      "unknown_beam_fraction": 0.092,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l06_v06_01",
+      "area_pred_m2": 992.5,
+      "area_meas_known_m2": 1043.5,
+      "area_meas_all_m2": 1149.0,
+      "area_error_pct": -4.887398179204601,
+      "area_within_10pct": true,
+      "d_min_pred_m": 4.884,
+      "d_min_meas_m": 4.823,
+      "d_min_error_m": 0.06099999999999994,
+      "d_min_within_075m": true,
+      "unknown_beam_fraction": 0.103,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l01_v07_01",
+      "area_pred_m2": 1097.25,
+      "area_meas_known_m2": 1162.0,
+      "area_meas_all_m2": 1277.0,
+      "area_error_pct": -5.572289156626506,
+      "area_within_10pct": true,
+      "d_min_pred_m": 1.779,
+      "d_min_meas_m": 2.799,
+      "d_min_error_m": -1.02,
+      "d_min_within_075m": false,
+      "unknown_beam_fraction": 0.093,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l06_v07_01",
+      "area_pred_m2": 981.75,
+      "area_meas_known_m2": 916.0,
+      "area_meas_all_m2": 978.0,
+      "area_error_pct": 7.177947598253274,
+      "area_within_10pct": true,
+      "d_min_pred_m": 4.684,
+      "d_min_meas_m": 5.024,
+      "d_min_error_m": -0.33999999999999986,
+      "d_min_within_075m": true,
+      "unknown_beam_fraction": 0.103,
+      "capture_gate_failures": [
+        "stuck: no progress: 0.00 m in 5 s at throttle 0.85, t=40.4s",
+        "speed 0.568 vs 0.79"
+      ]
+    },
+    {
+      "drive": "ta_s4_l01_v08_01",
+      "area_pred_m2": 1104.0,
+      "area_meas_known_m2": 1141.5,
+      "area_meas_all_m2": 1248.5,
+      "area_error_pct": -3.28515111695138,
+      "area_within_10pct": true,
+      "d_min_pred_m": 1.773,
+      "d_min_meas_m": 2.804,
+      "d_min_error_m": -1.031,
+      "d_min_within_075m": false,
+      "unknown_beam_fraction": 0.092,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l06_v08_01",
+      "area_pred_m2": 980.0,
+      "area_meas_known_m2": 1049.0,
+      "area_meas_all_m2": 1152.75,
+      "area_error_pct": -6.57769304099142,
+      "area_within_10pct": true,
+      "d_min_pred_m": 4.784,
+      "d_min_meas_m": 4.691,
+      "d_min_error_m": 0.09299999999999997,
+      "d_min_within_075m": true,
+      "unknown_beam_fraction": 0.103,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l01_v09_01",
+      "area_pred_m2": 1105.0,
+      "area_meas_known_m2": 1152.5,
+      "area_meas_all_m2": 1266.25,
+      "area_error_pct": -4.121475054229935,
+      "area_within_10pct": true,
+      "d_min_pred_m": 1.773,
+      "d_min_meas_m": 2.792,
+      "d_min_error_m": -1.019,
+      "d_min_within_075m": false,
+      "unknown_beam_fraction": 0.093,
+      "capture_gate_failures": []
+    },
+    {
+      "drive": "ta_s4_l06_v09_01",
+      "area_pred_m2": 987.0,
+      "area_meas_known_m2": 1040.0,
+      "area_meas_all_m2": 1148.75,
+      "area_error_pct": -5.096153846153846,
+      "area_within_10pct": true,
+      "d_min_pred_m": 4.784,
+      "d_min_meas_m": 4.841,
+      "d_min_error_m": -0.057000000000000384,
+      "d_min_within_075m": true,
+      "unknown_beam_fraction": 0.103,
+      "capture_gate_failures": []
+    }
+  ]
+}

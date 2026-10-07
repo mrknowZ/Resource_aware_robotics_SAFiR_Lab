@@ -1,19 +1,35 @@
-# Handoff — 2026-10-06 (18:43 UTC)
+# Handoff — 2026-10-07 (UTC)
 
-## Verified in this session
+## Verified this session
 
-- **Energy gate FAIL, both substep signals.** `results/20261006_sprint/ENERGY_VERDICT.md` and `energy_partial/{P_shaft_ss,P_trac_ss}/validation_report.json`: 54 captures listed, 53 accepted, one failed power-gap gate; Track-C run 6 and slope-B session missing. Both fail T1/T2/T6/T7 unchanged criteria. No validated simulated Mp. Original sampled-wheel gate also failed.
-- **E5 strict synthetic test recomputed.** `results/20261006_sprint/recompute_e5.py` writes `RECOMPUTED_E5.json` from saved predictions: drone Mz RMSE 0.403/0.417/0.407 (ResNet18/DINOv2/DINOv3) versus front 0.549/0.543/0.528, constant 0.701. `DATASET_AUDIT.json`: test locations disjoint; training and validation share runs. Protocol P is not generalization evidence.
-- **Planner reproduction and targeted tests.** `scripts/plan_multiobjective.py reproduce` returned `REPRODUCED` for three saved plans (`results/20261006_sprint/planner_reproduction/reproduction.json`). `PYTHONPATH=. PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q scripts/tests/test_trajectory_outcomes.py ml/costmap/test_multiobjective.py`: 40 passed. Existing 53-drive table has 671 outcome windows, no LiDAR windows; pre-drive heads are not validated.
-- **Geometry and field limits.** `results/20261006_geometric_predictors/validation_seed0/validation.json` checks ray casting at measured poses, with clearance errors up to −1.024 m. Field branch `field/jackal-s1-s2-labels-20261004` at `33dafd6` was rerun in a detached worktree from local raw releases: five key CSV/JSON outputs matched byte-for-byte (`results/20261006_sprint/FIELD_REPRODUCTION.md`). Asphalt/grass comparison is still confounded by site/date.
-- **Graphify:** rebuilt offline and `scripts/build_knowledge_graph.py --check` returned `CURRENT: 225 source hashes match`. Graph artifacts reflect the current worktree, including pre-existing uncommitted source.
+- **Fresh seed-4 simulation test complete:** 30/30 unique HERCULES Husky drives in
+  `results/20261007_time_area_gate/runs/20261007_022104_seed4/manifest.jsonl`; 28 completed, two stalled.
+  `AUDIT.json` checks all names, 237–360 LiDAR scans per capture, 385 nonconstant labeled segments, eight capture-gate
+  failures, and unchanged hashes for all 11 frozen pre-drive inputs. Raw captures are under
+  `experiments/20261006_*_ta_s4_*_capture/`; nine survey frames under `experiments/20261007_seed4_survey/frames/`.
+- **Registered gates FAIL:** `results/20261007_time_area_gate/RESULTS.md`. Risk Brier 0.321 versus constant 0.066
+  (difference +0.256, 95% CI +0.138 to +0.352). Image full-route time MAE 3.109 s versus image-free 2.450 s on
+  28 completed drives. Survey-known area errors are within ±10% for 10/10, but the strict gate fails because three
+  primary captures fail quality checks. d_min is within ±0.75 m on 5/10. All 150 post-drive prediction rows match
+  the frozen pre-drive values. No valid simulated Mp or field outcome follows from this test.
+- **Validation:** 48 targeted pytest tests passed; Graphify `scripts/build_knowledge_graph.py --check` returned
+  `CURRENT: 233 source hashes match`. The simulator capture command exited 0; numerical values and gate failures were
+  inspected separately.
 
-## Changed and preserved
+## Changes and running state
 
-- Commit `b089e17` adds `results/20261006_sprint/` (final report, presentation, architecture, completion matrix, energy evidence, reproducibility commands, field checklist), knowledge-base entries, briefing pointer and refreshed Graphify artifacts. Nothing pushed.
-- Pre-existing modified `scripts/trajectory_outcomes.py` and `scripts/tests/test_trajectory_outcomes.py`, and the many untracked captures/scripts/results, remain in place. No branch switch, retraining, robot motion, simulator restart, or data deletion. The 2026-09-17 fabricated-data quarantine remains preserved.
-- UnrealEditor was still running at handoff; the substep validation wrapper was not running. No known scheduled job was started here.
+- Commits `a98643d`, `dcc22d0`, `baf7660` registered and froze the test before driving. `95d5715` added area
+  scoring; `f2a89d5` enforced pre-registered capture gates and documented the first speed mismatch. This final
+  session commit adds the measured scores, interpretation, knowledge-base entries, status and refreshed indexes.
+  Nothing was pushed. The pre-existing modified weekly record and unrelated untracked files remain untouched.
+- HERCULES UnrealEditor is running. Simulated drone follower restored (PID 670773; log
+  `log/drone_follow_20261006_230943.log`); no capture or training process remains, and `GPU_HOLD` is cleared.
+  No physical robot motion or scheduled job was started.
 
 ## Open blockers and next gate
 
-The trajectory and multiobjective acceptance gates need genuinely pre-drive held-out-layout predictions and matched driven outcomes. First freeze a grouped test and tolerances, capture independent LiDAR-enabled routes at varied speed/curvature, and compare learned time/speed/tilt and geometric area/clearance with the plan's baselines. Keep energy weight zero until a physics fix passes a fresh full T0–T7 validation. Real aerial evaluation needs operator-driven interleaved multisite Jackal data and registration. Original Phase 1/frontier/resource-reserve integration remains open. Start with `results/20261006_sprint/FINAL_REPORT.md` and `COMPLETION_MATRIX.md`.
+The rough × slow risk model overpredicts failure on seed 4, and the image time head loses to speed-only. The legacy
+speed gate biases its reported-speed statistic upward on stop-and-go drives; the repeated near-side d_min error is
+about −1.02 m. Diagnose these with retained captures, then pre-register any revised models and a time-aligned speed
+check on a new untouched layout. Preserve the strict seed-4 FAIL; do not reuse it as fresh held-out evidence. Energy
+remains blocked by its separate physics validation, and real Jackal/UAV evaluation remains separate.

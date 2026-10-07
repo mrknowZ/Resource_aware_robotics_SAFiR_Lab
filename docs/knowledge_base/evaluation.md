@@ -165,3 +165,35 @@
 - **How found:** `results/20261006_battery_model/` (fit_battery_jackal.py, RESULTS.md).
 - **Fix:** fitted only what is identifiable (R_int 0.0706 Ω, idle 61.3 W); drive efficiency stays PLACEHOLDER until
   runs at several speeds/slopes with known robot mass and a logged full discharge (field session 3 plan).
+
+### Fresh seed-4 time and stall predictions fail their frozen baselines (2026-10-07)
+
+- **What happened:** 30 genuine HERCULES drives on a new seed-4 layout gave 28 completed routes and two stalls. The
+  pre-drive rough × slow route-risk model had Brier 0.321 versus 0.066 for the training-drive constant (difference
+  +0.256, 95% drive bootstrap +0.138 to +0.352). On completed drives the DINOv2 image time head had MAE 3.109 s,
+  versus 2.450 s for the image-free speed head and 3.256 s nominal; its improvement over either baseline was not
+  established. Both registered gates FAIL, and eight captures also failed legacy capture gates.
+- **Why:** the four-cell stall model assigns roughly 0.64–0.67 route risk to every 0.5–0.8 m/s lane, but only two
+  of those 24 drives stalled; the speed threshold was too coarse on this layout. The image time head did not improve
+  on the speed-only head. These are observed model limitations, not a pipeline error inferred from exit codes.
+- **How found:** predictions were hashed before any seed-4 drive (`FREEZE.json`); all 30 names and all hashes matched
+  after capture. The 150 output rows (image, image-free, constant and nominal predictions) matched frozen values
+  exactly. `trajectory_outcomes.py` labeled 385 segments; Mz ranged 0.00085–2.74 and Momega 0.02195–0.796, so the
+  labels were not constant. See `results/20261007_time_area_gate/AUDIT.json` and `RESULTS.md`.
+- **Fix/status:** keep these model heads exploratory. Diagnose false-positive risk and time residuals, revise and
+  register a new model against an untouched layout before claiming predictive capability. Keep noncompletion
+  probability separate from completed-route time.
+
+### Survey-known area is close on seed 4, but strict area and clearance gates remain open (2026-10-07)
+
+- **What happened:** the frozen full-route area predictions were within ±10% of measured survey-known LiDAR area
+  on all ten named drives (error −6.6% to +7.2%). The registered strict area gate still FAILS: three of the ten
+  captures have speed/stall gate failures. The secondary d_min tolerance ±0.75 m held on only 5/10 drives.
+- **Why:** using the same nine-frame survey-known cell set removed the earlier all-cell versus known-cell mismatch.
+  The near-side lane has a repeated d_min error near −1.02 m; its geometric cause is still unverified. A good area
+  error cannot override the pre-registered capture-validity requirement.
+- **How found:** `geometric_predictors.py validate --every 1` used all LiDAR scans (239–339 per named drive) and the
+  survey frames; `score_area.py` compared measured known-cell area with predictions frozen before driving and
+  checked each capture gate. See `results/20261007_time_area_gate/area_scores.json` and `AUDIT.json`.
+- **Fix/status:** retain the earlier all-cell 2/10 FAIL, investigate the speed gate and d_min offset, then register
+  another untouched-layout test if area acceptance is still needed. Do not relabel this run as PASS.

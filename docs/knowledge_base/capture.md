@@ -225,8 +225,9 @@
 - **How found:** inspected the two capture `check.json` files, `capture_stdout.txt` speed series, and
   `scripts/run_route_session.py:check_run` with `scripts/drive_control.py:gate_reported_speed` while the remaining
   frozen drives were still running.
-- **Fix/status:** preserved both captures and the unchanged capture checker. Finish the registered set and report the
-  strict verdict with all failures. Any revised consistency statistic needs a separately registered experiment.
+- **Fix/status:** preserved the captures and the unchanged capture checker. The completed 30-drive set has eight
+  capture-gate failures, and its strict verdict is FAIL (`results/20261007_time_area_gate/RESULTS.md`). Any revised
+  consistency statistic needs a separately registered experiment.
 - **Evidence:** `experiments/20261006_222129_ta_s4_l01_v05_01_capture/check.json`,
   `experiments/20261006_222312_ta_s4_l02_v06_01_capture/check.json`,
   `results/20261007_time_area_gate/drive_set_go.log`.
