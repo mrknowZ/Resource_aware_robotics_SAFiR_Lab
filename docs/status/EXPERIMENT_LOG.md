@@ -2455,3 +2455,11 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Metrics: bag 4.1 GiB / 1061 s (0.26 GB/min); idle 58–63 W; grass driving 106–128 W ("back" ≈ 20 W more, likely uphill); max pitch 11.9°, roll 7.6°; battery 26.39 → 26.10 V. CPU/GPU/RAM/temperature not logged (robot load ≈ 1.2).
 - Deviations: `/j100_0751/tf` not recorded (QoS mismatch; odom and tf_static present); camera fixed level; clock −3.49 s unsynchronized; strip length, robot geometry, e-stop test not logged.
 - Evidence: [session notes](../../experiments/20261004_jackal_outdoor_s2/SESSION_NOTES.md); data in release `field-outdoor-s2-20261004`.
+
+## 2026-10-07 — Jackal outdoor session 3 (real robot, drone day)
+
+- Branch `field/outdoor-s3-20261007`; robot `cpr-j100-0751`; human PS4 teleop, no planner; DJI Mini 5 flown by the operator (files not yet logged); robot clock set from NTP laptop (−0.004 s).
+- Result: **capture success**: two bags (7.8 + 1.3 GiB, 41 min), ≈ 1.0 km at ≈ 0.53 m/s in long drives with turns; every stream complete incl. `/tf` (117 Hz, QoS override fixed the session-2 loss).
+- Metrics: idle 57 W; driving 98–120 W; max pitch 26.8°, roll 21.2°; battery 25.47 → 24.86 V (ended on low battery). CPU/GPU/RAM/temperature not logged.
+- Deviations: surfaces per stretch, drone altitude/files/sync, tape lengths, robot geometry and e-stop test not logged during the session; one speed only.
+- Evidence: [session notes](../../experiments/20261007_jackal_outdoor_s3/SESSION_NOTES.md); data in release `field-outdoor-s3-20261007`.

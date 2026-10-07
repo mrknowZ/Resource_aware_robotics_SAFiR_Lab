@@ -118,7 +118,7 @@ def rec_status_loop(remote_cmd):
     while True:
         try:
             out = subprocess.run(remote_cmd + [
-                'd=$(ls -td ~/field_data/*_s2_*/ 2>/dev/null | head -1); '
+                'd=$(ls -td ~/field_data/*_j100_0751_s3/ 2>/dev/null | head -1); '
                 'echo "$d"; pgrep -f "[r]os2 bag record" >/dev/null '
                 '&& echo RECORDING || echo STOPPED; du -sh "$d" 2>/dev/null | cut -f1; df -h ~ | tail -1 | awk "{print \\$4}"'],
                 capture_output=True, text=True, timeout=15).stdout.split('\n')
@@ -165,7 +165,7 @@ h1{font-size:18px;margin:0}.pill{padding:3px 10px;border-radius:12px;background:
 .mut{color:var(--mut)}canvas,img{width:100%;background:#0b0d10;border-radius:6px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #2b313a;padding:5px;text-align:left;vertical-align:top}
 </style></head><body>
-<header><h1>Jackal J100 · Outdoor session 2 · grass / gravel</h1><span class=pill id=utc></span><span class=pill id=rec></span>
+<header><h1>Jackal J100 · Outdoor session 3 · gravel / grass / asphalt · drone</h1><span class=pill id=utc></span><span class=pill id=rec></span>
 <span class=pill>read-only · no motion commands</span></header>
 <div class=grid>
 <div class=card><h2>Recording (on robot)</h2><div id=recd></div></div>

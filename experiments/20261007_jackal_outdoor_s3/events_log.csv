@@ -1,0 +1,10 @@
+event,t_robot_utc,notes
+camera_launched,1791407982.33,realsense2_camera started by agent during robot preparation
+clock_sync,1791408173.246983779,robot set from NTP-synced laptop by agent (user: sync the clock); offset before -0.395 s, after -0.004 s (7 trips)
+recording_start,1791408242.446329619,record_s3.sh in tmux rec
+segment2_start,1791409859.420974777,operator: starting the next session (strip/surface not yet stated); gps 45.37900115,-71.94293431666667
+battery_warning,1791410129.901126997,24.88 V below 25 V
+recording_stop,1791410356.504617317,operator: stop the readings (battery ~24.9 V); no end idle
+extraction_cancelled,1791410458.906673404,operator: stop the extractions (partial light/clean_v1 outputs on robot are incomplete)
+recording2_start,1791410458.381581694,operator: one more reading; gps 45.3790414,-71.9429497
+recording2_stop,1791410810.407493379,operator: stop; battery ~24.5 V
