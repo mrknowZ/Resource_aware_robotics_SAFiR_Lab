@@ -2,34 +2,30 @@
 
 ## Verified this session
 
-- **Fresh seed-4 simulation test complete:** 30/30 unique HERCULES Husky drives in
-  `results/20261007_time_area_gate/runs/20261007_022104_seed4/manifest.jsonl`; 28 completed, two stalled.
-  `AUDIT.json` checks all names, 237–360 LiDAR scans per capture, 385 nonconstant labeled segments, eight capture-gate
-  failures, and unchanged hashes for all 11 frozen pre-drive inputs. Raw captures are under
-  `experiments/20261006_*_ta_s4_*_capture/`; nine survey frames under `experiments/20261007_seed4_survey/frames/`.
-- **Registered gates FAIL:** `results/20261007_time_area_gate/RESULTS.md`. Risk Brier 0.321 versus constant 0.066
-  (difference +0.256, 95% CI +0.138 to +0.352). Image full-route time MAE 3.109 s versus image-free 2.450 s on
-  28 completed drives. Survey-known area errors are within ±10% for 10/10, but the strict gate fails because three
-  primary captures fail quality checks. d_min is within ±0.75 m on 5/10. All 150 post-drive prediction rows match
-  the frozen pre-drive values. No valid simulated Mp or field outcome follows from this test.
-- **Validation:** 48 targeted pytest tests passed; Graphify `scripts/build_knowledge_graph.py --check` returned
-  `CURRENT: 233 source hashes match`. The simulator capture command exited 0; numerical values and gate failures were
-  inspected separately.
+- The professor's original message was not found locally. The recorded request is decision D-016 in
+  `docs/status/DECISIONS.md` and `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md`: use a UAV view and a candidate
+  trajectory for a fixed robot/sensor set to predict time, energy, discovered area, traversability and risk.
+  `literature/README_FORTIN_PAPER_TEXT_AND_MODEL_IO.md` distinguishes that request from Fortin et al.'s original
+  image-patch → Mz/Mω/Mp paper model, explains each input and output, and marks inferred motivation as inference.
+- The new literature file includes all machine-extractable text from the seven-page local Fortin PDF
+  (`literature/UAV-assited-paper.pdf`, SHA-256 `1f38ef58ae32b4d565c77adac2c79307c48a9fec0941d31b2dd7ddfbd6ea08e2`).
+  `pdftotext -raw -enc UTF-8` (Poppler 22.02.0) produced seven pages and about 5,554 whitespace-separated words;
+  every page's embedded text matches the extraction after two nonprinting bracket glyphs were made printable.
+  Figure and equation layout remains authoritative in the PDF. `literature/README.md` was not changed.
+- Previous seed-4 HERCULES test verdict remains FAIL: `results/20261007_time_area_gate/RESULTS.md` and `AUDIT.json`
+  (30 captures, 28 complete, two stalls, eight capture-gate failures; risk/time baselines lost; survey-known area
+  numerically 10/10 but strict FAIL). No new training, capture or physical robot motion was done here.
 
-## Changes and running state
+## Changed and running state
 
-- Commits `a98643d`, `dcc22d0`, `baf7660` registered and froze the test before driving. `95d5715` added area
-  scoring; `f2a89d5` enforced pre-registered capture gates and documented the first speed mismatch. This final
-  session commit adds the measured scores, interpretation, knowledge-base entries, status and refreshed indexes.
-  Nothing was pushed. The pre-existing modified weekly record and unrelated untracked files remain untouched.
-- HERCULES UnrealEditor is running. Simulated drone follower restored (PID 670773; log
-  `log/drone_follow_20261006_230943.log`); no capture or training process remains, and `GPU_HOLD` is cleared.
-  No physical robot motion or scheduled job was started.
+- This session's final commit adds the new literature README and this handoff; nothing pushed. The pre-existing
+  modified weekly report and unrelated untracked files remain untouched. Earlier test commits end at `a134082`.
+- UnrealEditor and the simulated drone follower (PID 670773) are running; no capture process was observed.
+  No scheduled job was started here.
 
 ## Open blockers and next gate
 
-The rough × slow risk model overpredicts failure on seed 4, and the image time head loses to speed-only. The legacy
-speed gate biases its reported-speed statistic upward on stop-and-go drives; the repeated near-side d_min error is
-about −1.02 m. Diagnose these with retained captures, then pre-register any revised models and a time-aligned speed
-check on a new untouched layout. Preserve the strict seed-4 FAIL; do not reuse it as fresh held-out evidence. Energy
-remains blocked by its separate physics validation, and real Jackal/UAV evaluation remains separate.
+The professor's exact spoken/written wording is still unavailable, so motivation is documented as inference. For
+research, seed-4 risk/time failures, biased speed consistency checks, repeated d_min offset, unvalidated simulated
+energy, and separate real Jackal/UAV evaluation remain open. Diagnose retained evidence, then register any revised
+model and quality gate on a new untouched layout. Keep the paper's text distinct from this project's results.
