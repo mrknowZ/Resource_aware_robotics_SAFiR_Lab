@@ -89,6 +89,18 @@ def cmd_predict(a):
 def cmd_score(a):
     pred = json.loads(a.predictions.read_text())
     drives = list(csv.DictReader(a.drives.open()))
+    gate_failures = {}
+    if a.manifest:
+        for line in a.manifest.read_text().splitlines():
+            if not line.strip():
+                continue
+            capture = Path(json.loads(line)["capture"])
+            name = drive_key(capture)
+            if name in gate_failures:
+                raise ValueError(f"duplicate manifest capture for {name}")
+            check_file = capture / "check.json"
+            gate_failures[name] = (["missing check.json"] if not check_file.exists()
+                                   else json.loads(check_file.read_text()).get("gate_failures", ["missing gate_failures field"]))
     seen = set()
     rows = []
     for d in drives:
@@ -110,12 +122,16 @@ def cmd_score(a):
     rng = np.random.default_rng(0)
     boots = [diff[rng.integers(0, len(rows), len(rows))].mean() for _ in range(5000)]
     ci = np.percentile(boots, [2.5, 97.5]).tolist()
+    missing_checks = sorted(set(pred["drives"]) - set(gate_failures)) if a.manifest else []
+    bad_checks = {name: fails for name, fails in gate_failures.items() if fails}
     result = {"domain": "simulation", "predictions": str(a.predictions), "drives_csv": str(a.drives),
               "n_planned": len(pred["drives"]), "n_scored": len(rows), "n_missing": len(pred["drives"]) - len(rows),
               "n_failures": int(y.sum()), "n_with_missing_costmap": sum(r["n_segments_without_costmap"] > 0 for r in rows),
               "brier_M2": float(np.mean((p-y)**2)), "brier_constant": float(np.mean((b-y)**2)),
               "brier_difference_M2_minus_constant": float(diff.mean()), "ci95_by_drive": ci,
-              "PASS": bool(len(rows) == len(pred["drives"]) and ci[1] < 0), "rows": rows}
+              "capture_gate_failures": bad_checks, "missing_capture_checks": missing_checks,
+              "PASS": bool(len(rows) == len(pred["drives"]) and int(y.sum()) > 0 and ci[1] < 0
+                           and a.manifest and not bad_checks and not missing_checks), "rows": rows}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(result, indent=2) + "\n")
     print(f"{a.out}: {'PASS' if result['PASS'] else 'NOT PASS'}; {len(rows)} drives, {y.sum()} failures, Brier difference {diff.mean():+.4f}, CI {ci}")
@@ -130,6 +146,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     s = sub.add_parser("score"); s.add_argument("--predictions", type=Path, required=True)
     s.add_argument("--drives", type=Path, required=True); s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--manifest", type=Path, help="required for a registered PASS: checks every capture gate")
     a = ap.parse_args()
     {"fit": cmd_fit, "predict": cmd_predict, "score": cmd_score}[a.command](a)
 

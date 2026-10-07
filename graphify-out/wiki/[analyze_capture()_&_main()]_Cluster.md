@@ -1,10 +1,9 @@
 # [analyze_capture() & main()] Cluster
 
-> 83 nodes · cohesion 0.04
+> 80 nodes · cohesion 0.04
 
 ## Key Concepts
 
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (55 connections)
 - [analyze_capture()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L309) (22 connections)
 - [trajectory_outcomes.py](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L1) (21 connections)
 - [test_trajectory_outcomes.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L1) (18 connections)
@@ -29,7 +28,8 @@
 - [read_power()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L217) (5 connections)
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L42) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
-- *... and 58 more nodes in this community*
+- [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
@@ -39,16 +39,14 @@
 
 - [/home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py)
-- [/home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py)
 - [/home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py)
-- [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py)
 - [/home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py)
 
 ## Audit Trail
 
-- EXTRACTED: 224 (62%)
-- INFERRED: 138 (38%)
+- EXTRACTED: 218 (72%)
+- INFERRED: 84 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

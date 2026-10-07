@@ -1,6 +1,6 @@
 # [main() & PathFollower] Cluster
 
-> 73 nodes · cohesion 0.05
+> 71 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - [speed_command()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L34) (7 connections)
 - [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L36) (7 connections)
 - [body()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L12) (7 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/wheel_energy_logger.py#L26) (7 connections)
 - [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L68) (6 connections)
 - [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (6 connections)
 - [test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (6 connections)
@@ -29,7 +28,8 @@
 - [.point_at()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L40) (5 connections)
 - [test_body_fixed_mount_is_nadir_only_when_level()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L18) (5 connections)
 - [gate_speed_floor()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L50) (4 connections)
-- *... and 48 more nodes in this community*
+- [lane_reference()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L65) (4 connections)
+- *... and 46 more nodes in this community*
 
 ## Class Diagram
 
@@ -58,12 +58,11 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py)
-- [/home/holetown/resource_aware_exploration/scripts/wheel_energy_logger.py](file:///home/holetown/resource_aware_exploration/scripts/wheel_energy_logger.py)
 
 ## Audit Trail
 
-- EXTRACTED: 178 (66%)
-- INFERRED: 93 (34%)
+- EXTRACTED: 176 (67%)
+- INFERRED: 87 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

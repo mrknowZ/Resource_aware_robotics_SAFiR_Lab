@@ -210,3 +210,23 @@
   prints three lines at once reproduces the timeout every time.
 - **Fix:** `wait_ready()` in `drive_straight_capture.py` reads the pipe with `os.read()` (unbuffered) and waits for the
   marker. The offline test gives ready in 0.01 s; the old code timed out.
+
+### Fresh seed-4 slow routes trip the legacy speed-consistency gate (2026-10-07)
+
+- **What happened:** the first two real simulator captures of the frozen seed-4 time/area set were retained, but
+  `check.json` flagged `speed 0.586 vs 0.71` and `speed 0.635 vs 0.83` respectively. Both had 39–43 camera frames,
+  50.8–51.2 genuine IMU updates/s, and recorded LiDAR scans. These gate failures prevent a strict PASS under
+  `results/20261007_time_area_gate/PREREGISTRATION.md` even though the drives completed.
+- **Why:** `check_run()` compares whole-route displacement/time with the median of printed instantaneous speeds after
+  discarding readings at or below `0.6 × target` (0.3 and 0.36 m/s here). Rough terrain makes the drives stop and go,
+  so that filtered median is higher than the route average. The unfiltered printed means were 0.626 and 0.651 m/s,
+  much closer to the measured ground speeds. This explains the diagnostic mismatch; it does not retroactively pass
+  the registered gate or prove there is no other timing error.
+- **How found:** inspected the two capture `check.json` files, `capture_stdout.txt` speed series, and
+  `scripts/run_route_session.py:check_run` with `scripts/drive_control.py:gate_reported_speed` while the remaining
+  frozen drives were still running.
+- **Fix/status:** preserved both captures and the unchanged capture checker. Finish the registered set and report the
+  strict verdict with all failures. Any revised consistency statistic needs a separately registered experiment.
+- **Evidence:** `experiments/20261006_222129_ta_s4_l01_v05_01_capture/check.json`,
+  `experiments/20261006_222312_ta_s4_l02_v06_01_capture/check.json`,
+  `results/20261007_time_area_gate/drive_set_go.log`.

@@ -1,10 +1,10 @@
 # [str & export_evaluation_artifacts()] Cluster
 
-> 160 nodes · cohesion 0.02
+> 153 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- **str** (171 connections)
+- **str** (172 connections)
 - [positive_control_pipeline.py](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py#L1) (20 connections)
 - [test_positive_control_pipeline.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_positive_control_pipeline.py#L1) (19 connections)
 - [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (17 connections)
@@ -21,15 +21,15 @@
 - [stats()](file:///home/holetown/resource_aware_exploration/scripts/dataset_stats.py#L31) (6 connections)
 - [test_e2e_evaluation.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L1) (6 connections)
 - [pc_eval_report.py](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L1) (6 connections)
-- [check_and_fix_tileset_collision.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/check_and_fix_tileset_collision.py#L1) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/mpsim_prior_throttle_baseline.py#L52) (6 connections)
 - [cluster_bootstrap_rmse_mae()](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py#L197) (6 connections)
 - [compute_labels()](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py#L156) (6 connections)
 - [step_oracle()](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py#L355) (6 connections)
 - [test_e2e_cli_live_evaluation_execution()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L36) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/build_route_dataset.py#L53) (5 connections)
-- [finish()](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/check_and_fix_tileset_collision.py#L78) (5 connections)
-- *... and 135 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/compare_evals_common.py#L28) (5 connections)
+- [test_visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py#L1) (5 connections)
+- *... and 128 more nodes in this community*
 
 ## Relationships
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 399 (56%)
-- INFERRED: 315 (44%)
+- EXTRACTED: 377 (54%)
+- INFERRED: 315 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---
