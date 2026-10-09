@@ -43,11 +43,18 @@ def main():
     ap.add_argument('--telemetry', required=True, nargs='+', help='drone_telemetry.csv: frames with gimbal pitch > --max-gimbal-pitch are not downward')
     ap.add_argument('--max-gimbal-pitch', type=float, default=-60.0)
     ap.add_argument('--exclude-views', default=None, help="JSON with 'excluded': [{'image': ...}] (e.g. a person in view)")
+    ap.add_argument('--exclude-patches', default=None, help='JSON {patch_id: reason} from verification (never relabelled)')
+    ap.add_argument('--surface-override', default=None, help='JSON {patch_id: surface} (visual review: boundary patches -> transition)')
+    ap.add_argument('--sharpest', action='store_true', help='canonical image = sharpest kept view; views below '
+                    '--blur-ratio x the median sharpness of their surface are dropped as blurred')
+    ap.add_argument('--blur-ratio', type=float, default=0.4)
     a = ap.parse_args()
     if not len(a.views) == len(a.labels) == len(a.telemetry) == len(a.video_sha256):
         raise SystemExit('--views, --labels, --telemetry and --video-sha256 need one entry per video')
     surf = json.load(open(a.surfaces)) if a.surfaces else {}
     excl = {x['image'] for x in json.load(open(a.exclude_views))['excluded']} if a.exclude_views else set()
+    xpatch = json.load(open(a.exclude_patches)) if a.exclude_patches else {}
+    sover = json.load(open(a.surface_override)) if a.surface_override else {}
     rejected = Counter(); cand = []; patch_m = None
     for vi, (vpath, lpath, tpath, vsha) in enumerate(zip(a.views, a.labels, a.telemetry, a.video_sha256)):
         V = json.load(open(vpath)); pm = float(V['settings']['patch_m'])
@@ -62,6 +69,8 @@ def main():
             if p['status'] != 'ok':
                 rejected[p['status']] += 1; continue
             L = lab[p['patch_id']]
+            if p['patch_id'] in xpatch:
+                rejected['verification: ' + xpatch[p['patch_id']].split(':')[0]] += 1; continue
             if not down(p['anchor_frame']):
                 rejected['anchor_not_downward'] += 1; continue
             if a.drop_turning and int(L['flag_turning']):
@@ -81,6 +90,35 @@ def main():
                 rejected['all_views_excluded'] += 1; continue
             # blocks are per recording: each bag has its own odometry frame, so R1 and R2 blocks never merge
             cand.append(dict(p=p, L=L, block=f"{L['session']}_B{int(bx):+03d}{int(by):+03d}", views=views, vsha=vsha))
+    if a.sharpest:                                   # sharpness of every candidate view (Laplacian variance)
+        import cv2
+        for c in cand:
+            for v in c['views']:
+                g = cv2.cvtColor(cv2.imread(str(a.out / v['image'])), cv2.COLOR_BGR2GRAY).astype(float)
+                v['sharpness'] = float(cv2.Laplacian(g, cv2.CV_64F).var())
+
+    def surface_of(c):
+        if c['p']['patch_id'] in sover:
+            return sover[c['p']['patch_id']]
+        t = (float(c['L']['t_start']) + float(c['L']['t_end'])) / 2; name = ''
+        for t0, t1, nm in surf.get(c['L']['run'], []):
+            if t0 <= t <= t1:
+                name = nm
+        return name or 'unannotated'
+    if a.sharpest:
+        med = defaultdict(list)
+        for c in cand:
+            med[surface_of(c)] += [v['sharpness'] for v in c['views']]
+        med = {k: float(np.median(v)) for k, v in med.items()}
+        keep = []
+        for c in cand:
+            n0 = len(c['views']); c['views'] = [v for v in c['views'] if v['sharpness'] >= a.blur_ratio * med[surface_of(c)]]
+            rejected['views_blurred'] += n0 - len(c['views'])
+            if c['views']:
+                keep.append(c)
+            else:
+                rejected['all_views_blurred'] += 1
+        cand = keep
     # frame → block ownership
     use = defaultdict(Counter)
     for c in cand:
@@ -93,19 +131,19 @@ def main():
         dropped_views += len(c['views']) - len(views)
         if not views:
             rejected['frames_owned_by_other_block'] += 1; continue
-        views.sort(key=lambda v: (not v.get('best', False), v['lead_s'] < 0, v['centre_offset_px']))
+        if a.sharpest:
+            views.sort(key=lambda v: -v['sharpness'])
+        else:
+            views.sort(key=lambda v: (not v.get('best', False), v['lead_s'] < 0, v['centre_offset_px']))
         for k, v in enumerate(views):
             v['best'] = k == 0
             v['source_image_sha256'] = hashlib.sha256(f"{c['vsha']}:{v['view_frame']}".encode()).hexdigest()
             v['patch_sha256'] = sha(a.out / v['image'])
         b = views[0]; L = c['L']; p = c['p']; vid = b['video']
         t = (float(L['t_start']) + float(L['t_end'])) / 2
-        surface = ''
-        for t0, t1, name in surf.get(L['run'], []):
-            if t0 <= t <= t1:
-                surface = name
+        surface = surface_of(c)
         s = dict(domain='real', site_id=c['block'], run_id=c['block'], split='train', platform='Jackal_j100_0751',
-                 terrain=surface or 'unannotated', stretch=L['run'], patch_id=p['patch_id'], image=b['image'],
+                 terrain=surface, stretch=L['run'], patch_id=p['patch_id'], image=b['image'],
                  source_image_sha256=b['source_image_sha256'], patch_sha256=b['patch_sha256'], t=t,
                  image_time_mapped=t - b['lead_s'], image_lead_s=b['lead_s'], xy_yaw=[float(L['x']), float(L['y']), float(L['yaw'])],
                  patch_size_m=patch_m, image_context_m=patch_m, robot_clearance_m=b['robot_dist_m'],
@@ -114,7 +152,7 @@ def main():
                  flag_slow=int(L['flag_slow']), anchor_frame=p['anchor_frame'], fit_rms_m=p['fit_rms_m'],
                  video_sha256=c['vsha'],
                  views=[{k: v[k] for k in ('image', 'view_frame', 'lead_s', 'robot_dist_m', 'check_err_m', 'centre_offset_px',
-                                          'gsd_mm', 'inliers', 'source_image_sha256', 'patch_sha256', 'best', 'video')} for v in views])
+                                          'gsd_mm', 'inliers', 'source_image_sha256', 'patch_sha256', 'best', 'video') if k in v} | ({'sharpness': round(v['sharpness'], 1)} if 'sharpness' in v else {}) for v in views])
         for k in LABELS:
             if L.get(k, '') != '':
                 s[k] = float(L[k])

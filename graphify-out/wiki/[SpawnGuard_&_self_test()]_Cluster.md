@@ -1,6 +1,6 @@
 # [SpawnGuard & self_test()] Cluster
 
-> 88 nodes · cohesion 0.05
+> 97 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (13 connections)
 - [Vehicle](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L508) (13 connections)
 - [.sample()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L527) (13 connections)
+- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (12 connections)
 - [.escape_latch()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1065) (12 connections)
 - [.guard_vehicle()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1239) (12 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L553) (12 connections)
@@ -28,8 +29,7 @@
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
 - [.release()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L499) (7 connections)
-- [.reset()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L317) (6 connections)
-- *... and 63 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Class Diagram
 
@@ -96,13 +96,15 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
+- [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 - [/home/holetown/resource_aware_exploration/scripts/verify_control_clock.py](file:///home/holetown/resource_aware_exploration/scripts/verify_control_clock.py)
 
 ## Audit Trail
 
-- EXTRACTED: 408 (96%)
-- INFERRED: 19 (4%)
+- EXTRACTED: 428 (93%)
+- INFERRED: 34 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -67,3 +67,39 @@ Nothing is synthetic or hand-edited.
   - G1: the model beats the constant (the R1 training mean).
   - G2: the model beats the surface oracle, which is R1's grass mean.
   - Passing G2 here would mean ranking grass patches on an unseen field, which goes beyond surface type.
+
+## Addendum B — 2026-10-09 night, written before training on the VERIFIED dataset (v3)
+The user decided there will be no new session; the existing data is to be optimised. Plan:
+`docs/plans/S3_VERIFY_OPTIMIZE_DEPLOY_PLAN_2026-10-09.md`. Verification outputs: `results/20261009_s3_verification/`.
+
+**v3 dataset**, built once and frozen before training:
+- **Recut with the every-frame robot track (step 1)**, so more patches have an anchor frame. The people screen v2 rule
+  is applied to the new views.
+- **Excluded patches**, each with a reason in `exclude_patches_v3.json`:
+  - (i) readings where the robot stopped, accelerated sharply (> 1 m/s²), or had the joystick released or reversed
+    during the window (`readings_*.csv`: flag_stop / flag_accel / flag_cmd), because then the reading reflects
+    driving, not ground;
+  - (ii) patches whose anchor frame, or any checked frame inside the label window, fails the per-frame robot check
+    (`track_check_*`: position > 0.15 m, heading > 10°, or a fit residual > 0.10 m).
+- **Surfaces:** patches the visual review found at a boundary are set to `transition` (`visual_review.json`).
+  Nothing is relabelled to another surface.
+- **Canonical image:** the sharpest kept view. Views below 0.4 × the median sharpness of their surface are dropped.
+- **Spatial blocks:** 20 m (chosen from patch retention and block count only; labels not read). Folds are 5,
+  balanced by sample count (`folds_v3_blocks5.json`).
+
+**Training and gates:** unchanged (paper protocol, 3 seeds, G1 vs constant, G2 vs surface oracle, block bootstrap),
+plus the R1 → R2 new-field test.
+
+**Exploratory variants** (reported as exploratory; the primary decision rests on v3 only):
+- (b) labels over a fixed 2 s window centred on the patch;
+- (c) 3 m context patches.
+
+**Model for deployment:** the backbone with the lowest pooled v3 RMSE among those passing G1, averaged over Mz and
+Mω ranks. If none passes G2, the deployment cost map is documented as surface-level, not a learned advantage.
+
+### Amendment B1 — 2026-10-10, before any v3 training
+The every-frame (step-1) recut was worse on the independent quality checks: R2 had 327 accepted patches vs 359 with
+the step-4 track (fit_rms 15 vs 8, no_valid_view 92 vs 68). Chaining 4× more frame-to-frame homographies over the ±3 s
+anchor fit accumulates error. v3 therefore uses the verified step-4 cuts (`views_0016.json` / `views_0022.json` of
+`20261009_jackal_s3_drone_r1r2`, people screen v2). The step-1 tracks are still used for the per-frame robot check
+(exclusion rule ii). The decision was made from quality-check counts only; no labels or results were looked at.

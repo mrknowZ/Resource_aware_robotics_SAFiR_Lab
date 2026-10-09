@@ -87,6 +87,7 @@ def main():
     ap.add_argument('--rect-sign', type=float, default=-1.0, help='direction of the rectifying rotation; -1 checked on data: oblique check error median 0.107 m vs 1.380 m for +1')
     ap.add_argument('--t-range', type=float, nargs=2, default=None, help='only label patches with centre time in range')
     ap.add_argument('--views-name', default='views.json', help='output file in --out (several videos can share --out)')
+    ap.add_argument('--fit-stride', type=int, default=1, help='use every n-th detection in the anchor fit (4 for a step-1 track)')
     a = ap.parse_args()
 
     tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
@@ -126,13 +127,22 @@ def main():
             rec['status'] = 'no_anchor' if (tr[0] <= tc <= tr[-1]) else 'outside_video'
             plan.append(rec); continue
         # similarity fit in frame j (track px)
-        m = np.flatnonzero(found & (np.abs(tr - tr[j]) <= a.fit_s))
+        # neighbours within ±fit_s chained into frame j incrementally (one matrix product per frame step; works for
+        # step-1 tracks); every --fit-stride-th detection is used
         src, dst = [], []
-        for i in m:
-            H = chain(Hp, i, j)
-            if not np.isfinite(H).all():
-                continue
-            p = H @ np.r_[rob[i], 1.0]; dst.append(p[:2] / p[2]); src.append(pose(tr[i]))
+        for direction in (-1, 1):
+            H = np.eye(3); i = j; kcount = 0
+            while 0 <= i + direction < len(fr) and abs(tr[i + direction] - tr[j]) <= a.fit_s:
+                step = Hp[i] if direction < 0 else Hp[i + 1]
+                if not np.isfinite(step).all():
+                    break
+                H = H @ (np.linalg.inv(step) if direction < 0 else step); i += direction
+                if found[i]:
+                    kcount += 1
+                    if kcount % a.fit_stride == 0:
+                        p = H @ np.r_[rob[i], 1.0]; dst.append(p[:2] / p[2]); src.append(pose(tr[i]))
+        if found[j]:
+            dst.append(rob[j].copy()); src.append(pose(tr[j]))
         src, dst = np.array(src), np.array(dst)
         Rj = rect(j)
         if len(dst):
