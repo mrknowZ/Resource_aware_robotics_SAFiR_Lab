@@ -107,3 +107,37 @@ bumpiness about as well as knowing the surface type, and no better.**
 - One day and one speed.
 - The R2 grass annotation has not been confirmed by the operator.
 - The people screen v2 is conservative and also drops clean views.
+
+---
+
+# Addendum B — VERIFIED v3 dataset (952 patches, 28 blocks of 20 m), trained 2026-10-10
+
+Every frame, reading and patch was verified first: `results/20261009_s3_verification/VERIFICATION.md`. The protocol is
+preregistered as Addendum B plus Amendment B1 in `PROTOCOL.md` (commit 0f4b5f7). Reports: `v3_*/GATE_REPORT.md`.
+
+## Primary test (5 block folds)
+| Target | Model | G1 vs constant | G2 vs surface oracle |
+|---|---|---|---|
+| Mz | ResNet18 | **PASS** −0.052 [−0.078, −0.022] | FAIL +0.004 [−0.011, +0.018] |
+| Mz | DINOv2 | FAIL −0.040 [−0.074, +0.006] | FAIL |
+| Mz | DINOv3 | FAIL −0.041 [−0.076, +0.004] | FAIL |
+| Mω | ResNet18 | **PASS** −0.028 [−0.037, −0.019] | FAIL −0.002 [−0.007, +0.003] |
+| Mω | DINOv2 / DINOv3 | **PASS** −0.027 | FAIL −0.001 |
+
+## New field (train R1, test R2 grass)
+- **Mz:** every model fails.
+- **Mω:** DINOv2 and DINOv3 pass both gates (vs oracle −0.018 [−0.028, −0.008]); ResNet18 passes G1 only.
+  - The Spearman within R2 is only 0.13 / 0.25, so the gain is mostly level, not ranking.
+  - On the unverified data the result was the opposite (ResNet18 passed, DINO failed), so this result is **not
+    robust**.
+
+## What verification changed
+- The data is cleaner, but the conclusion is the same: **the drone images predict vibration and bumpiness as well as
+  knowing the surface type, and no better.**
+- The verification itself shows why: within a surface the readings vary (asphalt 0.16–0.61) on patches that look
+  identical.
+
+## Deployment model (preregistered rule)
+**ResNet18** is the only backbone passing G1 on both targets, and it has the lowest pooled RMSE.
+- None passes G2, so its cost map is documented as a **surface-level** map.
+- Final models: `models/20261010_s3_v3_final/resnet18_{Mz,Momega}/`.

@@ -1,0 +1,33 @@
+{
+ "model": "resnet18",
+ "checkpoint": "models/20261010_s3_v3_final/resnet18_Mz/model.pt",
+ "metric": "Mz",
+ "frames": 1427,
+ "centres": 12637,
+ "cell_m": 0.25,
+ "start_odom": [
+  42.12322132959629,
+  -117.29317724613507
+ ],
+ "goal_odom": [
+  -56.15130535751881,
+  10.872253015930898
+ ],
+ "shortest": {
+  "length_m": 173.9,
+  "mean_pred": 0.5415,
+  "integral_pred": 94.169
+ },
+ "least_cost": {
+  "length_m": 176.83,
+  "mean_pred": 0.4576,
+  "integral_pred": 80.913
+ },
+ "gnss_fit": {
+  "rms_m": 26.19,
+  "reflected": false,
+  "n": 6333,
+  "note": "standalone GNSS (metre-level); waypoints in WGS84 inherit that error"
+ },
+ "honesty": "Predicted costs only. Off the driven path nothing was measured; trust is bounded by the model's cross-validated result (it did not beat the surface oracle)."
+}

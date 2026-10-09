@@ -1,6 +1,6 @@
 # [cmd_run() & cmd_reach_plans()] Cluster
 
-> 57 nodes · cohesion 0.06
+> 56 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [route_probability()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_stall_test.py#L53) (4 connections)
 - [cmd_refs()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L141) (4 connections)
 - [.corridor()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L181) (4 connections)
-- *... and 32 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,8 +55,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 170 (75%)
-- INFERRED: 57 (25%)
+- EXTRACTED: 169 (75%)
+- INFERRED: 56 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [extract_session_light.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_session_light.py#L1) (0 connections)
+- [run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/field/extract_session_light.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_session_light.py)
+- [/home/holetown/resource_aware_exploration/run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py)
 
 ## Audit Trail
 

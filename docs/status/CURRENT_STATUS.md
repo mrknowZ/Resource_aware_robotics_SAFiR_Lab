@@ -1,6 +1,12 @@
 # Current status
 
-## Latest — 2026-10-09 (update): both session-3 drone videos (982 real patches)
+## Latest — 2026-10-10: verified v3 data, retrained, deployment prepared (no new session)
+Every frame, reading and patch of session 3 verified (`results/20261009_s3_verification/VERIFICATION.md`). v3 = 952
+patches. Models beat the constant but never the surface oracle, so the conclusion is unchanged after verification.
+Deployment package (maps, cost map, routes; nothing executed): `results/20261010_s3_deployment/DEPLOYMENT_PACKAGE.md`.
+No usable global positioning (GNSS and odometry disagree by 6–26 m).
+
+## 2026-10-09 (update): both session-3 drone videos (982 real patches)
 All models beat the constant for Mz and Mω, but none beats the surface oracle. The earlier R1-only ResNet18 Mω
 advantage did not hold up. On a new grass field (train R1, test R2), Mz fails and Mω passes for ResNet18 only through
 level (Spearman 0.12). No DINO advantage. Details: `results/20261008_jackal_s3_drone_patches/RESULTS.md` Addendum A.

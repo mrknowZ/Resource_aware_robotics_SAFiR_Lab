@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [inspect_hits.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py#L1) (0 connections)
+- [extract_points_npz.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py)
 
 ## Audit Trail
 

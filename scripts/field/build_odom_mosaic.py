@@ -28,6 +28,44 @@ from build_outdoor_patch_labels import read_table  # noqa: E402
 from cut_drone_patches import fit_similarity  # noqa: E402
 
 
+def frame_mappings(trk, tel, off, od, chk, every, win, focal_px):
+    """{video frame: (M, c0, inverse rectification, px per m, robot odometry position)} for every `every`-th processed
+    frame whose robot detection passed the per-frame check. Odometry (x, y) -> track pixels:
+    rectified = M[:, :2] @ (xy - c0) + M[:, 2];  track px = inverse_rectification(rectified)."""
+    fr = trk['frame']; gp = tel['gimbal_pitch_deg'][fr]; found = trk['found'].astype(bool) & (gp <= -60)
+    Hp = trk['H_to_prev']; t = tel['t_drone_s'][fr] + off
+    tw, th = float(trk['width']), float(trk['height']); ft = focal_px * tw / float(trk['full_width'])
+    K = np.array([[ft, 0, tw / 2], [0, ft, th / 2], [0, 0, 1.0]]); Ki = np.linalg.inv(K)
+    ot = od['t']; pos = lambda tt: np.c_[np.interp(tt, ot, od['x']), np.interp(tt, ot, od['y'])]
+    rob = np.c_[trk['cx'], trk['cy']]; n = len(fr)
+    maps = {}
+    for i in range(0, n, every):
+        if not found[i] or chk.get(int(fr[i]), 1):
+            continue
+        d = np.radians(-(-90.0 - gp[i])); R = np.array([[1, 0, 0], [0, np.cos(d), -np.sin(d)], [0, np.sin(d), np.cos(d)]])
+        Rr = K @ R @ Ki
+        src, dst = [pos(np.array([t[i]]))[0]], [rob[i]]
+        for direction in (-1, 1):
+            H = np.eye(3); j = i
+            while 0 <= j + direction < n and abs(t[j + direction] - t[i]) <= win:
+                step = Hp[j] if direction < 0 else Hp[j + 1]
+                if not np.isfinite(step).all():
+                    break
+                H = H @ (np.linalg.inv(step) if direction < 0 else step); j += direction
+                if found[j] and (j % 4 == 0):
+                    q = H @ np.r_[rob[j], 1]; dst.append(q[:2] / q[2]); src.append(pos(np.array([t[j]]))[0])
+        src, dst = np.array(src), np.array(dst)
+        if len(src) < 8 or np.ptp(src, 0).max() < 0.8:
+            continue
+        q = np.c_[dst, np.ones(len(dst))] @ Rr.T; dstr = q[:, :2] / q[:, 2:3]
+        c0 = src.mean(0); M, rms, _ = fit_similarity(src - c0, dstr)
+        s = float(np.hypot(*M[:, 0]))
+        if rms / s > 0.10:
+            continue
+        maps[int(fr[i])] = (M, c0, np.linalg.inv(Rr), s, pos(np.array([t[i]]))[0])
+    return maps
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for k in ('video', 'telemetry', 'track', 'clock', 'odom', 'check', 'out'):
@@ -49,32 +87,8 @@ def main():
     K = np.array([[ft, 0, tw / 2], [0, ft, th / 2], [0, 0, 1.0]]); Ki = np.linalg.inv(K)
     ot = od['t']; pos = lambda tt: np.c_[np.interp(tt, ot, od['x']), np.interp(tt, ot, od['y'])]
     rob = np.c_[trk['cx'], trk['cy']]; n = len(fr); sc = a.work_width / tw
-    # 1) per selected frame: odometry -> track-pixel mapping
-    maps = {}
-    for i in range(0, n, a.every):
-        if not found[i] or chk.get(int(fr[i]), 1):
-            continue
-        d = np.radians(-(-90.0 - gp[i])); R = np.array([[1, 0, 0], [0, np.cos(d), -np.sin(d)], [0, np.sin(d), np.cos(d)]])
-        Rr = K @ R @ Ki
-        src, dst = [pos(np.array([t[i]]))[0]], [rob[i]]
-        for direction in (-1, 1):
-            H = np.eye(3); j = i
-            while 0 <= j + direction < n and abs(t[j + direction] - t[i]) <= a.win:
-                step = Hp[j] if direction < 0 else Hp[j + 1]
-                if not np.isfinite(step).all():
-                    break
-                H = H @ (np.linalg.inv(step) if direction < 0 else step); j += direction
-                if found[j] and (j % 4 == 0):
-                    q = H @ np.r_[rob[j], 1]; dst.append(q[:2] / q[2]); src.append(pos(np.array([t[j]]))[0])
-        src, dst = np.array(src), np.array(dst)
-        if len(src) < 8 or np.ptp(src, 0).max() < 0.8:
-            continue
-        q = np.c_[dst, np.ones(len(dst))] @ Rr.T; dstr = q[:, :2] / q[:, 2:3]
-        c0 = src.mean(0); M, rms, _ = fit_similarity(src - c0, dstr)
-        s = float(np.hypot(*M[:, 0]))
-        if rms / s > 0.10:
-            continue
-        maps[int(fr[i])] = (M, c0, np.linalg.inv(Rr), s, pos(np.array([t[i]]))[0])
+    maps = frame_mappings(trk, tel, off, od, chk, a.every, a.win, a.focal_px)
+    tw, th = float(trk['width']), float(trk['height']); sc = a.work_width / tw
     print(f'{len(maps)} frames with a mapping', flush=True)
     # 2) footprints -> map extent
     W0 = tw * sc; H0 = th * sc; mg = a.margin
