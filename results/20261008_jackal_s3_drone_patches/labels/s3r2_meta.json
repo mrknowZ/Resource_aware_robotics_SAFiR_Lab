@@ -1,0 +1,37 @@
+{
+ "session": "s3r2",
+ "tables": "datasets/field/20261007_jackal_outdoor_s3/20261007T220054Z_j100_0751_s3_clean_v1/tables",
+ "passes": "results/20261008_jackal_s3_drone_patches/labels/r2_passes.csv",
+ "idle_windows": [
+  {
+   "t0": 1791410460.6,
+   "t1": 1791410464.3,
+   "n": 4,
+   "P_W": 55.02
+  }
+ ],
+ "P_idle_W": 55.02,
+ "imu_rate_hz": 50.0,
+ "tilt_source": "imu_0/data orientation",
+ "mz_band_hz": [
+  1.0,
+  20.0
+ ],
+ "cmd_vel": true,
+ "lidar": false,
+ "counts": {
+  "patch_1.5m": 523,
+  "segment_2.5m": 65
+ },
+ "settings": {
+  "slow": 0.3,
+  "turn_deg": 15.0,
+  "obs_height": 0.25,
+  "self_radius": 0.5,
+  "area_range": 10.0,
+  "cell": 0.5,
+  "view_min": 1.0,
+  "view_max": 3.0,
+  "all_motion": false
+ }
+}

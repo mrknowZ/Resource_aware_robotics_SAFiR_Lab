@@ -52,3 +52,18 @@ Nothing is synthetic or hand-edited.
   homography fitted to features on the ground.
 - Patches from neighbouring blocks share the same visual appearance of a surface. That is the intended
   generalisation, not a leak: no ground location and no source frame is shared between folds.
+
+## Addendum A — 2026-10-09, written before training on the combined data
+- **Data:** `datasets/20261009_jackal_s3_drone_r1r2/` contains 982 REAL patches in 36 blocks.
+  - 752 come from R1 (video 0016) and 230 from R2 (video 0022).
+  - R2 is a separate grass field, ≥ 18.9 m from any R1 patch by GPS.
+  - People screen v2 (`person_screen_v2.json`): a full-frame person box or a patch-level score. It is conservative
+    and also drops clean views.
+- **Surfaces** (`surfaces_s3.json`): R1 was confirmed by the operator on 2026-10-09. R2 is grass (Claude's
+  annotation; all 10-s tiles are grass).
+- **Primary test:** the same protocol and gates as above, with 5 block folds (`folds_r1r2_blocks5.json`, balanced on
+  sample count only).
+- **Secondary test (new site):** train on R1 and test on all of R2 (`folds_r1_to_r2.json`, field `stretch`).
+  - G1: the model beats the constant (the R1 training mean).
+  - G2: the model beats the surface oracle, which is R1's grass mean.
+  - Passing G2 here would mean ranking grass patches on an unseen field, which goes beyond surface type.

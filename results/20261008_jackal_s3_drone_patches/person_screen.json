@@ -1,7 +1,7 @@
 {
- "note": "Views excluded because a person (operator/helper) is visible. torchvision fasterrcnn_resnet50_fpn_v2 COCO (sha256 dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf), class person, patch upscaled to 512 px; threshold 0.25 chosen after inspecting the top-72 views (all >= 0.44 show people, 0.25-0.43 mostly clean: conservative).",
+ "note": "Views excluded because a person (operator/helper) is visible. torchvision fasterrcnn_resnet50_fpn_v2 COCO (sha256 dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf), class person, patch upscaled to 512 px; threshold 0.25 chosen after inspecting the top-72 views (all >= 0.44 show people, 0.25-0.43 mostly clean: conservative). Video 0022 (R2): threshold 0.10, because true person views scored as low as 0.12 there (white shirt on grass); band 0.08-0.12 inspected clean. R1 band 0.10-0.25 inspected 2026-10-09: clean (road paint lines), so R1 keeps 0.25.",
  "threshold": 0.25,
- "n_views_screened": 2562,
+ "n_views_screened": 3687,
  "excluded": [
   {
    "image": "patches/s3r1_R1M1_00458_f16416.png",
@@ -278,6 +278,381 @@
    "patch_id": "s3r1_R1M2_00452",
    "frame": 43392,
    "person": 0.28951191902160645
+  },
+  {
+   "image": "patches/s3r2_R2M1_00153_f03796.png",
+   "patch_id": "s3r2_R2M1_00153",
+   "frame": 3796,
+   "person": 0.600395679473877,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00153_f03860.png",
+   "patch_id": "s3r2_R2M1_00153",
+   "frame": 3860,
+   "person": 0.27026358246803284,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00163_f04112.png",
+   "patch_id": "s3r2_R2M1_00163",
+   "frame": 4112,
+   "person": 0.13952474296092987,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00192_f04876.png",
+   "patch_id": "s3r2_R2M1_00192",
+   "frame": 4876,
+   "person": 0.19711531698703766,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00194_f04964.png",
+   "patch_id": "s3r2_R2M1_00194",
+   "frame": 4964,
+   "person": 0.17769889533519745,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00195_f04956.png",
+   "patch_id": "s3r2_R2M1_00195",
+   "frame": 4956,
+   "person": 0.4926745593547821,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00196_f04976.png",
+   "patch_id": "s3r2_R2M1_00196",
+   "frame": 4976,
+   "person": 0.15175947546958923,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00198_f04996.png",
+   "patch_id": "s3r2_R2M1_00198",
+   "frame": 4996,
+   "person": 0.13056312501430511,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00199_f05060.png",
+   "patch_id": "s3r2_R2M1_00199",
+   "frame": 5060,
+   "person": 0.11076244711875916,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00204_f05228.png",
+   "patch_id": "s3r2_R2M1_00204",
+   "frame": 5228,
+   "person": 0.34511303901672363,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00205_f05144.png",
+   "patch_id": "s3r2_R2M1_00205",
+   "frame": 5144,
+   "person": 0.23495140671730042,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00206_f05212.png",
+   "patch_id": "s3r2_R2M1_00206",
+   "frame": 5212,
+   "person": 0.1228291392326355,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00206_f05284.png",
+   "patch_id": "s3r2_R2M1_00206",
+   "frame": 5284,
+   "person": 0.5911597013473511,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05240.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5240,
+   "person": 0.47683796286582947,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05276.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5276,
+   "person": 0.5177010893821716,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05312.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5312,
+   "person": 0.29538464546203613,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00208_f05340.png",
+   "patch_id": "s3r2_R2M1_00208",
+   "frame": 5340,
+   "person": 0.15541772544384003,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08364.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8364,
+   "person": 0.9779135584831238,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08384.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8384,
+   "person": 0.8604816198348999,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08404.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8404,
+   "person": 0.23020072281360626,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08424.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8424,
+   "person": 0.12698833644390106,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00298_f08396.png",
+   "patch_id": "s3r2_R2M1_00298",
+   "frame": 8396,
+   "person": 0.867055356502533,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00298_f08412.png",
+   "patch_id": "s3r2_R2M1_00298",
+   "frame": 8412,
+   "person": 0.544221043586731,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08412.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8412,
+   "person": 0.9012094140052795,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08432.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8432,
+   "person": 0.286172479391098,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08448.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8448,
+   "person": 0.28156301379203796,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00300_f08436.png",
+   "patch_id": "s3r2_R2M1_00300",
+   "frame": 8436,
+   "person": 0.8005596995353699,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08460.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8460,
+   "person": 0.7762764692306519,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08480.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8480,
+   "person": 0.6340779662132263,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08496.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8496,
+   "person": 0.11951862275600433,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08484.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8484,
+   "person": 0.9100353717803955,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08520.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8520,
+   "person": 0.25644391775131226,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00303_f08516.png",
+   "patch_id": "s3r2_R2M1_00303",
+   "frame": 8516,
+   "person": 0.7266167402267456,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00303_f08536.png",
+   "patch_id": "s3r2_R2M1_00303",
+   "frame": 8536,
+   "person": 0.25196191668510437,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00305_f08568.png",
+   "patch_id": "s3r2_R2M1_00305",
+   "frame": 8568,
+   "person": 0.13061590492725372,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00319_f08956.png",
+   "patch_id": "s3r2_R2M1_00319",
+   "frame": 8956,
+   "person": 0.9831777215003967,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00320_f08984.png",
+   "patch_id": "s3r2_R2M1_00320",
+   "frame": 8984,
+   "person": 0.7498154640197754,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00325_f09156.png",
+   "patch_id": "s3r2_R2M1_00325",
+   "frame": 9156,
+   "person": 0.25046128034591675,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00328_f09232.png",
+   "patch_id": "s3r2_R2M1_00328",
+   "frame": 9232,
+   "person": 0.13276761770248413,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f08664.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 8664,
+   "person": 0.1015135645866394,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f09276.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 9276,
+   "person": 0.11830908805131912,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f09312.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 9312,
+   "person": 0.21107681095600128,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00425_f11168.png",
+   "patch_id": "s3r2_R2M1_00425",
+   "frame": 11168,
+   "person": 0.10234399884939194,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00441_f11536.png",
+   "patch_id": "s3r2_R2M1_00441",
+   "frame": 11536,
+   "person": 0.11102686822414398,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00504_f13272.png",
+   "patch_id": "s3r2_R2M1_00504",
+   "frame": 13272,
+   "person": 0.10248968750238419,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13272.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13272,
+   "person": 0.24422825872898102,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13292.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13292,
+   "person": 0.1539435088634491,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13308.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13308,
+   "person": 0.10881629586219788,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13324.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13324,
+   "person": 0.17261309921741486,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13308.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13308,
+   "person": 0.15764911472797394,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13324.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13324,
+   "person": 0.10526266694068909,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13340.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13340,
+   "person": 0.1508883386850357,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13356.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13356,
+   "person": 0.15421412885189056,
+   "video": "0022"
   }
- ]
+ ],
+ "thresholds": {
+  "0016 (R1)": 0.25,
+  "0022 (R2)": 0.1
+ }
 }

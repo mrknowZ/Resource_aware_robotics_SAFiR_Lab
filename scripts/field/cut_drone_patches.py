@@ -86,6 +86,7 @@ def main():
                     '(DJI Mini 5 Pro, 24 mm-equivalent, 1-inch sensor: ~2590 px at 3840; checked on data)')
     ap.add_argument('--rect-sign', type=float, default=-1.0, help='direction of the rectifying rotation; -1 checked on data: oblique check error median 0.107 m vs 1.380 m for +1')
     ap.add_argument('--t-range', type=float, nargs=2, default=None, help='only label patches with centre time in range')
+    ap.add_argument('--views-name', default='views.json', help='output file in --out (several videos can share --out)')
     a = ap.parse_args()
 
     tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
@@ -229,6 +230,9 @@ def main():
             side = np.mean([np.hypot(uu[0, -1] - uu[0, 0], ww[0, -1] - ww[0, 0]), np.hypot(uu[-1, 0] - uu[0, 0], ww[-1, 0] - ww[0, 0])])
             v['gsd_mm'] = round(float(1000 * a.patch_m / side), 2)            # work-image mm per px at the patch
             v['H_j_to_k'] = [round(float(x), 8) for x in H.ravel()]
+            # patch footprint in frame k (work px; corners TL, TR, BR, BL) for full-frame screens (people)
+            v['corners_px'] = [[round(float(uu[i, j]), 1), round(float(ww[i, j]), 1)] for i, j in ((0, 0), (0, -1), (-1, -1), (-1, 0))]
+            v['work_width'] = a.work_width
             views.append(v)
         ok = [v for v in views if 'reject' not in v]
         ok.sort(key=lambda v: (v['lead_s'] < 0, v['centre_offset_px']))   # prefer before-arrival, then image centre
@@ -278,7 +282,7 @@ def main():
             L = r['label']
             rows.append(dict(patch_id=f"{L['session']}_{L['run']}_{int(L['unit']):05d}", run=L['run'], unit=int(L['unit']),
                              status=r['status'], views=[]))
-    json.dump(dict(settings=vars(a) | {'out': str(a.out)}, clock=clk, patches=rows), open(a.out / 'views.json', 'w'),
+    json.dump(dict(settings=vars(a) | {'out': str(a.out)}, clock=clk, patches=rows), open(a.out / a.views_name, 'w'),
               indent=0, default=str)
     st = {}
     for r in rows:

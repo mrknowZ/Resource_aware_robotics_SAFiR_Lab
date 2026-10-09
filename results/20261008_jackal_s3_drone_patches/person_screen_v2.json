@@ -1,0 +1,1745 @@
+{
+ "note": "Combined person screen (scripts/field/screen_people_in_views.py): full-frame person box (score>=0.05) overlapping the patch footprint OR patch-level person score (R1 >=0.25, R2 >=0.10). Kept views inspected on contact sheets 2026-10-09 (riskiest by white/dark fraction + random): no people.",
+ "sources": [
+  "people_0016.json",
+  "people_0022.json"
+ ],
+ "excluded": [
+  {
+   "image": "patches/s3r1_R1M1_00272_f11592.png",
+   "patch_id": "s3r1_R1M1_00272",
+   "frame": 11592,
+   "person_frame": 0.05303051695227623,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00273_f11688.png",
+   "patch_id": "s3r1_R1M1_00273",
+   "frame": 11688,
+   "person_frame": 0.05850084125995636,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00274_f11672.png",
+   "patch_id": "s3r1_R1M1_00274",
+   "frame": 11672,
+   "person_frame": 0.061934977769851685,
+   "person_patch": 0.06752020120620728,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00276_f11680.png",
+   "patch_id": "s3r1_R1M1_00276",
+   "frame": 11680,
+   "person_frame": 0.06856835633516312,
+   "person_patch": 0.0835321918129921,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00276_f11716.png",
+   "patch_id": "s3r1_R1M1_00276",
+   "frame": 11716,
+   "person_frame": 0.07713910192251205,
+   "person_patch": 0.053731769323349,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00276_f11748.png",
+   "patch_id": "s3r1_R1M1_00276",
+   "frame": 11748,
+   "person_frame": 0.08818499743938446,
+   "person_patch": 0.05574798211455345,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00290_f11980.png",
+   "patch_id": "s3r1_R1M1_00290",
+   "frame": 11980,
+   "person_frame": 0.06030723452568054,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00290_f12044.png",
+   "patch_id": "s3r1_R1M1_00290",
+   "frame": 12044,
+   "person_frame": 0.0681210607290268,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00291_f11968.png",
+   "patch_id": "s3r1_R1M1_00291",
+   "frame": 11968,
+   "person_frame": 0.07581305503845215,
+   "person_patch": 0.09168393909931183,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00292_f12048.png",
+   "patch_id": "s3r1_R1M1_00292",
+   "frame": 12048,
+   "person_frame": 0.05127580463886261,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00293_f12044.png",
+   "patch_id": "s3r1_R1M1_00293",
+   "frame": 12044,
+   "person_frame": 0.0681210607290268,
+   "person_patch": 0.05742688849568367,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00294_f12036.png",
+   "patch_id": "s3r1_R1M1_00294",
+   "frame": 12036,
+   "person_frame": 0.05744753032922745,
+   "person_patch": 0.07101219892501831,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00295_f12036.png",
+   "patch_id": "s3r1_R1M1_00295",
+   "frame": 12036,
+   "person_frame": 0.05744753032922745,
+   "person_patch": 0.10383712500333786,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00296_f12036.png",
+   "patch_id": "s3r1_R1M1_00296",
+   "frame": 12036,
+   "person_frame": 0.05744753032922745,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00458_f16340.png",
+   "patch_id": "s3r1_R1M1_00458",
+   "frame": 16340,
+   "person_frame": 0.0,
+   "person_patch": 0.3882996737957001,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00458_f16416.png",
+   "patch_id": "s3r1_R1M1_00458",
+   "frame": 16416,
+   "person_frame": 0.0,
+   "person_patch": 0.43075743317604065,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00459_f16328.png",
+   "patch_id": "s3r1_R1M1_00459",
+   "frame": 16328,
+   "person_frame": 0.0,
+   "person_patch": 0.31219372153282166,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00459_f16364.png",
+   "patch_id": "s3r1_R1M1_00459",
+   "frame": 16364,
+   "person_frame": 0.0,
+   "person_patch": 0.27056899666786194,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00460_f16568.png",
+   "patch_id": "s3r1_R1M1_00460",
+   "frame": 16568,
+   "person_frame": 0.0,
+   "person_patch": 0.25551801919937134,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00592_f20040.png",
+   "patch_id": "s3r1_R1M1_00592",
+   "frame": 20040,
+   "person_frame": 0.053092990070581436,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00613_f20684.png",
+   "patch_id": "s3r1_R1M1_00613",
+   "frame": 20684,
+   "person_frame": 0.0,
+   "person_patch": 0.2871251106262207,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00613_f20708.png",
+   "patch_id": "s3r1_R1M1_00613",
+   "frame": 20708,
+   "person_frame": 0.0,
+   "person_patch": 0.27857229113578796,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00693_f22988.png",
+   "patch_id": "s3r1_R1M1_00693",
+   "frame": 22988,
+   "person_frame": 0.050455059856176376,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00708_f23440.png",
+   "patch_id": "s3r1_R1M1_00708",
+   "frame": 23440,
+   "person_frame": 0.09751472622156143,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00789_f26316.png",
+   "patch_id": "s3r1_R1M1_00789",
+   "frame": 26316,
+   "person_frame": 0.9956827163696289,
+   "person_patch": 0.9941835999488831,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00789_f26340.png",
+   "patch_id": "s3r1_R1M1_00789",
+   "frame": 26340,
+   "person_frame": 0.9992087483406067,
+   "person_patch": 0.9756231904029846,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00789_f26364.png",
+   "patch_id": "s3r1_R1M1_00789",
+   "frame": 26364,
+   "person_frame": 0.9850186705589294,
+   "person_patch": 0.982097327709198,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00790_f26316.png",
+   "patch_id": "s3r1_R1M1_00790",
+   "frame": 26316,
+   "person_frame": 0.9956827163696289,
+   "person_patch": 0.9868554472923279,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00790_f26340.png",
+   "patch_id": "s3r1_R1M1_00790",
+   "frame": 26340,
+   "person_frame": 0.9992087483406067,
+   "person_patch": 0.9916572570800781,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00790_f26364.png",
+   "patch_id": "s3r1_R1M1_00790",
+   "frame": 26364,
+   "person_frame": 0.9850186705589294,
+   "person_patch": 0.9943652153015137,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00791_f26320.png",
+   "patch_id": "s3r1_R1M1_00791",
+   "frame": 26320,
+   "person_frame": 0.9975724816322327,
+   "person_patch": 0.9863130450248718,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00791_f26340.png",
+   "patch_id": "s3r1_R1M1_00791",
+   "frame": 26340,
+   "person_frame": 0.9992087483406067,
+   "person_patch": 0.9857898354530334,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00791_f26364.png",
+   "patch_id": "s3r1_R1M1_00791",
+   "frame": 26364,
+   "person_frame": 0.9850186705589294,
+   "person_patch": 0.9942518472671509,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00792_f26364.png",
+   "patch_id": "s3r1_R1M1_00792",
+   "frame": 26364,
+   "person_frame": 0.9850186705589294,
+   "person_patch": 0.9883832335472107,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00793_f26364.png",
+   "patch_id": "s3r1_R1M1_00793",
+   "frame": 26364,
+   "person_frame": 0.9850186705589294,
+   "person_patch": 0.9073591828346252,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00829_f26712.png",
+   "patch_id": "s3r1_R1M1_00829",
+   "frame": 26712,
+   "person_frame": 0.07769657671451569,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00830_f26752.png",
+   "patch_id": "s3r1_R1M1_00830",
+   "frame": 26752,
+   "person_frame": 0.05071761831641197,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00831_f26768.png",
+   "patch_id": "s3r1_R1M1_00831",
+   "frame": 26768,
+   "person_frame": 0.09204931557178497,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00855_f28084.png",
+   "patch_id": "s3r1_R1M1_00855",
+   "frame": 28084,
+   "person_frame": 0.9835525751113892,
+   "person_patch": 0.98028963804245,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00855_f28104.png",
+   "patch_id": "s3r1_R1M1_00855",
+   "frame": 28104,
+   "person_frame": 0.9848659038543701,
+   "person_patch": 0.940096914768219,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00856_f28096.png",
+   "patch_id": "s3r1_R1M1_00856",
+   "frame": 28096,
+   "person_frame": 0.9917511343955994,
+   "person_patch": 0.4628874659538269,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00856_f28120.png",
+   "patch_id": "s3r1_R1M1_00856",
+   "frame": 28120,
+   "person_frame": 0.921898603439331,
+   "person_patch": 0.9380645155906677,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00885_f28812.png",
+   "patch_id": "s3r1_R1M1_00885",
+   "frame": 28812,
+   "person_frame": 0.05811992287635803,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00898_f29156.png",
+   "patch_id": "s3r1_R1M1_00898",
+   "frame": 29156,
+   "person_frame": 0.18022628128528595,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M1_00901_f29240.png",
+   "patch_id": "s3r1_R1M1_00901",
+   "frame": 29240,
+   "person_frame": 0.9776200652122498,
+   "person_patch": 0.6841619610786438,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00024_f31752.png",
+   "patch_id": "s3r1_R1M2_00024",
+   "frame": 31752,
+   "person_frame": 0.05001533776521683,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00025_f31752.png",
+   "patch_id": "s3r1_R1M2_00025",
+   "frame": 31752,
+   "person_frame": 0.05001533776521683,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00025_f31780.png",
+   "patch_id": "s3r1_R1M2_00025",
+   "frame": 31780,
+   "person_frame": 0.16696153581142426,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00026_f31744.png",
+   "patch_id": "s3r1_R1M2_00026",
+   "frame": 31744,
+   "person_frame": 0.14117658138275146,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00026_f31776.png",
+   "patch_id": "s3r1_R1M2_00026",
+   "frame": 31776,
+   "person_frame": 0.07718922942876816,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00026_f31808.png",
+   "patch_id": "s3r1_R1M2_00026",
+   "frame": 31808,
+   "person_frame": 0.0535268597304821,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00027_f31744.png",
+   "patch_id": "s3r1_R1M2_00027",
+   "frame": 31744,
+   "person_frame": 0.14117658138275146,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00027_f31776.png",
+   "patch_id": "s3r1_R1M2_00027",
+   "frame": 31776,
+   "person_frame": 0.07718922942876816,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00027_f31804.png",
+   "patch_id": "s3r1_R1M2_00027",
+   "frame": 31804,
+   "person_frame": 0.08473972976207733,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00027_f31836.png",
+   "patch_id": "s3r1_R1M2_00027",
+   "frame": 31836,
+   "person_frame": 0.11943306773900986,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00028_f31768.png",
+   "patch_id": "s3r1_R1M2_00028",
+   "frame": 31768,
+   "person_frame": 0.13845348358154297,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00028_f31796.png",
+   "patch_id": "s3r1_R1M2_00028",
+   "frame": 31796,
+   "person_frame": 0.09196064621210098,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00028_f31828.png",
+   "patch_id": "s3r1_R1M2_00028",
+   "frame": 31828,
+   "person_frame": 0.18818339705467224,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00029_f31780.png",
+   "patch_id": "s3r1_R1M2_00029",
+   "frame": 31780,
+   "person_frame": 0.16696153581142426,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00029_f31812.png",
+   "patch_id": "s3r1_R1M2_00029",
+   "frame": 31812,
+   "person_frame": 0.06092361360788345,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00029_f31844.png",
+   "patch_id": "s3r1_R1M2_00029",
+   "frame": 31844,
+   "person_frame": 0.20041660964488983,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00029_f31876.png",
+   "patch_id": "s3r1_R1M2_00029",
+   "frame": 31876,
+   "person_frame": 0.3226931095123291,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00030_f31760.png",
+   "patch_id": "s3r1_R1M2_00030",
+   "frame": 31760,
+   "person_frame": 0.07804155349731445,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00030_f31792.png",
+   "patch_id": "s3r1_R1M2_00030",
+   "frame": 31792,
+   "person_frame": 0.0803217962384224,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00030_f31828.png",
+   "patch_id": "s3r1_R1M2_00030",
+   "frame": 31828,
+   "person_frame": 0.18818339705467224,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00032_f31768.png",
+   "patch_id": "s3r1_R1M2_00032",
+   "frame": 31768,
+   "person_frame": 0.13845348358154297,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00032_f31804.png",
+   "patch_id": "s3r1_R1M2_00032",
+   "frame": 31804,
+   "person_frame": 0.08473972976207733,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00032_f31844.png",
+   "patch_id": "s3r1_R1M2_00032",
+   "frame": 31844,
+   "person_frame": 0.20041660964488983,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00033_f31756.png",
+   "patch_id": "s3r1_R1M2_00033",
+   "frame": 31756,
+   "person_frame": 0.08475863188505173,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00033_f31796.png",
+   "patch_id": "s3r1_R1M2_00033",
+   "frame": 31796,
+   "person_frame": 0.09196064621210098,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00033_f31832.png",
+   "patch_id": "s3r1_R1M2_00033",
+   "frame": 31832,
+   "person_frame": 0.06251218169927597,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00033_f31948.png",
+   "patch_id": "s3r1_R1M2_00033",
+   "frame": 31948,
+   "person_frame": 0.052993081510066986,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00034_f31900.png",
+   "patch_id": "s3r1_R1M2_00034",
+   "frame": 31900,
+   "person_frame": 0.15966469049453735,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00035_f31848.png",
+   "patch_id": "s3r1_R1M2_00035",
+   "frame": 31848,
+   "person_frame": 0.09950999170541763,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00035_f31884.png",
+   "patch_id": "s3r1_R1M2_00035",
+   "frame": 31884,
+   "person_frame": 0.21117161214351654,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00035_f31924.png",
+   "patch_id": "s3r1_R1M2_00035",
+   "frame": 31924,
+   "person_frame": 0.1641063690185547,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00036_f31800.png",
+   "patch_id": "s3r1_R1M2_00036",
+   "frame": 31800,
+   "person_frame": 0.12325115501880646,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00036_f31836.png",
+   "patch_id": "s3r1_R1M2_00036",
+   "frame": 31836,
+   "person_frame": 0.11943306773900986,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00036_f31912.png",
+   "patch_id": "s3r1_R1M2_00036",
+   "frame": 31912,
+   "person_frame": 0.07746993005275726,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00037_f31864.png",
+   "patch_id": "s3r1_R1M2_00037",
+   "frame": 31864,
+   "person_frame": 0.0816037654876709,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00037_f31940.png",
+   "patch_id": "s3r1_R1M2_00037",
+   "frame": 31940,
+   "person_frame": 0.12542112171649933,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00038_f31888.png",
+   "patch_id": "s3r1_R1M2_00038",
+   "frame": 31888,
+   "person_frame": 0.18614189326763153,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00038_f31928.png",
+   "patch_id": "s3r1_R1M2_00038",
+   "frame": 31928,
+   "person_frame": 0.11006045341491699,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00039_f32764.png",
+   "patch_id": "s3r1_R1M2_00039",
+   "frame": 32764,
+   "person_frame": 0.9950005412101746,
+   "person_patch": 0.9899622201919556,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00039_f32804.png",
+   "patch_id": "s3r1_R1M2_00039",
+   "frame": 32804,
+   "person_frame": 0.9987608194351196,
+   "person_patch": 0.9945200085639954,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00041_f32828.png",
+   "patch_id": "s3r1_R1M2_00041",
+   "frame": 32828,
+   "person_frame": 0.9957363605499268,
+   "person_patch": 0.9963743090629578,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00043_f32852.png",
+   "patch_id": "s3r1_R1M2_00043",
+   "frame": 32852,
+   "person_frame": 0.9966861605644226,
+   "person_patch": 0.05140801891684532,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00110_f34880.png",
+   "patch_id": "s3r1_R1M2_00110",
+   "frame": 34880,
+   "person_frame": 0.10931728780269623,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00111_f34860.png",
+   "patch_id": "s3r1_R1M2_00111",
+   "frame": 34860,
+   "person_frame": 0.15401940047740936,
+   "person_patch": 0.06256554275751114,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00112_f34876.png",
+   "patch_id": "s3r1_R1M2_00112",
+   "frame": 34876,
+   "person_frame": 0.24208885431289673,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00210_f37508.png",
+   "patch_id": "s3r1_R1M2_00210",
+   "frame": 37508,
+   "person_frame": 0.07832913100719452,
+   "person_patch": 0.05270823836326599,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00211_f37532.png",
+   "patch_id": "s3r1_R1M2_00211",
+   "frame": 37532,
+   "person_frame": 0.08801405131816864,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00212_f37596.png",
+   "patch_id": "s3r1_R1M2_00212",
+   "frame": 37596,
+   "person_frame": 0.35369616746902466,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00213_f37608.png",
+   "patch_id": "s3r1_R1M2_00213",
+   "frame": 37608,
+   "person_frame": 0.6680430769920349,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00214_f37628.png",
+   "patch_id": "s3r1_R1M2_00214",
+   "frame": 37628,
+   "person_frame": 0.14341066777706146,
+   "person_patch": 0.07609564065933228,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00226_f37332.png",
+   "patch_id": "s3r1_R1M2_00226",
+   "frame": 37332,
+   "person_frame": 0.5664750337600708,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00228_f37344.png",
+   "patch_id": "s3r1_R1M2_00228",
+   "frame": 37344,
+   "person_frame": 0.19690214097499847,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00239_f38288.png",
+   "patch_id": "s3r1_R1M2_00239",
+   "frame": 38288,
+   "person_frame": 0.9812832474708557,
+   "person_patch": 0.9373393654823303,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00240_f38312.png",
+   "patch_id": "s3r1_R1M2_00240",
+   "frame": 38312,
+   "person_frame": 0.9031025767326355,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00321_f39832.png",
+   "patch_id": "s3r1_R1M2_00321",
+   "frame": 39832,
+   "person_frame": 0.0,
+   "person_patch": 0.2527216672897339,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00322_f39900.png",
+   "patch_id": "s3r1_R1M2_00322",
+   "frame": 39900,
+   "person_frame": 0.0,
+   "person_patch": 0.28443270921707153,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00325_f39868.png",
+   "patch_id": "s3r1_R1M2_00325",
+   "frame": 39868,
+   "person_frame": 0.08835037052631378,
+   "person_patch": 0.08983633667230606,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00326_f39968.png",
+   "patch_id": "s3r1_R1M2_00326",
+   "frame": 39968,
+   "person_frame": 0.0,
+   "person_patch": 0.3311869502067566,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00373_f41916.png",
+   "patch_id": "s3r1_R1M2_00373",
+   "frame": 41916,
+   "person_frame": 0.46178752183914185,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00373_f41952.png",
+   "patch_id": "s3r1_R1M2_00373",
+   "frame": 41952,
+   "person_frame": 0.3031848669052124,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00373_f41988.png",
+   "patch_id": "s3r1_R1M2_00373",
+   "frame": 41988,
+   "person_frame": 0.4996921420097351,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00373_f42024.png",
+   "patch_id": "s3r1_R1M2_00373",
+   "frame": 42024,
+   "person_frame": 0.5813080668449402,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00374_f41940.png",
+   "patch_id": "s3r1_R1M2_00374",
+   "frame": 41940,
+   "person_frame": 0.8411893844604492,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00374_f41976.png",
+   "patch_id": "s3r1_R1M2_00374",
+   "frame": 41976,
+   "person_frame": 0.2373829036951065,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00374_f42012.png",
+   "patch_id": "s3r1_R1M2_00374",
+   "frame": 42012,
+   "person_frame": 0.44425302743911743,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00375_f41968.png",
+   "patch_id": "s3r1_R1M2_00375",
+   "frame": 41968,
+   "person_frame": 0.1781035214662552,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00375_f42004.png",
+   "patch_id": "s3r1_R1M2_00375",
+   "frame": 42004,
+   "person_frame": 0.2965948283672333,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00375_f42040.png",
+   "patch_id": "s3r1_R1M2_00375",
+   "frame": 42040,
+   "person_frame": 0.5426881909370422,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00376_f41996.png",
+   "patch_id": "s3r1_R1M2_00376",
+   "frame": 41996,
+   "person_frame": 0.2975877523422241,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00376_f42032.png",
+   "patch_id": "s3r1_R1M2_00376",
+   "frame": 42032,
+   "person_frame": 0.6197912096977234,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00377_f42020.png",
+   "patch_id": "s3r1_R1M2_00377",
+   "frame": 42020,
+   "person_frame": 0.20495760440826416,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00396_f42488.png",
+   "patch_id": "s3r1_R1M2_00396",
+   "frame": 42488,
+   "person_frame": 0.08996248245239258,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00396_f42516.png",
+   "patch_id": "s3r1_R1M2_00396",
+   "frame": 42516,
+   "person_frame": 0.2077474296092987,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00397_f42516.png",
+   "patch_id": "s3r1_R1M2_00397",
+   "frame": 42516,
+   "person_frame": 0.2077474296092987,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00398_f42568.png",
+   "patch_id": "s3r1_R1M2_00398",
+   "frame": 42568,
+   "person_frame": 0.09552280604839325,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00404_f42116.png",
+   "patch_id": "s3r1_R1M2_00404",
+   "frame": 42116,
+   "person_frame": 0.38370829820632935,
+   "person_patch": 0.05204080417752266,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00405_f42128.png",
+   "patch_id": "s3r1_R1M2_00405",
+   "frame": 42128,
+   "person_frame": 0.07372092455625534,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00406_f42120.png",
+   "patch_id": "s3r1_R1M2_00406",
+   "frame": 42120,
+   "person_frame": 0.6349944472312927,
+   "person_patch": 0.057600341737270355,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00406_f42156.png",
+   "patch_id": "s3r1_R1M2_00406",
+   "frame": 42156,
+   "person_frame": 0.6955426931381226,
+   "person_patch": 0.08600218594074249,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00407_f42144.png",
+   "patch_id": "s3r1_R1M2_00407",
+   "frame": 42144,
+   "person_frame": 0.9088453650474548,
+   "person_patch": 0.08816004544496536,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00407_f42180.png",
+   "patch_id": "s3r1_R1M2_00407",
+   "frame": 42180,
+   "person_frame": 0.6604475975036621,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00409_f42928.png",
+   "patch_id": "s3r1_R1M2_00409",
+   "frame": 42928,
+   "person_frame": 0.995455265045166,
+   "person_patch": 0.9983229041099548,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00409_f42964.png",
+   "patch_id": "s3r1_R1M2_00409",
+   "frame": 42964,
+   "person_frame": 0.9935734868049622,
+   "person_patch": 0.9752804040908813,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00410_f42920.png",
+   "patch_id": "s3r1_R1M2_00410",
+   "frame": 42920,
+   "person_frame": 0.9976614713668823,
+   "person_patch": 0.9521907567977905,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00410_f42956.png",
+   "patch_id": "s3r1_R1M2_00410",
+   "frame": 42956,
+   "person_frame": 0.9877107739448547,
+   "person_patch": 0.995201587677002,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00411_f42904.png",
+   "patch_id": "s3r1_R1M2_00411",
+   "frame": 42904,
+   "person_frame": 0.9862104058265686,
+   "person_patch": 0.0767955631017685,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00411_f42980.png",
+   "patch_id": "s3r1_R1M2_00411",
+   "frame": 42980,
+   "person_frame": 0.992756187915802,
+   "person_patch": 0.9974617958068848,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00411_f43020.png",
+   "patch_id": "s3r1_R1M2_00411",
+   "frame": 43020,
+   "person_frame": 0.5865353941917419,
+   "person_patch": 0.9494345188140869,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f42936.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 42936,
+   "person_frame": 0.9908893704414368,
+   "person_patch": 0.43776360154151917,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f42972.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 42972,
+   "person_frame": 0.9971979856491089,
+   "person_patch": 0.9929976463317871,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f43012.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 43012,
+   "person_frame": 0.787436842918396,
+   "person_patch": 0.9875076413154602,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f42304.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 42304,
+   "person_frame": 0.0,
+   "person_patch": 0.5459170937538147,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f42960.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 42960,
+   "person_frame": 0.9599068760871887,
+   "person_patch": 0.7882514595985413,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f43000.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 43000,
+   "person_frame": 0.9865320324897766,
+   "person_patch": 0.9946911931037903,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f42988.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 42988,
+   "person_frame": 0.9971988201141357,
+   "person_patch": 0.9933183193206787,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f43024.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 43024,
+   "person_frame": 0.8850932717323303,
+   "person_patch": 0.9878117442131042,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f43064.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 43064,
+   "person_frame": 0.8319184184074402,
+   "person_patch": 0.9891993403434753,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f42396.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 42396,
+   "person_frame": 0.0,
+   "person_patch": 0.4157792329788208,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f43016.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 43016,
+   "person_frame": 0.9521785974502563,
+   "person_patch": 0.9876625537872314,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f43052.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 43052,
+   "person_frame": 0.963424563407898,
+   "person_patch": 0.9801866412162781,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00416_f43040.png",
+   "patch_id": "s3r1_R1M2_00416",
+   "frame": 43040,
+   "person_frame": 0.9838851690292358,
+   "person_patch": 0.9915292263031006,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00416_f43080.png",
+   "patch_id": "s3r1_R1M2_00416",
+   "frame": 43080,
+   "person_frame": 0.9347186088562012,
+   "person_patch": 0.9968574047088623,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00417_f43068.png",
+   "patch_id": "s3r1_R1M2_00417",
+   "frame": 43068,
+   "person_frame": 0.9793757796287537,
+   "person_patch": 0.9932904243469238,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00418_f43096.png",
+   "patch_id": "s3r1_R1M2_00418",
+   "frame": 43096,
+   "person_frame": 0.9950142502784729,
+   "person_patch": 0.9756441712379456,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00437_f43648.png",
+   "patch_id": "s3r1_R1M2_00437",
+   "frame": 43648,
+   "person_frame": 0.0,
+   "person_patch": 0.28037241101264954,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00437_f43756.png",
+   "patch_id": "s3r1_R1M2_00437",
+   "frame": 43756,
+   "person_frame": 0.0,
+   "person_patch": 0.28140103816986084,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00443_f43148.png",
+   "patch_id": "s3r1_R1M2_00443",
+   "frame": 43148,
+   "person_frame": 0.06106096878647804,
+   "person_patch": 0.0,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00448_f43200.png",
+   "patch_id": "s3r1_R1M2_00448",
+   "frame": 43200,
+   "person_frame": 0.0,
+   "person_patch": 0.2953588366508484,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r1_R1M2_00452_f43392.png",
+   "patch_id": "s3r1_R1M2_00452",
+   "frame": 43392,
+   "person_frame": 0.0,
+   "person_patch": 0.28951191902160645,
+   "video": "0016"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00153_f03796.png",
+   "patch_id": "s3r2_R2M1_00153",
+   "frame": 3796,
+   "person_frame": 0.0,
+   "person_patch": 0.600395679473877,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00153_f03860.png",
+   "patch_id": "s3r2_R2M1_00153",
+   "frame": 3860,
+   "person_frame": 0.0,
+   "person_patch": 0.27026358246803284,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00163_f04112.png",
+   "patch_id": "s3r2_R2M1_00163",
+   "frame": 4112,
+   "person_frame": 0.0,
+   "person_patch": 0.13952474296092987,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00185_f04612.png",
+   "patch_id": "s3r2_R2M1_00185",
+   "frame": 4612,
+   "person_frame": 0.32419872283935547,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00192_f04876.png",
+   "patch_id": "s3r2_R2M1_00192",
+   "frame": 4876,
+   "person_frame": 0.0,
+   "person_patch": 0.19711531698703766,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00194_f04964.png",
+   "patch_id": "s3r2_R2M1_00194",
+   "frame": 4964,
+   "person_frame": 0.0,
+   "person_patch": 0.17769889533519745,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00195_f04956.png",
+   "patch_id": "s3r2_R2M1_00195",
+   "frame": 4956,
+   "person_frame": 0.0,
+   "person_patch": 0.4926745593547821,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00196_f04976.png",
+   "patch_id": "s3r2_R2M1_00196",
+   "frame": 4976,
+   "person_frame": 0.0,
+   "person_patch": 0.15175947546958923,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00198_f04996.png",
+   "patch_id": "s3r2_R2M1_00198",
+   "frame": 4996,
+   "person_frame": 0.0,
+   "person_patch": 0.13056312501430511,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00199_f05060.png",
+   "patch_id": "s3r2_R2M1_00199",
+   "frame": 5060,
+   "person_frame": 0.0,
+   "person_patch": 0.11076244711875916,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00204_f05228.png",
+   "patch_id": "s3r2_R2M1_00204",
+   "frame": 5228,
+   "person_frame": 0.0,
+   "person_patch": 0.34511303901672363,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00205_f05144.png",
+   "patch_id": "s3r2_R2M1_00205",
+   "frame": 5144,
+   "person_frame": 0.0,
+   "person_patch": 0.23495140671730042,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00206_f05212.png",
+   "patch_id": "s3r2_R2M1_00206",
+   "frame": 5212,
+   "person_frame": 0.0,
+   "person_patch": 0.1228291392326355,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00206_f05284.png",
+   "patch_id": "s3r2_R2M1_00206",
+   "frame": 5284,
+   "person_frame": 0.0,
+   "person_patch": 0.5911597013473511,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05240.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5240,
+   "person_frame": 0.0,
+   "person_patch": 0.47683796286582947,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05276.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5276,
+   "person_frame": 0.0,
+   "person_patch": 0.5177010893821716,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00207_f05312.png",
+   "patch_id": "s3r2_R2M1_00207",
+   "frame": 5312,
+   "person_frame": 0.0,
+   "person_patch": 0.29538464546203613,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00208_f05340.png",
+   "patch_id": "s3r2_R2M1_00208",
+   "frame": 5340,
+   "person_frame": 0.0,
+   "person_patch": 0.15541772544384003,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08364.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8364,
+   "person_frame": 0.447134405374527,
+   "person_patch": 0.9779135584831238,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08384.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8384,
+   "person_frame": 0.2575642764568329,
+   "person_patch": 0.8604816198348999,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08404.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8404,
+   "person_frame": 0.6145399808883667,
+   "person_patch": 0.23020072281360626,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00297_f08424.png",
+   "patch_id": "s3r2_R2M1_00297",
+   "frame": 8424,
+   "person_frame": 0.19293904304504395,
+   "person_patch": 0.12698833644390106,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00298_f08396.png",
+   "patch_id": "s3r2_R2M1_00298",
+   "frame": 8396,
+   "person_frame": 0.8043535351753235,
+   "person_patch": 0.867055356502533,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00298_f08412.png",
+   "patch_id": "s3r2_R2M1_00298",
+   "frame": 8412,
+   "person_frame": 0.22982163727283478,
+   "person_patch": 0.544221043586731,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00298_f08432.png",
+   "patch_id": "s3r2_R2M1_00298",
+   "frame": 8432,
+   "person_frame": 0.36975038051605225,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08412.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8412,
+   "person_frame": 0.22982163727283478,
+   "person_patch": 0.9012094140052795,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08432.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8432,
+   "person_frame": 0.36975038051605225,
+   "person_patch": 0.286172479391098,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00299_f08448.png",
+   "patch_id": "s3r2_R2M1_00299",
+   "frame": 8448,
+   "person_frame": 0.7126703262329102,
+   "person_patch": 0.28156301379203796,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00300_f08436.png",
+   "patch_id": "s3r2_R2M1_00300",
+   "frame": 8436,
+   "person_frame": 0.8502752184867859,
+   "person_patch": 0.8005596995353699,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00300_f08456.png",
+   "patch_id": "s3r2_R2M1_00300",
+   "frame": 8456,
+   "person_frame": 0.716843843460083,
+   "person_patch": 0.07447036355733871,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08460.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8460,
+   "person_frame": 0.8539809584617615,
+   "person_patch": 0.7762764692306519,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08480.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8480,
+   "person_frame": 0.5501510500907898,
+   "person_patch": 0.6340779662132263,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08496.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8496,
+   "person_frame": 0.42637112736701965,
+   "person_patch": 0.11951862275600433,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00301_f08516.png",
+   "patch_id": "s3r2_R2M1_00301",
+   "frame": 8516,
+   "person_frame": 0.14848323166370392,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08484.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8484,
+   "person_frame": 0.1307445764541626,
+   "person_patch": 0.9100353717803955,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08504.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8504,
+   "person_frame": 0.12217777967453003,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08520.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8520,
+   "person_frame": 0.5815432667732239,
+   "person_patch": 0.25644391775131226,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00302_f08540.png",
+   "patch_id": "s3r2_R2M1_00302",
+   "frame": 8540,
+   "person_frame": 0.7962233424186707,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00303_f08516.png",
+   "patch_id": "s3r2_R2M1_00303",
+   "frame": 8516,
+   "person_frame": 0.20881733298301697,
+   "person_patch": 0.7266167402267456,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00303_f08536.png",
+   "patch_id": "s3r2_R2M1_00303",
+   "frame": 8536,
+   "person_frame": 0.8882636427879333,
+   "person_patch": 0.25196191668510437,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00303_f08556.png",
+   "patch_id": "s3r2_R2M1_00303",
+   "frame": 8556,
+   "person_frame": 0.05358763039112091,
+   "person_patch": 0.05716422200202942,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00304_f08536.png",
+   "patch_id": "s3r2_R2M1_00304",
+   "frame": 8536,
+   "person_frame": 0.8882636427879333,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00304_f08556.png",
+   "patch_id": "s3r2_R2M1_00304",
+   "frame": 8556,
+   "person_frame": 0.05358763039112091,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00304_f08580.png",
+   "patch_id": "s3r2_R2M1_00304",
+   "frame": 8580,
+   "person_frame": 0.44388097524642944,
+   "person_patch": 0.0,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00305_f08568.png",
+   "patch_id": "s3r2_R2M1_00305",
+   "frame": 8568,
+   "person_frame": 0.18415141105651855,
+   "person_patch": 0.13061590492725372,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00319_f08956.png",
+   "patch_id": "s3r2_R2M1_00319",
+   "frame": 8956,
+   "person_frame": 0.9936133027076721,
+   "person_patch": 0.9831777215003967,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00320_f08984.png",
+   "patch_id": "s3r2_R2M1_00320",
+   "frame": 8984,
+   "person_frame": 0.9362726807594299,
+   "person_patch": 0.7498154640197754,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00325_f09156.png",
+   "patch_id": "s3r2_R2M1_00325",
+   "frame": 9156,
+   "person_frame": 0.0,
+   "person_patch": 0.25046128034591675,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00328_f09232.png",
+   "patch_id": "s3r2_R2M1_00328",
+   "frame": 9232,
+   "person_frame": 0.0,
+   "person_patch": 0.13276761770248413,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f08664.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 8664,
+   "person_frame": 0.0,
+   "person_patch": 0.1015135645866394,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f09276.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 9276,
+   "person_frame": 0.0,
+   "person_patch": 0.11830908805131912,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00331_f09312.png",
+   "patch_id": "s3r2_R2M1_00331",
+   "frame": 9312,
+   "person_frame": 0.0,
+   "person_patch": 0.21107681095600128,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00425_f11168.png",
+   "patch_id": "s3r2_R2M1_00425",
+   "frame": 11168,
+   "person_frame": 0.0,
+   "person_patch": 0.10234399884939194,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00441_f11536.png",
+   "patch_id": "s3r2_R2M1_00441",
+   "frame": 11536,
+   "person_frame": 0.0,
+   "person_patch": 0.11102686822414398,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00504_f13272.png",
+   "patch_id": "s3r2_R2M1_00504",
+   "frame": 13272,
+   "person_frame": 0.0,
+   "person_patch": 0.10248968750238419,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13272.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13272,
+   "person_frame": 0.0,
+   "person_patch": 0.24422825872898102,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13292.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13292,
+   "person_frame": 0.0,
+   "person_patch": 0.1539435088634491,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13308.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13308,
+   "person_frame": 0.0,
+   "person_patch": 0.10881629586219788,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00505_f13324.png",
+   "patch_id": "s3r2_R2M1_00505",
+   "frame": 13324,
+   "person_frame": 0.0,
+   "person_patch": 0.17261309921741486,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13308.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13308,
+   "person_frame": 0.0,
+   "person_patch": 0.15764911472797394,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13324.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13324,
+   "person_frame": 0.0,
+   "person_patch": 0.10526266694068909,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13340.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13340,
+   "person_frame": 0.0,
+   "person_patch": 0.1508883386850357,
+   "video": "0022"
+  },
+  {
+   "image": "patches/s3r2_R2M1_00506_f13356.png",
+   "patch_id": "s3r2_R2M1_00506",
+   "frame": 13356,
+   "person_frame": 0.0,
+   "person_patch": 0.15421412885189056,
+   "video": "0022"
+  }
+ ]
+}

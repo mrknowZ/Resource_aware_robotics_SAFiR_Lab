@@ -13,7 +13,8 @@ Every --step-th frame is processed at --width px (aspect kept). Per processed fr
   ground: homography to the previous processed frame (ORB, robot masked, RANSAC), inliers
 Output: NPZ (arrays) + CSV (robot columns). Coordinates are at --width; scale = full_width / width.
 
-Usage: track_robot_in_drone_video.py VIDEO OUT_PREFIX [--step 4] [--width 960] [--start F] [--end F]
+Usage: track_robot_in_drone_video.py VIDEO OUT_PREFIX [--step 4] [--width 960] [--start F] [--end F] [--yellow-lo H S V]
+(video 0016: defaults; video 0022, flown higher over grass: --width 1920 --yellow-lo 12 70 120)
 """
 import argparse
 import csv
@@ -24,8 +25,8 @@ import numpy as np
 YELLOW_LO, YELLOW_HI = (10, 110, 110), (35, 255, 255)
 
 
-def bars(hsv):
-    m = cv2.inRange(hsv, YELLOW_LO, YELLOW_HI)
+def bars(hsv, lo=YELLOW_LO):
+    m = cv2.inRange(hsv, lo, YELLOW_HI)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     n, lab, st, cen = cv2.connectedComponentsWithStats(m)
     out = []
@@ -79,7 +80,10 @@ def main():
     ap.add_argument('video'); ap.add_argument('out')
     ap.add_argument('--step', type=int, default=4); ap.add_argument('--width', type=int, default=960)
     ap.add_argument('--start', type=int, default=0); ap.add_argument('--end', type=int, default=-1)
+    ap.add_argument('--yellow-lo', type=int, nargs=3, default=list(YELLOW_LO), metavar=('H', 'S', 'V'),
+                    help='lower HSV bound of the bumper yellow (video 0022, higher flight over grass: 12 70 120)')
     a = ap.parse_args()
+    lo = tuple(a.yellow_lo)
     cap = cv2.VideoCapture(a.video)
     N = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); end = N if a.end < 0 else min(a.end, N)
     W0, H0 = cap.get(3), cap.get(4); h = int(round(a.width * H0 / W0))
@@ -99,7 +103,7 @@ def main():
             break
         im = cv2.resize(img, (a.width, h), interpolation=cv2.INTER_AREA)
         hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
-        cands, _ = bars(hsv)
+        cands, _ = bars(hsv, lo)
         best = pair_robot(cands, gray, prev)
         mask = np.full(gray.shape, 255, np.uint8)
         if best:
@@ -122,7 +126,7 @@ def main():
         if len(rec['frame']) % 500 == 0:
             print(fr, f"found {np.mean(rec['found']):.3f}", flush=True)
     arr = {k: np.array(v) for k, v in rec.items()}
-    np.savez_compressed(a.out + '.npz', H_to_prev=np.array(Hs), width=a.width, height=h, full_width=W0, full_height=H0,
+    np.savez_compressed(a.out + '.npz', H_to_prev=np.array(Hs), width=a.width, yellow_lo=np.array(lo), height=h, full_width=W0, full_height=H0,
                         step=a.step, **arr)
     with open(a.out + '.csv', 'w', newline='') as f:
         w = csv.writer(f); keys = list(rec)

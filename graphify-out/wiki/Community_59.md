@@ -1,10 +1,11 @@
 # Community 59
 
-> 1 nodes · cohesion 1.00
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py#L1) (0 connections)
+- [make_area_holdout_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py#L1) (1 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py#L23) (1 connections)
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/costmap/__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py)
+- [/home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/make_area_holdout_dataset.py)
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

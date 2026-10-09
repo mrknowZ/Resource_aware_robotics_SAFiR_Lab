@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [__init__.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/__init__.py#L1) (0 connections)
+- [check_states.py](file:///home/holetown/resource_aware_exploration/scripts/check_states.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/__init__.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/__init__.py)
+- [/home/holetown/resource_aware_exploration/scripts/check_states.py](file:///home/holetown/resource_aware_exploration/scripts/check_states.py)
 
 ## Audit Trail
 
