@@ -26,3 +26,17 @@
 - Step 11: surfaces eyeballed from 10-s tiles + full-res crops → `results/.../surfaces_r1.json` (not operator-confirmed).
 - Step 12: cut run 2: 739 patches ok, but oblique views failed the check (median 0.64 m) and 202 frames_missing →
   rectification + cache fix (knowledge base). Oblique test after fix: median 0.107 m. Cut run 3 started.
+- 2026-10-09 Step 13: user: "you correctly identify the surface" → R1 surfaces operator-confirmed. Video 0022 given.
+- Step 14: 0022 hard-linked (3.0 GB), telemetry 13 748 frames, 287 s, gimbal −90° throughout. Tracker at 960 px:
+  recall 0.17 (drone higher, bars fragment, bright parts below S 110). At 1920 px with --yellow-lo 12 70 120: 0.85,
+  precision 40/40 (contact sheet).
+- Step 15: clock: vs R2 odometry r 0.64 (second 0.19, thirds identical) → video start 22:01:08.77 robot clock;
+  vs R1 r 0.17 (thirds disagree). R2 labels: 523 patches; idle from the only parked stretch (≈ 14 s, 4 samples, 55.0 W).
+- Step 16: R2 surfaces: grass in every 10-s tile (22:01:08–22:05:48). R2 ≥ 18.9 m from any R1 patch (GPS).
+- Step 17: cut 0022: 359 patches ok. People screen: patch-level detector missed partial/white-shirt people (true views
+  at 0.12–0.23; one full person kept); white-pixel rule missed legs; full-frame detector scored the operator 0.13 →
+  combined rule (full-frame box ≥ 0.05 on the footprint OR patch score ≥ 0.10/0.25) → riskiest kept views clean.
+  Found while debugging: matching old patch scores by file name was wrong (not a pipeline bug); HEVC seek is exact.
+- Step 18: v1 dataset.json was overwritten by the first combined build → regenerated with the bb9751b builder:
+  byte-identical (SHA-256 9efaeb44…), so the v1 results stay reproducible. Combined dataset moved to
+  `datasets/20261009_jackal_s3_drone_r1r2/` (982 patches, 36 blocks). Addendum A preregistered (fc97d37); 4 runs started.

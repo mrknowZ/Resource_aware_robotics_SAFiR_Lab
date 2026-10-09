@@ -27,6 +27,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('eval_dir', type=Path); ap.add_argument('dataset', type=Path)
     ap.add_argument('--metric', required=True); ap.add_argument('--n-boot', type=int, default=5000)
+    ap.add_argument('--partial', action='store_true', help='folds test only part of the data (e.g. train R1, test R2): '
+                    'report on the tested samples; oracle means come from every untested sample')
     a = ap.parse_args()
     D = json.load(open(a.dataset)); S = {s['patch_id']: s for s in D['samples']}
     preds = defaultdict(dict); const = {}; fold_of = {}
@@ -38,7 +40,7 @@ def main():
             if not np.isclose(r['target'], S[pid][a.metric]):
                 raise SystemExit(f'target mismatch {pid}')
     ids = sorted(preds)
-    if set(ids) != set(S):
+    if set(ids) != set(S) and not a.partial:
         raise SystemExit(f'coverage: {len(ids)} predicted vs {len(S)} samples')
     models = [m for m in MODELS if all(m in preds[i] for i in ids)]
     y = np.array([S[i][a.metric] for i in ids]); blk = np.array([S[i]['run_id'] for i in ids])
@@ -46,9 +48,11 @@ def main():
     P = {m: np.array([np.mean(preds[i][m]) for i in ids]) for m in models}
     P['constant'] = np.array([const[i] for i in ids])
     orc = P['constant'].copy()
+    allS = list(S.values()); ya = np.array([s[a.metric] for s in allS]); sa = np.array([s['terrain'] for s in allS])
+    pa = np.array([s['patch_id'] for s in allS])
     for fold in np.unique(fo):
-        te = fo == fold; tr = ~te
-        means = {s: y[tr & (surf == s)].mean() for s in np.unique(surf[tr]) if s not in FALLBACK}
+        te = fo == fold; tr = ~np.isin(pa, np.array(ids)[te])        # every sample not tested in this fold
+        means = {t: ya[tr & (sa == t)].mean() for t in np.unique(sa[tr]) if t not in FALLBACK}
         for k in np.flatnonzero(te):
             if surf[k] in means:
                 orc[k] = means[surf[k]]

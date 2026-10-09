@@ -1,6 +1,11 @@
 # Current status
 
-## Latest — 2026-10-09: first REAL drone-patch training (Jackal session 3)
+## Latest — 2026-10-09 (update): both session-3 drone videos (982 real patches)
+All models beat the constant for Mz and Mω, but none beats the surface oracle. The earlier R1-only ResNet18 Mω
+advantage did not hold up. On a new grass field (train R1, test R2), Mz fails and Mω passes for ResNet18 only through
+level (Spearman 0.12). No DINO advantage. Details: `results/20261008_jackal_s3_drone_patches/RESULTS.md` Addendum A.
+
+## 2026-10-09: first REAL drone-patch training (R1 only) (Jackal session 3)
 
 768 real drone patches matched to measured Jackal readings, 29 spatial blocks, preregistered protocol
 (`results/20261008_jackal_s3_drone_patches/RESULTS.md`). **Mz:** every model beats the constant but not the surface

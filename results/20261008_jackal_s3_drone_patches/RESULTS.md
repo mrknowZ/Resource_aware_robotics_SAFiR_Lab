@@ -1,5 +1,8 @@
 # Results — first REAL drone-patch training (Jackal session 3, 2026-10-07 recording; trained 2026-10-09)
 
+> **Correction (2026-10-09, Addendum A at the end):** the R1-only claim that ResNet18 beats surface type for Mω did
+> not hold up once the second video (R2 grass field) was added. Read Addendum A before quoting anything here.
+
 **Real data.** 768 drone patches, each matched to the Jackal's measured readings on that ground. 29 spatial blocks,
 5 block-grouped folds. The protocol and gates were fixed before training in [`PROTOCOL.md`](PROTOCOL.md) (commit
 bb9751b). The training protocol is the same as the simulation Table I. Dataset:
@@ -63,3 +66,44 @@ The values are the RMSE difference, with 95 % cluster-bootstrap intervals over b
 - Training logs: `train_*.log`.
 - Folds: `folds_blocks5.json`. Labels: `labels/`. Surfaces: `surfaces_r1.json`.
 - Step log: `experiments/20261007_jackal_outdoor_s3/drone/WORKLOG.md`.
+
+---
+
+# Addendum A — both videos (R1 + R2 grass field), trained 2026-10-09
+
+There are **982 REAL patches in 36 blocks**. The dataset is `datasets/20261009_jackal_s3_drone_r1r2/` and the
+protocol is preregistered as Addendum A in `PROTOCOL.md` (commit fc97d37). R1 surfaces are operator-confirmed.
+
+## Primary test (5 block folds) — `r1r2_blocks_{Mz,Momega}/GATE_REPORT.md`
+| Target | Model | G1 vs constant | G2 vs surface oracle |
+|---|---|---|---|
+| Mz | ResNet18 | **PASS** −0.040 [−0.060, −0.020] | FAIL −0.003 [−0.016, +0.012] |
+| Mz | DINOv2 | **PASS** −0.035 [−0.056, −0.011] | FAIL +0.003 [−0.011, +0.017] |
+| Mz | DINOv3 | **PASS** −0.032 [−0.055, −0.008] | FAIL +0.006 [−0.008, +0.019] |
+| Mω | ResNet18 | **PASS** −0.031 [−0.039, −0.021] | FAIL −0.002 [−0.007, +0.003] |
+| Mω | DINOv2 | **PASS** −0.029 [−0.038, −0.019] | FAIL −0.000 [−0.003, +0.003] |
+| Mω | DINOv3 | **PASS** −0.029 [−0.039, −0.019] | FAIL −0.001 [−0.004, +0.002] |
+
+There is no difference between the backbones. All intervals for DINO − ResNet18 include 0.
+
+**Correction to the R1-only result above.** There, ResNet18 beat the surface oracle for Mω. With 230 more grass
+patches from a second field, that advantage disappears: grass RMSE is 0.045 for ResNet18 and 0.045 for the oracle.
+It should not be quoted as an established result. The robust finding is that **drone images predict vibration and
+bumpiness about as well as knowing the surface type, and no better.**
+
+## Secondary test: a new site (train R1, test the R2 grass field) — `r1_to_r2_{Mz,Momega}/GATE_REPORT.md`
+| Target | Model | G1 vs constant | G2 vs oracle (R1 grass mean) | Spearman within R2 |
+|---|---|---|---|---|
+| Mz | ResNet18 / DINOv2 / DINOv3 | FAIL: +0.017 / +0.015 / +0.020 | FAIL | −0.05 / −0.04 / −0.11 |
+| Mω | ResNet18 | PASS −0.068 [−0.081, −0.050] | PASS −0.018 [−0.028, −0.005] | 0.12 |
+| Mω | DINOv2 / DINOv3 | PASS | FAIL | 0.07 / 0.11 |
+
+- **Mz:** on an unseen grass field, no model ranks patches (Spearman ≈ 0) or beats a constant guess.
+- **Mω:** ResNet18 passes both gates as preregistered. Its Spearman within R2 is only 0.12, so the gain is a
+  better-calibrated level for this field's grass, not ranking of individual patches. That is weaker than G2 was meant
+  to show, and it rests on 7 blocks.
+
+## Limits
+- One day and one speed.
+- The R2 grass annotation has not been confirmed by the operator.
+- The people screen v2 is conservative and also drops clean views.
