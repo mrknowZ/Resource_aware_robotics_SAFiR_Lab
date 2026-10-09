@@ -1,5 +1,13 @@
 # Current status
 
+## Latest — 2026-10-09: first REAL drone-patch training (Jackal session 3)
+
+768 real drone patches matched to measured Jackal readings, 29 spatial blocks, preregistered protocol
+(`results/20261008_jackal_s3_drone_patches/RESULTS.md`). **Mz:** every model beats the constant but not the surface
+oracle, so the models recognise the surface and nothing finer. **Mω:** ResNet18 beats the constant and the oracle
+(−0.0071 [−0.0112, −0.0026]); DINO models do not. No DINO advantage. Limits: one day, one area, one speed, surfaces
+not operator-confirmed.
+
 ## Latest gate — 2026-10-07
 
 The fresh-layout HERCULES simulation test is complete: 30/30 seed-4 captures (28 completed, two stalled), frozen

@@ -1,31 +1,31 @@
-# Handoff — 2026-10-07 (UTC)
+# Handoff — 2026-10-09 (UTC)
 
 ## Verified this session
+- **First REAL drone-patch training (Jackal session 3, 2026-10-07 recording).** 768 drone patches matched to the
+  measured robot readings, 29 spatial blocks, 5 folds, with a preregistered protocol.
+  - Mz: every model beats the constant (ResNet18 −0.063 [−0.086, −0.038]) but not the surface oracle.
+  - Mω: ResNet18 beats both the constant and the oracle (−0.0071 [−0.0112, −0.0026]). The result holds without
+    transition patches.
+  - No DINO advantage.
+  - Evidence: `results/20261008_jackal_s3_drone_patches/RESULTS.md`, `train_*/GATE_REPORT.md`.
+- **DJI telemetry.** Decoded per frame from the MP4. The file clock is 399 s off the robot clock. The clock was aligned
+  from the robot's turns: r 0.49 at the peak vs ≤ 0.12 elsewhere, no drift (`experiments/20261007_jackal_outdoor_s3/drone/`).
+- **Oblique −70° frames.** These needed rectification: the patch check error went from 0.64 m to 0.11 m. A person
+  screen was added. Details in the knowledge base (`data_pipeline.md`, 2026-10-08).
 
-- The professor's original message was not found locally. The recorded request is decision D-016 in
-  `docs/status/DECISIONS.md` and `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md`: use a UAV view and a candidate
-  trajectory for a fixed robot/sensor set to predict time, energy, discovered area, traversability and risk.
-  `literature/README_FORTIN_PAPER_TEXT_AND_MODEL_IO.md` distinguishes that request from Fortin et al.'s original
-  image-patch → Mz/Mω/Mp paper model, explains each input and output, and marks inferred motivation as inference.
-- The new literature file includes all machine-extractable text from the seven-page local Fortin PDF
-  (`literature/UAV-assited-paper.pdf`, SHA-256 `1f38ef58ae32b4d565c77adac2c79307c48a9fec0941d31b2dd7ddfbd6ea08e2`).
-  `pdftotext -raw -enc UTF-8` (Poppler 22.02.0) produced seven pages and about 5,554 whitespace-separated words;
-  every page's embedded text matches the extraction after two nonprinting bracket glyphs were made printable.
-  Figure and equation layout remains authoritative in the PDF. `literature/README.md` was not changed.
-- Previous seed-4 HERCULES test verdict remains FAIL: `results/20261007_time_area_gate/RESULTS.md` and `AUDIT.json`
-  (30 captures, 28 complete, two stalls, eight capture-gate failures; risk/time baselines lost; survey-known area
-  numerically 10/10 but strict FAIL). No new training, capture or physical robot motion was done here.
+## Changed (commits, not pushed)
+- 04d48db: plan. 2719bfb and 8698c2d: field branches merged.
+- bb9751b: pipeline and dataset build.
+- This session's final commit: results and this handoff.
+- `docs/reports/WEEKLY_RECORD_week09…` still has uncommitted edits from earlier plus one line from 2026-10-08.
+- Untracked `scripts/field/{drone_lane,drone_fixture,process_drone_video}.py` and `tests/test_drone_lane.py` date
+  from 2026-10-06. They were not written this session and are left untouched.
 
-## Changed and running state
-
-- This session's final commit adds the new literature README and this handoff; nothing pushed. The pre-existing
-  modified weekly report and unrelated untracked files remain untouched. Earlier test commits end at `a134082`.
-- UnrealEditor and the simulated drone follower (PID 670773) are running; no capture process was observed.
-  No scheduled job was started here.
+## Running / left open
+- No training or capture is running. The drone follower (PID 670773) may still be running.
+- The video is hard-linked at `experiments/…/drone/DJI_…_0016_D.MP4`; it is git-ignored. The disk has about 16 GB free.
 
 ## Open blockers and next gate
-
-The professor's exact spoken/written wording is still unavailable, so motivation is documented as inference. For
-research, seed-4 risk/time failures, biased speed consistency checks, repeated d_min offset, unvalidated simulated
-energy, and separate real Jackal/UAV evaluation remain open. Diagnose retained evidence, then register any revised
-model and quality gate on a new untouched layout. Keep the paper's text distinct from this project's results.
+1. The surfaces were eyeballed by Claude; the operator should confirm `surfaces_r1.json`.
+2. Only M1 and M2 have video. The user said more drone videos are coming; run the same scripts on them.
+3. One day, one area and one speed. The next gate is a new-site or new-day test with the same frozen protocol.
