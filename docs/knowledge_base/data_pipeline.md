@@ -234,3 +234,15 @@
   rejected 71 windows, mostly on fine gravel, so C yields fewer fine-gravel samples. Labels are unaffected.
 - **Evidence:** `results/20261003_gimbal_experiment/registration/g1_camera_tilt.json`, `g2_registration.md`,
   `datasets/README.md`, WORKLOG section "E5-builder".
+
+### Real DJI Mini 5 Pro video: per-frame telemetry, wrong file clock, oblique gimbal (2026-10-08, session 3)
+- **What happened:** the session-3 drone video (`experiments/20261007_jackal_outdoor_s3/drone/DJI_20261007172955_0016_D.MP4`)
+  has no SRT file and no logged altitude, gimbal angle or sync shot.
+- **Found:** MP4 track 2 (`djmd`, `dvtm_Mini5Pro.proto`) carries one protobuf record per frame: drone clock µs (3.1.2),
+  GPS lat/lon (3.3.4.1.2/3, doubles), altitude mm (3.3.4.2), aircraft attitude 0.1° (3.3.3.x, inferred), gimbal
+  quaternion w,x,y,z (3.4.4.1–4). Gimbal is −70° (oblique) most of the flight, −90° only for frames ≈ 36 000–43 200.
+- **Pitfall:** the file's creation time (21:29:55 UTC) is not the robot's time: drone-vs-robot GPS tracks fit best at
+  ≈ −400 s (median 11 m). Do not cut patches from the file time; align with the robot detected in the video
+  (plan `docs/plans/S3_DRONE_PATCH_DATASET_PLAN_2026-10-08.md` §4). Altitude-derived height (≈ 10–15 m) and the robot's
+  pixel size (≈ 7 m at 74° HFOV) disagree by ≈ 2× — calibrate scale from the robot, unresolved.
+- **Evidence:** `experiments/20261007_jackal_outdoor_s3/drone/WORKLOG.md` Steps 2–5.
