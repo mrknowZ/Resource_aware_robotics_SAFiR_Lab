@@ -1,0 +1,8 @@
+event,t_robot_utc,notes
+camera_launched,1791150907.20,realsense2_camera by agent (user-authorized); camera fixed level (cannot tilt)
+recording_start,1791151161.43,bag ~/field_data/20261004T215917Z_j100_0751_s2_grass_gravel ; 262 MB/min measured
+idle_start,1791151222.580564215,robot parked at start cone on grass; motors idle
+idle_end,1791151413.860281074,user starts driving (grass)
+controller_dead,1791152086.344543758,PS4 controller battery empty; robot stopped; recording continues
+joystick_back,1791152117.992310541,PS4 controller working again
+recording_stop,1791152219.12,user: stop readings; bag 4.1 GiB 1061 s

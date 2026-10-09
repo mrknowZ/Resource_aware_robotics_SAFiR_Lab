@@ -1,0 +1,5 @@
+pass,t_start,t_end,surface,direction,speed_target,strip_length_m,obstacle_beside,drone_filming,gps_lat_start,gps_lon_start,gps_lat_end,gps_lon_end,notes
+P?,1791409859.420974777,,?,?,,,,,45.37900115,-71.94293431666667,,,operator said starting next session; passes 21:26-21:47 not called out -> reconstruct from odometry
+S2P1,1791409887.905949191,,?,?,,,,,45.37899796666667,-71.9429365,,,operator: start (go)
+S2P2,1791410129.901126997,1791410356.442439872,?,?,,,,,45.37968248333333,-71.94335786666667,,,operator: start (second call; robot already moving 0.53 m/s); previous pass end from odometry
+R2P1,1791410461.968775367,1791410758.423966259,?,?,,,,,45.37904183333333,-71.9429516,45.3791247,-71.94273,recording 2; operator: start now

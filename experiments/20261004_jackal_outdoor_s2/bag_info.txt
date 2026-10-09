@@ -1,0 +1,36 @@
+Files:             20261004T215917Z_j100_0751_s2_grass_gravel_0.mcap
+                   20261004T215917Z_j100_0751_s2_grass_gravel_1.mcap
+Bag size:          4.1 GiB
+Storage id:        mcap
+Duration:          1061.015506002s
+Start:             Oct  4 2026 21:59:18.110535902 (1791151158.110535902)
+End:               Oct  4 2026 22:16:59.126041904 (1791152219.126041904)
+Messages:          610621
+Topic information: Topic: /j100_0751/platform/odom/filtered | Type: nav_msgs/msg/Odometry | Count: 52892 | Serialization Format: cdr
+                   Topic: /diagnostics | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 1059 | Serialization Format: cdr
+                   Topic: /j100_0751/robot_description | Type: std_msgs/msg/String | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/data_raw | Type: sensor_msgs/msg/Imu | Count: 53004 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/emergency_stop | Type: std_msgs/msg/Bool | Count: 1059 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/mcu/status/power | Type: clearpath_platform_msgs/msg/Power | Count: 1059 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/mcu/status | Type: clearpath_platform_msgs/msg/Status | Count: 1059 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/joint_states | Type: sensor_msgs/msg/JointState | Count: 53051 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/depth/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 15893 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/cmd_vel_unstamped | Type: geometry_msgs/msg/Twist | Count: 19008 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/motors/cmd_drive | Type: clearpath_platform_msgs/msg/Drive | Count: 53051 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/odom | Type: nav_msgs/msg/Odometry | Count: 53051 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/magnetic_field | Type: sensor_msgs/msg/MagneticField | Count: 53004 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/lidar3d_0/velodyne_packets | Type: velodyne_msgs/msg/VelodyneScan | Count: 10520 | Serialization Format: cdr
+                   Topic: /j100_0751/tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/tf | Type: tf2_msgs/msg/TFMessage | Count: 0 | Serialization Format: cdr
+                   Topic: /j100_0751/joy_teleop/joy | Type: sensor_msgs/msg/Joy | Count: 31080 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/fix | Type: sensor_msgs/msg/NavSatFix | Count: 3141 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/depth/image_rect_raw/compressedDepth | Type: sensor_msgs/msg/CompressedImage | Count: 15893 | Serialization Format: cdr
+                   Topic: /j100_0751/joy_teleop/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 19008 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/time_reference | Type: sensor_msgs/msg/TimeReference | Count: 3141 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/bms/state | Type: sensor_msgs/msg/BatteryState | Count: 1060 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/data | Type: sensor_msgs/msg/Imu | Count: 53073 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/color/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 31767 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/motors/feedback | Type: clearpath_platform_msgs/msg/Feedback | Count: 52977 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/color/image_raw/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 31768 | Serialization Format: cdr
+

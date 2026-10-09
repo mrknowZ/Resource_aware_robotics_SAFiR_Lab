@@ -1,0 +1,44 @@
+Files:             20261007T212358Z_j100_0751_s3_0.mcap
+                   20261007T212358Z_j100_0751_s3_1.mcap
+                   20261007T212358Z_j100_0751_s3_2.mcap
+Bag size:          7.8 GiB
+Storage id:        mcap
+Duration:          2117.354981675s
+Start:             Oct  7 2026 21:23:59.163984257 (1791408239.163984257)
+End:               Oct  7 2026 21:59:16.518965932 (1791410356.518965932)
+Messages:          1751200
+Topic information: Topic: /j100_0751/platform/dynamic_joint_states | Type: control_msgs/msg/DynamicJointState | Count: 105821 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/mcu/status/power | Type: clearpath_platform_msgs/msg/Power | Count: 2116 | Serialization Format: cdr
+                   Topic: /diagnostics | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 2117 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/fix | Type: sensor_msgs/msg/NavSatFix | Count: 6333 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/bms/state | Type: sensor_msgs/msg/BatteryState | Count: 2116 | Serialization Format: cdr
+                   Topic: /j100_0751/joy_teleop/joy | Type: sensor_msgs/msg/Joy | Count: 96039 | Serialization Format: cdr
+                   Topic: /j100_0751/tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/tf | Type: tf2_msgs/msg/TFMessage | Count: 247037 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/vel | Type: geometry_msgs/msg/TwistStamped | Count: 0 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/extrinsics/depth_to_color | Type: realsense2_camera_msgs/msg/Extrinsics | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/mcu/status/stop | Type: clearpath_platform_msgs/msg/StopStatus | Count: 2116 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/depth/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 31757 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/depth/image_rect_raw/compressedDepth | Type: sensor_msgs/msg/CompressedImage | Count: 31757 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/motors/feedback | Type: clearpath_platform_msgs/msg/Feedback | Count: 105824 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/nmea_sentence | Type: nmea_msgs/msg/Sentence | Count: 27938 | Serialization Format: cdr
+                   Topic: /j100_0751/robot_description | Type: std_msgs/msg/String | Count: 1 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/data | Type: sensor_msgs/msg/Imu | Count: 105924 | Serialization Format: cdr
+                   Topic: /j100_0751/diagnostics | Type: diagnostic_msgs/msg/DiagnosticArray | Count: 23288 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/heading | Type: geometry_msgs/msg/QuaternionStamped | Count: 0 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/odom/filtered | Type: nav_msgs/msg/Odometry | Count: 105822 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/odom | Type: nav_msgs/msg/Odometry | Count: 105822 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/color/image_raw/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 63476 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/motors/cmd_drive | Type: clearpath_platform_msgs/msg/Drive | Count: 105821 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/cmd_vel_unstamped | Type: geometry_msgs/msg/Twist | Count: 83733 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/magnetic_field | Type: sensor_msgs/msg/MagneticField | Count: 105878 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/imu_0/data_raw | Type: sensor_msgs/msg/Imu | Count: 105880 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/mcu/status | Type: clearpath_platform_msgs/msg/Status | Count: 2116 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/lidar3d_0/velodyne_packets | Type: velodyne_msgs/msg/VelodyneScan | Count: 20984 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/joint_states | Type: sensor_msgs/msg/JointState | Count: 105821 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/camera_0/color/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 63476 | Serialization Format: cdr
+                   Topic: /j100_0751/joy_teleop/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 83735 | Serialization Format: cdr
+                   Topic: /j100_0751/sensors/gps_0/time_reference | Type: sensor_msgs/msg/TimeReference | Count: 6333 | Serialization Format: cdr
+                   Topic: /j100_0751/platform/emergency_stop | Type: std_msgs/msg/Bool | Count: 2116 | Serialization Format: cdr
+

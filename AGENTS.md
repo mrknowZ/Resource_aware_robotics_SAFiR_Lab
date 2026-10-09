@@ -91,6 +91,12 @@ Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2/D
 
 HERCULES is the only future simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
 
+## Paper inputs/outputs (field work)
+
+Before any Jackal field session or real-data analysis, read `docs/field/PAPER_INPUTS_OUTPUTS.md`: the supervisor's
+input/output list for the trajectory-cost model, mapped to the Jackal's ROS topics. Full plan:
+`docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md` (on `main`).
+
 ## Important Development Rules
 
 Do not attempt to build the entire project at once.
