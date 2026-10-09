@@ -168,3 +168,10 @@ results/*test_track*/frames/**/*.npy
 results/**/fold_*/
 results/**/*.pt
 results/**/*.pth
+
+# Real drone video and bulky derived tracks (reproducible from the video with scripts/field/*)
+experiments/**/drone/*.MP4
+experiments/**/drone/*.mp4
+experiments/**/drone/drone_telemetry.csv
+experiments/**/drone/robot_track_step*.npz
+experiments/**/drone/robot_track_step*.csv

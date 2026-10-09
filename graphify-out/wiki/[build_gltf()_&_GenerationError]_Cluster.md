@@ -22,13 +22,13 @@
 - [.generate()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tests/test_generate_j100_gltf.py#L116) (6 connections)
 - [decode_accessor()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L678) (5 connections)
 - [_mat3_vec()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L107) (5 connections)
+- [_safe_number()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L247) (5 connections)
 - [_apply()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L159) (4 connections)
 - [_BufferBuilder](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L444) (4 connections)
 - [.add_accessor()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L453) (4 connections)
 - [_find_element()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L301) (4 connections)
 - [_make_primitive()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L493) (4 connections)
 - [_mat3_mul()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L100) (4 connections)
-- [_parse_vector()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L285) (4 connections)
 - *... and 41 more nodes in this community*
 
 ## Class Diagram
@@ -81,7 +81,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 287 (93%)
-- INFERRED: 22 (7%)
+- INFERRED: 23 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,0 +1,283 @@
+{
+ "note": "Views excluded because a person (operator/helper) is visible. torchvision fasterrcnn_resnet50_fpn_v2 COCO (sha256 dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf), class person, patch upscaled to 512 px; threshold 0.25 chosen after inspecting the top-72 views (all >= 0.44 show people, 0.25-0.43 mostly clean: conservative).",
+ "threshold": 0.25,
+ "n_views_screened": 2562,
+ "excluded": [
+  {
+   "image": "patches/s3r1_R1M1_00458_f16416.png",
+   "patch_id": "s3r1_R1M1_00458",
+   "frame": 16416,
+   "person": 0.43075743317604065
+  },
+  {
+   "image": "patches/s3r1_R1M1_00458_f16340.png",
+   "patch_id": "s3r1_R1M1_00458",
+   "frame": 16340,
+   "person": 0.3882996737957001
+  },
+  {
+   "image": "patches/s3r1_R1M1_00459_f16364.png",
+   "patch_id": "s3r1_R1M1_00459",
+   "frame": 16364,
+   "person": 0.27056899666786194
+  },
+  {
+   "image": "patches/s3r1_R1M1_00459_f16328.png",
+   "patch_id": "s3r1_R1M1_00459",
+   "frame": 16328,
+   "person": 0.31219372153282166
+  },
+  {
+   "image": "patches/s3r1_R1M1_00460_f16568.png",
+   "patch_id": "s3r1_R1M1_00460",
+   "frame": 16568,
+   "person": 0.25551801919937134
+  },
+  {
+   "image": "patches/s3r1_R1M1_00613_f20708.png",
+   "patch_id": "s3r1_R1M1_00613",
+   "frame": 20708,
+   "person": 0.27857229113578796
+  },
+  {
+   "image": "patches/s3r1_R1M1_00613_f20684.png",
+   "patch_id": "s3r1_R1M1_00613",
+   "frame": 20684,
+   "person": 0.2871251106262207
+  },
+  {
+   "image": "patches/s3r1_R1M1_00792_f26364.png",
+   "patch_id": "s3r1_R1M1_00792",
+   "frame": 26364,
+   "person": 0.9883832335472107
+  },
+  {
+   "image": "patches/s3r1_R1M1_00793_f26364.png",
+   "patch_id": "s3r1_R1M1_00793",
+   "frame": 26364,
+   "person": 0.9073591828346252
+  },
+  {
+   "image": "patches/s3r1_R1M1_00855_f28104.png",
+   "patch_id": "s3r1_R1M1_00855",
+   "frame": 28104,
+   "person": 0.940096914768219
+  },
+  {
+   "image": "patches/s3r1_R1M1_00855_f28084.png",
+   "patch_id": "s3r1_R1M1_00855",
+   "frame": 28084,
+   "person": 0.98028963804245
+  },
+  {
+   "image": "patches/s3r1_R1M1_00856_f28096.png",
+   "patch_id": "s3r1_R1M1_00856",
+   "frame": 28096,
+   "person": 0.4628874659538269
+  },
+  {
+   "image": "patches/s3r1_R1M1_00856_f28120.png",
+   "patch_id": "s3r1_R1M1_00856",
+   "frame": 28120,
+   "person": 0.9380645155906677
+  },
+  {
+   "image": "patches/s3r1_R1M1_00901_f29240.png",
+   "patch_id": "s3r1_R1M1_00901",
+   "frame": 29240,
+   "person": 0.6841619610786438
+  },
+  {
+   "image": "patches/s3r1_R1M2_00039_f32764.png",
+   "patch_id": "s3r1_R1M2_00039",
+   "frame": 32764,
+   "person": 0.9899622201919556
+  },
+  {
+   "image": "patches/s3r1_R1M2_00039_f32804.png",
+   "patch_id": "s3r1_R1M2_00039",
+   "frame": 32804,
+   "person": 0.9945200085639954
+  },
+  {
+   "image": "patches/s3r1_R1M2_00041_f32828.png",
+   "patch_id": "s3r1_R1M2_00041",
+   "frame": 32828,
+   "person": 0.9963743090629578
+  },
+  {
+   "image": "patches/s3r1_R1M2_00239_f38288.png",
+   "patch_id": "s3r1_R1M2_00239",
+   "frame": 38288,
+   "person": 0.9373393654823303
+  },
+  {
+   "image": "patches/s3r1_R1M2_00321_f39832.png",
+   "patch_id": "s3r1_R1M2_00321",
+   "frame": 39832,
+   "person": 0.2527216672897339
+  },
+  {
+   "image": "patches/s3r1_R1M2_00322_f39900.png",
+   "patch_id": "s3r1_R1M2_00322",
+   "frame": 39900,
+   "person": 0.28443270921707153
+  },
+  {
+   "image": "patches/s3r1_R1M2_00326_f39968.png",
+   "patch_id": "s3r1_R1M2_00326",
+   "frame": 39968,
+   "person": 0.3311869502067566
+  },
+  {
+   "image": "patches/s3r1_R1M2_00409_f42964.png",
+   "patch_id": "s3r1_R1M2_00409",
+   "frame": 42964,
+   "person": 0.9752804040908813
+  },
+  {
+   "image": "patches/s3r1_R1M2_00409_f42928.png",
+   "patch_id": "s3r1_R1M2_00409",
+   "frame": 42928,
+   "person": 0.9983229041099548
+  },
+  {
+   "image": "patches/s3r1_R1M2_00410_f42956.png",
+   "patch_id": "s3r1_R1M2_00410",
+   "frame": 42956,
+   "person": 0.995201587677002
+  },
+  {
+   "image": "patches/s3r1_R1M2_00410_f42920.png",
+   "patch_id": "s3r1_R1M2_00410",
+   "frame": 42920,
+   "person": 0.9521907567977905
+  },
+  {
+   "image": "patches/s3r1_R1M2_00411_f42980.png",
+   "patch_id": "s3r1_R1M2_00411",
+   "frame": 42980,
+   "person": 0.9974617958068848
+  },
+  {
+   "image": "patches/s3r1_R1M2_00411_f43020.png",
+   "patch_id": "s3r1_R1M2_00411",
+   "frame": 43020,
+   "person": 0.9494345188140869
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f42972.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 42972,
+   "person": 0.9929976463317871
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f42936.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 42936,
+   "person": 0.43776360154151917
+  },
+  {
+   "image": "patches/s3r1_R1M2_00412_f43012.png",
+   "patch_id": "s3r1_R1M2_00412",
+   "frame": 43012,
+   "person": 0.9875076413154602
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f42304.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 42304,
+   "person": 0.5459170937538147
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f42960.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 42960,
+   "person": 0.7882514595985413
+  },
+  {
+   "image": "patches/s3r1_R1M2_00413_f43000.png",
+   "patch_id": "s3r1_R1M2_00413",
+   "frame": 43000,
+   "person": 0.9946911931037903
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f42988.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 42988,
+   "person": 0.9933183193206787
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f43024.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 43024,
+   "person": 0.9878117442131042
+  },
+  {
+   "image": "patches/s3r1_R1M2_00414_f43064.png",
+   "patch_id": "s3r1_R1M2_00414",
+   "frame": 43064,
+   "person": 0.9891993403434753
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f42396.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 42396,
+   "person": 0.4157792329788208
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f43016.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 43016,
+   "person": 0.9876625537872314
+  },
+  {
+   "image": "patches/s3r1_R1M2_00415_f43052.png",
+   "patch_id": "s3r1_R1M2_00415",
+   "frame": 43052,
+   "person": 0.9801866412162781
+  },
+  {
+   "image": "patches/s3r1_R1M2_00416_f43040.png",
+   "patch_id": "s3r1_R1M2_00416",
+   "frame": 43040,
+   "person": 0.9915292263031006
+  },
+  {
+   "image": "patches/s3r1_R1M2_00416_f43080.png",
+   "patch_id": "s3r1_R1M2_00416",
+   "frame": 43080,
+   "person": 0.9968574047088623
+  },
+  {
+   "image": "patches/s3r1_R1M2_00417_f43068.png",
+   "patch_id": "s3r1_R1M2_00417",
+   "frame": 43068,
+   "person": 0.9932904243469238
+  },
+  {
+   "image": "patches/s3r1_R1M2_00418_f43096.png",
+   "patch_id": "s3r1_R1M2_00418",
+   "frame": 43096,
+   "person": 0.9756441712379456
+  },
+  {
+   "image": "patches/s3r1_R1M2_00437_f43756.png",
+   "patch_id": "s3r1_R1M2_00437",
+   "frame": 43756,
+   "person": 0.28140103816986084
+  },
+  {
+   "image": "patches/s3r1_R1M2_00437_f43648.png",
+   "patch_id": "s3r1_R1M2_00437",
+   "frame": 43648,
+   "person": 0.28037241101264954
+  },
+  {
+   "image": "patches/s3r1_R1M2_00452_f43392.png",
+   "patch_id": "s3r1_R1M2_00452",
+   "frame": 43392,
+   "person": 0.28951191902160645
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 # [str & export_evaluation_artifacts()] Cluster
 
-> 153 nodes · cohesion 0.02
+> 151 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- **str** (172 connections)
+- **str** (176 connections)
 - [positive_control_pipeline.py](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py#L1) (20 connections)
 - [test_positive_control_pipeline.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_positive_control_pipeline.py#L1) (19 connections)
 - [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (17 connections)
@@ -19,6 +19,7 @@
 - [test_export_evaluation_artifacts_generates_all_files()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py#L49) (7 connections)
 - [source_hashes()](file:///home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py#L18) (6 connections)
 - [stats()](file:///home/holetown/resource_aware_exploration/scripts/dataset_stats.py#L31) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_patch_report.py#L26) (6 connections)
 - [test_e2e_evaluation.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L1) (6 connections)
 - [pc_eval_report.py](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L1) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/mpsim_prior_throttle_baseline.py#L52) (6 connections)
@@ -28,8 +29,7 @@
 - [test_e2e_cli_live_evaluation_execution()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py#L36) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/build_route_dataset.py#L53) (5 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/compare_evals_common.py#L28) (5 connections)
-- [test_visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py#L1) (5 connections)
-- *... and 128 more nodes in this community*
+- *... and 126 more nodes in this community*
 
 ## Relationships
 
@@ -51,17 +51,17 @@
 - [/home/holetown/resource_aware_exploration/scripts/dedupe_imu.py](file:///home/holetown/resource_aware_exploration/scripts/dedupe_imu.py)
 - [/home/holetown/resource_aware_exploration/scripts/distance_ablation_report.py](file:///home/holetown/resource_aware_exploration/scripts/distance_ablation_report.py)
 - [/home/holetown/resource_aware_exploration/scripts/expand_views.py](file:///home/holetown/resource_aware_exploration/scripts/expand_views.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/drone_patch_report.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_patch_report.py)
 - [/home/holetown/resource_aware_exploration/scripts/mpsim_prior_throttle_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/mpsim_prior_throttle_baseline.py)
 - [/home/holetown/resource_aware_exploration/scripts/paper_table1.py](file:///home/holetown/resource_aware_exploration/scripts/paper_table1.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_compare_evals.py](file:///home/holetown/resource_aware_exploration/scripts/pc_compare_evals.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_eval_report.py](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_exclude_samples.py](file:///home/holetown/resource_aware_exploration/scripts/pc_exclude_samples.py)
-- [/home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py](file:///home/holetown/resource_aware_exploration/scripts/positive_control_pipeline.py)
 
 ## Audit Trail
 
-- EXTRACTED: 377 (54%)
-- INFERRED: 315 (46%)
+- EXTRACTED: 372 (54%)
+- INFERRED: 322 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

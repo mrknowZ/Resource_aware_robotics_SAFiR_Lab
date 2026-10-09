@@ -1,6 +1,6 @@
 # [FirstMotionWatchdog & StopPhaseHarness] Cluster
 
-> 137 nodes · cohesion 0.03
+> 143 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -29,12 +29,17 @@
 - [test_failed_response_is_retried_and_can_recover_before_timeout()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L316) (8 connections)
 - [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L669) (7 connections)
 - [poll_completed_responses()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L113) (7 connections)
-- *... and 112 more nodes in this community*
+- *... and 118 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
+    class ReadOnlyLidar {
+        +hercules_readonly.py()
+        +.__init__()
+        +.poll()
+    }
     class FirstMotionWatchdog {
         +j100_first_motion_watchdog.py()
         +.__init__()
@@ -103,8 +108,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 554 (82%)
-- INFERRED: 125 (18%)
+- EXTRACTED: 572 (82%)
+- INFERRED: 127 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

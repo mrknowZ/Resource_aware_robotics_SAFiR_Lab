@@ -1,10 +1,9 @@
 # [SpawnGuard & self_test()] Cluster
 
-> 100 nodes · cohesion 0.05
+> 88 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (55 connections)
 - [SpawnGuard](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L698) (22 connections)
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
@@ -13,7 +12,6 @@
 - [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (13 connections)
 - [Vehicle](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L508) (13 connections)
 - [.sample()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L527) (13 connections)
-- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (12 connections)
 - [.escape_latch()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1065) (12 connections)
 - [.guard_vehicle()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1239) (12 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L553) (12 connections)
@@ -29,7 +27,9 @@
 - [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
-- *... and 75 more nodes in this community*
+- [.release()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L499) (7 connections)
+- [.reset()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L317) (6 connections)
+- *... and 63 more nodes in this community*
 
 ## Class Diagram
 
@@ -96,16 +96,13 @@ classDiagram
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
-- [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
-- [/home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 - [/home/holetown/resource_aware_exploration/scripts/verify_control_clock.py](file:///home/holetown/resource_aware_exploration/scripts/verify_control_clock.py)
 
 ## Audit Trail
 
-- EXTRACTED: 434 (83%)
-- INFERRED: 88 (17%)
+- EXTRACTED: 408 (96%)
+- INFERRED: 19 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

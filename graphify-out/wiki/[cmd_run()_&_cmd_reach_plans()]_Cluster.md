@@ -27,8 +27,8 @@
 - [test_known_label_uses_survey_region_area()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_test_area.py#L35) (4 connections)
 - [cell()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_stall_test.py#L25) (4 connections)
 - [route_probability()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_stall_test.py#L53) (4 connections)
-- [boot_diff()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L242) (4 connections)
 - [cmd_refs()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L141) (4 connections)
+- [.corridor()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L181) (4 connections)
 - *... and 32 more nodes in this community*
 
 ## Class Diagram
@@ -56,7 +56,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 170 (75%)
-- INFERRED: 58 (25%)
+- INFERRED: 57 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

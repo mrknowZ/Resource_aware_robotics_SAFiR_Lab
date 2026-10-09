@@ -1,15 +1,16 @@
 # [path & now()] Cluster
 
-> 146 nodes · cohesion 0.03
+> 153 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [path](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3) (129 connections)
+- [path](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3) (135 connections)
 - [drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L1) (30 connections)
 - [now()](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py#L41) (30 connections)
 - [test_drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py#L1) (25 connections)
 - [cmd_patches()](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py#L222) (16 connections)
 - [cmd_track()](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py#L70) (16 connections)
+- [read_table()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L457) (15 connections)
 - [register_frame()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L160) (15 connections)
 - [.index()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L82) (15 connections)
 - [cmd_speed()](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py#L190) (15 connections)
@@ -17,7 +18,6 @@
 - [make_fixture()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_fixture.py#L127) (14 connections)
 - [process_drone_video.py](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py#L1) (13 connections)
 - [apply_h()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L68) (12 connections)
-- [read_table()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L457) (11 connections)
 - [test_tilted_gimbal_bias_is_small_but_present()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py#L264) (11 connections)
 - [load_layout()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L56) (10 connections)
 - [blur_ablation.py](file:///home/holetown/resource_aware_exploration/scripts/blur_ablation.py#L1) (10 connections)
@@ -27,9 +27,9 @@
 - [detect_blobs()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L117) (9 connections)
 - [fit_homography()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L89) (9 connections)
 - [write_csv()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L525) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/align_drone_robot_clock.py#L63) (8 connections)
 - [cmd_run()](file:///home/holetown/resource_aware_exploration/scripts/blur_ablation.py#L127) (8 connections)
-- [NadirCamera](file:///home/holetown/resource_aware_exploration/scripts/field/drone_fixture.py#L21) (8 connections)
-- *... and 121 more nodes in this community*
+- *... and 128 more nodes in this community*
 
 ## Class Diagram
 
@@ -62,6 +62,7 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py)
 - [/home/holetown/resource_aware_exploration/scripts/ask_local.py](file:///home/holetown/resource_aware_exploration/scripts/ask_local.py)
 - [/home/holetown/resource_aware_exploration/scripts/blur_ablation.py](file:///home/holetown/resource_aware_exploration/scripts/blur_ablation.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/align_drone_robot_clock.py](file:///home/holetown/resource_aware_exploration/scripts/field/align_drone_robot_clock.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/drone_fixture.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_fixture.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py)
@@ -73,8 +74,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 398 (49%)
-- INFERRED: 411 (51%)
+- EXTRACTED: 416 (50%)
+- INFERRED: 424 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

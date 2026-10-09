@@ -1,6 +1,6 @@
 # [convert() & build_images_manifest()] Cluster
 
-> 130 nodes · cohesion 0.03
+> 154 nodes · cohesion 0.02
 
 ## Key Concepts
 
@@ -21,15 +21,15 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L375) (10 connections)
 - [preflight()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L307) (10 connections)
 - [projection()](file:///home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py#L59) (8 connections)
+- [camera_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L34) (8 connections)
 - [quat_wxyz_to_matrix()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L23) (8 connections)
 - [interpolate_ned_pose()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L310) (8 connections)
 - [quat_wxyz_to_yaw_ned()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L181) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py#L38) (8 connections)
+- [grab()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L187) (7 connections)
 - [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L93) (7 connections)
 - [ned_pose_row_to_enu()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L185) (7 connections)
-- [_read_space_table()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L152) (7 connections)
-- [write_pipeline_config()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L620) (7 connections)
-- *... and 105 more nodes in this community*
+- *... and 129 more nodes in this community*
 
 ## Relationships
 
@@ -40,19 +40,22 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
+- [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_tilt_projection.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_tilt_projection.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
+- [/home/holetown/resource_aware_exploration/scripts/build_front_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/build_front_dataset.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
 - [/home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py](file:///home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
+- [/home/holetown/resource_aware_exploration/scripts/tt_mosaic.py](file:///home/holetown/resource_aware_exploration/scripts/tt_mosaic.py)
 
 ## Audit Trail
 
-- EXTRACTED: 381 (63%)
-- INFERRED: 224 (37%)
+- EXTRACTED: 435 (63%)
+- INFERRED: 251 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -257,3 +257,22 @@
 - **Fix:** read frames in increasing order with `grab()` up to the wanted index, then `read()`. See `s1_frame()` in
   `results/20261005_week08_presentation/make_ugv_samples.py`. ffmpeg is not installed on the desktop.
 - **Evidence:** the probe in the 2026-10-05 session; `real/real_ugv_ground_patches.png` shows frames 35 k–69 k.
+
+### Real drone patches: oblique frames misplace patches by 0.5–0.9 m without rectification (2026-10-08)
+- **What happened:** first full cut of session-3 drone patches: 2693 of 4320 checked views failed the independent check
+  (robot detected in the view frame, mapped back to odometry metres, vs odometry; gate 0.4 m).
+- **Cause:** the anchor frame's ground mapping was a flat similarity. The DJI gimbal is −70° (oblique) most of the flight,
+  so scale varies across the image; extrapolating 3–7 m from a fit over ±1.6 m drifts. Nadir views were fine.
+- **Found by:** splitting check errors by gimbal pitch — nadir median 0.147 m (90 % ≤ 0.4 m), oblique 0.642 m (19 %),
+  growing with distance (3–4 m: 0.33, 5–7 m: 0.85).
+- **Fix:** rectify the anchor frame to a virtual nadir view, K·Rx(δ)·K⁻¹ with δ = −(−90° − pitch) (sign −1), focal 2590 px
+  at 3840 (Mini 5 Pro spec) before the fit (`scripts/field/cut_drone_patches.py`).
+- **Evidence (oblique test 21:25:30–21:27:30, 2663 views):** sign −1: median 0.107 m, 97 % ≤ 0.4 m; sign +1: 1.380 m.
+  Focal 2200 / 2590 / 3000 px (sign −1): median 0.165 / 0.107 / 0.118 m — the spec value is best, not fine-tuned.
+
+### Real drone video: false robot detections when the camera is level; patch cache evicted needed frames (2026-10-08)
+- **False detections:** with the gimbal level (take-off/landing) the yellow-bar detector fired on other objects (the
+  remote controller at 21:40:20). Fix: a detection counts only with gimbal pitch ≤ −60° (cutter and dataset builder).
+  Detector precision on downward frames: 40/40 on a random contact sheet; recall 0.89.
+- **Cache bug:** 202 patches were `frames_missing`: frames were evicted below the NEXT patch's earliest frame, but
+  later patches (sorted by their last frame) can need earlier ones. Fix: evict below the suffix minimum.

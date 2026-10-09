@@ -2,12 +2,12 @@
   "hotspots": [
     {
       "label": "main()",
-      "risk": 0.708,
+      "risk": 0.707,
       "type": "FUNCTION"
     },
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.625,
+      "risk": 0.624,
       "type": "CLASS"
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "label": "build()",
-      "risk": 0.398,
+      "risk": 0.397,
       "type": "FUNCTION"
     },
     {
@@ -27,10 +27,10 @@
     }
   ],
   "blast_radius": {
-    "path": 129,
-    "OPEN": 89,
+    "path": 135,
+    "OPEN": 105,
     "save()": 44,
     "Grid": 44,
-    "convert()": 40
+    "load()": 43
   }
 }
