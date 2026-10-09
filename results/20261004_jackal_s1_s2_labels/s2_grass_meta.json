@@ -1,0 +1,49 @@
+{
+ "session": "s2_grass",
+ "tables": "datasets/field/20261004_jackal_outdoor_s2/20261004T215917Z_j100_0751_s2_grass_gravel_clean_v1/tables",
+ "passes": "experiments/20261004_jackal_outdoor_s2/passes.csv",
+ "idle_windows": [
+  {
+   "t0": 1791151222.0,
+   "t1": 1791151413.0,
+   "n": 191,
+   "P_W": 60.31
+  },
+  {
+   "t0": 1791151987.0,
+   "t1": 1791152088.0,
+   "n": 101,
+   "P_W": 60.89
+  },
+  {
+   "t0": 1791152127.0,
+   "t1": 1791152212.0,
+   "n": 85,
+   "P_W": 58.63
+  }
+ ],
+ "P_idle_W": 60.09,
+ "imu_rate_hz": 50.0,
+ "tilt_source": "imu_0/data orientation",
+ "mz_band_hz": [
+  1.0,
+  20.0
+ ],
+ "cmd_vel": true,
+ "lidar": true,
+ "counts": {
+  "patch_1.5m": 1241,
+  "segment_2.5m": 163
+ },
+ "settings": {
+  "slow": 0.3,
+  "turn_deg": 15.0,
+  "obs_height": 0.25,
+  "self_radius": 0.5,
+  "area_range": 10.0,
+  "cell": 0.5,
+  "view_min": 1.0,
+  "view_max": 3.0,
+  "all_motion": true
+ }
+}

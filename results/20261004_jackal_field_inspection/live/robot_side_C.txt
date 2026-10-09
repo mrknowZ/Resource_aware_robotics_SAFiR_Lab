@@ -1,0 +1,60 @@
+[INFO] [launch]: All log files can be found below /home/administrator/.ros/log/2026-09-26-17-47-40-770904-cpr-j100-0751-21259
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [21262]
+[realsense2_camera_node-1] [0m[INFO] [1790444861.137872195] [j100_0751.sensors.camera_0]: RealSense ROS v4.58.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.138121972] [j100_0751.sensors.camera_0]: Built with LibRealSense v2.58.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.138211126] [j100_0751.sensors.camera_0]: Running with LibRealSense v2.58.2[0m
+[realsense2_camera_node-1]  26/09 17:47:41,142 WARNING [140028869072448] (context.cpp:41) No valid configuration file found at : /home/administrator/.realsense-config.json loading defaults
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274571920] [j100_0751.sensors.camera_0]: Device with serial number 138422074035 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274714421] [j100_0751.sensors.camera_0]: Device with physical ID /sys/devices/pci0000:00/0000:00:14.0/usb2/2-4/2-4:1.0/video4linux/video0 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274760454] [j100_0751.sensors.camera_0]: Device with name Intel RealSense D435 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.275585162] [j100_0751.sensors.camera_0]: Device with port number 2-4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.275651917] [j100_0751.sensors.camera_0]: Device USB type: 3.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.276394309] [j100_0751.sensors.camera_0]: getParameters...[0m
+[INFO] [launch]: All log files can be found below /home/administrator/.ros/log/2026-09-26-17-47-40-770904-cpr-j100-0751-21259
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[realsense2_camera_node-1] [0m[INFO] [1790444861.274571920] [j100_0751.sensors.camera_0]: Device with serial number 138422074035 was found.
+[realsense2_camera_node-1] [0m[INFO] [1790444861.280474485] [j100_0751.sensors.camera_0]: Device Serial No: 138422074035[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.386531955] [j100_0751.sensors.camera_0]: Set ROS param depth_module.infra_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.508445017] [j100_0751.sensors.camera_0]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 480, FPS: 30[0m
+[realsense2_camera_node-1] [0m[INFO] [1790444861.543634387] [j100_0751.sensors.camera_0]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30[0m
+==
+/etc/clearpath/robot.yaml.bak_odom:39:  gps:
+/etc/clearpath/robot.yaml.codex-backup-20260820-1552:53:       imu1: sensors/gps_1/imu/data
+/etc/clearpath/robot.yaml.codex-backup-20260820-1552:85:  gps:
+/etc/clearpath/robot.yaml.pre-apply.20260807-210437:52:       imu1: sensors/gps_1/imu/data
+/etc/clearpath/robot.yaml.pre-apply.20260807-210437:84:  gps:
+gps_1.yaml
+lidar3d_0.yaml
+==
+/home/administrator/field_data:
+20260926_outdoor_s1
+
+/home/administrator/field_data/20260926_outdoor_s1/logs:
+realsense_20260926T174740Z.log
+field_data
+project_zero_ws
+build
+install
+log
+nawres
+onemap_minimal_wifi.log
+fastdds_robot.xml
+cyclonedds_robot.xml
+extract_frames3.log
+report_frames
+extract_frames3.py
+extract_frames2.log
+extract_frames2.py
+onemap_perception.log
+extract_frames.log
+extract_frames.py
+onemap_smoketest_bags
+analyze_bag.py
+__pycache__
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       913Mi        13Gi        12Mi       1.5Gi        14Gi
+ 21:07:06 up  1:53,  0 users,  load average: 0.39, 0.44, 0.44

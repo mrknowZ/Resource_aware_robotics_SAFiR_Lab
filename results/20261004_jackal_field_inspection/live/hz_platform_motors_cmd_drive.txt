@@ -1,0 +1,37 @@
+average rate: 49.078
+	min: 0.000s max: 0.042s std dev: 0.00832s window: 50
+average rate: 49.277
+	min: 0.000s max: 0.068s std dev: 0.01024s window: 100
+average rate: 49.511
+	min: 0.000s max: 0.068s std dev: 0.00836s window: 150
+average rate: 49.629
+	min: 0.000s max: 0.068s std dev: 0.00724s window: 200
+average rate: 49.701
+	min: 0.000s max: 0.068s std dev: 0.00648s window: 250
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 91, in main
+    rc = extension.main(parser=parser, args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/command/topic.py", line 41, in main
+    return extension.main(args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/verb/hz.py", line 96, in main
+    return main(args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/verb/hz.py", line 111, in main
+    return _rostopic_hz(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/verb/hz.py", line 286, in _rostopic_hz
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/ros/humble/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.18.20', 'console_scripts', 'ros2')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 97, in main
+    rc = str(e)
+KeyboardInterrupt

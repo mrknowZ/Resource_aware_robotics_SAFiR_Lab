@@ -1,0 +1,82 @@
+{
+ "costmap": [
+  {
+   "loc": "Region A",
+   "straight": 24.07,
+   "planned": 1.22
+  },
+  {
+   "loc": "Location C",
+   "straight": 24.74,
+   "planned": 2.01
+  },
+  {
+   "loc": "Location D",
+   "straight": 15.05,
+   "planned": 1.98
+  },
+  {
+   "loc": "Field E",
+   "straight": 20.7,
+   "planned": 0.05
+  }
+ ],
+ "passes": [
+  {
+   "name": "A-P1 out",
+   "surface": "Asphalt",
+   "dir": "outbound",
+   "power": 84.4,
+   "mz": 0.276
+  },
+  {
+   "name": "A-P2 out",
+   "surface": "Asphalt",
+   "dir": "outbound",
+   "power": 93.8,
+   "mz": 0.248
+  },
+  {
+   "name": "A-P3 back",
+   "surface": "Asphalt",
+   "dir": "return",
+   "power": 99.9,
+   "mz": 0.25
+  },
+  {
+   "name": "G-P1 out",
+   "surface": "Grass",
+   "dir": "out",
+   "power": 105.7,
+   "mz": 0.532
+  },
+  {
+   "name": "G-P2 back",
+   "surface": "Grass",
+   "dir": "back",
+   "power": 127.6,
+   "mz": 0.619
+  },
+  {
+   "name": "G-P3 out",
+   "surface": "Grass",
+   "dir": "out",
+   "power": 107.7,
+   "mz": 0.596
+  },
+  {
+   "name": "G-P4 back",
+   "surface": "Grass",
+   "dir": "back",
+   "power": 123.5,
+   "mz": 0.693
+  },
+  {
+   "name": "G-P5 back",
+   "surface": "Grass",
+   "dir": "back",
+   "power": 124.7,
+   "mz": 0.603
+  }
+ ]
+}

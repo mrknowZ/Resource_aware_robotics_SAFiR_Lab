@@ -2448,6 +2448,14 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Deviations: plain `ros2 bag record` on the robot; `imu_0_link` TF conflict present; D435 via manual `rs_launch.py`, no extrinsics; one surface; no UAV video; lane tape length not measured.
 - Evidence: [experiment](../../experiments/20260926_jackal_outdoor_s1/README.md), [results](../../results/20260926_jackal_outdoor_s1/README.md); dataset release `field-outdoor-s1-20260926`.
 
+## 2026-10-04 — Jackal live inspection + independent check of outdoor session 1
+
+- Branch `field/jackal-inspection-20261004`; field laptop → robot `cpr-j100-0751` over Ethernet; read-only (no publishing, no config change); robot indoors, parked.
+- Live: IMU/odom/joint_states/motor feedback 50 Hz; power and BMS 1 Hz; VLP16 9.9 Hz; `gps_0` NMEA running, status −1 indoors; GQ7 `gps_1` not on USB (driver exits at boot); D435 (no IMU) on USB with no driver; robot clock 3.49 s behind laptop, unsynchronized; `imu_0_link` double parent persists.
+- Session 1 recheck (numpy, from clean_v1 tables): 291.7 m driven, 561.8 s moving; battery 63.4 W parked vs 99.4 W moving; per-side motor current sum tracks MCU drive current (r = 0.80, ratio 0.97), so it works as a 50 Hz power proxy; right motor ≈ 2× left current; no negative current; GPS standalone σ ≈ 3.8 m with gaps up to 33 s; one surface only.
+- CPU/GPU/RAM/temperature of the robot not logged (load 0.4, 14 GB free RAM at inspection).
+- Evidence: [report](../../results/20261004_jackal_field_inspection/FIELD_REPORT.md), [outdoor plan](../../results/20261004_jackal_field_inspection/OUTDOOR_PLAN.md), script `scripts/field/check_outdoor_tables.py`.
+
 ## 2026-10-04 — Jackal outdoor session 2 (real robot, grass slope)
 
 - Branch `field/outdoor-s2-20261004`; robot `cpr-j100-0751`; human PS4 teleop, no planner; recorded on the robot.
@@ -2463,3 +2471,13 @@ See [Current Status](CURRENT_STATUS.md#dinov3-aerial-demo--completed-2026-09-15)
 - Metrics: idle 57 W; driving 98–120 W; max pitch 26.8°, roll 21.2°; battery 25.47 → 24.86 V (ended on low battery). CPU/GPU/RAM/temperature not logged.
 - Deviations: surfaces per stretch, drone altitude/files/sync, tape lengths, robot geometry and e-stop test not logged during the session; one speed only.
 - Evidence: [session notes](../../experiments/20261007_jackal_outdoor_s3/SESSION_NOTES.md); data in release `field-outdoor-s3-20261007`.
+## 2026-10-04 — Real Jackal labels for sessions 1 (asphalt) and 2 (grass), supervisor's input/output list
+
+- Branch `field/jackal-s1-s2-labels-20261004`; offline on the desktop; real robot data (j100_0751); no robot contact.
+- Result: **labels built for both sessions with the same code** (per 1.5 m patch and 2.5 m segment: time, battery and
+  motor energy, Mz 1–20 Hz, Mω, v_ref vs wheel speed, roll/pitch, gyro peaks, LiDAR d_min and area, D435 frames).
+  Grass (out, matched pitch) vs asphalt: Mz +0.33 (≈ 2.2×), Mω +0.13 (≈ 2.8×), motor energy ≈ +60 %; uphill on grass
+  adds energy (+113 J per 2.5 m) but hardly vibration. One site per surface on different days → not a validated terrain
+  result. Speed loss not measurable (wheel odometry, no drone); no gravel, no drone video.
+- Releases verified by SHA256; s2 LiDAR converted with velodyne_pointcloud; clock offsets fitted (s2 ≈ −3.46 s).
+- Evidence: [results](../../results/20261004_jackal_s1_s2_labels/README.md), [worklog](../../results/20261004_jackal_s1_s2_labels/WORKLOG.md).

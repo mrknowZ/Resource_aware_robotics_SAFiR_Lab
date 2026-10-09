@@ -197,3 +197,16 @@
   checked each capture gate. See `results/20261007_time_area_gate/area_scores.json` and `AUDIT.json`.
 - **Fix/status:** retain the earlier all-cell 2/10 FAIL, investigate the speed gate and d_min offset, then register
   another untouched-layout test if area acceptance is still needed. Do not relabel this run as PASS.
+### DINOv3 on a whole large top view shows image position, not terrain; use per-patch pooled features (2026-10-06)
+
+- **What happened:** the held-out-track top view (580 × 900 px) was run through DINOv3 in one pass at 576 × 896 px.
+  The PCA colours and the 6 k-means groups followed position in the picture (left/right/top bands). They did not pick
+  out the rock or gravel strips. The 224 px demo (`scripts/dinov3_demo/run_pipeline.sh`) is too coarse here: 14 × 14
+  cells of about 2 × 3 m.
+- **Why:** not root-caused. The likely cause is that one whole-scene pass mixes context and position across the
+  image. Our models never see it that way: they get one 1.5 m patch at a time.
+- **Fix:** do it the way the pipeline does. Cut 1.5 m patches at the training resolution (64 px), resize each to
+  224 px, then mean-pool its DINOv3 patch tokens (`ml/dinov3/features.py::pooled_features`), and run PCA / k-means
+  over the patches. The rock and gravel strips, trees and shadows then form separate groups without any labels.
+- **Where:** `results/20261005_week08_presentation/topview/features_patches.py`. Evidence: `dino_patches/figure.png`.
+  The whole-image attempt was not kept.
