@@ -139,3 +139,32 @@ labels or the selection change.
   ResNet18, Mz, 1 seed per d (GPU budget).
 - **Expectation stated now:** the front camera should be worse than the drone, as in the paper. If it is not, the
   first suspect is the estimated mount calibration, not the paper.
+
+## Addendum E — 2026-10-10, written before any of these runs (user: "start the work", options A + B + sensitivity)
+**A. Terrain geometry from the drone video (photogrammetry), as in the paper's future work (§V).**
+- **Reconstruction:** COLMAP SfM (pycolmap 4.2.1, `.venv-photo/`) on downward drone frames of each corridor.
+  - Align to odometry with the per-frame odometry→pixel mappings (`build_odom_mosaic.frame_mappings`).
+  - Height map at 0.25 m; per patch: slope along the heading, cross-slope, height range, roughness (residual sd).
+  - These are computed from drone imagery only, i.e. features known before driving.
+- **Gate A (must pass before any training with geometry):** along the driven path, the drone-derived slope along the
+  heading must agree with the robot's IMU mean pitch on the same patches: Spearman ρ ≥ 0.5 on R1 and on R2
+  separately.
+  - If it fails, geometry is reported as not usable and NOT trained on.
+  - The IMU pitch is a label, never an input.
+- **If gate A passes:** ResNet18 + geometry (image → backbone; geometry features concatenated before the head), and
+  a geometry-only ridge. Same folds and gates as Addendum C, on v4 (Mz, Mω, Mp).
+
+**B. Drone + front camera together** (paired 885 patches, folds `folds_pair_blocks5.json`):
+- (B1) Ensemble: the mean of the existing out-of-fold drone and front predictions (ResNet18). No new training.
+- (B2) Fused input: one image = drone patch | front patch side by side (each view 128 px), ResNet18, same protocol.
+  Views are random drone × front pairs.
+- Gates G1/G2 as before. The comparison against drone-only and front-only uses a paired block bootstrap.
+
+**C. Camera-mount sensitivity:**
+- Front patches re-cut with height {0.45, 0.55} m × tilt {+2.0, +5.0}° up (estimate 0.50 m, 3.5° up).
+- ResNet18, Mz, 3 seeds, the same paired patches and folds.
+- **Conclusion rule:** if every variant's front − drone RMSE difference has the same sign and lies within the CI of
+  the main run, the drone/front conclusion does not depend on the mount estimate.
+
+The GPU driver user-space library was auto-upgraded on 2026-10-10 06:57 (`nvidia-smi` fails until a reboot); CUDA
+compute was tested OK. Recorded here in case timings differ.
