@@ -30,6 +30,10 @@ Standing rules from the user:
   Small changes: ask first. Message = problem, cause, fix. Stage by path, never
   large data (captures, datasets, checkpoints, weights), no AI attribution
   lines, push only when the user asks.
+- **GPU first:** if a computation can run on the GPU (training, inference, optical flow, feature extraction/matching,
+  3D reconstruction, large image processing), run it on the GPU. Check GPU support before starting any heavy job; use
+  the CPU only when no GPU path exists, and say so and why. After starting, check the log for "falling back to CPU"
+  warnings. (User rule, 2026-10-10.)
 - `rae backup` is the user's backup command. AI agents never run it unless the
   user explicitly asks for a backup; agents commit by path as described above.
 - **At the end of every session, overwrite `docs/HANDOFF.md`** (under one page):
