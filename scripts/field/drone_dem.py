@@ -58,7 +58,7 @@ def main():
     ap.add_argument('--min-pts', type=int, default=2); ap.add_argument('--work-width', type=int, default=1920)
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     summ = json.load(open(Path(a.sfm) / 'sfm_summary.json'))
-    rec = pycolmap.Reconstruction(str(Path(a.sfm) / 'sparse' / summ['best']))
+    rec = pycolmap.Reconstruction(str(Path(a.sfm) / summ.get('sparse_dir', 'sparse') / summ['best']))
     trk = np.load(a.track); tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
     off = json.load(open(a.clock))['offset_s']; od = read_table(a.odom)
     chk = {int(r['frame']): int(r['flag']) for r in csv.DictReader(open(a.check))}
