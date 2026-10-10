@@ -94,3 +94,36 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
 - 20:50 Detailed report for the supervisor: `docs/reports/Detailed_Report_Trajectory_Model_2026-10-06.{docx,pdf}`
   (11 pages; copies in `~/Desktop/ali/`): requested outputs vs results, test design, results with figures, demo,
   7-step plan status, energy, paper context, problems, next steps. Generator `docs/reports/build_detailed_report_2026-10-06.js` (npm docx).
+- 21:30 Full research-paper draft (16 pages, 10 figures, 7 tables, 9 references) at the user's request, NOT committed
+  (user: do not commit): `~/Desktop/ali/Research_Paper_2026-10-06/` (docx, pdf, generator build_paper.js). Covers the
+  reproduction (Table I with three camera conditions, Fig. 3–5, blur/leak, Mp), held-out planner drives, energy
+  validation, trajectory-outcome model and test, exploratory real Jackal labels, limitations, integrity statement.
+- 22:10 **Area failure explained** (post-hoc; verdict stays FAIL): the label counted every LiDAR cell, 10–17 % of which
+  lie outside the drone survey the predictor uses; on the survey region, predictions are within 8 % on all 8 completed
+  drives (2 stalled drives miss). KB `evaluation.md`; commit 2970157.
+- 22:32 **Step 6 pre-registered** (744e797): driven test of the multi-objective planner's trade-off curve — 4 sweep
+  paths (fast 33.5 m, balanced 38.5 m, vibration_safe 40.8 m, vibration_close 42.4 m) × 3 rounds on the held-out layout;
+  planner + sweep committed with it. Not driven yet: the simulator had been closed; waiting for the user.
+- 22:40 Field session 3 plan: `docs/plans/FIELD_SESSION3_PLAN_2026-10-06.md` (drone + cones, 2 sites per surface
+  interleaved, 3 speeds, idle, slope, obstacle, human-driven straight vs planned, robot geometry).
+- 23:00–00:15 **Parallel agents (user request "make multiple agents")**: energy root cause (606c9a8: Chaos suspension
+  slope blending carries the climb; wheels see ≈ v/4.47 of it), area-label option + stall analysis (27f708b), robot
+  inventory (Husky 500 kg in sim ≈ 10× real; Jackal asset exists, never driven; no Warthog), battery model with
+  Jackal fit (fcd9286: R_int 0.0706 Ω, idle 61.3 W; drive efficiency not identifiable).
+- 23:15 Step 6 run 1 (98debae): controller with look-ahead 1.5 m left the planned paths → H1, H3 fail; H2 pass.
+- 00:14 **Step 6 run 2** (look-ahead 3 m, amendment A2): vibration pass (−79 … −94 %), clearance pass (1.64 vs
+  2.77 m), time FAIL (shortest path through rock is the slowest; planner assumes speed ratio 1).
+- 2026-10-08 **Session 3 drone video in hand** (DJI Mini 5 Pro, 17 min 4K, nadir/oblique, robot visible in every
+  downward frame; asphalt, sidewalk, grass, gravel). Per-frame GPS/attitude telemetry decoded from the MP4; file clock
+  off by ≈ −400 s vs robot (to be aligned from the video). Plan for matched drone patches + readings:
+  `docs/plans/S3_DRONE_PATCH_DATASET_PLAN_2026-10-08.md`. Video → `experiments/20261007_jackal_outdoor_s3/drone/`.
+- 2026-10-09 **First REAL drone-patch training** (768 patches, 29 spatial blocks, preregistered): Mz — all models beat
+  the constant, none beats surface type; Mω — ResNet18 beats constant AND surface oracle (−0.0071 [−0.0112, −0.0026]);
+  no DINO advantage. One day/area/speed; surfaces eyeballed. `results/20261008_jackal_s3_drone_patches/RESULTS.md` (fb959ad).
+- 2026-10-09 **Second drone video (R2 grass field) added → 982 real patches.** All models beat the constant, none beats
+  surface type (the R1-only ResNet18 Mω advantage did not replicate). New-site test (train R1 → test R2 grass): Mz
+  fails; Mω ResNet18 passes only via level (Spearman 0.12). No DINO advantage. RESULTS.md Addendum A.
+- 2026-10-10 **Full verification + v3 + deployment prep** (user: no new session). Every frame (50 877; robot vs odometry
+  median ~2 cm), reading (3 286; no gaps, 137 driving artefacts) and patch (982 by eye) checked. v3 = 952 patches:
+  models beat constant, still not surface type. Drone maps + cost maps + routes prepared (R1 least-cost −14 % predicted
+  vibration); GNSS/odometry disagree by metres → no global waypoints. Supervised route test is the next gate.
