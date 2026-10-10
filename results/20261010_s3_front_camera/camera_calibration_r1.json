@@ -1,0 +1,21 @@
+{
+ "height_m": 0.47,
+ "forward_offset_m": 0.163,
+ "mount_pitch_deg": -2.0,
+ "mount_roll_deg": 0.5,
+ "mount_yaw_deg": 0.25,
+ "ncc_fit": 0.16,
+ "n_fit": 19,
+ "ncc_check": 0.085,
+ "n_check": 20,
+ "ncc_check_nominal_level_mount": 0.06,
+ "intrinsics": {
+  "fx": 608.0198974609375,
+  "fy": 606.8004760742188,
+  "cx": 324.7532958984375,
+  "cy": 245.7306213378906,
+  "width": 640,
+  "height": 480
+ },
+ "note": "positive pitch = camera tilted down; ground assumed flat; robot roll/pitch from imu_0/data per frame"
+}

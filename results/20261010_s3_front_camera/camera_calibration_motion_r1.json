@@ -1,0 +1,18 @@
+{
+ "height_m": 0.686,
+ "mount_pitch_deg": 0.0,
+ "mount_roll_deg": -0.34,
+ "median_reproj_px_fit": 6.66,
+ "median_reproj_px_check": 8.945,
+ "median_reproj_px_check_nominal": 10.679,
+ "n_fit": 54,
+ "n_check": 53,
+ "check_error_if_height_scaled": {
+  "h x0.8": 9.712,
+  "h x0.9": 9.396,
+  "h x1.1": 8.576,
+  "h x1.2": 8.452
+ },
+ "gap_s": 0.4,
+ "note": "plane-induced homography from odometry motion; positive pitch = down; forward offset fixed at 0.20 m"
+}

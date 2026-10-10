@@ -119,3 +119,23 @@ labels or the selection change.
 - **Known confound, stated before training:** energy depends strongly on slope (session 2). Packed gravel has the
   lowest energy (median 76 J), possibly because that ground is downhill. The Mp results are reported with the
   within-surface Spearman against mean pitch.
+
+## Addendum D — 2026-10-10, written before training: drone vs front camera (paper Table I, Figs. 3 and 4)
+- **Front-camera (UGV) BEV patches.** `scripts/field/cut_front_camera_patches.py` uses the D435 colour frames, flat
+  ground and IMU roll/pitch per frame (paper §III-B).
+  - The mount was **estimated, not measured** (`results/20261010_s3_front_camera/camera_calibration_used.json`):
+    height 0.50 m and tilt 3.5° up, from homography decomposition of 62 frame pairs (height IQR 0.45–0.70 m). Error in
+    the mount shifts and stretches the far patches; this is a known limitation.
+- **Paired datasets** (`datasets/20261010_jackal_s3_pair_{drone,front,front_all}/`): 885 v4 patches that have a front
+  view ≤ 5 m (paper rule); identical labels, blocks and folds (`folds_pair_blocks5.json`).
+  - front = views ≤ 5 m, canonical = nearest view.
+  - front_all = all views 1–10 m.
+- **Table I runs:** drone vs front × Mz, Mω, Mp (E_motor_J) × ResNet18 (the paper's model). DINOv2 and DINOv3 are run
+  for Mz only (GPU budget). Same protocol.
+  - Primary comparison: paired block bootstrap of RMSE(front) − RMSE(drone), all patches and per surface.
+  - The paper's headline: 100 × (front − drone) / front.
+- **Fig. 3:** front_all, ResNet18, Mz, `--test-all-views`; RMSE per 1 m distance bin.
+- **Fig. 4:** drone patches blurred vertically with σ from the real D435 geometry (`blur_table_test/`), d = 0, 2–10 m;
+  ResNet18, Mz, 1 seed per d (GPU budget).
+- **Expectation stated now:** the front camera should be worse than the drone, as in the paper. If it is not, the
+  first suspect is the estimated mount calibration, not the paper.
