@@ -168,3 +168,26 @@ labels or the selection change.
 
 The GPU driver user-space library was auto-upgraded on 2026-10-10 06:57 (`nvidia-smi` fails until a reboot); CUDA
 compute was tested OK. Recorded here in case timings differ.
+
+## Addendum F — 2026-10-10, written before running (next aspects after addendum E)
+1. **Fused drone|front, new field:** train on R1, test on all of R2 (`folds_r1_to_r2.json`, field `stretch`). ResNet18,
+   3 seeds, Mz / Mω / E_motor_J on `datasets/20261010_jackal_s3_pair_fused/`. Gates as in Addendum A (secondary): G1
+   vs the R1 training mean, G2 vs R1's grass mean.
+2. **EXPLORATORY (not confirmatory), drone slope.** Gate A was borderline (ρ 0.47–0.48 at 1.5 m, 0.51–0.53 at 3 m),
+   so slope is tested only as exploratory, with the 3 m features (slope_along, slope_cross, rough).
+   - Out-of-fold ridge on the paired folds: (a) the surface oracle + slope vs the surface oracle alone; (b) the fused
+     prediction + slope vs fused alone. Ridge α = 1.0, features standardised on the training fold.
+   - Slope outliers: |slope| > 30° is set to missing (filled with the training-fold median). The threshold was chosen
+     before looking at labels: the drone's slope sd is 17–20° on R1 against the IMU pitch sd of 2.7°, so values over
+     30° are reconstruction failures.
+3. **Route-level model (the professor's input/output list).**
+   - Route chunks: consecutive 10 m and 20 m stretches of the driven paths of the 885 paired patches, chunked within
+     each recording and stretch. Turns are kept.
+   - Measured per chunk: time T, motor energy E (sum of the non-overlapping 1.5 m patches), mean Mz.
+   - Predicted per chunk from the out-of-fold patch predictions (pair_fused, pair_drone):
+     - E = sum of patch predictions;
+     - Mz = mean of patch predictions;
+     - T = length / mean commanded speed (image-free).
+   - Baselines: (i) length × the training mean energy per metre (image-free); (ii) the surface oracle summed along the
+     chunk.
+   - Error: RMSE per chunk with a block bootstrap, reported for 10 m and 20 m. The Mz chunk test is reported likewise.
