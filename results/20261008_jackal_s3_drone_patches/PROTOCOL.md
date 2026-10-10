@@ -103,3 +103,19 @@ the step-4 track (fit_rms 15 vs 8, no_valid_view 92 vs 68). Chaining 4× more fr
 anchor fit accumulates error. v3 therefore uses the verified step-4 cuts (`views_0016.json` / `views_0022.json` of
 `20261009_jackal_s3_drone_r1r2`, people screen v2). The step-1 tracks are still used for the per-frame robot check
 (exclusion rule ii). The decision was made from quality-check counts only; no labels or results were looked at.
+
+## Addendum C — 2026-10-10, written before training (paper-remaining plan, Phase 1)
+Plan: `docs/plans/PAPER_REMAINING_WORK_PLAN_2026-10-10.md`. Same patches, views, exclusions and blocks as v3. Only the
+labels or the selection change.
+- **v4** (`datasets/20261010_jackal_s3_drone_v4/`, 952 patches, 28 blocks):
+  - labels smoothed with the paper's N(0, 0.5²) along each run (`labels_smooth05/`);
+  - targets Mz, Mω and **Mp = E_motor_J** (∫ V_batt · (I_L + I_R) at 50 Hz over the patch window). E_motor_J is
+    chosen before training because the battery power is only logged at 1 Hz.
+  - Folds: `folds_v4_blocks5.json`.
+- **v4s** (`…_v4s/`, 824 patches, 27 blocks): v4 minus turning patches (heading change > 15°), as in the paper's
+  straight-only filter. Targets Mz and Mω; folds `folds_v4s_blocks5.json`.
+- **Protocol and gates as in Addendum B** (paper protocol, ResNet18 / DINOv2 / DINOv3, 3 seeds, G1 vs constant,
+  G2 vs surface oracle, block bootstrap).
+- **Known confound, stated before training:** energy depends strongly on slope (session 2). Packed gravel has the
+  lowest energy (median 76 J), possibly because that ground is downhill. The Mp results are reported with the
+  within-surface Spearman against mean pitch.
