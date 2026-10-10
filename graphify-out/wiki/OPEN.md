@@ -1,6 +1,6 @@
 # OPEN
 
-> God node · 119 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L13)
+> God node · 121 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L13)
 
 ## Call Trace Diagram
 
@@ -248,42 +248,44 @@ sequenceDiagram
     participant P239 as main()
     participant P240 as main()
     participant P241 as main()
-    participant P242 as _write_ppm()
-    participant P243 as main()
+    participant P242 as main()
+    participant P243 as _write_ppm()
     participant P244 as main()
-    participant P245 as patch_m_per_px()
-    participant P246 as rebase_pose_file()
-    participant P247 as read_power()
-    participant P248 as main()
+    participant P245 as main()
+    participant P246 as patch_m_per_px()
+    participant P247 as rebase_pose_file()
+    participant P248 as read_power()
     participant P249 as main()
     participant P250 as main()
-    participant P251 as sha256()
-    participant P252 as test_patches_match_ground_truth_texture()
-    participant P253 as read_active_settings()
-    participant P254 as _write_power()
-    participant P255 as .test_existing_results_json_schema()
-    participant P256 as .test_existing_results_latex_table_syntax()
-    participant P257 as main()
-    participant P258 as write_csv()
-    participant P259 as _write()
-    participant P260 as main()
-    participant P261 as fig_registration()
-    participant P262 as main()
+    participant P251 as main()
+    participant P252 as sha256()
+    participant P253 as test_patches_match_ground_truth_texture()
+    participant P254 as read_active_settings()
+    participant P255 as _write_power()
+    participant P256 as .test_existing_results_json_schema()
+    participant P257 as .test_existing_results_latex_table_syntax()
+    participant P258 as main()
+    participant P259 as write_csv()
+    participant P260 as _write()
+    participant P261 as main()
+    participant P262 as fig_registration()
     participant P263 as main()
-    participant P264 as open_reader()
-    participant P265 as tick()
-    participant P266 as tick()
-    participant P267 as load_poses()
-    participant P268 as write_csv()
-    participant P269 as load()
-    participant P270 as .__init__()
-    participant P271 as main()
-    participant P272 as write_json()
-    participant P273 as .test_existing_results_png_dpi_and_dimensions()
-    participant P274 as .__init__()
-    participant P275 as rd()
-    participant P276 as write_csv()
-    participant P277 as test_module_is_numpy_only()
+    participant P264 as route()
+    participant P265 as main()
+    participant P266 as open_reader()
+    participant P267 as tick()
+    participant P268 as tick()
+    participant P269 as load_poses()
+    participant P270 as write_csv()
+    participant P271 as load()
+    participant P272 as .__init__()
+    participant P273 as main()
+    participant P274 as write_json()
+    participant P275 as .test_existing_results_png_dpi_and_dimensions()
+    participant P276 as .__init__()
+    participant P277 as rd()
+    participant P278 as write_csv()
+    participant P279 as test_module_is_numpy_only()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -866,10 +868,12 @@ sequenceDiagram
     P198-->>- P0: return
     P0->>+ P199: calls
     P199-->>- P0: return
-    P0->>+ P91: calls
-    P91-->>- P0: return
     P0->>+ P241: calls
     P241-->>- P0: return
+    P0->>+ P91: calls
+    P91-->>- P0: return
+    P0->>+ P242: calls
+    P242-->>- P0: return
     P0->>+ P92: calls
     P92-->>- P0: return
     P0->>+ P93: calls
@@ -878,14 +882,12 @@ sequenceDiagram
     P97-->>- P0: return
     P0->>+ P200: calls
     P200-->>- P0: return
-    P0->>+ P242: calls
-    P242-->>- P0: return
     P0->>+ P243: calls
     P243-->>- P0: return
-    P0->>+ P201: calls
-    P201-->>- P0: return
     P0->>+ P244: calls
     P244-->>- P0: return
+    P0->>+ P201: calls
+    P201-->>- P0: return
     P0->>+ P245: calls
     P245-->>- P0: return
     P0->>+ P246: calls
@@ -894,20 +896,20 @@ sequenceDiagram
     P247-->>- P0: return
     P0->>+ P248: calls
     P248-->>- P0: return
-    P0->>+ P124: calls
-    P124-->>- P0: return
     P0->>+ P249: calls
     P249-->>- P0: return
+    P0->>+ P124: calls
+    P124-->>- P0: return
     P0->>+ P250: calls
     P250-->>- P0: return
     P0->>+ P251: calls
     P251-->>- P0: return
+    P0->>+ P252: calls
+    P252-->>- P0: return
     P0->>+ P125: calls
     P125-->>- P0: return
     P0->>+ P126: calls
     P126-->>- P0: return
-    P0->>+ P252: calls
-    P252-->>- P0: return
     P0->>+ P253: calls
     P253-->>- P0: return
     P0->>+ P254: calls
@@ -920,14 +922,14 @@ sequenceDiagram
     P257-->>- P0: return
     P0->>+ P258: calls
     P258-->>- P0: return
-    P0->>+ P205: calls
-    P205-->>- P0: return
     P0->>+ P259: calls
     P259-->>- P0: return
-    P0->>+ P206: calls
-    P206-->>- P0: return
+    P0->>+ P205: calls
+    P205-->>- P0: return
     P0->>+ P260: calls
     P260-->>- P0: return
+    P0->>+ P206: calls
+    P206-->>- P0: return
     P0->>+ P261: calls
     P261-->>- P0: return
     P0->>+ P262: calls
@@ -940,16 +942,16 @@ sequenceDiagram
     P265-->>- P0: return
     P0->>+ P266: calls
     P266-->>- P0: return
+    P0->>+ P267: calls
+    P267-->>- P0: return
+    P0->>+ P268: calls
+    P268-->>- P0: return
     P0->>+ P158: calls
     P158-->>- P0: return
     P0->>+ P165: calls
     P165-->>- P0: return
     P0->>+ P209: calls
     P209-->>- P0: return
-    P0->>+ P267: calls
-    P267-->>- P0: return
-    P0->>+ P268: calls
-    P268-->>- P0: return
     P0->>+ P269: calls
     P269-->>- P0: return
     P0->>+ P270: calls
@@ -968,6 +970,10 @@ sequenceDiagram
     P276-->>- P0: return
     P0->>+ P277: calls
     P277-->>- P0: return
+    P0->>+ P278: calls
+    P278-->>- P0: return
+    P0->>+ P279: calls
+    P279-->>- P0: return
 ```
 
 ## Connections by Relation

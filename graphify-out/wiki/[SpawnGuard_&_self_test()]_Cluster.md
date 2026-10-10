@@ -1,10 +1,9 @@
 # [SpawnGuard & self_test()] Cluster
 
-> 104 nodes · cohesion 0.04
+> 97 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [.update()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L321) (63 connections)
 - [SpawnGuard](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L698) (22 connections)
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
@@ -29,7 +28,8 @@
 - [SettleTracker](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L310) (7 connections)
 - [.confirm_hover()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1189) (7 connections)
 - [.vnote()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L716) (7 connections)
-- *... and 79 more nodes in this community*
+- [.release()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L499) (7 connections)
+- *... and 72 more nodes in this community*
 
 ## Class Diagram
 
@@ -98,14 +98,13 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
-- [/home/holetown/resource_aware_exploration/scripts/pc_registration_check.py](file:///home/holetown/resource_aware_exploration/scripts/pc_registration_check.py)
 - [/home/holetown/resource_aware_exploration/scripts/spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py)
 - [/home/holetown/resource_aware_exploration/scripts/verify_control_clock.py](file:///home/holetown/resource_aware_exploration/scripts/verify_control_clock.py)
 
 ## Audit Trail
 
-- EXTRACTED: 448 (82%)
-- INFERRED: 100 (18%)
+- EXTRACTED: 428 (93%)
+- INFERRED: 34 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

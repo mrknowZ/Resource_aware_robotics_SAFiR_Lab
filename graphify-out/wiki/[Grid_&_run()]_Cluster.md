@@ -1,6 +1,6 @@
 # [Grid & run()] Cluster
 
-> 197 nodes · cohesion 0.02
+> 193 nodes · cohesion 0.02
 
 ## Key Concepts
 
@@ -22,14 +22,14 @@
 - [cmd_reproduce()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L151) (13 connections)
 - [cmd_validate()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L153) (12 connections)
 - [survey_height_map()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L128) (12 connections)
-- [nadir_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L263) (12 connections)
 - [geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L1) (12 connections)
 - [plan()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L225) (12 connections)
 - [score_path()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L266) (12 connections)
 - [cmd_plans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L86) (11 connections)
 - [plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L1) (11 connections)
 - [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L192) (10 connections)
-- *... and 172 more nodes in this community*
+- [.cell_of()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L158) (9 connections)
+- *... and 168 more nodes in this community*
 
 ## Class Diagram
 
@@ -97,7 +97,6 @@ classDiagram
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
@@ -110,8 +109,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 535 (55%)
-- INFERRED: 431 (45%)
+- EXTRACTED: 528 (55%)
+- INFERRED: 424 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

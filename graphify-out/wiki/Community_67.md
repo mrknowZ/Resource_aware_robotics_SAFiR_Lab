@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [extract_points_npz.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py#L1) (0 connections)
+- [setup.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/setup.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_points_npz.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/setup.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/setup.py)
 
 ## Audit Trail
 

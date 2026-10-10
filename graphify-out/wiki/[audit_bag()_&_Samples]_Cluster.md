@@ -1,6 +1,6 @@
 # [audit_bag() & Samples] Cluster
 
-> 41 nodes · cohesion 0.11
+> 40 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (12 connections)
 - [Samples](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L94) (10 connections)
-- [write_json()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L32) (10 connections)
 - [config()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L19) (10 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L403) (9 connections)
 - [assess()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L185) (8 connections)
@@ -29,7 +28,8 @@
 - [test_samples_detect_invalid_imu_and_timing()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L101) (5 connections)
 - [recorder_command()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L329) (4 connections)
 - [test_battery_empty_frame_is_valid_but_bad_calibration_is_not()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L170) (4 connections)
-- *... and 16 more nodes in this community*
+- [utc()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L28) (3 connections)
+- *... and 15 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,8 +55,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 143 (64%)
-- INFERRED: 81 (36%)
+- EXTRACTED: 141 (66%)
+- INFERRED: 73 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

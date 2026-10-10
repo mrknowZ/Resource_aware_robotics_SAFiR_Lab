@@ -5,8 +5,8 @@
 
 ## Core Abstractions (God Nodes)
 1. `path` (147 edges)
-2. `OPEN` (119 edges)
-3. `load()` (53 edges)
+2. `OPEN` (121 edges)
+3. `load()` (55 edges)
 4. `save()` (44 edges)
 5. `Grid` (44 edges)
 6. `convert()` (40 edges)

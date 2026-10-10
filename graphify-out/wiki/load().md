@@ -1,6 +1,6 @@
 # load()
 
-> God node · 53 connections · [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39)
+> God node · 55 connections · [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L39)
 
 ## Call Trace Diagram
 
@@ -228,20 +228,22 @@ sequenceDiagram
     participant P219 as main()
     participant P220 as main()
     participant P221 as main()
-    participant P222 as lidar_scan_outcomes()
-    participant P223 as main()
-    participant P224 as read_active_settings()
-    participant P225 as .test_existing_results_json_schema()
-    participant P226 as load_frames()
-    participant P227 as .__init__()
-    participant P228 as main()
-    participant P229 as tick()
-    participant P230 as tick()
-    participant P231 as .__init__()
-    participant P232 as .scan()
-    participant P233 as main()
-    participant P234 as main()
-    participant P235 as .__init__()
+    participant P222 as main()
+    participant P223 as lidar_scan_outcomes()
+    participant P224 as main()
+    participant P225 as read_active_settings()
+    participant P226 as .test_existing_results_json_schema()
+    participant P227 as load_frames()
+    participant P228 as .__init__()
+    participant P229 as route()
+    participant P230 as main()
+    participant P231 as tick()
+    participant P232 as tick()
+    participant P233 as .__init__()
+    participant P234 as .scan()
+    participant P235 as main()
+    participant P236 as main()
+    participant P237 as .__init__()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -728,10 +730,12 @@ sequenceDiagram
     P219-->>- P0: return
     P0->>+ P220: calls
     P220-->>- P0: return
-    P0->>+ P91: calls
-    P91-->>- P0: return
     P0->>+ P221: calls
     P221-->>- P0: return
+    P0->>+ P91: calls
+    P91-->>- P0: return
+    P0->>+ P222: calls
+    P222-->>- P0: return
     P0->>+ P92: calls
     P92-->>- P0: return
     P0->>+ P93: calls
@@ -742,14 +746,12 @@ sequenceDiagram
     P104-->>- P0: return
     P0->>+ P111: calls
     P111-->>- P0: return
-    P0->>+ P222: calls
-    P222-->>- P0: return
     P0->>+ P223: calls
     P223-->>- P0: return
-    P0->>+ P125: calls
-    P125-->>- P0: return
     P0->>+ P224: calls
     P224-->>- P0: return
+    P0->>+ P125: calls
+    P125-->>- P0: return
     P0->>+ P225: calls
     P225-->>- P0: return
     P0->>+ P226: calls
@@ -772,6 +774,10 @@ sequenceDiagram
     P234-->>- P0: return
     P0->>+ P235: calls
     P235-->>- P0: return
+    P0->>+ P236: calls
+    P236-->>- P0: return
+    P0->>+ P237: calls
+    P237-->>- P0: return
 ```
 
 ## Connections by Relation
