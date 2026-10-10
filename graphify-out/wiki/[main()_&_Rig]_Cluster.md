@@ -1,6 +1,6 @@
 # [main() & Rig] Cluster
 
-> 64 nodes · cohesion 0.07
+> 70 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -16,7 +16,9 @@
 - [Planner](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L62) (7 connections)
 - [.ensure_airborne()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L166) (7 connections)
 - [require()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L31) (7 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L58) (7 connections)
 - [run_route_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L1) (6 connections)
+- [unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L1) (6 connections)
 - [check_run()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L382) (6 connections)
 - [.drive_to()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L321) (6 connections)
 - [.glide()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L136) (6 connections)
@@ -27,9 +29,7 @@
 - [unreal_create_rough_demo.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py#L1) (5 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/husky_turn.py#L46) (5 connections)
 - [.plan()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L88) (5 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/track_robot_in_drone_video.py#L78) (5 connections)
-- [create_map()](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py#L45) (5 connections)
-- *... and 39 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Class Diagram
 
@@ -71,12 +71,13 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/tt_capture_run.py](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py)
 - [/home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py)
+- [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py)
 
 ## Audit Trail
 
-- EXTRACTED: 222 (74%)
-- INFERRED: 80 (26%)
+- EXTRACTED: 240 (75%)
+- INFERRED: 82 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

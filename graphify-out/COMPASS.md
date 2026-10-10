@@ -1,16 +1,16 @@
-# Architectural Compass - /home/holetown/resource_aware_exploration (2026-10-09)
+# Architectural Compass - /home/holetown/resource_aware_exploration (2026-10-10)
 
 > [!NOTE]
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `path` (140 edges)
-2. `OPEN` (113 edges)
-3. `load()` (48 edges)
+1. `path` (147 edges)
+2. `OPEN` (119 edges)
+3. `load()` (53 edges)
 4. `save()` (44 edges)
 5. `Grid` (44 edges)
 6. `convert()` (40 edges)
-7. `sha256()` (35 edges)
+7. `sha256()` (37 edges)
 8. `write()` (34 edges)
 9. `build()` (34 edges)
 10. `now()` (30 edges)

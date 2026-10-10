@@ -322,3 +322,21 @@
   patch work needs. Globally it is not. The reflection is unexplained; treat it as an open question, not a fact.
 - **Consequence:** deployment routes cannot be followed by GNSS in an 8 m corridor. Use a known start point identified
   on the drone map, then odometry over short routes or landmark guidance, or add RTK.
+
+### Real D435 front camera: mount pose not recorded; estimated from ground motion (2026-10-10)
+- **What happened:** the paper's BEV projection needs the camera's height and tilt on the robot. The robot's TF tree
+  has no camera_0_link → robot transform, and nobody measured it.
+- **Tried:**
+  - (1) Matching gradients against the drone mosaic: NCC ≈ 0.07–0.09, not identifiable, because the D435 view of
+    asphalt or grass has too little texture at 640×480.
+  - (2) Odometry-scaled plane-homography search: shallow minimum; 0.69 m sits at the edge of the IQR.
+  - (3) **Used:** decomposing the RANSAC ground homography between frames 0.4 s apart on straight drives
+    (`cv2.decomposeHomographyMat`, normal closest to "up", height = odometry distance / |t|). 62 pairs: height
+    median 0.504 m (IQR 0.45–0.70), tilt 3.9° UP (IQR 2.7–4.6), roll −1.5°. This agrees with (1) (0.47 m, 2° up) and
+    with the horizon at about 3° above the image centre.
+- **Consequences:**
+  - The camera cannot see ground closer than about 1.9 m.
+  - A 1.5 m patch is 88 px tall at 2 m but 27 px at 5 m and 11 px at 8 m.
+  - Mount error mainly scales and shifts the far patches.
+- **Fix for the future:** measure the camera height and tilt on the robot (tape and level), or add the camera link to
+  the robot URDF.

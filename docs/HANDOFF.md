@@ -1,35 +1,26 @@
-# Handoff — 2026-10-10 (UTC), overnight verify → optimise → train → deployment prep
-
-**User decision (2026-10-09):** no new data session. Verify everything, optimise this data, train, prepare deployment.
-Cleanup and push are on hold.
+# Handoff — 2026-10-10 (UTC), paper-remaining work on real data
 
 ## Verified (evidence)
-- **Every frame** (50 877 downward frames with the robot detected): robot position vs odometry median 1.7–2.1 cm,
-  heading 1.6–2.0°.
-- **Every reading** (3 286 windows): no sensor gaps; 137 driving artefacts excluded.
-- **Every patch:** all 982 reviewed by eye; 23 boundary mislabels set to transition; blur rule applied.
-- Report: `results/20261009_s3_verification/VERIFICATION.md`.
-- **v3 dataset:** `datasets/20261010_jackal_s3_drone_v3/`, 952 patches, 28 blocks of 20 m, preregistered (Addendum B
-  and Amendment B1 in `results/20261008_jackal_s3_drone_patches/PROTOCOL.md`).
-- **v3 results** (RESULTS.md Addendum B):
-  - Mz: ResNet18 beats the constant; DINO models do not quite.
-  - Mω: all three beat the constant.
-  - **None beats the surface oracle.** On the new field Mz fails, and Mω is not robust (flips between runs).
-- **Deployment** prepared, nothing executed: `results/20261010_s3_deployment/DEPLOYMENT_PACKAGE.md`.
-  - ResNet18 final models: `models/20261010_s3_v3_final/`.
-  - Drone maps in odometry coordinates, cost maps, and shortest vs least-cost routes. R1 shows −14 % predicted
-    vibration for +1.7 % length.
-  - Odometry, robot GNSS and drone GNSS disagree by 6–26 m, so there are no usable global waypoints.
+- **Phase 1 (preregistered Addendum C):** smoothed labels, Mp = motor energy, and a straight-only variant. All beat
+  the constant; none beats the surface oracle. Evidence: `results/20261008_jackal_s3_drone_patches/v4*_blocks_*`.
+- **Front camera:**
+  - D435 frames downloaded and SHA-256-checked to `datasets/field/…/media/`.
+  - Mount estimated (0.50 m, 3.5° up); see knowledge base 2026-10-10.
+  - BEV patches cut at the drone patch spots; paired datasets `datasets/20261010_jackal_s3_pair_{drone,front,front_all}/`
+    (885 patches).
+- **Paper Table I** (`results/20261010_s3_front_camera/RESULTS.md`, `TABLE1.md`):
+  - drone vs front show no reliable difference for Mz and Mω;
+  - the front camera is better for energy;
+  - so the paper's +21 % for the drone is NOT reproduced.
+  - Fig. 3 (error rises with distance) and Fig. 4 (blur raises error) trends ARE reproduced.
 
 ## Commits (not pushed)
-- 0f4b5f7: verification and v3.
-- This session's final commit: v3 results, deployment package, handoff.
+- 59e6150 and 08c52d2.
+- This session's final commit: results and handoff.
 - The Week 9 record still has uncommitted edits.
 
 ## Open
-1. The model only knows surface type. The variation within a surface is not visible from above (asphalt 0.16–0.61 on
-   identical-looking patches).
-2. Global localisation (RTK, or matching against the drone map) is needed before any autonomous route following.
-3. **Next gate (human):** a supervised joystick test of shortest vs least-cost route on R1, recorded, then compare the
-   measured Mz. Steps are in DEPLOYMENT_PACKAGE.md.
-4. User decisions pending: disk cleanup (about 34 GB proposed), git push.
+1. Measure the camera mount on the robot (tape and level) to remove the main front-camera uncertainty.
+2. Disk: about 4 GB free. Cleanup (about 34 GB proposed) is waiting for the user.
+3. Nothing pushed to GitHub.
+4. Next gate: the user's choice. Options: an exact camera mount and rerun, the deployment drive test, or the report.

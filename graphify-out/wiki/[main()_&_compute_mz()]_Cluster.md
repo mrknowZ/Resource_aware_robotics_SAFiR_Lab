@@ -1,6 +1,6 @@
 # [main() & compute_mz()] Cluster
 
-> 75 nodes · cohesion 0.05
+> 73 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - [gaussian_smooth_1d()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L145) (9 connections)
 - [_smooth_finite()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L163) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/verify_label_windows.py#L35) (7 connections)
-- [load_passes()](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py#L74) (6 connections)
 - [Lidar](file:///home/holetown/resource_aware_exploration/scripts/field/build_trajectory_labels.py#L68) (6 connections)
 - [build_outdoor_patch_labels.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py#L1) (6 connections)
 - [band_power()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L132) (6 connections)
@@ -29,7 +28,8 @@
 - [test_band_power_sine_in_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L89) (4 connections)
 - [test_band_power_sine_out_of_band()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py#L96) (4 connections)
 - [cumdist()](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py#L84) (3 connections)
-- *... and 50 more nodes in this community*
+- [.scan()](file:///home/holetown/resource_aware_exploration/scripts/field/build_trajectory_labels.py#L77) (3 connections)
+- *... and 48 more nodes in this community*
 
 ## Class Diagram
 
@@ -57,8 +57,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 187 (62%)
-- INFERRED: 116 (38%)
+- EXTRACTED: 184 (63%)
+- INFERRED: 110 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---
