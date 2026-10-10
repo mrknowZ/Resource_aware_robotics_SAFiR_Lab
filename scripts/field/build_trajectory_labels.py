@@ -37,7 +37,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent))
 from build_outdoor_patch_labels import cumdist, find_table, load_passes, read_table, trapz_window  # noqa: E402
-from ml.terrain_costs.labels import compute_momega, compute_mz  # noqa: E402
+from ml.terrain_costs.labels import compute_momega, compute_mz, gaussian_smooth_1d  # noqa: E402
 
 TABLES = {'odom': 'platform__odom', 'imu': 'sensors__imu_0__data_raw', 'imu_q': 'sensors__imu_0__data',
           'feedback': 'platform__motors__feedback', 'power': 'platform__mcu__status__power',
@@ -116,6 +116,9 @@ def main():
     ap.add_argument('--obs-height', type=float, default=0.25); ap.add_argument('--self-radius', type=float, default=0.5)
     ap.add_argument('--area-range', type=float, default=10.0); ap.add_argument('--cell', type=float, default=0.5)
     ap.add_argument('--view-min', type=float, default=1.0); ap.add_argument('--view-max', type=float, default=3.0)
+    ap.add_argument('--smooth-sigma-points', type=float, default=0.0,
+                    help='paper §III-C: discretised Gaussian N(0, s^2) over consecutive 1.5 m patch labels of each run '
+                         '(0.5 = paper). Applied to Mz, Mz_1_15, Momega and the energies; raw values kept as *_raw. 0 = off')
     a = ap.parse_args()
 
     T = {k: maybe_table(a.tables, s) for k, s in TABLES.items()}
@@ -203,6 +206,15 @@ def main():
                     else:
                         row.update(frame_first=-1, frame_last=-1, frame_best=-1)
                 out[name].append(row)
+    if a.smooth_sigma_points > 0:                     # smooth patch labels along each run (paper N(0, 0.5^2))
+        rows = out['patch_1.5m']; cols = ('Mz', 'Mz_1_15', 'Momega', 'E_batt_J', 'E_batt_drive_J', 'E_motor_J')
+        for run in sorted({r['run'] for r in rows}):
+            idx = [i for i, r in enumerate(rows) if r['run'] == run]
+            for c in cols:
+                raw = np.array([rows[i][c] for i in idx], float)
+                sm = gaussian_smooth_1d(raw, a.smooth_sigma_points)
+                for i, v0, v in zip(idx, raw, sm):
+                    rows[i][c + '_raw'] = v0; rows[i][c] = round(float(v), 5)
     for name, rows in out.items():
         keys = []
         for r in rows:
@@ -212,7 +224,7 @@ def main():
     meta = dict(session=a.session, tables=a.tables, passes=a.passes, idle_windows=idle, P_idle_W=round(P_idle, 2),
                 imu_rate_hz=round(float(fs), 2), tilt_source=tilt_src, mz_band_hz=a.band, cmd_vel=cmd is not None,
                 lidar=a.lidar_index is not None, counts={k: len(v) for k, v in out.items()},
-                settings={k: getattr(a, k) for k in ('slow', 'turn_deg', 'obs_height', 'self_radius', 'area_range', 'cell', 'view_min', 'view_max', 'all_motion')})
+                settings={k: getattr(a, k) for k in ('slow', 'turn_deg', 'obs_height', 'self_radius', 'area_range', 'cell', 'view_min', 'view_max', 'all_motion', 'smooth_sigma_points')})
     json.dump(meta, open(a.out / f'{a.session}_meta.json', 'w'), indent=1)
     print(json.dumps(meta, indent=1))
 
