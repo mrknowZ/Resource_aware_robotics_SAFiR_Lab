@@ -1,0 +1,82 @@
+{
+  "n_tested": 230,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.0330848799166657,
+  "constant": {
+    "n": 230,
+    "rmse": 0.09631258541370881,
+    "mae": 0.09045167123924668
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.04084991268187465,
+      "mae_mean_over_seeds": 0.03384948804802307,
+      "rmse_norm_mean_over_seeds": 0.14232427246141263,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 230,
+          "rmse": 0.04009264851582517,
+          "mae": 0.03299798054329209,
+          "rmse_norm": 0.13968590521853938
+        },
+        {
+          "seed": 1,
+          "n": 230,
+          "rmse": 0.040588078481001606,
+          "mae": 0.033696689322875895,
+          "rmse_norm": 0.14141202174413492
+        },
+        {
+          "seed": 2,
+          "n": 230,
+          "rmse": 0.04186901104879717,
+          "mae": 0.03485379427790123,
+          "rmse_norm": 0.14587489042156354
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "test_R2",
+      "counts": {
+        "train": 561,
+        "val": 94,
+        "test": 230
+      },
+      "norm": {
+        "min": 0.05776,
+        "max": 0.34478,
+        "constant": 0.0901785026737968
+      },
+      "constant": {
+        "n": 230,
+        "rmse": 0.09631258541370881,
+        "mae": 0.09045167123924668
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.04009264851582517,
+          "best_epoch": 11,
+          "wall_s": 74.33039236068726
+        },
+        "resnet18_s1": {
+          "rmse": 0.040588078481001606,
+          "best_epoch": 8,
+          "wall_s": 73.14054346084595
+        },
+        "resnet18_s2": {
+          "rmse": 0.04186901104879717,
+          "best_epoch": 11,
+          "wall_s": 45.81125736236572
+        }
+      }
+    }
+  ],
+  "wall_s": 196.82545447349548,
+  "gpu_yield_wait_s": 40.074732065200806
+}

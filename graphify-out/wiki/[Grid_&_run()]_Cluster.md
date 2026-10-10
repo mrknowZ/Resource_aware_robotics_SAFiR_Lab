@@ -1,6 +1,6 @@
 # [Grid & run()] Cluster
 
-> 193 nodes · cohesion 0.02
+> 196 nodes · cohesion 0.02
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L1) (11 connections)
 - [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L192) (10 connections)
 - [.cell_of()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L158) (9 connections)
-- *... and 168 more nodes in this community*
+- *... and 171 more nodes in this community*
 
 ## Class Diagram
 
@@ -109,8 +109,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 528 (55%)
-- INFERRED: 424 (45%)
+- EXTRACTED: 533 (55%)
+- INFERRED: 431 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---
