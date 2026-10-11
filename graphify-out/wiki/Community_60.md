@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [check_both_maps.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/check_both_maps.py#L1) (0 connections)
+- [run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/check_both_maps.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/check_both_maps.py)
+- [/home/holetown/resource_aware_exploration/run_fixture.py](file:///home/holetown/resource_aware_exploration/run_fixture.py)
 
 ## Audit Trail
 

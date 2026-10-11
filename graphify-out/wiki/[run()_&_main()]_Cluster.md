@@ -1,32 +1,35 @@
 # [run() & main()] Cluster
 
-> 23 nodes · cohesion 0.16
+> 53 nodes · cohesion 0.07
 
 ## Key Concepts
 
-- [run()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L134) (15 connections)
+- [run()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L134) (17 connections)
+- [register_sessions_lidar.py](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L1) (12 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L182) (12 connections)
+- [solve()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L132) (12 connections)
 - [drone_flow_geometry.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L1) (10 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L82) (9 connections)
 - [selftest()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L107) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/lidar_baseline_eval.py#L55) (7 connections)
+- [rk()](file:///home/holetown/resource_aware_exploration/scripts/field/eval_prior_map.py#L21) (6 connections)
 - [calibrate_front_camera.py](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L1) (6 connections)
+- [peaks()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L110) (6 connections)
+- [.structure()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L60) (6 connections)
+- [to_enu()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L97) (6 connections)
 - [render()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L53) (5 connections)
+- [plane_parallax()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L63) (5 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/eval_prior_map.py#L43) (5 connections)
+- [lidar_baseline_eval.py](file:///home/holetown/resource_aware_exploration/scripts/field/lidar_baseline_eval.py#L1) (5 connections)
+- [Session](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L46) (5 connections)
 - [ground_points()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L40) (4 connections)
+- [rot()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L30) (4 connections)
 - [score()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L69) (4 connections)
 - [Flow](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L52) (4 connections)
 - [heights()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L90) (4 connections)
-- [plane_parallax()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L63) (4 connections)
-- [rot()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L30) (3 connections)
-- [K_for()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L41) (3 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L214) (3 connections)
-- [patch_fit()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L97) (3 connections)
-- [grad()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L63) (2 connections)
-- [rect_H()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L46) (2 connections)
-- [params (h, xc, pitch_m, roll_m, yaw_m); pose (x, y, yaw, roll, pitch); uv pixels](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L41) (1 connections)
-- [__call__()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L58) (1 connections)
-- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L53) (1 connections)
-- [FIXTURE (synthetic, labelled as such): textured ground tilted 5° uphill along +x](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L108) (1 connections)
-- [Homography + decomposition + per-pixel gamma. Returns dict or None.](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L64) (1 connections)
-- [Upward height (m, up to a per-pair constant) of each sampled pixel: −Z, Z = (d −](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py#L91) (1 connections)
+- [eval_prior_map.py](file:///home/holetown/resource_aware_exploration/scripts/field/eval_prior_map.py#L1) (4 connections)
+- [local_ground()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L76) (4 connections)
+- [.pose()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L57) (4 connections)
+- *... and 28 more nodes in this community*
 
 ## Class Diagram
 
@@ -35,6 +38,12 @@ classDiagram
     class Flow {
         +drone_flow_geometry.py()
         +.__init__()
+    }
+    class Session {
+        +register_sessions_lidar.py()
+        +.__init__()
+        +.pose()
+        +.structure()
     }
 ```
 
@@ -46,11 +55,14 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_flow_geometry.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/eval_prior_map.py](file:///home/holetown/resource_aware_exploration/scripts/field/eval_prior_map.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/lidar_baseline_eval.py](file:///home/holetown/resource_aware_exploration/scripts/field/lidar_baseline_eval.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py)
 
 ## Audit Trail
 
-- EXTRACTED: 80 (83%)
-- INFERRED: 16 (17%)
+- EXTRACTED: 182 (81%)
+- INFERRED: 42 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

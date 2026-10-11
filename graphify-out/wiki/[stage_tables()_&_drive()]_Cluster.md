@@ -8,18 +8,18 @@
 - [extract_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L1) (13 connections)
 - [tt_probe.py](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L1) (11 connections)
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L152) (9 connections)
+- [flatten()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L56) (7 connections)
 - [stage_media()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L288) (7 connections)
 - [photo()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L116) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L234) (6 connections)
 - [move_drone()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L68) (6 connections)
 - [Nmea](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L100) (5 connections)
 - [claim()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L58) (5 connections)
+- [lift()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L86) (5 connections)
 - [place()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L224) (5 connections)
-- [flatten()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L56) (4 connections)
 - [open_reader()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L38) (4 connections)
 - [yaw_of()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L52) (4 connections)
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L51) (4 connections)
-- [lift()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L86) (4 connections)
 - [.feed()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L104) (3 connections)
 - [.tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L123) (3 connections)
 - [segment_passes()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L145) (3 connections)
@@ -54,8 +54,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 120 (86%)
-- INFERRED: 20 (14%)
+- EXTRACTED: 120 (83%)
+- INFERRED: 24 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

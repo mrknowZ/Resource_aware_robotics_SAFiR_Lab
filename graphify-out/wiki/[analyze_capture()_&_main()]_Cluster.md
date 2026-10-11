@@ -9,13 +9,13 @@
 - [test_trajectory_outcomes.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L1) (18 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L479) (9 connections)
 - [windows_from_track()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L95) (7 connections)
+- [polyline_curvature()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L186) (6 connections)
 - [make_fixture_capture()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L150) (5 connections)
 - [_write_power()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L116) (5 connections)
 - [cluster_bootstrap()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L278) (5 connections)
 - [crossing_times()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L78) (5 connections)
 - [drive_summary()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L266) (5 connections)
 - [lidar_scan_outcomes()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L144) (5 connections)
-- [polyline_curvature()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L186) (5 connections)
 - [read_manifests()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L440) (5 connections)
 - [read_power()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L217) (5 connections)
 - [surface_of()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L261) (5 connections)
@@ -42,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 166 (75%)
-- INFERRED: 56 (25%)
+- EXTRACTED: 166 (74%)
+- INFERRED: 57 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---
