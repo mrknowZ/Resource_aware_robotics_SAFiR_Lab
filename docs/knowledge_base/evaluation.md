@@ -300,3 +300,16 @@
 - **Meaning:** removing driving artefacts from the labels does not change the conclusion; the drone image tells the
   surface type, not the within-surface vibration.
 - Evidence: `results/20261011_clean_label_retrain/RESULTS.md`.
+
+### Slope check: driving direction matters, slope size does not; slope does not improve predictions (2026-10-11)
+- **Test:** `scripts/field/slope_check.py`. Slope from IMU pitch (while driving) and LiDAR look-ahead (before
+  driving); they agree (Spearman −0.62; uphill = −IMU pitch in this convention).
+- **Same spot, opposite directions:** the "uphill" pass has higher Mz in s1 (+0.069), s2 (+0.087) and s3 R2
+  (+0.165), lower in s3 R1 (−0.059). But s1 is almost flat (median 0.1°), and the size of the slope difference does
+  not predict the size of the Mz difference (Spearman −0.45 … 0.02). So the DIRECTION of travel matters, but not
+  in proportion to slope: road camber, wheel line, motor load or other direction-dependent effects. Unresolved.
+- **Within a surface:** Mz vs slope is weak and inconsistent in sign (−0.25 … +0.37).
+- **Prediction:** adding the LiDAR slope (pre-drive) to the surface type never helps (within each recording
+  INCONCLUSIVE or FAIL; cross-day FAIL, +0.012).
+- **Next data:** record lanes in both directions separately (≥ 3 passes each) and treat direction as an input.
+- Evidence: `results/20261011_slope_check/RESULTS.md`.
