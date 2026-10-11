@@ -19,7 +19,7 @@ Built from Graphify (`graphify-out/`, fresh build, 294 sources) plus a reference
   description, status (current / superseded / diagnostic / did-not-work) and the date added.
 - [x] The 2 missing legacy scripts were added to §7.
 
-## Needs the user's yes (no deletions)
+## Approved by the user ("yes to all", 2026-10-11) and done
 | # | Action | Effect | Reversible |
 |---|---|---|---|
 | C1 | Move the untracked `scratch/`, `tmp_eval/` and `tmp_train/` into a new `archive/` folder | Tidier top level; nothing lost | Yes (move back) |
@@ -32,3 +32,13 @@ Built from Graphify (`graphify-out/`, fresh build, 294 sources) plus a reference
 D1 per-fold checkpoints (16.5 GB), D3 old ROS logs, D5/D6 simulation dataset variants, D7 simulation captures,
 the 14 screen-recording videos.
 Disk is at 99 % (≈ 33 GB free). Revisit only if a job needs space.
+
+## Outcome (2026-10-11)
+- [x] C1 `scratch/`, `tmp_eval/`, `tmp_train/` moved to `archive/` (README tracked, contents ignored).
+- [x] C2 `datasets/INDEX.md`: 193 datasets (96 in use, 17 superseded, 6 INVALID, 73 not cited, 1 raw). Generated
+  by `scripts/index_records.py` (`rae index`), now extended with a datasets index.
+- [x] C3 `experiments/INDEX.md` (642) and `results/INDEX.md` (107) regenerated.
+- [x] C4 README in the 13 `results/20261011_*` folders that had none.
+- [x] C5 `git gc`: 8 544 loose objects packed (loose size 3.58 GiB → 2 MiB), `git fsck` clean, about 1 GB freed.
+  NOT removed: 1.61 GiB of temporary files from interrupted git operations (`.git/objects/**/tmp_*`); `git gc` does
+  not touch them, and deleting them by hand needs the user's yes.

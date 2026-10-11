@@ -177,3 +177,8 @@ experiments/**/drone/robot_track_step*.npz
 experiments/**/drone/robot_track_step*.csv
 .venv-photo/
 .venv-photo-gpu/
+
+# Leftovers archive (2026-10-11): contents untracked, README tracked
+/archive/*
+!/archive/README.md
+!datasets/INDEX.md

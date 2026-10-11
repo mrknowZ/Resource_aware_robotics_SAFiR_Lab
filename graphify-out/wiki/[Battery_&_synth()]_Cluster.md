@@ -1,6 +1,6 @@
 # [Battery & synth()] Cluster
 
-> 64 nodes · cohesion 0.06
+> 66 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -17,19 +17,19 @@
 - [query_sim()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L143) (6 connections)
 - [.soc_from_ocv()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L65) (5 connections)
 - [current_from_power()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L86) (5 connections)
-- [crash_report()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L86) (5 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py#L79) (5 connections)
 - [unreal_processes()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L60) (5 connections)
 - [test_run_matches_steps()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L99) (5 connections)
 - [test_soc_from_ocv_roundtrip_and_init()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L84) (5 connections)
 - [test_step_mech_uses_power_split()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L92) (5 connections)
 - [.step_mech()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L140) (4 connections)
 - [electrical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L80) (4 connections)
+- [place()](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py#L59) (4 connections)
 - [__init__.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/__init__.py#L1) (4 connections)
 - [visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L1) (4 connections)
 - [port_owners()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L109) (4 connections)
 - [print_report()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L221) (4 connections)
-- [test_coulomb_counting_and_energy()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L46) (4 connections)
-- *... and 39 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Class Diagram
 
@@ -68,12 +68,13 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/energy/battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py)
 - [/home/holetown/resource_aware_exploration/ml/energy/test_battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py)
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py)
+- [/home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py)
 - [/home/holetown/resource_aware_exploration/scripts/sim_status.py](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py)
 
 ## Audit Trail
 
-- EXTRACTED: 177 (64%)
-- INFERRED: 101 (36%)
+- EXTRACTED: 181 (64%)
+- INFERRED: 103 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
