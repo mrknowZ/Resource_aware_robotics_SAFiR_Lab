@@ -62,7 +62,8 @@ class Safety:
                                    # --inflate (driven-area exemption included) and leave this at 0.
     theta_tip_deg: float = 30.0    # PLACEHOLDER: the Husky / Jackal static tip angles are UNKNOWN (plan section 2)
     rho: float = 0.5               # soft tilt threshold as a fraction of theta_tip (lam2)
-    hard_tilt_fraction: float = math.inf  # block cells with tilt / theta_tip above this (inf = never)
+    hard_tilt_fraction: float = 1.0       # block cells with tilt / theta_tip above this (fail-closed: at or past
+                                          # the tip angle is never passable; pass math.inf only on purpose)
 
     def as_dict(self):
         return asdict(self)
@@ -78,9 +79,10 @@ class CostLayers:
     v_ref: float = 1.0                  # m/s
     energy_per_m: np.ndarray = None     # J/m (driving part); default = placeholder
     p_idle_w: float = 0.0               # W
-    clearance_m: np.ndarray = None      # distance to the nearest obstacle; default inf
-    tilt_deg: np.ndarray = None         # predicted / geometric tilt; default 0
+    clearance_m: np.ndarray = None      # distance to the nearest obstacle; MISSING if not given (see missing)
+    tilt_deg: np.ndarray = None         # predicted / geometric tilt; MISSING if not given (see missing)
     labels: dict = field(default_factory=dict)  # provenance of each layer, copied into every output
+    missing: set = field(default_factory=set)   # layers not supplied: any safety term that needs one raises
 
     def __post_init__(self):
         shp = np.shape(self.vibration)
@@ -91,9 +93,11 @@ class CostLayers:
         if self.energy_per_m is None:
             self.energy_per_m = placeholder_energy_layer(shp); self.labels.setdefault('energy_per_m', PLACEHOLDER_ENERGY)
         if self.clearance_m is None:
-            self.clearance_m = np.full(shp, np.inf); self.labels.setdefault('clearance_m', 'none (inf)')
+            self.clearance_m = np.full(shp, np.inf); self.missing.add('clearance_m')
+            self.labels.setdefault('clearance_m', 'MISSING (clearance not checked)')
         if self.tilt_deg is None:
-            self.tilt_deg = np.zeros(shp); self.labels.setdefault('tilt_deg', 'none (0)')
+            self.tilt_deg = np.zeros(shp); self.missing.add('tilt_deg')
+            self.labels.setdefault('tilt_deg', 'MISSING (tilt not checked)')
         for k in ('speed_ratio', 'energy_per_m', 'clearance_m', 'tilt_deg', 'blocked'):
             setattr(self, k, np.asarray(getattr(self, k), bool if k == 'blocked' else float))
             if getattr(self, k).shape != shp:
@@ -142,10 +146,20 @@ def tilt_from_elevation(elevation, cell_m, window_m=1.0):
     return np.where(ok, t, np.nan)
 
 
+def _require_safety_layers(L, w, safety):
+    """Fail closed: a safety rule that is switched on must have its layer. A missing clearance or tilt layer is never
+    silently read as 'far from obstacles' (inf) or 'flat' (0)."""
+    if 'clearance_m' in L.missing and (w.lam1 or safety.hard_clearance_m > 0):
+        raise ValueError('clearance rule active (lam1 or hard_clearance_m) but no clearance_m layer was given')
+    if 'tilt_deg' in L.missing and w.lam2:
+        raise ValueError('tilt rule active (lam2) but no tilt_deg layer was given')
+
+
 def cell_cost(layers, w, safety):
     """Stage-1 per-metre cost. Returns (base, varying, passable): base = scalar sum of spatially uniform terms,
     varying = per-cell map of the other terms (NaN where impassable), passable = boolean map."""
     L = layers
+    _require_safety_layers(L, w, safety)
     t = L.time_per_m()
     terms = []
     if w.w_T:
@@ -160,7 +174,7 @@ def cell_cost(layers, w, safety):
     if w.lam2:
         terms.append(np.where(tilt_frac > safety.rho, w.lam2, 0.0))
     passable = ~L.blocked & np.isfinite(L.vibration) & np.isfinite(t) & (L.clearance_m > safety.hard_clearance_m)
-    passable &= ~(tilt_frac > safety.hard_tilt_fraction)
+    passable &= np.isfinite(tilt_frac) & (tilt_frac <= safety.hard_tilt_fraction)   # NaN tilt = unknown = blocked
     if w.w_E:
         passable &= np.isfinite(L.energy_per_m)
     base = 0.0; varying = np.zeros(L.vibration.shape)
@@ -266,6 +280,7 @@ class DiscFootprintStandIn:
 def score_path(path, layers, w, safety, geometry=None, grid=None):
     """Full objective of one cell path (stage 2). Integrals use the same trapezoid rule as path_profile."""
     L = layers
+    _require_safety_layers(L, w, safety)
     t = L.time_per_m()
     length = T = E = Mz = 0.
     for a, b in zip(path[:-1], path[1:]):
@@ -275,12 +290,16 @@ def score_path(path, layers, w, safety, geometry=None, grid=None):
         E += step * 0.5 * (L.energy_per_m[a] + L.energy_per_m[b] + L.p_idle_w * (t[a] + t[b]))
         Mz += step * 0.5 * (L.vibration[a] + L.vibration[b])
     idx = tuple(np.array(path).T)
-    d_min = float(np.min(L.clearance_m[idx]))
-    tilt_max = float(np.nanmax(L.tilt_deg[idx])) if np.isfinite(L.tilt_deg[idx]).any() else float('nan')
+    d_min = float('nan') if 'clearance_m' in L.missing else float(np.min(L.clearance_m[idx]))
+    tilt_known = 'tilt_deg' not in L.missing and np.isfinite(L.tilt_deg[idx]).all()
+    tilt_max = float(np.max(L.tilt_deg[idx])) if tilt_known else float('nan')
     out = {'length_m': length, 'time_s': T, 'energy': E, 'mz_integral': Mz, 'mz_mean': Mz / length if length else math.nan,
            'd_min_m': d_min, 'tilt_max_deg': tilt_max,
-           'clearance_violation': bool(d_min < safety.d_safe_m),
-           'tilt_violation': bool(tilt_max / safety.theta_tip_deg > safety.rho)}
+           # unknown (missing layer or a NaN tilt on the path) counts as a violation: fail closed
+           'clearance_violation': bool(not d_min >= safety.d_safe_m),
+           'tilt_violation': bool(not tilt_max / safety.theta_tip_deg <= safety.rho),
+           'safety_unknown': sorted(k for k, ok in (('clearance_m', math.isfinite(d_min) or d_min == math.inf),
+                                                     ('tilt_deg', tilt_known)) if not ok)}
     area = 0.
     if geometry is not None:
         if grid is None:

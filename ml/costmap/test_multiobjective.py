@@ -33,9 +33,9 @@ def test_special_case_reproduces_existing_dijkstra_exactly(seed):
 
 @pytest.mark.parametrize('seed', range(5))
 def test_astar_finds_the_same_optimal_cost(seed):
-    L = fixture_layers(seed=seed)
+    blocked = fixture_layers(seed=seed).blocked
+    L = fixture_layers(seed=seed, clearance_m=mo.clearance_map(blocked, 0.25))
     w = mo.Weights(w_T=0.1, w_M=1.0, lam1=0.5)
-    L.clearance_m = mo.clearance_map(L.blocked, 0.25)
     _, c_d = mo.plan(L, w, mo.Safety(d_safe_m=1.0), (0, 0), (19, 29))
     _, c_a = mo.plan(L, w, mo.Safety(d_safe_m=1.0), (0, 0), (19, 29), astar=True)
     assert c_a == pytest.approx(c_d, rel=1e-12)
@@ -175,3 +175,25 @@ def test_placeholder_energy_is_labelled():
     assert 'PLACEHOLDER' in L.labels['energy_per_m'] or L.labels.get('domain') == FIXTURE
     L2 = mo.CostLayers(cell_m=1.0, vibration=np.ones((2, 2)), blocked=np.zeros((2, 2), bool))
     assert L2.labels['energy_per_m'] == mo.PLACEHOLDER_ENERGY
+
+
+def test_missing_safety_layers_fail_closed():
+    shape = (3, 5); L = mo.CostLayers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool))
+    assert L.missing == {'clearance_m', 'tilt_deg'}
+    for w, sf in ((mo.Weights(lam1=1.0), mo.Safety()), (mo.Weights(), mo.Safety(hard_clearance_m=0.5)),
+                  (mo.Weights(lam2=1.0), mo.Safety())):
+        with pytest.raises(ValueError):
+            mo.cell_cost(L, w, sf)
+        with pytest.raises(ValueError):
+            mo.score_path([(0, 0), (0, 1)], L, w, sf)
+    s = mo.score_path([(0, 0), (0, 1)], L, mo.Weights(), mo.Safety())       # no safety term on: allowed, but flagged
+    assert s['clearance_violation'] and s['tilt_violation'] and s['safety_unknown'] == ['clearance_m', 'tilt_deg']
+
+
+def test_tilt_default_blocks_tip_angle_and_unknown_tilt():
+    shape = (3, 5); tilt = np.zeros(shape); tilt[0, 2] = 31.0; tilt[1, 2] = np.nan   # fixture
+    L = mo.CostLayers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool), tilt_deg=tilt)
+    _, _, passable = mo.cell_cost(L, mo.Weights(), mo.Safety(theta_tip_deg=30.0))
+    assert not passable[0, 2] and not passable[1, 2] and passable[2, 2]
+    s = mo.score_path([(1, c) for c in range(5)], L, mo.Weights(), mo.Safety())
+    assert s['tilt_violation'] and 'tilt_deg' in s['safety_unknown']
