@@ -1,0 +1,56 @@
+{
+ "session": "s1",
+ "tables": "datasets/field/20260926_jackal_outdoor_s1/clean_v1/tables",
+ "passes": "results/20260926_jackal_outdoor_s1/summary.json",
+ "idle_windows": [
+  {
+   "t0": 1790445147.8,
+   "t1": 1790446308.1,
+   "n": 1161,
+   "P_W": 57.95
+  },
+  {
+   "t0": 1790446691.9,
+   "t1": 1790446959.4,
+   "n": 268,
+   "P_W": 74.73
+  },
+  {
+   "t0": 1790447009.9,
+   "t1": 1790447420.9,
+   "n": 409,
+   "P_W": 64.24
+  },
+  {
+   "t0": 1790447546.7,
+   "t1": 1790447686.1,
+   "n": 140,
+   "P_W": 72.67
+  }
+ ],
+ "P_idle_W": 62.57,
+ "imu_rate_hz": 50.0,
+ "tilt_source": "imu_0/data orientation",
+ "mz_band_hz": [
+  1.0,
+  20.0
+ ],
+ "cmd_vel": true,
+ "lidar": true,
+ "counts": {
+  "patch_1.5m": 1427,
+  "segment_2.5m": 187
+ },
+ "settings": {
+  "slow": 0.3,
+  "turn_deg": 15.0,
+  "obs_height": 0.25,
+  "self_radius": 0.5,
+  "area_range": 10.0,
+  "cell": 0.5,
+  "view_min": 1.0,
+  "view_max": 3.0,
+  "all_motion": true,
+  "smooth_sigma_points": 0.5
+ }
+}

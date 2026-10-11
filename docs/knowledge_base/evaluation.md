@@ -210,3 +210,68 @@
   over the patches. The rock and gravel strips, trees and shadows then form separate groups without any labels.
 - **Where:** `results/20261005_week08_presentation/topview/features_patches.py`. Evidence: `dino_patches/figure.png`.
   The whole-image attempt was not kept.
+### Offline multiobjective planner defaults are placeholders, not a hard safety certificate (2026-10-10 EDT)
+- **What happened:** preparation for a P0–P4 ablation found that `ml/costmap/multiobjective.py` defaults speed ratio to 1, energy/m to a uniform placeholder, clearance to infinity, tilt to zero and the hard tilt fraction to infinity when layers/limits are not supplied.
+- **Why / cause:** the planner was built as an offline simulation prototype before validated energy, risk and physical tip-angle inputs existed. Its `blocked` and finite-vibration masks can reject cells, but absent clearance/tilt inputs do not prove those cells safe.
+- **How found:** source inspection against `results/20261006_step6_planner_drives/RESULTS.md` and `results/20261007_time_area_gate/RESULTS.md`; the latter keeps failed time/stall/strict-area gates.
+- **Fix / boundary:** `docs/plans/STAGED_PLANNER_ABLATION_PROTOCOL.md` specifies a fail-closed candidate gate and keeps P3/P4 disabled until their input gates pass. Existing code and historical outcomes were not modified. A future implementation must test unknown, NaN, obstacle and missing-registration rejection before any real route claim.
+- **Evidence:** `ml/costmap/multiobjective.py` (`CostLayers`, `Safety`, `cell_cost`), protocol above. No new planner experiment was run.
+- **Code fix (2026-10-11):** the planner now fails closed. (1) A missing clearance or tilt layer is recorded in
+  `CostLayers.missing`. `cell_cost` and `score_path` raise `ValueError` when a rule that needs that layer is on
+  (`lam1`, `hard_clearance_m > 0`, `lam2`). (2) `Safety.hard_tilt_fraction` defaults to 1.0, so cells at or past the
+  tip angle are blocked; it was infinity. (3) A NaN tilt cell is impassable. (4) `score_path` counts an unknown
+  clearance or tilt as a violation and lists it in `safety_unknown`. Evidence: `ml/costmap/test_multiobjective.py`
+  (41 passed, with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest ml/costmap/`). `plan_multiobjective.py
+  reproduce` on the 5 saved drive plans printed "REPRODUCED". The maximum passable tilt in those maps is 10.3°, so
+  the new tip limit changes no earlier sweep. **Still open:** `scripts/plan_multiobjective.py` fills NaN tilt (no
+  elevation) with 0 before building the layers. That is a script-level fail-open, left unchanged so earlier results
+  stay reproducible; the staged ablation must not use it that way.
+
+### Energy telemetry: relative energy supported, absolute scale not validated (2026-10-11)
+- `scripts/field/energy_audit.py`: the MCU and BMS currents are the same sensor.
+- ∫I dt is 2.1–3.4× the BMS charge drop, in every recording. The absolute Wh scale is unresolved.
+- The motor-driver and MCU drive powers agree within 3 % (means), so relative motor/drive energy is supported.
+- Validate with the BMS % or voltage at the session start and end, or a wall-meter recharge.
+- Evidence: `results/20261011_energy_audit/README.md`.
+
+### Surface type transfers across days and sites; LiDAR geometry does not (2026-10-11)
+- **Surface type transfers:** the s3 surface means predict s1 (asphalt, 26 Sep) and s2 (grass, 4 Oct) much better
+  than the constant: Mz −0.051 [−0.069, −0.034], Mω −0.041 [−0.045, −0.036].
+- **LiDAR geometry fails:** a ridge on look-ahead VLP-16 geometry does worse than the constant cross-session (Mz
+  +0.059 [+0.033, +0.086]) and is inconclusive within s3. At VLP-16 density the geometry does not capture what drives
+  Mz on these surfaces.
+- Evidence: `results/20261011_lidar_baseline/RESULTS.md`.
+
+### "Independent-site" test was the same ground on other days; labels repeat poorly at one spot (2026-10-11)
+- **What happened:** the C1-front test (train s3 → test s1 + s2) was reported as "different days and sites".
+- **Cause:** all three sessions drove the same campus roads and grass field. Session 1 followed the s3 R1 roads, and
+  session 2 the s3 R2 grass field. Nobody compared GNSS tracks between sessions.
+- **How found:** data audit. Robot GNSS at each patch: 99 % (s1) and 100 % (s2) of test patches lie within 10 m of a
+  training patch of the same surface. Front frames at nearest-neighbour locations show the same lamp posts, sculpture
+  and buildings (`results/20261011_data_audit/site_overlap_pairs.jpg`).
+- **Fix:** claims reworded to "cross-day, same-site" in RESULTS.md (correction note, numbers kept), the final report
+  and the master plan. The drone R1 → R2 test is a genuine new field (median 52 m from any training patch).
+- **Related finding:** same-spot revisits (< 0.5 m, different passes, same day) give an Mz correlation of only 0.30
+  (asphalt) and 0.08 (grass). Same-ground medians shift by ±0.1 between days, with unchanged resonance peaks (7.8 Hz
+  asphalt, 3.1 Hz grass) and still-robot Mz ≈ 0. Within-surface Mz is mostly pass-to-pass variation, which caps any
+  image or LiDAR predictor at the surface oracle.
+- **Rule:** before calling a test cross-site, measure the distance between the test patches and the training patches
+  in a shared frame (GNSS or drone map).
+- **Evidence:** `results/20261011_data_audit/AUDIT.md`, `sites_driving.md`, `label_repeatability.json`.
+
+### Drone prior map across days: surface level only; time transfers, energy shifts by day (2026-10-11)
+- **Test:** Addendum I. All images from the s3 drone mosaics (7 Oct); train s3 (952) → test s1 (26 Sep) + s2 (4 Oct)
+  (1116 patches, same ground, LiDAR-registered ≈ ±1 m).
+- **Patch level:**
+  - Mz and Mω: DINOv2, DINOv3 and ResNet18 all beat the constant and all lose to the s3 surface oracle;
+  - energy is inconclusive;
+  - within-session Spearman ≤ 0.28.
+- **Route level (10/20 m chunks):**
+  - time = length / (0.898 × commanded speed), ratio learned on s3: **1.0 % MAPE** (10 % without the ratio);
+  - mean Mz beats the constant, not the oracle;
+  - motor energy has 30–37 % MAPE (oracle 24 %): energy per metre on the same surface differs between days. Calibrating
+    the day scale from the first 2 chunks gives 15–17 % (exploratory, CI includes 0).
+- **Planner:** routes planned on the predicted maps and scored with other days' measured labels show no measured gain
+  (P2 vs shortest: Mz +0.001). The testable domain is one road plus a little grass, so routes differ only within a
+  surface.
+- Evidence: `results/20261011_prior_map_cross_day/`, `results/20261011_planner_cross_day/`.

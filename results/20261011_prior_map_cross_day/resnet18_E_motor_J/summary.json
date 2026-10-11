@@ -1,0 +1,82 @@
+{
+  "n_tested": 1116,
+  "metric": "E_motor_J",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 46.74435833660842,
+  "constant": {
+    "n": 1116,
+    "rmse": 49.47558037969991,
+    "mae": 42.33725087441555
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 47.08661202190581,
+      "mae_mean_over_seeds": 37.92716146682844,
+      "rmse_norm_mean_over_seeds": 0.18508453308332531,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 1116,
+          "rmse": 47.12673542164312,
+          "mae": 37.321240222298435,
+          "rmse_norm": 0.18524224714231607
+        },
+        {
+          "seed": 1,
+          "n": 1116,
+          "rmse": 47.678040544112555,
+          "mae": 38.82669896906352,
+          "rmse_norm": 0.18740927608742747
+        },
+        {
+          "seed": 2,
+          "n": 1116,
+          "rmse": 46.455060099961734,
+          "mae": 37.633545209123355,
+          "rmse_norm": 0.18260207602023246
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 867,
+        "val": 85,
+        "test": 1116
+      },
+      "norm": {
+        "min": 55.19357,
+        "max": 309.59955,
+        "constant": 129.11749479815455
+      },
+      "constant": {
+        "n": 1116,
+        "rmse": 49.47558037969991,
+        "mae": 42.33725087441555
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 47.12673542164312,
+          "best_epoch": 50,
+          "wall_s": 111.80774474143982
+        },
+        "resnet18_s1": {
+          "rmse": 47.678040544112555,
+          "best_epoch": 52,
+          "wall_s": 131.59186267852783
+        },
+        "resnet18_s2": {
+          "rmse": 46.455060099961734,
+          "best_epoch": 58,
+          "wall_s": 112.27258348464966
+        }
+      }
+    }
+  ],
+  "wall_s": 356.72526597976685,
+  "gpu_yield_wait_s": 20.041402339935303
+}

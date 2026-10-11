@@ -1,0 +1,17 @@
+{
+ "schema": "jackal_d435_mount/v1",
+ "robot": "j100_0751",
+ "camera": "camera_0 colour (Intel RealSense D435)",
+ "status": "estimated",
+ "values": {"height_m": 0.50, "forward_offset_m": 0.20, "lateral_offset_m": 0.0,
+            "mount_pitch_deg": -3.5, "mount_roll_deg": -1.5, "mount_yaw_deg": 0.0},
+ "uncertainty": {"height_m": 0.12, "forward_offset_m": null, "lateral_offset_m": null,
+                 "mount_pitch_deg": 1.0, "mount_roll_deg": 1.5, "mount_yaw_deg": null},
+ "provenance": {
+  "date": "2026-10-10",
+  "measured_by": "nobody (NOT MEASURED)",
+  "method": "height/pitch/roll from homography decomposition of 62 straight-drive frame pairs (session 3, R1); height IQR 0.45-0.70 m. forward 0.20 m, lateral 0 and yaw 0 are ASSUMPTIONS (not identifiable from the data).",
+  "used_by": "results/20261010_s3_front_camera (Table I, Fig. 3, sensitivity); identical to results/20261010_s3_front_camera/camera_calibration_used.json",
+  "notes": "pitch sign: positive = down, so -3.5 = 3.5 deg UP."
+ }
+}

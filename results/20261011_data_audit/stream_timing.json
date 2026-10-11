@@ -1,0 +1,694 @@
+{
+ "s1": {
+  "odom": {
+   "n": 137625,
+   "duration_s": 2753.7,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 1,
+   "longest_gap_s": 0.06,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445142.830986,
+   "end": 1790447896.491045,
+   "latency_ms": {
+    "median": 0.6,
+    "p1": 0.2,
+    "p99": 1.7,
+    "min": 0.1
+   },
+   "latency_drift_ms_per_h": -0.43,
+   "latency_minute_medians_range_ms": 0.5
+  },
+  "imu": {
+   "n": 137729,
+   "duration_s": 2753.6,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.04,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445142.86,
+   "end": 1790447896.489,
+   "latency_ms": {
+    "median": 14.4,
+    "p1": 11.1,
+    "p99": 28.4,
+    "min": 9.8
+   },
+   "latency_drift_ms_per_h": -0.27,
+   "latency_minute_medians_range_ms": 1.5
+  },
+  "power": {
+   "n": 2751,
+   "duration_s": 2752.8,
+   "period_ms": 1000.0,
+   "rate_hz": 1.0,
+   "gaps": 0,
+   "longest_gap_s": 2.004,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445143.135,
+   "end": 1790447895.928,
+   "latency_ms": {
+    "median": 1.4,
+    "p1": 0.6,
+    "p99": 2.8,
+    "min": -0.2
+   },
+   "latency_drift_ms_per_h": -0.38,
+   "latency_minute_medians_range_ms": 0.4
+  },
+  "motors": {
+   "n": 137619,
+   "duration_s": 2753.7,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.048,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445142.83,
+   "end": 1790447896.484,
+   "latency_ms": {
+    "median": 2.5,
+    "p1": 1.6,
+    "p99": 3.7,
+    "min": 0.7
+   },
+   "latency_drift_ms_per_h": -0.33,
+   "latency_minute_medians_range_ms": 0.4
+  },
+  "gps": {
+   "n": 7035,
+   "duration_s": 2731.4,
+   "period_ms": 100.0,
+   "rate_hz": 10.0,
+   "gaps": 1145,
+   "longest_gap_s": 33.008,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445165.055,
+   "end": 1790447896.467,
+   "latency_ms": {
+    "median": 10.1,
+    "p1": 4.6,
+    "p99": 22.6,
+    "min": 3.4
+   },
+   "latency_drift_ms_per_h": 10.0,
+   "latency_minute_medians_range_ms": 12.1
+  },
+  "cmd_vel": {
+   "n": 28988,
+   "duration_s": 1584.7,
+   "period_ms": 9.3,
+   "rate_hz": 107.54,
+   "gaps": 10876,
+   "longest_gap_s": 321.334,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790446311.803234,
+   "end": 1790447896.508829
+  },
+  "d435_color": {
+   "n": 82036,
+   "duration_s": 2743.9,
+   "period_ms": 33.36,
+   "rate_hz": 29.98,
+   "gaps": 4,
+   "longest_gap_s": 1.968,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790445143.6798131,
+   "end": 1790447887.5439842,
+   "latency_ms": {
+    "median": 51.8,
+    "p1": 40.5,
+    "p99": 62.2,
+    "min": 39.7
+   },
+   "latency_drift_ms_per_h": 17.01,
+   "latency_minute_medians_range_ms": 14.2
+  },
+  "lidar_decoded": {
+   "n": 1207,
+   "duration_s": 1571.9,
+   "period_ms": 504.27,
+   "rate_hz": 1.98,
+   "gaps": 4,
+   "longest_gap_s": 793.109,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1790446308.4410977,
+   "end": 1790447880.338792,
+   "latency_ms": {
+    "median": 11.5,
+    "p1": 6.2,
+    "p99": 18.7,
+    "min": 6.1
+   },
+   "latency_drift_ms_per_h": 27.35,
+   "latency_minute_medians_range_ms": 6.4,
+   "points_per_scan": [
+    12189,
+    16002,
+    18562
+   ]
+  },
+  "_overlap": {
+   "latest_start": 1790446308.4410977,
+   "earliest_end": 1790447880.338792,
+   "start_spread_s": 1165.6,
+   "end_spread_s": 16.2
+  }
+ },
+ "s2": {
+  "odom": {
+   "n": 53051,
+   "duration_s": 1061.0,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.043,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151158.110453,
+   "end": 1791152219.110566,
+   "latency_ms": {
+    "median": 0.2,
+    "p1": 0.1,
+    "p99": 0.8,
+    "min": 0.1
+   },
+   "latency_drift_ms_per_h": 0.03,
+   "latency_minute_medians_range_ms": 0.0
+  },
+  "imu": {
+   "n": 53073,
+   "duration_s": 1060.9,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.021,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151158.198,
+   "end": 1791152219.107,
+   "latency_ms": {
+    "median": 17.5,
+    "p1": 11.2,
+    "p99": 26.6,
+    "min": 10.0
+   },
+   "latency_drift_ms_per_h": 0.83,
+   "latency_minute_medians_range_ms": 1.5
+  },
+  "power": {
+   "n": 1059,
+   "duration_s": 1058.0,
+   "period_ms": 1000.0,
+   "rate_hz": 1.0,
+   "gaps": 0,
+   "longest_gap_s": 1.016,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151160.393,
+   "end": 1791152218.368,
+   "latency_ms": {
+    "median": 1.3,
+    "p1": 0.6,
+    "p99": 2.2,
+    "min": 0.2
+   },
+   "latency_drift_ms_per_h": 0.07,
+   "latency_minute_medians_range_ms": 0.3
+  },
+  "motors": {
+   "n": 52977,
+   "duration_s": 1059.5,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.054,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151159.592,
+   "end": 1791152219.124,
+   "latency_ms": {
+    "median": 2.3,
+    "p1": 1.6,
+    "p99": 3.2,
+    "min": 0.6
+   },
+   "latency_drift_ms_per_h": -0.01,
+   "latency_minute_medians_range_ms": 0.3
+  },
+  "gps": {
+   "n": 3141,
+   "duration_s": 1057.1,
+   "period_ms": 100.0,
+   "rate_hz": 10.0,
+   "gaps": 480,
+   "longest_gap_s": 22.399,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151159.55,
+   "end": 1791152216.637,
+   "latency_ms": {
+    "median": 18.8,
+    "p1": 3.7,
+    "p99": 26.4,
+    "min": 2.7
+   },
+   "latency_drift_ms_per_h": -6.28,
+   "latency_minute_medians_range_ms": 9.9
+  },
+  "cmd_vel": {
+   "n": 19008,
+   "duration_s": 809.8,
+   "period_ms": 12.39,
+   "rate_hz": 80.69,
+   "gaps": 7301,
+   "longest_gap_s": 101.187,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151406.994931,
+   "end": 1791152216.752625
+  },
+  "d435_color": {
+   "n": 31768,
+   "duration_s": 1268.1,
+   "period_ms": 33.36,
+   "rate_hz": 29.98,
+   "gaps": 1,
+   "longest_gap_s": 208.448,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791150951.0051699,
+   "end": 1791152219.0719926,
+   "latency_ms": {
+    "median": 35.9,
+    "p1": 34.4,
+    "p99": 41.8,
+    "min": 32.2
+   },
+   "latency_drift_ms_per_h": -186.06,
+   "latency_minute_medians_range_ms": 0.7
+  },
+  "lidar_decoded": {
+   "n": 2104,
+   "duration_s": 1060.5,
+   "period_ms": 504.3,
+   "rate_hz": 1.98,
+   "gaps": 0,
+   "longest_gap_s": 0.505,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791151158.1398787,
+   "end": 1791152218.6732483,
+   "latency_ms": {
+    "median": -9.8,
+    "p1": -35.3,
+    "p99": 42.0,
+    "min": -36.9
+   },
+   "latency_drift_ms_per_h": 21.4,
+   "latency_minute_medians_range_ms": 18.6,
+   "points_per_scan": [
+    11415,
+    14125,
+    15439
+   ]
+  },
+  "_overlap": {
+   "latest_start": 1791151160.393,
+   "earliest_end": 1791152218.368,
+   "start_spread_s": 209.4,
+   "end_spread_s": 0.8
+  }
+ },
+ "s3r1": {
+  "odom": {
+   "n": 105822,
+   "duration_s": 2116.4,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.022,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408240.091352,
+   "end": 1791410356.511457,
+   "latency_ms": {
+    "median": 0.3,
+    "p1": 0.1,
+    "p99": 1.0,
+    "min": 0.1
+   },
+   "latency_drift_ms_per_h": -0.09,
+   "latency_minute_medians_range_ms": 0.1
+  },
+  "imu": {
+   "n": 105924,
+   "duration_s": 2117.3,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.021,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408239.169,
+   "end": 1791410356.482,
+   "latency_ms": {
+    "median": 13.5,
+    "p1": 10.9,
+    "p99": 26.6,
+    "min": 10.1
+   },
+   "latency_drift_ms_per_h": -0.42,
+   "latency_minute_medians_range_ms": 1.5
+  },
+  "power": {
+   "n": 2116,
+   "duration_s": 2115.0,
+   "period_ms": 1000.0,
+   "rate_hz": 1.0,
+   "gaps": 0,
+   "longest_gap_s": 1.009,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408240.821,
+   "end": 1791410355.774,
+   "latency_ms": {
+    "median": 1.4,
+    "p1": 0.6,
+    "p99": 2.6,
+    "min": -0.0
+   },
+   "latency_drift_ms_per_h": -0.06,
+   "latency_minute_medians_range_ms": 0.5
+  },
+  "motors": {
+   "n": 105824,
+   "duration_s": 2116.4,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.036,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408240.102,
+   "end": 1791410356.51,
+   "latency_ms": {
+    "median": 2.4,
+    "p1": 1.6,
+    "p99": 3.2,
+    "min": 0.9
+   },
+   "latency_drift_ms_per_h": -0.11,
+   "latency_minute_medians_range_ms": 0.5
+  },
+  "gps": {
+   "n": 6333,
+   "duration_s": 2108.2,
+   "period_ms": 100.0,
+   "rate_hz": 10.0,
+   "gaps": 957,
+   "longest_gap_s": 17.59,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408248.252,
+   "end": 1791410356.435,
+   "latency_ms": {
+    "median": 12.9,
+    "p1": 3.7,
+    "p99": 26.4,
+    "min": 2.9
+   },
+   "latency_drift_ms_per_h": 1.64,
+   "latency_minute_medians_range_ms": 11.4
+  },
+  "cmd_vel": {
+   "n": 83735,
+   "duration_s": 2033.5,
+   "period_ms": 7.97,
+   "rate_hz": 125.45,
+   "gaps": 25812,
+   "longest_gap_s": 163.508,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408295.904907,
+   "end": 1791410329.373685
+  },
+  "d435_color": {
+   "n": 63476,
+   "duration_s": 2117.3,
+   "period_ms": 33.36,
+   "rate_hz": 29.98,
+   "gaps": 0,
+   "longest_gap_s": 0.033,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408239.1243615,
+   "end": 1791410356.457715,
+   "latency_ms": {
+    "median": 36.6,
+    "p1": 34.8,
+    "p99": 42.9,
+    "min": 32.5
+   },
+   "latency_drift_ms_per_h": -1.41,
+   "latency_minute_medians_range_ms": 1.0
+  },
+  "lidar_decoded": {
+   "n": 4197,
+   "duration_s": 2116.0,
+   "period_ms": 504.29,
+   "rate_hz": 1.98,
+   "gaps": 0,
+   "longest_gap_s": 0.505,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791408240.156685,
+   "end": 1791410356.1772537,
+   "latency_ms": {
+    "median": 0.3,
+    "p1": 0.2,
+    "p99": 0.8,
+    "min": 0.1
+   },
+   "latency_drift_ms_per_h": -0.08,
+   "latency_minute_medians_range_ms": 0.1,
+   "points_per_scan": [
+    11003,
+    15025,
+    19183
+   ]
+  },
+  "_overlap": {
+   "latest_start": 1791408240.821,
+   "earliest_end": 1791410355.774,
+   "start_spread_s": 1.7,
+   "end_spread_s": 0.7
+  }
+ },
+ "s3r2": {
+  "odom": {
+   "n": 17746,
+   "duration_s": 354.9,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.021,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410455.591403,
+   "end": 1791410810.491421,
+   "latency_ms": {
+    "median": 0.3,
+    "p1": 0.2,
+    "p99": 1.0,
+    "min": 0.1
+   },
+   "latency_drift_ms_per_h": -9.85,
+   "latency_minute_medians_range_ms": 0.0
+  },
+  "imu": {
+   "n": 17636,
+   "duration_s": 352.5,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.021,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410457.949,
+   "end": 1791410810.471,
+   "latency_ms": {
+    "median": 13.4,
+    "p1": 10.9,
+    "p99": 27.1,
+    "min": 10.6
+   },
+   "latency_drift_ms_per_h": -9.9,
+   "latency_minute_medians_range_ms": 0.7
+  },
+  "power": {
+   "n": 354,
+   "duration_s": 353.0,
+   "period_ms": 1000.0,
+   "rate_hz": 1.0,
+   "gaps": 0,
+   "longest_gap_s": 1.011,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410456.772,
+   "end": 1791410809.767,
+   "latency_ms": {
+    "median": 1.4,
+    "p1": 0.7,
+    "p99": 2.4,
+    "min": 0.6
+   },
+   "latency_drift_ms_per_h": -1.89,
+   "latency_minute_medians_range_ms": 0.3
+  },
+  "motors": {
+   "n": 17699,
+   "duration_s": 353.9,
+   "period_ms": 20.0,
+   "rate_hz": 50.0,
+   "gaps": 0,
+   "longest_gap_s": 0.032,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410456.553,
+   "end": 1791410810.501,
+   "latency_ms": {
+    "median": 2.4,
+    "p1": 1.7,
+    "p99": 3.2,
+    "min": 1.5
+   },
+   "latency_drift_ms_per_h": -10.64,
+   "latency_minute_medians_range_ms": 0.3
+  },
+  "gps": {
+   "n": 1140,
+   "duration_s": 352.2,
+   "period_ms": 100.0,
+   "rate_hz": 10.0,
+   "gaps": 153,
+   "longest_gap_s": 15.009,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410455.532,
+   "end": 1791410807.734,
+   "latency_ms": {
+    "median": 20.2,
+    "p1": 3.6,
+    "p99": 27.1,
+    "min": 3.3
+   },
+   "latency_drift_ms_per_h": -19.54,
+   "latency_minute_medians_range_ms": 0.8
+  },
+  "cmd_vel": {
+   "n": 13444,
+   "duration_s": 330.5,
+   "period_ms": 11.22,
+   "rate_hz": 89.09,
+   "gaps": 4915,
+   "longest_gap_s": 9.587,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410468.481382,
+   "end": 1791410799.021974
+  },
+  "d435_color": {
+   "n": 10613,
+   "duration_s": 354.2,
+   "period_ms": 33.36,
+   "rate_hz": 29.98,
+   "gaps": 1,
+   "longest_gap_s": 0.234,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410456.2616816,
+   "end": 1791410810.445739,
+   "latency_ms": {
+    "median": 36.4,
+    "p1": 34.6,
+    "p99": 43.0,
+    "min": 33.6
+   },
+   "latency_drift_ms_per_h": 2.46,
+   "latency_minute_medians_range_ms": 0.9
+  },
+  "lidar_decoded": {
+   "n": 701,
+   "duration_s": 353.0,
+   "period_ms": 504.3,
+   "rate_hz": 1.98,
+   "gaps": 0,
+   "longest_gap_s": 0.505,
+   "backwards": 0,
+   "repeats": 0,
+   "unstamped_rows": 0,
+   "start": 1791410457.4395845,
+   "end": 1791410810.4457939,
+   "latency_ms": {
+    "median": 0.3,
+    "p1": 0.2,
+    "p99": 0.7,
+    "min": 0.2
+   },
+   "latency_drift_ms_per_h": 0.34,
+   "latency_minute_medians_range_ms": 0.0,
+   "points_per_scan": [
+    12508,
+    14078,
+    15704
+   ]
+  },
+  "_overlap": {
+   "latest_start": 1791410457.949,
+   "earliest_end": 1791410809.767,
+   "start_spread_s": 2.4,
+   "end_spread_s": 0.7
+  }
+ }
+}

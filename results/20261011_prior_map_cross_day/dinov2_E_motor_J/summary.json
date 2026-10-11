@@ -1,0 +1,82 @@
+{
+  "n_tested": 1116,
+  "metric": "E_motor_J",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 46.74435833660842,
+  "constant": {
+    "n": 1116,
+    "rmse": 49.47558037969991,
+    "mae": 42.33725087441555
+  },
+  "models": {
+    "dinov2": {
+      "rmse_mean_over_seeds": 48.84998311489679,
+      "mae_mean_over_seeds": 42.007253731691854,
+      "rmse_norm_mean_over_seeds": 0.19201586029894732,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 1116,
+          "rmse": 51.27085910609022,
+          "mae": 44.98218966860678,
+          "rmse_norm": 0.20153165859580116
+        },
+        {
+          "seed": 1,
+          "n": 1116,
+          "rmse": 47.49497307816025,
+          "mae": 40.83299274522343,
+          "rmse_norm": 0.186689688183274
+        },
+        {
+          "seed": 2,
+          "n": 1116,
+          "rmse": 47.784117160439884,
+          "mae": 40.20657878124535,
+          "rmse_norm": 0.18782623411776672
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 867,
+        "val": 85,
+        "test": 1116
+      },
+      "norm": {
+        "min": 55.19357,
+        "max": 309.59955,
+        "constant": 129.11749479815455
+      },
+      "constant": {
+        "n": 1116,
+        "rmse": 49.47558037969991,
+        "mae": 42.33725087441555
+      },
+      "models": {
+        "dinov2_s0": {
+          "rmse": 51.27085910609022,
+          "best_epoch": 26,
+          "wall_s": 81.22001457214355
+        },
+        "dinov2_s1": {
+          "rmse": 47.49497307816025,
+          "best_epoch": 31,
+          "wall_s": 1.0183298587799072
+        },
+        "dinov2_s2": {
+          "rmse": 47.784117160439884,
+          "best_epoch": 46,
+          "wall_s": 1.0199651718139648
+        }
+      }
+    }
+  ],
+  "wall_s": 205.6421389579773,
+  "gpu_yield_wait_s": 200.32034397125244
+}

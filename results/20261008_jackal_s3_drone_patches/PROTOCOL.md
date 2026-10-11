@@ -191,3 +191,110 @@ compute was tested OK. Recorded here in case timings differ.
    - Baselines: (i) length × the training mean energy per metre (image-free); (ii) the surface oracle summed along the
      chunk.
    - Error: RMSE per chunk with a block bootstrap, reported for 10 m and 20 m. The Mz chunk test is reported likewise.
+
+## Addendum G — 2026-10-11, written BEFORE field session 4 (no session-4 data exists): closing tests C1 and C5
+Plan: `/home/holetown/.claude/plans/okay-evalauate-my-project-generic-russell.md`. Field protocol:
+`docs/plans/FIELD_SESSION4_PROTOCOL_2026-10-14.md`.
+
+### C1 — does drone imagery predict Mz on independent sites?
+- **Data:** session-4 Block 2 lanes only (sites A1, A2, G1, G2, R1, R2). Same pipeline as session 3: 1.5 m patches,
+  Mz 1–20 Hz, verification exclusions, people screen, sharpest view.
+  - Exclusion rules are those of Addendum B, applied before any model is fitted.
+- **Folds (fixed now):** F1 = train {A1, G1, R1} / test {A2, G2, R2}; F2 = the reverse. Validation = a grouped 10 %
+  of the training passes. Each patch is in exactly one test fold.
+- **Predictors:** constant (training mean); surface oracle (training-site mean per surface); ResNet18, DINOv2 and
+  DINOv3 with the paper protocol (100 epochs, 3 seeds, views).
+- **Statistics:** cluster bootstrap over **passes** (5000), paired.
+- **Verdicts (ResNet18 is the primary model; the others are reported):**
+  - **Surface-level generalization:** PASS if RMSE(ResNet18) − RMSE(constant) < 0 with the whole CI < 0; FAIL if the
+    CI is entirely > 0; otherwise INCONCLUSIVE.
+  - **Beyond surface type:** the same rule against the surface oracle; plus the within-surface Spearman on the test
+    sites (reported, no threshold).
+- **Secondary:** train on all session-3 v3 patches → test on all session-4 patches (cross-day, cross-site). Same
+  verdict rules.
+- **If a site cannot be recorded:** the fold that loses its test site is dropped and the reduction is reported. Sites
+  are never substituted after seeing the data.
+
+### C5 — supervised route comparison P0 (shortest) vs P2 (drone prior)
+- **Routes are fixed before the drive** from the session-3 maps (`results/20261010_s3_deployment/r1_*`), after an
+  offline safety gate. A route is rejected if it:
+  - leaves the drone-mapped corridor;
+  - crosses cells without a prediction;
+  - comes within 0.5 m of the corridor edge;
+  - or has a maximum predicted Mz above the 99th percentile of the measured session-3 Mz.
+- The route sheet records the predicted time, energy and mean Mz of each route.
+- **Measured per run** (6 runs, P0/P2 alternating): mean Mz along the route, motor energy, time.
+- **Verdict on the prediction:** PASS if the measured mean Mz of P2 is below P0 in all 3 consecutive pairs; FAIL if it
+  is above P0 in at least 2 of 3; otherwise INCONCLUSIVE. Energy and time are reported the same way, with no
+  threshold.
+- The prediction errors (predicted vs measured route totals) are reported.
+
+## Addendum H — 2026-10-11, written BEFORE any session-1/2 evaluation: independent-site tests from EXISTING data
+The user's decision: try the existing three field days first, and run a new session only if the results are
+unsatisfactory. Drone video exists only for session 3, so the independent-site test uses the sensors present in all
+three sessions.
+- **Test data (never used for training or tuning):**
+  - s1 = 26 Sep 2026, asphalt road outside 3IT;
+  - s2 = 4 Oct 2026, grass slope.
+  Both differ from session 3 in day and in site.
+- **Training data:** session 3 only.
+- **Labels:** `build_trajectory_labels.py` with the same settings as v4 (1.5 m patches, Mz 1–20 Hz, smoothing
+  σ = 0.5, motion stretches included). Exclusions use the Addendum B driving-artefact rule (stop / accel / joystick
+  flags from `verify_label_windows.py`).
+
+### C1-front — front camera (D435 BEV patches)
+- **Mount:** estimated per session by ground-homography decomposition of straight-drive frame pairs. The method is
+  fixed; labels are never used. The s3 estimate (0.50 m, 3.5° up) is kept for s3.
+- **Patches:** `cut_front_camera_patches.py` (views 2–5 m ahead).
+- **Training:** the s3 paired front dataset (885 patches). Test = s1 ∪ s2.
+- **Predictors:** constant (s3 mean); surface oracle (s3 mean of asphalt / grass); ResNet18 (primary), DINOv2,
+  DINOv3; paper protocol, 3 seeds, Mz and Mω.
+- **Clusters:** 10 m stretches of each test run.
+- **Verdicts (on pooled s1 ∪ s2, primary):**
+  - PASS if RMSE(ResNet18) − RMSE(constant) has its whole 95 % CI < 0;
+  - FAIL if the whole CI > 0;
+  - otherwise INCONCLUSIVE.
+  - The same rule against the surface oracle answers "beyond surface type".
+  - Spearman over pooled s1 ∪ s2 (does it order grass above asphalt?) and within each session are reported.
+
+### C3 — LiDAR geometry → Mz (no RGB)
+- **Features:** `lidar_patch_features.py` (look-ahead scans 1.5–8 m before the patch): slope along, slope cross,
+  roughness, step, obstacle, z range, plus |slope|.
+- **Model:** ridge (α = 1, standardised on training).
+- **Primary test:** train s3 → test s1 ∪ s2, with the same verdict rule as against the constant.
+- **Secondary:** 5 spatial-block folds within s3 (`folds_v4_blocks5.json` blocks), against the constant and the
+  surface oracle.
+- Patches with < 30 LiDAR points get no prediction. They are counted and reported, never filled in.
+
+### Amendment H1 — 2026-10-11, before any s1/s2 evaluation (labels and verification only, no model run)
+- **Duplicates:** `--all-motion` labels contain every named-pass patch twice (once in its pass, once in the
+  enclosing motion stretch; 515/515 and 552/552). Only **motion-stretch** patches are used (s1 912, s2 689), as in
+  session 3.
+- **Camera mount:** the s1 estimate (0.54 m, 2.5° up, 279 pairs) agrees with s3 (0.51 m, 4.2° up, which reproduces
+  0.50 m / 3.5°). The s2 estimate is unreliable: height 0.80 m with IQR 0.42–1.57 m (the IQR is wider than the value;
+  grass breaks the flat-ground assumption).
+  - Rule fixed now: a session estimate whose height IQR exceeds its median is not used. s2 uses the s3 mount
+    (`config/field/camera/j100_0751_d435_mount_ESTIMATED_20261010.json`); a sensitivity run with the raw s2 estimate
+    is reported.
+- **Video:** s1 colour frames were re-encoded H.264 (`d435_color.mp4`, all frames) and extracted to JPEG; s2/s3 were
+  JPEG at recording. This is a compression difference, stated as a limitation.
+
+## Addendum I — prior-map cross-day test (registered 2026-10-11, BEFORE any training on dataset v5)
+- **Question:** can a drone map flown once (s3, 7 Oct) predict the robot's response on drives made on other days
+  (s1 26 Sep, s2 4 Oct) over the same ground? This is the deployment use case ("fly once, plan later").
+  It is a **cross-day, same-site** test, not a new-site test (data audit 2026-10-11).
+- **Data:** `datasets/20261011_prior_map_v5` (2068 samples). All images are cut from the s3 drone mosaics
+  (2.5 cm/px). s1/s2 poses are LiDAR-registered (≈ ±1 m). Driving artefacts are removed; s3 = the eye-verified v4
+  patches.
+- **Split:** train s3 (952) → test s1 + s2 (1116); `folds_cross_day.json`.
+- **Models (in order, GPU):** DINOv2, DINOv3 (frozen + head), then ResNet18 (fine-tuned); 3 seeds; 100 epochs; paper
+  protocol settings.
+- **Targets:** Mz (primary), Mω, E_motor_J.
+- **Baselines:** constant = s3 mean; surface oracle = s3 mean per surface (asphalt for s1, grass for s2).
+- **Statistics:** cluster bootstrap over 10 m stretches (5000).
+  - PASS = the 95 % CI of (model − constant) is entirely < 0.
+  - Also reported against the oracle.
+  - Spearman within each session.
+- **Interpretation fixed now:**
+  - beating the constant but not the oracle = surface-level transfer only;
+  - registration error (±1 m) can only blur within-surface detail, not the surface level.

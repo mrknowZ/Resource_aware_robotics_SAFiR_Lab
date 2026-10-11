@@ -1,0 +1,82 @@
+{
+  "n_tested": 1116,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.0653988407796902,
+  "constant": {
+    "n": 1116,
+    "rmse": 0.06546394504518487,
+    "mae": 0.05692251822086626
+  },
+  "models": {
+    "dinov3": {
+      "rmse_mean_over_seeds": 0.03256840351838059,
+      "mae_mean_over_seeds": 0.023509797873023337,
+      "rmse_norm_mean_over_seeds": 0.11347085052742177,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 1116,
+          "rmse": 0.03254226120605485,
+          "mae": 0.02358567644946163,
+          "rmse_norm": 0.113379768678332
+        },
+        {
+          "seed": 1,
+          "n": 1116,
+          "rmse": 0.031848922281106855,
+          "mae": 0.023315281944751312,
+          "rmse_norm": 0.11096412194657815
+        },
+        {
+          "seed": 2,
+          "n": 1116,
+          "rmse": 0.03331402706798008,
+          "mae": 0.023628435224857063,
+          "rmse_norm": 0.11606866095735517
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 867,
+        "val": 85,
+        "test": 1116
+      },
+      "norm": {
+        "min": 0.05776,
+        "max": 0.34478,
+        "constant": 0.1182755594002307
+      },
+      "constant": {
+        "n": 1116,
+        "rmse": 0.06546394504518487,
+        "mae": 0.05692251822086626
+      },
+      "models": {
+        "dinov3_s0": {
+          "rmse": 0.03254226120605485,
+          "best_epoch": 100,
+          "wall_s": 1.2359020709991455
+        },
+        "dinov3_s1": {
+          "rmse": 0.031848922281106855,
+          "best_epoch": 100,
+          "wall_s": 1.04429292678833
+        },
+        "dinov3_s2": {
+          "rmse": 0.03331402706798008,
+          "best_epoch": 99,
+          "wall_s": 0.9990198612213135
+        }
+      }
+    }
+  ],
+  "wall_s": 65.94210600852966,
+  "gpu_yield_wait_s": 60.0995569229126
+}

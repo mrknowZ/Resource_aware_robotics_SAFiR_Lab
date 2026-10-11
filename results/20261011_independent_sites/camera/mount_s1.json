@@ -1,0 +1,39 @@
+{
+ "schema": "jackal_d435_mount/v1",
+ "robot": "j100_0751",
+ "camera": "camera_0 colour (Intel RealSense D435)",
+ "status": "estimated",
+ "values": {
+  "height_m": 0.54,
+  "forward_offset_m": 0.2,
+  "lateral_offset_m": 0.0,
+  "mount_pitch_deg": -2.47,
+  "mount_roll_deg": -0.19,
+  "mount_yaw_deg": 0.0
+ },
+ "uncertainty": {
+  "height_m": 0.101,
+  "mount_pitch_deg": 2.08
+ },
+ "provenance": {
+  "session": "s1",
+  "method": "homography decomposition, scripts/field/estimate_camera_mount.py",
+  "pairs": 279,
+  "height_iqr_m": [
+   0.489,
+   0.54,
+   0.624
+  ],
+  "tilt_up_iqr_deg": [
+   0.839,
+   2.466,
+   3.645
+  ],
+  "roll_iqr_deg": [
+   -1.74,
+   -0.186,
+   2.212
+  ],
+  "notes": "NOT MEASURED. pitch sign: positive = down. forward/lateral/yaw assumed."
+ }
+}

@@ -18,6 +18,7 @@ Per unit (patch or segment), over the time the robot takes to cover it along the
   roll/pitch         max |roll|, max |pitch| (deg) from imu_0/data orientation if present, else from the low-passed
                      data_raw gravity vector (stated in the output);  mean pitch (signed, for slope)
   gyro peak          max |gx|, max |gy| (rad/s)
+  d_min_front_m      closest return AHEAD (x > 0) 0.25-2.5 m above the LOCAL ground (excludes the operator behind)
   d_min_m            closest LiDAR return > --obs-height above the local ground and > --self-radius from the sensor
                      (scans inside the unit; LiDAR at base_link per robot.yaml, mount not measured)
   area_new_m2        new 0.5 m ground cells first seen by the LiDAR within --area-range m during the unit
@@ -38,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent))
 from build_outdoor_patch_labels import cumdist, find_table, load_passes, read_table, trapz_window  # noqa: E402
 from ml.terrain_costs.labels import compute_momega, compute_mz, gaussian_smooth_1d  # noqa: E402
+from register_sessions_lidar import local_ground  # noqa: E402
 
 TABLES = {'odom': 'platform__odom', 'imu': 'sensors__imu_0__data_raw', 'imu_q': 'sensors__imu_0__data',
           'feedback': 'platform__motors__feedback', 'power': 'platform__mcu__status__power',
@@ -82,7 +84,7 @@ class Lidar:
     def unit(self, ta, tb, pose_fn, seen):
         """d_min over scans in [ta, tb]; adds ground cells to `seen` (set), returns (d_min, n_new, n_scans)."""
         idx = np.where((self.t >= ta) & (self.t <= tb))[0]
-        d_min, n_new = np.inf, 0
+        d_min, n_new, d_front = np.inf, 0, np.inf
         for i in idx:
             p = self.scan(i)
             r = np.hypot(p[:, 0], p[:, 1]); ok = (r > self.self_r) & np.isfinite(r)
@@ -92,12 +94,18 @@ class Lidar:
             obst = p[:, 2] > ground + self.obs_h
             if obst.any():
                 d_min = min(d_min, float(r[obst].min()))
+            # forward-only obstacle distance (2026-10-11): the closest all-around return is the operator walking BEHIND
+            # the robot in 78-92 % of scans (data audit); local ground (slopes, curbs), height 0.25-2.5 m, x > 0
+            hl = p[:, 2] - local_ground(p); fo = (p[:, 0] > 0) & (hl > self.obs_h) & (hl < 2.5)
+            if fo.any():
+                d_front = min(d_front, float(r[fo].min()))
             g = (np.abs(p[:, 2] - ground) < 0.15) & (r < self.R)
             x, y, yaw = pose_fn(self.t[i])
             c, s = np.cos(yaw), np.sin(yaw)
             gx = x + c * p[g, 0] - s * p[g, 1]; gy = y + s * p[g, 0] + c * p[g, 1]
             cells = set(zip(np.floor(gx / self.cell).astype(int).tolist(), np.floor(gy / self.cell).astype(int).tolist()))
             n_new += len(cells - seen); seen |= cells
+        self.last_front = d_front if np.isfinite(d_front) else None
         return (d_min if np.isfinite(d_min) else None), n_new, len(idx)
 
 
@@ -195,7 +203,8 @@ def main():
                            flag_short=int(s1 - s0 < L - 1e-6))
                 if lid is not None:
                     dmin, nnew, nsc = lid.unit(ta, tb, pose, seen)
-                    row.update(d_min_m=None if dmin is None else round(dmin, 3), area_new_m2=round(nnew * a.cell ** 2, 2), lidar_scans=nsc)
+                    row.update(d_min_m=None if dmin is None else round(dmin, 3), d_min_front_m=None if lid.last_front is None else round(lid.last_front, 3),
+                               area_new_m2=round(nnew * a.cell ** 2, 2), lidar_scans=nsc)
                 if frames is not None:
                     sc = (s0 + s1) / 2; near, far = sc - a.view_min, sc - a.view_max
                     if near >= 0:

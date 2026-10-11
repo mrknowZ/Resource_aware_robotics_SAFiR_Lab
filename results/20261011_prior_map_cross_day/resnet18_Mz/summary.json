@@ -1,0 +1,82 @@
+{
+  "n_tested": 1116,
+  "metric": "Mz",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.22405662454037112,
+  "constant": {
+    "n": 1116,
+    "rmse": 0.25950612071826173,
+    "mae": 0.22927451833041887
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.23244033468815653,
+      "mae_mean_over_seeds": 0.18717608151588094,
+      "rmse_norm_mean_over_seeds": 0.18199496914151223,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 1116,
+          "rmse": 0.23390593009109517,
+          "mae": 0.18929548894969767,
+          "rmse_norm": 0.1831424936900791
+        },
+        {
+          "seed": 1,
+          "n": 1116,
+          "rmse": 0.23710157464444995,
+          "mae": 0.18927787904101806,
+          "rmse_norm": 0.18564460345796988
+        },
+        {
+          "seed": 2,
+          "n": 1116,
+          "rmse": 0.2263134993289245,
+          "mae": 0.1829548765569271,
+          "rmse_norm": 0.17719781027648765
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 867,
+        "val": 85,
+        "test": 1116
+      },
+      "norm": {
+        "min": 0.17636,
+        "max": 1.45354,
+        "constant": 0.5417528258362169
+      },
+      "constant": {
+        "n": 1116,
+        "rmse": 0.25950612071826173,
+        "mae": 0.22927451833041887
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.23390593009109517,
+          "best_epoch": 83,
+          "wall_s": 122.042316198349
+        },
+        "resnet18_s1": {
+          "rmse": 0.23710157464444995,
+          "best_epoch": 97,
+          "wall_s": 92.11645197868347
+        },
+        "resnet18_s2": {
+          "rmse": 0.2263134993289245,
+          "best_epoch": 89,
+          "wall_s": 121.90016603469849
+        }
+      }
+    }
+  ],
+  "wall_s": 337.1083559989929,
+  "gpu_yield_wait_s": 20.03662133216858
+}

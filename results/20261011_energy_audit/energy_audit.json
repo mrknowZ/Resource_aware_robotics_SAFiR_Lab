@@ -1,0 +1,117 @@
+{
+ "verdict": "PARTIAL",
+ "checks": {
+  "C1_current_decomposition": true,
+  "C3_coulomb_vs_bms": false,
+  "C4_internal_resistance": true,
+  "C5_motor_vs_mcu_drive": false,
+  "C6_plausibility": true
+ },
+ "note_c2": "MCU and BMS current are identical (same sensor), so C3 is a consistency check of the BMS integrator, not an independent current measurement",
+ "recordings": {
+  "s1": {
+   "c1_decomposition_rel_err_median": 1.948818537780091e-08,
+   "c1_p95": 4.795068169855539e-08,
+   "c2_mcu_vs_bms_current_median_abs_A": 0.0,
+   "c2_identical_fraction": 1.0,
+   "c3_integrated_Ah": 1.9055717142934783,
+   "c3_bms_charge_drop_Ah": 0.5680389404296893,
+   "c3_rel_diff": 2.3546497936427055,
+   "c3_bms_percentage_drop": 0.04437798261642456,
+   "duration_s": 2752.792999982834,
+   "c4_R_int_median_ohm": 0.07977094900450803,
+   "c4_R_int_iqr": [
+    0.06915645263653182,
+    0.08974717095736372
+   ],
+   "c4_windows": 52,
+   "c5_motor_W_mean_moving": 34.804119033728604,
+   "c5_mcu_drive_W_mean_moving": 34.292075835291364,
+   "c5_corr_1Hz": 0.43294920307217377,
+   "c6_idle_W_median": 58.21660014945109,
+   "c6_moving_W_median": 92.73066247414455,
+   "c6_speed_moving_median": 0.5355660758886572,
+   "c6_J_per_m_total": 173.14513866524848,
+   "c6_J_per_m_incremental": 64.44407866466292,
+   "c6_negative_power_fraction": 0.0
+  },
+  "s2": {
+   "c1_decomposition_rel_err_median": 2.3718753324159336e-08,
+   "c1_p95": 5.267061226472389e-08,
+   "c2_mcu_vs_bms_current_median_abs_A": 0.0,
+   "c2_identical_fraction": 1.0,
+   "c3_integrated_Ah": 0.9510934642759392,
+   "c3_bms_charge_drop_Ah": 0.4528365135192871,
+   "c3_rel_diff": 1.1003020646112949,
+   "c3_bms_percentage_drop": 0.03537780046463013,
+   "duration_s": 1057.9750001430511,
+   "c4_R_int_median_ohm": 0.07248786089305187,
+   "c4_R_int_iqr": [
+    0.06958204832318483,
+    0.07542446189799126
+   ],
+   "c4_windows": 28,
+   "c5_motor_W_mean_moving": 60.249404157645664,
+   "c5_mcu_drive_W_mean_moving": 62.164239743118515,
+   "c5_corr_1Hz": 0.38307446111501536,
+   "c6_idle_W_median": 59.347325566375744,
+   "c6_moving_W_median": 112.72731008514073,
+   "c6_speed_moving_median": 0.5380868670341088,
+   "c6_J_per_m_total": 209.496490234903,
+   "c6_J_per_m_incremental": 99.2032844306183,
+   "c6_negative_power_fraction": 0.0
+  },
+  "s3r1": {
+   "c1_decomposition_rel_err_median": 2.339004983584305e-08,
+   "c1_p95": 5.677065316544322e-08,
+   "c2_mcu_vs_bms_current_median_abs_A": 0.0,
+   "c2_identical_fraction": 1.0,
+   "c3_integrated_Ah": 2.18367639728027,
+   "c3_bms_charge_drop_Ah": 0.8955545425415048,
+   "c3_rel_diff": 1.438351092590284,
+   "c3_bms_percentage_drop": 0.0699651837348938,
+   "duration_s": 2114.952999830246,
+   "c4_R_int_median_ohm": 0.06895030122439476,
+   "c4_R_int_iqr": [
+    0.06513779001687367,
+    0.07288781723384177
+   ],
+   "c4_windows": 63,
+   "c5_motor_W_mean_moving": 49.40617079815307,
+   "c5_mcu_drive_W_mean_moving": 50.04420710779543,
+   "c5_corr_1Hz": 0.4243600677858691,
+   "c6_idle_W_median": 56.0289625764799,
+   "c6_moving_W_median": 98.74932905533522,
+   "c6_speed_moving_median": 0.5377397492234546,
+   "c6_J_per_m_total": 183.63777124145705,
+   "c6_J_per_m_incremental": 79.44431584339347,
+   "c6_negative_power_fraction": 0.0
+  },
+  "s3r2": {
+   "c1_decomposition_rel_err_median": 1.997981748047925e-08,
+   "c1_p95": 5.927258790026927e-08,
+   "c2_mcu_vs_bms_current_median_abs_A": 0.0,
+   "c2_identical_fraction": 1.0,
+   "c3_integrated_Ah": 0.4211823393231214,
+   "c3_bms_charge_drop_Ah": 0.15114450454711914,
+   "c3_rel_diff": 1.7866202650577894,
+   "c3_bms_percentage_drop": 0.011808186769485418,
+   "duration_s": 352.9949998855591,
+   "c4_R_int_median_ohm": 0.06962659462431138,
+   "c4_R_int_iqr": [
+    0.06904732511584952,
+    0.07244824120670079
+   ],
+   "c4_windows": 10,
+   "c5_motor_W_mean_moving": 62.21120754829968,
+   "c5_mcu_drive_W_mean_moving": 58.6350738979994,
+   "c5_corr_1Hz": 0.3634911245028361,
+   "c6_idle_W_median": 56.54359045809178,
+   "c6_moving_W_median": 114.04691163095325,
+   "c6_speed_moving_median": 0.5372355602873399,
+   "c6_J_per_m_total": 212.28474073822548,
+   "c6_J_per_m_incremental": 107.03558257034564,
+   "c6_negative_power_fraction": 0.0
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "overlap": {
+  "s1 near s2": {
+   "within_15m": 0.0,
+   "within_30m": 0.343,
+   "median_m": 37.9
+  },
+  "s1 near s3r1": {
+   "within_15m": 1.0,
+   "within_30m": 1.0,
+   "median_m": 3.4
+  },
+  "s1 near s3r2": {
+   "within_15m": 0.198,
+   "within_30m": 0.747,
+   "median_m": 23.9
+  },
+  "s2 near s1": {
+   "within_15m": 0.0,
+   "within_30m": 0.191,
+   "median_m": 50.7
+  },
+  "s2 near s3r1": {
+   "within_15m": 0.985,
+   "within_30m": 1.0,
+   "median_m": 4.8
+  },
+  "s2 near s3r2": {
+   "within_15m": 1.0,
+   "within_30m": 1.0,
+   "median_m": 2.2
+  },
+  "s3r1 near s1": {
+   "within_15m": 0.296,
+   "within_30m": 0.411,
+   "median_m": 41.6
+  },
+  "s3r1 near s2": {
+   "within_15m": 0.177,
+   "within_30m": 0.401,
+   "median_m": 40.5
+  },
+  "s3r1 near s3r2": {
+   "within_15m": 0.324,
+   "within_30m": 0.491,
+   "median_m": 30.7
+  },
+  "s3r2 near s1": {
+   "within_15m": 0.037,
+   "within_30m": 0.287,
+   "median_m": 41.2
+  },
+  "s3r2 near s2": {
+   "within_15m": 0.688,
+   "within_30m": 0.936,
+   "median_m": 6.6
+  },
+  "s3r2 near s3r1": {
+   "within_15m": 0.994,
+   "within_30m": 1.0,
+   "median_m": 3.3
+  }
+ },
+ "driving": {
+  "s1": {
+   "n": 859,
+   "v_median": 0.535,
+   "v_p10_p90": [
+    0.533,
+    0.553
+   ],
+   "pitch_mean_abs_median_deg": 1.27,
+   "pitch_abs_p90_deg": 1.84,
+   "turning_share": 0.08
+  },
+  "s2": {
+   "n": 670,
+   "v_median": 0.537,
+   "v_p10_p90": [
+    0.534,
+    0.54
+   ],
+   "pitch_mean_abs_median_deg": 2.96,
+   "pitch_abs_p90_deg": 5.85,
+   "turning_share": 0.051
+  },
+  "s3r1": {
+   "n": 2636,
+   "v_median": 0.538,
+   "v_p10_p90": [
+    0.528,
+    0.551
+   ],
+   "pitch_mean_abs_median_deg": 1.74,
+   "pitch_abs_p90_deg": 4.57,
+   "turning_share": 0.17
+  },
+  "s3r2": {
+   "n": 513,
+   "v_median": 0.538,
+   "v_p10_p90": [
+    0.531,
+    0.54
+   ],
+   "pitch_mean_abs_median_deg": 2.88,
+   "pitch_abs_p90_deg": 6.05,
+   "turning_share": 0.148
+  }
+ },
+ "labels": {
+  "s1 asphalt": {
+   "n": 859,
+   "Mz_median": 0.275,
+   "Mz_iqr": [
+    0.22,
+    0.371
+   ],
+   "Mw_median": 0.0726,
+   "v_median": 0.535
+  },
+  "s2 grass": {
+   "n": 670,
+   "Mz_median": 0.604,
+   "Mz_iqr": [
+    0.477,
+    0.782
+   ],
+   "Mw_median": 0.2109,
+   "v_median": 0.537
+  },
+  "s3r1 asphalt": {
+   "n": 346,
+   "Mz_median": 0.371,
+   "Mz_iqr": [
+    0.323,
+    0.434
+   ],
+   "Mw_median": 0.0712,
+   "v_median": 0.539
+  },
+  "s3r1 concrete": {
+   "n": 74,
+   "Mz_median": 0.433,
+   "Mz_iqr": [
+    0.353,
+    0.521
+   ],
+   "Mw_median": 0.0825,
+   "v_median": 0.54
+  },
+  "s3r1 grass": {
+   "n": 26,
+   "Mz_median": 0.555,
+   "Mz_iqr": [
+    0.452,
+    0.656
+   ],
+   "Mw_median": 0.229,
+   "v_median": 0.535
+  },
+  "s3r1 gravel_loose": {
+   "n": 57,
+   "Mz_median": 0.821,
+   "Mz_iqr": [
+    0.646,
+    0.945
+   ],
+   "Mw_median": 0.102,
+   "v_median": 0.543
+  },
+  "s3r1 gravel_packed": {
+   "n": 130,
+   "Mz_median": 0.709,
+   "Mz_iqr": [
+    0.604,
+    0.884
+   ],
+   "Mw_median": 0.1025,
+   "v_median": 0.535
+  },
+  "s3r1 not in dataset": {
+   "n": 1939,
+   "Mz_median": 0.488,
+   "Mz_iqr": [
+    0.38,
+    0.676
+   ],
+   "Mw_median": 0.119,
+   "v_median": 0.538
+  },
+  "s3r1 transition": {
+   "n": 64,
+   "Mz_median": 0.657,
+   "Mz_iqr": [
+    0.493,
+    0.855
+   ],
+   "Mw_median": 0.1218,
+   "v_median": 0.539
+  },
+  "s3r2 grass": {
+   "n": 255,
+   "Mz_median": 0.492,
+   "Mz_iqr": [
+    0.407,
+    0.602
+   ],
+   "Mw_median": 0.1816,
+   "v_median": 0.538
+  },
+  "s3r2 not in dataset": {
+   "n": 258,
+   "Mz_median": 0.532,
+   "Mz_iqr": [
+    0.429,
+    0.676
+   ],
+   "Mw_median": 0.1975,
+   "v_median": 0.538
+  }
+ },
+ "revisits": {
+  "s1": {
+   "share_with_other_cluster_within_1p5m": 0.597
+  },
+  "s2": {
+   "share_with_other_cluster_within_1p5m": 0.645
+  },
+  "s3r1": {
+   "share_with_other_cluster_within_1p5m": 0.352
+  },
+  "s3r2": {
+   "share_with_other_cluster_within_1p5m": 0.306
+  }
+ }
+}

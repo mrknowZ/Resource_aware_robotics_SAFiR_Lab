@@ -25,7 +25,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_outdoor_patch_labels import read_table  # noqa: E402
-from calibrate_front_camera import OPT2LINK, rot  # noqa: E402
+from front_camera_model import camera_pose, load_calib  # noqa: E402
 
 
 def main():
@@ -38,7 +38,7 @@ def main():
     ap.add_argument('--max-views', type=int, default=4, help='per distance band (≤5 m and >5 m) and patch')
     ap.add_argument('--frame-step', type=int, default=3, help='use every n-th camera frame (30 fps)')
     a = ap.parse_args()
-    cal = json.load(open(a.calib)); h, pm, rm, xc = cal['height_m'], np.radians(cal['mount_pitch_deg']), np.radians(cal['mount_roll_deg']), cal.get('forward_offset_m', 0.20)
+    cal, cal_status, cal_raw = load_calib(a.calib)          # all six mount values (front_camera_model.py)
     D = json.load(open(a.dataset)); want = {s['patch_id'] for s in D['samples']}
     a.out.mkdir(parents=True, exist_ok=True); (a.out / 'patches_front').mkdir(exist_ok=True)
     n = a.pixels; axv = (np.arange(n) + 0.5) / n * a.patch_m - a.patch_m / 2
@@ -78,8 +78,7 @@ def main():
             cand = np.array(spread[::-1], int)
             views = {'near': [], 'far': []}
             for k in cand[::-1]:                                     # closest in time first
-                Rr = rot(crl[k], cpt[k], cyaw[k]); Rc = Rr @ rot(rm, pm, 0.0) @ OPT2LINK
-                C = np.array([cx[k], cy[k], 0.0]) + Rr @ np.array([xc, 0.0, h])
+                Rc, C = camera_pose(cal, cx[k], cy[k], cyaw[k], crl[k], cpt[k])
                 Xc = (G - C) @ Rc                                     # world -> optical (Rc^T (G - C))
                 if (Xc[:, 2] <= 0.3).any():
                     continue
@@ -102,7 +101,7 @@ def main():
             allv = views['near'] + views['far']
             if allv:
                 out[pid] = allv; stats['with_view'] += 1; stats['views'] += len(allv)
-    json.dump(dict(calib=cal, settings=vars(a) | {'out': str(a.out)}, views=out), open(a.out / 'front_views.json', 'w'), default=str)
+    json.dump(dict(calib=cal, calib_status=cal_status, calib_file=str(a.calib), settings=vars(a) | {'out': str(a.out)}, views=out), open(a.out / 'front_views.json', 'w'), default=str)
     print(json.dumps(stats))
 
 

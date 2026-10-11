@@ -340,3 +340,134 @@
   - Mount error mainly scales and shifts the far patches.
 - **Fix for the future:** measure the camera height and tilt on the robot (tape and level), or add the camera link to
   the robot URDF.
+
+### Front-camera BEV: lateral offset and mount yaw were hard-coded to 0 (2026-10-11)
+- **What happened:** in a readiness audit for the measured-calibration rerun, `cut_front_camera_patches.py` turned out
+  to use only height, pitch and roll, plus a forward offset (default 0.20 m). It hard-coded lateral offset = 0 and
+  mount yaw = 0, so a physical measurement of those two could not have been applied.
+- **Fix:** shared model `scripts/field/front_camera_model.py` with all six mount values. Calibration format
+  `jackal_d435_mount/v1` (`config/field/camera/`); legacy flat files are still accepted.
+  - Regression: a recut with the estimated calibration reproduces all 9 176 front patches byte-identically.
+- **Validation tool:** `scripts/field/check_front_camera_calibration.py` (grid overlay, BEV vs drone, ground-motion
+  reprojection).
+  - The ground-motion score separates the estimate from a deliberately wrong level 0.30 m mount only weakly:
+    median 9.1 px against 11.8 px (94 pairs).
+  - Use it as supporting evidence next to the overlays, not as proof of a calibration.
+- **Measurement protocol:** `docs/field/D435_MOUNT_MEASUREMENT_PROTOCOL.md`; template
+  `config/field/camera/j100_0751_d435_mount_MEASURED_TEMPLATE.json` (the loader refuses missing values).
+
+### Pre-traversal Jackal LiDAR geometry: nominal transform exists; feature coverage is not a prediction (2026-10-10 EDT)
+- **What happened:** the real LiDAR→Mz workstream had saved VLP-16 clouds but no patch-aligned geometry feature table. A nominal LiDAR extrinsic seemed unknown during initial inventory.
+- **Why / cause:** the old `build_trajectory_labels.py` uses scans for closest-obstacle and observed-area outcomes, not a future-ground patch input. The nominal transform was simply not checked in the saved static TF and URDF.
+- **How found:** session-2 `tables/tf.csv.gz` and `robot_description.txt` give `base_link → lidar3d_0_link` identity and `lidar3d_0_link → lidar3d_0_laser` z=0.0377 m; S1/S2 NPZs identify `lidar3d_0_laser`. The odometry table provides planar x/y/yaw.
+- **Fix / current implementation:** `scripts/field/build_lidar_patch_features.py` selects a scan about 3 s before each 1.5 m traversal and maps the future patch footprint into that sensor frame. It extracts fixed interpretable geometry features and flags missing or sparse patches. It does not tune to Mz. The synthetic geometry fixture passes; system Python plotting failed because its matplotlib binary targets NumPy 1 while NumPy 2 is installed, so the existing `.venv-terrain/bin/python` was used for the alignment figure. No package was installed or changed.
+- **Evidence and limit:** `results/20261010_lidar_mz_readiness/README.md`, `s1_features_EXPLORATORY.csv`, `s2_features_EXPLORATORY.csv`, `alignment_examples.png`: 1,423/1,427 S1 and 1,241/1,241 S2 patches have enough points. Four plotted footprints visually fall ahead of the robot. This does **not** physically validate LiDAR mounting/tilt or prove LiDAR predicts Mz; S1/S2 surface and site are confounded. The M3 model gate remains NOT TESTED.
+
+### Direct VLP-16 packet decoder replaces the ROS transform-node replay (2026-10-11)
+- **Problem:** `convert_velodyne_packets.sh` replays the whole bag in real time and records a full-size points bag
+  (about 13 GB for s3 R1), which the disk could not hold.
+- **Fix:** `scripts/field/decode_velodyne_scans.py` decodes `velodyne_packets` straight from the MCAP with numpy,
+  following `rawdata.cc` `unpack_vlp16` and `VLP16db.yaml`.
+- **Validated** against the official node on 25 s of s3 R2: identical scan stamps, median nearest-point distance
+  0.09 mm, 98.8 % within 5 mm. `--min-range 0.9` matches the node's default.
+- **Pitfall:** the session-3 bag tars extract to `bags/` with the same `metadata.yaml` name. Extract each bag into
+  its own folder.
+
+### `--all-motion` labels count every named pass twice (2026-10-11)
+- `build_trajectory_labels.py --all-motion` emits patches for the passes AND for the motion stretches that contain
+  them (s1 515/515, s2 552/552 duplicated).
+- Use `kind == 'motion'` only (as in session 3). Duplicates would inflate test n and correlations.
+
+### Camera mount per session from homography decomposition (2026-10-11)
+- `scripts/field/estimate_camera_mount.py`:
+  - s3 0.51 m / 4.2° up (reproduces 0.50 / 3.5–3.9);
+  - s1 0.54 m / 2.5° up;
+  - s2 0.80 m with IQR 0.42–1.57 m. That is unreliable on grass (blades break the planar assumption). Rule: if the
+    IQR exceeds the median, use another session's mount.
+
+### Jackal timing: odometry velocity lags its pose by 100 ms; D435 stamps 34–45 ms early vs IMU (2026-10-11)
+- **What happened:** a timing audit of all four recordings (s1, s2, s3 R1, s3 R2), to check time sync between the
+  front camera, the drone and the robot.
+- **How found:**
+  - The image yaw rate (GPU phase correlation of consecutive D435 frames) was cross-correlated with the IMU gyro z:
+    r 0.92–0.98, and the fitted scale matches camera_info fx to within 1–7 %.
+  - Odometry pose-derived rates were cross-correlated with the reported `vx` / `wz`.
+- **Result:**
+  - Camera stamps are early by 34–45 ms relative to the IMU.
+  - The odometry pose is late by 14–45 ms relative to the IMU.
+  - Odometry `vx` / `wz` are exactly 100 ms behind the pose: the controller reports a rolling average.
+  - At 0.54 m/s this totals ≤ 5 cm, small for 1.5 m patches.
+- **Pitfall:** do not time-align with odometry `wz` / `vx` (100 ms late); use the pose or the IMU. Earlier clock
+  alignments fitted against the pose are unaffected.
+- **Also found:**
+  - s1 LiDAR exists only from minute 19 (with a 13 min hole).
+  - The LiDAR is level (plane slope ≤ 0.45°) at 0.29–0.30 m above hard ground, but only 0.21 m above grass: it sees
+    the canopy.
+  - 71/952 drone patches use an image taken after the robot passed.
+- **Evidence:** `results/20261011_data_audit/` (`AUDIT.md`, `camera_imu_lag.md`, `stream_timing.md`,
+  `lidar_mount_check.json`); scripts `scripts/field/audit_*.py`.
+
+### D435 mount from its own depth stream: 0.452 m, 3.7° up — not 1 m (2026-10-11)
+- **What happened:** the front-camera mount was never measured; the user's guess was about 1 m and tilted down.
+- **How found:** ground-plane fit in the D435 depth frames.
+  - Extraction: `scripts/field/extract_depth_frames.py` (compressedDepth = 12-byte header + PNG).
+  - Fit: `scripts/field/camera_mount_from_depth.py`, RANSAC + SVD on hard ground, 4 684 frames.
+- **Result:**
+  - height 0.452 m ± 0.006, pitch 3.7° UP, roll 0.9°; the same in s1 (0.453) and s3 (0.449), so the mount did not
+    change between sessions;
+  - on grass the plane is at 0.38–0.40 m (canopy, matching the LiDAR's 8 cm);
+  - the homography estimate (0.50 m, 3.5° up) was close.
+- **Use:** `config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json` (status `derived_from_depth`, not measured).
+
+### Session registration with the LiDAR: works to about ±1 m; pitfalls (2026-10-11)
+- `scripts/field/register_sessions_lidar.py` registers s1/s2 drives into the s3 odometry frames:
+  - structure points above the local ground;
+  - 40 s windows;
+  - GPU FFT search over yaw and shift, then ICP;
+  - accept on match share, RMS and a margin over the next-best solution;
+  - propagation from neighbouring windows.
+- **Result:** s1 902/912, s2 689/689 patches.
+- **Pitfalls found:**
+  1. A level-based height cut (0.4 m above the robot) turns sloped ground into "structure" (s2 slope). Use the local
+     ground.
+  2. The s3 target must be a short visit (≤ 80 s): odometry heading drift gave 19.8 m GNSS misfit over 162 m.
+  3. Straight roads with regular lamp posts give false matches about 9 m along the road. A yaw-uniqueness test does
+     not catch this; a margin between ICP solutions from distinct peaks does.
+  4. 150 s windows are worse than 40 s (odometry bends).
+- **Accuracy:**
+  - neighbouring windows agree to 0.4–2.4 m;
+  - road paint vs the s3 drone mosaic shows sideways errors of 0.1–1.2 m;
+  - paint-based refinement failed: no along-track uniqueness, and the mosaic drifts away from the s3 track.
+  - **Use for same-area / same-surface work only, not same-spot (< 0.3 m).**
+- Evidence: `results/20261011_session_registration/`.
+
+### LiDAR "closest obstacle" was the operator walking behind the robot (2026-10-11)
+- **What happened:** `build_trajectory_labels.py` `d_min_m` medians were 1.3–1.6 m even in open areas.
+- **Cause:** in 78–92 % of scans the closest return above the ground lies BEHIND the robot (|bearing| > 90°), about
+  0.5 m high: the person driving with the joystick. A single per-scan ground height also flags slopes and curbs.
+- **Fix:** new column `d_min_front_m`: returns ahead only (x > 0), 0.25–2.5 m above the local ground. s1 median is now
+  4.4 m (curbs, poles); `d_min_m` is kept for reproducibility.
+- **Caveat:** on grass `d_min_front_m` stays about 1.3 m because tall grass counts. It measures vegetation there, not
+  hard obstacles.
+- Evidence: `results/20261011_outcome_labels/` (`run.sh`).
+
+### Depth-derived camera roll had the wrong sign; front vs drone cannot be matched patch by patch (2026-10-11)
+- **Roll sign:** `camera_mount_from_depth.py` computes roll as atan2(n_x, −n_y). The camera model
+  (`front_camera_model.camera_pose`) uses the opposite sign: a mount roll of +2° gives −2° in that formula (checked
+  numerically). The first DEPTH config therefore had roll +0.85°; it is now −0.85° (same sign as the homography
+  estimate, −1.5°). The script stores −roll. The session registration paint check ran with the wrong roll (a 1.7°
+  error, a few cm at 3.5 m; its conclusion is unchanged).
+- **Pixel check** (`scripts/field/compare_front_drone_pixels.py`, GPU): the front ground view (3 m) vs the s3 drone
+  mosaic over ±1 m shifts, for all 885 pairs.
+  - A 1.5 m patch 3–5 m ahead covers only about 30 image rows, about 5 cm per row along the road, and is
+    motion-blurred.
+  - Plain asphalt and grass share no detail with the drone image (NCC ≈ 0 at every shift).
+  - Where paint or edges exist, the views line up within about 0.05–0.3 m; with the old 0.50 m mount the mismatch is
+    larger (≈ 0.6 m along the road).
+  - Normalising by the local contrast amplifies noise; matching on grey alone misses yellow paint; paint-only matching
+    is ambiguous along straight lines.
+  - Strip-level matching (`strip_align_front_drone.py`, 15 m of stitched front views) shows the same structures in
+    roughly the same place, but the stitched front strip is too smeared for a sharp peak.
+- **Conclusion:** the front and drone patches show the same ground (verified by eye where features exist); a
+  quantitative per-patch alignment check is not possible on most surfaces with this camera.
+- Evidence: `results/20261011_front_drone_pixel_check/` (`EXPLAINED.jpg`, `SUMMARY.md`, `strips.md`).

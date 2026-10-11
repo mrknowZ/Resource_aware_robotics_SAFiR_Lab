@@ -1,0 +1,82 @@
+{
+  "n_tested": 1116,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.0653988407796902,
+  "constant": {
+    "n": 1116,
+    "rmse": 0.06546394504518487,
+    "mae": 0.05692251822086626
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.032483767851860516,
+      "mae_mean_over_seeds": 0.021467987445422106,
+      "rmse_norm_mean_over_seeds": 0.11317597328360574,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 1116,
+          "rmse": 0.03172861862179852,
+          "mae": 0.020964426284211562,
+          "rmse_norm": 0.11054497464218006
+        },
+        {
+          "seed": 1,
+          "n": 1116,
+          "rmse": 0.03235489900456567,
+          "mae": 0.02146208871713613,
+          "rmse_norm": 0.1127269841981941
+        },
+        {
+          "seed": 2,
+          "n": 1116,
+          "rmse": 0.03336778592921736,
+          "mae": 0.021977447334918625,
+          "rmse_norm": 0.11625596101044303
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 867,
+        "val": 85,
+        "test": 1116
+      },
+      "norm": {
+        "min": 0.05776,
+        "max": 0.34478,
+        "constant": 0.1182755594002307
+      },
+      "constant": {
+        "n": 1116,
+        "rmse": 0.06546394504518487,
+        "mae": 0.05692251822086626
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.03172861862179852,
+          "best_epoch": 48,
+          "wall_s": 111.81081557273865
+        },
+        "resnet18_s1": {
+          "rmse": 0.03235489900456567,
+          "best_epoch": 39,
+          "wall_s": 161.36532068252563
+        },
+        "resnet18_s2": {
+          "rmse": 0.03336778592921736,
+          "best_epoch": 64,
+          "wall_s": 92.95133018493652
+        }
+      }
+    }
+  ],
+  "wall_s": 367.17890524864197,
+  "gpu_yield_wait_s": 40.066678047180176
+}

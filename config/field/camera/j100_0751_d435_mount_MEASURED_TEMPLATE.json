@@ -1,0 +1,17 @@
+{
+ "schema": "jackal_d435_mount/v1",
+ "robot": "j100_0751",
+ "camera": "camera_0 colour (Intel RealSense D435)",
+ "status": "template",
+ "values": {"height_m": null, "forward_offset_m": null, "lateral_offset_m": null,
+            "mount_pitch_deg": null, "mount_roll_deg": null, "mount_yaw_deg": null},
+ "uncertainty": {"height_m": null, "forward_offset_m": null, "lateral_offset_m": null,
+                 "mount_pitch_deg": null, "mount_roll_deg": null, "mount_yaw_deg": null},
+ "provenance": {"date": null, "measured_by": null,
+  "method": "docs/field/D435_MOUNT_MEASUREMENT_PROTOCOL.md",
+  "raw_readings": {"lens_centre_height_left_m": null, "lens_centre_height_right_m": null,
+                   "lens_to_front_axle_m": null, "lens_to_rear_axle_m": null, "lens_to_left_side_m": null,
+                   "lens_to_right_side_m": null, "camera_top_pitch_deg": null, "deck_pitch_deg": null,
+                   "camera_face_roll_deg": null, "deck_roll_deg": null, "yaw_note": null},
+  "photos": [], "notes": null}
+}

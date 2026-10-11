@@ -1,0 +1,159 @@
+{
+ "n_train_s3": 952,
+ "n_test": {
+  "s1": 857,
+  "s2": 668
+ },
+ "cross_session|Mz": {
+  "rmse": {
+   "constant": 0.24845139540373953,
+   "lidar": 0.30715359687230653,
+   "surface_oracle": 0.197445828049916
+  },
+  "vs_constant": {
+   "lidar - constant": {
+    "point": 0.058702201468567,
+    "ci": [
+     0.03344568949548115,
+     0.08562983899887691
+    ],
+    "verdict": "FAIL"
+   },
+   "surface_oracle - constant": {
+    "point": -0.05100556735382353,
+    "ci": [
+     -0.06916961677895175,
+     -0.0337776123533098
+    ],
+    "verdict": "PASS"
+   }
+  },
+  "lidar_vs_oracle": {
+   "lidar - surface_oracle": {
+    "point": 0.10970776882239053,
+    "ci": [
+     0.0760400047186564,
+     0.1446777105685843
+    ],
+    "verdict": "FAIL"
+   }
+  },
+  "spearman_lidar": {
+   "pooled": -0.10706930395920392,
+   "s1": -0.07970135950266595,
+   "s2": -0.07595178002416852
+  }
+ },
+ "cross_session|Momega": {
+  "rmse": {
+   "constant": 0.07981783847094286,
+   "lidar": 0.08748750631172925,
+   "surface_oracle": 0.039310740518310676
+  },
+  "vs_constant": {
+   "lidar - constant": {
+    "point": 0.00766966784078639,
+    "ci": [
+     -0.002487643758149909,
+     0.021117989577616875
+    ],
+    "verdict": "INCONCLUSIVE"
+   },
+   "surface_oracle - constant": {
+    "point": -0.04050709795263218,
+    "ci": [
+     -0.045077989209274104,
+     -0.035841068203276816
+    ],
+    "verdict": "PASS"
+   }
+  },
+  "lidar_vs_oracle": {
+   "lidar - surface_oracle": {
+    "point": 0.04817676579341857,
+    "ci": [
+     0.03714423183162924,
+     0.06119024137800008
+    ],
+    "verdict": "FAIL"
+   }
+  },
+  "spearman_lidar": {
+   "pooled": 0.15936101084070764,
+   "s1": 0.10931523683025882,
+   "s2": -0.33788303077322007
+  }
+ },
+ "within_s3|Mz": {
+  "rmse": {
+   "constant": 0.24073162966281111,
+   "lidar": 0.2347961162820552,
+   "surface_oracle": 0.18289924112421674
+  },
+  "vs_constant": {
+   "lidar - constant": {
+    "point": -0.005935513380755902,
+    "ci": [
+     -0.02147932488244469,
+     0.00976943092094507
+    ],
+    "verdict": "INCONCLUSIVE"
+   },
+   "surface_oracle - constant": {
+    "point": -0.057832388538594376,
+    "ci": [
+     -0.0883827555173204,
+     -0.02410964283337234
+    ],
+    "verdict": "PASS"
+   }
+  },
+  "lidar_vs_oracle": {
+   "lidar - surface_oracle": {
+    "point": 0.051896875157838473,
+    "ci": [
+     0.01803021836807728,
+     0.08738854290631544
+    ],
+    "verdict": "FAIL"
+   }
+  },
+  "spearman_lidar": -0.004358273079076816
+ },
+ "within_s3|Momega": {
+  "rmse": {
+   "constant": 0.0586529621365623,
+   "lidar": 0.052810081814847955,
+   "surface_oracle": 0.03365809692266276
+  },
+  "vs_constant": {
+   "lidar - constant": {
+    "point": -0.005842880321714344,
+    "ci": [
+     -0.012612325992928714,
+     0.0019313436648138516
+    ],
+    "verdict": "INCONCLUSIVE"
+   },
+   "surface_oracle - constant": {
+    "point": -0.024994865213899542,
+    "ci": [
+     -0.03533299535528602,
+     -0.015300423218321518
+    ],
+    "verdict": "PASS"
+   }
+  },
+  "lidar_vs_oracle": {
+   "lidar - surface_oracle": {
+    "point": 0.019151984892185198,
+    "ci": [
+     0.010567106289989204,
+     0.028404021798639968
+    ],
+    "verdict": "FAIL"
+   }
+  },
+  "spearman_lidar": 0.4847779496305691
+ }
+}

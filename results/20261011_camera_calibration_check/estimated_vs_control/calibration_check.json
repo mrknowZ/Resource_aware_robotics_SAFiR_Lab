@@ -1,0 +1,38 @@
+{
+ "calibrations": {
+  "j100_0751_d435_mount_ESTIMATED_20261010": {
+   "values": {
+    "height_m": 0.5,
+    "forward_offset_m": 0.2,
+    "lateral_offset_m": 0.0,
+    "mount_pitch_deg": -3.5,
+    "mount_roll_deg": -1.5,
+    "mount_yaw_deg": 0.0
+   },
+   "status": "estimated"
+  },
+  "nominal_level_0p30": {
+   "values": {
+    "height_m": 0.3,
+    "forward_offset_m": 0.2,
+    "lateral_offset_m": 0.0,
+    "mount_pitch_deg": 0.0,
+    "mount_roll_deg": 0.0,
+    "mount_yaw_deg": 0.0
+   },
+   "status": "control (deliberately wrong: level, 0.30 m)"
+  }
+ },
+ "ground_motion_check": {
+  "j100_0751_d435_mount_ESTIMATED_20261010": {
+   "pairs": 94,
+   "median_reproj_px": 9.081101894378662,
+   "p75_reproj_px": 13.966054677963257
+  },
+  "nominal_level_0p30": {
+   "pairs": 94,
+   "median_reproj_px": 11.830222129821777,
+   "p75_reproj_px": 17.044458866119385
+  }
+ }
+}

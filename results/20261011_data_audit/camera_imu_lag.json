@@ -1,0 +1,58 @@
+{
+ "s1": {
+  "n_pairs": 16700,
+  "median_pair_dt_ms": 33.4,
+  "lag_camera_vs_imu_ms": 45.4,
+  "corr_imu": 0.983,
+  "lag_camera_vs_odom_ms": 196.4,
+  "corr_odom": 0.939,
+  "lag_odom_vs_imu_ms": -145.6,
+  "corr_odom_imu": 0.95,
+  "gain_px_per_rad": 154.7,
+  "expected_fx_px": 152.0,
+  "gain_over_fx": 1.018,
+  "n_turning_pairs": 1557
+ },
+ "s2": {
+  "n_pairs": 10259,
+  "median_pair_dt_ms": 33.4,
+  "lag_camera_vs_imu_ms": 45.3,
+  "corr_imu": 0.923,
+  "lag_camera_vs_odom_ms": 165.1,
+  "corr_odom": 0.607,
+  "lag_odom_vs_imu_ms": -134.3,
+  "corr_odom_imu": 0.864,
+  "gain_px_per_rad": 141.3,
+  "expected_fx_px": 152.0,
+  "gain_over_fx": 0.929,
+  "n_turning_pairs": 251
+ },
+ "s3r1": {
+  "n_pairs": 47977,
+  "median_pair_dt_ms": 33.4,
+  "lag_camera_vs_imu_ms": 40.5,
+  "corr_imu": 0.98,
+  "lag_camera_vs_odom_ms": 156.6,
+  "corr_odom": 0.927,
+  "lag_odom_vs_imu_ms": -113.9,
+  "corr_odom_imu": 0.934,
+  "gain_px_per_rad": 153.5,
+  "expected_fx_px": 152.0,
+  "gain_over_fx": 1.01,
+  "n_turning_pairs": 7479
+ },
+ "s3r2": {
+  "n_pairs": 9009,
+  "median_pair_dt_ms": 33.4,
+  "lag_camera_vs_imu_ms": 34.3,
+  "corr_imu": 0.972,
+  "lag_camera_vs_odom_ms": 178.6,
+  "corr_odom": 0.903,
+  "lag_odom_vs_imu_ms": -140.4,
+  "corr_odom_imu": 0.897,
+  "gain_px_per_rad": 149.7,
+  "expected_fx_px": 152.0,
+  "gain_over_fx": 0.985,
+  "n_turning_pairs": 983
+ }
+}

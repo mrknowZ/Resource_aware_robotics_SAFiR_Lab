@@ -1,0 +1,68 @@
+{
+ "pairs": 885,
+ "compared": 885,
+ "EST": {
+  "n": 222,
+  "clear": 4,
+  "off_median_m": 0.6910000000000001,
+  "off_p75_m": 0.78,
+  "off_p90_m": 0.7854,
+  "fwd_median_m": -0.6875,
+  "left_median_m": 0.11249999999999999,
+  "ncc_zero_median": -0.007,
+  "ncc_best_median": 0.81,
+  "patch_ncc_zero_median": -0.008,
+  "patch_ncc_best_median": 0.0445,
+  "by_terrain": {
+   "asphalt": {
+    "n": 214,
+    "clear": 3,
+    "off_median_m": 0.777
+   },
+   "concrete": {
+    "n": 3,
+    "clear": 0,
+    "off_median_m": null
+   },
+   "transition": {
+    "n": 5,
+    "clear": 1,
+    "off_median_m": 0.605
+   }
+  },
+  "featured_threshold": 16.62,
+  "all_pairs": 885
+ },
+ "DEPTH": {
+  "n": 222,
+  "clear": 6,
+  "off_median_m": 0.829,
+  "off_p75_m": 1.00375,
+  "off_p90_m": 1.0099999999999998,
+  "fwd_median_m": -0.5625,
+  "left_median_m": 0.1,
+  "ncc_zero_median": -0.0735,
+  "ncc_best_median": 0.789,
+  "patch_ncc_zero_median": 0.0055,
+  "patch_ncc_best_median": 0.074,
+  "by_terrain": {
+   "asphalt": {
+    "n": 213,
+    "clear": 5,
+    "off_median_m": 1.0
+   },
+   "concrete": {
+    "n": 3,
+    "clear": 0,
+    "off_median_m": null
+   },
+   "transition": {
+    "n": 6,
+    "clear": 1,
+    "off_median_m": 0.481
+   }
+  },
+  "featured_threshold": 17.09,
+  "all_pairs": 885
+ }
+}
