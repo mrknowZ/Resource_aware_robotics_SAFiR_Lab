@@ -1,0 +1,43 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=0.218  drone target z=-18.782  holding heading -90.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.04 m, speed 0.04 m/s, tilt 0.4 deg, 2.5 s)
+simulator-clock origin t0_ns=1790926966995295000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790926966995295000 (pose source verified to 0.00e+00 m)
+front camera logger started (2.0 Hz)
+
+*** DRIVING 59s at 0.90 m/s -- LiDAR not used ***
+
+t=   0.3s spd=-0.00 hdg_err=  +0.7deg usable=   0.0s husky= 4.04/11.5m SEEN frames=1
+t=   1.6s spd= 1.01 hdg_err=  -0.1deg usable=   1.0s husky= 3.11/11.5m SEEN frames=2
+t=   2.8s spd= 1.08 hdg_err=  -0.1deg usable=   2.0s husky= 1.88/11.5m SEEN frames=3
+t=   4.1s spd= 0.94 hdg_err=  -1.2deg usable=   3.0s husky= 2.44/11.5m SEEN frames=4
+t=   5.3s spd= 0.88 hdg_err=  -0.6deg usable=   4.0s husky= 3.54/11.5m SEEN frames=5
+t=   6.6s spd= 0.90 hdg_err=  -1.7deg usable=   5.0s husky= 3.95/11.5m SEEN frames=6
+t=   7.8s spd= 0.92 hdg_err=  -3.4deg usable=   6.0s husky= 3.77/11.5m SEEN frames=7
+t=   9.1s spd= 0.88 hdg_err=  -4.4deg usable=   7.0s husky= 3.64/11.5m SEEN frames=8
+t=  10.3s spd= 0.86 hdg_err=  -1.6deg usable=   8.0s husky= 3.64/11.5m SEEN frames=9
+t=  11.6s spd= 0.87 hdg_err=  +2.3deg usable=   9.0s husky= 3.59/11.5m SEEN frames=10
+t=  12.8s spd= 0.87 hdg_err=  +1.9deg usable=  10.0s husky= 3.60/11.5m SEEN frames=11
+t=  14.0s spd= 0.92 hdg_err=  +6.1deg usable=  11.0s husky= 3.70/11.5m SEEN frames=12
+t=  15.3s spd= 0.87 hdg_err=  -0.4deg usable=  12.0s husky= 3.79/11.5m SEEN frames=13
+t=  16.5s spd= 0.70 hdg_err=  +4.1deg usable=  13.0s husky= 3.92/11.5m SEEN frames=14
+t=  17.8s spd= 0.89 hdg_err=  +5.1deg usable=  14.0s husky= 3.62/11.5m SEEN frames=15
+t=  19.0s spd= 0.86 hdg_err=  -0.5deg usable=  15.0s husky= 3.57/11.5m SEEN frames=16
+t=  20.2s spd= 0.21 hdg_err=  +6.4deg usable=  15.2s husky= 4.23/11.5m SEEN frames=17
+t=  21.5s spd= 0.01 hdg_err=  +5.2deg usable=  15.2s husky= 5.06/11.5m SEEN frames=18
+t=  22.7s spd= 0.00 hdg_err=  +3.6deg usable=  15.2s husky= 5.22/11.5m SEEN frames=19
+t=  23.9s spd= 0.02 hdg_err=  +1.5deg usable=  15.2s husky= 5.06/11.5m SEEN frames=20
+STUCK -- no progress: 0.08 m in 3 s at throttle 0.85, t=24.5s
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+front camera logger: 1280x720, FOV 89.9 deg, 2.0 Hz -> /home/holetown/resource_aware_exploration/experiments/20261002_034246_pcC_run02_capture/Husky1
+front camera logger: 55 frames
+
+DONE frames=20 (20 with the Husky in frame) imu_rows=10063 usable=15.2s -> /home/holetown/resource_aware_exploration/experiments/20261002_034246_pcC_run02_capture

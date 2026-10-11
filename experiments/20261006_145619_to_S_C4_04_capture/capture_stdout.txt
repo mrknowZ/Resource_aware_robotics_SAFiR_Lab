@@ -1,0 +1,49 @@
+following 33 waypoints, 16.0 m (/home/holetown/resource_aware_exploration/results/20261003_power_model/validation/plans/slope_paths.json:up_C4)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+wheel-energy plugin build: commit ce52a62eb643047aeea620a116f03d55acaa61f9, .so matches the deploy stamp: True
+wheel-energy fields present: 4 wheels, energy_shaft_j=6611201.2 J after 902208 ticks
+Husky is 0.01 m from the first waypoint
+ground=-0.361  drone target z=-19.361  holding heading 15.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.43 m, speed 0.00 m/s, tilt 0.0 deg, 1.5 s)
+simulator-clock origin t0_ns=1791312979006304000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1791312979006304000 (pose source verified to 0.00e+00 m)
+lidar logger started (10.0 Hz)
+wheel_energy_logger ready: wheel_energy_logger: simulator-clock origin t0_ns=1791312979006304000, polling 40 Hz
+
+*** DRIVING 77s at 0.50 m/s -- LiDAR logged, not used for driving ***
+
+t=   0.3s spd= 0.00 hdg_err=  -0.4deg usable=   0.0s husky= 4.30/11.5m SEEN frames=1 path=  0.0/16.0m xte=0.01m
+t=   1.5s spd= 0.85 hdg_err=  -0.8deg usable=   1.0s husky= 3.47/11.5m SEEN frames=2 path=  0.8/16.0m xte=0.01m
+t=   2.7s spd= 0.83 hdg_err=  -0.5deg usable=   2.0s husky= 2.53/11.5m SEEN frames=3 path=  1.9/16.0m xte=0.02m
+t=   4.0s spd= 0.80 hdg_err=  -0.2deg usable=   3.0s husky= 2.66/11.5m SEEN frames=4 path=  2.9/16.0m xte=0.01m
+t=   5.2s spd= 0.72 hdg_err=  -0.1deg usable=   4.0s husky= 3.34/11.5m SEEN frames=5 path=  3.8/16.0m xte=0.01m
+t=   6.4s spd= 0.60 hdg_err=  +0.2deg usable=   5.0s husky= 4.11/11.5m SEEN frames=6 path=  4.6/16.0m xte=0.00m
+t=   7.6s spd= 0.51 hdg_err=  +0.1deg usable=   6.0s husky= 4.32/11.5m SEEN frames=7 path=  5.3/16.0m xte=0.00m
+t=   8.8s spd= 0.51 hdg_err=  +0.1deg usable=   7.0s husky= 4.01/11.5m SEEN frames=8 path=  5.9/16.0m xte=0.00m
+t=  10.0s spd= 0.56 hdg_err=  +0.0deg usable=   8.0s husky= 3.71/11.5m SEEN frames=9 path=  6.5/16.0m xte=0.00m
+t=  11.3s spd= 0.57 hdg_err=  +0.0deg usable=   9.0s husky= 3.48/11.5m SEEN frames=10 path=  7.2/16.0m xte=0.00m
+t=  12.5s spd= 0.54 hdg_err=  +0.3deg usable=  10.0s husky= 3.54/11.5m SEEN frames=11 path=  7.9/16.0m xte=0.00m
+t=  13.7s spd= 0.46 hdg_err=  +0.1deg usable=  11.0s husky= 3.78/11.5m SEEN frames=12 path=  8.5/16.0m xte=0.00m
+t=  15.0s spd= 0.45 hdg_err=  +0.1deg usable=  12.0s husky= 3.96/11.5m SEEN frames=13 path=  9.1/16.0m xte=0.00m
+t=  16.2s spd= 0.45 hdg_err=  -0.0deg usable=  13.0s husky= 3.90/11.5m SEEN frames=14 path=  9.6/16.0m xte=0.00m
+t=  17.4s spd= 0.45 hdg_err=  -0.0deg usable=  14.0s husky= 3.67/11.5m SEEN frames=15 path= 10.2/16.0m xte=0.00m
+t=  18.6s spd= 0.47 hdg_err=  -0.0deg usable=  15.0s husky= 3.61/11.5m SEEN frames=16 path= 10.7/16.0m xte=0.00m
+t=  19.8s spd=-0.03 hdg_err=  +0.3deg usable=  16.0s husky= 3.67/11.5m SEEN frames=17 path= 11.3/16.0m xte=0.00m
+t=  21.1s spd= 0.00 hdg_err=  +1.4deg usable=  16.0s husky= 4.24/11.5m SEEN frames=18 path= 11.3/16.0m xte=0.02m
+t=  22.3s spd= 0.01 hdg_err=  +2.2deg usable=  16.0s husky= 4.18/11.5m SEEN frames=19 path= 11.3/16.0m xte=0.03m
+t=  23.5s spd= 0.00 hdg_err=  +2.9deg usable=  16.0s husky= 3.99/11.5m SEEN frames=20 path= 11.3/16.0m xte=0.05m
+t=  24.7s spd= 0.01 hdg_err=  +3.8deg usable=  16.0s husky= 3.99/11.5m SEEN frames=21 path= 11.3/16.0m xte=0.06m
+STUCK -- no progress: 0.06 m in 5 s at throttle 0.85, t=25.3s
+wheel_energy_logger: wrote 1049 rows to /home/holetown/resource_aware_exploration/experiments/20261006_145619_to_S_C4_04_capture/Husky1/wheel_energy.txt; stopped (SIGTERM)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+lidar logger: 180 scans (0 empty) from 283 polls
+
+DONE frames=21 (21 with the Husky in frame) imu_rows=11215 usable=16.0s -> /home/holetown/resource_aware_exploration/experiments/20261006_145619_to_S_C4_04_capture

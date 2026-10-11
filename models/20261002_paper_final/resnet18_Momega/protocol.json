@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261002_paper_pair_drone_ACD_r7/dataset/dataset.json",
+      "sha256": "f1bbfdf6a62997987330b55639f4285c73b359d5c3a25636ae4364edebba885b",
+      "domain": "synthetic",
+      "n_samples": 1380,
+      "units": "rad/s"
+    }
+  ],
+  "out": "models/20261002_paper_final/resnet18_Momega",
+  "metric": "Momega",
+  "model": "resnet18",
+  "seed": 0,
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "patch_id",
+  "views_field": "views",
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "allow_fixture": false,
+  "no_yield": false,
+  "note": "E4 final model, pooled A/C/D_r7, level registration",
+  "git_commit": "dec004abfa5ab917bd7ca3ac6454bec387c78896",
+  "git_dirty_tracked": true,
+  "n_samples": 1380,
+  "n_train": 1242,
+  "n_val": 138,
+  "n_unique_images": 8356,
+  "normalization": {
+    "min": 0.0002738545177242443,
+    "max": 0.7586371252693102,
+    "constant": 0.17385262138753424
+  },
+  "best_epoch": 60,
+  "best_val_rmse_norm": 0.10510441890688256,
+  "val_rmse": 0.07970733089266828,
+  "val_rmse_constant": 0.15122900603225548,
+  "val_note": "validation selects the checkpoint: NOT an independent test error",
+  "source_sha256": "4235e37d9398e3e94ba14506413a1c8467527fea2a03b0986f00e8bf7dd93505",
+  "ppc_source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "dino_meta": null,
+  "wall_s": 89.75534129142761,
+  "gpu_yield_wait_s": 0.0,
+  "checkpoint_sha256": "ff3dd24f14a3cbc1240c789b9541166370794e66781657c9e243eff5e6df695a"
+}

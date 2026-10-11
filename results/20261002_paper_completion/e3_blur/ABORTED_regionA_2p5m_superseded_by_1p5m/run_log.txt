@@ -1,0 +1,12 @@
+/home/holetown/ros2_env/bin/python3 -u /home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py datasets/20261001_bev_pair_drone_transfer/dataset/dataset.json --out results/20261002_paper_completion/e3_blur/regionA_existing/d00 --metric Mz --blur-sigma-px 0.000000 --note E3 blur ablation d=0 m --models resnet18 --seeds 0 1 2 --epochs 100 --device cuda
+888 samples, 888 images, 5 folds, models ['resnet18'], seeds [0, 1, 2], epochs 100
+  fold k0 resnet18 s0: test RMSE 0.3657 (const 0.7080) best epoch 80/100 73s
+  fold k0 resnet18 s1: test RMSE 0.3675 (const 0.7080) best epoch 80/100 61s
+  fold k0 resnet18 s2: test RMSE 0.3597 (const 0.7080) best epoch 86/100 73s
+  fold k1 resnet18 s0: test RMSE 0.3278 (const 0.6238) best epoch 53/100 73s
+  fold k1 resnet18 s1: test RMSE 0.3025 (const 0.6238) best epoch 33/100 61s
+  fold k1 resnet18 s2: test RMSE 0.3213 (const 0.6238) best epoch 56/100 73s
+  fold k2 resnet18 s0: test RMSE 0.3672 (const 0.6384) best epoch 33/100 73s
+  fold k2 resnet18 s1: test RMSE 0.3640 (const 0.6384) best epoch 95/100 70s
+  fold k2 resnet18 s2: test RMSE 0.3632 (const 0.6384) best epoch 25/100 64s
+  fold k3 resnet18 s0: test RMSE 0.3809 (const 0.7160) best epoch 40/100 73s

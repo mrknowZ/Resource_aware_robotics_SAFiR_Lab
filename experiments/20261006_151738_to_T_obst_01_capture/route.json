@@ -1,0 +1,43 @@
+{
+ "run": "to_T_obst_01",
+ "capture_dir": "experiments/20261006_151738_to_T_obst_01_capture",
+ "created": "2026-10-06T15:18:29",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261006_trajectory_captures_prep/runs/20261006_185148_capture_set/track_seed0/layout.json",
+ "layout_version": "tt_v3",
+ "layout_seed": 0,
+ "start_ne_planned": [
+  44.5,
+  17.0
+ ],
+ "end_ne_planned": [
+  16.0,
+  17.0
+ ],
+ "heading_deg": 180.0,
+ "waypoints_file": "results/20261006_trajectory_captures_prep/plans/trajectory_paths.json",
+ "path_name": "obst_E17",
+ "path_length_m": 28.5,
+ "length_m": 28.5,
+ "direction": "path:obst_E17",
+ "lane_e_m": 17.0,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  44.497,
+  17.0
+ ],
+ "end_ne_actual": [
+  16.291,
+  17.001
+ ],
+ "travel_m": 28.21,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

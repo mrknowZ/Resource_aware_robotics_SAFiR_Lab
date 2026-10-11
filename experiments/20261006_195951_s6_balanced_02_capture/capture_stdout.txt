@@ -1,0 +1,51 @@
+following 38 waypoints, 38.2 m (/home/holetown/resource_aware_exploration/results/20261006_step6_planner_drives/drive_paths.json:balanced)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+wheel-energy plugin build: commit ce52a62eb643047aeea620a116f03d55acaa61f9, .so matches the deploy stamp: True
+wheel-energy fields present: 4 wheels, energy_shaft_j=6733698.6 J after 391592 ticks
+Husky is 0.00 m from the first waypoint
+ground=0.239  drone target z=-18.761  holding heading 45.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.04 m, speed 0.02 m/s, tilt 0.2 deg, 2.5 s)
+simulator-clock origin t0_ns=1791331191872693000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1791331191872693000 (pose source verified to 0.00e+00 m)
+lidar logger started (10.0 Hz)
+wheel_energy_logger ready: wheel_energy_logger: simulator-clock origin t0_ns=1791331191872693000, polling 40 Hz
+
+*** DRIVING 79s at 0.90 m/s -- LiDAR logged, not used for driving ***
+
+t=   0.3s spd= 0.00 hdg_err=  -0.1deg usable=   0.0s husky= 4.00/11.5m SEEN frames=1 path=  0.0/38.2m xte=0.00m
+t=   1.6s spd= 0.88 hdg_err=  +0.6deg usable=   1.0s husky= 3.15/11.5m SEEN frames=2 path=  0.9/38.2m xte=0.01m
+t=   2.8s spd= 0.85 hdg_err=  +0.2deg usable=   2.0s husky= 2.14/11.5m SEEN frames=3 path=  2.0/38.2m xte=0.01m
+t=   4.0s spd= 0.87 hdg_err=  -0.2deg usable=   3.0s husky= 2.41/11.5m SEEN frames=4 path=  3.0/38.2m xte=0.00m
+t=   5.2s spd= 0.89 hdg_err=  -0.4deg usable=   4.0s husky= 3.21/11.5m SEEN frames=5 path=  4.1/38.2m xte=0.01m
+t=   6.5s spd= 0.84 hdg_err=  -1.1deg usable=   5.0s husky= 3.95/11.5m SEEN frames=6 path=  5.2/38.2m xte=0.02m
+t=   7.7s spd= 0.87 hdg_err= -10.7deg usable=   6.0s husky= 4.09/11.5m SEEN frames=7 path=  6.2/38.2m xte=0.03m
+t=   8.9s spd= 0.86 hdg_err= -15.2deg usable=   6.0s husky= 3.77/11.5m SEEN frames=8 path=  7.3/38.2m xte=0.06m
+t=  10.2s spd= 0.82 hdg_err= -18.0deg usable=   6.0s husky= 3.66/11.5m SEEN frames=9 path=  8.3/38.2m xte=0.33m
+t=  11.4s spd= 0.83 hdg_err= -17.1deg usable=   6.0s husky= 3.65/11.5m SEEN frames=10 path=  9.5/38.2m xte=0.00m
+t=  12.6s spd= 0.94 hdg_err= -14.1deg usable=   6.0s husky= 3.59/11.5m SEEN frames=11 path= 10.6/38.2m xte=0.24m
+t=  13.9s spd= 1.12 hdg_err= -10.7deg usable=   6.3s husky= 3.58/11.5m SEEN frames=12 path= 11.8/38.2m xte=0.39m
+t=  15.1s spd= 1.30 hdg_err=  -6.5deg usable=   7.3s husky= 3.43/11.5m SEEN frames=13 path= 13.3/38.2m xte=0.40m
+t=  16.4s spd= 1.36 hdg_err=  -2.8deg usable=   8.3s husky= 3.39/11.5m SEEN frames=14 path= 15.0/38.2m xte=0.33m
+t=  17.6s spd= 1.47 hdg_err=  +0.1deg usable=   9.3s husky= 3.37/11.5m SEEN frames=15 path= 16.7/38.2m xte=0.21m
+t=  18.8s spd= 1.80 hdg_err=  +2.1deg usable=   9.3s husky= 3.31/11.5m SEEN frames=16 path= 18.7/38.2m xte=0.08m
+t=  20.0s spd= 2.12 hdg_err=  +3.5deg usable=   9.3s husky= 2.98/11.5m SEEN frames=17 path= 21.1/38.2m xte=0.06m
+t=  21.3s spd= 1.94 hdg_err=  +3.5deg usable=   9.3s husky= 2.79/11.5m SEEN frames=18 path= 23.7/38.2m xte=0.14m
+t=  22.5s spd= 1.85 hdg_err= -12.6deg usable=   9.3s husky= 2.89/11.5m SEEN frames=19 path= 26.0/38.2m xte=0.16m
+t=  23.8s spd= 2.06 hdg_err= -23.8deg usable=   9.3s husky= 2.99/11.5m SEEN frames=20 path= 28.4/38.2m xte=0.20m
+t=  25.0s spd= 2.30 hdg_err= -36.2deg usable=   9.3s husky= 2.78/11.5m SEEN frames=21 path= 31.0/38.2m xte=0.81m
+t=  26.2s spd= 2.19 hdg_err= -31.8deg usable=   9.3s husky= 2.48/11.5m SEEN frames=22 path= 33.5/38.2m xte=1.56m
+t=  27.4s spd= 1.90 hdg_err= -36.6deg usable=   9.3s husky= 2.18/11.5m SEEN frames=23 path= 36.2/38.2m xte=1.25m
+reached the end of the path (37.8 of 38.2 m)
+wheel_energy_logger: wrote 1155 rows to /home/holetown/resource_aware_exploration/experiments/20261006_195951_s6_balanced_02_capture/Husky1/wheel_energy.txt; stopped (SIGTERM)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+lidar logger: 192 scans (0 empty) from 310 polls
+
+DONE frames=23 (23 with the Husky in frame) imu_rows=12279 usable=9.3s -> /home/holetown/resource_aware_exploration/experiments/20261006_195951_s6_balanced_02_capture

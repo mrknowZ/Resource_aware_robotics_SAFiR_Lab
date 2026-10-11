@@ -1,0 +1,43 @@
+{
+ "run": "to_H_obst_02",
+ "capture_dir": "experiments/20261006_153853_to_H_obst_02_capture",
+ "created": "2026-10-06T15:39:37",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261006_trajectory_captures_prep/runs/20261006_185148_capture_set/track_seed1/layout.json",
+ "layout_version": "tt_v3_order_coarse_rock-fine_gravel-smooth",
+ "layout_seed": 1,
+ "start_ne_planned": [
+  44.5,
+  15.5
+ ],
+ "end_ne_planned": [
+  16.0,
+  15.5
+ ],
+ "heading_deg": 180.0,
+ "waypoints_file": "results/20261006_trajectory_captures_prep/plans/trajectory_paths.json",
+ "path_name": "obst_E15p5",
+ "path_length_m": 28.5,
+ "length_m": 28.5,
+ "direction": "path:obst_E15p5",
+ "lane_e_m": 15.5,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  44.496,
+  15.498
+ ],
+ "end_ne_actual": [
+  16.306,
+  15.502
+ ],
+ "travel_m": 28.2,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.5,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

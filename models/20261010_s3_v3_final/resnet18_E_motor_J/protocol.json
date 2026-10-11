@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261010_jackal_s3_drone_v4/dataset.json",
+      "sha256": "17911f27f2125098d74def186cfcddc54060b00216299badf46417f0ed5f3eb4",
+      "domain": "real",
+      "n_samples": 952,
+      "units": "J, V_batt*(I_L+I_R), measured"
+    }
+  ],
+  "out": "models/20261010_s3_v3_final/resnet18_E_motor_J",
+  "metric": "E_motor_J",
+  "model": "resnet18",
+  "seed": 0,
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "site_id",
+  "views_field": "views",
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "allow_fixture": false,
+  "no_yield": false,
+  "note": "deployment model Mp (motor energy), REAL s3 v4",
+  "git_commit": "bbedf04ba31bdc4df1ba290b534f17068108f741",
+  "git_dirty_tracked": true,
+  "n_samples": 952,
+  "n_train": 881,
+  "n_val": 71,
+  "n_unique_images": 3140,
+  "normalization": {
+    "min": 55.19357,
+    "max": 309.59955,
+    "constant": 133.5749354937571
+  },
+  "best_epoch": 72,
+  "best_val_rmse_norm": 0.04987726432732764,
+  "val_rmse": 12.689074310912828,
+  "val_rmse_constant": 32.44641203198023,
+  "val_note": "validation selects the checkpoint: NOT an independent test error",
+  "source_sha256": "4235e37d9398e3e94ba14506413a1c8467527fea2a03b0986f00e8bf7dd93505",
+  "ppc_source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "dino_meta": null,
+  "wall_s": 41.77750039100647,
+  "gpu_yield_wait_s": 0.0,
+  "checkpoint_sha256": "160b32a5c1c67aeeee3a7dfc5d6d6e65615c8d8c68669924b2be85191bb9d5b0"
+}

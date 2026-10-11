@@ -1,0 +1,16 @@
+# Real Jackal energy telemetry — evidence audit, 2026-10-10 EDT
+
+**Domain:** real Jackal j100_0751, sessions 1 and 2. **Code state inspected:** `main`/`7f69231`; original battery analysis ran at `27f708b` using label branch `33dafd6`. This is a read-only synthesis of saved measurements, **not a new fit or an independent instrument validation**. Primary source: `results/20261006_battery_model/RESULTS.md`, `fit_results.json`, `validation_segments.csv`, `validation_voltage.csv`; label source: `results/20261004_jackal_s1_s2_labels/README.md`.
+
+| Signal | Saved finding | Use |
+|---|---|---|
+| BMS/MCU voltage and total current | Approximately 1 Hz; BMS current positive on discharge. MCU total current is the sum of three measured rails and equals BMS current. | `P_terminal=V_batt*I_total`; integrate over a run for measured **terminal-energy estimate** in joules, with 1 Hz sampling uncertainty. Do not call the BMS and MCU channels independent confirmations. |
+| Motor feedback | Approximately 50 Hz, two per-side driver currents; drive rail equals their sum (median difference 0 A, 96% of session-1 samples within 1 mA). | `E_motor_J=∫V_batt*(I_left+I_right)dt` is an electrical motor-rail component/proxy, not separate battery energy and not mechanical shaft work. |
+| Parked baseline | Fitted idle power 62.57 W in session 1, 60.09 W in session 2. Rest-of-robot draw rose while driving. | `E_drive=E_batt−P_idle*T` only when the total target contains idle. Do not subtract idle again when predicting total `E_batt=P_idle*T+E_drive`. Report both total and incremental quantities. |
+| Charge/percentage | BMS charge drop was only 0.30× and 0.48× the integrated discharge current; percentage was not monotone. | **FAIL for SoC/capacity/runtime validation.** Do not train reserve or return-to-base claims from these fields. |
+| Battery model transfer | Leave-one-session-out `P_idle*T+E_motor/η` had pass MAPE 8.7%/5.9%, but uses the test session's measured motor current, which is part of the battery target. | This is a power-split identity check, **not** pre-drive energy prediction from terrain. |
+| Simulator wheel energy | `results/20261003_power_model/validation_results/RESULTS.md` fails registered physics gates. | **FAIL for validated simulated physical energy**; keep `Mp_sim` named a proxy. |
+
+**Verdict:** The recorded V·I has documented sign, units, plausible idle/driving values and rail arithmetic, so it is an operational **measured terminal-energy estimate** for these runs. It lacks an independent electrical meter and has 1 Hz temporal resolution. Battery state of charge, capacity, reserve and physical simulator energy are **not validated**. A future trajectory energy model must use a fresh, held-out multi-speed/multi-site test and an input available *before driving*; feeding measured motor current from the test run would leak the answer.
+
+**Next dependency:** Before M6 can support resource-aware planning, obtain an independent power or charge check (if practical), repeated idle windows and several speeds/slopes, plus independent test-site prediction from UAV/geometry/reference-speed inputs. No robot motion was performed for this audit. No new numerical claim beyond the saved source was computed.

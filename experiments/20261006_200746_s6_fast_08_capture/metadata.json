@@ -1,0 +1,229 @@
+{
+  "created": "20261006_200746",
+  "drive_mode": "waypoints_pure_pursuit_no_lidar",
+  "human_teleop": false,
+  "note": "Path following (pure pursuit) with closed-loop speed. The LiDAR is logged by lidar_logger.py in its own process; driving never uses it.",
+  "ground_ned_z": 0.243830144405365,
+  "clock": "simulator",
+  "t0_ns": 1791331666212360000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.9,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "brake_kp": 0.0,
+  "brake_deadband_m_s": 0.05,
+  "max_brake": 1.0,
+  "brake_mode": "none (never brakes), throttle floor 0.02",
+  "min_throttle": 0.02,
+  "stuck_window_s": 5.0,
+  "speed_control": "pi",
+  "fixed_throttle": null,
+  "control_log": "Husky1/control.txt",
+  "wheel_energy_log": {
+    "file": "Husky1/wheel_energy.txt",
+    "wheels": 4,
+    "rows": 1546,
+    "aborted": false,
+    "error": null,
+    "plugin_build": {
+      "stamp_file": "/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/WHEEL_ENERGY_BUILD.json",
+      "commit": "ce52a62eb643047aeea620a116f03d55acaa61f9",
+      "branch": "substep-energy",
+      "deployed_utc": "2026-10-06T16:15:38Z",
+      "so_md5": "2646790143efe546215ce30341e8ad0d",
+      "libairlib_md5": "da4bd134bde0588c7ee969b0071312f3",
+      "build_log": "/home/holetown/resource_aware_exploration/results/20261006_substep_energy/deploy_build_20261006_161520.log",
+      "counters": "per-tick energy_* (C1) + per-substep energy_ss_* (substep-energy)",
+      "so_md5_now": "2646790143efe546215ce30341e8ad0d",
+      "so_matches_stamp": true
+    },
+    "source": "getCarState wheel_*/energy_* fields, HERCULES54 branch wheel-energy-counters",
+    "logger": "scripts/wheel_energy_logger.py, own process, 40 Hz poll, new samples only",
+    "note": "simulated Chaos wheel quantities, not measured electrical power; counters integrated per game tick in the plugin (physics-clamped step); energy_trac_est_j is an estimate; energy_brake_j = commanded brake torque x |omega|. Closed-loop PI speed control: shaft power follows the controller's throttle (throttle^2 coupling), not terrain alone; use --fixed-throttle for terrain comparisons."
+  },
+  "collisions": {},
+  "lidar_hz": 10.0,
+  "drone_camera": "body-fixed (settings.json camera '3', no gimbal)",
+  "gimbal_tilt_deg": null,
+  "lidar_scans": 250,
+  "stuck": null,
+  "max_distance_m": 43.5,
+  "heading_hold_deg": 0.0,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 38.77479267120361,
+  "frames": 31,
+  "frames_with_husky_in_footprint": 31,
+  "imu_rows": 16097,
+  "usable_motion_s": 29.8,
+  "front_camera_hz": 0.0,
+  "front_frames": 0,
+  "path": {
+    "waypoints_file": "/home/holetown/resource_aware_exploration/results/20261006_step6_planner_drives/drive_paths.json",
+    "path_name": "fast",
+    "path_length_m": 33.5,
+    "lookahead_m": 3.0,
+    "waypoints_ned": [
+      [
+        11.625,
+        9.125
+      ],
+      [
+        12.625,
+        9.125
+      ],
+      [
+        13.625,
+        9.125
+      ],
+      [
+        14.625,
+        9.125
+      ],
+      [
+        15.625,
+        9.125
+      ],
+      [
+        16.625,
+        9.125
+      ],
+      [
+        17.625,
+        9.125
+      ],
+      [
+        18.625,
+        9.125
+      ],
+      [
+        19.625,
+        9.125
+      ],
+      [
+        20.625,
+        9.125
+      ],
+      [
+        21.625,
+        9.125
+      ],
+      [
+        22.625,
+        9.125
+      ],
+      [
+        23.625,
+        9.125
+      ],
+      [
+        24.625,
+        9.125
+      ],
+      [
+        25.625,
+        9.125
+      ],
+      [
+        26.625,
+        9.125
+      ],
+      [
+        27.625,
+        9.125
+      ],
+      [
+        28.625,
+        9.125
+      ],
+      [
+        29.625,
+        9.125
+      ],
+      [
+        30.625,
+        9.125
+      ],
+      [
+        31.625,
+        9.125
+      ],
+      [
+        32.625,
+        9.125
+      ],
+      [
+        33.625,
+        9.125
+      ],
+      [
+        34.625,
+        9.125
+      ],
+      [
+        35.625,
+        9.125
+      ],
+      [
+        36.625,
+        9.125
+      ],
+      [
+        37.625,
+        9.125
+      ],
+      [
+        38.625,
+        9.125
+      ],
+      [
+        39.625,
+        9.125
+      ],
+      [
+        40.625,
+        9.125
+      ],
+      [
+        41.625,
+        9.125
+      ],
+      [
+        42.625,
+        9.125
+      ],
+      [
+        43.625,
+        9.125
+      ],
+      [
+        44.625,
+        9.125
+      ],
+      [
+        45.125,
+        9.125
+      ]
+    ],
+    "completed": true,
+    "arc_length_reached_m": 33.0,
+    "cross_track_max_m": 0.225,
+    "cross_track_mean_m": 0.051
+  }
+}

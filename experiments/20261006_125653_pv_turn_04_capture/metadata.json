@@ -1,0 +1,545 @@
+{
+  "created": "20261006_125653",
+  "drive_mode": "waypoints_pure_pursuit_no_lidar",
+  "human_teleop": false,
+  "note": "Path following (pure pursuit) with an open-loop fixed throttle. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
+  "ground_ned_z": 1.271535873413086,
+  "clock": "simulator",
+  "t0_ns": 1791305813722060000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.85,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "brake_kp": 0.0,
+  "brake_deadband_m_s": 0.05,
+  "max_brake": 1.0,
+  "brake_mode": "none (never brakes), throttle floor 0",
+  "min_throttle": null,
+  "stuck_window_s": 3.0,
+  "speed_control": "fixed_throttle",
+  "fixed_throttle": 0.15,
+  "control_log": "Husky1/control.txt",
+  "wheel_energy_log": {
+    "file": "Husky1/wheel_energy.txt",
+    "wheels": 4,
+    "rows": 2737,
+    "aborted": false,
+    "error": null,
+    "plugin_build": {
+      "stamp_file": "/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/WHEEL_ENERGY_BUILD.json",
+      "commit": "ce52a62eb643047aeea620a116f03d55acaa61f9",
+      "branch": "substep-energy",
+      "deployed_utc": "2026-10-06T16:15:38Z",
+      "so_md5": "2646790143efe546215ce30341e8ad0d",
+      "libairlib_md5": "da4bd134bde0588c7ee969b0071312f3",
+      "build_log": "/home/holetown/resource_aware_exploration/results/20261006_substep_energy/deploy_build_20261006_161520.log",
+      "counters": "per-tick energy_* (C1) + per-substep energy_ss_* (substep-energy)",
+      "so_md5_now": "2646790143efe546215ce30341e8ad0d",
+      "so_matches_stamp": true
+    },
+    "source": "getCarState wheel_*/energy_* fields, HERCULES54 branch wheel-energy-counters",
+    "logger": "scripts/wheel_energy_logger.py, own process, 40 Hz poll, new samples only",
+    "note": "simulated Chaos wheel quantities, not measured electrical power; counters integrated per game tick in the plugin (physics-clamped step); energy_trac_est_j is an estimate; energy_brake_j = commanded brake torque x |omega|. Open-loop fixed throttle 0.15: shaft power is comparable across terrain at this throttle only."
+  },
+  "collisions": {},
+  "lidar_hz": 0.0,
+  "drone_camera": "body-fixed (settings.json camera '3', no gimbal)",
+  "gimbal_tilt_deg": null,
+  "lidar_scans": 0,
+  "stuck": null,
+  "max_distance_m": 66.5,
+  "heading_hold_deg": 80.44,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 68.4942843914032,
+  "frames": 56,
+  "frames_with_husky_in_footprint": 56,
+  "imu_rows": 30160,
+  "usable_motion_s": 1.95,
+  "front_camera_hz": 0.0,
+  "front_frames": 0,
+  "path": {
+    "waypoints_file": "/home/holetown/resource_aware_exploration/results/20261003_power_model/validation/plans/turns_D0.json",
+    "path_name": "R6_ccw",
+    "path_length_m": 56.53208518086874,
+    "lookahead_m": 1.5,
+    "waypoints_ned": [
+      [
+        -296.0,
+        80.5
+      ],
+      [
+        -295.979,
+        81.0
+      ],
+      [
+        -295.917,
+        81.496
+      ],
+      [
+        -295.813,
+        81.986
+      ],
+      [
+        -295.669,
+        82.465
+      ],
+      [
+        -295.486,
+        82.93
+      ],
+      [
+        -295.264,
+        83.379
+      ],
+      [
+        -295.006,
+        83.807
+      ],
+      [
+        -294.713,
+        84.213
+      ],
+      [
+        -294.387,
+        84.593
+      ],
+      [
+        -294.031,
+        84.944
+      ],
+      [
+        -293.647,
+        85.264
+      ],
+      [
+        -293.237,
+        85.552
+      ],
+      [
+        -292.805,
+        85.804
+      ],
+      [
+        -292.354,
+        86.019
+      ],
+      [
+        -291.886,
+        86.196
+      ],
+      [
+        -291.405,
+        86.333
+      ],
+      [
+        -290.914,
+        86.43
+      ],
+      [
+        -290.417,
+        86.486
+      ],
+      [
+        -289.917,
+        86.499
+      ],
+      [
+        -289.417,
+        86.472
+      ],
+      [
+        -288.922,
+        86.402
+      ],
+      [
+        -288.434,
+        86.292
+      ],
+      [
+        -287.957,
+        86.141
+      ],
+      [
+        -287.494,
+        85.951
+      ],
+      [
+        -287.048,
+        85.724
+      ],
+      [
+        -286.623,
+        85.46
+      ],
+      [
+        -286.222,
+        85.161
+      ],
+      [
+        -285.847,
+        84.83
+      ],
+      [
+        -285.5,
+        84.469
+      ],
+      [
+        -285.185,
+        84.08
+      ],
+      [
+        -284.904,
+        83.667
+      ],
+      [
+        -284.658,
+        83.231
+      ],
+      [
+        -284.449,
+        82.777
+      ],
+      [
+        -284.278,
+        82.306
+      ],
+      [
+        -284.148,
+        81.824
+      ],
+      [
+        -284.058,
+        81.331
+      ],
+      [
+        -284.009,
+        80.833
+      ],
+      [
+        -284.002,
+        80.333
+      ],
+      [
+        -284.037,
+        79.834
+      ],
+      [
+        -284.113,
+        79.34
+      ],
+      [
+        -284.23,
+        78.853
+      ],
+      [
+        -284.388,
+        78.378
+      ],
+      [
+        -284.584,
+        77.918
+      ],
+      [
+        -284.818,
+        77.476
+      ],
+      [
+        -285.088,
+        77.055
+      ],
+      [
+        -285.392,
+        76.657
+      ],
+      [
+        -285.728,
+        76.287
+      ],
+      [
+        -286.094,
+        75.946
+      ],
+      [
+        -286.487,
+        75.636
+      ],
+      [
+        -286.904,
+        75.36
+      ],
+      [
+        -287.343,
+        75.12
+      ],
+      [
+        -287.801,
+        74.918
+      ],
+      [
+        -288.273,
+        74.754
+      ],
+      [
+        -288.758,
+        74.63
+      ],
+      [
+        -289.251,
+        74.547
+      ],
+      [
+        -289.75,
+        74.505
+      ],
+      [
+        -290.25,
+        74.505
+      ],
+      [
+        -290.749,
+        74.547
+      ],
+      [
+        -291.242,
+        74.63
+      ],
+      [
+        -291.727,
+        74.754
+      ],
+      [
+        -292.199,
+        74.918
+      ],
+      [
+        -292.657,
+        75.12
+      ],
+      [
+        -293.096,
+        75.36
+      ],
+      [
+        -293.513,
+        75.636
+      ],
+      [
+        -293.906,
+        75.946
+      ],
+      [
+        -294.272,
+        76.287
+      ],
+      [
+        -294.608,
+        76.657
+      ],
+      [
+        -294.912,
+        77.055
+      ],
+      [
+        -295.182,
+        77.476
+      ],
+      [
+        -295.416,
+        77.918
+      ],
+      [
+        -295.612,
+        78.378
+      ],
+      [
+        -295.77,
+        78.853
+      ],
+      [
+        -295.887,
+        79.34
+      ],
+      [
+        -295.963,
+        79.834
+      ],
+      [
+        -295.998,
+        80.333
+      ],
+      [
+        -295.991,
+        80.833
+      ],
+      [
+        -295.942,
+        81.331
+      ],
+      [
+        -295.852,
+        81.824
+      ],
+      [
+        -295.722,
+        82.306
+      ],
+      [
+        -295.551,
+        82.777
+      ],
+      [
+        -295.342,
+        83.231
+      ],
+      [
+        -295.096,
+        83.667
+      ],
+      [
+        -294.815,
+        84.08
+      ],
+      [
+        -294.5,
+        84.469
+      ],
+      [
+        -294.153,
+        84.83
+      ],
+      [
+        -293.778,
+        85.161
+      ],
+      [
+        -293.377,
+        85.46
+      ],
+      [
+        -292.952,
+        85.724
+      ],
+      [
+        -292.506,
+        85.951
+      ],
+      [
+        -292.043,
+        86.141
+      ],
+      [
+        -291.566,
+        86.292
+      ],
+      [
+        -291.078,
+        86.402
+      ],
+      [
+        -290.583,
+        86.472
+      ],
+      [
+        -290.083,
+        86.499
+      ],
+      [
+        -289.583,
+        86.486
+      ],
+      [
+        -289.086,
+        86.43
+      ],
+      [
+        -288.595,
+        86.333
+      ],
+      [
+        -288.114,
+        86.196
+      ],
+      [
+        -287.646,
+        86.019
+      ],
+      [
+        -287.195,
+        85.804
+      ],
+      [
+        -286.763,
+        85.552
+      ],
+      [
+        -286.353,
+        85.264
+      ],
+      [
+        -285.969,
+        84.944
+      ],
+      [
+        -285.613,
+        84.593
+      ],
+      [
+        -285.287,
+        84.213
+      ],
+      [
+        -284.994,
+        83.807
+      ],
+      [
+        -284.736,
+        83.379
+      ],
+      [
+        -284.514,
+        82.93
+      ],
+      [
+        -284.331,
+        82.465
+      ],
+      [
+        -284.187,
+        81.986
+      ],
+      [
+        -284.083,
+        81.496
+      ],
+      [
+        -284.021,
+        81.0
+      ],
+      [
+        -284.0,
+        80.5
+      ]
+    ],
+    "completed": true,
+    "arc_length_reached_m": 56.07,
+    "cross_track_max_m": 0.329,
+    "cross_track_mean_m": 0.232
+  }
+}

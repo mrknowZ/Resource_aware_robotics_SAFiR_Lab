@@ -1,0 +1,39 @@
+{
+ "run": "cmc_throttle08",
+ "capture_dir": "experiments/20261002_014713_cmc_throttle08_capture",
+ "created": "2026-10-02T01:48:49",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261002_second_location/track_C/layout.json",
+ "layout_version": "tt_v3_locC_EW_smooth-coarse_rock-fine_gravel",
+ "layout_seed": 2,
+ "start_ne_planned": [
+  -85.0,
+  136.0
+ ],
+ "end_ne_planned": [
+  -85.0,
+  105.0
+ ],
+ "heading_deg": -90.0,
+ "length_m": 31.0,
+ "direction": "west",
+ "lane_e_m": null,
+ "lane_n_m": -85.0,
+ "start_ne_actual": [
+  -84.997,
+  135.996
+ ],
+ "end_ne_actual": [
+  -84.998,
+  135.897
+ ],
+ "travel_m": 0.0,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.6,
+ "throttle_ki": 0.3,
+ "fixed_throttle": 0.02,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

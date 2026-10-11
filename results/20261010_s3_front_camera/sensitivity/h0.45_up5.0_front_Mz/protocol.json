@@ -1,0 +1,73 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261010_jackal_s3_sens_h0.45_up5.0_pair_front/dataset.json",
+      "sha256": "4b7f09596fb6ba92bc848795812609dd973e24195e04d83d8dc530b203cce958",
+      "domain": "real",
+      "n_samples": 879,
+      "units": "log1p acceleration band power 1-20 Hz (50 Hz IMU)"
+    }
+  ],
+  "out": "results/20261010_s3_front_camera/sensitivity/h0.45_up5.0_front_Mz",
+  "metric": "Mz",
+  "models": [
+    "resnet18"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "n_folds": 5,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "site_id",
+  "folds_json": "results/20261008_jackal_s3_drone_patches/folds_pair_blocks5.json",
+  "views_field": "views",
+  "blur_sigma_px": 0.0,
+  "record_fields": [],
+  "test_all_views": false,
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "threads": 4,
+  "allow_fixture": false,
+  "note": "addendum E sensitivity h0.45_up5.0 front",
+  "no_yield": false,
+  "git_commit": "754e823a8ec01d898f37fd853e43c802b587f581",
+  "git_dirty_tracked": false,
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "torch": "2.10.0+cu128",
+  "n_samples": 879,
+  "n_unique_images": 3793,
+  "stored_patch_shape": [
+    3,
+    128,
+    128
+  ],
+  "views_per_sample": {
+    "min": 1,
+    "max": 6,
+    "mean": 4.315130830489192
+  },
+  "protocol": {
+    "backbone_resnet18": "ImageNet init (local weights), fully fine-tuned; head 512-256-64-1 + sigmoid",
+    "backbone_dino": "frozen, mean-pooled patch tokens standardised on the training split; head 384-256-64-1 + sigmoid",
+    "optimizer": "Adam",
+    "loss": "MSE on train-min-max-normalised labels",
+    "label_normalisation": "min-max over the fold training split (90 % part) only",
+    "pixel_preprocessing": "stored patch -> optional vertical blur -> antialiased bilinear resize -> ImageNet mean/std",
+    "selection": "best validation RMSE (normalised) over a fixed number of epochs; test never used",
+    "constant_baseline": "mean of the fold training labels",
+    "folds": "explicit (--folds-json)",
+    "view_sampling": "one of views per sample per step",
+    "eval_view": "canonical image"
+  }
+}

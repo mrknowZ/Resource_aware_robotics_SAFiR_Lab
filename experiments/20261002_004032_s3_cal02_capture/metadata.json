@@ -1,0 +1,53 @@
+{
+  "created": "20261002_004032",
+  "drive_mode": "autonomous_straight_no_lidar",
+  "human_teleop": false,
+  "note": "Heading-hold driving with closed-loop speed. The LiDAR is logged by lidar_logger.py in its own process; driving never uses it.",
+  "ground_ned_z": 0.6703701019287109,
+  "clock": "simulator",
+  "t0_ns": 1790916032743298000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.7,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "brake_kp": 0.0,
+  "brake_deadband_m_s": 0.05,
+  "max_brake": 1.0,
+  "brake_mode": "none (never brakes), throttle floor 0.02",
+  "min_throttle": 0.02,
+  "stuck_window_s": 5.0,
+  "speed_control": "pi",
+  "fixed_throttle": null,
+  "control_log": "Husky1/control.txt",
+  "collisions": {},
+  "lidar_hz": 10.0,
+  "lidar_scans": 282,
+  "stuck": null,
+  "max_distance_m": 31.0,
+  "heading_hold_deg": 180.0,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 42.856090784072876,
+  "frames": 34,
+  "frames_with_husky_in_footprint": 34,
+  "imu_rows": 15943,
+  "usable_motion_s": 29.65,
+  "front_camera_hz": 2.0,
+  "front_frames": 90
+}

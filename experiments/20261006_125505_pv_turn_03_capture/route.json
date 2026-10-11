@@ -1,0 +1,43 @@
+{
+ "run": "pv_turn_03",
+ "capture_dir": "experiments/20261006_125505_pv_turn_03_capture",
+ "created": "2026-10-06T12:56:18",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261003_power_model/validation/plans/bare_layout/layout.json",
+ "layout_version": null,
+ "layout_seed": null,
+ "start_ne_planned": [
+  -296.0,
+  80.5
+ ],
+ "end_ne_planned": [
+  -284.0,
+  80.5
+ ],
+ "heading_deg": -80.44,
+ "waypoints_file": "results/20261003_power_model/validation/plans/turns_D0.json",
+ "path_name": "R6_cw",
+ "path_length_m": 56.53,
+ "length_m": 56.53208518086874,
+ "direction": "path:R6_cw",
+ "lane_e_m": 80.5,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  -296.0,
+  80.498
+ ],
+ "end_ne_actual": [
+  -283.771,
+  80.161
+ ],
+ "travel_m": 60.22,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.85,
+ "throttle_ki": 0.3,
+ "fixed_throttle": 0.15,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

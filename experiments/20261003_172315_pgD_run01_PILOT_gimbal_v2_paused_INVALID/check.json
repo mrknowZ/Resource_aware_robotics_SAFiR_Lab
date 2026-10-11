@@ -1,0 +1,30 @@
+{
+  "stuck": null,
+  "ground_speed": 0.669,
+  "reported_speed": 0.87,
+  "tilt_p95": 4.34,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.6,
+  "imu_updates_per_s": 57.7,
+  "frames": 38,
+  "imu_rows": 14989,
+  "travel_m": 31.16,
+  "gate_failures": [
+    "speed 0.669 vs 0.87"
+  ],
+  "gyro_abs_max": [
+    1.4199,
+    2.0355,
+    0.8668
+  ],
+  "gyro_std": [
+    0.16477,
+    0.17991,
+    0.06475
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.1769,
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-03T17:24:11"
+}

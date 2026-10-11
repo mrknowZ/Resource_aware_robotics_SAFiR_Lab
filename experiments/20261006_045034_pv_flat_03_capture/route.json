@@ -1,0 +1,43 @@
+{
+ "run": "pv_flat_03",
+ "capture_dir": "experiments/20261006_045034_pv_flat_03_capture",
+ "created": "2026-10-06T04:51:19",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261003_power_model/validation/plans/bare_layout/layout.json",
+ "layout_version": null,
+ "layout_seed": null,
+ "start_ne_planned": [
+  -286.0,
+  65.0
+ ],
+ "end_ne_planned": [
+  -286.0,
+  96.0
+ ],
+ "heading_deg": 90.0,
+ "waypoints_file": "results/20261003_power_model/validation/plans/flat_D0.json",
+ "path_name": "east_N286",
+ "path_length_m": 31.0,
+ "length_m": 31.0,
+ "direction": "path:east_N286",
+ "lane_e_m": 65.0,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  -286.0,
+  65.002
+ ],
+ "end_ne_actual": [
+  -286.003,
+  95.662
+ ],
+ "travel_m": 30.66,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.85,
+ "throttle_ki": 0.3,
+ "fixed_throttle": 0.3,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

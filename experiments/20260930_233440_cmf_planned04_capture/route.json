@@ -1,0 +1,49 @@
+{
+ "run": "cmf_planned04",
+ "capture_dir": "experiments/20260930_233440_cmf_planned04_capture",
+ "created": "2026-09-30T23:35:35",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20260930_costmap_drive_test/track_rebuild2/layout.json",
+ "layout_version": "tt_v3_order_coarse_rock-fine_gravel-smooth",
+ "layout_seed": 1,
+ "start_ne_planned": [
+  11.625,
+  9.125
+ ],
+ "end_ne_planned": [
+  45.125,
+  9.125
+ ],
+ "heading_deg": 90.0,
+ "waypoints_file": "results/20260930_costmap_drive_test/plan_dinov2_s0_inflate2p5/drive_plan.json",
+ "path_name": "planned",
+ "path_length_m": 41.15,
+ "length_m": 41.146863195226125,
+ "direction": "path:planned",
+ "lane_e_m": 9.125,
+ "start_ne_actual": [
+  11.625,
+  9.124
+ ],
+ "end_ne_actual": [
+  44.774,
+  9.109
+ ],
+ "travel_m": 40.43,
+ "strips_crossed": [
+  {
+   "name": "S3",
+   "surface": "smooth",
+   "along_track_m": [
+    33.22,
+    38.06
+   ]
+  }
+ ],
+ "check_segments": "smooth=34.2:37.1",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

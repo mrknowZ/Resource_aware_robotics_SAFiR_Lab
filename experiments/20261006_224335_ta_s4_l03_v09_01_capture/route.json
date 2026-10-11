@@ -1,0 +1,65 @@
+{
+ "run": "ta_s4_l03_v09_01",
+ "capture_dir": "experiments/20261006_224335_ta_s4_l03_v09_01_capture",
+ "created": "2026-10-06T22:44:29",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261007_time_area_gate/track_seed4/layout.json",
+ "layout_version": "tt_v3_order_coarse_rock-fine_gravel-smooth",
+ "layout_seed": 4,
+ "start_ne_planned": [
+  44.5,
+  7.266
+ ],
+ "end_ne_planned": [
+  13.5,
+  7.266
+ ],
+ "heading_deg": 180.0,
+ "length_m": 31.0,
+ "direction": "south",
+ "lane_e_m": 7.266,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  44.498,
+  7.265
+ ],
+ "end_ne_actual": [
+  13.264,
+  7.937
+ ],
+ "travel_m": 31.3,
+ "strips_crossed": [
+  {
+   "name": "S1",
+   "surface": "coarse_rock",
+   "along_track_m": [
+    21.7,
+    29.48
+   ]
+  },
+  {
+   "name": "S2",
+   "surface": "fine_gravel",
+   "along_track_m": [
+    11.59,
+    19.45
+   ]
+  },
+  {
+   "name": "S3",
+   "surface": "smooth",
+   "along_track_m": [
+    1.61,
+    9.37
+   ]
+  }
+ ],
+ "check_segments": "coarse_rock=22.7:28.5,fine_gravel=12.6:18.4,smooth=2.6:8.4",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

@@ -1,0 +1,77 @@
+{
+  "stuck": null,
+  "ground_speed": 0.868,
+  "reported_speed": 0.88,
+  "tilt_p95": 4.91,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 73.1,
+  "frames": 30,
+  "imu_rows": 15030,
+  "travel_m": 31.24,
+  "gate_failures": [],
+  "gyro_abs_max": [
+    1.59,
+    2.8593,
+    0.6875
+  ],
+  "gyro_std": [
+    0.18518,
+    0.20853,
+    0.06989
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.3103,
+  "track_length_m": 31.25,
+  "segments": {
+    "coarse_rock_2p6_8p4m": {
+      "start_m": 2.6,
+      "end_m": 8.4,
+      "n": 483,
+      "duration_s": 6.67,
+      "mean_speed_m_s": 0.867,
+      "acc_z_std": 2.3026,
+      "roll_rate_std": 0.3044,
+      "pitch_rate_std": 0.4189,
+      "Mz": 1.559
+    },
+    "smooth_12p6_18p5m": {
+      "start_m": 12.6,
+      "end_m": 18.5,
+      "n": 475,
+      "duration_s": 6.72,
+      "mean_speed_m_s": 0.876,
+      "acc_z_std": 0.0252,
+      "roll_rate_std": 0.0044,
+      "pitch_rate_std": 0.0086,
+      "Mz": 0.0001824
+    },
+    "fine_gravel_22p5_28p5m": {
+      "start_m": 22.5,
+      "end_m": 28.5,
+      "n": 494,
+      "duration_s": 6.95,
+      "mean_speed_m_s": 0.862,
+      "acc_z_std": 1.3121,
+      "roll_rate_std": 0.1771,
+      "pitch_rate_std": 0.167,
+      "Mz": 0.785
+    }
+  },
+  "segments_method": {
+    "distance": "cumulative horizontal path length of Husky1/pose_world_frame.txt, steps < 1 mm ignored",
+    "imu_rows": "genuine updates only (any value changed)",
+    "resample_hz": 100.0,
+    "welch": "ml.terrain_costs.labels.welch_psd default: periodic Hann, nperseg = min(256, n), 50% overlap",
+    "band_hz": [
+      1.0,
+      15.0
+    ],
+    "Mz": "ln(1 + band power of az)",
+    "roll_rate": "gx",
+    "pitch_rate": "gy"
+  },
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-02T03:20:07"
+}

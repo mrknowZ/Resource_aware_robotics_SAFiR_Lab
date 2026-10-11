@@ -1,0 +1,25 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=1.223  drone target z=-17.777  holding heading 90.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.07 m, speed 0.03 m/s, tilt 0.2 deg, 3.0 s)
+simulator-clock origin t0_ns=1790921411017950000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790921411017950000 (pose source verified to 0.00e+00 m)
+
+*** DRIVING 59s at 0.90 m/s -- LiDAR not used ***
+
+t=   0.3s spd= 0.00 hdg_err=  +0.0deg usable=   0.0s husky= 4.07/11.5m SEEN frames=1
+t=   1.5s spd= 0.89 hdg_err=  -0.0deg usable=   1.0s husky= 3.22/11.5m SEEN frames=2
+t=   2.7s spd= 0.88 hdg_err=  -0.0deg usable=   2.0s husky= 2.21/11.5m SEEN frames=3
+t=   3.9s spd= 0.93 hdg_err=  -0.6deg usable=   3.0s husky= 2.39/11.5m SEEN frames=4
+t=   5.1s spd=-0.04 hdg_err=  +9.9deg usable=   3.8s husky= 3.33/11.5m SEEN frames=5
+t=   6.3s spd= 0.00 hdg_err= +12.1deg usable=   3.8s husky= 5.11/11.5m SEEN frames=6
+t=   7.6s spd= 0.02 hdg_err= +12.9deg usable=   3.8s husky= 5.49/11.5m SEEN frames=7
+t=   8.8s spd= 0.08 hdg_err= +13.2deg usable=   3.8s husky= 4.89/11.5m SEEN frames=8
+STUCK -- no progress: 0.04 m in 3 s at throttle 0.85, t=9.0s
+
+DONE frames=8 (8 with the Husky in frame) imu_rows=4933 usable=3.8s -> /home/holetown/resource_aware_exploration/experiments/20261002_021011_ttd_run03_capture

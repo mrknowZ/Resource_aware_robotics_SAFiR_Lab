@@ -1,0 +1,69 @@
+{
+  "stuck": "no progress: 0.00 m in 5 s at throttle 0.85, t=40.4s",
+  "ground_speed": 0.568,
+  "reported_speed": 0.79,
+  "tilt_p95": 4.41,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 50.6,
+  "frames": 33,
+  "imu_rows": 15584,
+  "travel_m": 24.23,
+  "gate_failures": [
+    "stuck: no progress: 0.00 m in 5 s at throttle 0.85, t=40.4s",
+    "speed 0.568 vs 0.79"
+  ],
+  "gyro_abs_max": [
+    1.5395,
+    1.929,
+    1.7625
+  ],
+  "gyro_std": [
+    0.24377,
+    0.26759,
+    0.14929
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.6425,
+  "track_length_m": 24.52,
+  "segments": {
+    "fine_gravel_12p6_18p5m": {
+      "start_m": 12.6,
+      "end_m": 18.5,
+      "n": 462,
+      "duration_s": 9.36,
+      "mean_speed_m_s": 0.629,
+      "acc_z_std": 1.5309,
+      "roll_rate_std": 0.2058,
+      "pitch_rate_std": 0.2394,
+      "Mz": 0.927
+    },
+    "smooth_2p7_8p4m": {
+      "start_m": 2.7,
+      "end_m": 8.4,
+      "n": 329,
+      "duration_s": 6.57,
+      "mean_speed_m_s": 0.864,
+      "acc_z_std": 0.1007,
+      "roll_rate_std": 0.0171,
+      "pitch_rate_std": 0.0325,
+      "Mz": 0.006504
+    }
+  },
+  "segments_method": {
+    "distance": "cumulative horizontal path length of Husky1/pose_world_frame.txt, steps < 1 mm ignored",
+    "imu_rows": "genuine updates only (any value changed)",
+    "resample_hz": 100.0,
+    "welch": "ml.terrain_costs.labels.welch_psd default: periodic Hann, nperseg = min(256, n), 50% overlap",
+    "band_hz": [
+      1.0,
+      15.0
+    ],
+    "Mz": "ln(1 + band power of az)",
+    "roll_rate": "gx",
+    "pitch_rate": "gy"
+  },
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-06T22:49:18"
+}

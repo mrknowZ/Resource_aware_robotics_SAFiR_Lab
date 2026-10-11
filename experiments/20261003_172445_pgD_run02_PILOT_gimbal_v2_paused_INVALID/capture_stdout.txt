@@ -1,0 +1,62 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=1.188  drone target z=-17.812  holding heading -90.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.11 m, speed 0.03 m/s, tilt 0.3 deg, 3.0 s)
+simulator-clock origin t0_ns=1791062685931401000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1791062685931401000 (pose source verified to 0.00e+00 m)
+front camera logger started (2.0 Hz)
+
+*** DRIVING 59s at 0.90 m/s -- LiDAR not used ***
+
+t=   0.3s spd= 0.00 hdg_err=  -0.0deg usable=   0.0s husky= 4.10/11.5m SEEN frames=1
+t=   1.5s spd= 0.87 hdg_err=  +0.0deg usable=   0.8s husky= 3.52/11.5m SEEN frames=2
+t=   2.8s spd= 0.86 hdg_err=  +0.0deg usable=   1.8s husky= 2.78/11.5m SEEN frames=3
+t=   4.0s spd= 0.84 hdg_err=  +1.4deg usable=   2.7s husky= 3.04/11.5m SEEN frames=4
+t=   5.3s spd= 0.86 hdg_err=  +4.2deg usable=   3.7s husky= 3.77/11.5m SEEN frames=5
+t=   6.5s spd= 0.91 hdg_err=  +3.7deg usable=   4.7s husky= 4.45/11.5m SEEN frames=6
+t=   7.7s spd= 0.86 hdg_err=  +2.9deg usable=   5.7s husky= 4.57/11.5m SEEN frames=7
+t=   9.0s spd= 0.86 hdg_err=  +2.0deg usable=   6.7s husky= 4.18/11.5m SEEN frames=8
+t=  10.2s spd= 0.83 hdg_err=  +1.2deg usable=   7.7s husky= 3.99/11.5m SEEN frames=9
+t=  11.4s spd= 0.86 hdg_err=  +1.8deg usable=   8.7s husky= 4.01/11.5m SEEN frames=10
+t=  12.7s spd= 0.83 hdg_err=  +2.6deg usable=   9.8s husky= 4.04/11.5m SEEN frames=11
+t=  13.9s spd= 0.85 hdg_err=  +3.5deg usable=  10.8s husky= 3.93/11.5m SEEN frames=12
+t=  15.1s spd= 0.90 hdg_err=  +3.1deg usable=  11.8s husky= 4.04/11.5m SEEN frames=13
+t=  16.3s spd= 0.88 hdg_err=  +2.6deg usable=  12.8s husky= 4.13/11.5m SEEN frames=14
+t=  17.6s spd= 0.88 hdg_err=  +2.4deg usable=  13.8s husky= 3.93/11.5m SEEN frames=15
+t=  18.8s spd= 0.88 hdg_err=  +2.1deg usable=  14.8s husky= 3.96/11.5m SEEN frames=16
+t=  20.0s spd= 0.88 hdg_err=  +1.9deg usable=  15.8s husky= 3.92/11.5m SEEN frames=17
+t=  21.2s spd= 0.86 hdg_err=  +1.7deg usable=  16.8s husky= 4.01/11.5m SEEN frames=18
+t=  22.5s spd= 0.85 hdg_err=  +1.6deg usable=  17.8s husky= 4.14/11.5m SEEN frames=19
+t=  23.7s spd= 0.89 hdg_err=  +1.4deg usable=  18.8s husky= 3.99/11.5m SEEN frames=20
+t=  24.9s spd= 0.88 hdg_err=  +1.3deg usable=  19.8s husky= 3.92/11.5m SEEN frames=21
+t=  26.1s spd= 0.88 hdg_err=  +1.1deg usable=  20.8s husky= 3.83/11.5m SEEN frames=22
+t=  27.4s spd= 0.88 hdg_err=  +1.0deg usable=  21.8s husky= 4.02/11.5m SEEN frames=23
+t=  28.6s spd= 0.86 hdg_err=  +0.9deg usable=  22.8s husky= 4.18/11.5m SEEN frames=24
+t=  29.8s spd= 0.87 hdg_err=  +0.9deg usable=  23.8s husky= 3.99/11.5m SEEN frames=25
+t=  31.0s spd= 0.87 hdg_err=  +0.8deg usable=  24.8s husky= 3.96/11.5m SEEN frames=26
+t=  32.3s spd= 0.87 hdg_err=  +0.7deg usable=  25.8s husky= 3.87/11.5m SEEN frames=27
+t=  33.5s spd= 0.86 hdg_err=  +0.2deg usable=  26.8s husky= 3.97/11.5m SEEN frames=28
+t=  34.7s spd= 0.88 hdg_err=  +0.4deg usable=  27.8s husky= 4.12/11.5m SEEN frames=29
+t=  35.9s spd= 0.91 hdg_err=  -0.2deg usable=  28.8s husky= 4.03/11.5m SEEN frames=30
+t=  37.2s spd= 0.70 hdg_err=  +1.7deg usable=  29.8s husky= 4.09/11.5m SEEN frames=31
+t=  38.4s spd= 0.54 hdg_err=  +8.2deg usable=  30.6s husky= 4.17/11.5m SEEN frames=32
+t=  39.6s spd= 0.87 hdg_err=  +1.9deg usable=  31.6s husky= 4.16/11.5m SEEN frames=33
+t=  40.8s spd= 0.89 hdg_err=  +1.7deg usable=  32.6s husky= 4.11/11.5m SEEN frames=34
+t=  42.1s spd= 0.87 hdg_err=  +2.2deg usable=  33.6s husky= 3.85/11.5m SEEN frames=35
+t=  43.3s spd= 0.86 hdg_err=  +2.5deg usable=  34.6s husky= 3.79/11.5m SEEN frames=36
+t=  44.5s spd= 0.88 hdg_err=  +2.4deg usable=  35.6s husky= 3.96/11.5m SEEN frames=37
+t=  45.7s spd= 0.88 hdg_err=  +2.1deg usable=  36.6s husky= 4.06/11.5m SEEN frames=38
+t=  46.9s spd= 0.87 hdg_err=  +1.9deg usable=  37.6s husky= 4.08/11.5m SEEN frames=39
+reached planned distance 31.0 m
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+front camera logger: 1280x720, FOV 89.9 deg, 2.0 Hz -> /home/holetown/resource_aware_exploration/experiments/20261003_172445_pgD_run02_capture/Husky1
+front camera logger: 100 frames
+
+DONE frames=39 (39 with the Husky in frame) imu_rows=15308 usable=37.9s -> /home/holetown/resource_aware_exploration/experiments/20261003_172445_pgD_run02_capture

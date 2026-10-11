@@ -1,0 +1,12 @@
+Shared simulator-clock origin for every stream in this capture.
+
+t0_ns = 1791268897470619000  (simulator nanoseconds)
+
+  imagery       ImageResponse.time_stamp
+  drone pose    getMultirotorState().timestamp, pose from the
+                kinematics_estimated of the SAME response
+  vehicle pose  getCarState().timestamp, pose from the
+                kinematics_estimated of the SAME response
+  vehicle IMU   getImuData().time_stamp
+
+No wall clocks; no stream rebased to its own first sample.

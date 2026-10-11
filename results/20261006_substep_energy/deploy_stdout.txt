@@ -1,0 +1,67 @@
+deploying ce52a62eb643047aeea620a116f03d55acaa61f9 (substep-energy)
+preconditions OK
+make[2]: Leaving directory '/home/holetown/hercules_ws/HERCULES54/build_release'
+make[1]: Leaving directory '/home/holetown/hercules_ws/HERCULES54/build_release'
+make: Leaving directory '/home/holetown/hercules_ws/HERCULES54/build_release'
+'/home/holetown/hercules_ws/HERCULES54/AirLib/include/vehicles/car/api/CarApiBase.hpp' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/AirLib/include/vehicles/car/api/CarApiBase.hpp'
+'/home/holetown/hercules_ws/HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawn.h' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawn.h'
+'/home/holetown/hercules_ws/HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawn.cpp' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawn.cpp'
+'/home/holetown/hercules_ws/HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/Vehicles/SkidSteer/SkidVehiclePawnApi.cpp'
+'/home/holetown/hercules_ws/HERCULES54/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/AirLib/include/vehicles/car/api/CarRpcLibAdaptors.hpp'
+'/home/holetown/hercules_ws/HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SubstepEnergyMovement.h' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/Vehicles/SkidSteer/SubstepEnergyMovement.h'
+'/home/holetown/hercules_ws/HERCULES54/Unreal/Plugins/AirSim/Source/Vehicles/SkidSteer/SubstepEnergyMovement.cpp' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/Vehicles/SkidSteer/SubstepEnergyMovement.cpp'
+'/home/holetown/hercules_ws/HERCULES54/build_release/output/lib/libAirLib.a' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/AirLib/lib/libAirLib.a'
+'/home/holetown/hercules_ws/HERCULES54/build_release/output/lib/libAirLib.a' -> '/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Plugins/AirSim/Source/AirLib/lib/x64/Release/libAirLib.a'
+Setting up bundled DotNet SDK
+Running command : dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll BlocksEditor Linux Development -Project=/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject -WaitMutex
+Log file: /home/holetown/.config/Epic/UnrealBuildTool/Log.txt
+Invalidating makefile for BlocksEditor (source file added)
+Library 'stdc++' was not resolvable to a file when used in Module 'AirSim', assuming it is a filename and will search library paths for it. This is slow and dependency checking will not work for it. Please update reference to be fully qualified alternatively use PublicSystemLibraryPaths if you do intended to use this slow path to suppress this warning. 
+Library 'supc++' was not resolvable to a file when used in Module 'AirSim', assuming it is a filename and will search library paths for it. This is slow and dependency checking will not work for it. Please update reference to be fully qualified alternatively use PublicSystemLibraryPaths if you do intended to use this slow path to suppress this warning. 
+Parsing headers for BlocksEditor
+  Running Internal UnrealHeaderTool /home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject /home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Intermediate/Build/Linux/BlocksEditor/Development/BlocksEditor.uhtmanifest -WarningsAsErrors -installed
+Total of 5 written
+Reflection code generated for BlocksEditor in 1.5897489 seconds
+------- Build details --------
+Using toolchain located at '/home/holetown/hercules_ws/UE_5.4/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v22_clang-16.0.6-centos7/x86_64-unknown-linux-gnu'.
+Using clang (/home/holetown/hercules_ws/UE_5.4/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v22_clang-16.0.6-centos7/x86_64-unknown-linux-gnu/bin/clang++) version 'clang version 16.0.6 (github.com/llvm/llvm-project 7cbf1a2591520c2491aa35339f227775f4d3adf6)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/holetown/hercules_ws/UE_5.4/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v22_clang-16.0.6-centos7/x86_64-unknown-linux-gnu/bin' (string), 16 (major), 0 (minor), 6 (patch)
+Using bundled libc++ standard C++ library.
+Using lld linker
+Using llvm-ar (/home/holetown/hercules_ws/UE_5.4/Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64/v22_clang-16.0.6-centos7/x86_64-unknown-linux-gnu/bin/llvm-ar) version 'LLVM (http://llvm.org/):
+  LLVM version 16.0.6
+  Optimized build. (string)'
+Using fast way to relink  circularly dependent libraries (no FixDeps).
+Targeted minimum CPU architecture: None
+------------------------------
+Building BlocksEditor...
+[Adaptive Build] Excluded from AirSim unity file: UnrealImageCapture.cpp, TextureShuffleActor.cpp, RenderRequest.cpp, SyntheticCameraProcessor.cpp, ObjectFilter.cpp, LidarCamera.cpp, PIPCamera.cpp, PawnSimApi.cpp, WorldSimApi.cpp, ManualPoseController.cpp, DetectionComponent.cpp, AirSimCameraDirector.cpp, AirSim.cpp, PawnEvents.cpp, AirSimGameMode.cpp, AirBlueprintLib.cpp, NedTransform.cpp, ObjectAnnotator.cpp, AnnotationComponent.cpp, SimModeSkidVehicle.cpp, SkidVehiclePawn.cpp, SkidVehiclePawnApi.cpp, SkidWheel.cpp, SkidVehiclePawnSimApi.cpp, SubstepEnergyMovement.cpp, CarWheelFront.cpp, CarPawn.cpp, SimModeCar.cpp, CarWheelRear.cpp, CarPawnSimApi.cpp, CarPawnApi.cpp, ComputerVisionPawn.cpp, ComputerVisionPawnSimApi.cpp, SimModeComputerVision.cpp, ComputerVisionPawnApi.cpp, SimModeWorldHero.cpp, FlyingPawn.cpp, SimModeWorldMultiRotor.cpp, MultirotorPawnEvents.cpp, MultirotorPawnSimApi.cpp, PassiveEchoBeacon.cpp, WifiBeacon.cpp, FiducialBeacon.cpp, TemplateBeacon.cpp, DynamicBlockBeacon.cpp, UWBBeacon.cpp, DynamicRackBeacon.cpp, WeatherLib.cpp, SimHUDWidget.cpp, SimHUD.cpp, UnrealSensorFactory.cpp, UnrealEchoSensor.cpp, UnrealLidarSensor.cpp, UnrealSensorTemplate.cpp, UnrealEchoCommon.cpp, UnrealMarLocUwbSensor.cpp, UnrealWifiSensor.cpp, UnrealDistanceSensor.cpp, UnrealGPULidarSensor.cpp, DirectInputJoyStick.cpp, SimJoyStick.cpp, ObstacleMap.cpp, SafetyEval.cpp, RpcLibClientBase.cpp, RpcLibServerBase.cpp, FileSystem.cpp, ComputerVisionRpcLibClient.cpp, ComputerVisionRpcLibServer.cpp, CarRpcLibClient.cpp, CarRpcLibServer.cpp, MultirotorApiBase.cpp, MultirotorRpcLibClient.cpp, MultirotorRpcLibServer.cpp, SimModeBase.cpp, SimModeWorldBase.cpp, RecordingThread.cpp, RecordingFile.cpp
+[Adaptive Build] Excluded from CesiumRuntime unity file: CesiumEllipsoid.cpp, CesiumPrimitiveFeatures.cpp, CesiumGlobeAnchoredActorComponent.cpp, CesiumPropertyArray.cpp, CesiumMetadataPickingBlueprintLibrary.cpp, CesiumTileMapServiceRasterOverlay.cpp, CesiumWebMapTileServiceRasterOverlay.cpp, CesiumGeoJsonObject.cpp, CesiumGeocoderServiceBlueprintLibrary.cpp, CesiumActors.cpp, CesiumEncodedMetadataUtility.cpp, CesiumDebugColorizeTilesRasterOverlay.cpp, CesiumSubLevelSwitcherComponent.cpp, CesiumGltfPointsComponent.cpp, CesiumGltfComponent.cpp, CesiumSubLevelComponent.cpp, CesiumRasterOverlay.cpp, CesiumOriginShiftComponent.cpp, CesiumGeoJsonObjectIterator.cpp, CesiumMetadataPrimitive.cpp, CesiumMetadataUtilityBlueprintLibrary.cpp, CesiumAzureMapsRasterOverlay.cpp, ExtensionImageAssetUnreal.cpp, CesiumPolygonRasterOverlay.cpp, UnrealTaskProcessor.cpp, CalcBounds.cpp, CesiumCameraManager.cpp, CesiumRuntime.cpp, GenerateMaterialUtility.cpp, CesiumTransforms.cpp, CesiumPropertyTextureProperty.cpp, CesiumGltfTextures.cpp, CesiumVectorStyle.cpp, CesiumCustomVersion.cpp, CesiumMetadataEnum.cpp, UnrealMetadataConversions.cpp, CesiumGeoJsonDocument.cpp, CesiumGeoreference.cpp, CesiumPrimitive.cpp, CesiumPropertyTable.cpp, CesiumSunSky.cpp, CesiumFlyToComponent.cpp, VecMath.cpp, CesiumCamera.cpp, CesiumViewExtension.cpp, CesiumPrimitiveMetadata.cpp, EncodedFeaturesMetadata.cpp, CesiumGltfPrimitiveComponent.cpp, GlmLogging.cpp, CesiumBingMapsRasterOverlay.cpp, CesiumMaterialUserData.cpp, SpdlogUnrealLoggerSink.cpp, CesiumTextureUtility.cpp, CesiumGoogleMapTilesRasterOverlay.cpp, CesiumTextureResource.cpp, CesiumCartographicPolygon.cpp, CesiumWebMapServiceRasterOverlay.cpp, CesiumTileExcluder.cpp, CesiumBoundingVolumeComponent.cpp, CesiumUrlTemplateRasterOverlay.cpp, CesiumModelMetadata.cpp, Cesium3DTilesetLifecycleEventReceiver.cpp, ScreenCreditsWidget.cpp, Cesium3DTilesetRoot.cpp, CesiumCreditSystemBPLoader.cpp, CesiumPropertyArrayBlueprintLibrary.cpp, CesiumCompat.cpp, GlobeAwareDefaultPawn.cpp, CesiumPointAttenuationVertexFactory.cpp, CesiumEllipsoidFunctions.cpp, CesiumPropertyAttributeProperty.cpp, CesiumGltfPointsSceneProxy.cpp, CesiumFeaturesMetadataComponent.cpp, CesiumGltfLinesSceneProxy.cpp, CesiumPropertyTexture.cpp, CesiumSampleHeightMostDetailedAsyncAction.cpp, UnrealPrepareRendererResources.cpp, CesiumGltfLinesComponent.cpp, CesiumFeatureIdSet.cpp, CesiumRuntimeSettings.cpp, CesiumWgs84Ellipsoid.cpp, CesiumCreditSystem.cpp, CesiumMetadataValue.cpp, CesiumPropertyTableProperty.cpp, CesiumGeoJsonDocumentRasterOverlay.cpp, GeoTransforms.cpp, CesiumGlobeAnchorComponent.cpp, CesiumFeatureIdTexture.cpp, EncodedMetadataConversions.cpp, UnrealAssetAccessor.cpp, CesiumTile.cpp, CesiumFeatureIdAttribute.cpp, CesiumTileExcluderAdapter.cpp, CesiumIonServer.cpp, CesiumLifetime.cpp, Cesium3DTileset.cpp, CesiumPropertyAttribute.cpp, CesiumIonRasterOverlay.cpp, CesiumOriginShiftComponent.spec.cpp, GlobeAwareDefaultPawn.spec.cpp, SampleHeightMostDetailed.spec.cpp, CesiumPropertyAttribute.spec.cpp, TestRegionPolygons.cpp, VecMath.spec.cpp, CesiumSceneGeneration.cpp, CesiumGltfSpecUtility.cpp, CesiumPropertyTable.spec.cpp, SampleHeightMostDetailed.perf.cpp, CesiumPropertyTexture.spec.cpp, CesiumMetadataValue.spec.cpp, CesiumFeatureIdTexture.spec.cpp, CesiumFeatureIdSet.spec.cpp, SubLevels.spec.cpp, CesiumPropertyAttributeProperty.spec.cpp, CesiumPropertyTextureProperty.spec.cpp, CesiumPropertyArray.spec.cpp, CesiumMetadataPickingBlueprintLibrary.spec.cpp, CesiumTextureUtility.spec.cpp, CesiumPropertyTableProperty.spec.cpp, CesiumGeoreference.spec.cpp, CesiumFeatureIdAttribute.spec.cpp, CesiumLoadTestCore.cpp, Cesium3DTileset.spec.cpp, GooglePhotorealistic3dTilesLoad.perf.cpp, CesiumGlobeAnchor.spec.cpp, CesiumPrimitiveFeatures.spec.cpp, GeoTransforms.spec.cpp, TileLoadingSoakTest.cpp, GoogleTilesTestSetup.cpp, SampleTilesetsLoad.perf.cpp, CesiumCameraManager.spec.cpp, UnrealAssetAccessor.spec.cpp, CesiumTestHelpers.cpp, UnrealMetadataConversions.spec.cpp, CesiumGeoJsonDocument.spec.cpp
+[Adaptive Build] Excluded from CesiumEditor unity file: CesiumGlobeAnchorCustomization.cpp, CesiumIonPanel.cpp, IonLoginPanel.cpp, CesiumEditorSettings.cpp, CesiumEditor.cpp, CesiumEditorReparentHandler.cpp, Cesium3DTilesetCustomization.cpp, CesiumIonServerSelector.cpp, CesiumEditorSubLevelMutex.cpp, CesiumIonSession.cpp, CesiumDegreesMinutesSecondsEditor.cpp, CesiumIonServerManager.cpp, CesiumPanel.cpp, CesiumSourceControl.cpp, CesiumGeoreferenceCustomization.cpp, CesiumCustomization.cpp, CesiumIonServerDisplay.cpp, CesiumCommands.cpp, SelectCesiumIonToken.cpp, IonQuickAddPanel.cpp, CesiumIonTokenTroubleshooting.cpp
+Determining max actions to execute in parallel (24 physical cores, 48 logical cores)
+  Executing up to 24 processes, one per physical core
+Using Parallel executor to run 15 action(s)
+------ Building 15 action(s) started ------
+[1/15] Compile SubstepEnergyMovement.cpp
+[2/15] Compile CarPawnApi.cpp
+[3/15] Compile SkidVehiclePawnApi.cpp
+[4/15] Compile SimModeSkidVehicle.cpp
+[5/15] Compile SimModeCar.cpp
+[6/15] Compile Module.AirSim.2.cpp
+[7/15] Compile SimModeWorldHero.cpp
+[8/15] Compile CarPawn.cpp
+[9/15] Compile SkidVehiclePawn.cpp
+[10/15] Compile CarPawnSimApi.cpp
+[11/15] Compile SkidVehiclePawnSimApi.cpp
+[12/15] Compile Module.AirSim.1.cpp
+[13/15] Compile SimHUD.cpp
+[14/15] Link (lld) libUnrealEditor-AirSim.so
+[15/15] Link (lld) libUnrealEditor-Blocks.so
+Total time in Parallel executor: 11.53 seconds
+Total execution time: 14.80 seconds
+{"commit": "ce52a62eb643047aeea620a116f03d55acaa61f9", "branch": "substep-energy", "deployed_utc": "2026-10-06T16:15:38Z",
+ "so_md5": "2646790143efe546215ce30341e8ad0d", "libairlib_md5": "da4bd134bde0588c7ee969b0071312f3", "build_log": "/home/holetown/resource_aware_exploration/results/20261006_substep_energy/deploy_build_20261006_161520.log",
+ "counters": "per-tick energy_* (C1) + per-substep energy_ss_* (substep-energy)"}
+DEPLOYED. Start the simulator and run the live check.

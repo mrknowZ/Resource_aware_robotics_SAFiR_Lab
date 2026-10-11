@@ -1,0 +1,62 @@
+{
+ "run": "bev_tt_run08",
+ "capture_dir": "experiments/20261001_004111_bev_tt_run08_capture",
+ "created": "2026-10-01T00:41:56",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261001_bev_vs_drone/track_seed0/layout.json",
+ "layout_version": "tt_v3",
+ "layout_seed": 0,
+ "start_ne_planned": [
+  44.5,
+  10.0
+ ],
+ "end_ne_planned": [
+  13.5,
+  10.0
+ ],
+ "heading_deg": 180.0,
+ "length_m": 31.0,
+ "direction": "south",
+ "lane_e_m": 10.0,
+ "start_ne_actual": [
+  44.497,
+  10.001
+ ],
+ "end_ne_actual": [
+  13.251,
+  10.448
+ ],
+ "travel_m": 31.28,
+ "strips_crossed": [
+  {
+   "name": "S1",
+   "surface": "fine_gravel",
+   "along_track_m": [
+    21.64,
+    29.43
+   ]
+  },
+  {
+   "name": "S2",
+   "surface": "smooth",
+   "along_track_m": [
+    11.67,
+    19.37
+   ]
+  },
+  {
+   "name": "S3",
+   "surface": "coarse_rock",
+   "along_track_m": [
+    1.54,
+    9.35
+   ]
+  }
+ ],
+ "check_segments": "fine_gravel=22.6:28.4,smooth=12.7:18.4,coarse_rock=2.5:8.4",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

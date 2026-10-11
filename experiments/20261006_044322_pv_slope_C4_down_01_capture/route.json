@@ -1,0 +1,43 @@
+{
+ "run": "pv_slope_C4_down_01",
+ "capture_dir": "experiments/20261006_044322_pv_slope_C4_down_01_capture",
+ "created": "2026-10-06T04:43:40",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261003_power_model/validation/plans/bare_layout/layout.json",
+ "layout_version": null,
+ "layout_seed": null,
+ "start_ne_planned": [
+  -70.08,
+  109.5
+ ],
+ "end_ne_planned": [
+  -85.54,
+  105.36
+ ],
+ "heading_deg": -165.03,
+ "waypoints_file": "results/20261003_power_model/validation/plans/slope_paths.json",
+ "path_name": "down_C4",
+ "path_length_m": 16.0,
+ "length_m": 16.0047307825848,
+ "direction": "path:down_C4",
+ "lane_e_m": 109.5,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  -70.082,
+  109.502
+ ],
+ "end_ne_actual": [
+  -73.377,
+  108.567
+ ],
+ "travel_m": 3.45,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.6,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "log_wheel_energy": true,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

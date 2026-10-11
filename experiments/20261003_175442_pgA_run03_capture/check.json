@@ -1,0 +1,30 @@
+{
+  "stuck": "no progress: 0.06 m in 3 s at throttle 0.85, t=27.5s",
+  "ground_speed": 0.819,
+  "reported_speed": 0.89,
+  "tilt_p95": 5.65,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 63.3,
+  "frames": 23,
+  "imu_rows": 11474,
+  "travel_m": 22.72,
+  "gate_failures": [
+    "stuck: no progress: 0.06 m in 3 s at throttle 0.85, t=27.5s"
+  ],
+  "gyro_abs_max": [
+    2.1718,
+    1.5079,
+    0.9363
+  ],
+  "gyro_std": [
+    0.21427,
+    0.16078,
+    0.07845
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.168,
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-03T17:55:28"
+}

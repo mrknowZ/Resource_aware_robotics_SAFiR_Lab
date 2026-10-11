@@ -1,0 +1,80 @@
+{
+  "stuck": "no progress: 0.02 m in 5 s at throttle 0.85, t=60.6s",
+  "ground_speed": 0.515,
+  "reported_speed": 0.665,
+  "tilt_p95": 7.07,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 333.4,
+  "imu_updates_per_s": 45.9,
+  "frames": 49,
+  "imu_rows": 22432,
+  "travel_m": 28.37,
+  "gate_failures": [
+    "stuck: no progress: 0.02 m in 5 s at throttle 0.85, t=60.6s",
+    "speed 0.515 vs 0.665"
+  ],
+  "gyro_abs_max": [
+    2.3069,
+    2.3326,
+    1.4459
+  ],
+  "gyro_std": [
+    0.19966,
+    0.23736,
+    0.14552
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.2226,
+  "track_length_m": 33.16,
+  "segments": {
+    "coarse_rock_26p6_32p2m": {
+      "start_m": 26.6,
+      "end_m": 32.2,
+      "n": 522,
+      "duration_s": 11.18,
+      "mean_speed_m_s": 0.5,
+      "acc_z_std": 2.0739,
+      "roll_rate_std": 0.322,
+      "pitch_rate_std": 0.4042,
+      "Mz": 1.686
+    },
+    "fine_gravel_14p8_21p9m": {
+      "start_m": 14.8,
+      "end_m": 21.9,
+      "n": 661,
+      "duration_s": 14.89,
+      "mean_speed_m_s": 0.476,
+      "acc_z_std": 1.1578,
+      "roll_rate_std": 0.2463,
+      "pitch_rate_std": 0.2713,
+      "Mz": 0.6263
+    },
+    "smooth_3_9p6m": {
+      "start_m": 3.0,
+      "end_m": 9.6,
+      "n": 318,
+      "duration_s": 7.35,
+      "mean_speed_m_s": 0.895,
+      "acc_z_std": 0.051,
+      "roll_rate_std": 0.0197,
+      "pitch_rate_std": 0.0306,
+      "Mz": 0.001987
+    }
+  },
+  "segments_method": {
+    "distance": "cumulative horizontal path length of Husky1/pose_world_frame.txt, steps < 1 mm ignored",
+    "imu_rows": "genuine updates only (any value changed)",
+    "resample_hz": 100.0,
+    "welch": "ml.terrain_costs.labels.welch_psd default: periodic Hann, nperseg = min(256, n), 50% overlap",
+    "band_hz": [
+      1.0,
+      15.0
+    ],
+    "Mz": "ln(1 + band power of az)",
+    "roll_rate": "gx",
+    "pitch_rate": "gy"
+  },
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-06T15:37:01"
+}

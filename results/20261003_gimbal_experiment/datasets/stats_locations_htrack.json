@@ -1,0 +1,3370 @@
+{
+ "20261003_gimbal_locD_drone_p15w2_htrack": {
+  "n": 575,
+  "domain": {
+   "synthetic": 575
+  },
+  "per_run": {
+   "pgD_run01": 75,
+   "pgD_run02": 68,
+   "pgD_run03": 74,
+   "pgD_run04": 75,
+   "pgD_run05": 73,
+   "pgD_run06": 70,
+   "pgD_run07": 75,
+   "pgD_run08": 65
+  },
+  "per_surface": {
+   "coarse_rock": 99,
+   "boundary": 216,
+   "smooth": 139,
+   "fine_gravel": 121
+  },
+  "run_x_surface": {
+   "pgD_run01": {
+    "coarse_rock": 13,
+    "boundary": 27,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgD_run02": {
+    "fine_gravel": 13,
+    "boundary": 26,
+    "smooth": 17,
+    "coarse_rock": 12
+   },
+   "pgD_run03": {
+    "coarse_rock": 11,
+    "boundary": 27,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgD_run04": {
+    "fine_gravel": 12,
+    "boundary": 29,
+    "smooth": 18,
+    "coarse_rock": 16
+   },
+   "pgD_run05": {
+    "coarse_rock": 11,
+    "boundary": 29,
+    "smooth": 16,
+    "fine_gravel": 17
+   },
+   "pgD_run06": {
+    "fine_gravel": 13,
+    "boundary": 27,
+    "smooth": 18,
+    "coarse_rock": 12
+   },
+   "pgD_run07": {
+    "coarse_rock": 12,
+    "boundary": 29,
+    "smooth": 17,
+    "fine_gravel": 17
+   },
+   "pgD_run08": {
+    "fine_gravel": 13,
+    "boundary": 22,
+    "smooth": 18,
+    "coarse_rock": 12
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 575,
+    "missing": 0,
+    "mean": 0.5483778851577062,
+    "std": 0.6354465352829228,
+    "min": 3.712535827882397e-05,
+    "max": 2.908117395615848,
+    "n_unique": 575,
+    "per_surface_mean": {
+     "coarse_rock": 1.4058605455198967,
+     "boundary": 0.33341568781932385,
+     "smooth": 0.0003868157776088662,
+     "fine_gravel": 0.8600457355136342
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.4931184046452495,
+      "std": 0.5548681163427915
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.5677424482993392,
+      "std": 0.5858229148174737
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.5645463558533648,
+      "std": 0.7363037351754589
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.6684398497156675,
+      "std": 0.7187728887448337
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.5962009479820438,
+      "std": 0.6091477929124841
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.46571723894739453,
+      "std": 0.5948053275813194
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.48670857570606313,
+      "std": 0.5098477074574912
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.5414073686791798,
+      "std": 0.7152107061966738
+     }
+    }
+   },
+   "Momega": {
+    "n": 575,
+    "missing": 0,
+    "mean": 0.12433657533405079,
+    "std": 0.1327859102088332,
+    "min": 0.00018983140336685566,
+    "max": 0.6329560470813607,
+    "n_unique": 575,
+    "per_surface_mean": {
+     "coarse_rock": 0.3228830281543293,
+     "boundary": 0.0781336142805143,
+     "smooth": 0.009583351698600227,
+     "fine_gravel": 0.17619144181077745
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.10905498881013441,
+      "std": 0.10044080130369507
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.12774963292244063,
+      "std": 0.12134893444621915
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.13361596330238185,
+      "std": 0.16309796638972146
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.15870412064093511,
+      "std": 0.16880333638848455
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.13595625335142683,
+      "std": 0.13129122075038774
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.09667854412631043,
+      "std": 0.10083655784114576
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.11244568867878264,
+      "std": 0.10737399751045928
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.11863553924218725,
+      "std": 0.1387175679207982
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 573,
+    "missing": 2,
+    "mean": 0.9752903912727146,
+    "std": 0.1968059549480652,
+    "min": 0.7256744239102735,
+    "max": 1.48750754074042,
+    "n_unique": 573,
+    "per_surface_mean": {
+     "coarse_rock": 1.0107414686055556,
+     "boundary": 0.9848905475507362,
+     "smooth": 0.9306179323716188,
+     "fine_gravel": 0.9806241242297764
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.8645049181621698,
+      "std": 0.09783448298735692
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.8787342613611883,
+      "std": 0.09642470362701056
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 1.3265406170758494,
+      "std": 0.11515556018438766
+     },
+     "pgD_run04": {
+      "n": 74,
+      "mean": 0.9494876504358742,
+      "std": 0.13418071799459186
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.8245802542943912,
+      "std": 0.07844444369325493
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.9632564540388616,
+      "std": 0.13094774403646414
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.9841308122459937,
+      "std": 0.1392231631389899
+     },
+     "pgD_run08": {
+      "n": 64,
+      "mean": 1.006115351625219,
+      "std": 0.21499472795124286
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "boundary",
+    "run": "pgD_run04",
+    "run_mean": 0.5589953965405464,
+    "others_mean": 0.2943196129286206,
+    "others_sd": 0.09374914653820085
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgD_run05",
+    "run_mean": 0.00014150621055598878,
+    "others_mean": 0.0004177872010505093,
+    "others_sd": 9.618794517023203e-05
+   },
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgD_run06",
+    "run_mean": 0.5484283187762025,
+    "others_mean": 0.8978788861832013,
+    "others_sd": 0.09568275551886425
+   },
+   {
+    "metric": "Momega",
+    "surface": "coarse_rock",
+    "run": "pgD_run03",
+    "run_mean": 0.45585585235645676,
+    "others_mean": 0.3032703784207211,
+    "others_sd": 0.0585613633086594
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgD_run04",
+    "run_mean": 0.11672091156374544,
+    "others_mean": 0.07121501584438175,
+    "others_sd": 0.01817826646474239
+   },
+   {
+    "metric": "Momega",
+    "surface": "smooth",
+    "run": "pgD_run05",
+    "run_mean": 0.005013285527709889,
+    "others_mean": 0.010181124237984068,
+    "others_sd": 0.0016195489839452358
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgD_run03",
+    "run_mean": 1.3256023860156787,
+    "others_mean": 0.9378298723856143,
+    "others_sd": 0.06200324533258038
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgD_run03",
+    "run_mean": 1.2985782545080142,
+    "others_mean": 0.8733341483806532,
+    "others_sd": 0.07722181222360806
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "fine_gravel",
+    "run": "pgD_run03",
+    "run_mean": 1.461876503071374,
+    "others_mean": 0.8794338188320251,
+    "others_sd": 0.12921449637587706
+   }
+  ],
+  "spearman_Mz_speed": 0.02413693632277938,
+  "views": {
+   "mean": 5.961739130434783,
+   "min": 1,
+   "max": 7,
+   "total": 3428
+  },
+  "label_window_s": [
+   2.0,
+   2.021050694032577
+  ],
+  "acceptance": {
+   "samples": 575,
+   "per_run": {
+    "pgD_run01": 75,
+    "pgD_run02": 68,
+    "pgD_run03": 74,
+    "pgD_run04": 75,
+    "pgD_run05": 73,
+    "pgD_run06": 70,
+    "pgD_run07": 75,
+    "pgD_run08": 65
+   },
+   "mz_mean": 0.5483778851577062,
+   "mz_std": 0.6354465352829228,
+   "mz_min": 3.712535827882397e-05,
+   "mz_max": 2.908117395615848,
+   "Momega": {
+    "n": 575,
+    "mean": 0.12433657533405079,
+    "std": 0.1327859102088332,
+    "min": 0.00018983140336685566,
+    "max": 0.6329560470813607
+   },
+   "Mp_sim": {
+    "n": 573,
+    "mean": 0.9752903912727146,
+    "std": 0.1968059549480652,
+    "min": 0.7256744239102735,
+    "max": 1.48750754074042
+   },
+   "spearman_mz_vs_speed": 0.02413693632277938,
+   "checks": {
+    "at_least_10_per_run": true,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+   },
+   "gate_overrides": {
+    "max_yaw_rate_rad_s": 1.0,
+    "max_speed_variation_fraction": 0.35
+   },
+   "build_options": {
+    "patch_m": 1.5,
+    "spacing_m": 0.3,
+    "label_window_min_s": 2.0,
+    "multi_view": true,
+    "imu_from_motion": true,
+    "imu_gaps_per_window": true,
+    "drone_projection": "level",
+    "drone_ground": "husky_track"
+   },
+   "accepted": true
+  },
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 9,
+   "incomplete pose travel window": 8,
+   "invalid motion inside label window": 36,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 68,
+   "incomplete IMU window": 3,
+   "speed variation exceeds window assumption": 19,
+   "irregular or gapped IMU sampling; no implicit resampling": 3
+  }
+ },
+ "20261003_gimbal_locD_pair_drone_htrack": {
+  "n": 575,
+  "domain": {
+   "synthetic": 575
+  },
+  "per_run": {
+   "pgD_run01": 75,
+   "pgD_run02": 68,
+   "pgD_run03": 74,
+   "pgD_run04": 75,
+   "pgD_run05": 73,
+   "pgD_run06": 70,
+   "pgD_run07": 75,
+   "pgD_run08": 65
+  },
+  "per_surface": {
+   "coarse_rock": 99,
+   "boundary": 216,
+   "smooth": 139,
+   "fine_gravel": 121
+  },
+  "run_x_surface": {
+   "pgD_run01": {
+    "coarse_rock": 13,
+    "boundary": 27,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgD_run02": {
+    "fine_gravel": 13,
+    "boundary": 26,
+    "smooth": 17,
+    "coarse_rock": 12
+   },
+   "pgD_run03": {
+    "coarse_rock": 11,
+    "boundary": 27,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgD_run04": {
+    "fine_gravel": 12,
+    "boundary": 29,
+    "smooth": 18,
+    "coarse_rock": 16
+   },
+   "pgD_run05": {
+    "coarse_rock": 11,
+    "boundary": 29,
+    "smooth": 16,
+    "fine_gravel": 17
+   },
+   "pgD_run06": {
+    "fine_gravel": 13,
+    "boundary": 27,
+    "smooth": 18,
+    "coarse_rock": 12
+   },
+   "pgD_run07": {
+    "coarse_rock": 12,
+    "boundary": 29,
+    "smooth": 17,
+    "fine_gravel": 17
+   },
+   "pgD_run08": {
+    "fine_gravel": 13,
+    "boundary": 22,
+    "smooth": 18,
+    "coarse_rock": 12
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 575,
+    "missing": 0,
+    "mean": 0.5483778851577062,
+    "std": 0.6354465352829228,
+    "min": 3.712535827882397e-05,
+    "max": 2.908117395615848,
+    "n_unique": 575,
+    "per_surface_mean": {
+     "coarse_rock": 1.4058605455198967,
+     "boundary": 0.33341568781932385,
+     "smooth": 0.0003868157776088662,
+     "fine_gravel": 0.8600457355136342
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.4931184046452495,
+      "std": 0.5548681163427915
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.5677424482993392,
+      "std": 0.5858229148174737
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.5645463558533648,
+      "std": 0.7363037351754589
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.6684398497156675,
+      "std": 0.7187728887448337
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.5962009479820438,
+      "std": 0.6091477929124841
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.46571723894739453,
+      "std": 0.5948053275813194
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.48670857570606313,
+      "std": 0.5098477074574912
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.5414073686791798,
+      "std": 0.7152107061966738
+     }
+    }
+   },
+   "Momega": {
+    "n": 575,
+    "missing": 0,
+    "mean": 0.12433657533405079,
+    "std": 0.1327859102088332,
+    "min": 0.00018983140336685566,
+    "max": 0.6329560470813607,
+    "n_unique": 575,
+    "per_surface_mean": {
+     "coarse_rock": 0.3228830281543293,
+     "boundary": 0.0781336142805143,
+     "smooth": 0.009583351698600227,
+     "fine_gravel": 0.17619144181077745
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.10905498881013441,
+      "std": 0.10044080130369507
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.12774963292244063,
+      "std": 0.12134893444621915
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.13361596330238185,
+      "std": 0.16309796638972146
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.15870412064093511,
+      "std": 0.16880333638848455
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.13595625335142683,
+      "std": 0.13129122075038774
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.09667854412631043,
+      "std": 0.10083655784114576
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.11244568867878264,
+      "std": 0.10737399751045928
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.11863553924218725,
+      "std": 0.1387175679207982
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 573,
+    "missing": 2,
+    "mean": 0.9752903912727146,
+    "std": 0.1968059549480652,
+    "min": 0.7256744239102735,
+    "max": 1.48750754074042,
+    "n_unique": 573,
+    "per_surface_mean": {
+     "coarse_rock": 1.0107414686055556,
+     "boundary": 0.9848905475507362,
+     "smooth": 0.9306179323716188,
+     "fine_gravel": 0.9806241242297764
+    },
+    "per_run": {
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.8645049181621698,
+      "std": 0.09783448298735692
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.8787342613611883,
+      "std": 0.09642470362701056
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 1.3265406170758494,
+      "std": 0.11515556018438766
+     },
+     "pgD_run04": {
+      "n": 74,
+      "mean": 0.9494876504358742,
+      "std": 0.13418071799459186
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.8245802542943912,
+      "std": 0.07844444369325493
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.9632564540388616,
+      "std": 0.13094774403646414
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.9841308122459937,
+      "std": 0.1392231631389899
+     },
+     "pgD_run08": {
+      "n": 64,
+      "mean": 1.006115351625219,
+      "std": 0.21499472795124286
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "boundary",
+    "run": "pgD_run04",
+    "run_mean": 0.5589953965405464,
+    "others_mean": 0.2943196129286206,
+    "others_sd": 0.09374914653820085
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgD_run05",
+    "run_mean": 0.00014150621055598878,
+    "others_mean": 0.0004177872010505093,
+    "others_sd": 9.618794517023203e-05
+   },
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgD_run06",
+    "run_mean": 0.5484283187762025,
+    "others_mean": 0.8978788861832013,
+    "others_sd": 0.09568275551886425
+   },
+   {
+    "metric": "Momega",
+    "surface": "coarse_rock",
+    "run": "pgD_run03",
+    "run_mean": 0.45585585235645676,
+    "others_mean": 0.3032703784207211,
+    "others_sd": 0.0585613633086594
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgD_run04",
+    "run_mean": 0.11672091156374544,
+    "others_mean": 0.07121501584438175,
+    "others_sd": 0.01817826646474239
+   },
+   {
+    "metric": "Momega",
+    "surface": "smooth",
+    "run": "pgD_run05",
+    "run_mean": 0.005013285527709889,
+    "others_mean": 0.010181124237984068,
+    "others_sd": 0.0016195489839452358
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgD_run03",
+    "run_mean": 1.3256023860156787,
+    "others_mean": 0.9378298723856143,
+    "others_sd": 0.06200324533258038
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgD_run03",
+    "run_mean": 1.2985782545080142,
+    "others_mean": 0.8733341483806532,
+    "others_sd": 0.07722181222360806
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "fine_gravel",
+    "run": "pgD_run03",
+    "run_mean": 1.461876503071374,
+    "others_mean": 0.8794338188320251,
+    "others_sd": 0.12921449637587706
+   }
+  ],
+  "spearman_Mz_speed": 0.02413693632277938,
+  "views": {
+   "mean": 5.961739130434783,
+   "min": 1,
+   "max": 7,
+   "total": 3428
+  },
+  "label_window_s": [
+   2.0,
+   2.021050694032577
+  ],
+  "acceptance": null,
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 9,
+   "incomplete pose travel window": 8,
+   "invalid motion inside label window": 36,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 68,
+   "incomplete IMU window": 3,
+   "speed variation exceeds window assumption": 19,
+   "irregular or gapped IMU sampling; no implicit resampling": 3
+  }
+ },
+ "20261003_gimbal_locC_drone_p15w2_htrack": {
+  "n": 440,
+  "domain": {
+   "synthetic": 440
+  },
+  "per_run": {
+   "pgC_run01": 57,
+   "pgC_run02": 47,
+   "pgC_run03": 59,
+   "pgC_run04": 54,
+   "pgC_run05": 55,
+   "pgC_run06": 69,
+   "pgC_run07": 43,
+   "pgC_run08": 56
+  },
+  "per_surface": {
+   "smooth": 91,
+   "boundary": 183,
+   "coarse_rock": 92,
+   "fine_gravel": 74
+  },
+  "run_x_surface": {
+   "pgC_run01": {
+    "smooth": 13,
+    "boundary": 21,
+    "coarse_rock": 7,
+    "fine_gravel": 16
+   },
+   "pgC_run02": {
+    "fine_gravel": 3,
+    "boundary": 18,
+    "coarse_rock": 13,
+    "smooth": 13
+   },
+   "pgC_run03": {
+    "smooth": 8,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "fine_gravel": 16
+   },
+   "pgC_run04": {
+    "fine_gravel": 6,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "smooth": 13
+   },
+   "pgC_run05": {
+    "smooth": 6,
+    "boundary": 23,
+    "coarse_rock": 14,
+    "fine_gravel": 12
+   },
+   "pgC_run06": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "coarse_rock": 17,
+    "smooth": 13
+   },
+   "pgC_run07": {
+    "smooth": 11,
+    "boundary": 21,
+    "coarse_rock": 6,
+    "fine_gravel": 5
+   },
+   "pgC_run08": {
+    "fine_gravel": 4,
+    "boundary": 27,
+    "coarse_rock": 11,
+    "smooth": 14
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 440,
+    "missing": 0,
+    "mean": 0.7359135638847679,
+    "std": 0.7530633549860075,
+    "min": 0.0036332488384842824,
+    "max": 2.9545966407180186,
+    "n_unique": 440,
+    "per_surface_mean": {
+     "smooth": 0.03234258604515449,
+     "boundary": 0.5583835188908723,
+     "coarse_rock": 1.6509557039391198,
+     "fine_gravel": 0.9025227575643271
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.6620363656574509,
+      "std": 0.5900181779550943
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8944239630997339,
+      "std": 0.9217824994643444
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.8235409614937698,
+      "std": 0.7707662474634944
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.6481731384606298,
+      "std": 0.6536303284881263
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.8221693816232674,
+      "std": 0.8248869758583989
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.7790776830938296,
+      "std": 0.7408315357548187
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.5264151473889129,
+      "std": 0.6605731506500053
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.6933245595652152,
+      "std": 0.7639470232751411
+     }
+    }
+   },
+   "Momega": {
+    "n": 440,
+    "missing": 0,
+    "mean": 0.2215923596683332,
+    "std": 0.16412115930600535,
+    "min": 0.03265748205539971,
+    "max": 0.8967565308092201,
+    "n_unique": 440,
+    "per_surface_mean": {
+     "smooth": 0.08506644649171959,
+     "boundary": 0.18612076555681786,
+     "coarse_rock": 0.43216504426402447,
+     "fine_gravel": 0.2154095601909759
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.19605629922321932,
+      "std": 0.1330107016759116
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.28638956121139814,
+      "std": 0.251484943433167
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.22101026664699297,
+      "std": 0.15330950076951955
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.2066521004068256,
+      "std": 0.11995263251174924
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.23209126225731622,
+      "std": 0.1809193947563687
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.2279846477424228,
+      "std": 0.14866352834472396
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.18706392879636355,
+      "std": 0.13289652564144613
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.21654627876148294,
+      "std": 0.1531969088415993
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 439,
+    "missing": 1,
+    "mean": 0.5046387394855736,
+    "std": 0.28627324124972436,
+    "min": 0.08307093316507715,
+    "max": 1.1841266891713094,
+    "n_unique": 439,
+    "per_surface_mean": {
+     "smooth": 0.46960013157430075,
+     "boundary": 0.5208177958037246,
+     "coarse_rock": 0.6211454856883427,
+     "fine_gravel": 0.363088799206757
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.5217829440101242,
+      "std": 0.27746164088122527
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8840139271975781,
+      "std": 0.2874299843592879
+     },
+     "pgC_run03": {
+      "n": 58,
+      "mean": 0.49914308714737876,
+      "std": 0.09838811181827885
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.4775728718475379,
+      "std": 0.30572422229335977
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.2661488610299347,
+      "std": 0.11692253337724416
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.6729958559056003,
+      "std": 0.23756565589640158
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.31656954629692396,
+      "std": 0.09693913118939579
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.37177675371585683,
+      "std": 0.21675944433820962
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgC_run04",
+    "run_mean": 0.9585038793124067,
+    "others_mean": 1.727569524577414,
+    "others_sd": 0.19905140561379947
+   },
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgC_run02",
+    "run_mean": 1.22413663807449,
+    "others_mean": 0.9165230563715108,
+    "others_sd": 0.1018456349587862
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.2753390325937104,
+    "others_mean": 0.17623500895200336,
+    "others_sd": 0.02753828928457014
+   },
+   {
+    "metric": "Momega",
+    "surface": "coarse_rock",
+    "run": "pgC_run04",
+    "run_mean": 0.2824079799765979,
+    "others_mean": 0.4487792894124375,
+    "others_sd": 0.049057751566418624
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgC_run02",
+    "run_mean": 0.8674999502320919,
+    "others_mean": 0.39617204029041536,
+    "others_sd": 0.20601453023632807
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.891299700238211,
+    "others_mean": 0.475954181001978,
+    "others_sd": 0.12410635115445495
+   }
+  ],
+  "spearman_Mz_speed": -0.15730922727343163,
+  "views": {
+   "mean": 5.579545454545454,
+   "min": 1,
+   "max": 8,
+   "total": 2455
+  },
+  "label_window_s": [
+   2.0,
+   2.0775222293200337
+  ],
+  "acceptance": {
+   "samples": 440,
+   "per_run": {
+    "pgC_run01": 57,
+    "pgC_run02": 47,
+    "pgC_run03": 59,
+    "pgC_run04": 54,
+    "pgC_run05": 55,
+    "pgC_run06": 69,
+    "pgC_run07": 43,
+    "pgC_run08": 56
+   },
+   "mz_mean": 0.7359135638847679,
+   "mz_std": 0.7530633549860075,
+   "mz_min": 0.0036332488384842824,
+   "mz_max": 2.9545966407180186,
+   "Momega": {
+    "n": 440,
+    "mean": 0.2215923596683332,
+    "std": 0.16412115930600535,
+    "min": 0.03265748205539971,
+    "max": 0.8967565308092201
+   },
+   "Mp_sim": {
+    "n": 439,
+    "mean": 0.5046387394855736,
+    "std": 0.28627324124972436,
+    "min": 0.08307093316507715,
+    "max": 1.1841266891713094
+   },
+   "spearman_mz_vs_speed": -0.15730922727343163,
+   "checks": {
+    "at_least_10_per_run": true,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+   },
+   "gate_overrides": {
+    "max_yaw_rate_rad_s": 1.0,
+    "max_speed_variation_fraction": 0.35
+   },
+   "build_options": {
+    "patch_m": 1.5,
+    "spacing_m": 0.3,
+    "label_window_min_s": 2.0,
+    "multi_view": true,
+    "imu_from_motion": true,
+    "imu_gaps_per_window": true,
+    "drone_projection": "level",
+    "drone_ground": "husky_track"
+   },
+   "accepted": true
+  },
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 9,
+   "incomplete pose travel window": 9,
+   "speed variation exceeds window assumption": 43,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 57,
+   "irregular or gapped IMU sampling; no implicit resampling": 71,
+   "invalid motion inside label window": 40,
+   "uncovered IMU boundary": 3
+  }
+ },
+ "20261003_gimbal_locC_pair_drone_htrack": {
+  "n": 440,
+  "domain": {
+   "synthetic": 440
+  },
+  "per_run": {
+   "pgC_run01": 57,
+   "pgC_run02": 47,
+   "pgC_run03": 59,
+   "pgC_run04": 54,
+   "pgC_run05": 55,
+   "pgC_run06": 69,
+   "pgC_run07": 43,
+   "pgC_run08": 56
+  },
+  "per_surface": {
+   "smooth": 91,
+   "boundary": 183,
+   "coarse_rock": 92,
+   "fine_gravel": 74
+  },
+  "run_x_surface": {
+   "pgC_run01": {
+    "smooth": 13,
+    "boundary": 21,
+    "coarse_rock": 7,
+    "fine_gravel": 16
+   },
+   "pgC_run02": {
+    "fine_gravel": 3,
+    "boundary": 18,
+    "coarse_rock": 13,
+    "smooth": 13
+   },
+   "pgC_run03": {
+    "smooth": 8,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "fine_gravel": 16
+   },
+   "pgC_run04": {
+    "fine_gravel": 6,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "smooth": 13
+   },
+   "pgC_run05": {
+    "smooth": 6,
+    "boundary": 23,
+    "coarse_rock": 14,
+    "fine_gravel": 12
+   },
+   "pgC_run06": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "coarse_rock": 17,
+    "smooth": 13
+   },
+   "pgC_run07": {
+    "smooth": 11,
+    "boundary": 21,
+    "coarse_rock": 6,
+    "fine_gravel": 5
+   },
+   "pgC_run08": {
+    "fine_gravel": 4,
+    "boundary": 27,
+    "coarse_rock": 11,
+    "smooth": 14
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 440,
+    "missing": 0,
+    "mean": 0.7359135638847679,
+    "std": 0.7530633549860075,
+    "min": 0.0036332488384842824,
+    "max": 2.9545966407180186,
+    "n_unique": 440,
+    "per_surface_mean": {
+     "smooth": 0.03234258604515449,
+     "boundary": 0.5583835188908723,
+     "coarse_rock": 1.6509557039391198,
+     "fine_gravel": 0.9025227575643271
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.6620363656574509,
+      "std": 0.5900181779550943
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8944239630997339,
+      "std": 0.9217824994643444
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.8235409614937698,
+      "std": 0.7707662474634944
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.6481731384606298,
+      "std": 0.6536303284881263
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.8221693816232674,
+      "std": 0.8248869758583989
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.7790776830938296,
+      "std": 0.7408315357548187
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.5264151473889129,
+      "std": 0.6605731506500053
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.6933245595652152,
+      "std": 0.7639470232751411
+     }
+    }
+   },
+   "Momega": {
+    "n": 440,
+    "missing": 0,
+    "mean": 0.2215923596683332,
+    "std": 0.16412115930600535,
+    "min": 0.03265748205539971,
+    "max": 0.8967565308092201,
+    "n_unique": 440,
+    "per_surface_mean": {
+     "smooth": 0.08506644649171959,
+     "boundary": 0.18612076555681786,
+     "coarse_rock": 0.43216504426402447,
+     "fine_gravel": 0.2154095601909759
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.19605629922321932,
+      "std": 0.1330107016759116
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.28638956121139814,
+      "std": 0.251484943433167
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.22101026664699297,
+      "std": 0.15330950076951955
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.2066521004068256,
+      "std": 0.11995263251174924
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.23209126225731622,
+      "std": 0.1809193947563687
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.2279846477424228,
+      "std": 0.14866352834472396
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.18706392879636355,
+      "std": 0.13289652564144613
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.21654627876148294,
+      "std": 0.1531969088415993
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 439,
+    "missing": 1,
+    "mean": 0.5046387394855736,
+    "std": 0.28627324124972436,
+    "min": 0.08307093316507715,
+    "max": 1.1841266891713094,
+    "n_unique": 439,
+    "per_surface_mean": {
+     "smooth": 0.46960013157430075,
+     "boundary": 0.5208177958037246,
+     "coarse_rock": 0.6211454856883427,
+     "fine_gravel": 0.363088799206757
+    },
+    "per_run": {
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.5217829440101242,
+      "std": 0.27746164088122527
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8840139271975781,
+      "std": 0.2874299843592879
+     },
+     "pgC_run03": {
+      "n": 58,
+      "mean": 0.49914308714737876,
+      "std": 0.09838811181827885
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.4775728718475379,
+      "std": 0.30572422229335977
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.2661488610299347,
+      "std": 0.11692253337724416
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.6729958559056003,
+      "std": 0.23756565589640158
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.31656954629692396,
+      "std": 0.09693913118939579
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.37177675371585683,
+      "std": 0.21675944433820962
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgC_run04",
+    "run_mean": 0.9585038793124067,
+    "others_mean": 1.727569524577414,
+    "others_sd": 0.19905140561379947
+   },
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgC_run02",
+    "run_mean": 1.22413663807449,
+    "others_mean": 0.9165230563715108,
+    "others_sd": 0.1018456349587862
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.2753390325937104,
+    "others_mean": 0.17623500895200336,
+    "others_sd": 0.02753828928457014
+   },
+   {
+    "metric": "Momega",
+    "surface": "coarse_rock",
+    "run": "pgC_run04",
+    "run_mean": 0.2824079799765979,
+    "others_mean": 0.4487792894124375,
+    "others_sd": 0.049057751566418624
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgC_run02",
+    "run_mean": 0.8674999502320919,
+    "others_mean": 0.39617204029041536,
+    "others_sd": 0.20601453023632807
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.891299700238211,
+    "others_mean": 0.475954181001978,
+    "others_sd": 0.12410635115445495
+   }
+  ],
+  "spearman_Mz_speed": -0.15730922727343163,
+  "views": {
+   "mean": 5.579545454545454,
+   "min": 1,
+   "max": 8,
+   "total": 2455
+  },
+  "label_window_s": [
+   2.0,
+   2.0775222293200337
+  ],
+  "acceptance": null,
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 9,
+   "incomplete pose travel window": 9,
+   "speed variation exceeds window assumption": 43,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 57,
+   "irregular or gapped IMU sampling; no implicit resampling": 71,
+   "invalid motion inside label window": 40,
+   "uncovered IMU boundary": 3
+  }
+ },
+ "20261003_gimbal_locA_drone_p15w2_htrack": {
+  "n": 444,
+  "domain": {
+   "synthetic": 444
+  },
+  "per_run": {
+   "pgA_run01": 61,
+   "pgA_run02": 75,
+   "pgA_run04": 67,
+   "pgA_run05": 57,
+   "pgA_run06": 65,
+   "pgA_run07": 60,
+   "pgA_run08": 59
+  },
+  "per_surface": {
+   "fine_gravel": 103,
+   "boundary": 172,
+   "smooth": 97,
+   "coarse_rock": 72
+  },
+  "run_x_surface": {
+   "pgA_run01": {
+    "fine_gravel": 12,
+    "boundary": 22,
+    "smooth": 13,
+    "coarse_rock": 14
+   },
+   "pgA_run02": {
+    "coarse_rock": 12,
+    "boundary": 28,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgA_run04": {
+    "coarse_rock": 6,
+    "boundary": 25,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run05": {
+    "fine_gravel": 12,
+    "boundary": 24,
+    "smooth": 9,
+    "coarse_rock": 12
+   },
+   "pgA_run06": {
+    "coarse_rock": 6,
+    "boundary": 23,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run07": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "smooth": 13,
+    "coarse_rock": 8
+   },
+   "pgA_run08": {
+    "fine_gravel": 13,
+    "boundary": 23,
+    "smooth": 9,
+    "coarse_rock": 14
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 444,
+    "missing": 0,
+    "mean": 0.6132601199326522,
+    "std": 0.6951898570879267,
+    "min": 0.00016195125225854117,
+    "max": 2.7101218395942865,
+    "n_unique": 444,
+    "per_surface_mean": {
+     "fine_gravel": 0.8249002060522634,
+     "boundary": 0.42642584469297345,
+     "smooth": 0.018575933081607154,
+     "coarse_rock": 1.5579952948695435
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.7623538382760865,
+      "std": 0.7836499746469312
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.6837778303065013,
+      "std": 0.7982272737802278
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.5088397009800275,
+      "std": 0.6159879854146901
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.6735245908214801,
+      "std": 0.6964153948287893
+     },
+     "pgA_run06": {
+      "n": 65,
+      "mean": 0.31519796696058583,
+      "std": 0.3572572366584135
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.7284974960868326,
+      "std": 0.7828544593654326
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.641011738680245,
+      "std": 0.6094431619090498
+     }
+    }
+   },
+   "Momega": {
+    "n": 444,
+    "missing": 0,
+    "mean": 0.17116199292518025,
+    "std": 0.14921616552577346,
+    "min": 0.0038602181178728954,
+    "max": 0.7586224330221265,
+    "n_unique": 444,
+    "per_surface_mean": {
+     "fine_gravel": 0.19373024817308845,
+     "boundary": 0.12834277838368052,
+     "smooth": 0.05670621315718197,
+     "coarse_rock": 0.39536456581544743
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.18445135365168003,
+      "std": 0.16316979847321758
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.19824824468567315,
+      "std": 0.1869846758064661
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.16167576744558296,
+      "std": 0.1564198520876456
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.17640947042332225,
+      "std": 0.12607160458420144
+     },
+     "pgA_run06": {
+      "n": 65,
+      "mean": 0.11289011395134854,
+      "std": 0.07533516342105648
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.20974375436871526,
+      "std": 0.17248378205013318
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.1536555090281027,
+      "std": 0.09556487561789677
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 443,
+    "missing": 1,
+    "mean": 0.7724071121999692,
+    "std": 0.460737151433688,
+    "min": 0.046907362474348104,
+    "max": 1.5369287235556572,
+    "n_unique": 443,
+    "per_surface_mean": {
+     "fine_gravel": 1.0480244114180433,
+     "boundary": 0.767790216495131,
+     "smooth": 0.7515277126296283,
+     "coarse_rock": 0.4172155719831465
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.41526314927478414,
+      "std": 0.29105750642400896
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 1.0001557654947895,
+      "std": 0.1484524283708135
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 1.1656306270208139,
+      "std": 0.14467702198318916
+     },
+     "pgA_run05": {
+      "n": 56,
+      "mean": 0.41544440364827445,
+      "std": 0.25595311041311464
+     },
+     "pgA_run06": {
+      "n": 65,
+      "mean": 1.4042290486146154,
+      "std": 0.19715337713237574
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.4538368111961129,
+      "std": 0.27463138952949767
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.37231153797119654,
+      "std": 0.27457362759545945
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "boundary",
+    "run": "pgA_run06",
+    "run_mean": 0.18117092283065367,
+    "others_mean": 0.46160102953480237,
+    "others_sd": 0.111403849906102
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgA_run07",
+    "run_mean": 0.046125490783402084,
+    "others_mean": 0.01619730634376651,
+    "others_sd": 0.010137559545296998
+   },
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgA_run06",
+    "run_mean": 0.6098520147310497,
+    "others_mean": 1.6800564885730591,
+    "others_sd": 0.2866075440796897
+   },
+   {
+    "metric": "Momega",
+    "surface": "smooth",
+    "run": "pgA_run07",
+    "run_mean": 0.0933510360639101,
+    "others_mean": 0.05314132200814873,
+    "others_sd": 0.009484084799280921
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "fine_gravel",
+    "run": "pgA_run06",
+    "run_mean": 1.4691571863032815,
+    "others_mean": 0.9161965396248615,
+    "others_sd": 0.22532164638321958
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgA_run06",
+    "run_mean": 1.472277767545336,
+    "others_mean": 0.6416663022907176,
+    "others_sd": 0.3284201708568436
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgA_run06",
+    "run_mean": 1.4576071653227478,
+    "others_mean": 0.49478227216442666,
+    "others_sd": 0.3992993085202013
+   }
+  ],
+  "spearman_Mz_speed": -0.26688488270145505,
+  "views": {
+   "mean": 5.961711711711712,
+   "min": 1,
+   "max": 8,
+   "total": 2647
+  },
+  "label_window_s": [
+   2.0,
+   2.158988009938603
+  ],
+  "acceptance": {
+   "samples": 444,
+   "per_run": {
+    "pgA_run01": 61,
+    "pgA_run02": 75,
+    "pgA_run04": 67,
+    "pgA_run05": 57,
+    "pgA_run06": 65,
+    "pgA_run07": 60,
+    "pgA_run08": 59
+   },
+   "mz_mean": 0.6132601199326522,
+   "mz_std": 0.6951898570879267,
+   "mz_min": 0.00016195125225854117,
+   "mz_max": 2.7101218395942865,
+   "Momega": {
+    "n": 444,
+    "mean": 0.17116199292518025,
+    "std": 0.14921616552577346,
+    "min": 0.0038602181178728954,
+    "max": 0.7586224330221265
+   },
+   "Mp_sim": {
+    "n": 443,
+    "mean": 0.7724071121999692,
+    "std": 0.460737151433688,
+    "min": 0.046907362474348104,
+    "max": 1.5369287235556572
+   },
+   "spearman_mz_vs_speed": -0.26688488270145505,
+   "checks": {
+    "at_least_10_per_run": true,
+    "label_variance_nonzero": true,
+    "mz_not_speed_driven": true
+   },
+   "gate_overrides": {
+    "max_yaw_rate_rad_s": 1.0,
+    "max_speed_variation_fraction": 0.35
+   },
+   "build_options": {
+    "patch_m": 1.5,
+    "spacing_m": 0.3,
+    "label_window_min_s": 2.0,
+    "multi_view": true,
+    "imu_from_motion": true,
+    "imu_gaps_per_window": true,
+    "drone_projection": "level",
+    "drone_ground": "husky_track"
+   },
+   "accepted": true
+  },
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 7,
+   "incomplete pose travel window": 7,
+   "invalid motion inside label window": 38,
+   "incomplete IMU window": 1,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 63,
+   "speed variation exceeds window assumption": 42,
+   "irregular or gapped IMU sampling; no implicit resampling": 2
+  }
+ },
+ "20261003_gimbal_locA_pair_drone_htrack": {
+  "n": 441,
+  "domain": {
+   "synthetic": 441
+  },
+  "per_run": {
+   "pgA_run01": 61,
+   "pgA_run02": 75,
+   "pgA_run04": 67,
+   "pgA_run05": 57,
+   "pgA_run06": 62,
+   "pgA_run07": 60,
+   "pgA_run08": 59
+  },
+  "per_surface": {
+   "fine_gravel": 103,
+   "boundary": 169,
+   "smooth": 97,
+   "coarse_rock": 72
+  },
+  "run_x_surface": {
+   "pgA_run01": {
+    "fine_gravel": 12,
+    "boundary": 22,
+    "smooth": 13,
+    "coarse_rock": 14
+   },
+   "pgA_run02": {
+    "coarse_rock": 12,
+    "boundary": 28,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgA_run04": {
+    "coarse_rock": 6,
+    "boundary": 25,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run05": {
+    "fine_gravel": 12,
+    "boundary": 24,
+    "smooth": 9,
+    "coarse_rock": 12
+   },
+   "pgA_run06": {
+    "coarse_rock": 6,
+    "boundary": 20,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run07": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "smooth": 13,
+    "coarse_rock": 8
+   },
+   "pgA_run08": {
+    "fine_gravel": 13,
+    "boundary": 23,
+    "smooth": 9,
+    "coarse_rock": 14
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 441,
+    "missing": 0,
+    "mean": 0.6167920275153379,
+    "std": 0.6961714437693387,
+    "min": 0.00016195125225854117,
+    "max": 2.7101218395942865,
+    "n_unique": 441,
+    "per_surface_mean": {
+     "fine_gravel": 0.8249002060522634,
+     "boundary": 0.4323256578186853,
+     "smooth": 0.018575933081607154,
+     "coarse_rock": 1.5579952948695435
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.7623538382760865,
+      "std": 0.7836499746469312
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.6837778303065013,
+      "std": 0.7982272737802278
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.5088397009800275,
+      "std": 0.6159879854146901
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.6735245908214801,
+      "std": 0.6964153948287893
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.32589772155813657,
+      "std": 0.3616480872907863
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.7284974960868326,
+      "std": 0.7828544593654326
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.641011738680245,
+      "std": 0.6094431619090498
+     }
+    }
+   },
+   "Momega": {
+    "n": 441,
+    "missing": 0,
+    "mean": 0.17170244093627887,
+    "std": 0.1495258561027852,
+    "min": 0.0038602181178728954,
+    "max": 0.7586224330221265,
+    "n_unique": 441,
+    "per_surface_mean": {
+     "fine_gravel": 0.19373024817308845,
+     "boundary": 0.1289929554799527,
+     "smooth": 0.05670621315718197,
+     "coarse_rock": 0.39536456581544743
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.18445135365168003,
+      "std": 0.16316979847321758
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.19824824468567315,
+      "std": 0.1869846758064661
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.16167576744558296,
+      "std": 0.1564198520876456
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.17640947042332225,
+      "std": 0.12607160458420144
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.11391466130575188,
+      "std": 0.07625907225919042
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.20974375436871526,
+      "std": 0.17248378205013318
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.1536555090281027,
+      "std": 0.09556487561789677
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 440,
+    "missing": 1,
+    "mean": 0.7677127162198941,
+    "std": 0.4587697206313725,
+    "min": 0.046907362474348104,
+    "max": 1.5369287235556572,
+    "n_unique": 440,
+    "per_surface_mean": {
+     "fine_gravel": 1.0480244114180433,
+     "boundary": 0.7554129253144909,
+     "smooth": 0.7515277126296283,
+     "coarse_rock": 0.4172155719831465
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.41526314927478414,
+      "std": 0.29105750642400896
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 1.0001557654947895,
+      "std": 0.1484524283708135
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 1.1656306270208139,
+      "std": 0.14467702198318916
+     },
+     "pgA_run05": {
+      "n": 56,
+      "mean": 0.41544440364827445,
+      "std": 0.25595311041311464
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 1.401486009550275,
+      "std": 0.20142324140583118
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.4538368111961129,
+      "std": 0.27463138952949767
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.37231153797119654,
+      "std": 0.27457362759545945
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgA_run07",
+    "run_mean": 0.046125490783402084,
+    "others_mean": 0.01619730634376651,
+    "others_sd": 0.010137559545296998
+   },
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgA_run06",
+    "run_mean": 0.6098520147310497,
+    "others_mean": 1.6800564885730591,
+    "others_sd": 0.2866075440796897
+   },
+   {
+    "metric": "Momega",
+    "surface": "smooth",
+    "run": "pgA_run07",
+    "run_mean": 0.0933510360639101,
+    "others_mean": 0.05314132200814873,
+    "others_sd": 0.009484084799280921
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "fine_gravel",
+    "run": "pgA_run06",
+    "run_mean": 1.4691571863032815,
+    "others_mean": 0.9161965396248615,
+    "others_sd": 0.22532164638321958
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgA_run06",
+    "run_mean": 1.4739816542854902,
+    "others_mean": 0.6416663022907176,
+    "others_sd": 0.3284201708568436
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgA_run06",
+    "run_mean": 1.4576071653227478,
+    "others_mean": 0.49478227216442666,
+    "others_sd": 0.3992993085202013
+   }
+  ],
+  "spearman_Mz_speed": -0.27045545490923645,
+  "views": {
+   "mean": 5.970521541950113,
+   "min": 1,
+   "max": 8,
+   "total": 2633
+  },
+  "label_window_s": [
+   2.0,
+   2.158988009938603
+  ],
+  "acceptance": null,
+  "rejections": {
+   "stationary, turning, speed outlier or pose gap": 7,
+   "incomplete pose travel window": 7,
+   "invalid motion inside label window": 38,
+   "incomplete IMU window": 1,
+   "image association: no aerial view precedes this label within the lead window with the robot clear of the patch": 63,
+   "speed variation exceeds window assumption": 42,
+   "irregular or gapped IMU sampling; no implicit resampling": 2
+  }
+ },
+ "20261003_gimbal_pair_drone_ACD_htrack": {
+  "n": 1456,
+  "domain": {
+   "synthetic": 1456
+  },
+  "per_run": {
+   "pgA_run01": 61,
+   "pgA_run02": 75,
+   "pgA_run04": 67,
+   "pgA_run05": 57,
+   "pgA_run06": 62,
+   "pgA_run07": 60,
+   "pgA_run08": 59,
+   "pgC_run01": 57,
+   "pgC_run02": 47,
+   "pgC_run03": 59,
+   "pgC_run04": 54,
+   "pgC_run05": 55,
+   "pgC_run06": 69,
+   "pgC_run07": 43,
+   "pgC_run08": 56,
+   "pgD_run01": 75,
+   "pgD_run02": 68,
+   "pgD_run03": 74,
+   "pgD_run04": 75,
+   "pgD_run05": 73,
+   "pgD_run06": 70,
+   "pgD_run07": 75,
+   "pgD_run08": 65
+  },
+  "per_surface": {
+   "fine_gravel": 298,
+   "boundary": 568,
+   "smooth": 327,
+   "coarse_rock": 263
+  },
+  "run_x_surface": {
+   "pgA_run01": {
+    "fine_gravel": 12,
+    "boundary": 22,
+    "smooth": 13,
+    "coarse_rock": 14
+   },
+   "pgA_run02": {
+    "coarse_rock": 12,
+    "boundary": 28,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgA_run04": {
+    "coarse_rock": 6,
+    "boundary": 25,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run05": {
+    "fine_gravel": 12,
+    "boundary": 24,
+    "smooth": 9,
+    "coarse_rock": 12
+   },
+   "pgA_run06": {
+    "coarse_rock": 6,
+    "boundary": 20,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run07": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "smooth": 13,
+    "coarse_rock": 8
+   },
+   "pgA_run08": {
+    "fine_gravel": 13,
+    "boundary": 23,
+    "smooth": 9,
+    "coarse_rock": 14
+   },
+   "pgC_run01": {
+    "smooth": 13,
+    "boundary": 21,
+    "coarse_rock": 7,
+    "fine_gravel": 16
+   },
+   "pgC_run02": {
+    "fine_gravel": 3,
+    "boundary": 18,
+    "coarse_rock": 13,
+    "smooth": 13
+   },
+   "pgC_run03": {
+    "smooth": 8,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "fine_gravel": 16
+   },
+   "pgC_run04": {
+    "fine_gravel": 6,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "smooth": 13
+   },
+   "pgC_run05": {
+    "smooth": 6,
+    "boundary": 23,
+    "coarse_rock": 14,
+    "fine_gravel": 12
+   },
+   "pgC_run06": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "coarse_rock": 17,
+    "smooth": 13
+   },
+   "pgC_run07": {
+    "smooth": 11,
+    "boundary": 21,
+    "coarse_rock": 6,
+    "fine_gravel": 5
+   },
+   "pgC_run08": {
+    "fine_gravel": 4,
+    "boundary": 27,
+    "coarse_rock": 11,
+    "smooth": 14
+   },
+   "pgD_run01": {
+    "coarse_rock": 13,
+    "boundary": 27,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgD_run02": {
+    "fine_gravel": 13,
+    "boundary": 26,
+    "smooth": 17,
+    "coarse_rock": 12
+   },
+   "pgD_run03": {
+    "coarse_rock": 11,
+    "boundary": 27,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgD_run04": {
+    "fine_gravel": 12,
+    "boundary": 29,
+    "smooth": 18,
+    "coarse_rock": 16
+   },
+   "pgD_run05": {
+    "coarse_rock": 11,
+    "boundary": 29,
+    "smooth": 16,
+    "fine_gravel": 17
+   },
+   "pgD_run06": {
+    "fine_gravel": 13,
+    "boundary": 27,
+    "smooth": 18,
+    "coarse_rock": 12
+   },
+   "pgD_run07": {
+    "coarse_rock": 12,
+    "boundary": 29,
+    "smooth": 17,
+    "fine_gravel": 17
+   },
+   "pgD_run08": {
+    "fine_gravel": 13,
+    "boundary": 22,
+    "smooth": 18,
+    "coarse_rock": 12
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 1456,
+    "missing": 0,
+    "mean": 0.625772346297557,
+    "std": 0.6954802408444573,
+    "min": 3.712535827882397e-05,
+    "max": 2.9545966407180186,
+    "n_unique": 1456,
+    "per_surface_mean": {
+     "fine_gravel": 0.8584461049674262,
+     "boundary": 0.4353257195376081,
+     "smooth": 0.01467525453245439,
+     "coarse_rock": 1.5332463117850796
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.7623538382760865,
+      "std": 0.7836499746469312
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.6837778303065013,
+      "std": 0.7982272737802278
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.5088397009800275,
+      "std": 0.6159879854146901
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.6735245908214801,
+      "std": 0.6964153948287893
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.32589772155813657,
+      "std": 0.3616480872907863
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.7284974960868326,
+      "std": 0.7828544593654326
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.641011738680245,
+      "std": 0.6094431619090498
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.6620363656574509,
+      "std": 0.5900181779550943
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8944239630997339,
+      "std": 0.9217824994643444
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.8235409614937698,
+      "std": 0.7707662474634944
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.6481731384606298,
+      "std": 0.6536303284881263
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.8221693816232674,
+      "std": 0.8248869758583989
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.7790776830938296,
+      "std": 0.7408315357548187
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.5264151473889129,
+      "std": 0.6605731506500053
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.6933245595652152,
+      "std": 0.7639470232751411
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.4931184046452495,
+      "std": 0.5548681163427915
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.5677424482993392,
+      "std": 0.5858229148174737
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.5645463558533648,
+      "std": 0.7363037351754589
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.6684398497156675,
+      "std": 0.7187728887448337
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.5962009479820438,
+      "std": 0.6091477929124841
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.46571723894739453,
+      "std": 0.5948053275813194
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.48670857570606313,
+      "std": 0.5098477074574912
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.5414073686791798,
+      "std": 0.7152107061966738
+     }
+    }
+   },
+   "Momega": {
+    "n": 1456,
+    "missing": 0,
+    "mean": 0.16807345159618461,
+    "std": 0.15329725906526373,
+    "min": 0.00018983140336685566,
+    "max": 0.8967565308092201,
+    "n_unique": 1456,
+    "per_surface_mean": {
+     "fine_gravel": 0.19199223984920935,
+     "boundary": 0.1280576941154943,
+     "smooth": 0.044567691722013955,
+     "coarse_rock": 0.38095381216076457
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.18445135365168003,
+      "std": 0.16316979847321758
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.19824824468567315,
+      "std": 0.1869846758064661
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.16167576744558296,
+      "std": 0.1564198520876456
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.17640947042332225,
+      "std": 0.12607160458420144
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.11391466130575188,
+      "std": 0.07625907225919042
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.20974375436871526,
+      "std": 0.17248378205013318
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.1536555090281027,
+      "std": 0.09556487561789677
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.19605629922321932,
+      "std": 0.1330107016759116
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.28638956121139814,
+      "std": 0.251484943433167
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.22101026664699297,
+      "std": 0.15330950076951955
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.2066521004068256,
+      "std": 0.11995263251174924
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.23209126225731622,
+      "std": 0.1809193947563687
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.2279846477424228,
+      "std": 0.14866352834472396
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.18706392879636355,
+      "std": 0.13289652564144613
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.21654627876148294,
+      "std": 0.1531969088415993
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.10905498881013441,
+      "std": 0.10044080130369507
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.12774963292244063,
+      "std": 0.12134893444621915
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.13361596330238185,
+      "std": 0.16309796638972146
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.15870412064093511,
+      "std": 0.16880333638848455
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.13595625335142683,
+      "std": 0.13129122075038774
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.09667854412631043,
+      "std": 0.10083655784114576
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.11244568867878264,
+      "std": 0.10737399751045928
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.11863553924218725,
+      "std": 0.1387175679207982
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 1452,
+    "missing": 4,
+    "mean": 0.7700904930924145,
+    "std": 0.37651556100326333,
+    "min": 0.046907362474348104,
+    "max": 1.5369287235556572,
+    "n_unique": 1452,
+    "per_surface_mean": {
+     "fine_gravel": 0.8505724984871188,
+     "boundary": 0.7667815380584574,
+     "smooth": 0.7491978369969122,
+     "coarse_rock": 0.7119707652397873
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.41526314927478414,
+      "std": 0.29105750642400896
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 1.0001557654947895,
+      "std": 0.1484524283708135
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 1.1656306270208139,
+      "std": 0.14467702198318916
+     },
+     "pgA_run05": {
+      "n": 56,
+      "mean": 0.41544440364827445,
+      "std": 0.25595311041311464
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 1.401486009550275,
+      "std": 0.20142324140583118
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.4538368111961129,
+      "std": 0.27463138952949767
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.37231153797119654,
+      "std": 0.27457362759545945
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.5217829440101242,
+      "std": 0.27746164088122527
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8840139271975781,
+      "std": 0.2874299843592879
+     },
+     "pgC_run03": {
+      "n": 58,
+      "mean": 0.49914308714737876,
+      "std": 0.09838811181827885
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.4775728718475379,
+      "std": 0.30572422229335977
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.2661488610299347,
+      "std": 0.11692253337724416
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.6729958559056003,
+      "std": 0.23756565589640158
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.31656954629692396,
+      "std": 0.09693913118939579
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.37177675371585683,
+      "std": 0.21675944433820962
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.8645049181621698,
+      "std": 0.09783448298735692
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.8787342613611883,
+      "std": 0.09642470362701056
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 1.3265406170758494,
+      "std": 0.11515556018438766
+     },
+     "pgD_run04": {
+      "n": 74,
+      "mean": 0.9494876504358742,
+      "std": 0.13418071799459186
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.8245802542943912,
+      "std": 0.07844444369325493
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.9632564540388616,
+      "std": 0.13094774403646414
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.9841308122459937,
+      "std": 0.1392231631389899
+     },
+     "pgD_run08": {
+      "n": 64,
+      "mean": 1.006115351625219,
+      "std": 0.21499472795124286
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgC_run02",
+    "run_mean": 1.22413663807449,
+    "others_mean": 0.8663279827731212,
+    "others_sd": 0.133112129226975
+   },
+   {
+    "metric": "Mz",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.8296028292037393,
+    "others_mean": 0.4213474039112187,
+    "others_sd": 0.15622058305031694
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgC_run05",
+    "run_mean": 0.05676348283611482,
+    "others_mean": 0.015938569258131675,
+    "others_sd": 0.01866231294650257
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgC_run08",
+    "run_mean": 0.0654518971937588,
+    "others_mean": 0.01554364133278422,
+    "others_sd": 0.01767622307356611
+   },
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgA_run06",
+    "run_mean": 0.6098520147310497,
+    "others_mean": 1.5641637214030313,
+    "others_sd": 0.30861235703285156
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.2753390325937104,
+    "others_mean": 0.12425970979853716,
+    "others_sd": 0.04892439791011136
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgA_run06",
+    "run_mean": 1.4739816542854902,
+    "others_mean": 0.72560855789597,
+    "others_sd": 0.29872202761594796
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgA_run06",
+    "run_mean": 1.4576071653227478,
+    "others_mean": 0.6373325072010976,
+    "others_sd": 0.3506233680348694
+   }
+  ],
+  "spearman_Mz_speed": -0.050372904342365674,
+  "views": {
+   "mean": 5.8489010989010985,
+   "min": 1,
+   "max": 8,
+   "total": 8516
+  },
+  "label_window_s": [
+   2.0,
+   2.158988009938603
+  ],
+  "acceptance": null,
+  "rejections": {}
+ },
+ "20261003_gimbal_pair_front_ACD_htrack": {
+  "n": 1456,
+  "domain": {
+   "synthetic": 1456
+  },
+  "per_run": {
+   "pgA_run01": 61,
+   "pgA_run02": 75,
+   "pgA_run04": 67,
+   "pgA_run05": 57,
+   "pgA_run06": 62,
+   "pgA_run07": 60,
+   "pgA_run08": 59,
+   "pgC_run01": 57,
+   "pgC_run02": 47,
+   "pgC_run03": 59,
+   "pgC_run04": 54,
+   "pgC_run05": 55,
+   "pgC_run06": 69,
+   "pgC_run07": 43,
+   "pgC_run08": 56,
+   "pgD_run01": 75,
+   "pgD_run02": 68,
+   "pgD_run03": 74,
+   "pgD_run04": 75,
+   "pgD_run05": 73,
+   "pgD_run06": 70,
+   "pgD_run07": 75,
+   "pgD_run08": 65
+  },
+  "per_surface": {
+   "fine_gravel": 298,
+   "boundary": 568,
+   "smooth": 327,
+   "coarse_rock": 263
+  },
+  "run_x_surface": {
+   "pgA_run01": {
+    "fine_gravel": 12,
+    "boundary": 22,
+    "smooth": 13,
+    "coarse_rock": 14
+   },
+   "pgA_run02": {
+    "coarse_rock": 12,
+    "boundary": 28,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgA_run04": {
+    "coarse_rock": 6,
+    "boundary": 25,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run05": {
+    "fine_gravel": 12,
+    "boundary": 24,
+    "smooth": 9,
+    "coarse_rock": 12
+   },
+   "pgA_run06": {
+    "coarse_rock": 6,
+    "boundary": 20,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgA_run07": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "smooth": 13,
+    "coarse_rock": 8
+   },
+   "pgA_run08": {
+    "fine_gravel": 13,
+    "boundary": 23,
+    "smooth": 9,
+    "coarse_rock": 14
+   },
+   "pgC_run01": {
+    "smooth": 13,
+    "boundary": 21,
+    "coarse_rock": 7,
+    "fine_gravel": 16
+   },
+   "pgC_run02": {
+    "fine_gravel": 3,
+    "boundary": 18,
+    "coarse_rock": 13,
+    "smooth": 13
+   },
+   "pgC_run03": {
+    "smooth": 8,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "fine_gravel": 16
+   },
+   "pgC_run04": {
+    "fine_gravel": 6,
+    "boundary": 23,
+    "coarse_rock": 12,
+    "smooth": 13
+   },
+   "pgC_run05": {
+    "smooth": 6,
+    "boundary": 23,
+    "coarse_rock": 14,
+    "fine_gravel": 12
+   },
+   "pgC_run06": {
+    "fine_gravel": 12,
+    "boundary": 27,
+    "coarse_rock": 17,
+    "smooth": 13
+   },
+   "pgC_run07": {
+    "smooth": 11,
+    "boundary": 21,
+    "coarse_rock": 6,
+    "fine_gravel": 5
+   },
+   "pgC_run08": {
+    "fine_gravel": 4,
+    "boundary": 27,
+    "coarse_rock": 11,
+    "smooth": 14
+   },
+   "pgD_run01": {
+    "coarse_rock": 13,
+    "boundary": 27,
+    "smooth": 17,
+    "fine_gravel": 18
+   },
+   "pgD_run02": {
+    "fine_gravel": 13,
+    "boundary": 26,
+    "smooth": 17,
+    "coarse_rock": 12
+   },
+   "pgD_run03": {
+    "coarse_rock": 11,
+    "boundary": 27,
+    "smooth": 18,
+    "fine_gravel": 18
+   },
+   "pgD_run04": {
+    "fine_gravel": 12,
+    "boundary": 29,
+    "smooth": 18,
+    "coarse_rock": 16
+   },
+   "pgD_run05": {
+    "coarse_rock": 11,
+    "boundary": 29,
+    "smooth": 16,
+    "fine_gravel": 17
+   },
+   "pgD_run06": {
+    "fine_gravel": 13,
+    "boundary": 27,
+    "smooth": 18,
+    "coarse_rock": 12
+   },
+   "pgD_run07": {
+    "coarse_rock": 12,
+    "boundary": 29,
+    "smooth": 17,
+    "fine_gravel": 17
+   },
+   "pgD_run08": {
+    "fine_gravel": 13,
+    "boundary": 22,
+    "smooth": 18,
+    "coarse_rock": 12
+   }
+  },
+  "labels": {
+   "Mz": {
+    "n": 1456,
+    "missing": 0,
+    "mean": 0.625772346297557,
+    "std": 0.6954802408444573,
+    "min": 3.712535827882397e-05,
+    "max": 2.9545966407180186,
+    "n_unique": 1456,
+    "per_surface_mean": {
+     "fine_gravel": 0.8584461049674262,
+     "boundary": 0.4353257195376081,
+     "smooth": 0.01467525453245439,
+     "coarse_rock": 1.5332463117850796
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.7623538382760865,
+      "std": 0.7836499746469312
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.6837778303065013,
+      "std": 0.7982272737802278
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.5088397009800275,
+      "std": 0.6159879854146901
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.6735245908214801,
+      "std": 0.6964153948287893
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.32589772155813657,
+      "std": 0.3616480872907863
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.7284974960868326,
+      "std": 0.7828544593654326
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.641011738680245,
+      "std": 0.6094431619090498
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.6620363656574509,
+      "std": 0.5900181779550943
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8944239630997339,
+      "std": 0.9217824994643444
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.8235409614937698,
+      "std": 0.7707662474634944
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.6481731384606298,
+      "std": 0.6536303284881263
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.8221693816232674,
+      "std": 0.8248869758583989
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.7790776830938296,
+      "std": 0.7408315357548187
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.5264151473889129,
+      "std": 0.6605731506500053
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.6933245595652152,
+      "std": 0.7639470232751411
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.4931184046452495,
+      "std": 0.5548681163427915
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.5677424482993392,
+      "std": 0.5858229148174737
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.5645463558533648,
+      "std": 0.7363037351754589
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.6684398497156675,
+      "std": 0.7187728887448337
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.5962009479820438,
+      "std": 0.6091477929124841
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.46571723894739453,
+      "std": 0.5948053275813194
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.48670857570606313,
+      "std": 0.5098477074574912
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.5414073686791798,
+      "std": 0.7152107061966738
+     }
+    }
+   },
+   "Momega": {
+    "n": 1456,
+    "missing": 0,
+    "mean": 0.16807345159618461,
+    "std": 0.15329725906526373,
+    "min": 0.00018983140336685566,
+    "max": 0.8967565308092201,
+    "n_unique": 1456,
+    "per_surface_mean": {
+     "fine_gravel": 0.19199223984920935,
+     "boundary": 0.1280576941154943,
+     "smooth": 0.044567691722013955,
+     "coarse_rock": 0.38095381216076457
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.18445135365168003,
+      "std": 0.16316979847321758
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 0.19824824468567315,
+      "std": 0.1869846758064661
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 0.16167576744558296,
+      "std": 0.1564198520876456
+     },
+     "pgA_run05": {
+      "n": 57,
+      "mean": 0.17640947042332225,
+      "std": 0.12607160458420144
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 0.11391466130575188,
+      "std": 0.07625907225919042
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.20974375436871526,
+      "std": 0.17248378205013318
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.1536555090281027,
+      "std": 0.09556487561789677
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.19605629922321932,
+      "std": 0.1330107016759116
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.28638956121139814,
+      "std": 0.251484943433167
+     },
+     "pgC_run03": {
+      "n": 59,
+      "mean": 0.22101026664699297,
+      "std": 0.15330950076951955
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.2066521004068256,
+      "std": 0.11995263251174924
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.23209126225731622,
+      "std": 0.1809193947563687
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.2279846477424228,
+      "std": 0.14866352834472396
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.18706392879636355,
+      "std": 0.13289652564144613
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.21654627876148294,
+      "std": 0.1531969088415993
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.10905498881013441,
+      "std": 0.10044080130369507
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.12774963292244063,
+      "std": 0.12134893444621915
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 0.13361596330238185,
+      "std": 0.16309796638972146
+     },
+     "pgD_run04": {
+      "n": 75,
+      "mean": 0.15870412064093511,
+      "std": 0.16880333638848455
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.13595625335142683,
+      "std": 0.13129122075038774
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.09667854412631043,
+      "std": 0.10083655784114576
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.11244568867878264,
+      "std": 0.10737399751045928
+     },
+     "pgD_run08": {
+      "n": 65,
+      "mean": 0.11863553924218725,
+      "std": 0.1387175679207982
+     }
+    }
+   },
+   "Mp_sim": {
+    "n": 1452,
+    "missing": 4,
+    "mean": 0.7700904930924145,
+    "std": 0.37651556100326333,
+    "min": 0.046907362474348104,
+    "max": 1.5369287235556572,
+    "n_unique": 1452,
+    "per_surface_mean": {
+     "fine_gravel": 0.8505724984871188,
+     "boundary": 0.7667815380584574,
+     "smooth": 0.7491978369969122,
+     "coarse_rock": 0.7119707652397873
+    },
+    "per_run": {
+     "pgA_run01": {
+      "n": 61,
+      "mean": 0.41526314927478414,
+      "std": 0.29105750642400896
+     },
+     "pgA_run02": {
+      "n": 75,
+      "mean": 1.0001557654947895,
+      "std": 0.1484524283708135
+     },
+     "pgA_run04": {
+      "n": 67,
+      "mean": 1.1656306270208139,
+      "std": 0.14467702198318916
+     },
+     "pgA_run05": {
+      "n": 56,
+      "mean": 0.41544440364827445,
+      "std": 0.25595311041311464
+     },
+     "pgA_run06": {
+      "n": 62,
+      "mean": 1.401486009550275,
+      "std": 0.20142324140583118
+     },
+     "pgA_run07": {
+      "n": 60,
+      "mean": 0.4538368111961129,
+      "std": 0.27463138952949767
+     },
+     "pgA_run08": {
+      "n": 59,
+      "mean": 0.37231153797119654,
+      "std": 0.27457362759545945
+     },
+     "pgC_run01": {
+      "n": 57,
+      "mean": 0.5217829440101242,
+      "std": 0.27746164088122527
+     },
+     "pgC_run02": {
+      "n": 47,
+      "mean": 0.8840139271975781,
+      "std": 0.2874299843592879
+     },
+     "pgC_run03": {
+      "n": 58,
+      "mean": 0.49914308714737876,
+      "std": 0.09838811181827885
+     },
+     "pgC_run04": {
+      "n": 54,
+      "mean": 0.4775728718475379,
+      "std": 0.30572422229335977
+     },
+     "pgC_run05": {
+      "n": 55,
+      "mean": 0.2661488610299347,
+      "std": 0.11692253337724416
+     },
+     "pgC_run06": {
+      "n": 69,
+      "mean": 0.6729958559056003,
+      "std": 0.23756565589640158
+     },
+     "pgC_run07": {
+      "n": 43,
+      "mean": 0.31656954629692396,
+      "std": 0.09693913118939579
+     },
+     "pgC_run08": {
+      "n": 56,
+      "mean": 0.37177675371585683,
+      "std": 0.21675944433820962
+     },
+     "pgD_run01": {
+      "n": 75,
+      "mean": 0.8645049181621698,
+      "std": 0.09783448298735692
+     },
+     "pgD_run02": {
+      "n": 68,
+      "mean": 0.8787342613611883,
+      "std": 0.09642470362701056
+     },
+     "pgD_run03": {
+      "n": 74,
+      "mean": 1.3265406170758494,
+      "std": 0.11515556018438766
+     },
+     "pgD_run04": {
+      "n": 74,
+      "mean": 0.9494876504358742,
+      "std": 0.13418071799459186
+     },
+     "pgD_run05": {
+      "n": 73,
+      "mean": 0.8245802542943912,
+      "std": 0.07844444369325493
+     },
+     "pgD_run06": {
+      "n": 70,
+      "mean": 0.9632564540388616,
+      "std": 0.13094774403646414
+     },
+     "pgD_run07": {
+      "n": 75,
+      "mean": 0.9841308122459937,
+      "std": 0.1392231631389899
+     },
+     "pgD_run08": {
+      "n": 64,
+      "mean": 1.006115351625219,
+      "std": 0.21499472795124286
+     }
+    }
+   }
+  },
+  "outliers": [
+   {
+    "metric": "Mz",
+    "surface": "fine_gravel",
+    "run": "pgC_run02",
+    "run_mean": 1.22413663807449,
+    "others_mean": 0.8663279827731212,
+    "others_sd": 0.133112129226975
+   },
+   {
+    "metric": "Mz",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.8296028292037393,
+    "others_mean": 0.4213474039112187,
+    "others_sd": 0.15622058305031694
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgC_run05",
+    "run_mean": 0.05676348283611482,
+    "others_mean": 0.015938569258131675,
+    "others_sd": 0.01866231294650257
+   },
+   {
+    "metric": "Mz",
+    "surface": "smooth",
+    "run": "pgC_run08",
+    "run_mean": 0.0654518971937588,
+    "others_mean": 0.01554364133278422,
+    "others_sd": 0.01767622307356611
+   },
+   {
+    "metric": "Mz",
+    "surface": "coarse_rock",
+    "run": "pgA_run06",
+    "run_mean": 0.6098520147310497,
+    "others_mean": 1.5641637214030313,
+    "others_sd": 0.30861235703285156
+   },
+   {
+    "metric": "Momega",
+    "surface": "boundary",
+    "run": "pgC_run02",
+    "run_mean": 0.2753390325937104,
+    "others_mean": 0.12425970979853716,
+    "others_sd": 0.04892439791011136
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "boundary",
+    "run": "pgA_run06",
+    "run_mean": 1.4739816542854902,
+    "others_mean": 0.72560855789597,
+    "others_sd": 0.29872202761594796
+   },
+   {
+    "metric": "Mp_sim",
+    "surface": "smooth",
+    "run": "pgA_run06",
+    "run_mean": 1.4576071653227478,
+    "others_mean": 0.6373325072010976,
+    "others_sd": 0.3506233680348694
+   }
+  ],
+  "spearman_Mz_speed": -0.050372904342365674,
+  "views": {
+   "mean": 5.492445054945055,
+   "min": 1,
+   "max": 7,
+   "total": 7997
+  },
+  "label_window_s": [
+   2.0,
+   2.158988009938603
+  ],
+  "acceptance": null,
+  "rejections": {}
+ }
+}

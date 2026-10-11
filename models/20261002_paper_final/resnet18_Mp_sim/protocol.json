@@ -1,0 +1,52 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261002_paper_pair_drone_ACD_r7_mpsim/dataset/dataset.json",
+      "sha256": "0449ba282ef9dbbfd05855dd86fa8b310fc90ef04070f44d469beb32609e1265",
+      "domain": "synthetic",
+      "n_samples": 1379,
+      "units": "throttle*m (commanded tractive-energy PROXY from the control log; not measured Mp)"
+    }
+  ],
+  "out": "models/20261002_paper_final/resnet18_Mp_sim",
+  "metric": "Mp_sim",
+  "model": "resnet18",
+  "seed": 0,
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "patch_id",
+  "views_field": "views",
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "allow_fixture": false,
+  "no_yield": false,
+  "note": "E4 final model, pooled A/C/D_r7, level registration",
+  "git_commit": "dec004abfa5ab917bd7ca3ac6454bec387c78896",
+  "git_dirty_tracked": true,
+  "n_samples": 1379,
+  "n_train": 1241,
+  "n_val": 138,
+  "n_unique_images": 8349,
+  "normalization": {
+    "min": 0.06641580900500095,
+    "max": 1.495960560847246,
+    "constant": 0.6916452077195182
+  },
+  "best_epoch": 100,
+  "best_val_rmse_norm": 0.08026945490788781,
+  "val_rmse": 0.11474877799680878,
+  "val_rmse_constant": 0.35331058682101407,
+  "val_note": "validation selects the checkpoint: NOT an independent test error",
+  "source_sha256": "4235e37d9398e3e94ba14506413a1c8467527fea2a03b0986f00e8bf7dd93505",
+  "ppc_source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "dino_meta": null,
+  "wall_s": 90.02164244651794,
+  "gpu_yield_wait_s": 0.0,
+  "checkpoint_sha256": "c4fd0a159da67c093d8bd67be1169f8e04a0f989bf235ab2439429b6ea0b0060"
+}

@@ -1,0 +1,42 @@
+{
+ "run": "e4_Mz06",
+ "capture_dir": "experiments/20261002_163610_e4_Mz06_capture",
+ "created": "2026-10-02T16:37:18",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261002_paper_completion/e4_fig5/field_E/layout.json",
+ "layout_version": "field_seed4_r3.2_rock3_gravel3",
+ "layout_seed": 4,
+ "start_ne_planned": [
+  -272.875,
+  -2.875
+ ],
+ "end_ne_planned": [
+  -272.875,
+  47.125
+ ],
+ "heading_deg": 97.02,
+ "waypoints_file": "results/20261002_paper_completion/e4_fig5/plan_Mz/drive_plan.json",
+ "path_name": "planned",
+ "path_length_m": 52.56,
+ "length_m": 52.56033496603241,
+ "direction": "path:planned",
+ "lane_e_m": -2.875,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  -272.876,
+  -2.873
+ ],
+ "end_ne_actual": [
+  -273.079,
+  46.892
+ ],
+ "travel_m": 51.25,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

@@ -1,0 +1,31 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+ground=0.678  drone target z=-18.322  holding heading 180.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.29 m, speed 0.12 m/s, tilt 0.6 deg, 2.5 s)
+simulator-clock origin t0_ns=1790879943269300000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790879943269300000 (pose source verified to 0.00e+00 m)
+front camera logger started (2.0 Hz)
+lidar logger started (10.0 Hz)
+
+*** DRIVING 87s at 0.50 m/s -- LiDAR logged, not used for driving, brake kp 4 ***
+
+t=   0.3s spd=-0.00 hdg_err=  -0.0deg usable=   0.0s husky= 3.83/11.5m SEEN frames=1
+t=   1.6s spd= 0.54 hdg_err=  -0.0deg usable=   1.0s husky= 2.96/11.5m SEEN frames=2
+t=   2.8s spd= 0.86 hdg_err=  +0.1deg usable=   2.0s husky= 1.92/11.5m SEEN frames=3
+t=   4.1s spd= 0.56 hdg_err=  -0.6deg usable=   2.9s husky= 2.68/11.5m SEEN frames=4
+t=   5.3s spd= 0.04 hdg_err=  -3.8deg usable=   3.8s husky= 3.90/11.5m SEEN frames=5
+t=   6.6s spd=-0.01 hdg_err= -14.1deg usable=   3.8s husky= 4.61/11.5m SEEN frames=6
+t=   7.9s spd=-0.05 hdg_err= -13.6deg usable=   3.8s husky= 4.43/11.5m SEEN frames=7
+t=   9.1s spd= 0.03 hdg_err= -13.3deg usable=   3.8s husky= 4.11/11.5m SEEN frames=8
+STUCK -- no progress: 0.05 m in 5 s at throttle 0.85, t=10.1s
+Traceback (most recent call last):
+  File "/home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py", line 529, in <module>
+    raise SystemExit(main())
+  File "/home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py", line 429, in main
+    time.sleep(1.0)
+KeyboardInterrupt

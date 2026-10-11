@@ -1,0 +1,4980 @@
+{
+  "dataset": "20261002_paper_regA_heldout_drone_p15w2",
+  "n": 552,
+  "overlap_limit_m": 1.6583641118705654,
+  "robot_to_patch_centre_m_min": 3.2584168979037162,
+  "robot_to_patch_centre_m_median": 3.8141451118249208,
+  "n_can_overlap_patch": 0,
+  "flagged": [],
+  "max_abs_diff_vs_recorded_clearance_m": 8.881784197001252e-16,
+  "samples": [
+    {
+      "patch_id": "69442e8bfe1edbb99c5242a8",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.7089062995373587,
+      "recorded_robot_clearance_m": 3.7089062995373583,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.068603515625
+    },
+    {
+      "patch_id": "b0c58f59eea282732e2df8f7",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.17547307836607,
+      "recorded_robot_clearance_m": 4.17547307836607,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.065673828125
+    },
+    {
+      "patch_id": "574023dbd4e7ca4b9432cf62",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.494494473778,
+      "recorded_robot_clearance_m": 3.494494473778,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.226806640625
+    },
+    {
+      "patch_id": "e9e660fe3c6c0782418899eb",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8585381770418814,
+      "recorded_robot_clearance_m": 3.8585381770418814,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.132568359375
+    },
+    {
+      "patch_id": "79b47018759ef41bf7d2b424",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.2237231702428355,
+      "recorded_robot_clearance_m": 4.2237231702428355,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.061279296875
+    },
+    {
+      "patch_id": "282bf74c2c2737de9a957712",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9365168081985162,
+      "recorded_robot_clearance_m": 3.9365168081985162,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06689453125
+    },
+    {
+      "patch_id": "fa9c04863f30b55e676f154d",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.305082513948789,
+      "recorded_robot_clearance_m": 4.305082513948789,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06591796875
+    },
+    {
+      "patch_id": "01609b1593cecf1a05a59d40",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.554018938158372,
+      "recorded_robot_clearance_m": 3.554018938158372,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.046142578125
+    },
+    {
+      "patch_id": "4e3f5ddf4fa1f5b450cc4a37",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9216034263348383,
+      "recorded_robot_clearance_m": 3.921603426334838,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.051025390625
+    },
+    {
+      "patch_id": "4107c7e886ff2ca33112bbf3",
+      "run_id": "bev_tth_run01",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.2780874345928415,
+      "recorded_robot_clearance_m": 3.2780874345928415,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06982421875
+    },
+    {
+      "patch_id": "2360bfe82cc2ebbefb3b5c7f",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.633532851477484,
+      "recorded_robot_clearance_m": 3.633532851477484,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.041259765625
+    },
+    {
+      "patch_id": "25bd83eb42bb629840869384",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.974527209942546,
+      "recorded_robot_clearance_m": 3.974527209942546,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.014892578125
+    },
+    {
+      "patch_id": "3007b4ca8e2effc22f5d9dd0",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.315751299097559,
+      "recorded_robot_clearance_m": 4.315751299097559,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.031982421875
+    },
+    {
+      "patch_id": "0c8f34178dd7c1c3edc2b942",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6095054903340764,
+      "recorded_robot_clearance_m": 3.6095054903340764,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.046142578125
+    },
+    {
+      "patch_id": "895b4b34674e69198a7dcb9e",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9990753528767784,
+      "recorded_robot_clearance_m": 3.9990753528767784,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02734375
+    },
+    {
+      "patch_id": "8149800148daa592b5635e3d",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3139118536229,
+      "recorded_robot_clearance_m": 3.3139118536229,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024658203125
+    },
+    {
+      "patch_id": "6ed57996157b3c0e8eb30f51",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7401396457495877,
+      "recorded_robot_clearance_m": 3.740139645749588,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010009765625
+    },
+    {
+      "patch_id": "ca29c5aa3ce2bcc036e9efee",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.173484414278052,
+      "recorded_robot_clearance_m": 4.173484414278052,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006591796875
+    },
+    {
+      "patch_id": "e1b67cecd3dcd5036250868c",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.484795234978692,
+      "recorded_robot_clearance_m": 3.484795234978692,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.007080078125
+    },
+    {
+      "patch_id": "17c875956bb3854bf7ead784",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9001209531117866,
+      "recorded_robot_clearance_m": 3.9001209531117866,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01025390625
+    },
+    {
+      "patch_id": "7f4884790f204ea594a44b41",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.281962075489517,
+      "recorded_robot_clearance_m": 4.281962075489517,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "66eddd5d165bdbfc1c69bc4a",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5740651631793576,
+      "recorded_robot_clearance_m": 3.5740651631793576,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01318359375
+    },
+    {
+      "patch_id": "da815f6d537f4553234cb252",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9415155676430724,
+      "recorded_robot_clearance_m": 3.9415155676430724,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.017333984375
+    },
+    {
+      "patch_id": "217908393969ffd40ec51fdf",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.27697236718735,
+      "recorded_robot_clearance_m": 4.27697236718735,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "ff7f47034d0bdd9f29c86eae",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.392709935060786,
+      "recorded_robot_clearance_m": 3.392709935060786,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.026123046875
+    },
+    {
+      "patch_id": "8bb4eefd7f809271db478c13",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.752181618504695,
+      "recorded_robot_clearance_m": 3.752181618504695,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.030029296875
+    },
+    {
+      "patch_id": "1c7327772b6eda1b06bfefde",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.100858778659385,
+      "recorded_robot_clearance_m": 4.100858778659385,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02734375
+    },
+    {
+      "patch_id": "a472f44997ac022f852979e4",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.435832776497048,
+      "recorded_robot_clearance_m": 4.435832776497048,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02001953125
+    },
+    {
+      "patch_id": "167f2b3b94a37e0641beae97",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.4391389847055938,
+      "recorded_robot_clearance_m": 3.4391389847055938,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.030517578125
+    },
+    {
+      "patch_id": "c3cc8b963e3197268f550b1f",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.780311872814197,
+      "recorded_robot_clearance_m": 3.780311872814197,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019287109375
+    },
+    {
+      "patch_id": "27cf31514dc679bc2a5edb19",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.101963909286046,
+      "recorded_robot_clearance_m": 4.101963909286046,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024658203125
+    },
+    {
+      "patch_id": "82e8d53998c4318cbaa50655",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.2643144666682233,
+      "recorded_robot_clearance_m": 3.2643144666682233,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.035400390625
+    },
+    {
+      "patch_id": "c1d31b568309343b00af3900",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6062400433420794,
+      "recorded_robot_clearance_m": 3.6062400433420794,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.048095703125
+    },
+    {
+      "patch_id": "9ad182c0646d7b7cf08812d1",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9547975267016984,
+      "recorded_robot_clearance_m": 3.9547975267016984,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037353515625
+    },
+    {
+      "patch_id": "09e20339043b55555a0db46d",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.298068252622782,
+      "recorded_robot_clearance_m": 4.298068252622781,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05029296875
+    },
+    {
+      "patch_id": "e83a75ac1eb455bd473d8694",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5661951893537416,
+      "recorded_robot_clearance_m": 3.5661951893537416,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.065185546875
+    },
+    {
+      "patch_id": "878476d3f1878f81b69498b0",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9238302386837525,
+      "recorded_robot_clearance_m": 3.9238302386837525,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.071533203125
+    },
+    {
+      "patch_id": "e8a4e70467ed0ad2a44d996d",
+      "run_id": "bev_tth_run01",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.257062541955029,
+      "recorded_robot_clearance_m": 4.257062541955029,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.074951171875
+    },
+    {
+      "patch_id": "c04d404f832ea321dbe779ff",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.57151035552301,
+      "recorded_robot_clearance_m": 3.5715103555230097,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.054443359375
+    },
+    {
+      "patch_id": "f5d0274a7af85a31b4300035",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9326409484953215,
+      "recorded_robot_clearance_m": 3.9326409484953215,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0634765625
+    },
+    {
+      "patch_id": "bb69eb1b6beec3916b594713",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.273900102998718,
+      "recorded_robot_clearance_m": 4.273900102998719,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07373046875
+    },
+    {
+      "patch_id": "326da5068353da052e4b49c7",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6101089631882424,
+      "recorded_robot_clearance_m": 3.6101089631882424,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05078125
+    },
+    {
+      "patch_id": "3031a29866e1ba032c08c573",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9793417833874973,
+      "recorded_robot_clearance_m": 3.979341783387497,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.046142578125
+    },
+    {
+      "patch_id": "76cbfa512faf5a8aa973018c",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.2784934268341375,
+      "recorded_robot_clearance_m": 3.278493426834137,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052734375
+    },
+    {
+      "patch_id": "d7a39aec405324e1509ad176",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.653544029549761,
+      "recorded_robot_clearance_m": 3.6535440295497605,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.038818359375
+    },
+    {
+      "patch_id": "f4dfd66ab9f8abb29e17ab19",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.052164783232585,
+      "recorded_robot_clearance_m": 4.052164783232585,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.038818359375
+    },
+    {
+      "patch_id": "71f8f33efa2bb7fb4e225ee1",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.369477314410454,
+      "recorded_robot_clearance_m": 3.3694773144104535,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.022705078125
+    },
+    {
+      "patch_id": "b359ce349967421de34c3b33",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7519463856806494,
+      "recorded_robot_clearance_m": 3.7519463856806494,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01416015625
+    },
+    {
+      "patch_id": "a1ebfde81947ba84ea61f45c",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.151574445817305,
+      "recorded_robot_clearance_m": 4.151574445817305,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "8fe7a705028a7526ab8278a8",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.4627029043859565,
+      "recorded_robot_clearance_m": 3.4627029043859565,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006103515625
+    },
+    {
+      "patch_id": "346ff556bdb1ff2b1fec8c32",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.8669973781943483,
+      "recorded_robot_clearance_m": 3.8669973781943483,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.008544921875
+    },
+    {
+      "patch_id": "5f4181cb36844207a1682490",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.280767360757765,
+      "recorded_robot_clearance_m": 4.280767360757765,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01171875
+    },
+    {
+      "patch_id": "2ed6d594fa39ef123f2b0351",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.55353161874898,
+      "recorded_robot_clearance_m": 3.55353161874898,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.008544921875
+    },
+    {
+      "patch_id": "cf7fb917e1323cc7e71406fd",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.968001390404417,
+      "recorded_robot_clearance_m": 3.9680013904044165,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.007080078125
+    },
+    {
+      "patch_id": "fe2cbf6d10ccaf27c55dcf4a",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.402502898341088,
+      "recorded_robot_clearance_m": 4.402502898341088,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00830078125
+    },
+    {
+      "patch_id": "488f5174716bd75f2dc8b149",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.660693623990849,
+      "recorded_robot_clearance_m": 3.660693623990849,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.008056640625
+    },
+    {
+      "patch_id": "70d1c07e7170e250e6307abe",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.109166186485534,
+      "recorded_robot_clearance_m": 4.109166186485534,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "4c33586ceab2252410271b08",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.352756059354375,
+      "recorded_robot_clearance_m": 3.352756059354375,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005859375
+    },
+    {
+      "patch_id": "d10752d65f73a4d256f2c9f2",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.815011021724904,
+      "recorded_robot_clearance_m": 3.8150110217249042,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.002685546875
+    },
+    {
+      "patch_id": "3b1e3b17647e92e83d603f26",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.286674547897975,
+      "recorded_robot_clearance_m": 4.286674547897975,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.003662109375
+    },
+    {
+      "patch_id": "58014ca8b09b8029a686b96a",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.4889954743082874,
+      "recorded_robot_clearance_m": 3.4889954743082874,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "df751fc915571d1aae9554d3",
+      "run_id": "bev_tth_run01",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.9450012679609463,
+      "recorded_robot_clearance_m": 3.9450012679609463,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005126953125
+    },
+    {
+      "patch_id": "eec65391841853478edc6b30",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.343729410827141,
+      "recorded_robot_clearance_m": 4.34372941082714,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "57f192ea80ad9efdeb3c76f9",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4434341306870526,
+      "recorded_robot_clearance_m": 3.4434341306870526,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006103515625
+    },
+    {
+      "patch_id": "e35bdc999fda8b37649a29fe",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.85265569615222,
+      "recorded_robot_clearance_m": 3.85265569615222,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0087890625
+    },
+    {
+      "patch_id": "07324237f6005fd5f54f60b0",
+      "run_id": "bev_tth_run01",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.259706939749935,
+      "recorded_robot_clearance_m": 4.259706939749935,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012939453125
+    },
+    {
+      "patch_id": "d6769c4fef2852f7a66008bc",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3506765191046584,
+      "recorded_robot_clearance_m": 3.3506765191046584,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.015625
+    },
+    {
+      "patch_id": "b63f17efe6739e6547f20de1",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.694461563088972,
+      "recorded_robot_clearance_m": 3.694461563088972,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.007568359375
+    },
+    {
+      "patch_id": "7451660230e403894b8e77e9",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.03913070162443,
+      "recorded_robot_clearance_m": 4.03913070162443,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0068359375
+    },
+    {
+      "patch_id": "a33e5414852ab113143f2558",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3115743339555017,
+      "recorded_robot_clearance_m": 3.3115743339555017,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.26806640625
+    },
+    {
+      "patch_id": "bfa7740747b223f59e4a622f",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.650693230095243,
+      "recorded_robot_clearance_m": 3.650693230095243,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.169677734375
+    },
+    {
+      "patch_id": "291e728690f433a67f986233",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.001222249495266,
+      "recorded_robot_clearance_m": 4.001222249495266,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.044921875
+    },
+    {
+      "patch_id": "abb8c5c8b0e504fd430af065",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.2763527357938336,
+      "recorded_robot_clearance_m": 3.2763527357938336,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0078125
+    },
+    {
+      "patch_id": "5a273492163e3930bbd23915",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.641106986472708,
+      "recorded_robot_clearance_m": 3.641106986472708,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006591796875
+    },
+    {
+      "patch_id": "618276f78bcb5445567bca7c",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.980323407891042,
+      "recorded_robot_clearance_m": 3.980323407891042,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004638671875
+    },
+    {
+      "patch_id": "709d90ed8a7f43067107eb7e",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.310444510577326,
+      "recorded_robot_clearance_m": 4.310444510577326,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "6c7623a453239a89031b7801",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5940570855007414,
+      "recorded_robot_clearance_m": 3.5940570855007414,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.002685546875
+    },
+    {
+      "patch_id": "968240c5853e2de34da5798c",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.9394207137711974,
+      "recorded_robot_clearance_m": 3.9394207137711974,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.002685546875
+    },
+    {
+      "patch_id": "ce0f9f8d2d9f381069fa5540",
+      "run_id": "bev_tth_run02",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.284378212759659,
+      "recorded_robot_clearance_m": 4.284378212759659,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00439453125
+    },
+    {
+      "patch_id": "9a2fd893a8414d40e91ab15f",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.574047458526107,
+      "recorded_robot_clearance_m": 3.574047458526107,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "bac36d124a3167d590d87ccf",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.909112837886739,
+      "recorded_robot_clearance_m": 3.909112837886739,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013427734375
+    },
+    {
+      "patch_id": "852c91ce1167593290a2ea2f",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.245143788082598,
+      "recorded_robot_clearance_m": 4.245143788082598,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0244140625
+    },
+    {
+      "patch_id": "d47cc1033c7b1388cb7a2791",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5460426667037694,
+      "recorded_robot_clearance_m": 3.5460426667037694,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0205078125
+    },
+    {
+      "patch_id": "4ed09bca0bdfe068bbcc5fde",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8882210300613376,
+      "recorded_robot_clearance_m": 3.8882210300613376,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0224609375
+    },
+    {
+      "patch_id": "aa61d7a13260e0ddf47ceb71",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2235810827330145,
+      "recorded_robot_clearance_m": 4.2235810827330145,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.011962890625
+    },
+    {
+      "patch_id": "66124ec390d3f40cbae79620",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5098718709529284,
+      "recorded_robot_clearance_m": 3.5098718709529284,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02001953125
+    },
+    {
+      "patch_id": "3b006906c96e90304f9358ef",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.865452563230159,
+      "recorded_robot_clearance_m": 3.865452563230159,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012451171875
+    },
+    {
+      "patch_id": "fac65b8e0a8be8eb80399d2e",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2080048418507845,
+      "recorded_robot_clearance_m": 4.2080048418507845,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01318359375
+    },
+    {
+      "patch_id": "2c9035b320d6fedb1abd13c8",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4682598068049875,
+      "recorded_robot_clearance_m": 3.4682598068049875,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.08056640625
+    },
+    {
+      "patch_id": "fac2bfcf2568fa12e07aadb9",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.805067459305802,
+      "recorded_robot_clearance_m": 3.805067459305802,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.058837890625
+    },
+    {
+      "patch_id": "74e141da1eb54a4898a95bc1",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.147926780653263,
+      "recorded_robot_clearance_m": 4.147926780653263,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.035400390625
+    },
+    {
+      "patch_id": "c419ed11fa196bf30532e335",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.436569392958432,
+      "recorded_robot_clearance_m": 3.436569392958432,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.043212890625
+    },
+    {
+      "patch_id": "6531a108be26f9950fd71261",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.774871480620871,
+      "recorded_robot_clearance_m": 3.774871480620871,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.029296875
+    },
+    {
+      "patch_id": "1a09571e2fa74b9eb4f9a38b",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.122939950825181,
+      "recorded_robot_clearance_m": 4.122939950825181,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025390625
+    },
+    {
+      "patch_id": "a5d016b8e4241d26afd64e4c",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3977170601944793,
+      "recorded_robot_clearance_m": 3.3977170601944793,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01513671875
+    },
+    {
+      "patch_id": "5d081e3b350ff66aea46f468",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.721477756015469,
+      "recorded_robot_clearance_m": 3.721477756015469,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.023193359375
+    },
+    {
+      "patch_id": "342322be9d657f586dbb0bf9",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.061147928318906,
+      "recorded_robot_clearance_m": 4.061147928318906,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01708984375
+    },
+    {
+      "patch_id": "2fa1261b37037ec97f8570ad",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3365463910942554,
+      "recorded_robot_clearance_m": 3.3365463910942554,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.020751953125
+    },
+    {
+      "patch_id": "1bee63aeec5e988229c01248",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6850629618909734,
+      "recorded_robot_clearance_m": 3.6850629618909734,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0185546875
+    },
+    {
+      "patch_id": "2dc55add8403666343d53cf3",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.003054039400388,
+      "recorded_robot_clearance_m": 4.003054039400388,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0166015625
+    },
+    {
+      "patch_id": "535a610ba6abd77889ccab9f",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3044287489257425,
+      "recorded_robot_clearance_m": 3.3044287489257425,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "0ce93b7c90375fd5fd06c626",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.652233171045419,
+      "recorded_robot_clearance_m": 3.652233171045419,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0166015625
+    },
+    {
+      "patch_id": "9ed65f3746e4f91f013e9c6f",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.000332452077521,
+      "recorded_robot_clearance_m": 4.000332452077521,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.027587890625
+    },
+    {
+      "patch_id": "de2ab1b42522e7023e9bd439",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.292183883215751,
+      "recorded_robot_clearance_m": 3.292183883215751,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.017822265625
+    },
+    {
+      "patch_id": "75b6bfdce6cd5b8865009895",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6532602593156933,
+      "recorded_robot_clearance_m": 3.6532602593156933,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.018798828125
+    },
+    {
+      "patch_id": "515b52ca3971d8bed491c40e",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.009477308160356,
+      "recorded_robot_clearance_m": 4.009477308160356,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.017333984375
+    },
+    {
+      "patch_id": "94fc329e94a781df63f1cd4e",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3395346213685606,
+      "recorded_robot_clearance_m": 3.3395346213685606,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01708984375
+    },
+    {
+      "patch_id": "dd34eff7671cab48d24d5a98",
+      "run_id": "bev_tth_run02",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.684080490906445,
+      "recorded_robot_clearance_m": 3.684080490906445,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012939453125
+    },
+    {
+      "patch_id": "fd7178b98812cdc90c70ebec",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.029927169453289,
+      "recorded_robot_clearance_m": 4.02992716945329,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012451171875
+    },
+    {
+      "patch_id": "06edc244f0459cddb738be99",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3284926703394726,
+      "recorded_robot_clearance_m": 3.3284926703394726,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00830078125
+    },
+    {
+      "patch_id": "1157373bfb0c6a576bed8496",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.660624603029007,
+      "recorded_robot_clearance_m": 3.660624603029007,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00830078125
+    },
+    {
+      "patch_id": "ee5072a7e87cb627b6ddcf09",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.015293950098743,
+      "recorded_robot_clearance_m": 4.015293950098743,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00537109375
+    },
+    {
+      "patch_id": "ce2323e24a7a7a8cc9ba2d51",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.2663400661298154,
+      "recorded_robot_clearance_m": 3.2663400661298154,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005615234375
+    },
+    {
+      "patch_id": "487a3c7c2473b8a662861693",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6127900488454214,
+      "recorded_robot_clearance_m": 3.6127900488454214,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0009765625
+    },
+    {
+      "patch_id": "f1416ca6e3a03e21701829c7",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9613073062028614,
+      "recorded_robot_clearance_m": 3.9613073062028614,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00146484375
+    },
+    {
+      "patch_id": "2c948dd4415e38762b860ff3",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.293375106965796,
+      "recorded_robot_clearance_m": 4.293375106965796,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.008544921875
+    },
+    {
+      "patch_id": "024dd2a9b087207c3d68faf9",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5481296414083827,
+      "recorded_robot_clearance_m": 3.5481296414083827,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02294921875
+    },
+    {
+      "patch_id": "90a0159cf68e8dd1615a86fd",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.888709648287939,
+      "recorded_robot_clearance_m": 3.888709648287939,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03076171875
+    },
+    {
+      "patch_id": "7edf2c267c50fb96f13b6ca5",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.241883512419675,
+      "recorded_robot_clearance_m": 4.241883512419675,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0341796875
+    },
+    {
+      "patch_id": "d0d257cc22d2b6795141ad7d",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.505561386820376,
+      "recorded_robot_clearance_m": 3.505561386820376,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.055908203125
+    },
+    {
+      "patch_id": "95380fa7a939eaf32339b283",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8408227734507125,
+      "recorded_robot_clearance_m": 3.8408227734507125,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.050048828125
+    },
+    {
+      "patch_id": "f183973c4a44f829e88bf9ad",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.181615646700432,
+      "recorded_robot_clearance_m": 4.181615646700432,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.056396484375
+    },
+    {
+      "patch_id": "d84a447a48504da7d11a07c1",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4610714689418773,
+      "recorded_robot_clearance_m": 3.4610714689418773,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072265625
+    },
+    {
+      "patch_id": "7d1c5728e25eae9f730d2f26",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3868938798683557,
+      "recorded_robot_clearance_m": 3.3868938798683557,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07275390625
+    },
+    {
+      "patch_id": "ba86252c957a2456fcd5aed8",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8509074960133227,
+      "recorded_robot_clearance_m": 3.8509074960133227,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0615234375
+    },
+    {
+      "patch_id": "e0b3080a66acc997cdf963dd",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.412765225837194,
+      "recorded_robot_clearance_m": 3.412765225837194,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06689453125
+    },
+    {
+      "patch_id": "3ef9e9b64d6f6c9f0aa72e81",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.73338615009721,
+      "recorded_robot_clearance_m": 3.73338615009721,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0615234375
+    },
+    {
+      "patch_id": "465a12e4a98db2f2ee192d3b",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.047856097737869,
+      "recorded_robot_clearance_m": 4.047856097737869,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0771484375
+    },
+    {
+      "patch_id": "ea45a389a00a04d4164f46d0",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3643095563271137,
+      "recorded_robot_clearance_m": 3.3643095563271137,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06982421875
+    },
+    {
+      "patch_id": "bfde9da0318a5f0170da7fb0",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.7326954755540074,
+      "recorded_robot_clearance_m": 3.7326954755540074,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.091064453125
+    },
+    {
+      "patch_id": "19dde8eeab6988bf67809247",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.09860324288435,
+      "recorded_robot_clearance_m": 4.09860324288435,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.082763671875
+    },
+    {
+      "patch_id": "4fd3a0f64395fc0af527f974",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.46864920433257,
+      "recorded_robot_clearance_m": 3.46864920433257,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.084716796875
+    },
+    {
+      "patch_id": "9d978d93de9a63bef2f66608",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8348241880655674,
+      "recorded_robot_clearance_m": 3.8348241880655674,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.077880859375
+    },
+    {
+      "patch_id": "1fd85e39bf58425af449e333",
+      "run_id": "bev_tth_run02",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.187737253311633,
+      "recorded_robot_clearance_m": 4.187737253311633,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07373046875
+    },
+    {
+      "patch_id": "f6714f6a2139c77c31cadbcf",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5999144399113203,
+      "recorded_robot_clearance_m": 3.5999144399113203,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.08251953125
+    },
+    {
+      "patch_id": "69311c4e74765308d7e27388",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9546693045810493,
+      "recorded_robot_clearance_m": 3.9546693045810493,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.058349609375
+    },
+    {
+      "patch_id": "767f841c31104ba034b3a1b9",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.338216690245731,
+      "recorded_robot_clearance_m": 3.338216690245731,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.065673828125
+    },
+    {
+      "patch_id": "320b8cb814b7065c2e18c2b1",
+      "run_id": "bev_tth_run02",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.720167724671647,
+      "recorded_robot_clearance_m": 3.720167724671647,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0576171875
+    },
+    {
+      "patch_id": "a3c133ed251d4331c3034b03",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3162313236393977,
+      "recorded_robot_clearance_m": 3.3162313236393977,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.064453125
+    },
+    {
+      "patch_id": "ad508194a3ad2c2a69ead44e",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.637470963932442,
+      "recorded_robot_clearance_m": 3.637470963932442,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.056640625
+    },
+    {
+      "patch_id": "de72ed227e930f7bf3be480e",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.994319940302264,
+      "recorded_robot_clearance_m": 3.994319940302264,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.053955078125
+    },
+    {
+      "patch_id": "8e548c1ba09bf48272d483cb",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.2783597963532216,
+      "recorded_robot_clearance_m": 3.2783597963532216,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "84969ba3e09b1ad550044844",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.639438004347928,
+      "recorded_robot_clearance_m": 3.6394380043479275,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07373046875
+    },
+    {
+      "patch_id": "e102d22389c811bc14deba71",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9986983416411617,
+      "recorded_robot_clearance_m": 3.9986983416411617,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07177734375
+    },
+    {
+      "patch_id": "11065dda953c5be0a141e61d",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3083600798112394,
+      "recorded_robot_clearance_m": 3.3083600798112394,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.063720703125
+    },
+    {
+      "patch_id": "08f3d3f186be2525600acec4",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6527795716869553,
+      "recorded_robot_clearance_m": 3.6527795716869553,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0810546875
+    },
+    {
+      "patch_id": "e6d0002e064a59340448008e",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.004119376035942,
+      "recorded_robot_clearance_m": 4.004119376035942,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06982421875
+    },
+    {
+      "patch_id": "234b52091e02f954d6093c12",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.28162301295445,
+      "recorded_robot_clearance_m": 3.28162301295445,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.084228515625
+    },
+    {
+      "patch_id": "594be2d0e9f33f225fb410d0",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6496394925046607,
+      "recorded_robot_clearance_m": 3.6496394925046607,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.092041015625
+    },
+    {
+      "patch_id": "df026663ec5fe4a0c7683c5d",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9821068341300134,
+      "recorded_robot_clearance_m": 3.9821068341300134,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09912109375
+    },
+    {
+      "patch_id": "6ebfae7de8e8703f7400cac2",
+      "run_id": "bev_tth_run03",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.284069639348231,
+      "recorded_robot_clearance_m": 3.2840696393482305,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025146484375
+    },
+    {
+      "patch_id": "3fed55b803ebc4f9a3725de5",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6697373886145446,
+      "recorded_robot_clearance_m": 3.6697373886145446,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.040283203125
+    },
+    {
+      "patch_id": "f76eb4e3a13ee4a8538b7ed1",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.003255303237021,
+      "recorded_robot_clearance_m": 4.00325530323702,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.071533203125
+    },
+    {
+      "patch_id": "177bdf0c46eafed8e0851995",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.374380732698732,
+      "recorded_robot_clearance_m": 4.374380732698732,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0986328125
+    },
+    {
+      "patch_id": "8c04854b3e4281d0404a4f07",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.668720132867613,
+      "recorded_robot_clearance_m": 3.668720132867613,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.014892578125
+    },
+    {
+      "patch_id": "089967c555682e0fe2aaede5",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.065205415173352,
+      "recorded_robot_clearance_m": 4.065205415173352,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.015625
+    },
+    {
+      "patch_id": "fbc0cf0015b3d085999a0cfa",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.395930561357962,
+      "recorded_robot_clearance_m": 3.3959305613579613,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03076171875
+    },
+    {
+      "patch_id": "357e87946b123df35cdebb89",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.814012951988896,
+      "recorded_robot_clearance_m": 3.814012951988896,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02685546875
+    },
+    {
+      "patch_id": "e593f66b8f9e0863c4c0da96",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.240349524418342,
+      "recorded_robot_clearance_m": 4.240349524418341,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024658203125
+    },
+    {
+      "patch_id": "d524512d3d082cda4908f303",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.570581902931802,
+      "recorded_robot_clearance_m": 3.570581902931802,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04638671875
+    },
+    {
+      "patch_id": "3f63387ee8ed8361dc262072",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9732273756172445,
+      "recorded_robot_clearance_m": 3.9732273756172445,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.055419921875
+    },
+    {
+      "patch_id": "3ab935479e615f10a40925c4",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.310116148062737,
+      "recorded_robot_clearance_m": 4.310116148062737,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.082763671875
+    },
+    {
+      "patch_id": "aec08352963c2ac96c9c339e",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.514315740716102,
+      "recorded_robot_clearance_m": 3.514315740716102,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.080810546875
+    },
+    {
+      "patch_id": "af9fa3ff1a843939d26feb7a",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.8854174072366763,
+      "recorded_robot_clearance_m": 3.8854174072366763,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0888671875
+    },
+    {
+      "patch_id": "b61fc595cd7dda75cb5ca63a",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.2427557525200275,
+      "recorded_robot_clearance_m": 4.242755752520028,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09033203125
+    },
+    {
+      "patch_id": "87a00aac5f36c3e60e1714e5",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3357594507706443,
+      "recorded_robot_clearance_m": 3.3357594507706443,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.062744140625
+    },
+    {
+      "patch_id": "cfe04c4ed8060d8f4a039fa8",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6878965582122674,
+      "recorded_robot_clearance_m": 3.6878965582122674,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.069091796875
+    },
+    {
+      "patch_id": "89de18dc5e0e03c136d112bf",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.040007254207505,
+      "recorded_robot_clearance_m": 4.040007254207505,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.070068359375
+    },
+    {
+      "patch_id": "ba162c97c4bb0eb31b969fbd",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.380283649841758,
+      "recorded_robot_clearance_m": 4.380283649841758,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05712890625
+    },
+    {
+      "patch_id": "ca3236961155d2390165dcf8",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.431662019853932,
+      "recorded_robot_clearance_m": 3.431662019853932,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.054443359375
+    },
+    {
+      "patch_id": "dbf584c5ed98d46602d377f6",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.7882369859915004,
+      "recorded_robot_clearance_m": 3.7882369859915004,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05126953125
+    },
+    {
+      "patch_id": "18236b36f914fb039bcdb78f",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.130017668989054,
+      "recorded_robot_clearance_m": 4.130017668989054,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.077880859375
+    },
+    {
+      "patch_id": "c5776a45ec9269cf3ead4d40",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3849494902201136,
+      "recorded_robot_clearance_m": 3.3849494902201136,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.11376953125
+    },
+    {
+      "patch_id": "2e6718d7f1d22b9a3ebf52e7",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.745873876972228,
+      "recorded_robot_clearance_m": 3.745873876972228,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.14013671875
+    },
+    {
+      "patch_id": "b3c3dab4382c89d56e4b128f",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.103159173507066,
+      "recorded_robot_clearance_m": 4.103159173507066,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.157470703125
+    },
+    {
+      "patch_id": "fb19aab01ea1ac7905b70e2b",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3845283412426563,
+      "recorded_robot_clearance_m": 3.384528341242656,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037841796875
+    },
+    {
+      "patch_id": "6a08753e47827ab403b516d7",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.7271606715881958,
+      "recorded_robot_clearance_m": 3.727160671588196,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01904296875
+    },
+    {
+      "patch_id": "c6b0ef845cc99e9c05f500f7",
+      "run_id": "bev_tth_run03",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.086933618526415,
+      "recorded_robot_clearance_m": 4.086933618526415,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006591796875
+    },
+    {
+      "patch_id": "764514b3df07c1d3e5a35f64",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4035879895606613,
+      "recorded_robot_clearance_m": 3.4035879895606613,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0390625
+    },
+    {
+      "patch_id": "bb4f3d654fa1f4f486a42375",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.744095766602435,
+      "recorded_robot_clearance_m": 3.7440957666024355,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.048095703125
+    },
+    {
+      "patch_id": "6ddc2b86ab799fa1eacc5ec9",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.1091681040526575,
+      "recorded_robot_clearance_m": 4.1091681040526575,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.040771484375
+    },
+    {
+      "patch_id": "806af43b6fa8030195c02dad",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.412551930041182,
+      "recorded_robot_clearance_m": 3.412551930041182,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04248046875
+    },
+    {
+      "patch_id": "b1f404c4f2493e3ed8ce1174",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7665709194688,
+      "recorded_robot_clearance_m": 3.7665709194688,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0234375
+    },
+    {
+      "patch_id": "8490fadc0ebeb2d10c4c2bf7",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.131488063488739,
+      "recorded_robot_clearance_m": 4.131488063488739,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.017578125
+    },
+    {
+      "patch_id": "14a902e32b8d7ec502b68e79",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3943919559581217,
+      "recorded_robot_clearance_m": 3.394391955958122,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019775390625
+    },
+    {
+      "patch_id": "a436216caaa1944452a53344",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.75706694477855,
+      "recorded_robot_clearance_m": 3.7570669447785505,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "efb93622f93de54025c2b0b6",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.110131171863817,
+      "recorded_robot_clearance_m": 4.110131171863817,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0146484375
+    },
+    {
+      "patch_id": "8a07b5a273d643dafa4270c3",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3808553178762963,
+      "recorded_robot_clearance_m": 3.3808553178762963,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "80a23685bbba5db723337bf8",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.762426772819362,
+      "recorded_robot_clearance_m": 3.762426772819362,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00634765625
+    },
+    {
+      "patch_id": "6952528b15ef93c9bd1aeb0f",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.148540101173656,
+      "recorded_robot_clearance_m": 4.148540101173656,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0107421875
+    },
+    {
+      "patch_id": "336d98501807ca0a1f2846d1",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.443685238587727,
+      "recorded_robot_clearance_m": 3.443685238587727,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0009765625
+    },
+    {
+      "patch_id": "aea460b90c265cc53db0d039",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.8194254350066856,
+      "recorded_robot_clearance_m": 3.819425435006686,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "0140d725360f8185a802d2be",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.202211309551562,
+      "recorded_robot_clearance_m": 4.202211309551562,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004150390625
+    },
+    {
+      "patch_id": "a26154a161becb047d9f2235",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5179818444047823,
+      "recorded_robot_clearance_m": 3.5179818444047823,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00244140625
+    },
+    {
+      "patch_id": "da6d0832ad1dc03fc4754c83",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.943789998319987,
+      "recorded_robot_clearance_m": 3.943789998319987,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0009765625
+    },
+    {
+      "patch_id": "2f8f0c995b619a8d6b4acd8c",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.367491801357473,
+      "recorded_robot_clearance_m": 4.367491801357473,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "22c2231456fb5bef32bd78bd",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.6652226538123065,
+      "recorded_robot_clearance_m": 3.665222653812306,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.003173828125
+    },
+    {
+      "patch_id": "936d94add07caee0b2310dc6",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.104058482025541,
+      "recorded_robot_clearance_m": 4.1040584820255415,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.002197265625
+    },
+    {
+      "patch_id": "3204268805f50a39246c341a",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.395682877093313,
+      "recorded_robot_clearance_m": 3.395682877093313,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "8dd65e88403002a73cce40a5",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.8441356862248974,
+      "recorded_robot_clearance_m": 3.8441356862248974,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001220703125
+    },
+    {
+      "patch_id": "ed9c93dc85a2bba9762c94f3",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.307603194095554,
+      "recorded_robot_clearance_m": 4.307603194095554,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00244140625
+    },
+    {
+      "patch_id": "551e604b76d80c668e35d4f4",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.569609171216905,
+      "recorded_robot_clearance_m": 3.569609171216905,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00537109375
+    },
+    {
+      "patch_id": "527a2abbc61a950c65e517a4",
+      "run_id": "bev_tth_run03",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.045571884669574,
+      "recorded_robot_clearance_m": 4.045571884669574,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005126953125
+    },
+    {
+      "patch_id": "ea6a5bc70d306e7da6b40869",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.459749852940056,
+      "recorded_robot_clearance_m": 4.459749852940056,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006103515625
+    },
+    {
+      "patch_id": "d3bc79f473ab0065a59bed71",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5878765196759463,
+      "recorded_robot_clearance_m": 3.5878765196759463,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.014404296875
+    },
+    {
+      "patch_id": "2f56d935b951209d28ca7814",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.0208515636500834,
+      "recorded_robot_clearance_m": 4.0208515636500834,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02392578125
+    },
+    {
+      "patch_id": "8001214ffdcbf10ed82fe2d4",
+      "run_id": "bev_tth_run03",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.448684055768497,
+      "recorded_robot_clearance_m": 4.4486840557684975,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052490234375
+    },
+    {
+      "patch_id": "e08cd6b70d7a338fe90e2d9c",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3759718313443385,
+      "recorded_robot_clearance_m": 3.3759718313443385,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.11474609375
+    },
+    {
+      "patch_id": "accca26118111213b86b8e5d",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.714982444974676,
+      "recorded_robot_clearance_m": 3.714982444974676,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.11669921875
+    },
+    {
+      "patch_id": "fb189f162a05a4121ab5e9aa",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.070105793657808,
+      "recorded_robot_clearance_m": 4.070105793657808,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09130859375
+    },
+    {
+      "patch_id": "8ae525bee05fc5f4688513ac",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3031262353675337,
+      "recorded_robot_clearance_m": 3.303126235367534,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.30712890625
+    },
+    {
+      "patch_id": "93b34568a9ebe93e9124ac96",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.654698491147446,
+      "recorded_robot_clearance_m": 3.654698491147446,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.20166015625
+    },
+    {
+      "patch_id": "70f7b1ba2b27a62b953146e7",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.9979495427991747,
+      "recorded_robot_clearance_m": 3.9979495427991747,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.079833984375
+    },
+    {
+      "patch_id": "21bf5a21fca43118e3eda248",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3047538504604463,
+      "recorded_robot_clearance_m": 3.3047538504604463,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0615234375
+    },
+    {
+      "patch_id": "855473a0040f237df197312b",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.6443603213245064,
+      "recorded_robot_clearance_m": 3.6443603213245064,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036865234375
+    },
+    {
+      "patch_id": "ab2e88624ac3d14112137dea",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.989804990680048,
+      "recorded_robot_clearance_m": 3.989804990680048,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013916015625
+    },
+    {
+      "patch_id": "b7b75a4c3857ef45f18f74a9",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.335139728328573,
+      "recorded_robot_clearance_m": 4.335139728328572,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0205078125
+    },
+    {
+      "patch_id": "5b1ae8fa443ac013e1693cb5",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5735370877065207,
+      "recorded_robot_clearance_m": 3.573537087706521,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.032470703125
+    },
+    {
+      "patch_id": "fbaca1b533e55369d1d64c64",
+      "run_id": "bev_tth_run04",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.913378567980191,
+      "recorded_robot_clearance_m": 3.913378567980191,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025390625
+    },
+    {
+      "patch_id": "a8371a5532b31ce6ab7481f9",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.255840573651907,
+      "recorded_robot_clearance_m": 4.255840573651907,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02490234375
+    },
+    {
+      "patch_id": "64407043ada2946beae88686",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5345390634259313,
+      "recorded_robot_clearance_m": 3.534539063425931,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03515625
+    },
+    {
+      "patch_id": "1f2665c637c5d343b647e3ec",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.881225152555216,
+      "recorded_robot_clearance_m": 3.881225152555216,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.028076171875
+    },
+    {
+      "patch_id": "213804e6214c57e0891df589",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.212680722041051,
+      "recorded_robot_clearance_m": 4.212680722041051,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.027587890625
+    },
+    {
+      "patch_id": "d3510024439796d3c5d94ec9",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4960592099464005,
+      "recorded_robot_clearance_m": 3.4960592099464005,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05712890625
+    },
+    {
+      "patch_id": "383920a04e969e53cf654185",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8412597167714275,
+      "recorded_robot_clearance_m": 3.8412597167714275,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.038818359375
+    },
+    {
+      "patch_id": "5a8fe48072de80e5efe41b74",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.184173848606169,
+      "recorded_robot_clearance_m": 4.184173848606169,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0283203125
+    },
+    {
+      "patch_id": "f855be474eafa3d774b70951",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.475925869048905,
+      "recorded_robot_clearance_m": 3.475925869048905,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.035888671875
+    },
+    {
+      "patch_id": "bc3cbf5307fb77b6dfd1c99a",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.817184348883819,
+      "recorded_robot_clearance_m": 3.817184348883819,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.030517578125
+    },
+    {
+      "patch_id": "8f457c5dd1d66801db51a9a5",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.156123801752045,
+      "recorded_robot_clearance_m": 4.156123801752045,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.026611328125
+    },
+    {
+      "patch_id": "a9717ffbb6a1d7ca7943a15e",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4420804874380173,
+      "recorded_robot_clearance_m": 3.4420804874380173,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024658203125
+    },
+    {
+      "patch_id": "808bd86695e8a2c840a87d2d",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7793644651718665,
+      "recorded_robot_clearance_m": 3.7793644651718665,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024169921875
+    },
+    {
+      "patch_id": "ecd99479403a4890390d28de",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.1277989865835405,
+      "recorded_robot_clearance_m": 4.127798986583541,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02392578125
+    },
+    {
+      "patch_id": "95b0415f3b93cb8cd5477f29",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.408770606417434,
+      "recorded_robot_clearance_m": 3.408770606417434,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.018798828125
+    },
+    {
+      "patch_id": "9861e4aed490d43587fc3e61",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.761891007943023,
+      "recorded_robot_clearance_m": 3.761891007943023,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.021240234375
+    },
+    {
+      "patch_id": "3f7d2304324f91fdfd983f09",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.1056002913810214,
+      "recorded_robot_clearance_m": 4.1056002913810214,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.022216796875
+    },
+    {
+      "patch_id": "6d66032b2ae4c2b269a64d48",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3735453093547365,
+      "recorded_robot_clearance_m": 3.3735453093547365,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013427734375
+    },
+    {
+      "patch_id": "89012b06365ed8aca022ca69",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.748683429347756,
+      "recorded_robot_clearance_m": 3.748683429347756,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0068359375
+    },
+    {
+      "patch_id": "0123636a0eb003dc22d45d20",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.09475141643395,
+      "recorded_robot_clearance_m": 4.09475141643395,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019287109375
+    },
+    {
+      "patch_id": "752d0a9bfe65a95e91726f57",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.369849397412801,
+      "recorded_robot_clearance_m": 3.369849397412801,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013916015625
+    },
+    {
+      "patch_id": "d6968f7abdb5160d7e232a9d",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.7172224113177106,
+      "recorded_robot_clearance_m": 3.7172224113177106,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02099609375
+    },
+    {
+      "patch_id": "2573be88e583ed8b8846c3f6",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.054561139120834,
+      "recorded_robot_clearance_m": 4.054561139120834,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.017333984375
+    },
+    {
+      "patch_id": "924cefe48a794d2cd81a2de6",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.340496901810094,
+      "recorded_robot_clearance_m": 3.340496901810094,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02001953125
+    },
+    {
+      "patch_id": "1606e0437857e2047484cb5e",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.69563893472775,
+      "recorded_robot_clearance_m": 3.69563893472775,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01123046875
+    },
+    {
+      "patch_id": "9817d015d355aef53aaff600",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.009774350708765,
+      "recorded_robot_clearance_m": 4.009774350708765,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02392578125
+    },
+    {
+      "patch_id": "da1073e261ffc71a0a07a01b",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.347296415306597,
+      "recorded_robot_clearance_m": 4.347296415306597,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0341796875
+    },
+    {
+      "patch_id": "9096c7e057fc873d18448c3d",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5457103725971724,
+      "recorded_robot_clearance_m": 3.545710372597173,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.047607421875
+    },
+    {
+      "patch_id": "7fa82735b0e8a4a1f0e0a3eb",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.906740422149711,
+      "recorded_robot_clearance_m": 3.906740422149711,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0478515625
+    },
+    {
+      "patch_id": "02d5db9d0752ed32bedb62e9",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.247958858270056,
+      "recorded_robot_clearance_m": 4.247958858270056,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03369140625
+    },
+    {
+      "patch_id": "1851cf6c4da0263d31f27391",
+      "run_id": "bev_tth_run04",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.4982612268410853,
+      "recorded_robot_clearance_m": 3.498261226841085,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04345703125
+    },
+    {
+      "patch_id": "c00ed21234fdde8251173760",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.837067512579505,
+      "recorded_robot_clearance_m": 3.8370675125795053,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05322265625
+    },
+    {
+      "patch_id": "6810808d55ef4c9f3c36c6ca",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.182392796056486,
+      "recorded_robot_clearance_m": 4.182392796056486,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.053955078125
+    },
+    {
+      "patch_id": "37ebc815e2782a8da2d7fff3",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.480419075786514,
+      "recorded_robot_clearance_m": 3.480419075786514,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.018310546875
+    },
+    {
+      "patch_id": "bf6e00a240661f756d87bbad",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8468909258692596,
+      "recorded_robot_clearance_m": 3.8468909258692596,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.045166015625
+    },
+    {
+      "patch_id": "417238e07baf5cbdad74e24f",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2138462315434335,
+      "recorded_robot_clearance_m": 4.2138462315434335,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00927734375
+    },
+    {
+      "patch_id": "0d7a2b948f4eaf95804b8099",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.53320521867502,
+      "recorded_robot_clearance_m": 3.53320521867502,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0068359375
+    },
+    {
+      "patch_id": "58af7613cb01dba4a49427e6",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.902401956685772,
+      "recorded_robot_clearance_m": 3.902401956685772,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.000244140625
+    },
+    {
+      "patch_id": "74336a2cbe1f640add334151",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.246769969892463,
+      "recorded_robot_clearance_m": 4.246769969892462,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0107421875
+    },
+    {
+      "patch_id": "1209072da87f5fc3403ae725",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.206781798839186,
+      "recorded_robot_clearance_m": 4.206781798839186,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052978515625
+    },
+    {
+      "patch_id": "b434026dc9925693926e3167",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.5112203221667557,
+      "recorded_robot_clearance_m": 3.5112203221667557,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.086181640625
+    },
+    {
+      "patch_id": "5b632199077cbc49aed0ac1a",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.159148059901038,
+      "recorded_robot_clearance_m": 4.159148059901038,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.093017578125
+    },
+    {
+      "patch_id": "29b6f1aa95df33678f602f3d",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3355431576031576,
+      "recorded_robot_clearance_m": 3.335543157603157,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07373046875
+    },
+    {
+      "patch_id": "41737b0b72f2d7586f5b7893",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.697657724355238,
+      "recorded_robot_clearance_m": 3.697657724355238,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0771484375
+    },
+    {
+      "patch_id": "8637928d136c404aafdb1571",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.044788050117261,
+      "recorded_robot_clearance_m": 4.04478805011726,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072998046875
+    },
+    {
+      "patch_id": "f21af7825180e4a1c5ff5d24",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.2985049029785007,
+      "recorded_robot_clearance_m": 3.2985049029785003,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.108154296875
+    },
+    {
+      "patch_id": "5ad03e4880494b7a77efe0db",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6707705214319644,
+      "recorded_robot_clearance_m": 3.6707705214319644,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.111083984375
+    },
+    {
+      "patch_id": "aee715059188ac2541a0ac46",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.138046930739311,
+      "recorded_robot_clearance_m": 4.138046930739311,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.079833984375
+    },
+    {
+      "patch_id": "3782d80a15ec05e4f8d0e31b",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8057566422074616,
+      "recorded_robot_clearance_m": 3.8057566422074616,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0712890625
+    },
+    {
+      "patch_id": "90b0773ab21d5fd47a67f03c",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.1548412324143555,
+      "recorded_robot_clearance_m": 4.1548412324143555,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07275390625
+    },
+    {
+      "patch_id": "4829c69046acce4460792b9f",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4669358986582774,
+      "recorded_robot_clearance_m": 3.4669358986582774,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.07421875
+    },
+    {
+      "patch_id": "10c168f7315e065b54c754fc",
+      "run_id": "bev_tth_run04",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8142772716609454,
+      "recorded_robot_clearance_m": 3.8142772716609454,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.064697265625
+    },
+    {
+      "patch_id": "963d5802da9b79a3476f4cf2",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.154710118701116,
+      "recorded_robot_clearance_m": 4.154710118701116,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.048095703125
+    },
+    {
+      "patch_id": "425bf397793e5d16354b8216",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.391364548357046,
+      "recorded_robot_clearance_m": 3.3913645483570463,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.074951171875
+    },
+    {
+      "patch_id": "73c5990e611b03af25eb3a7f",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7264757074426047,
+      "recorded_robot_clearance_m": 3.7264757074426047,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0703125
+    },
+    {
+      "patch_id": "6eee0a65b0e96431227090a7",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.098240341029003,
+      "recorded_robot_clearance_m": 4.098240341029003,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.060302734375
+    },
+    {
+      "patch_id": "90448f47742939237c3739ce",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.410640674810513,
+      "recorded_robot_clearance_m": 3.4106406748105127,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04248046875
+    },
+    {
+      "patch_id": "8d3e96991ebe0d71bf77ba40",
+      "run_id": "bev_tth_run04",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.764279475060741,
+      "recorded_robot_clearance_m": 3.764279475060741,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.031982421875
+    },
+    {
+      "patch_id": "adad61e2f5be12aceb465a84",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.2874860718901155,
+      "recorded_robot_clearance_m": 4.2874860718901155,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.101318359375
+    },
+    {
+      "patch_id": "53e7790fc241b7d387483273",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.474579820300677,
+      "recorded_robot_clearance_m": 3.474579820300677,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.090576171875
+    },
+    {
+      "patch_id": "3dd316916d8bf7e456f8b1b4",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8229915434532598,
+      "recorded_robot_clearance_m": 3.8229915434532598,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.177734375
+    },
+    {
+      "patch_id": "2cf1e8166fada609fd866aed",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.176284982638125,
+      "recorded_robot_clearance_m": 4.176284982638125,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.080810546875
+    },
+    {
+      "patch_id": "f44d0e57ce7d4476ea222751",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.270138635892965,
+      "recorded_robot_clearance_m": 3.270138635892965,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.100830078125
+    },
+    {
+      "patch_id": "69bc715f08015746a8d2b08d",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6420021400117317,
+      "recorded_robot_clearance_m": 3.6420021400117317,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.101318359375
+    },
+    {
+      "patch_id": "62ef2a24d0132c8bcebdeed6",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9737166962553268,
+      "recorded_robot_clearance_m": 3.9737166962553268,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.102783203125
+    },
+    {
+      "patch_id": "87300636bfa4ea021d9f54a0",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.5540100379208845,
+      "recorded_robot_clearance_m": 3.5540100379208845,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072021484375
+    },
+    {
+      "patch_id": "2211f56ffe6a8016111c10a1",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9350823960909356,
+      "recorded_robot_clearance_m": 3.9350823960909356,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06201171875
+    },
+    {
+      "patch_id": "a29ab4ce82ddc5469137cfe5",
+      "run_id": "bev_tth_run05",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.300062742744871,
+      "recorded_robot_clearance_m": 4.300062742744871,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06884765625
+    },
+    {
+      "patch_id": "d8b640c0515ec3d3e48f2f85",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6254115097810304,
+      "recorded_robot_clearance_m": 3.6254115097810304,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.031982421875
+    },
+    {
+      "patch_id": "d514d5a5d744337f5091a99b",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9842367551475997,
+      "recorded_robot_clearance_m": 3.9842367551475997,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072265625
+    },
+    {
+      "patch_id": "224453cadde6333dde279090",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.328486472387054,
+      "recorded_robot_clearance_m": 3.3284864723870546,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01171875
+    },
+    {
+      "patch_id": "a1e6e74e0753f39902055639",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7103311147004723,
+      "recorded_robot_clearance_m": 3.7103311147004727,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0009765625
+    },
+    {
+      "patch_id": "a697ebbb1993e6ea00b60b37",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.088203850720696,
+      "recorded_robot_clearance_m": 4.088203850720696,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0390625
+    },
+    {
+      "patch_id": "4276f27fa221869e59f94cd0",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3686778575731084,
+      "recorded_robot_clearance_m": 3.3686778575731084,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05810546875
+    },
+    {
+      "patch_id": "f79a5438bd1396737c1503d9",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.751396497272925,
+      "recorded_robot_clearance_m": 3.751396497272925,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052734375
+    },
+    {
+      "patch_id": "d0e730aa5151e52596f99f3d",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.122566286274049,
+      "recorded_robot_clearance_m": 4.12256628627405,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.046142578125
+    },
+    {
+      "patch_id": "c78bca4c48c2e0268e28f666",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3491282711288104,
+      "recorded_robot_clearance_m": 3.3491282711288104,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025390625
+    },
+    {
+      "patch_id": "9c57c6bb01057ee69dcfa32b",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.69120086722082,
+      "recorded_robot_clearance_m": 3.6912008672208194,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025390625
+    },
+    {
+      "patch_id": "f5e27931caf71c50bbb77965",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.0530549186496785,
+      "recorded_robot_clearance_m": 4.0530549186496785,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010009765625
+    },
+    {
+      "patch_id": "9df650ad70dd2087c8001083",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.2584168979037162,
+      "recorded_robot_clearance_m": 3.2584168979037162,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.026123046875
+    },
+    {
+      "patch_id": "dfdfd82f6c0774a63c00e2f1",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.611635206951746,
+      "recorded_robot_clearance_m": 3.6116352069517466,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03076171875
+    },
+    {
+      "patch_id": "7e328bc7a000bb06233eed80",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9578797532260954,
+      "recorded_robot_clearance_m": 3.9578797532260954,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.031982421875
+    },
+    {
+      "patch_id": "254f42021f2b49d75c795c72",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.320991475621952,
+      "recorded_robot_clearance_m": 4.320991475621953,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036376953125
+    },
+    {
+      "patch_id": "1bd67105c83801ec2adedca5",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.4622203784337473,
+      "recorded_robot_clearance_m": 3.4622203784337473,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04443359375
+    },
+    {
+      "patch_id": "8ea7d0a4c492f7bd7bf06f01",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.804487314676464,
+      "recorded_robot_clearance_m": 3.804487314676464,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036865234375
+    },
+    {
+      "patch_id": "af0a6dc5a0f1e14c773df9ff",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.152192430494694,
+      "recorded_robot_clearance_m": 4.152192430494694,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03076171875
+    },
+    {
+      "patch_id": "c35cf85f1c9bb3ca43c7acbb",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.394276459004472,
+      "recorded_robot_clearance_m": 3.394276459004472,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.028564453125
+    },
+    {
+      "patch_id": "1a2e2c9bd737d8cf585bace3",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.7172840170130184,
+      "recorded_robot_clearance_m": 3.717284017013019,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0244140625
+    },
+    {
+      "patch_id": "95b73a07c7604f404ade2faa",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.046082307391768,
+      "recorded_robot_clearance_m": 4.046082307391768,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0146484375
+    },
+    {
+      "patch_id": "932d77af848f538a8261254d",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.2934969511131578,
+      "recorded_robot_clearance_m": 3.2934969511131578,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019775390625
+    },
+    {
+      "patch_id": "ac2952b8cf1003f9fe645733",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6324580404372218,
+      "recorded_robot_clearance_m": 3.6324580404372218,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019287109375
+    },
+    {
+      "patch_id": "ea06e6ba28fa6662eb9d64c9",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9915771182912625,
+      "recorded_robot_clearance_m": 3.9915771182912625,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.011474609375
+    },
+    {
+      "patch_id": "4d835b20c4ceac2252a89189",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.349856876063076,
+      "recorded_robot_clearance_m": 4.349856876063076,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013916015625
+    },
+    {
+      "patch_id": "bc666b541d35ca1369cbdbf8",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.58513360928476,
+      "recorded_robot_clearance_m": 3.58513360928476,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0087890625
+    },
+    {
+      "patch_id": "6ebfea17b9de0bb1bb51cbde",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9276735646906857,
+      "recorded_robot_clearance_m": 3.9276735646906857,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0078125
+    },
+    {
+      "patch_id": "d3c2106feda3c87856c94bb0",
+      "run_id": "bev_tth_run05",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.2657461977980615,
+      "recorded_robot_clearance_m": 4.265746197798062,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010498046875
+    },
+    {
+      "patch_id": "797707294ac2fba94f857680",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.543965481475853,
+      "recorded_robot_clearance_m": 3.543965481475853,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00830078125
+    },
+    {
+      "patch_id": "0a6f81c80c977e6b23a72164",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8782690646254103,
+      "recorded_robot_clearance_m": 3.8782690646254103,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010009765625
+    },
+    {
+      "patch_id": "f7079fca11244b5d9f56f824",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.19780117881058,
+      "recorded_robot_clearance_m": 4.19780117881058,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01513671875
+    },
+    {
+      "patch_id": "abb47b73fb538db25729f9d6",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5319965951324206,
+      "recorded_robot_clearance_m": 3.53199659513242,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.064697265625
+    },
+    {
+      "patch_id": "5282cdebc4cb3ad6ee09f9f0",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8745321849016903,
+      "recorded_robot_clearance_m": 3.8745321849016903,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0908203125
+    },
+    {
+      "patch_id": "7cb75e4997c51c5691367754",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.219084864793086,
+      "recorded_robot_clearance_m": 4.219084864793086,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09619140625
+    },
+    {
+      "patch_id": "d0d3c9e0832d5df10102070d",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4978911075937895,
+      "recorded_robot_clearance_m": 3.49789110759379,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09228515625
+    },
+    {
+      "patch_id": "52117ade57121f4bdcddde96",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.859339684962495,
+      "recorded_robot_clearance_m": 3.859339684962495,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0869140625
+    },
+    {
+      "patch_id": "0d1c84b1aa088686fd277d3c",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2050034401866245,
+      "recorded_robot_clearance_m": 4.2050034401866245,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0693359375
+    },
+    {
+      "patch_id": "78629cbfe8c6de80b00a5ef7",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.520617595205191,
+      "recorded_robot_clearance_m": 3.520617595205191,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.062744140625
+    },
+    {
+      "patch_id": "8ca6f54ba86df2bfd5db2d39",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8771351956254008,
+      "recorded_robot_clearance_m": 3.8771351956254008,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "196479a63f71473cb7a31768",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.250755105537139,
+      "recorded_robot_clearance_m": 4.250755105537139,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02197265625
+    },
+    {
+      "patch_id": "544803a1109df1d1edf5b4ab",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5605510178915174,
+      "recorded_robot_clearance_m": 3.560551017891517,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01806640625
+    },
+    {
+      "patch_id": "4253270be999ffa79338e0d0",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.93386326515695,
+      "recorded_robot_clearance_m": 3.9338632651569503,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00146484375
+    },
+    {
+      "patch_id": "c9d24ebf93ff8ce71b4c1d2c",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.2673517912790655,
+      "recorded_robot_clearance_m": 3.2673517912790655,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00146484375
+    },
+    {
+      "patch_id": "51df4ab1c9c0499a9fd09ad5",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.6653566642862447,
+      "recorded_robot_clearance_m": 3.6653566642862447,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "96a1e731e5dd2886a2f2104d",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.082869301489428,
+      "recorded_robot_clearance_m": 4.082869301489428,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00537109375
+    },
+    {
+      "patch_id": "0c86f51d4a80315d8f45dcb0",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.413382644062353,
+      "recorded_robot_clearance_m": 3.413382644062353,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013671875
+    },
+    {
+      "patch_id": "7bb9b5abfb5cd6ce51be1917",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.8563644214123527,
+      "recorded_robot_clearance_m": 3.8563644214123527,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004150390625
+    },
+    {
+      "patch_id": "780b2e335d2d6b8b4bbf94ae",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.3175764729059045,
+      "recorded_robot_clearance_m": 4.3175764729059045,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004150390625
+    },
+    {
+      "patch_id": "5f58f8f8afc1c5e2dc58364e",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.660364051522487,
+      "recorded_robot_clearance_m": 3.6603640515224867,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0087890625
+    },
+    {
+      "patch_id": "8099aa1a84b6e724ab3c4319",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.142304472053629,
+      "recorded_robot_clearance_m": 4.142304472053629,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0009765625
+    },
+    {
+      "patch_id": "0d52bc92f4701e3acd60a8e7",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.4849522011822462,
+      "recorded_robot_clearance_m": 3.4849522011822462,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.000732421875
+    },
+    {
+      "patch_id": "fbcddf7adf2195574daec8af",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.992676280791168,
+      "recorded_robot_clearance_m": 3.992676280791168,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "1fdc9c1b7e09af8726ad756f",
+      "run_id": "bev_tth_run05",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.492699659776399,
+      "recorded_robot_clearance_m": 4.492699659776398,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.007568359375
+    },
+    {
+      "patch_id": "71502c395b4a0b76fefa5356",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6962119173308166,
+      "recorded_robot_clearance_m": 3.6962119173308166,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00732421875
+    },
+    {
+      "patch_id": "faa0c5e1b6a87fe78e380726",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.19961779373878,
+      "recorded_robot_clearance_m": 4.19961779373878,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00732421875
+    },
+    {
+      "patch_id": "e3b934ba09bae0a3dd12782c",
+      "run_id": "bev_tth_run05",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.272947984257924,
+      "recorded_robot_clearance_m": 3.2729479842579234,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "211c0693d67dde1d33210165",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3263890131538707,
+      "recorded_robot_clearance_m": 3.3263890131538707,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.009033203125
+    },
+    {
+      "patch_id": "2667089115e3762c38583b3a",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.67870820451459,
+      "recorded_robot_clearance_m": 3.67870820451459,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005859375
+    },
+    {
+      "patch_id": "c68d20f764ff900793ff773f",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.020242062657223,
+      "recorded_robot_clearance_m": 4.020242062657223,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.009765625
+    },
+    {
+      "patch_id": "9357d03d06ff8b0ebd4af39c",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.296706479535825,
+      "recorded_robot_clearance_m": 3.2967064795358247,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03564453125
+    },
+    {
+      "patch_id": "7619718c911417adbc9eae1c",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.642227153438232,
+      "recorded_robot_clearance_m": 3.642227153438232,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.16748046875
+    },
+    {
+      "patch_id": "4644193ff90c9138ec64a004",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.98462824481505,
+      "recorded_robot_clearance_m": 3.98462824481505,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.095458984375
+    },
+    {
+      "patch_id": "db465426fd770bd8df530871",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.258912624510951,
+      "recorded_robot_clearance_m": 3.258912624510951,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01611328125
+    },
+    {
+      "patch_id": "839ae05c710dfbb8f71ece5d",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.6118958074341565,
+      "recorded_robot_clearance_m": 3.6118958074341565,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.041015625
+    },
+    {
+      "patch_id": "242b3a01419dca461c95a2ba",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.948517971172281,
+      "recorded_robot_clearance_m": 3.948517971172281,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04150390625
+    },
+    {
+      "patch_id": "9f710ce07db3552b0e5c2a58",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.296433453647471,
+      "recorded_robot_clearance_m": 4.296433453647471,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04443359375
+    },
+    {
+      "patch_id": "fd1020380391b00f10752387",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.6008836251256553,
+      "recorded_robot_clearance_m": 3.6008836251256553,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0478515625
+    },
+    {
+      "patch_id": "2c2fb59da872df329c923b1d",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.940266323752864,
+      "recorded_robot_clearance_m": 3.9402663237528643,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02783203125
+    },
+    {
+      "patch_id": "d0d18cd3444704f37337a9c9",
+      "run_id": "bev_tth_run06",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.292128045567934,
+      "recorded_robot_clearance_m": 4.292128045567934,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0263671875
+    },
+    {
+      "patch_id": "85e76e0f2addef3b58719062",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.558318588978921,
+      "recorded_robot_clearance_m": 3.5583185889789215,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01806640625
+    },
+    {
+      "patch_id": "cdc8280c4652ca1710d11953",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9133270272309546,
+      "recorded_robot_clearance_m": 3.9133270272309546,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019775390625
+    },
+    {
+      "patch_id": "2e53d04e6b0528bddd0d6b48",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.25314126062462,
+      "recorded_robot_clearance_m": 4.25314126062462,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "dd4075d772e2e84755782a61",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.549746219044482,
+      "recorded_robot_clearance_m": 3.549746219044482,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.015625
+    },
+    {
+      "patch_id": "f465373e339d2ff1e3eccb7a",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.89258759564287,
+      "recorded_robot_clearance_m": 3.8925875956428695,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01513671875
+    },
+    {
+      "patch_id": "4f750ecf0e38419b1214ebb2",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.241913535526725,
+      "recorded_robot_clearance_m": 4.241913535526725,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.018798828125
+    },
+    {
+      "patch_id": "e1c72184ac73e691bca14339",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5236200102626345,
+      "recorded_robot_clearance_m": 3.5236200102626345,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0205078125
+    },
+    {
+      "patch_id": "30e711503a98c428d3e0b517",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8551966346654365,
+      "recorded_robot_clearance_m": 3.855196634665437,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01611328125
+    },
+    {
+      "patch_id": "2c4f1b9f8aced8eee233b587",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.209639100466693,
+      "recorded_robot_clearance_m": 4.209639100466693,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0244140625
+    },
+    {
+      "patch_id": "788108d6bb811cf3613ffdfa",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4761973759021516,
+      "recorded_robot_clearance_m": 3.4761973759021516,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037109375
+    },
+    {
+      "patch_id": "9c2cdbdefab18c9f3de98e8f",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.820626609416214,
+      "recorded_robot_clearance_m": 3.820626609416214,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04052734375
+    },
+    {
+      "patch_id": "ca4676710e6d156ef7afef7f",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.16737927913238,
+      "recorded_robot_clearance_m": 4.16737927913238,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.030517578125
+    },
+    {
+      "patch_id": "33458ef83736351654a0679a",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.4512195241805244,
+      "recorded_robot_clearance_m": 3.451219524180525,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02099609375
+    },
+    {
+      "patch_id": "ff6ae857977657e36ac1ba72",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.7886605578747012,
+      "recorded_robot_clearance_m": 3.7886605578747012,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.022705078125
+    },
+    {
+      "patch_id": "f8170c54b8410f3642bcadbe",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.119070655402757,
+      "recorded_robot_clearance_m": 4.119070655402757,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0166015625
+    },
+    {
+      "patch_id": "60e944c145698dea5a48dfb8",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.4064730361805777,
+      "recorded_robot_clearance_m": 3.4064730361805777,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.020751953125
+    },
+    {
+      "patch_id": "4d80d42d2e9a48d8812a5807",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.766097471359392,
+      "recorded_robot_clearance_m": 3.766097471359392,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02197265625
+    },
+    {
+      "patch_id": "d02e96e06e1945a83b723c2e",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.124264527702802,
+      "recorded_robot_clearance_m": 4.124264527702802,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02099609375
+    },
+    {
+      "patch_id": "765c4ad1eb4e3198221712ba",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3913649622170605,
+      "recorded_robot_clearance_m": 3.3913649622170605,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02685546875
+    },
+    {
+      "patch_id": "3aa6227a2e8717b62591aa2b",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.733886213565985,
+      "recorded_robot_clearance_m": 3.733886213565985,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.019287109375
+    },
+    {
+      "patch_id": "db0ce5befefefa51021f8a83",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.085646110647162,
+      "recorded_robot_clearance_m": 4.085646110647162,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016845703125
+    },
+    {
+      "patch_id": "a402e5bf55b3976f178cbf0d",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.376392956218872,
+      "recorded_robot_clearance_m": 3.3763929562188717,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01708984375
+    },
+    {
+      "patch_id": "2bf97aa74f6ca2542488b071",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.72715523550999,
+      "recorded_robot_clearance_m": 3.72715523550999,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0068359375
+    },
+    {
+      "patch_id": "0a0611c7c26f722e6f46b52a",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.050900860246559,
+      "recorded_robot_clearance_m": 4.050900860246559,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00390625
+    },
+    {
+      "patch_id": "cf545983632b2795c9ad446d",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.321371319960669,
+      "recorded_robot_clearance_m": 3.321371319960669,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037109375
+    },
+    {
+      "patch_id": "2ad3d7805a9cd566dc683cff",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6545704482774,
+      "recorded_robot_clearance_m": 3.6545704482773997,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00634765625
+    },
+    {
+      "patch_id": "d9b36f4b8c4febf162306cc3",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.982864225860571,
+      "recorded_robot_clearance_m": 3.982864225860571,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "8c18aa41aca652282691d52e",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.2587247602562552,
+      "recorded_robot_clearance_m": 3.2587247602562552,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037841796875
+    },
+    {
+      "patch_id": "babf64f5e665255c877cab96",
+      "run_id": "bev_tth_run06",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5998841252553855,
+      "recorded_robot_clearance_m": 3.5998841252553855,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0390625
+    },
+    {
+      "patch_id": "aa3f0ed8635bc7d23ddd7774",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9505157472126906,
+      "recorded_robot_clearance_m": 3.9505157472126906,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.024658203125
+    },
+    {
+      "patch_id": "50e88e495d4d9aba2a986b31",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.309300528089799,
+      "recorded_robot_clearance_m": 4.309300528089799,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "bbcb7260b6cfd568a56c02e9",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.576641911653612,
+      "recorded_robot_clearance_m": 3.576641911653612,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.000244140625
+    },
+    {
+      "patch_id": "9bf473a3819bef93b39b7bab",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.915970439051529,
+      "recorded_robot_clearance_m": 3.915970439051529,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.1396484375
+    },
+    {
+      "patch_id": "e7d78ebe233aa10da9b748f0",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.259077530888682,
+      "recorded_robot_clearance_m": 4.259077530888682,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.1181640625
+    },
+    {
+      "patch_id": "8a045a1cf22967fe6dea8bcf",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.541643380769644,
+      "recorded_robot_clearance_m": 3.541643380769644,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.12060546875
+    },
+    {
+      "patch_id": "084fdd5c4eedc11041360dd2",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.889290426333394,
+      "recorded_robot_clearance_m": 3.889290426333394,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05029296875
+    },
+    {
+      "patch_id": "e8f896d144f7a8b37981f7a4",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.219717705830636,
+      "recorded_robot_clearance_m": 4.219717705830636,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.020263671875
+    },
+    {
+      "patch_id": "4fc8db340281d9a54da74cd2",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5259351099208205,
+      "recorded_robot_clearance_m": 3.5259351099208205,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.027587890625
+    },
+    {
+      "patch_id": "416cdbb30a0b04033efa556f",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8846187949637914,
+      "recorded_robot_clearance_m": 3.8846187949637914,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03466796875
+    },
+    {
+      "patch_id": "c7d578593ad7781450b8b839",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.237781945125311,
+      "recorded_robot_clearance_m": 4.237781945125311,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.034423828125
+    },
+    {
+      "patch_id": "91f50b2d6098b5cdad574993",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.5084427004564462,
+      "recorded_robot_clearance_m": 3.5084427004564462,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.035888671875
+    },
+    {
+      "patch_id": "2c1c7b7d6b5ae50526b1bede",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.833129626779321,
+      "recorded_robot_clearance_m": 3.833129626779321,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04736328125
+    },
+    {
+      "patch_id": "2055b52d6c2df2630008e998",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.17883639135002,
+      "recorded_robot_clearance_m": 4.17883639135002,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0439453125
+    },
+    {
+      "patch_id": "657a70438053bf648fad1428",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4709151536774274,
+      "recorded_robot_clearance_m": 3.4709151536774274,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.02978515625
+    },
+    {
+      "patch_id": "81f725bc1b714e919f68ea75",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.788891470442265,
+      "recorded_robot_clearance_m": 3.7888914704422647,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025390625
+    },
+    {
+      "patch_id": "2b59a9b6d23f06739dd5c679",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.141644318311322,
+      "recorded_robot_clearance_m": 4.141644318311322,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03271484375
+    },
+    {
+      "patch_id": "35d326e47407787d4d13747a",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4324303690524403,
+      "recorded_robot_clearance_m": 3.4324303690524403,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0556640625
+    },
+    {
+      "patch_id": "a65e0b9ed9a3571fa1d89ecb",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.7762352709481024,
+      "recorded_robot_clearance_m": 3.776235270948103,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.064697265625
+    },
+    {
+      "patch_id": "92e7a299af68f58ec346f841",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.11745275930906,
+      "recorded_robot_clearance_m": 4.11745275930906,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.066650390625
+    },
+    {
+      "patch_id": "df14c364993c98abf8b46384",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3879533581539305,
+      "recorded_robot_clearance_m": 3.3879533581539305,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.060302734375
+    },
+    {
+      "patch_id": "fe22458a9f61377fe84401a1",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.739779650669974,
+      "recorded_robot_clearance_m": 3.739779650669974,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072998046875
+    },
+    {
+      "patch_id": "f55fbe3941e36e86876d5fdf",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.08965184985588,
+      "recorded_robot_clearance_m": 4.08965184985588,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.070068359375
+    },
+    {
+      "patch_id": "7f4203bf66f4eccc76551898",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.3999284280917186,
+      "recorded_robot_clearance_m": 3.3999284280917186,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.078125
+    },
+    {
+      "patch_id": "de0b9a1b714a3d63f1c76ad0",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.812850874627735,
+      "recorded_robot_clearance_m": 3.812850874627735,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.080810546875
+    },
+    {
+      "patch_id": "2504d05fa532c6e566b726fd",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.213310190147879,
+      "recorded_robot_clearance_m": 4.2133101901478796,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.078857421875
+    },
+    {
+      "patch_id": "beed909295ddc1bf0b0e34e0",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.5353763336412154,
+      "recorded_robot_clearance_m": 3.5353763336412154,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.066650390625
+    },
+    {
+      "patch_id": "578e45d6a00d3366b69bd4e9",
+      "run_id": "bev_tth_run06",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9013838454316585,
+      "recorded_robot_clearance_m": 3.9013838454316585,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06640625
+    },
+    {
+      "patch_id": "9f0f1c1c0f6bdea6d8f625fa",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.283049500132169,
+      "recorded_robot_clearance_m": 4.283049500132169,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05517578125
+    },
+    {
+      "patch_id": "450996f537016b685349c934",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5777957342369127,
+      "recorded_robot_clearance_m": 3.577795734236913,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0576171875
+    },
+    {
+      "patch_id": "bccdcc70ba2afa8b8a4c0729",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9185211195966363,
+      "recorded_robot_clearance_m": 3.9185211195966363,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052734375
+    },
+    {
+      "patch_id": "012275bf0be9ca5feb8a3d00",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.285775034774399,
+      "recorded_robot_clearance_m": 4.285775034774399,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.045654296875
+    },
+    {
+      "patch_id": "27f4a5b23eb878f943f2febf",
+      "run_id": "bev_tth_run06",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5871540872060472,
+      "recorded_robot_clearance_m": 3.5871540872060477,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.009521484375
+    },
+    {
+      "patch_id": "2be7d46ae0400e8190ec0546",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4213545535078227,
+      "recorded_robot_clearance_m": 3.4213545535078227,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.078857421875
+    },
+    {
+      "patch_id": "9a776077edf247d08e39f933",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.763153238676197,
+      "recorded_robot_clearance_m": 3.763153238676197,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.077880859375
+    },
+    {
+      "patch_id": "fa73a1cab115ae0822f71afc",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.074989040499525,
+      "recorded_robot_clearance_m": 4.074989040499525,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.073974609375
+    },
+    {
+      "patch_id": "be60c381ebdc3c03317d1108",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.329013388776185,
+      "recorded_robot_clearance_m": 3.329013388776185,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "7de337e6d7e4f697b81876e3",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.67044599028929,
+      "recorded_robot_clearance_m": 3.67044599028929,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.100341796875
+    },
+    {
+      "patch_id": "7afb9f98c597e012cc2efe44",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.9992057613833722,
+      "recorded_robot_clearance_m": 3.9992057613833722,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.066162109375
+    },
+    {
+      "patch_id": "ca4fc46f59fa2ef944e51bfd",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.315624977242244,
+      "recorded_robot_clearance_m": 3.315624977242244,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.072021484375
+    },
+    {
+      "patch_id": "bc9e0b78cb34ca182820655c",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6175250787008926,
+      "recorded_robot_clearance_m": 3.6175250787008926,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.066162109375
+    },
+    {
+      "patch_id": "796e5a587b9e2245af9e614b",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.936750039034609,
+      "recorded_robot_clearance_m": 3.936750039034609,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.075927734375
+    },
+    {
+      "patch_id": "a2523bf18e3ca0f9f433cd70",
+      "run_id": "bev_tth_run07",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.355569435561942,
+      "recorded_robot_clearance_m": 3.355569435561942,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06689453125
+    },
+    {
+      "patch_id": "17f7fe1299798545f4e23b7a",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.461405875276984,
+      "recorded_robot_clearance_m": 3.461405875276984,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0615234375
+    },
+    {
+      "patch_id": "3a7e02020aa7b01ff88d721f",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.835742287153823,
+      "recorded_robot_clearance_m": 3.835742287153823,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.034423828125
+    },
+    {
+      "patch_id": "9ff6a7d1ca201455ff7e068c",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.201320197435219,
+      "recorded_robot_clearance_m": 4.201320197435219,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0224609375
+    },
+    {
+      "patch_id": "30da2f152c4b800b2b69a32d",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.549224614060882,
+      "recorded_robot_clearance_m": 3.549224614060882,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01953125
+    },
+    {
+      "patch_id": "988f266ccd502603ec69401a",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.931840617245721,
+      "recorded_robot_clearance_m": 3.931840617245721,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.021484375
+    },
+    {
+      "patch_id": "3297affe025f351a2ba8ad8d",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.3609065582751385,
+      "recorded_robot_clearance_m": 3.3609065582751385,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.065673828125
+    },
+    {
+      "patch_id": "5f0c3a9cc6e7c7ae58f097a3",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.754456233352081,
+      "recorded_robot_clearance_m": 3.754456233352081,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05419921875
+    },
+    {
+      "patch_id": "5f2b4059066ceb5f3468f88b",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.1496513713373915,
+      "recorded_robot_clearance_m": 4.1496513713373915,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.039306640625
+    },
+    {
+      "patch_id": "d8ec99fca54671e45bf6f44a",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.663066304441449,
+      "recorded_robot_clearance_m": 3.6630663044414487,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.085205078125
+    },
+    {
+      "patch_id": "a6632bc22f7186a994d28a48",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.0598081106650845,
+      "recorded_robot_clearance_m": 4.059808110665085,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.08935546875
+    },
+    {
+      "patch_id": "ed3574ec5e2eb683aa6ecc4d",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.273024879390989,
+      "recorded_robot_clearance_m": 3.2730248793909884,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "31ce48db1dcfc0e01f6fd085",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6821628563004403,
+      "recorded_robot_clearance_m": 3.6821628563004403,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005615234375
+    },
+    {
+      "patch_id": "5b78e729be603147dc85d236",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.044894968236132,
+      "recorded_robot_clearance_m": 4.044894968236132,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0185546875
+    },
+    {
+      "patch_id": "46db2e54e478a0f54860f821",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.382106636633999,
+      "recorded_robot_clearance_m": 4.382106636633999,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.020751953125
+    },
+    {
+      "patch_id": "6f22f3f3f426c13615aeee62",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.567834050157879,
+      "recorded_robot_clearance_m": 3.567834050157879,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0732421875
+    },
+    {
+      "patch_id": "d5fd6eb80eded558f367973b",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9421770993594882,
+      "recorded_robot_clearance_m": 3.942177099359488,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.084716796875
+    },
+    {
+      "patch_id": "e1b812b86dee18673b31dd1d",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.289056158502272,
+      "recorded_robot_clearance_m": 4.289056158502272,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.071044921875
+    },
+    {
+      "patch_id": "de15412bb537af7e0b77546d",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3804053961414455,
+      "recorded_robot_clearance_m": 3.3804053961414455,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.050048828125
+    },
+    {
+      "patch_id": "cb616249b51112f9c63a59f2",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.742344863570191,
+      "recorded_robot_clearance_m": 3.742344863570191,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0390625
+    },
+    {
+      "patch_id": "a90969f4071374caaa2dde74",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.073823223940182,
+      "recorded_robot_clearance_m": 4.073823223940182,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03662109375
+    },
+    {
+      "patch_id": "a6e3d75e47c888b232326ed8",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.430374818864058,
+      "recorded_robot_clearance_m": 4.430374818864058,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052734375
+    },
+    {
+      "patch_id": "286fa3dbf12a6bda4d772b1c",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5532399426912256,
+      "recorded_robot_clearance_m": 3.5532399426912256,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.080322265625
+    },
+    {
+      "patch_id": "5e27a3668f2c624603370ede",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9089779784187817,
+      "recorded_robot_clearance_m": 3.9089779784187817,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.081787109375
+    },
+    {
+      "patch_id": "bfe45357f98c1085915b597b",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.282091381268787,
+      "recorded_robot_clearance_m": 4.282091381268787,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0576171875
+    },
+    {
+      "patch_id": "00f3c7b916db03a52932d04d",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.567580382114621,
+      "recorded_robot_clearance_m": 3.567580382114621,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0498046875
+    },
+    {
+      "patch_id": "fa730bbbf824fd65a9958bab",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9286156746683423,
+      "recorded_robot_clearance_m": 3.928615674668342,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036376953125
+    },
+    {
+      "patch_id": "56ffa2b30254a00b7b29d33b",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.272904576436816,
+      "recorded_robot_clearance_m": 4.272904576436816,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01611328125
+    },
+    {
+      "patch_id": "5ca74428235da35eb3b40aeb",
+      "run_id": "bev_tth_run07",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.541587297782471,
+      "recorded_robot_clearance_m": 3.541587297782471,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.042724609375
+    },
+    {
+      "patch_id": "695094477e2d99c9ec784253",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8863733043665736,
+      "recorded_robot_clearance_m": 3.886373304366573,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.045654296875
+    },
+    {
+      "patch_id": "f20c8f507f2f67ed7e4d1135",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.234210331672215,
+      "recorded_robot_clearance_m": 4.234210331672215,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.035888671875
+    },
+    {
+      "patch_id": "399c2f3062c27bd3a7381685",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5529534082500858,
+      "recorded_robot_clearance_m": 3.5529534082500858,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0283203125
+    },
+    {
+      "patch_id": "527d0097f591741f835c0480",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.930982795790555,
+      "recorded_robot_clearance_m": 3.930982795790555,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012939453125
+    },
+    {
+      "patch_id": "2b157c1226b23ded64c46898",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.298574000097872,
+      "recorded_robot_clearance_m": 4.298574000097872,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.003662109375
+    },
+    {
+      "patch_id": "9660553b1d53441090a3f1be",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.571176523582898,
+      "recorded_robot_clearance_m": 3.571176523582898,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "13d79e8d0c8eb6adbf2d4e82",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9484774278515125,
+      "recorded_robot_clearance_m": 3.9484774278515125,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.002197265625
+    },
+    {
+      "patch_id": "9d2bf80af5442ea3e69eb842",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.320677543508247,
+      "recorded_robot_clearance_m": 4.320677543508247,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "1d0bed6fc1cc4882b4efc379",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.6120850536142894,
+      "recorded_robot_clearance_m": 3.6120850536142894,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00244140625
+    },
+    {
+      "patch_id": "0f277121b1af1cc23205fa5d",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.010380646170646,
+      "recorded_robot_clearance_m": 4.010380646170646,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.005859375
+    },
+    {
+      "patch_id": "4a3e956bbb2d78b9289b9687",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3256416319674216,
+      "recorded_robot_clearance_m": 3.3256416319674216,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.003662109375
+    },
+    {
+      "patch_id": "3e52b5b796c4c0c6ff2661a4",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.7237263352529175,
+      "recorded_robot_clearance_m": 3.7237263352529175,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001953125
+    },
+    {
+      "patch_id": "d3958373a6068792b0c610d6",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.1276347863961345,
+      "recorded_robot_clearance_m": 4.1276347863961345,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00146484375
+    },
+    {
+      "patch_id": "612731cd52d2419908ed79c0",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3856592340953218,
+      "recorded_robot_clearance_m": 3.3856592340953218,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.000732421875
+    },
+    {
+      "patch_id": "2c6d80e3b4c3cbf1f9ef9756",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.792414413936214,
+      "recorded_robot_clearance_m": 3.792414413936214,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004150390625
+    },
+    {
+      "patch_id": "fc8c789718619b67e6817011",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.22595966986995,
+      "recorded_robot_clearance_m": 4.22595966986995,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001220703125
+    },
+    {
+      "patch_id": "c1eac7a2757549a096a29fb5",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5147128818017643,
+      "recorded_robot_clearance_m": 3.5147128818017643,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0029296875
+    },
+    {
+      "patch_id": "ce1f5cf84d7a1b6e55d7e717",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.9521396846510943,
+      "recorded_robot_clearance_m": 3.9521396846510943,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0029296875
+    },
+    {
+      "patch_id": "358400930c9f994adeba6a64",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.404144167291824,
+      "recorded_robot_clearance_m": 4.404144167291824,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.003662109375
+    },
+    {
+      "patch_id": "346812a671243ff46595b400",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.679924519554588,
+      "recorded_robot_clearance_m": 3.679924519554588,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00048828125
+    },
+    {
+      "patch_id": "7ffafbdb7df92cc4f69b215a",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.134316697386987,
+      "recorded_robot_clearance_m": 4.134316697386987,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "afdab36c44b4038c16dd6f3b",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.3787474501515327,
+      "recorded_robot_clearance_m": 3.3787474501515327,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0
+    },
+    {
+      "patch_id": "9b972b9a94d3ed2672185c00",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.8457574701645303,
+      "recorded_robot_clearance_m": 3.8457574701645303,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.001220703125
+    },
+    {
+      "patch_id": "3a448480aee151df7ff6f68b",
+      "run_id": "bev_tth_run07",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.345286022420637,
+      "recorded_robot_clearance_m": 4.345286022420637,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010009765625
+    },
+    {
+      "patch_id": "3c186cab784e102144a89577",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5189422505504524,
+      "recorded_robot_clearance_m": 3.5189422505504524,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036865234375
+    },
+    {
+      "patch_id": "6306b7f8b67d527907800fa2",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.9323261984050637,
+      "recorded_robot_clearance_m": 3.9323261984050637,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0380859375
+    },
+    {
+      "patch_id": "ca02505af62b0e86bccac6f5",
+      "run_id": "bev_tth_run07",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.36555861891857,
+      "recorded_robot_clearance_m": 4.365558618918569,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.041748046875
+    },
+    {
+      "patch_id": "893a04f314bada63211224de",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.34152189390544,
+      "recorded_robot_clearance_m": 3.34152189390544,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00341796875
+    },
+    {
+      "patch_id": "7a78416c246c91ce6c88d80e",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.689829894783368,
+      "recorded_robot_clearance_m": 3.689829894783368,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006103515625
+    },
+    {
+      "patch_id": "989614dd97b328b067f4b497",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.027396897143817,
+      "recorded_robot_clearance_m": 4.027396897143817,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.004150390625
+    },
+    {
+      "patch_id": "fe81ec5f949cc13516343ec6",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.308056960904344,
+      "recorded_robot_clearance_m": 3.308056960904344,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.225830078125
+    },
+    {
+      "patch_id": "2ec4fd12d2388b01364c2b3a",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.666909967540465,
+      "recorded_robot_clearance_m": 3.666909967540465,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.162353515625
+    },
+    {
+      "patch_id": "ee37f7b00b7a3cb5146c9a8b",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.012121253173299,
+      "recorded_robot_clearance_m": 4.012121253173299,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.033935546875
+    },
+    {
+      "patch_id": "4980159e392f77ab64e34123",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.27281939892286,
+      "recorded_robot_clearance_m": 3.27281939892286,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.00634765625
+    },
+    {
+      "patch_id": "fca6952edd3459a127cce568",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.627366336150987,
+      "recorded_robot_clearance_m": 3.627366336150987,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01123046875
+    },
+    {
+      "patch_id": "1296c438b3a836f2c1481e66",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.9691830936272243,
+      "recorded_robot_clearance_m": 3.9691830936272243,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0126953125
+    },
+    {
+      "patch_id": "5667fb8e798eb2efdd3cabcb",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.297374624287679,
+      "recorded_robot_clearance_m": 4.297374624287679,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.008056640625
+    },
+    {
+      "patch_id": "91705e16bf6e776331125dea",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.5807500505760554,
+      "recorded_robot_clearance_m": 3.5807500505760554,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.006591796875
+    },
+    {
+      "patch_id": "4f4c9c66940f0b7591d7c374",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 3.915776957193962,
+      "recorded_robot_clearance_m": 3.915776957193962,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.007080078125
+    },
+    {
+      "patch_id": "42c59114ad823d2f4139203a",
+      "run_id": "bev_tth_run08",
+      "surface": "smooth",
+      "robot_to_patch_centre_m": 4.264052050659501,
+      "recorded_robot_clearance_m": 4.264052050659501,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0048828125
+    },
+    {
+      "patch_id": "8d457708389331165c0ad0bf",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5134903592055102,
+      "recorded_robot_clearance_m": 3.5134903592055102,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.036865234375
+    },
+    {
+      "patch_id": "04e4767221a22b860c876538",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8549052423103585,
+      "recorded_robot_clearance_m": 3.8549052423103585,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.045654296875
+    },
+    {
+      "patch_id": "6369e7777e01f5bc77d512b9",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.208060945435779,
+      "recorded_robot_clearance_m": 4.20806094543578,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0595703125
+    },
+    {
+      "patch_id": "833db368416503a1271a185b",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4860228928152726,
+      "recorded_robot_clearance_m": 3.4860228928152726,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.052734375
+    },
+    {
+      "patch_id": "220580e29b95c879a6895292",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8161894925087805,
+      "recorded_robot_clearance_m": 3.8161894925087805,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.076416015625
+    },
+    {
+      "patch_id": "bbb5b590786715dda0b4fc69",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.161556701994818,
+      "recorded_robot_clearance_m": 4.161556701994818,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06591796875
+    },
+    {
+      "patch_id": "fb1455691b102187e252f2c6",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4563679593640275,
+      "recorded_robot_clearance_m": 3.456367959364027,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.047607421875
+    },
+    {
+      "patch_id": "dcabf0acfbfa16090bb177d3",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8041564237737835,
+      "recorded_robot_clearance_m": 3.8041564237737835,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0576171875
+    },
+    {
+      "patch_id": "44ce2935386a91b185cfef41",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.159297626378868,
+      "recorded_robot_clearance_m": 4.159297626378868,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.076171875
+    },
+    {
+      "patch_id": "4aa5f8b3fe2be5c11f8af30a",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4292519266472463,
+      "recorded_robot_clearance_m": 3.4292519266472463,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0830078125
+    },
+    {
+      "patch_id": "d92ae29eb849f3f3605957ef",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.7879711157088183,
+      "recorded_robot_clearance_m": 3.7879711157088183,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09033203125
+    },
+    {
+      "patch_id": "92d8eed80a99996dff5b9df6",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.126009687841446,
+      "recorded_robot_clearance_m": 4.126009687841446,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0771484375
+    },
+    {
+      "patch_id": "560f0cfdde2b2fc6614346dc",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.393641919033609,
+      "recorded_robot_clearance_m": 3.3936419190336085,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.076416015625
+    },
+    {
+      "patch_id": "173c1c02f5097df4ca407b18",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.747224475747913,
+      "recorded_robot_clearance_m": 3.747224475747913,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.067626953125
+    },
+    {
+      "patch_id": "68543e03473c07ae83ef7fdd",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.084099508815822,
+      "recorded_robot_clearance_m": 4.084099508815822,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0712890625
+    },
+    {
+      "patch_id": "996665c67660f1d351662383",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3797437875860896,
+      "recorded_robot_clearance_m": 3.3797437875860896,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.053955078125
+    },
+    {
+      "patch_id": "5e2262652424c1d4f29375a0",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.718260661303479,
+      "recorded_robot_clearance_m": 3.718260661303479,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04833984375
+    },
+    {
+      "patch_id": "6bbbb5a3b8277d4a1ef9d831",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.0775712991990565,
+      "recorded_robot_clearance_m": 4.0775712991990565,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.055419921875
+    },
+    {
+      "patch_id": "6b10fb508cd94b3d564b0dc9",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.3421920694198626,
+      "recorded_robot_clearance_m": 3.342192069419862,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0537109375
+    },
+    {
+      "patch_id": "4f9c9175d2e7d5f9b5ed94c8",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6846113720315223,
+      "recorded_robot_clearance_m": 3.6846113720315223,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.028564453125
+    },
+    {
+      "patch_id": "eed67ed1f1af6753e56bc973",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.017498638206403,
+      "recorded_robot_clearance_m": 4.017498638206404,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.031005859375
+    },
+    {
+      "patch_id": "a38dca6effdb4fc4175be729",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.274625982795542,
+      "recorded_robot_clearance_m": 3.274625982795542,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0341796875
+    },
+    {
+      "patch_id": "64adb905b54967335ba32ce9",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.6354686511798473,
+      "recorded_robot_clearance_m": 3.6354686511798473,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.037841796875
+    },
+    {
+      "patch_id": "aef5aa48373d4de1a34e3bc5",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.9790386432005924,
+      "recorded_robot_clearance_m": 3.979038643200592,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03662109375
+    },
+    {
+      "patch_id": "020ea3150b64f121912dfd2c",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.26373110910958,
+      "recorded_robot_clearance_m": 3.2637311091095804,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.025634765625
+    },
+    {
+      "patch_id": "57c02cd3398e5dd53db40e21",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.605403590216801,
+      "recorded_robot_clearance_m": 3.605403590216801,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.027099609375
+    },
+    {
+      "patch_id": "cd10b723f46d3f7b032ef55a",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.95070597657248,
+      "recorded_robot_clearance_m": 3.95070597657248,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.027099609375
+    },
+    {
+      "patch_id": "06104f6cf156f18672e51e02",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 4.284903201452151,
+      "recorded_robot_clearance_m": 4.284903201452151,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.012939453125
+    },
+    {
+      "patch_id": "99543b9f10f8415c6be92324",
+      "run_id": "bev_tth_run08",
+      "surface": "fine_gravel",
+      "robot_to_patch_centre_m": 3.5730547231241925,
+      "recorded_robot_clearance_m": 3.5730547231241925,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03271484375
+    },
+    {
+      "patch_id": "b015de730c3455b16b37501a",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.913810820379919,
+      "recorded_robot_clearance_m": 3.913810820379919,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.038818359375
+    },
+    {
+      "patch_id": "b9d009380b735130e628d101",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2406496657929145,
+      "recorded_robot_clearance_m": 4.2406496657929145,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.03515625
+    },
+    {
+      "patch_id": "5211e1410e9b249be9e29528",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.5400428941433795,
+      "recorded_robot_clearance_m": 3.5400428941433795,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0048828125
+    },
+    {
+      "patch_id": "7e6a4128569f104274e3dba1",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.886442284593114,
+      "recorded_robot_clearance_m": 3.886442284593114,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.009033203125
+    },
+    {
+      "patch_id": "1e1babd05de94bea30bcbeea",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.227662343472797,
+      "recorded_robot_clearance_m": 4.227662343472797,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.010986328125
+    },
+    {
+      "patch_id": "352d1c35ac2d24e01a2e4a18",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4850910062551645,
+      "recorded_robot_clearance_m": 3.4850910062551645,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.013671875
+    },
+    {
+      "patch_id": "07e23c2818c4533bfa4c4b65",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.836180823350472,
+      "recorded_robot_clearance_m": 3.836180823350472,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.016357421875
+    },
+    {
+      "patch_id": "ea8b1c15fa60a03d2e3c4beb",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.1788113826480915,
+      "recorded_robot_clearance_m": 4.1788113826480915,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.01318359375
+    },
+    {
+      "patch_id": "d45417f0b582ed861f6fc0e7",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.484513710004075,
+      "recorded_robot_clearance_m": 3.4845137100040744,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.022705078125
+    },
+    {
+      "patch_id": "41be508a378cf9af5f902534",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.8412721188279866,
+      "recorded_robot_clearance_m": 3.8412721188279866,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.044921875
+    },
+    {
+      "patch_id": "ccca25fdf95e02c7c0f01c1d",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.2007385842803835,
+      "recorded_robot_clearance_m": 4.200738584280384,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0615234375
+    },
+    {
+      "patch_id": "7f282c9cd94059df342ef186",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.199424246430289,
+      "recorded_robot_clearance_m": 4.199424246430289,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.049072265625
+    },
+    {
+      "patch_id": "0461d362a81bab1f5c64fc29",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.8739333768548523,
+      "recorded_robot_clearance_m": 3.873933376854852,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.080810546875
+    },
+    {
+      "patch_id": "d617dfa8817d6efa93185f58",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.197056037437966,
+      "recorded_robot_clearance_m": 4.197056037437966,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0771484375
+    },
+    {
+      "patch_id": "f26f59595ac5e74b23c44341",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4999289105892983,
+      "recorded_robot_clearance_m": 3.4999289105892983,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.041259765625
+    },
+    {
+      "patch_id": "205c80097a0c1466c685fced",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.7993665649833854,
+      "recorded_robot_clearance_m": 3.7993665649833854,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04345703125
+    },
+    {
+      "patch_id": "c756b43ab24b91b537f9e7bf",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.155972514789643,
+      "recorded_robot_clearance_m": 4.155972514789643,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.047119140625
+    },
+    {
+      "patch_id": "4fa540427f4f6523dbd13af3",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.399095831029521,
+      "recorded_robot_clearance_m": 3.399095831029521,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.056396484375
+    },
+    {
+      "patch_id": "c9ab62b9d20e5d99a6c1b163",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.7565877115631365,
+      "recorded_robot_clearance_m": 3.7565877115631365,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05322265625
+    },
+    {
+      "patch_id": "b65d40157284b163d118296c",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.120765588543356,
+      "recorded_robot_clearance_m": 4.120765588543356,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.0576171875
+    },
+    {
+      "patch_id": "468bef14d68798e9ce52b413",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.4678313195192243,
+      "recorded_robot_clearance_m": 3.467831319519224,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06005859375
+    },
+    {
+      "patch_id": "5d8a4d380ca74e5be2190f5b",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.832149860799907,
+      "recorded_robot_clearance_m": 3.832149860799907,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.06982421875
+    },
+    {
+      "patch_id": "355311002b606340a78cbe67",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.20540475850278,
+      "recorded_robot_clearance_m": 4.20540475850278,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.09228515625
+    },
+    {
+      "patch_id": "31dfeb72ce21f2db9002c9c7",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 3.6434699163561937,
+      "recorded_robot_clearance_m": 3.643469916356194,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.04296875
+    },
+    {
+      "patch_id": "e22b5c5c3e68d37dcb1124be",
+      "run_id": "bev_tth_run08",
+      "surface": "coarse_rock",
+      "robot_to_patch_centre_m": 4.0609224028669,
+      "recorded_robot_clearance_m": 4.0609224028669,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.033447265625
+    },
+    {
+      "patch_id": "2f62c29fda368085e3cde8e6",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.4467788071759395,
+      "recorded_robot_clearance_m": 3.446778807175939,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.05419921875
+    },
+    {
+      "patch_id": "6e3ae3821777bb7d57652fcd",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 3.888393408361152,
+      "recorded_robot_clearance_m": 3.8883934083611527,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.045654296875
+    },
+    {
+      "patch_id": "94d24cc16c286ef2d94c2d78",
+      "run_id": "bev_tth_run08",
+      "surface": "boundary",
+      "robot_to_patch_centre_m": 4.32341909763125,
+      "recorded_robot_clearance_m": 4.32341909763125,
+      "can_overlap_patch": false,
+      "dark_fraction": 0.039306640625
+    }
+  ]
+}

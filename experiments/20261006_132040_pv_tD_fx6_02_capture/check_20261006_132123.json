@@ -1,0 +1,81 @@
+{
+  "stuck": "no progress: 0.03 m in 3 s at throttle 0.60, t=33.3s",
+  "ground_speed": 0.735,
+  "reported_speed": 0.87,
+  "tilt_p95": 3.31,
+  "drone_agl_in_band": 1.0,
+  "in_frame": 1.0,
+  "imu_hz": 334.2,
+  "imu_updates_per_s": 101.1,
+  "frames": 28,
+  "imu_rows": 14909,
+  "travel_m": 24.69,
+  "gate_failures": [
+    "stuck: no progress: 0.03 m in 3 s at throttle 0.60, t=33.3s",
+    "speed 0.735 vs 0.87"
+  ],
+  "gyro_abs_max": [
+    3.0866,
+    3.0063,
+    1.5381
+  ],
+  "gyro_std": [
+    0.19639,
+    0.21438,
+    0.10698
+  ],
+  "gyro_all_zero": false,
+  "accel_z_std": 1.2442,
+  "track_length_m": 24.81,
+  "segments": {
+    "coarse_rock_22p6_23p8m": {
+      "start_m": 22.6,
+      "end_m": 23.8,
+      "n": 142,
+      "duration_s": 1.36,
+      "mean_speed_m_s": 0.875,
+      "acc_z_std": 2.2374,
+      "roll_rate_std": 0.2576,
+      "pitch_rate_std": 0.3117,
+      "Mz": 1.567,
+      "note": "shorter than 2.56 s -- Mz from a single short segment, unreliable"
+    },
+    "smooth_12p5_18p4m": {
+      "start_m": 12.5,
+      "end_m": 18.4,
+      "n": 712,
+      "duration_s": 6.76,
+      "mean_speed_m_s": 0.871,
+      "acc_z_std": 0.0389,
+      "roll_rate_std": 0.0084,
+      "pitch_rate_std": 0.0129,
+      "Mz": 0.0007476
+    },
+    "fine_gravel_2p6_8p4m": {
+      "start_m": 2.6,
+      "end_m": 8.4,
+      "n": 636,
+      "duration_s": 6.68,
+      "mean_speed_m_s": 0.868,
+      "acc_z_std": 1.5866,
+      "roll_rate_std": 0.1898,
+      "pitch_rate_std": 0.1622,
+      "Mz": 0.9029
+    }
+  },
+  "segments_method": {
+    "distance": "cumulative horizontal path length of Husky1/pose_world_frame.txt, steps < 1 mm ignored",
+    "imu_rows": "genuine updates only (any value changed)",
+    "resample_hz": 100.0,
+    "welch": "ml.terrain_costs.labels.welch_psd default: periodic Hann, nperseg = min(256, n), 50% overlap",
+    "band_hz": [
+      1.0,
+      15.0
+    ],
+    "Mz": "ln(1 + band power of az)",
+    "roll_rate": "gx",
+    "pitch_rate": "gy"
+  },
+  "checked_by": "scripts/check_capture.py",
+  "checked_at": "2026-10-06T13:21:23"
+}

@@ -1,0 +1,219 @@
+{
+  "created": "20260930_232135",
+  "drive_mode": "waypoints_pure_pursuit_no_lidar",
+  "human_teleop": false,
+  "note": "Path following (pure pursuit) with closed-loop speed. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
+  "ground_ned_z": 0.2411867082118988,
+  "clock": "simulator",
+  "t0_ns": 1790824895254115000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.9,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "stuck": null,
+  "max_distance_m": 51.7,
+  "heading_hold_deg": 90.0,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 80.69400024414062,
+  "frames": 66,
+  "frames_with_husky_in_footprint": 66,
+  "imu_rows": 32954,
+  "usable_motion_s": 25.75,
+  "path": {
+    "waypoints_file": "/home/holetown/resource_aware_exploration/results/20260930_costmap_drive_test/plan_dinov2_s0/drive_plan.json",
+    "path_name": "planned",
+    "path_length_m": 41.65193483209389,
+    "lookahead_m": 2.0,
+    "waypoints_ned": [
+      [
+        11.625,
+        9.125
+      ],
+      [
+        11.625,
+        10.125
+      ],
+      [
+        11.625,
+        11.125
+      ],
+      [
+        11.875,
+        12.125
+      ],
+      [
+        12.125,
+        13.125
+      ],
+      [
+        12.875,
+        13.875
+      ],
+      [
+        13.625,
+        14.625
+      ],
+      [
+        14.375,
+        15.375
+      ],
+      [
+        15.125,
+        16.125
+      ],
+      [
+        15.875,
+        16.875
+      ],
+      [
+        16.875,
+        17.125
+      ],
+      [
+        17.875,
+        17.125
+      ],
+      [
+        18.875,
+        17.125
+      ],
+      [
+        19.875,
+        17.125
+      ],
+      [
+        20.875,
+        17.125
+      ],
+      [
+        21.875,
+        17.125
+      ],
+      [
+        22.875,
+        17.125
+      ],
+      [
+        23.875,
+        17.125
+      ],
+      [
+        24.875,
+        17.125
+      ],
+      [
+        25.875,
+        16.875
+      ],
+      [
+        26.875,
+        16.375
+      ],
+      [
+        27.875,
+        16.375
+      ],
+      [
+        28.875,
+        16.375
+      ],
+      [
+        29.875,
+        16.375
+      ],
+      [
+        30.875,
+        16.375
+      ],
+      [
+        31.875,
+        16.375
+      ],
+      [
+        32.875,
+        16.375
+      ],
+      [
+        33.875,
+        16.375
+      ],
+      [
+        34.875,
+        16.375
+      ],
+      [
+        35.875,
+        16.375
+      ],
+      [
+        36.875,
+        16.125
+      ],
+      [
+        37.625,
+        15.375
+      ],
+      [
+        38.375,
+        14.625
+      ],
+      [
+        39.125,
+        13.875
+      ],
+      [
+        39.875,
+        13.125
+      ],
+      [
+        40.625,
+        12.375
+      ],
+      [
+        41.375,
+        11.625
+      ],
+      [
+        42.125,
+        10.875
+      ],
+      [
+        42.875,
+        10.125
+      ],
+      [
+        43.625,
+        9.375
+      ],
+      [
+        44.625,
+        9.125
+      ],
+      [
+        45.125,
+        9.125
+      ]
+    ],
+    "completed": true,
+    "arc_length_reached_m": 41.2,
+    "cross_track_max_m": 18.68,
+    "cross_track_mean_m": 3.919
+  }
+}

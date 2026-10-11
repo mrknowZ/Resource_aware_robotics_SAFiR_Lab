@@ -1,0 +1,37 @@
+following 42 waypoints, 41.7 m (/home/holetown/resource_aware_exploration/results/20260930_costmap_drive_test/plan_dinov2_s0/drive_plan.json:planned)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+Husky is 0.00 m from the first waypoint
+ground=0.241  drone target z=-18.759  holding heading 90.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.73 m, speed 0.00 m/s, tilt 0.0 deg, 4.5 s)
+simulator-clock origin t0_ns=1790825041058970000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1790825041058970000 (pose source verified to 0.00e+00 m)
+
+*** DRIVING 82s at 0.90 m/s -- no LiDAR ***
+
+t=   0.3s spd=-0.00 hdg_err=  +0.0deg usable=   0.0s husky= 3.64/11.5m SEEN frames=1 path=  0.0/41.7m xte=0.00m
+t=   1.5s spd= 0.91 hdg_err=  -6.1deg usable=   1.0s husky= 2.73/11.5m SEEN frames=2 path=  0.9/41.7m xte=0.00m
+t=   2.7s spd= 1.05 hdg_err= -13.0deg usable=   1.8s husky= 1.64/11.5m SEEN frames=3 path=  2.1/41.7m xte=0.00m
+t=   3.9s spd= 1.24 hdg_err= -37.1deg usable=   1.8s husky= 1.75/11.5m SEEN frames=4 path=  3.5/41.7m xte=0.26m
+t=   5.2s spd= 1.14 hdg_err= -54.5deg usable=   1.8s husky= 2.42/11.5m SEEN frames=5 path=  4.6/41.7m xte=0.81m
+t=   6.4s spd= 1.08 hdg_err= -58.8deg usable=   1.8s husky= 3.40/11.5m SEEN frames=6 path=  5.8/41.7m xte=1.45m
+t=   7.6s spd= 0.92 hdg_err= -56.2deg usable=   1.8s husky= 4.10/11.5m SEEN frames=7 path=  7.0/41.7m xte=1.83m
+t=   8.8s spd= 0.83 hdg_err= -55.2deg usable=   1.8s husky= 4.30/11.5m SEEN frames=8 path=  8.0/41.7m xte=2.01m
+t=  10.0s spd= 0.83 hdg_err= -55.6deg usable=   1.8s husky= 4.10/11.5m SEEN frames=9 path=  9.0/41.7m xte=2.00m
+t=  11.3s spd= 0.86 hdg_err= -58.8deg usable=   1.8s husky= 3.75/11.5m SEEN frames=10 path=  9.4/41.7m xte=1.95m
+t=  12.5s spd= 0.86 hdg_err= -60.2deg usable=   1.8s husky= 3.63/11.5m SEEN frames=11 path=  9.9/41.7m xte=2.12m
+t=  13.7s spd= 0.86 hdg_err= -61.9deg usable=   1.8s husky= 3.61/11.5m SEEN frames=12 path= 10.4/41.7m xte=2.26m
+t=  14.9s spd= 0.81 hdg_err= -56.5deg usable=   1.8s husky= 3.73/11.5m SEEN frames=13 path= 11.4/41.7m xte=2.43m
+t=  16.2s spd= 0.00 hdg_err= -50.3deg usable=   1.8s husky= 3.96/11.5m SEEN frames=14 path= 12.3/41.7m xte=2.47m
+t=  17.4s spd= 0.38 hdg_err= -44.3deg usable=   1.8s husky= 4.85/11.5m SEEN frames=15 path= 12.3/41.7m xte=2.45m
+t=  18.6s spd= 0.01 hdg_err= -44.7deg usable=   1.8s husky= 4.87/11.5m SEEN frames=16 path= 12.3/41.7m xte=2.45m
+t=  19.8s spd=-0.00 hdg_err= -44.8deg usable=   1.8s husky= 4.52/11.5m SEEN frames=17 path= 12.3/41.7m xte=2.44m
+t=  21.1s spd= 0.00 hdg_err= -44.8deg usable=   1.8s husky= 4.13/11.5m SEEN frames=18 path= 12.3/41.7m xte=2.44m
+STUCK -- no progress: 0.01 m in 3 s at throttle 0.85, t=21.2s
+
+DONE frames=18 (18 with the Husky in frame) imu_rows=9680 usable=1.8s -> /home/holetown/resource_aware_exploration/experiments/20260930_232401_cm_planned06_capture

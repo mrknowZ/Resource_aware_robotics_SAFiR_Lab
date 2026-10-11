@@ -1,0 +1,273 @@
+{
+  "created": "20261002_162831",
+  "drive_mode": "waypoints_pure_pursuit_no_lidar",
+  "human_teleop": false,
+  "note": "Path following (pure pursuit) with closed-loop speed. No LiDAR call is made anywhere, avoiding the UnrealLidarSensor segfault.",
+  "ground_ned_z": 1.1841708421707153,
+  "clock": "simulator",
+  "t0_ns": 1790972911373164000,
+  "clock_reference": "clock_reference.txt",
+  "hover_agl_m": 20.0,
+  "lead_m": 4.0,
+  "target_speed_m_s": 0.9,
+  "drone_control": "glide_moveToPosition",
+  "drone_update_s": 2.0,
+  "drone_vmax_m_s": 2.0,
+  "reverse_at_m": 0.0,
+  "throttle_kp": 0.55,
+  "throttle_ki": 0.3,
+  "brake_kp": 0.0,
+  "brake_deadband_m_s": 0.05,
+  "max_brake": 1.0,
+  "brake_mode": "none (never brakes), throttle floor 0",
+  "min_throttle": null,
+  "stuck_window_s": 3.0,
+  "speed_control": "pi",
+  "fixed_throttle": null,
+  "control_log": "Husky1/control.txt",
+  "collisions": {},
+  "lidar_hz": 0.0,
+  "lidar_scans": 0,
+  "stuck": null,
+  "max_distance_m": 62.6,
+  "heading_hold_deg": 97.02,
+  "spawn_offsets_ned": {
+    "Husky1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Drone1": [
+      3.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "duration_s": 59.455265283584595,
+  "frames": 48,
+  "frames_with_husky_in_footprint": 48,
+  "imu_rows": 22682,
+  "usable_motion_s": 41.25,
+  "front_camera_hz": 0.0,
+  "front_frames": 0,
+  "path": {
+    "waypoints_file": "/home/holetown/resource_aware_exploration/results/20261002_paper_completion/e4_fig5/plan_Mz/drive_plan.json",
+    "path_name": "planned",
+    "path_length_m": 52.56033496603241,
+    "lookahead_m": 3.0,
+    "waypoints_ned": [
+      [
+        -272.875,
+        -2.875
+      ],
+      [
+        -272.875,
+        -1.875
+      ],
+      [
+        -273.125,
+        -0.875
+      ],
+      [
+        -273.125,
+        0.125
+      ],
+      [
+        -273.125,
+        1.125
+      ],
+      [
+        -273.125,
+        2.125
+      ],
+      [
+        -273.125,
+        3.125
+      ],
+      [
+        -273.125,
+        4.125
+      ],
+      [
+        -273.375,
+        5.375
+      ],
+      [
+        -273.375,
+        6.375
+      ],
+      [
+        -273.625,
+        7.375
+      ],
+      [
+        -273.625,
+        8.375
+      ],
+      [
+        -274.125,
+        9.375
+      ],
+      [
+        -274.875,
+        10.125
+      ],
+      [
+        -275.625,
+        10.875
+      ],
+      [
+        -276.375,
+        11.875
+      ],
+      [
+        -276.875,
+        12.875
+      ],
+      [
+        -277.125,
+        13.875
+      ],
+      [
+        -277.125,
+        14.875
+      ],
+      [
+        -277.125,
+        15.875
+      ],
+      [
+        -277.125,
+        16.875
+      ],
+      [
+        -277.125,
+        17.875
+      ],
+      [
+        -277.125,
+        18.875
+      ],
+      [
+        -277.125,
+        19.875
+      ],
+      [
+        -277.125,
+        20.875
+      ],
+      [
+        -277.125,
+        21.875
+      ],
+      [
+        -277.125,
+        22.875
+      ],
+      [
+        -277.125,
+        23.875
+      ],
+      [
+        -277.125,
+        24.875
+      ],
+      [
+        -277.125,
+        25.875
+      ],
+      [
+        -277.125,
+        26.875
+      ],
+      [
+        -277.125,
+        27.875
+      ],
+      [
+        -276.875,
+        28.875
+      ],
+      [
+        -276.625,
+        29.875
+      ],
+      [
+        -276.375,
+        30.875
+      ],
+      [
+        -276.125,
+        31.875
+      ],
+      [
+        -276.125,
+        32.875
+      ],
+      [
+        -276.125,
+        33.875
+      ],
+      [
+        -276.125,
+        34.875
+      ],
+      [
+        -276.125,
+        35.875
+      ],
+      [
+        -275.375,
+        36.625
+      ],
+      [
+        -274.625,
+        37.375
+      ],
+      [
+        -273.875,
+        38.125
+      ],
+      [
+        -273.875,
+        39.125
+      ],
+      [
+        -273.875,
+        40.125
+      ],
+      [
+        -273.875,
+        41.125
+      ],
+      [
+        -273.875,
+        42.125
+      ],
+      [
+        -273.875,
+        43.125
+      ],
+      [
+        -273.875,
+        44.125
+      ],
+      [
+        -273.625,
+        45.125
+      ],
+      [
+        -273.625,
+        46.125
+      ],
+      [
+        -272.875,
+        47.125
+      ]
+    ],
+    "completed": true,
+    "arc_length_reached_m": 52.09,
+    "cross_track_max_m": 0.546,
+    "cross_track_mean_m": 0.116
+  }
+}

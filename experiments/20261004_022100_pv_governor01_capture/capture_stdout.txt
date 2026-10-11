@@ -1,0 +1,34 @@
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+wheel-energy plugin build: commit a1c0b14540f32bd71add802f0e0cd7fab81ede04, .so matches the deploy stamp: True
+wheel-energy fields present: 4 wheels, energy_shaft_j=0.0 J after 19582 ticks
+ground=1.160  drone target z=-17.840  holding heading 0.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.68 m, speed 0.08 m/s, tilt 0.6 deg, 9.5 s)
+simulator-clock origin t0_ns=1791094860141892000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1791094860141892000 (pose source verified to 0.00e+00 m)
+
+*** DRIVING 53s at 0.90 m/s -- LiDAR not used ***
+
+t=   0.3s spd= 0.00 hdg_err=  +0.0deg usable=   0.0s husky= 3.93/11.5m SEEN frames=1
+t=   1.6s spd= 0.90 hdg_err=  +0.2deg usable=   1.0s husky= 3.09/11.5m SEEN frames=2
+t=   2.8s spd= 0.95 hdg_err=  +0.2deg usable=   2.0s husky= 2.04/11.5m SEEN frames=3
+t=   4.0s spd= 1.00 hdg_err=  +0.1deg usable=   3.0s husky= 2.26/11.5m SEEN frames=4
+t=   5.2s spd= 1.05 hdg_err=  +0.2deg usable=   4.0s husky= 2.95/11.5m SEEN frames=5
+t=   6.4s spd= 1.09 hdg_err=  +0.2deg usable=   5.0s husky= 3.69/11.5m SEEN frames=6
+t=   7.6s spd= 1.17 hdg_err=  +0.1deg usable=   6.0s husky= 4.01/11.5m SEEN frames=7
+t=   8.9s spd= 1.40 hdg_err=  +0.1deg usable=   7.0s husky= 3.68/11.5m SEEN frames=8
+t=  10.1s spd= 1.23 hdg_err=  +0.3deg usable=   8.0s husky= 3.36/11.5m SEEN frames=9
+t=  11.3s spd= 1.00 hdg_err=  +0.1deg usable=   9.0s husky= 3.56/11.5m SEEN frames=10
+t=  12.5s spd= 0.88 hdg_err=  +0.6deg usable=  10.0s husky= 4.07/11.5m SEEN frames=11
+t=  13.7s spd= 0.86 hdg_err=  +0.7deg usable=  11.0s husky= 4.25/11.5m SEEN frames=12
+t=  15.0s spd= 0.00 hdg_err=  -0.2deg usable=  11.8s husky= 4.07/11.5m SEEN frames=13
+t=  16.2s spd= 0.00 hdg_err=  -0.7deg usable=  11.8s husky= 4.82/11.5m SEEN frames=14
+t=  17.4s spd= 0.00 hdg_err=  -1.1deg usable=  11.8s husky= 5.35/11.5m SEEN frames=15
+STUCK -- no progress: 0.00 m in 3 s at throttle 0.85, t=18.2s
+
+DONE frames=15 (15 with the Husky in frame) imu_rows=8685 usable=11.8s -> /home/holetown/resource_aware_exploration/experiments/20261004_022100_pv_governor01_capture
