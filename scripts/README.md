@@ -162,6 +162,120 @@ Field evaluation needs separate approval (AGENTS.md). These tools are passive un
 | `sync_to_jackal.sh` | `rsync` of the repository to the Jackal. **Hazard A15** (see top). | dormant | bash | remote copy |
 | `hercules_teleop.py` | ROS keyboard teleop for the old ROS-bridge path. **Publishes `/cmd_vel`** (A3). | legacy | ROS | ROS topics |
 
+
+### Real Jackal + drone pipeline (sessions 1–3, 2026-09-26 … 10-11)
+
+Every script in `scripts/field/`, grouped by job. Descriptions are the first sentence of each script's own docstring
+(generated 2026-10-11; regenerate when scripts are added). Interpreter: `.venv-terrain/bin/python` unless the
+script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see each script's docstring and
+`results/INDEX.md`. Field-session protocols: `docs/field/`.
+### 6.1 Recording, import and raw decoding
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/collect_stationary_diagnostics.sh` | Read-only field diagnostics. | current (sessions 1-2) | 2026-09-20 |
+| `field/convert_velodyne_packets.sh` | Convert recorded VLP-16 packets (velodyne_msgs/VelodyneScan) of a session bag to point clouds with the OFFICIAL velodyne_pointcloud transform node + the VLP16 calibration | current (sessions 1-2) | 2026-10-04 |
+| `field/decode_velodyne_scans.py` | Decode recorded VLP-16 packets (velodyne_msgs/VelodyneScan in an MCAP bag) straight to point clouds, without the ROS transform node and its full-size intermediate bag. | current | 2026-10-11 |
+| `field/extract_color_frames.py` | Index the D435 compressed colour frames of a session bag (frame, t_bag, t) and save the JPEGs that fall inside the given windows (bytes as recorded, no re-encoding). | current (sessions 1-2) | 2026-10-07 |
+| `field/extract_depth_frames.py` | Extract D435 depth frames (compressedDepth, 16UC1 PNG) from a session MCAP bag, every --every-th message. | current | 2026-10-11 |
+| `field/extract_dji_telemetry.py` | Per-frame telemetry of a DJI MP4 (Mini 5 Pro, `djmd` track, dvtm_Mini5Pro.proto) → CSV. | current | 2026-10-09 |
+| `field/extract_outdoor_session.py` | Extract a clean, analysis-ready dataset from a Jackal outdoor MCAP session (read-only on the bag). | current (sessions 1-2) | 2026-09-28 |
+| `field/extract_points_npz.py` | PointCloud2 bag (from convert_velodyne_packets.sh) -> lidar_index.csv + lidar_npz/<t>.npz (xyz, intensity), the session-1 clean_v1 format. | current (sessions 1-2) | 2026-10-04 |
+| `field/extract_session_light.py` | Read-only light extract of a session bag: odom (10 Hz), cmd_vel, power, BMS, IMU tilt (10 Hz) -> CSV. | current (sessions 1-2) | 2026-10-04 |
+| `field/field_dashboard.py` | Passive outdoor field dashboard (read-only ROS subscriptions + local HTTP page). | current (sessions 1-2) | 2026-09-28 |
+| `field/record_outdoor.py` | Passive ROS 2 field capture: discover, sample, record and audit. | current (sessions 1-2) | 2026-09-21 |
+
+### 6.2 Drone video → patches
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/align_drone_robot_clock.py` | Clock offset drone video → robot, from the robot's own turns. | current | 2026-10-09 |
+| `field/build_drone_patch_dataset.py` | Assemble a REAL drone-patch dataset (dataset.json, schema 1, domain "real") from cut_drone_patches.py views and build_trajectory_labels.py labels, in the format the train | current | 2026-10-09 |
+| `field/build_odom_mosaic.py` | Stitch a drone video into a top-down map in the robot's ODOMETRY frame (one recording). | current | 2026-10-09 |
+| `field/cut_drone_patches.py` | Cut drone-video patches for real Jackal label patches. | current | 2026-10-09 |
+| `field/cut_mosaic_patches.py` | Drone "prior map" patches for every session from the s3 drone mosaics. | current | 2026-10-11 |
+| `field/drone_dem.py` | Height map in the robot's odometry frame from a COLMAP drone reconstruction + per-patch geometry + gate A. | current | 2026-10-10 |
+| `field/drone_fixture.py` | SYNTHETIC FIXTURE (domain="fixture") for testing scripts/field/drone_lane.py and process_drone_video.py. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
+| `field/drone_flow_geometry.py` | Terrain slope per label patch from a REAL drone video, on the GPU (PROTOCOL.md Addendum E, part A; replaces the CPU COLMAP mapping at the user's request 2026-10-10). | current | 2026-10-10 |
+| `field/drone_lane.py` | Drone nadir video -> lane frame: time sync, marker (cone) registration, robot track, true speed, slip, patches. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
+| `field/drone_patch_report.py` | Gate report for a finished paper_protocol_cv.py run on a REAL drone-patch dataset (results/20261008_jackal_s3_drone_patches/PROTOCOL.md). | current | 2026-10-09 |
+| `field/drone_sfm.py` | COLMAP structure-from-motion on a REAL drone video (PROTOCOL.md Addendum E, part A). | current | 2026-10-10 |
+| `field/process_drone_video.py` | Process a drone NADIR video of a marked lane (field session 3) into robot-clock true speed, slip and aerial patches. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
+| `field/screen_people_in_views.py` | Exclude drone-patch views whose ground footprint overlaps a PERSON in the full source frame. | current | 2026-10-09 |
+| `field/track_robot_in_drone_video.py` | Find the Jackal in a drone video and track the ground between frames. | current | 2026-10-09 |
+| `field/verify_robot_track.py` | Per-frame check of the robot's position and heading in a drone video against wheel odometry. | current | 2026-10-09 |
+
+### 6.3 Labels and verification
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/build_outdoor_patch_labels.py` | Per-patch terrain labels (Fortin et al. | current (sessions 1-2) | 2026-10-04 |
+| `field/build_trajectory_labels.py` | Trajectory-cost labels from a REAL Jackal outdoor session (supervisor's input/output list, docs/field/PAPER_INPUTS_OUTPUTS.md), per 1.5 m patch (Fortin et al.) and per 2. | current (sessions 1-2) | 2026-10-04 |
+| `field/make_block_folds.py` | Strict folds for paper_protocol_cv.py --folds-json from a dataset's spatial blocks (site_id). | current | 2026-10-09 |
+| `field/make_verification_exclusions.py` | Turn session-3 verification outputs into the v3 exclusion and surface-override files (PROTOCOL.md Addendum B). | current | 2026-10-09 |
+| `field/verify_label_windows.py` | Check EVERY label reading (build_trajectory_labels.py patch CSV) against the raw robot signals in its window. | current | 2026-10-09 |
+
+### 6.4 Front camera (D435)
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/build_front_session_dataset.py` | Front-camera (D435 BEV) dataset for ONE session without drone video (PROTOCOL.md Addendum H / H1). | current | 2026-10-11 |
+| `field/build_fused_view_dataset.py` | Fused drone / front-camera dataset (PROTOCOL.md Addendum E, B2). | current | 2026-10-10 |
+| `field/build_paired_view_datasets.py` | Paired drone / front-camera datasets for the paper's Table I (REAL data). | current | 2026-10-09 |
+| `field/calibrate_front_camera.py` | Estimate the D435 mounting pose on the Jackal from the drone map (the mount was never recorded). | superseded by `camera_mount_from_depth.py` (drone-map matching was not identifiable) | 2026-10-09 |
+| `field/calibrate_front_camera_motion.py` | Estimate the D435 height and tilt from its own ground motion + odometry (plane-induced homography). | superseded by `camera_mount_from_depth.py` | 2026-10-09 |
+| `field/camera_mount_from_depth.py` | Front-camera (D435) mount from its own depth stream: height above the ground and tilt, per session. | current | 2026-10-11 |
+| `field/check_front_camera_calibration.py` | Validate one or more D435 mount calibrations on REAL session-3 frames (read-only; nothing is modified). | diagnostic | 2026-10-11 |
+| `field/compare_front_drone_pixels.py` | Pixel-by-pixel check: is the FRONT-camera patch the same ground as the DRONE patch? | diagnostic (per-patch matching limited, see EXPLAINED.jpg) | 2026-10-11 |
+| `field/cut_front_camera_patches.py` | Front-camera (UGV, D435) bird's-eye-view patches at the SAME ground spots as the drone patches. | current | 2026-10-09 |
+| `field/estimate_camera_mount.py` | Estimate the D435 mount (height, pitch, roll) of ONE session from its own straight-drive frames, by decomposing the ground-plane homography between frames 0.4 s apart (me | current (cross-check of the depth mount) | 2026-10-11 |
+| `field/front_camera_model.py` | D435 colour-camera mount model for the Jackal (shared by the BEV patch cutter and the calibration check). | current | 2026-10-11 |
+| `field/strip_align_front_drone.py` | Front camera vs drone over STRIPS: is the front bird's-eye view where we think it is? | diagnostic | 2026-10-11 |
+
+### 6.5 LiDAR and session registration
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/build_lidar_patch_features.py` | Extract PRE-TRAVERSAL VLP-16 geometry at saved 1.5 m Jackal patch locations. | current | 2026-10-11 |
+| `field/check_registration_bev.py` | Ground-level check of the LiDAR session registration: s1 front-camera bird's-eye view vs the s3 drone mosaic. | diagnostic | 2026-10-11 |
+| `field/lidar_baseline_eval.py` | C3 evaluation (PROTOCOL.md Addendum H): LiDAR geometry -> Mz (and Mω, secondary), REAL Jackal. | current | 2026-10-11 |
+| `field/lidar_patch_features.py` | C3: LiDAR geometry features per label patch, from scans taken BEFORE the robot reaches the patch (look-ahead), so they are pre-drive inputs. | current | 2026-10-11 |
+| `field/refine_registration_paint.py` | Refine the s1 → s3 R1 LiDAR registration per window with ROAD PAINT seen by the s1 front camera and the s3 drone mosaic. | kept for the record — did not work (knowledge base 2026-10-11) | 2026-10-11 |
+| `field/register_sessions_lidar.py` | Register session-1/2 drives into a session-3 odometry frame with the VLP-16 LiDAR. | current | 2026-10-11 |
+
+### 6.6 Data audit and inspection
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/annotate_frames.py` | Every frame of the session-3 videos, annotated, so a person can see where each patch comes from. | current | 2026-10-11 |
+| `field/audit_camera_imu_lag.py` | Data audit, part B: is the D435 colour frame stamp in time with the robot? | current | 2026-10-11 |
+| `field/audit_sites_driving.py` | Data audit, part C: where each session drove, how, and whether the label scale agrees. | current | 2026-10-11 |
+| `field/audit_stream_timing.py` | Data audit, part A: timing of every recorded stream, per recording. | current | 2026-10-11 |
+| `field/energy_audit.py` | C4 energy telemetry audit for the REAL Jackal j100_0751 (closing plan, 2026-10-11). | current | 2026-10-11 |
+
+### 6.7 Evaluation, routes, figures
+
+| File | What it does | Status | Added |
+|---|---|---|---|
+| `field/analyze_outdoor_session.py` | Analyse a cleaned outdoor session (output of extract_outdoor_session.py tables). | current (sessions 1-2) | 2026-09-28 |
+| `field/bag_signal_audit.py` | Read-only signal audit of a Jackal rosbag2 (sqlite3): per-topic header rates, gaps and header-vs-recording offsets; IMU stationary statistics and acc-z power by band; Bat | current (sessions 1-2) | 2026-09-28 |
+| `field/bag_tf_dump.py` | Read-only dump of every distinct TF edge (tf and tf_static) in a rosbag2. | current (sessions 1-2) | 2026-09-28 |
+| `field/build_prior_map_dataset.py` | Prior-map dataset v5: s3 drone-mosaic patches + robot labels from all three sessions. | current | 2026-10-11 |
+| `field/check_outdoor_tables.py` | Independent read-only checks on clean_v1 tables of bag 20260926T175216Z_s1_lane20m_passes (numpy only). | current (sessions 1-2) | 2026-10-04 |
+| `field/compare_real_sim_labels.py` | Compare REAL Jackal patch labels (build_outdoor_patch_labels.py) with the SIMULATION labels of the Fortin reproduction (HERCULES Husky on spawned rock/gravel/smooth strip | current (sessions 1-2) | 2026-10-04 |
+| `field/compare_sessions.py` | Grass (session 2) vs asphalt (session 1) label comparison, separating the slope (out vs back) from the surface. | current (sessions 1-2) | 2026-10-04 |
+| `field/eval_prior_map.py` | Evaluate the prior-map cross-day test (PROTOCOL.md Addendum I). | current | 2026-10-11 |
+| `field/lane_drive_operator.py` | Operator-started straight lane pass for the Jackal (HUMAN MUST START AND SUPERVISE). | current (sessions 1-2) | 2026-09-28 |
+| `field/planner_eval_cross_day.py` | Offline planner evaluation with MEASURED outcomes from other days (closing plan 3.4). | current | 2026-10-11 |
+| `field/real_costmap_routes.py` | Predicted-vibration cost map along a REAL drone-surveyed corridor + least-cost vs shortest routes (offline only). | current | 2026-10-09 |
+| `field/route_level_prior_map.py` | Route-level outcomes with the drone PRIOR MAP (Addendum I, route part). | current | 2026-10-11 |
+| `field/route_sheet.py` | C5 route sheet: P0 (shortest) vs P2 (drone-prior, lowest predicted vibration) on a session-3 corridor, after the OFFLINE SAFETY GATE of PROTOCOL.md Addendum G. | current | 2026-10-11 |
+| `field/s3_fusion_sensitivity_report.py` | Addendum E results: (B1) ensemble of drone + front predictions, (B2) fused drone/front input, (C) camera-mount sensitivity. | current | 2026-10-10 |
+| `field/s3_result_figures.py` | Scores table + figures for the REAL session-3 drone-patch results (v3, PROTOCOL.md Addendum B). | current | 2026-10-09 |
+| `field/s3_route_figure.py` | Paper-Fig.-5-style figure for one REAL session-3 corridor: drone map, predicted cost maps (Mz, Mω, Mp) with the shortest route and each metric's least-cost route, plus a  | current | 2026-10-10 |
+| `field/s3_route_level_and_slope.py` | PROTOCOL.md Addendum F, parts 2 and 3 (REAL session-3 data). | current | 2026-10-10 |
+| `field/s3_table1_report.py` | Paper Table I / Fig. | current | 2026-10-10 |
+
 ## 7. Legacy — do not use for new captures
 
 Kept as a record. The reason for each comes from `docs/CODEBASE_MAP.md` and the audit.
@@ -189,6 +303,8 @@ Kept as a record. The reason for each comes from `docs/CODEBASE_MAP.md` and the 
 | `trim_to_clean_segment.py` | Keeps the longest gap-free IMU segment; **edits the capture in place** (originals saved as `.fulltake`) | pre-resampling IMU clean-up | any |
 | `split_capture_clean_segments.py` | One staged view per clean IMU segment (symlinked frames) | same | any |
 | `dedupe_imu.py` | Collapses repeated IMU polls; **rewrites `Husky1/imu.txt` in place** (backup `imu_raw_polled.txt`) | same (thread-poller era) | any |
+| `run_cesium_cold_test.py` | Cold-start test of the Husky on the Cesium city map (HERCULES Python client) | Cesium/CityMap era, superseded by Rural Australia (RA01) | HERCULES venv |
+| `test_husky_physics.py` | Issue-1 check: Husky Chaos-vehicle drift on Cesium terrain with zero input for 30 s | Cesium/CityMap era; the physics issue is recorded in the knowledge base | HERCULES venv |
 
 ## 8. One-off experiments and environment builders
 
