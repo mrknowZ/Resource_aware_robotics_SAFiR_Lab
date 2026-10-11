@@ -275,3 +275,28 @@
   (P2 vs shortest: Mz +0.001). The testable domain is one road plus a little grass, so routes differ only within a
   surface.
 - Evidence: `results/20261011_prior_map_cross_day/`, `results/20261011_planner_cross_day/`.
+
+### Same-spot Mz disagreement is mostly position drift, driving and direction, not "random" labels (2026-10-11)
+- **Correction:** the data audit said labels "barely repeat" (r 0.08–0.30). That was too strong.
+  `scripts/field/repeatability_drivers.py` splits within-day same-spot pairs (< 0.5 m, different passes):
+  - **s3 R1 (mixed surfaces):** passes within 2 min agree r = 0.89; passes > 5 min apart r = 0.28. Odometry drift
+    makes a "same spot" far apart in time a different spot.
+  - **s1 (asphalt):** |ΔMz| grows with acceleration (Spearman 0.44), speed variation (0.40), speed difference
+    (0.36) and turning (0.35). Steadily driven pairs differ less (median 0.089 vs 0.141), still close to random
+    asphalt pairs (0.103): asphalt has little true variation to repeat.
+  - **s2 (grass slope):** not driving-related (Spearman ≤ 0); 85 % steady. Same-direction pairs differ about half
+    as much as opposite-direction ones (0.108 vs 0.195): uphill vs downhill matters.
+- **Fix for future data:** steady speed, repeated passes in the SAME direction, accurate position (cones / markers
+  seen by the drone, or RTK), and direction/slope recorded as an input.
+- Evidence: `results/20261011_repeatability/RESULTS.md`.
+
+### Clean (steady-driving) labels do not reveal within-surface skill (2026-10-11, Addendum J)
+- **Test:** only steady label windows (no speed change, acceleration, turning or joystick change); 1 468 of 2 068
+  patches. J1 within s3 (40 m blocks), J2 cross-day; DINOv2, DINOv3, ResNet18, 3 seeds, GPU.
+- **Result:**
+  - every model beats the constant (Mz and Mω, both tests);
+  - none beats the surface oracle (J1 inconclusive, J2 FAIL);
+  - within-surface ranking Spearman ≤ 0.23.
+- **Meaning:** removing driving artefacts from the labels does not change the conclusion; the drone image tells the
+  surface type, not the within-surface vibration.
+- Evidence: `results/20261011_clean_label_retrain/RESULTS.md`.

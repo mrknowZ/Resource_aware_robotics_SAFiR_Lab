@@ -1,0 +1,82 @@
+{
+  "n_tested": 897,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.06827425640066069,
+  "constant": {
+    "n": 897,
+    "rmse": 0.06983119093740003,
+    "mae": 0.056242409258374475
+  },
+  "models": {
+    "dinov2": {
+      "rmse_mean_over_seeds": 0.032287427036309484,
+      "mae_mean_over_seeds": 0.024387321298915677,
+      "rmse_norm_mean_over_seeds": 0.12450324696837804,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 897,
+          "rmse": 0.032159947674415934,
+          "mae": 0.024065466297643223,
+          "rmse_norm": 0.12401167498714352
+        },
+        {
+          "seed": 1,
+          "n": 897,
+          "rmse": 0.03208992174340998,
+          "mae": 0.024369620520060167,
+          "rmse_norm": 0.12374164864616502
+        },
+        {
+          "seed": 2,
+          "n": 897,
+          "rmse": 0.03261241169110252,
+          "mae": 0.024726877079043644,
+          "rmse_norm": 0.12575641727182557
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 525,
+        "val": 46,
+        "test": 897
+      },
+      "norm": {
+        "min": 0.05778,
+        "max": 0.31711,
+        "constant": 0.10504900952380952
+      },
+      "constant": {
+        "n": 897,
+        "rmse": 0.06983119093740003,
+        "mae": 0.056242409258374475
+      },
+      "models": {
+        "dinov2_s0": {
+          "rmse": 0.032159947674415934,
+          "best_epoch": 92,
+          "wall_s": 1.0749552249908447
+        },
+        "dinov2_s1": {
+          "rmse": 0.03208992174340998,
+          "best_epoch": 87,
+          "wall_s": 1.0239033699035645
+        },
+        "dinov2_s2": {
+          "rmse": 0.03261241169110252,
+          "best_epoch": 71,
+          "wall_s": 0.9421496391296387
+        }
+      }
+    }
+  ],
+  "wall_s": 64.8345890045166,
+  "gpu_yield_wait_s": 60.10150671005249
+}

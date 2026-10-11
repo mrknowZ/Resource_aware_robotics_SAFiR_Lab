@@ -298,3 +298,18 @@ three sessions.
 - **Interpretation fixed now:**
   - beating the constant but not the oracle = surface-level transfer only;
   - registration error (±1 m) can only blur within-surface detail, not the surface level.
+
+## Addendum J — clean-label retraining (registered 2026-10-11, BEFORE training)
+- **Why:** same-spot readings differ partly because of driving: acceleration, speed change and turning on asphalt
+  (`results/20261011_repeatability/RESULTS.md`).
+- **Data:** dataset v5 (prior-map patches, all sessions) keeping only STEADY windows: v_cv < 0.10,
+  acc_max < 0.5 m/s², yaw rate < 10 °/s, joystick range < 0.05 m/s (readings from `verify_label_windows.py`)
+  → `datasets/20261011_prior_map_v6_steady`.
+- **Tests:**
+  - (J1) within s3: 5 folds grouped by 40 m blocks;
+  - (J2) cross-day: train s3 → test s1 + s2.
+- **Models:** DINOv2, DINOv3, ResNet18; 3 seeds; 100 epochs; GPU. **Targets:** Mz (primary), Mω.
+- **Baselines and statistics:** as in Addendum I (constant, surface oracle; cluster bootstrap over 10 m stretches).
+- **Decision fixed now:**
+  - if a model beats the surface oracle (whole CI < 0), cleaner labels expose within-surface skill;
+  - if not, the surface-level conclusion stands with clean labels too.

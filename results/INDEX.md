@@ -104,20 +104,22 @@ Columns:
 | `20261010_s3_front_camera` | 2026-10-10 | Results — paper Table I, Fig. 3 and Fig. 4 on REAL Jackal data (session 3), trained 2026-10-10 [RESULTS.md] | - | 195/978 | no |
 | `20261010_s3_geometry` | 2026-10-10 | no summary file | - | 4/4 | no |
 | `20261010_s3_route_level` | 2026-10-10 | Route-level predictions and exploratory drone slope (Addendum F, parts 2–3) — REAL data [RESULTS.md] | exploratory | 2/2 | no |
-| `20261011_camera_calibration_check` | 2026-10-11 | 20261011_camera_calibration_check [README.md] | - | 4/5 | yes |
-| `20261011_camera_from_depth` | 2026-10-11 | 20261011_camera_from_depth [README.md] | - | 2/3 | yes |
-| `20261011_data_audit` | 2026-10-11 | 20261011_data_audit: **What:** Audit of all three real sessions: stream timing, camera/odometry vs IMU lag, site overlap, label repeatability, LiDAR mount, BEV content. [README.md] | - | 13/14 | yes |
+| `20261011_camera_calibration_check` | 2026-10-11 | 20261011_camera_calibration_check [README.md] | - | 5/5 | yes |
+| `20261011_camera_from_depth` | 2026-10-11 | 20261011_camera_from_depth [README.md] | - | 3/3 | yes |
+| `20261011_clean_label_retrain` | 2026-10-11 | Clean-label retraining (Addendum J) — REAL Jackal [RESULTS.md] | - | 0/293 | yes |
+| `20261011_data_audit` | 2026-10-11 | 20261011_data_audit: **What:** Audit of all three real sessions: stream timing, camera/odometry vs IMU lag, site overlap, label repeatability, LiDAR mount, BEV content. [README.md] | - | 14/14 | yes |
 | `20261011_energy_audit` | 2026-10-11 | C4 energy telemetry audit — REAL Jackal j100_0751, sessions 1–3 (2026-10-11) [README.md] | - | 2/2 | yes |
-| `20261011_final_report` | 2026-10-11 | 20261011_final_report: **What:** Draft final report of the project (real-data results), for the supervisor. [README.md] | - | 2/3 | yes |
-| `20261011_front_drone_pixel_check` | 2026-10-11 | 20261011_front_drone_pixel_check [README.md] | - | 7/8 | yes |
-| `20261011_independent_sites` | 2026-10-11 | Independent-site tests from EXISTING data (C1-front, C3) — REAL Jackal, 2026-10-11 [RESULTS.md] | - | 34/110 | yes |
-| `20261011_lidar_baseline` | 2026-10-11 | C3 — LiDAR geometry → Mz, REAL Jackal (Addendum H) [RESULTS.md] | - | 6/7 | yes |
-| `20261011_outcome_labels` | 2026-10-11 | 20261011_outcome_labels: **What:** Per-segment and per-patch outcome labels for all four recordings, with LiDAR obstacle distance and discovered area. [README.md] | - | 13/18 | yes |
-| `20261011_planner_cross_day` | 2026-10-11 | Planner evaluated with outcomes MEASURED on other days (REAL, offline) [RESULTS.md] | - | 2/3 | yes |
-| `20261011_prior_map_cross_day` | 2026-10-11 | Prior-map cross-day test (Addendum I) — REAL Jackal, 2026-10-11 [RESULTS.md] | - | 60/124 | yes |
-| `20261011_route_test_prep` | 2026-10-11 | 20261011_route_test_prep: **What:** C5 preparation: shortest vs drone-prior route sheet after an offline safety gate (nothing sent to a robot). [README.md] | - | 2/3 | yes |
-| `20261011_session_registration` | 2026-10-11 | 20261011_session_registration [README.md] | - | 39/40 | yes |
-| `20261011_status_figure` | 2026-10-11 | 20261011_status_figure: **What:** One-page project status in plain words (for meetings). [README.md] | - | 2/3 | yes |
+| `20261011_final_report` | 2026-10-11 | 20261011_final_report: **What:** Draft final report of the project (real-data results), for the supervisor. [README.md] | - | 3/3 | yes |
+| `20261011_front_drone_pixel_check` | 2026-10-11 | 20261011_front_drone_pixel_check [README.md] | - | 8/8 | yes |
+| `20261011_independent_sites` | 2026-10-11 | Independent-site tests from EXISTING data (C1-front, C3) — REAL Jackal, 2026-10-11 [RESULTS.md] | - | 35/110 | yes |
+| `20261011_lidar_baseline` | 2026-10-11 | C3 — LiDAR geometry → Mz, REAL Jackal (Addendum H) [RESULTS.md] | - | 7/7 | yes |
+| `20261011_outcome_labels` | 2026-10-11 | 20261011_outcome_labels: **What:** Per-segment and per-patch outcome labels for all four recordings, with LiDAR obstacle distance and discovered area. [README.md] | - | 14/18 | yes |
+| `20261011_planner_cross_day` | 2026-10-11 | Planner evaluated with outcomes MEASURED on other days (REAL, offline) [RESULTS.md] | - | 3/3 | yes |
+| `20261011_prior_map_cross_day` | 2026-10-11 | Prior-map cross-day test (Addendum I) — REAL Jackal, 2026-10-11 [RESULTS.md] | - | 61/124 | yes |
+| `20261011_repeatability` | 2026-10-11 | Same spot, different vibration: is it the driving? (REAL, within-day pairs) [RESULTS.md] | artefact | 0/4 | yes |
+| `20261011_route_test_prep` | 2026-10-11 | 20261011_route_test_prep: **What:** C5 preparation: shortest vs drone-prior route sheet after an offline safety gate (nothing sent to a robot). [README.md] | - | 3/3 | yes |
+| `20261011_session_registration` | 2026-10-11 | 20261011_session_registration [README.md] | - | 40/40 | yes |
+| `20261011_status_figure` | 2026-10-11 | 20261011_status_figure: **What:** One-page project status in plain words (for meetings). [README.md] | - | 3/3 | yes |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -126,4 +128,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-107 folders.
+109 folders.

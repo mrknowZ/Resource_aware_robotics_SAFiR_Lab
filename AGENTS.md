@@ -13,6 +13,8 @@
    `docs/audit/`.
 2. **`docs/knowledge_base/`** — every problem already solved (symptom → cause →
    fix → where → evidence). **Check it before diagnosing anything.**
+   Start with `docs/knowledge_base/MISTAKES_AND_LESSONS.md`: past mistakes and the
+   rule that prevents each.
 3. **Graphify** (`graphify-out/COMPASS.md`, `graph.compact.txt`) — navigate the
    code; rules in "Graphify and Git Workflow" below.
 4. **Multiple agents:** roles in `.claude/agents/`, rules for parallel work in

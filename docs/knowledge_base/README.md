@@ -7,6 +7,7 @@ Each entry: **Symptom → Cause → Fix → Where → Evidence.**
 
 | File | Covers |
 |---|---|
+| **[MISTAKES_AND_LESSONS.md](MISTAKES_AND_LESSONS.md)** | **Read first: every mistake so far (analysis and field) and the rule that prevents it** |
 | [simulator.md](simulator.md) | Unreal / Cesium / AirSim behaviour: throttling, clocks, falling through the world, sleeping physics, crashes |
 | [capture.md](capture.md) | Drone, Husky driving, placement, loggers, gates |
 | [data_pipeline.md](data_pipeline.md) | Import, IMU derivation, labels, patches, dataset building |

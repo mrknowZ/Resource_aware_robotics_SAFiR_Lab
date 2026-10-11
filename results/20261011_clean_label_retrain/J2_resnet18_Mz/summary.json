@@ -1,0 +1,82 @@
+{
+  "n_tested": 897,
+  "metric": "Mz",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.22642798196509756,
+  "constant": {
+    "n": 897,
+    "rmse": 0.25172683896303666,
+    "mae": 0.22133257172585874
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.21827459825580967,
+      "mae_mean_over_seeds": 0.1768815608306564,
+      "rmse_norm_mean_over_seeds": 0.17224408814100697,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 897,
+          "rmse": 0.21971944529143575,
+          "mae": 0.1770340718825379,
+          "rmse_norm": 0.17338424078425219
+        },
+        {
+          "seed": 1,
+          "n": 897,
+          "rmse": 0.22123815882280323,
+          "mae": 0.17751521694430172,
+          "rmse_norm": 0.17458268269846536
+        },
+        {
+          "seed": 2,
+          "n": 897,
+          "rmse": 0.21386619065319004,
+          "mae": 0.17609539366512958,
+          "rmse_norm": 0.16876534094030338
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 525,
+        "val": 46,
+        "test": 897
+      },
+      "norm": {
+        "min": 0.17636,
+        "max": 1.4436,
+        "constant": 0.5093438476190477
+      },
+      "constant": {
+        "n": 897,
+        "rmse": 0.25172683896303666,
+        "mae": 0.22133257172585874
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.21971944529143575,
+          "best_epoch": 11,
+          "wall_s": 32.736531257629395
+        },
+        "resnet18_s1": {
+          "rmse": 0.22123815882280323,
+          "best_epoch": 87,
+          "wall_s": 77.91271948814392
+        },
+        "resnet18_s2": {
+          "rmse": 0.21386619065319004,
+          "best_epoch": 40,
+          "wall_s": 102.57305145263672
+        }
+      }
+    }
+  ],
+  "wall_s": 214.10693907737732,
+  "gpu_yield_wait_s": 20.036181449890137
+}

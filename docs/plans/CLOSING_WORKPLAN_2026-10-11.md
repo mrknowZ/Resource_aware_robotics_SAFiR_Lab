@@ -66,7 +66,11 @@ Inputs from the user (2026-10-11):
     They need filtering before use.
 
 ### Phase 2 — paper results on clean data (13–15 Oct)
-- ⬜ 2.1 Label repeatability / noise ceiling (same spot: same day, other day, other direction).
+- ✅ 2.1 Label repeatability (`results/20261011_repeatability/`):
+  - driving changes (asphalt), up/downhill direction (slope) and position drift explain the differences;
+  - passes within 2 min agree r 0.89.
+- ✅ 2.1b Clean-label retraining (Addendum J, `results/20261011_clean_label_retrain/`): still no skill beyond the
+  surface type.
 - ⬜ 2.2 Error vs distance to training (drone + front), with constant and surface-oracle baselines.
 - ✅ 2.3 Prior-map cross-day test (Addendum I, GPU, 3 models × 3 targets × 3 seeds;
   `results/20261011_prior_map_cross_day/RESULTS.md`):

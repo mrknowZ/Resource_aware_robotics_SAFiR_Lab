@@ -1,45 +1,46 @@
 # [main() & main()] Cluster
 
-> 46 nodes · cohesion 0.08
+> 55 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- [paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L1) (21 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L459) (21 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_final_train.py#L32) (18 connections)
-- [test_paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L1) (15 connections)
-- [train_one()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L337) (13 connections)
-- [dino_extractor()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L307) (9 connections)
-- [load_samples()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L119) (9 connections)
-- [make_kfold()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L236) (8 connections)
-- [to_model_input()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L225) (8 connections)
-- [ImageStore](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L197) (7 connections)
-- [make_explicit_folds()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L260) (7 connections)
-- [sha256_file()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L100) (7 connections)
-- [_val_split()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L252) (6 connections)
-- [wait_for_gpu()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L73) (6 connections)
-- [blur_vertical()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L183) (5 connections)
-- [test_paper_table1_paired_comparison()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L214) (5 connections)
-- [hash_rank()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L114) (4 connections)
-- [vertical_gaussian_kernel()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L175) (4 connections)
-- [git_state()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L104) (3 connections)
-- [predict_resnet()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L328) (3 connections)
-- [resnet18_model()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L302) (3 connections)
-- [_resolve()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L168) (3 connections)
-- [test_blur_table_geometry()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L188) (3 connections)
-- [test_fixture_refused_without_flag()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L97) (3 connections)
-- [test_kfold_grouped_deterministic_and_order_independent()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L47) (3 connections)
-- *... and 21 more nodes in this community*
+- [build_test_track.py](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L1) (22 connections)
+- [.pose()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L49) (17 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L395) (13 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L67) (13 connections)
+- [ground_survey()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L175) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py#L47) (6 connections)
+- [Rec](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L35) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py#L79) (5 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L65) (5 connections)
+- [collision_z()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L284) (4 connections)
+- [depth_points()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L157) (4 connections)
+- [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L126) (4 connections)
+- [move_drone()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L141) (4 connections)
+- [place_strip()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L345) (4 connections)
+- [place()](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py#L59) (4 connections)
+- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L36) (4 connections)
+- [clear_vehicle()](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py#L47) (4 connections)
+- [_blocked()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L280) (3 connections)
+- [collision_survey()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L298) (3 connections)
+- [imu_rate()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L381) (3 connections)
+- [ned_to_geopoint()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L272) (3 connections)
+- [ground_H()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L62) (3 connections)
+- [.img()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L54) (3 connections)
+- [check_front_camera_calibration.py](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L1) (3 connections)
+- [hercules_preflight_clear_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py#L1) (3 connections)
+- *... and 30 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class ImageStore {
-        +paper_protocol_cv.py()
+    class Rec {
+        +check_front_camera_calibration.py()
         +.__init__()
-        +.add()
-        +.stack()
+        +.pose()
+        +.img()
+        +.straight()
     }
 ```
 
@@ -49,14 +50,18 @@ classDiagram
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/paper_final_train.py](file:///home/holetown/resource_aware_exploration/scripts/paper_final_train.py)
-- [/home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py)
+- [/home/holetown/resource_aware_exploration/scripts/build_test_track.py](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py)
+- [/home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py](file:///home/holetown/resource_aware_exploration/scripts/capture_landscape_runs.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py)
+- [/home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py)
+- [/home/holetown/resource_aware_exploration/scripts/pin_until_ground.py](file:///home/holetown/resource_aware_exploration/scripts/pin_until_ground.py)
+- [/home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py)
 
 ## Audit Trail
 
-- EXTRACTED: 152 (68%)
-- INFERRED: 73 (32%)
+- EXTRACTED: 158 (77%)
+- INFERRED: 46 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

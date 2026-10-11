@@ -1,0 +1,82 @@
+{
+  "n_tested": 897,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.06827425640066069,
+  "constant": {
+    "n": 897,
+    "rmse": 0.06983119093740003,
+    "mae": 0.056242409258374475
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 0.031738612466000085,
+      "mae_mean_over_seeds": 0.020280409545276445,
+      "rmse_norm_mean_over_seeds": 0.12238696821038864,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 897,
+          "rmse": 0.03063262589738011,
+          "mae": 0.020075814766827682,
+          "rmse_norm": 0.11812218369405819
+        },
+        {
+          "seed": 1,
+          "n": 897,
+          "rmse": 0.03276718271815113,
+          "mae": 0.021387891085116316,
+          "rmse_norm": 0.12635322838912247
+        },
+        {
+          "seed": 2,
+          "n": 897,
+          "rmse": 0.031816028782469016,
+          "mae": 0.01937752278388533,
+          "rmse_norm": 0.12268549254798525
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 525,
+        "val": 46,
+        "test": 897
+      },
+      "norm": {
+        "min": 0.05778,
+        "max": 0.31711,
+        "constant": 0.10504900952380952
+      },
+      "constant": {
+        "n": 897,
+        "rmse": 0.06983119093740003,
+        "mae": 0.056242409258374475
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 0.03063262589738011,
+          "best_epoch": 92,
+          "wall_s": 127.08896398544312
+        },
+        "resnet18_s1": {
+          "rmse": 0.03276718271815113,
+          "best_epoch": 71,
+          "wall_s": 65.78134775161743
+        },
+        "resnet18_s2": {
+          "rmse": 0.031816028782469016,
+          "best_epoch": 40,
+          "wall_s": 40.846261501312256
+        }
+      }
+    }
+  ],
+  "wall_s": 234.6059606075287,
+  "gpu_yield_wait_s": 40.05639362335205
+}

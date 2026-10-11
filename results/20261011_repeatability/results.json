@@ -1,0 +1,258 @@
+{
+ "s1": {
+  "pairs": 159,
+  "steady_share": 0.71,
+  "random_same_surface": {
+   "r": -0.02,
+   "med_abs_dMz": 0.103
+  },
+  "subsets": {
+   "all pairs": {
+    "n": 159,
+    "r": 0.26,
+    "med_abs_dMz": 0.101
+   },
+   "both steady": {
+    "n": 53,
+    "r": 0.17,
+    "med_abs_dMz": 0.089
+   },
+   "not both steady": {
+    "n": 106,
+    "r": 0.32,
+    "med_abs_dMz": 0.141
+   },
+   "same direction": {
+    "n": 14,
+    "r": -0.85,
+    "med_abs_dMz": 0.19
+   },
+   "opposite direction": {
+    "n": 145,
+    "r": 0.29,
+    "med_abs_dMz": 0.099
+   },
+   "same direction + both steady": {
+    "n": 0
+   },
+   "within 2 min (little odometry drift)": {
+    "n": 0
+   },
+   "more than 5 min apart": {
+    "n": 33,
+    "r": 0.01,
+    "med_abs_dMz": 0.109
+   },
+   "same dir + steady + within 2 min": {
+    "n": 0
+   },
+   "centres < 0.2 m apart": {
+    "n": 22,
+    "r": 0.15,
+    "med_abs_dMz": 0.09
+   }
+  },
+  "spearman_abs_dMz_vs": {
+   "speed difference": 0.36467637926916646,
+   "speed variation (max of pair)": 0.3974564127059948,
+   "acceleration (max)": 0.44018688798662525,
+   "turn rate (max)": 0.34518449964174835,
+   "joystick range (max)": 0.13579531884404109,
+   "heading difference": 0.02137270121805589,
+   "time between passes": -0.3180170766658706,
+   "centre distance": 0.08323978982565083
+  }
+ },
+ "s2": {
+  "pairs": 254,
+  "steady_share": 0.85,
+  "random_same_surface": {
+   "r": -0.02,
+   "med_abs_dMz": 0.197
+  },
+  "subsets": {
+   "all pairs": {
+    "n": 254,
+    "r": 0.02,
+    "med_abs_dMz": 0.188
+   },
+   "both steady": {
+    "n": 205,
+    "r": 0.01,
+    "med_abs_dMz": 0.188
+   },
+   "not both steady": {
+    "n": 49,
+    "r": 0.13,
+    "med_abs_dMz": 0.172
+   },
+   "same direction": {
+    "n": 16,
+    "r": -0.04,
+    "med_abs_dMz": 0.108
+   },
+   "opposite direction": {
+    "n": 230,
+    "r": 0.02,
+    "med_abs_dMz": 0.195
+   },
+   "same direction + both steady": {
+    "n": 16,
+    "r": -0.04,
+    "med_abs_dMz": 0.108
+   },
+   "within 2 min (little odometry drift)": {
+    "n": 134,
+    "r": -0.2,
+    "med_abs_dMz": 0.188
+   },
+   "more than 5 min apart": {
+    "n": 33,
+    "r": -0.15,
+    "med_abs_dMz": 0.272
+   },
+   "same dir + steady + within 2 min": {
+    "n": 0
+   },
+   "centres < 0.2 m apart": {
+    "n": 38,
+    "r": -0.24,
+    "med_abs_dMz": 0.178
+   }
+  },
+  "spearman_abs_dMz_vs": {
+   "speed difference": -0.17123833131646732,
+   "speed variation (max of pair)": -0.13735205326723138,
+   "acceleration (max)": -0.24443354136650144,
+   "turn rate (max)": -0.1277296801512924,
+   "joystick range (max)": -0.036770426947038505,
+   "heading difference": 0.07283601872481586,
+   "time between passes": 0.12996684528593422,
+   "centre distance": 0.007191515615302795
+  }
+ },
+ "s3r1": {
+  "pairs": 93,
+  "steady_share": 0.52,
+  "random_same_surface": {
+   "r": 0.02,
+   "med_abs_dMz": 0.192
+  },
+  "subsets": {
+   "all pairs": {
+    "n": 93,
+    "r": 0.64,
+    "med_abs_dMz": 0.089
+   },
+   "both steady": {
+    "n": 29,
+    "r": -0.0,
+    "med_abs_dMz": 0.059
+   },
+   "not both steady": {
+    "n": 64,
+    "r": 0.58,
+    "med_abs_dMz": 0.123
+   },
+   "same direction": {
+    "n": 14,
+    "r": -0.45,
+    "med_abs_dMz": 0.226
+   },
+   "opposite direction": {
+    "n": 72,
+    "r": 0.69,
+    "med_abs_dMz": 0.081
+   },
+   "same direction + both steady": {
+    "n": 0
+   },
+   "within 2 min (little odometry drift)": {
+    "n": 41,
+    "r": 0.89,
+    "med_abs_dMz": 0.081
+   },
+   "more than 5 min apart": {
+    "n": 39,
+    "r": 0.28,
+    "med_abs_dMz": 0.089
+   },
+   "same dir + steady + within 2 min": {
+    "n": 0
+   },
+   "centres < 0.2 m apart": {
+    "n": 8,
+    "r": 0.42,
+    "med_abs_dMz": 0.08
+   }
+  },
+  "spearman_abs_dMz_vs": {
+   "speed difference": 0.3706245710363761,
+   "speed variation (max of pair)": 0.19439885410760643,
+   "acceleration (max)": 0.16129032258064513,
+   "turn rate (max)": 0.36458177911730466,
+   "joystick range (max)": 0.10598012592879949,
+   "heading difference": -0.35588314284861683,
+   "time between passes": 0.169272776103369,
+   "centre distance": -0.08865745576079494
+  }
+ },
+ "s3r2": {
+  "pairs": 14,
+  "steady_share": 0.53,
+  "random_same_surface": {
+   "r": -0.0,
+   "med_abs_dMz": 0.153
+  },
+  "subsets": {
+   "all pairs": {
+    "n": 14,
+    "r": -0.34,
+    "med_abs_dMz": 0.155
+   },
+   "both steady": {
+    "n": 5
+   },
+   "not both steady": {
+    "n": 9,
+    "r": 0.05,
+    "med_abs_dMz": 0.241
+   },
+   "same direction": {
+    "n": 0
+   },
+   "opposite direction": {
+    "n": 14,
+    "r": -0.34,
+    "med_abs_dMz": 0.155
+   },
+   "same direction + both steady": {
+    "n": 0
+   },
+   "within 2 min (little odometry drift)": {
+    "n": 14,
+    "r": -0.34,
+    "med_abs_dMz": 0.155
+   },
+   "more than 5 min apart": {
+    "n": 0
+   },
+   "same dir + steady + within 2 min": {
+    "n": 0
+   },
+   "centres < 0.2 m apart": {
+    "n": 2
+   }
+  },
+  "spearman_abs_dMz_vs": {
+   "speed difference": -0.07252747252747253,
+   "speed variation (max of pair)": 0.6175824175824175,
+   "acceleration (max)": 0.178021978021978,
+   "turn rate (max)": 0.8593406593406594,
+   "joystick range (max)": NaN,
+   "heading difference": -0.14725274725274726,
+   "time between passes": 0.6747252747252748,
+   "centre distance": 0.410989010989011
+  }
+ }
+}

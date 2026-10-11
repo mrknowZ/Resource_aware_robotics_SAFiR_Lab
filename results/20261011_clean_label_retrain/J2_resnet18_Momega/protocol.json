@@ -1,0 +1,78 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261011_prior_map_v6_steady/dataset.json",
+      "sha256": "ab6fd8a1d831be9439c0f6c3eab9d0fcb5af20579fca83d66bdf74af49c7a124",
+      "domain": "real",
+      "n_samples": 1468,
+      "units": null
+    }
+  ],
+  "out": "results/20261011_clean_label_retrain/J2_resnet18_Momega",
+  "metric": "Momega",
+  "models": [
+    "resnet18"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "n_folds": 5,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "site_id",
+  "folds_json": "datasets/20261011_prior_map_v6_steady/folds_cross_day.json",
+  "views_field": null,
+  "blur_sigma_px": 0.0,
+  "record_fields": [
+    "session",
+    "recording",
+    "terrain",
+    "block40"
+  ],
+  "test_all_views": false,
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "threads": 4,
+  "allow_fixture": false,
+  "note": "addendum J clean labels J2",
+  "no_yield": false,
+  "git_commit": "a46b25086299116d4db0d88b2f1c37ebd810ecd4",
+  "git_dirty_tracked": true,
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "resnet_weights_sha256": "00e583c4b35a6b6713aedaa8d6760416a2e2d43620d15adce8bec3e2377c0267",
+  "source_sha256": "b478264719da4fe6281fdb608a2c47c07bf304602638c9a58847f803886c0faa",
+  "torch": "2.10.0+cu128",
+  "n_samples": 1468,
+  "n_unique_images": 1468,
+  "stored_patch_shape": [
+    3,
+    128,
+    128
+  ],
+  "views_per_sample": {
+    "min": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "protocol": {
+    "backbone_resnet18": "ImageNet init (local weights), fully fine-tuned; head 512-256-64-1 + sigmoid",
+    "backbone_dino": "frozen, mean-pooled patch tokens standardised on the training split; head 384-256-64-1 + sigmoid",
+    "optimizer": "Adam",
+    "loss": "MSE on train-min-max-normalised labels",
+    "label_normalisation": "min-max over the fold training split (90 % part) only",
+    "pixel_preprocessing": "stored patch -> optional vertical blur -> antialiased bilinear resize -> ImageNet mean/std",
+    "selection": "best validation RMSE (normalised) over a fixed number of epochs; test never used",
+    "constant_baseline": "mean of the fold training labels",
+    "folds": "explicit (--folds-json)",
+    "view_sampling": "canonical image only",
+    "eval_view": "canonical image"
+  }
+}

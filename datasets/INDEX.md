@@ -198,4 +198,5 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261011_jackal_s2_front_rawmount | real | 432 | not cited | - |
 | 20261011_prior_map_patches | - | - | not cited | - |
 | 20261011_prior_map_v5 | real | 2068 | in use | 20261008_jackal_s3_drone_patches, 20261011_prior_map_cross_day |
+| 20261011_prior_map_v6_steady | real | 1468 | in use | 20261008_jackal_s3_drone_patches, 20261011_clean_label_retrain |
 | field | - | - | raw | 20260914_field_desktop_validation, 20260914_m1_m3_software_readiness, 20260921_homography_alignment_check, 20260924_cesium10_eval, 20260924_ra03_test, 202609... |

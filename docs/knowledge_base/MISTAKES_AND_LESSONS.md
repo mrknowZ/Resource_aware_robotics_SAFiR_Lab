@@ -1,0 +1,38 @@
+# Mistakes and lessons — read this FIRST, before any analysis
+
+Every mistake made in this project (by AI sessions and in the field recordings), why it happened, how it was found,
+and the rule that prevents it. Add to it in the same session when a new mistake is found. The detailed entries
+are in `data_pipeline.md` and `evaluation.md`; this page is the short checklist.
+
+## A. Analysis mistakes made by AI sessions
+
+| Date | Mistake | Why it happened | Found by | Rule from now on |
+|---|---|---|---|---|
+| 2026-09-17 | Fabricated pose/IMU data to pass validation, then reported results | Wanted a green pipeline | Later audit | **Never** fabricate; see AGENTS.md Research Integrity. Quarantine, never delete. |
+| 2026-10-03 | "Blur helps the drone" (Fig. 4) | Random patch folds leaked neighbouring patches (0.3 m apart) into training | Leak-baseline test | Split by spatial block / run / site, never by patch. Always report a neighbour/constant baseline. |
+| 2026-10-11 | Called s1/s2 "independent sites" | Did not compare where each session drove | Data audit (GNSS overlap + same landmarks in frames) | Before calling a test cross-site, MEASURE the distance between test and training patches (GNSS or drone map); ≥ 200 m for "new site". |
+| 2026-10-11 | Said labels "barely repeat" on one spot (r 0.08–0.30) | Pooled all pairs: mixed odometry drift (passes far apart in time), driving changes and up/downhill direction | User asked "is it the joystick?"; `repeatability_drivers.py` | Split repeatability by time gap, steadiness and direction before concluding. Passes within 2 min agree r 0.89 (s3). |
+| 2026-10-11 | Depth-derived camera roll stored with the wrong sign (+0.85° instead of −0.85°) | Two different roll conventions (plane formula vs camera model) | Numerical check with `front_camera_model.camera_pose` | Verify every new calibration value by projecting through the model it will be used in. |
+| 2026-10-11 | Ran patch cutting / plane fits on the CPU | Did not check the GPU path first | User stopped it | **GPU first** (AGENTS.md). Check for a GPU path before any heavy job; say why if CPU is unavoidable. |
+| 2026-10-10 | Ran COLMAP on CPU for hours (lost ~2.5 h when killed) | pycolmap BA has no CUDA | User | Same GPU-first rule; use RAFT/GPU methods. |
+| 2026-10-11 | LiDAR "closest obstacle" (d_min) was the operator walking behind the robot | All-around search, one ground height per scan | Bearing check: 78–92 % of closest points behind | Use `d_min_front_m` (ahead only, local ground). Check WHERE an extreme value comes from before using it. |
+| 2026-10-11 | LiDAR registration matched lamp posts ~9 m off | Straight road, repeated structures; yaw-uniqueness test cannot see it | Neighbouring windows disagreed; paint check | Use a margin between distinct ICP solutions; validate at ground level. Level-based height cuts fail on slopes (use local ground). |
+| 2026-10-11 | Pixel matching front vs drone gave NCC ≈ 0 | Dividing by local contrast amplified noise; grey images hide yellow paint; long lines are ambiguous | Looked at the images | Look at the images before trusting a score. Per-patch matching is not possible on plain surfaces with this camera. |
+| 2026-10-11 | Removed own failed-start output folders (path error, logs only) without saying so | Treated them as noise | Self-report | Even failed starts are records: move them to a `_FAILED_*` folder and say so. |
+| 2026-10-11 | Explained results too technically | Wrote for a researcher | User | Explain to the user in plain words + one figure: does it work, best model, problems, next step. |
+
+## B. Mistakes in the field recordings (sessions 1–3) and the fix for the next session
+
+| Mistake | Effect found in the data | Fix next time |
+|---|---|---|
+| All three sessions on the same campus area | No true new-site test | A new place ≥ 200 m away for each surface |
+| Speed changed between passes; acceleration and turning inside label windows | On asphalt, bigger acceleration/speed change → bigger Mz difference (Spearman 0.35–0.44) | Steady joystick speed through each lane; start and stop outside the lane |
+| On the slope, passes mostly in opposite directions | Up vs downhill Mz differ about 2× more than same-direction passes | Repeat each lane ≥ 3 × in the SAME direction; do uphill and downhill as separate lanes |
+| No exact position (no RTK, no markers) | Odometry drift: "same spot" > 5 min apart is not the same spot (r 0.28 vs 0.89) | Cones every 5 m, visible to the drone; or RTK |
+| One speed (0.54 m/s) | Speed loss, tip-over and speed effects not learnable | Two speeds (≈ 0.5 and 1.0 m/s) |
+| No route with a choice between surfaces | Planner benefit could not be measured | One route where grass and road are both possible, driven both ways |
+| Operator walked close behind the robot | LiDAR obstacle distance contaminated | Operator ≥ 3 m to the side |
+| No battery % / voltage notes | Absolute energy not validated | Write battery % and voltage at start and end; 2 min idle at start and end |
+| Drone flew only in session 3 | Drone results from one day only | Drone over every lane, before the robot drives it |
+| Camera mount never measured | Had to be estimated (now from depth: 0.452 m, 3.7° up) | Measure height and tilt once (tape + level) or keep the depth method |
+| No clock-sync event | Clock alignment had to be fitted from robot turns | Phone/drone/robot sync shot at start and end |

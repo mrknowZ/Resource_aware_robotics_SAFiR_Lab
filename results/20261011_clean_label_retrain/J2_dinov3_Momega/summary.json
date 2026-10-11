@@ -1,0 +1,82 @@
+{
+  "n_tested": 897,
+  "metric": "Momega",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 0.06827425640066069,
+  "constant": {
+    "n": 897,
+    "rmse": 0.06983119093740003,
+    "mae": 0.056242409258374475
+  },
+  "models": {
+    "dinov3": {
+      "rmse_mean_over_seeds": 0.03197890826731665,
+      "mae_mean_over_seeds": 0.024760645234341728,
+      "rmse_norm_mean_over_seeds": 0.12331357061395386,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 897,
+          "rmse": 0.03151197084142535,
+          "mae": 0.02419506255966701,
+          "rmse_norm": 0.12151301755070894
+        },
+        {
+          "seed": 1,
+          "n": 897,
+          "rmse": 0.032236794572006594,
+          "mae": 0.025425626482456058,
+          "rmse_norm": 0.12430800359390196
+        },
+        {
+          "seed": 2,
+          "n": 897,
+          "rmse": 0.03218795938851801,
+          "mae": 0.024661246660902116,
+          "rmse_norm": 0.12411969069725065
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "s3_to_s1s2",
+      "counts": {
+        "train": 525,
+        "val": 46,
+        "test": 897
+      },
+      "norm": {
+        "min": 0.05778,
+        "max": 0.31711,
+        "constant": 0.10504900952380952
+      },
+      "constant": {
+        "n": 897,
+        "rmse": 0.06983119093740003,
+        "mae": 0.056242409258374475
+      },
+      "models": {
+        "dinov3_s0": {
+          "rmse": 0.03151197084142535,
+          "best_epoch": 92,
+          "wall_s": 181.31725335121155
+        },
+        "dinov3_s1": {
+          "rmse": 0.032236794572006594,
+          "best_epoch": 87,
+          "wall_s": 0.918036937713623
+        },
+        "dinov3_s2": {
+          "rmse": 0.03218795938851801,
+          "best_epoch": 71,
+          "wall_s": 0.9177560806274414
+        }
+      }
+    }
+  ],
+  "wall_s": 346.07108998298645,
+  "gpu_yield_wait_s": 340.516090631485
+}

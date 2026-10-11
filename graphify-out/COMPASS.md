@@ -4,12 +4,12 @@
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `OPEN` (165 edges)
-2. `path` (157 edges)
-3. `load()` (85 edges)
+1. `OPEN` (168 edges)
+2. `path` (158 edges)
+3. `load()` (88 edges)
 4. `save()` (44 edges)
 5. `Grid` (44 edges)
-6. `sha256()` (40 edges)
+6. `sha256()` (41 edges)
 7. `convert()` (40 edges)
 8. `read_table()` (37 edges)
 9. `build()` (35 edges)
