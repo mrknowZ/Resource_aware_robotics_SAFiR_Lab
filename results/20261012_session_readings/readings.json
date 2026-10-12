@@ -1,0 +1,189 @@
+{
+ "s1 (26 Sep, asphalt)": {
+  "rates_hz": {
+   "imu": 50.000047683761295,
+   "odometry": 50.000047683761295,
+   "battery_power": 1.0,
+   "gps": 9.999985694905718,
+   "camera_info": 29.98051479260334
+  },
+  "driving": {
+   "duration_min": 45.89433431625366,
+   "moving_min": 9.353991079330445,
+   "distance_m": 291.43773094680625,
+   "speed_median": 0.5349674525621251,
+   "speed_p90": 0.5631260268506724,
+   "speed_max": 1.189930010571849
+  },
+  "battery": {
+   "V_start": 28.77042007446289,
+   "V_end": 28.47826194763184,
+   "pct_start": 92.11177825927734,
+   "pct_end": 87.67397999763489,
+   "P_idle_W": 58.22778808765225,
+   "P_moving_W": 92.93547191928063
+  },
+  "gps": {
+   "fix_share": 1.0,
+   "status_values": [
+    0
+   ],
+   "gga_quality": {
+    "1": 7035
+   },
+   "sats_median": 10.0,
+   "hdop_median": 0.94,
+   "receiver_sigma_m": 3.7600000000000002,
+   "rtk": false,
+   "vs_odometry_60s_rms_m": {
+    "n_windows": 13,
+    "median": 2.231949614668827,
+    "p90": 3.7848843566105117
+   }
+  }
+ },
+ "s2 (4 Oct, grass/gravel)": {
+  "rates_hz": {
+   "imu": 50.000047683761295,
+   "odometry": 50.000047683761295,
+   "battery_power": 1.0,
+   "gps": 9.999985694905718,
+   "camera_info": 29.978800506043214
+  },
+  "driving": {
+   "duration_min": 17.68333521684011,
+   "moving_min": 7.100326561927796,
+   "distance_m": 221.19409767804194,
+   "speed_median": 0.5361219659705363,
+   "speed_p90": 0.5502941762773091,
+   "speed_max": 0.6107308617797604
+  },
+  "battery": {
+   "V_start": 26.41097259521484,
+   "V_end": 26.09965705871582,
+   "pct_start": 64.33776617050171,
+   "pct_end": 60.799986124038696,
+   "P_idle_W": 59.3573232781637,
+   "P_moving_W": 112.18363138818447
+  },
+  "gps": {
+   "fix_share": 1.0,
+   "status_values": [
+    0
+   ],
+   "gga_quality": {
+    "none recorded": 0
+   },
+   "sats_median": NaN,
+   "hdop_median": NaN,
+   "receiver_sigma_m": 3.88,
+   "rtk": false,
+   "vs_odometry_60s_rms_m": {
+    "n_windows": 16,
+    "median": 1.5968685762264156,
+    "p90": 2.6854515882740153
+   }
+  }
+ },
+ "s3 R1 (7 Oct, mixed)": {
+  "rates_hz": {
+   "imu": 50.000047683761295,
+   "odometry": 49.99766360710454,
+   "battery_power": 1.0,
+   "gps": 9.999985694905718,
+   "camera_info": 29.978800506043214
+  },
+  "driving": {
+   "duration_min": 35.273668416341145,
+   "moving_min": 26.60257641474406,
+   "distance_m": 838.1363214487798,
+   "speed_median": 0.5375566451202405,
+   "speed_p90": 0.5585225469407553,
+   "speed_max": 1.062984871115054
+  },
+  "battery": {
+   "V_start": 25.46874237060547,
+   "V_end": 24.91739273071289,
+   "pct_start": 53.17402482032776,
+   "pct_end": 46.17750644683838,
+   "P_idle_W": 56.08174486793585,
+   "P_moving_W": 99.03967312164605
+  },
+  "gps": {
+   "fix_share": 1.0,
+   "status_values": [
+    0
+   ],
+   "gga_quality": {
+    "1": 6333
+   },
+   "sats_median": 9.0,
+   "hdop_median": 0.96,
+   "receiver_sigma_m": 3.84,
+   "rtk": false,
+   "vs_odometry_60s_rms_m": {
+    "n_windows": 43,
+    "median": 1.849419985766086,
+    "p90": 2.8425885805394264
+   }
+  }
+ },
+ "s3 R2 (7 Oct, mixed)": {
+  "rates_hz": {
+   "imu": 50.000047683761295,
+   "odometry": 50.000047683761295,
+   "battery_power": 1.0,
+   "gps": 9.999985694905718,
+   "camera_info": 29.978800506043214
+  },
+  "driving": {
+   "duration_min": 5.915000299612681,
+   "moving_min": 5.074328494071961,
+   "distance_m": 162.8186307031374,
+   "speed_median": 0.5377722371242524,
+   "speed_p90": 0.5515868347693297,
+   "speed_max": 1.124195464103541
+  },
+  "battery": {
+   "V_start": 24.96698379516602,
+   "V_end": 24.86429023742676,
+   "pct_start": 46.17422223091125,
+   "pct_end": 44.99340355396271,
+   "P_idle_W": 56.61427060842651,
+   "P_moving_W": 114.04691163095325
+  },
+  "gps": {
+   "fix_share": 1.0,
+   "status_values": [
+    0
+   ],
+   "gga_quality": {
+    "1": 1133
+   },
+   "sats_median": 9.0,
+   "hdop_median": 0.98,
+   "receiver_sigma_m": 3.92,
+   "rtk": false,
+   "vs_odometry_60s_rms_m": {
+    "n_windows": 9,
+    "median": 2.0628145436890426,
+    "p90": 3.421322100462514
+   }
+  }
+ },
+ "front_camera_row_length_m": {
+  "fy_px": 606.8004760742188,
+  "height_m": 0.452,
+  "values": {
+   "1 m": 0.0044069538584052825,
+   "2 m": 0.015441469577984535,
+   "5 m": 0.09360110719826231,
+   "10 m": 0.3791688483253868
+  },
+  "paper_zed_x": {
+   "1 m": 0.00234,
+   "10 m": 0.1438
+  },
+  "drone_gsd_m": 0.013
+ }
+}
