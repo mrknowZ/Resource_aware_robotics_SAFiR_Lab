@@ -1,27 +1,27 @@
-# HANDOFF — 2026-10-12 (America/Toronto)
+# HANDOFF — 2026-10-12
 
-## Verified this session
-- Read existing handoff, codebase map, research scope and lessons. User direction now explicitly targets
-  image-based global routing, LiDAR/camera local planning, feasible-path selection, velocity control and later exploration.
-- Saved ordered roadmap: `docs/plans/OFFROAD_NAVIGATION_SEQUENCE_2026-10-12.md`.
-  This is planning evidence, not an implemented or validated autonomous navigation stack.
-- Graphify check reported STALE due to `scripts/field/session_readings.py`; no graph inference used for diagnosis.
-  That source was not edited here. No source tests rerun for this documentation-only session.
+**Plan:** `docs/plans/CLOSING_WORKPLAN_2026-10-11.md` (living checklist, items 2.5–2.8 added today). Deadline 23 Oct.
+Robot facts: `docs/field/JACKAL_REFERENCE.md`. Paper check: `docs/paper/PAPER_LINE_BY_LINE_CHECK_2026-10-11.md`.
 
-## Prior verified evidence retained (not rerun)
-- `results/20261012_software_safety_hardening/REPORT.md`: 455 passing offline tests, two skips; 88 golden hashes
-  unchanged; software feasibility, writer/split boundaries, registration block, energy/provenance metadata.
-- That audit does not certify physical safety, integrated local navigation or independent-site prediction.
+## Verified today (evidence)
+- Battery energy per driven path (paper Mp): battery vs motor r = 0.998; asphalt 48–94, grass 95–139 J/m.
+  `results/20261012_battery_energy/`. Mp training: per patch no skill (1 Hz battery), per path 3–9 % error.
+  `results/20261012_battery_mp_training/`.
+- DINO appearance clusters within a surface (Addendum K): FAIL. `results/20261012_dino_token_clusters/`.
+- Whole-frame DINOv2 (Addendum L): preregistered ridge not better; post-hoc paper head beats crops (s3 0.157 vs
+  0.207) and surface within s3; gain = surroundings (leak controls). `results/20261012_dino_whole_frame/`.
+- Own dataset from raw drone + front images (Addendum M): within s3 front image wins Mz (partly place
+  recognition, sky control); new field R1 → R2: nothing predicts Mz; drone best for Mω (0.035 vs front 0.061,
+  surface 0.071, PASS). `results/20261012_raw_image_dataset/`, data in `datasets/20261012_raw_image_dataset/`.
+- Safety-hardening work of another session committed (363 tests pass with the documented commands).
 
-## Changed
-- New navigation sequence; appended direction clarification to `docs/knowledge_base/software_safety_hardening.md`.
-- No navigation source/configuration edits, simulator launch, physical commands, training, downloads or commit/push.
-  Prior uncommitted work and other-session edits preserved.
+## Deliverables for Tuesday 13 Oct
+- Slides (19): https://claude.ai/artifact/DTqkuxd44AZyVQwoaqxZ2C (private until shared).
+- Short report (Claude Docs): https://claude.ai/code/artifact/1d6fc7c2-738c-4c4a-95b1-3ccb653084eb
 
-## Open / running
-- No jobs started by this planning session. Other-session job state was not inspected.
-- Map/robot registration, physical platform limits, camera measurements, absolute battery-energy validity,
-  independent-site evidence and live navigation integration remain open. Existing environment limitations unchanged.
-
-## Next single gate
-Demonstrate a registered image map, robot pose and multiple feasible global routes to one chosen target in an offline replay.
+## Open
+- Field day (go/no-go by 15 Oct): new site, survey flight, route with a road/grass choice, chessboard, battery %.
+- JAFAR comparison on the whole-frame pipeline (user's next request).
+- Relabel the energy panel of `results/20261010_s3_deployment/fig_routes_r1.png` (motor energy, not Mp).
+- `nvidia-smi` driver/library mismatch (PyTorch CUDA works); a reboot fixes it. Not touched.
+- Final report, paper draft, handover by 23 Oct.
