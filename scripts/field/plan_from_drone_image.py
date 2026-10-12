@@ -86,13 +86,19 @@ def main():
     ap.add_argument('--image', required=True); ap.add_argument('--mask'); ap.add_argument('--m-per-px', type=float, required=True)
     ap.add_argument('--start', type=float, nargs=2, required=True); ap.add_argument('--goal', type=float, nargs=2, required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--tag', default='')
+    ap.add_argument('--holdout-rec', default=None, help='recording whose nearby training points are removed (honest test)')
+    ap.add_argument('--holdout-xy', type=float, nargs=2, default=None); ap.add_argument('--holdout-radius', type=float, default=25.0)
+    ap.add_argument('--actual-path', default=None, help='JSON list of [x, y] image pixels: the route the robot really drove (drawn in blue)')
     ap.add_argument('--shuffle-labels', type=int, default=None, help='CONTROL: train on randomly shuffled labels (seed); destroys the model')
     ap.add_argument('--ignore-unknown', action='store_true', help='plan over every image cell (FORCED; untrustworthy where unknown)')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = a.tag or f'{a.m_per_px * 100:.2f}cm'
     # ---------- training data (our own raw-image dataset)
     P = [p for p in csv.DictReader(open(RD.DS / 'points.csv')) if int(p['steady'])]
     z = np.load(RD.DS / 'features.npz', allow_pickle=True); F = dict(zip(z['drone_id'], z['drone']))
-    P = [p for p in P if p['point_id'] in F]; E = motor_energy(P)
+    P = [p for p in P if p['point_id'] in F]
+    if a.holdout_rec:                                                            # remove training points near the test image
+        P = [p for p in P if not (p['rec'] == a.holdout_rec and np.hypot(float(p['x']) - a.holdout_xy[0], float(p['y']) - a.holdout_xy[1]) < a.holdout_radius)]
+    E = motor_energy(P)
     X = np.array([F[p['point_id']] for p in P]); Y = {'Mz': np.array([float(p['Mz']) for p in P]), 'Momega': np.array([float(p['Momega']) for p in P]),
                                                       'E_motor_J': np.array([E[p['point_id']] for p in P])}
     blk = np.array([p['block40'] for p in P])
@@ -170,26 +176,34 @@ def main():
     for name, path in routes.items():
         L = float(sum(np.hypot(*np.subtract(path[i + 1], path[i])) for i in range(len(path) - 1)) * cell)
         info[name] = dict(length_m=round(L, 1), **{f'mean_pred_{k}': round(float(np.nanmean([pred[k][rc] for rc in path])), 4) for k, _, _ in METRICS})
-    # ---------- figure (Fig. 5 style)
+    # ---------- the route the robot really drove, scored by the same model
+    if a.actual_path:
+        ap_px = np.array(json.load(open(a.actual_path))); cells = sorted({g(xy_) for xy_ in ap_px}, key=lambda rc: 0)
+        cells = [g(xy_) for xy_ in ap_px]; L = float(np.sum(np.hypot(*np.diff(ap_px, axis=0).T)) * a.m_per_px)
+        info['robot_actually_drove'] = dict(length_m=round(L, 1), **{f'mean_pred_{k}': round(float(np.nanmean([pred[k][rc] for rc in cells])), 4) for k, _, _ in METRICS})
+    # ---------- figure (Fig. 5 style), cropped to the image area
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    ext = [0, NTx * PS / f, NTy * PS / f, 0]                                    # in input-image pixels
+    ext = [0, NTx * PS / f, NTy * PS / f, 0]
     xy = lambda path: np.array([((c + 0.5) * PS / f, (r + 0.5) * PS / f) for r, c in path])
-    fig, ax = plt.subplots(4, 1, figsize=(13, 22), constrained_layout=True)
-    ax[0].imshow(img); ax[0].set_title(f'Drone image with planned routes (scale {a.m_per_px * 100:.1f} cm/px assumed; grey = unknown)')
-    ax[0].imshow(np.where(full & ~known_true, 1.0, np.nan), extent=ext, cmap='Greys', vmin=0, vmax=1.5, alpha=0.5)
-    if a.ignore_unknown:
-        ax[0].set_title(f'FORCED: routes planned over unknown ground too (grey = model does not know it); scale {a.m_per_px * 100:.1f} cm/px assumed')
-    q = xy(routes['shortest']); ax[0].plot(q[:, 0], q[:, 1], 'k--', lw=2.5, label=f"shortest ({info['shortest']['length_m']} m)")
+    vy, vx = np.nonzero(mask); x0_, x1_, y0_, y1_ = vx.min() - 20, vx.max() + 20, vy.min() - 20, vy.max() + 20
+    fig, ax = plt.subplots(2, 2, figsize=(18, 18), constrained_layout=True); ax = ax.ravel()
+    ax[0].imshow(img); ax[0].imshow(np.where(full & ~known_true, 1.0, np.nan), extent=ext, cmap='Greys', vmin=0, vmax=1.5, alpha=0.5)
+    ax[0].set_title(('FORCED (unknown allowed) — ' if a.ignore_unknown else '') + f'Routes on the drone image ({a.m_per_px * 100:.2f} cm/px; grey = unknown)', fontsize=13)
+    q = xy(routes['shortest']); ax[0].plot(q[:, 0], q[:, 1], 'k--', lw=3, label=f"shortest ({info['shortest']['length_m']} m)")
     for (k, lab, col), a_ in zip(METRICS, ax[1:]):
-        q = xy(routes[k]); ax[0].plot(q[:, 0], q[:, 1], color=col, lw=2.5, label=f"least {lab} ({info[k]['length_m']} m)")
+        q = xy(routes[k]); ax[0].plot(q[:, 0], q[:, 1], color=col, lw=3, label=f"least {lab} ({info[k]['length_m']} m)")
         im_ = a_.imshow(np.where(known, pred[k], np.nan), extent=ext, cmap='Greys'); a_.imshow(np.where(full & ~known_true, 1.0, np.nan), extent=ext, cmap='Blues', vmin=0, vmax=2, alpha=0.35)
-        a_.plot(q[:, 0], q[:, 1], color=col, lw=2.5); qs = xy(routes['shortest']); a_.plot(qs[:, 0], qs[:, 1], 'k--', lw=1.5)
-        a_.set_title(f'Predicted {lab} (darker = higher; light blue = unknown)'); fig.colorbar(im_, ax=a_, fraction=0.025)
+        a_.plot(q[:, 0], q[:, 1], color=col, lw=3); qs = xy(routes['shortest']); a_.plot(qs[:, 0], qs[:, 1], 'k--', lw=2)
+        a_.set_title(f'Predicted {lab} (darker = higher; light blue = unknown)', fontsize=13); fig.colorbar(im_, ax=a_, fraction=0.035)
+    if a.actual_path:
+        for a_ in ax:
+            a_.plot(ap_px[:, 0], ap_px[:, 1], color='#1f77b4', lw=2.5, ls=':', label='robot actually drove')
     for a_ in ax:
-        a_.plot(*a.start, 'wo', ms=12, mec='k', mew=2); a_.plot(*a.goal, 'wo', ms=12, mec='k', mew=2); a_.set_xlim(0, W0); a_.set_ylim(H0, 0); a_.axis('off')
-    ax[0].legend(loc='lower right', fontsize=10)
-    fig.savefig(out / f'routes_{tag}.png', dpi=70); plt.close(fig)
-    res = dict(shuffled_labels=a.shuffle_labels, forced=bool(a.ignore_unknown), known_share_true=float(known_true.sum() / max(full.sum(), 1)), snapped_m=snapped, image=a.image, m_per_px=a.m_per_px, start=a.start, goal=a.goal, unknown_threshold=thr, known_share=float(known.sum() / max(full.sum(), 1)),
+        a_.plot(*a.start, 'wo', ms=14, mec='k', mew=2); a_.plot(*a.goal, 'wo', ms=14, mec='k', mew=2)
+        a_.set_xlim(x0_, x1_); a_.set_ylim(y1_, y0_); a_.axis('off')
+    ax[0].legend(loc='lower left', fontsize=12)
+    fig.savefig(out / f'routes_{tag}.png', dpi=60); plt.close(fig)
+    res = dict(holdout=dict(rec=a.holdout_rec, xy=a.holdout_xy, radius_m=a.holdout_radius) if a.holdout_rec else None, shuffled_labels=a.shuffle_labels, forced=bool(a.ignore_unknown), known_share_true=float(known_true.sum() / max(full.sum(), 1)), snapped_m=snapped, image=a.image, m_per_px=a.m_per_px, start=a.start, goal=a.goal, unknown_threshold=thr, known_share=float(known.sum() / max(full.sum(), 1)),
                n_training_points=len(P), routes=info, route_cells={k: [list(map(int, rc)) for rc in v] for k, v in routes.items()})
     json.dump(res, open(out / f'routes_{tag}.json', 'w'), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != 'route_cells'}, indent=1))
