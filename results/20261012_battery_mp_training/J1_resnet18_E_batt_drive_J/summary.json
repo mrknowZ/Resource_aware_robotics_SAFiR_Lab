@@ -1,0 +1,226 @@
+{
+  "n_tested": 571,
+  "metric": "E_batt_drive_J",
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "label_sd_tested": 56.45622531713834,
+  "constant": {
+    "n": 571,
+    "rmse": 57.08769212787732,
+    "mae": 44.395104865985495
+  },
+  "models": {
+    "resnet18": {
+      "rmse_mean_over_seeds": 51.13530373401798,
+      "mae_mean_over_seeds": 42.077948210544704,
+      "rmse_norm_mean_over_seeds": 0.1903427921327728,
+      "per_seed": [
+        {
+          "seed": 0,
+          "n": 571,
+          "rmse": 51.66891726865916,
+          "mae": 42.427558506761336,
+          "rmse_norm": 0.1926340198835872
+        },
+        {
+          "seed": 1,
+          "n": 571,
+          "rmse": 52.185473091898224,
+          "mae": 42.86000314996265,
+          "rmse_norm": 0.19408853742237356
+        },
+        {
+          "seed": 2,
+          "n": 571,
+          "rmse": 49.551520841496576,
+          "mae": 40.94628297491012,
+          "rmse_norm": 0.1843058190923577
+        }
+      ]
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "name": "block40_fold0",
+      "counts": {
+        "train": 390,
+        "val": 34,
+        "test": 147
+      },
+      "norm": {
+        "min": 23.18655,
+        "max": 299.03142,
+        "constant": 102.73265015384615
+      },
+      "constant": {
+        "n": 147,
+        "rmse": 55.07951618804648,
+        "mae": 44.69113454840398
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 49.94495590197361,
+          "best_epoch": 27,
+          "wall_s": 78.55504107475281
+        },
+        "resnet18_s1": {
+          "rmse": 51.673034142526525,
+          "best_epoch": 28,
+          "wall_s": 72.14904260635376
+        },
+        "resnet18_s2": {
+          "rmse": 49.27542283451091,
+          "best_epoch": 100,
+          "wall_s": 60.09932231903076
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "name": "block40_fold1",
+      "counts": {
+        "train": 410,
+        "val": 50,
+        "test": 111
+      },
+      "norm": {
+        "min": 23.5789,
+        "max": 276.09564,
+        "constant": 113.90883648780488
+      },
+      "constant": {
+        "n": 111,
+        "rmse": 66.60860688951261,
+        "mae": 52.365441476159084
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 63.99193433934608,
+          "best_epoch": 18,
+          "wall_s": 85.46710681915283
+        },
+        "resnet18_s1": {
+          "rmse": 61.69543650509706,
+          "best_epoch": 14,
+          "wall_s": 55.339781284332275
+        },
+        "resnet18_s2": {
+          "rmse": 58.66738534947267,
+          "best_epoch": 21,
+          "wall_s": 29.25664520263672
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "name": "block40_fold2",
+      "counts": {
+        "train": 462,
+        "val": 61,
+        "test": 48
+      },
+      "norm": {
+        "min": 23.18655,
+        "max": 299.03142,
+        "constant": 105.00618863636363
+      },
+      "constant": {
+        "n": 48,
+        "rmse": 64.01147367361689,
+        "mae": 52.24917479166667
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 49.21812507374953,
+          "best_epoch": 8,
+          "wall_s": 63.526774644851685
+        },
+        "resnet18_s1": {
+          "rmse": 49.20127540194265,
+          "best_epoch": 7,
+          "wall_s": 43.5419979095459
+        },
+        "resnet18_s2": {
+          "rmse": 48.28917825211898,
+          "best_epoch": 9,
+          "wall_s": 119.04075145721436
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "name": "block40_fold3",
+      "counts": {
+        "train": 379,
+        "val": 23,
+        "test": 169
+      },
+      "norm": {
+        "min": 23.18655,
+        "max": 299.03142,
+        "constant": 106.55485875989444
+      },
+      "constant": {
+        "n": 169,
+        "rmse": 56.368172800852925,
+        "mae": 41.682361044480174
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 50.13877639014118,
+          "best_epoch": 8,
+          "wall_s": 20.90359091758728
+        },
+        "resnet18_s1": {
+          "rmse": 50.71233072503879,
+          "best_epoch": 8,
+          "wall_s": 70.84998559951782
+        },
+        "resnet18_s2": {
+          "rmse": 45.62298608889011,
+          "best_epoch": 12,
+          "wall_s": 20.48484516143799
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "name": "block40_fold4",
+      "counts": {
+        "train": 413,
+        "val": 62,
+        "test": 96
+      },
+      "norm": {
+        "min": 23.18655,
+        "max": 299.03142,
+        "constant": 111.62402748184019
+      },
+      "constant": {
+        "n": 96,
+        "rmse": 44.34726947977427,
+        "mae": 35.57463218220339
+      },
+      "models": {
+        "resnet18_s0": {
+          "rmse": 41.082734913485076,
+          "best_epoch": 57,
+          "wall_s": 38.67310571670532
+        },
+        "resnet18_s1": {
+          "rmse": 44.39284202797601,
+          "best_epoch": 18,
+          "wall_s": 34.30652070045471
+        },
+        "resnet18_s2": {
+          "rmse": 45.56809747604771,
+          "best_epoch": 73,
+          "wall_s": 20.09960961341858
+        }
+      }
+    }
+  ],
+  "wall_s": 813.1781716346741,
+  "gpu_yield_wait_s": 240.39152836799622
+}

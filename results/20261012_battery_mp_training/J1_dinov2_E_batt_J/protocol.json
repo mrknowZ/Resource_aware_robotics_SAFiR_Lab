@@ -1,0 +1,87 @@
+{
+  "datasets": [
+    {
+      "path": "/home/holetown/resource_aware_exploration/datasets/20261011_prior_map_v6_steady/dataset.json",
+      "sha256": "ab6fd8a1d831be9439c0f6c3eab9d0fcb5af20579fca83d66bdf74af49c7a124",
+      "domain": "real",
+      "n_samples": 1468,
+      "units": null
+    }
+  ],
+  "out": "results/20261012_battery_mp_training/J1_dinov2_E_batt_J",
+  "metric": "E_batt_J",
+  "models": [
+    "dinov2"
+  ],
+  "dinov3_revision": null,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "pixels": 256,
+  "dino_pixels": 224,
+  "n_folds": 5,
+  "fold_seed": 0,
+  "val_fraction": 0.1,
+  "group_field": "site_id",
+  "folds_json": "datasets/20261011_prior_map_v6_steady/folds_s3_blocks5.json",
+  "views_field": null,
+  "blur_sigma_px": 0.0,
+  "record_fields": [
+    "session",
+    "recording",
+    "terrain",
+    "block40"
+  ],
+  "test_all_views": false,
+  "resnet_weights": "/home/holetown/resource_aware_exploration/models/pretrained/resnet18_imagenet1k_v1.pth",
+  "device": "cuda",
+  "threads": 4,
+  "allow_fixture": false,
+  "note": "paper Mp from battery, J1",
+  "no_yield": false,
+  "git_commit": "cab2493635349d7cec5f1359471695fb27be05c1",
+  "git_dirty_tracked": true,
+  "domain": "real",
+  "classification": "evaluation_output_not_evidence_until_checked",
+  "resnet_weights_sha256": null,
+  "source_sha256": "6afb0c57d8da9de5eb717d36c0c431139d2c7d9b74867c1dee2426d3eb866126",
+  "torch": "2.10.0+cu128",
+  "n_samples": 1468,
+  "n_unique_images": 1468,
+  "stored_patch_shape": [
+    3,
+    128,
+    128
+  ],
+  "views_per_sample": {
+    "min": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "protocol": {
+    "backbone_resnet18": "ImageNet init (local weights), fully fine-tuned; head 512-256-64-1 + sigmoid",
+    "backbone_dino": "frozen, mean-pooled patch tokens standardised on the training split; head 384-256-64-1 + sigmoid",
+    "optimizer": "Adam",
+    "loss": "MSE on train-min-max-normalised labels",
+    "label_normalisation": "min-max over the fold training split (90 % part) only",
+    "pixel_preprocessing": "stored patch -> optional vertical blur -> antialiased bilinear resize -> ImageNet mean/std",
+    "selection": "best validation RMSE (normalised) over a fixed number of epochs; test never used",
+    "constant_baseline": "mean of the fold training labels",
+    "folds": "explicit (--folds-json)",
+    "view_sampling": "canonical image only",
+    "eval_view": "canonical image"
+  },
+  "dino": {
+    "dinov2": {
+      "variant": "dinov2_vits14",
+      "weights_path": "/home/holetown/.cache/aerial_demo/dinov2_vits14_pretrain.pth",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "repo_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+    }
+  }
+}

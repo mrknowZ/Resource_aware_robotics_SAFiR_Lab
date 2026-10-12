@@ -313,3 +313,25 @@
   INCONCLUSIVE or FAIL; cross-day FAIL, +0.012).
 - **Next data:** record lanes in both directions separately (≥ 3 passes each) and treat direction as an input.
 - Evidence: `results/20261011_slope_check/RESULTS.md`.
+
+### Planner fail-closed claim has limits (software audit, 2026-10-11)
+
+- **What happened:** despite the earlier fail-closed fixes, default multiobjective planning admits cells with missing
+  clearance/tilt, and cells exactly at theta_tip remain passable.
+- **Why:** `_require_safety_layers` requires missing layers only for selected soft/clearance rules; missing tilt defaults
+  to zero. Hard tilt mask uses `<=`. `score_path` flags unknown safety but can return finite J.
+- **How found:** source inspection and explicit synthetic 2×2 boundary probes (4/4 cells pass in each case).
+- **Fix/status:** no numerical planner change in this preservation-focused cleanup; limitation recorded for the next
+  safety batch. Historical route reproduction is not physical safety validation. Never execute these routes on that basis.
+- **Evidence:** `results/20261011_code_health_audit/planner_safety_findings.json`, `FINDINGS.md`, `planner_replay.json`.
+  Saved real r1 map reproduced shortest 173.90 m and least-cost 176.83 m with identical path hashes before/after;
+  its 26.19 m GNSS fit error still excludes narrow-corridor WGS84 navigation.
+
+## Battery Mp per 1.5 m patch is too noisy on the Jackal (2026-10-12)
+- **What happened:** models trained on the paper's Mp (battery V·I per patch) did not beat the constant per patch.
+- **Why:** `platform/mcu/status/power` is 1 Hz; a patch lasts ~2.8 s at 0.54 m/s, so each label rests on ~3
+  readings (per patch r = 0.73 with the 50 Hz motor energy; per path r = 0.998).
+- **How found:** `scripts/field/eval_clean_retrain.py --metrics E_batt_J E_batt_drive_J`; label check in the README.
+- **Fix / rule:** judge battery energy per path or per ≥ 10 m segment (`scripts/field/battery_mp_paths.py`: 3–9 %
+  error), or use the 50 Hz motor energy for per-patch training and call it motor energy, not Mp.
+- **Evidence:** `results/20261012_battery_mp_training/`.
