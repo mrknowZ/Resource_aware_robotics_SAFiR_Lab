@@ -182,3 +182,6 @@ experiments/**/drone/robot_track_step*.csv
 /archive/*
 !/archive/README.md
 !datasets/INDEX.md
+
+# Screen recordings: stored as GitHub Release assets (power-validation-videos-20261006), not in git
+experiments/20261006_power_validation_videos/*.webm
