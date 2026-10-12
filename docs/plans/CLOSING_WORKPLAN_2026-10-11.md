@@ -85,6 +85,9 @@ Inputs from the user (2026-10-11):
   the constant (1 Hz battery too coarse for 2.8 s patches); per path 3–9 % error, = surface oracle.
 - ✅ 2.6 DINO appearance groups within a surface (Addendum K, `results/20261012_dino_token_clusters/`): preregistered
   test FAIL (within s3 and other days); groups are visible but do not track vibration repeatably.
+- ✅ 2.7 Whole-frame DINOv2 (Addendum L, `results/20261012_dino_whole_frame/`): preregistered ridge test not better;
+  post-hoc paper head: whole frame beats the crop within s3 and on other days, beats the surface type within s3 only;
+  leak controls passed; the gain comes from the surroundings. Next: JAFAR comparison.
 - ✅ 3.1 Per-segment outcome labels with LiDAR on all sessions (`results/20261011_outcome_labels/`, `run.sh`):
   - T, E, Mz, Mω, speed, tilt, discovered area;
   - forward obstacle distance: the all-around value was the operator walking behind the robot (fixed with a new column);

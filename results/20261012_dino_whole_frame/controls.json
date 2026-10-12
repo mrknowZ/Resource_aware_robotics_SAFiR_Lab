@@ -1,0 +1,260 @@
+{
+ "J1|Mz|all test patches|A surface": {
+  "rmse": 0.19914600517491038,
+  "vs_crop": {
+   "point": -0.007494315197482226,
+   "ci": [
+    -0.04291838060528022,
+    0.02761588417465917
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "vs_surface": null,
+  "n": 570
+ },
+ "J1|Mz|all test patches|B crop": {
+  "rmse": 0.2066403203723926,
+  "vs_crop": null,
+  "vs_surface": {
+   "point": 0.007494315197482226,
+   "ci": [
+    -0.02761588417465919,
+    0.04291838060528019
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "n": 570
+ },
+ "J1|Mz|all test patches|C whole": {
+  "rmse": 0.15726605103943203,
+  "vs_crop": {
+   "point": -0.049374269332960574,
+   "ci": [
+    -0.07618002785417867,
+    -0.01997303998289115
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": -0.04187995413547835,
+   "ci": [
+    -0.0660923722631762,
+    -0.016321203522808258
+   ],
+   "verdict": "PASS"
+  },
+  "n": 570
+ },
+ "J1|Mz|all test patches|C whole, robot masked": {
+  "rmse": 0.16493238102106317,
+  "vs_crop": {
+   "point": -0.04170793935132944,
+   "ci": [
+    -0.06848054566007862,
+    -0.010700274455728671
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": -0.03421362415384721,
+   "ci": [
+    -0.06382565462696477,
+    -0.0015478026817038206
+   ],
+   "verdict": "PASS"
+  },
+  "n": 570
+ },
+ "J1|Mz|all test patches|R surroundings only, robot masked": {
+  "rmse": 0.16483217405138406,
+  "vs_crop": {
+   "point": -0.041808146321008544,
+   "ci": [
+    -0.06938051067815475,
+    -0.011063003580633167
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": -0.03431383112352632,
+   "ci": [
+    -0.0609944153006674,
+    -0.004054610058278423
+   ],
+   "verdict": "PASS"
+  },
+  "n": 570
+ },
+ "J1|Mz|block cores (> 10 m from training)|A surface": {
+  "rmse": 0.19715501914114578,
+  "vs_crop": {
+   "point": 0.006288439087418857,
+   "ci": [
+    -0.047942050751451665,
+    0.057049750389468176
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "vs_surface": null,
+  "n": 333
+ },
+ "J1|Mz|block cores (> 10 m from training)|B crop": {
+  "rmse": 0.19086658005372692,
+  "vs_crop": null,
+  "vs_surface": {
+   "point": -0.006288439087418857,
+   "ci": [
+    -0.057049750389468176,
+    0.04794205075145161
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "n": 333
+ },
+ "J1|Mz|block cores (> 10 m from training)|C whole": {
+  "rmse": 0.1519831402580655,
+  "vs_crop": {
+   "point": -0.03888343979566142,
+   "ci": [
+    -0.07703854343104863,
+    -0.0027502020408251733
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": -0.045171878883080274,
+   "ci": [
+    -0.07507346898954961,
+    -0.00927507086704431
+   ],
+   "verdict": "PASS"
+  },
+  "n": 333
+ },
+ "J1|Mz|block cores (> 10 m from training)|C whole, robot masked": {
+  "rmse": 0.15994286694551102,
+  "vs_crop": {
+   "point": -0.0309237131082159,
+   "ci": [
+    -0.07116946999664099,
+    0.010687136258633316
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "vs_surface": {
+   "point": -0.03721215219563476,
+   "ci": [
+    -0.07612012881288167,
+    0.015328744076002597
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "n": 333
+ },
+ "J1|Mz|block cores (> 10 m from training)|R surroundings only, robot masked": {
+  "rmse": 0.16327095406989625,
+  "vs_crop": {
+   "point": -0.02759562598383067,
+   "ci": [
+    -0.06800712352956552,
+    0.01225927919229891
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "vs_surface": {
+   "point": -0.033884065071249525,
+   "ci": [
+    -0.06691618733527144,
+    0.01233966663609983
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "n": 333
+ },
+ "J2|Mz|all test patches|A surface": {
+  "rmse": 0.17482267093587872,
+  "vs_crop": {
+   "point": -0.05365293863305867,
+   "ci": [
+    -0.07044716105417208,
+    -0.03861440219268783
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": null,
+  "n": 890
+ },
+ "J2|Mz|all test patches|B crop": {
+  "rmse": 0.2284756095689374,
+  "vs_crop": null,
+  "vs_surface": {
+   "point": 0.05365293863305867,
+   "ci": [
+    0.03861440219268783,
+    0.07044716105417206
+   ],
+   "verdict": "FAIL"
+  },
+  "n": 890
+ },
+ "J2|Mz|all test patches|C whole": {
+  "rmse": 0.19122612564180974,
+  "vs_crop": {
+   "point": -0.03724948392712765,
+   "ci": [
+    -0.051127606746495614,
+    -0.02469760270241076
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": 0.01640345470593102,
+   "ci": [
+    0.008863115464030728,
+    0.025150890561434446
+   ],
+   "verdict": "FAIL"
+  },
+  "n": 890
+ },
+ "J2|Mz|all test patches|C whole, robot masked": {
+  "rmse": 0.19167809157957197,
+  "vs_crop": {
+   "point": -0.036797517989365425,
+   "ci": [
+    -0.049720451799272536,
+    -0.024419101377781572
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": 0.016855420643693247,
+   "ci": [
+    0.008096791164593532,
+    0.02632940714081271
+   ],
+   "verdict": "FAIL"
+  },
+  "n": 890
+ },
+ "J2|Mz|all test patches|R surroundings only, robot masked": {
+  "rmse": 0.1878772673787278,
+  "vs_crop": {
+   "point": -0.04059834219020958,
+   "ci": [
+    -0.056241503342117125,
+    -0.025926330556009944
+   ],
+   "verdict": "PASS"
+  },
+  "vs_surface": {
+   "point": 0.013054596442849092,
+   "ci": [
+    0.005957789415551481,
+    0.020739994345209702
+   ],
+   "verdict": "FAIL"
+  },
+  "n": 890
+ }
+}

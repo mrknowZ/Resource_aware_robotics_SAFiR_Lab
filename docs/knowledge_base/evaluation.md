@@ -345,3 +345,12 @@
 - **How found:** `scripts/field/dino_token_clusters.py`; per-block check of asphalt groups.
 - **Rule:** never read within-surface effects from pooled means across sessions; test with held-out blocks and days.
 - **Evidence:** `results/20261012_dino_token_clusters/`.
+
+## Whole-frame DINO: check context leaks before believing a gain (2026-10-12)
+- **What happened:** DINOv2 on the whole drone frame beat 1.5 m crops and, within s3, the surface type (post-hoc head).
+- **Risk checked:** contextual tokens can carry the robot (direction → up/downhill) and frames shared across block
+  edges. Controls: robot blanked, block cores > 10 m, surroundings-only ring. All kept most of the gain; the ring alone
+  matched the patch, so the signal is context/place, not the ground under the wheels.
+- **Also found:** a feature from ~5 averaged frames is not comparable with a single-frame window (distances 2.5 vs 24);
+  calibrate "unknown" thresholds with features made the same way on both sides.
+- **Evidence:** `results/20261012_dino_whole_frame/CONTROLS.md`, `scripts/field/dino_whole_frame_controls.py`.
