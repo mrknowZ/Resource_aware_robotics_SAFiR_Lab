@@ -329,3 +329,26 @@ three sessions.
 - **Decision fixed now:** PASS on Mz in J1 AND J2 with DINOv2 k = 8 = DINO groups add within-surface skill. Otherwise
   the surface-level conclusion stands; other k / DINOv3 / Mω results are reported as secondary, not as the verdict.
 - **Figure:** coloured cluster map of the s3 R1 mosaic (k = 8, fitted on all s3 tokens; unsupervised, figure only).
+
+## Addendum L — whole-frame DINO features (registered 2026-10-12, BEFORE running)
+- **Idea (user, 2026-10-12):** run DINOv2 on the WHOLE drone image (each spot seen with its surroundings), label the
+  squares the robot drove over, learn "look → cost", then predict every square of a new drone image for planning.
+- **Features:** session-3 drone frames (R1 video 0016, R2 video 0022), about one per second, with a verified mapping
+  (`build_odom_mosaic.frame_mappings`, robot check flag 0). Each frame is resampled to a north-up odometry grid at
+  2.5 cm/px, up to 20 m around the robot, from the 1920 px decoded frame. Frozen DINOv2 ViT-S/14 on the whole grid
+  image (one forward pass; tokens ≈ 35 cm). A labelled patch's feature = mean of the tokens inside its 1.5 m square,
+  only from frames where the patch centre is 1.9–4.0 m from the robot (robot never inside, mapping accurate), averaged
+  over all such frames. JAFAR is NOT used here (planned as a later comparison).
+- **Predictors (same ridge, α chosen by inner 5-fold CV on the training fold, grid 10^-1…10^4):**
+  A = surface one-hot; B = DINOv2 pooled feature of the dataset's 1.5 m patch crop (the current method);
+  C = whole-frame DINOv2 feature (the new method).
+- **Data / tests:** `datasets/20261011_prior_map_v6_steady` patches that get a whole-frame feature. J1 within s3
+  (5 folds, 40 m blocks); J2 cross-day s3 → s1 + s2 (s1/s2 positions LiDAR-registered into the s3 frames, ±1 m).
+  Targets: Mz (primary), Mω. Same samples for A, B, C.
+- **Statistics:** cluster bootstrap over 10 m stretches (5000). Primary: C − B (does whole-frame context beat the
+  crop?) and C − A (does it beat the surface type?), Mz, J1 and J2. PASS = 95 % CI entirely < 0.
+- **Decision fixed now:** C − B PASS in J1 and J2 = whole-frame features are better than crops. C − A PASS = they also
+  see within-surface differences. Anything else is reported as it is.
+- **Deployment figure (not a test):** head trained on all labelled patches → cost of every square in held-out frames,
+  "unknown" where the feature is farther from all training patches than their 95th-percentile nearest-neighbour
+  distance; shortest vs least-cost route across the frame.
