@@ -377,3 +377,16 @@ three sessions.
   - M2 drone vs front NEAR on paired points (J1): PASS = paper Table I effect at 2–5 m.
   - M3 drone vs front FAR on paired points (J1): PASS = drone better than looking 5–10 m ahead.
   - A leak control is reported with every J1 result: test points > 10 m from every training point.
+
+## Addendum N — the same whole-image tests with DINOv3 and ResNet18 (registered 2026-10-12, BEFORE running)
+- **Why (user):** compare ResNet18, DINOv2 and DINOv3 in every test, not only on patches.
+- **Backbones, all FROZEN, same head (paper protocol, 3 seeds), same data, folds, baselines and statistics as the
+  original test:** DINOv2 ViT-S/14 (tokens 14 px, done); DINOv3 ViT-S/16 (tokens 16 px; grids made multiples of 16:
+  1600 px drone grid, 672 × 512 front image); ResNet18 ImageNet-1k (`models/pretrained/resnet18_imagenet1k_v1.pth`),
+  features = layer3 output (256 channels, stride 16) used as tokens. ResNet18 here is NOT the paper's fine-tuned
+  ResNet18 (that one is in the patch tests); this is labelled in every table.
+- **Tests repeated:** Addendum L (whole drone frame vs crop, post-hoc paper head, J1 and J2), Addendum M (raw-image
+  dataset: drone, front 2–5 m and 5–10 m, sky control; J1 and J3 = new field; Mz and Mω), Addendum K (appearance
+  clusters within a surface, adds ResNet18). Patch-level tests and the paired drone/front Table I already include all three.
+- **Decision fixed now:** the backbone comparison is reported per test with 95 % CIs of the RMSE differences
+  (cluster bootstrap, 10 m stretches); "best" only where a CI excludes 0.
