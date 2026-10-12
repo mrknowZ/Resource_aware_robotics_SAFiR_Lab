@@ -88,6 +88,9 @@ Inputs from the user (2026-10-11):
 - ✅ 2.7 Whole-frame DINOv2 (Addendum L, `results/20261012_dino_whole_frame/`): preregistered ridge test not better;
   post-hoc paper head: whole frame beats the crop within s3 and on other days, beats the surface type within s3 only;
   leak controls passed; the gain comes from the surroundings. Next: JAFAR comparison.
+- ✅ 2.8 Own dataset from raw drone + front images (Addendum M, `results/20261012_raw_image_dataset/`): within s3 the
+  whole front image wins (partly place recognition: sky-only control); on the new field (R1 → R2) nothing predicts Mz,
+  but the drone predicts Mω best (beats front and surface, PASS).
 - ✅ 3.1 Per-segment outcome labels with LiDAR on all sessions (`results/20261011_outcome_labels/`, `run.sh`):
   - T, E, Mz, Mω, speed, tilt, discovered area;
   - forward obstacle distance: the all-around value was the operator walking behind the robot (fixed with a new column);

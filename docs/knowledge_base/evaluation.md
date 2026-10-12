@@ -354,3 +354,11 @@
 - **Also found:** a feature from ~5 averaged frames is not comparable with a single-frame window (distances 2.5 vs 24);
   calibrate "unknown" thresholds with features made the same way on both sides.
 - **Evidence:** `results/20261012_dino_whole_frame/CONTROLS.md`, `scripts/field/dino_whole_frame_controls.py`.
+
+## Whole front images "win" partly by recognising the place (2026-10-12)
+- **What happened:** DINOv2 on whole D435 images beat the drone and the surface type for Mz within session 3.
+- **Why (control):** the top quarter of the same frames (sky, buildings, no ground) alone beat the surface type far from
+  training (0.158 vs 0.181): contextual tokens encode where the robot is. Ground pixels still add (0.132).
+- **Rule:** with whole-image features always run a no-ground control (sky/background tokens) and a new-field test; on
+  the new field (R1 → R2) the front advantage vanished and the drone won for Mω.
+- **Evidence:** `results/20261012_raw_image_dataset/`.
