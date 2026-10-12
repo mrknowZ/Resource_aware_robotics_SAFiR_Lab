@@ -36,6 +36,12 @@ is only 28 px tall in the image — the corner detector failed at every distance
 It prints height, pitch, roll per image and writes the median as a `jackal_d435_mount/v1` file (status "measured") plus
 `*_corners.jpg` images showing the detected corners (check them).
 
+## Using the A4 board (`chessboard_A4_8x5_28mm.pdf`, 8 × 5 squares of 28 mm = 7 × 4 inner corners)
+- Same setup, but put the board face **0.6 m from the robot centre (≈ 0.4 m in front of the lens)**; page bottom about
+  0.35 m above the ground so the board middle is near camera height. Run with `--pattern 7x4 --square-mm 28`.
+- Synthetic test (known mount 0.452 m, −3.7°): at 0.6 m height 0.454 m, pitch −3.4°; at 0.7–0.8 m errors 6–7 mm and
+  0.6–0.7°; at 1.0 m ≈ 1°; at 1.2 m 5 cm / 3° (too far — the board is too small in the image).
+
 ## Expected accuracy (synthetic test with a known mount, A3 board)
 At 1.0 m: height ± 5 mm, pitch ± 0.3°, roll ± 0.05°, forward offset ± 2 mm. At 1.6 m errors grow to 2 cm / 1°.
 Real errors add the board's lean (use the level) and print scale (check the 100 mm bar).
