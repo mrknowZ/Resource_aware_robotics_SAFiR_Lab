@@ -1,6 +1,6 @@
 # [analyze_capture() & main()] Cluster
 
-> 75 nodes · cohesion 0.05
+> 78 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -17,6 +17,8 @@
 - [polyline_curvature()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L194) (6 connections)
 - [analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L1) (5 connections)
 - [check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L1) (5 connections)
+- [make_fixture_capture()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L150) (5 connections)
+- [_write_power()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L116) (5 connections)
 - [cluster_bootstrap()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L286) (5 connections)
 - [crossing_times()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L86) (5 connections)
 - [drive_summary()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L274) (5 connections)
@@ -27,9 +29,7 @@
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L50) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
 - [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
-- [ra01_surface_repeatability.py](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L1) (4 connections)
-- [test_fixture_capture_end_to_end()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_outcomes.py#L187) (4 connections)
-- *... and 50 more nodes in this community*
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (73%)
-- INFERRED: 79 (27%)
+- EXTRACTED: 217 (73%)
+- INFERRED: 82 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

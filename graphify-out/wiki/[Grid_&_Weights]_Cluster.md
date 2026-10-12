@@ -1,6 +1,6 @@
 # [Grid & Weights] Cluster
 
-> 247 nodes · cohesion 0.02
+> 241 nodes · cohesion 0.02
 
 ## Key Concepts
 
@@ -20,16 +20,16 @@
 - [costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L1) (16 connections)
 - [plan()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L248) (16 connections)
 - [build_layers()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L62) (16 connections)
+- [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L194) (14 connections)
 - [path_geometry()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L373) (14 connections)
 - [depth_heights()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L67) (13 connections)
-- [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L194) (13 connections)
 - [geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L1) (13 connections)
 - [cmd_reproduce()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L159) (13 connections)
 - [cmd_validate()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L161) (12 connections)
 - [survey_height_map()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L128) (12 connections)
 - [plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L1) (12 connections)
 - [CostLayers](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L77) (12 connections)
-- *... and 222 more nodes in this community*
+- *... and 216 more nodes in this community*
 
 ## Class Diagram
 
@@ -92,11 +92,6 @@ classDiagram
         +.__init__()
         +.predict()
     }
-    class _Grid {
-        +test_build_costmap_surface_map.py()
-        +.__init__()
-        +.centres()
-    }
     Grid --> RaycastGeometry
     Grid --> LidarModel
     Grid --> HeightMap
@@ -124,13 +119,12 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py)
 - [/home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py)
 - [/home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_build_costmap_surface_map.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_build_costmap_surface_map.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_build_lidar_patch_features.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_build_lidar_patch_features.py)
 
 ## Audit Trail
 
-- EXTRACTED: 695 (55%)
-- INFERRED: 559 (45%)
+- EXTRACTED: 678 (55%)
+- INFERRED: 562 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

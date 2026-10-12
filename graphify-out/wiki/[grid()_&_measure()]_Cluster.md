@@ -1,21 +1,18 @@
-# [grid() & close()] Cluster
+# [grid() & measure()] Cluster
 
-> 64 nodes · cohesion 0.06
+> 48 nodes · cohesion 0.08
 
 ## Key Concepts
 
 - [grid()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py#L6) (30 connections)
-- [close()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L38) (29 connections)
 - [check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L1) (13 connections)
 - [measure()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L246) (11 connections)
 - [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L184) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L290) (8 connections)
+- [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L98) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/plot_round_results.py#L148) (7 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L58) (7 connections)
-- [plot_plans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L126) (6 connections)
 - [plot_round_results.py](file:///home/holetown/resource_aware_exploration/scripts/plot_round_results.py#L1) (6 connections)
 - [plot_wp5_expanded.py](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L1) (6 connections)
-- [unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L1) (6 connections)
 - [fig2()](file:///home/holetown/resource_aware_exploration/scripts/plot_round_results.py#L86) (6 connections)
 - [fig_bars()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L55) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L170) (6 connections)
@@ -28,8 +25,11 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_comparison.py#L112) (5 connections)
 - [fig_diagnostics()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L126) (5 connections)
 - [save()](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py#L49) (5 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L65) (5 connections)
-- *... and 39 more nodes in this community*
+- [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L136) (4 connections)
+- [goto_lead()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L202) (4 connections)
+- [spawn_offsets()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L64) (4 connections)
+- [plot_wp5_comparison.py](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_comparison.py#L1) (4 connections)
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
@@ -40,18 +40,14 @@
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
-- [/home/holetown/resource_aware_exploration/scripts/geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py)
-- [/home/holetown/resource_aware_exploration/scripts/hold_until_cesium_ground.py](file:///home/holetown/resource_aware_exploration/scripts/hold_until_cesium_ground.py)
 - [/home/holetown/resource_aware_exploration/scripts/plot_round_results.py](file:///home/holetown/resource_aware_exploration/scripts/plot_round_results.py)
 - [/home/holetown/resource_aware_exploration/scripts/plot_wp5_comparison.py](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_comparison.py)
 - [/home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py](file:///home/holetown/resource_aware_exploration/scripts/plot_wp5_expanded.py)
-- [/home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py)
-- [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py)
 
 ## Audit Trail
 
-- EXTRACTED: 189 (63%)
-- INFERRED: 112 (37%)
+- EXTRACTED: 147 (65%)
+- INFERRED: 79 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---
