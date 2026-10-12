@@ -1,0 +1,386 @@
+{
+ "dinov2|k8|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.246854158198206,
+  "diff": {
+   "point": 0.04689048420202707,
+   "ci": [
+    0.025341419082212376,
+    0.07072750207053821
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.23965427634601297,
+   "concrete": 0.2902439024390245,
+   "grass": -0.34215053763440856,
+   "gravel_loose": -0.26017094017094017,
+   "gravel_packed": -0.31889683350357517
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "dinov2|k8|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.02853639119557271,
+  "diff": {
+   "point": 0.004551874141403588,
+   "ci": [
+    0.002271681932437122,
+    0.007384121743849006
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.06348590627905268,
+   "concrete": 0.005400696864111499,
+   "grass": -0.18997849462365587,
+   "gravel_loose": -0.33196581196581193,
+   "gravel_packed": -0.16012938372488938
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "dinov2|k8|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.183071774960812,
+  "diff": {
+   "point": 0.005589933695985899,
+   "ci": [
+    0.003179446308536202,
+    0.007882107322514284
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.06334155928967926,
+   "grass": 0.04987700992627852
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov2|k8|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.028218982047829716,
+  "diff": {
+   "point": -0.0002681652910195842,
+   "ci": [
+    -0.0006347719825765594,
+    0.00019859519958496003
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.0489580036671439,
+   "grass": 0.21535489348116335
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov2|k16|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.23332477883419458,
+  "diff": {
+   "point": 0.03336110483801566,
+   "ci": [
+    0.009012724775046518,
+    0.05913562624444479
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.14814234556223657,
+   "concrete": -0.021951219512195128,
+   "grass": -0.2519324116743471,
+   "gravel_loose": 0.14529914529914528,
+   "gravel_packed": -0.243377596186585
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "dinov2|k16|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.02633849443069001,
+  "diff": {
+   "point": 0.0023539773765208875,
+   "ci": [
+    5.565725810865184e-05,
+    0.005046034978078998
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.04448277874730609,
+   "concrete": 0.014634146341463419,
+   "grass": -0.22197235023041467,
+   "gravel_loose": -0.27658119658119656,
+   "gravel_packed": 0.10900578821927137
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "dinov2|k16|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.19814338467216902,
+  "diff": {
+   "point": 0.020661543407342914,
+   "ci": [
+    0.010228888145339362,
+    0.03227597797077033
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.07824931555019717,
+   "grass": -0.08302301619550707
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov2|k16|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.028777660706065137,
+  "diff": {
+   "point": 0.0002905133672158368,
+   "ci": [
+    -0.0013705574542928177,
+    0.002451614746223521
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.1593002913621179,
+   "grass": 0.044098653276832885
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov3|k8|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.1725381685871725,
+  "diff": {
+   "point": -0.02742550540900643,
+   "ci": [
+    -0.05044574276988125,
+    -0.003312983028601972
+   ],
+   "verdict": "PASS"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.23977101072141008,
+   "concrete": -0.0677700348432056,
+   "grass": -0.13372657450076803,
+   "gravel_loose": -0.07555555555555556,
+   "gravel_packed": 0.4031154239019408
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "dinov3|k8|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.024697150206936434,
+  "diff": {
+   "point": 0.0007126331527673134,
+   "ci": [
+    -0.0012875284275260586,
+    0.0025985268388461695
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.09199869637305177,
+   "concrete": -0.1334494773519164,
+   "grass": -0.21803993855606757,
+   "gravel_loose": 0.05162393162393161,
+   "gravel_packed": 0.4290943139257747
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "dinov3|k8|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.19338027245728243,
+  "diff": {
+   "point": 0.01589843119245632,
+   "ci": [
+    0.005276358844248316,
+    0.033934411169879476
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.046386732976665915,
+   "grass": -0.09883866894990424
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov3|k8|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.028935675536909847,
+  "diff": {
+   "point": 0.00044852819806054725,
+   "ci": [
+    -0.00016192012207762746,
+    0.0016640453751071691
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.13004904177027604,
+   "grass": 0.012714779125790913
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov3|k16|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.18062959883430052,
+  "diff": {
+   "point": -0.019334075161878406,
+   "ci": [
+    -0.0551624614900809,
+    0.015045923002961877
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.12697711866607797,
+   "concrete": -0.0980836236933798,
+   "grass": -0.04725652841781873,
+   "gravel_loose": -0.1288888888888889,
+   "gravel_packed": 0.475604358188628
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "dinov3|k16|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.024007973366809036,
+  "diff": {
+   "point": 2.3456312639915516e-05,
+   "ci": [
+    -0.002456961685752278,
+    0.0027734026085367847
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.020732080924290495,
+   "concrete": -0.01550522648083624,
+   "grass": -0.0843563748079877,
+   "gravel_loose": -0.4058119658119658,
+   "gravel_packed": 0.5615423901940757
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "dinov3|k16|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.19070115890510844,
+  "diff": {
+   "point": 0.013219317640282335,
+   "ci": [
+    0.00477171545363904,
+    0.022441555244362008
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.0616899002838269,
+   "grass": 0.160435290532304
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "dinov3|k16|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.02770004317868988,
+  "diff": {
+   "point": -0.0007871041601594207,
+   "ci": [
+    -0.0027683632671313537,
+    0.001521309325894524
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.20727702006882176,
+   "grass": 0.17610146862483314
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ }
+}

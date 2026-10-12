@@ -335,3 +335,13 @@
 - **Fix / rule:** judge battery energy per path or per ≥ 10 m segment (`scripts/field/battery_mp_paths.py`: 3–9 %
   error), or use the 50 Hz motor energy for per-patch training and call it motor energy, not Mp.
 - **Evidence:** `results/20261012_battery_mp_training/`.
+
+## DINO appearance clusters do not add within-surface skill (2026-10-12)
+- **What happened:** k-means groups of DINO patch tokens separate grass, gravel pattern, smooth and cracked asphalt,
+  but adding the group shares to the surface type made vibration predictions worse (Addendum K, DINOv2 k = 8: FAIL
+  within s3 and cross-day).
+- **Why:** the group–vibration link changes from place to place and day to day (inside one 40 m block the order flips;
+  on s1 the groups are equal). A pooled table can show a false "look → vibration" link that is really the day.
+- **How found:** `scripts/field/dino_token_clusters.py`; per-block check of asphalt groups.
+- **Rule:** never read within-surface effects from pooled means across sessions; test with held-out blocks and days.
+- **Evidence:** `results/20261012_dino_token_clusters/`.
