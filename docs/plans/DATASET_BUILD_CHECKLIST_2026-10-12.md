@@ -12,12 +12,12 @@ Root: `datasets/20261012_SAFIR_dataset/` (not in git: size). Results: `results/2
   - [x] 1b front camera frames (hard links to the extracted D435 JPEGs) + per-frame time/pose CSV
   - [x] 1c drone frames from both videos (1 per s, 1920 px) + per-frame time/robot-position CSV
   - [x] 1d README with the structure
-- [ ] 2. ResNet18 like the paper, drone and front
+- [x] 2. ResNet18 like the paper, drone and front
   - [x] 2a front patches re-cut with the depth-measured mount (0.452 m, 3.7° up; old runs used the 0.50 m estimate)
   - [x] 2b paired drone/front datasets (same patches, ≤ 5 m front views)
-  - [ ] 2c train ResNet18 (paper protocol, 5 spatial folds, 3 seeds, GPU) on drone and front: Mz, Mω, Mp (battery), motor energy
+  - [x] 2c train ResNet18 (paper protocol, 5 spatial folds, 3 seeds, GPU) on drone and front: Mz, Mω, Mp (battery), motor energy
   - [x] 2d annotated pictures to check: front frames with the patch squares, drone frames with the patches, side-by-side patch sheets
-- [ ] 3. DINOv2 / DINOv3 folder: frames + features (PCA colour picture per frame + compact feature file)
+- [x] 3. DINOv2 / DINOv3 folder: frames + features (PCA colour picture per frame + compact feature file)
 - [x] 4. Sheet: Mz, Mω, Mp (+ motor energy, speed, surface, steady flag) per 1.5 m patch, all recordings
 - [x] 5. Graphs: Mz, Mω, Mp per surface
 - [x] 6. Professor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`) mapped layer by layer to the code and data
@@ -42,3 +42,8 @@ Problems found (filled in as they appear):
    not the full 384-d tokens.
 8. **Outputs not predicted yet:** speed loss (only wheel-based dV), discovered area, obstacle distance, tip-over (labels
    exist; see `docs/field/INPUTS_OUTPUTS_LAYER_BY_LAYER.md`).
+9. **ResNet18 drone vs front with the measured mount: still no reliable drone advantage** at 2–5 m (vibration +4.3 %
+   [−8.3, +14.3]); the camera mount was not the reason. Drone better only for Mp on grass. Evidence:
+   `results/20261012_SAFIR_dataset/resnet18_drone_front/RESULTS.md`.
+10. **The paper's flat chessboard cannot be used on the Jackal** (camera 0.45 m high, tilted up): use an upright board
+    (`docs/field/CHESSBOARD_CAMERA_MOUNT_PROTOCOL.md`).

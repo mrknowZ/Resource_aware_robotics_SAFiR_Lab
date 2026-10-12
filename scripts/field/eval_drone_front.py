@@ -50,7 +50,7 @@ def main():
         cl = np.array([S[i]['site_id'] for i in ids]); ter = np.array([S[i]['terrain'] for i in ids])
         const = np.zeros(len(ids)); orc = np.zeros(len(ids))
         for fd in folds:
-            tr = [s for s in S.values() if s[fd['field']] in fd['train']]; ytr = np.array([s[m] for s in tr]); ttr = np.array([s['terrain'] for s in tr])
+            tr = [s for s in S.values() if s[fd['field']] not in set(fd['test'])]; ytr = np.array([s[m] for s in tr]); ttr = np.array([s['terrain'] for s in tr])
             for k, i in enumerate(ids):
                 if S[i][fd['field']] in fd['test']:
                     const[k] = ytr.mean(); orc[k] = ytr[ttr == ter[k]].mean() if (ttr == ter[k]).any() and ter[k] != 'transition' else ytr.mean()
