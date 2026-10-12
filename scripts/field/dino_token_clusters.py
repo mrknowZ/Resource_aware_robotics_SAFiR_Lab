@@ -30,6 +30,14 @@ DEV = 'cuda'
 
 
 def backbone(name):
+    if name == 'resnet18':                                                       # Addendum N: frozen ImageNet ResNet18, layer3
+        from torchvision.models import resnet18
+        r = resnet18(weights=None); r.load_state_dict(torch.load(ROOT / 'models/pretrained/resnet18_imagenet1k_v1.pth', map_location='cpu', weights_only=True))
+        body = torch.nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool, r.layer1, r.layer2, r.layer3).to(DEV).eval()
+        def f_r(x):
+            with torch.no_grad():
+                return body(x).flatten(2).transpose(1, 2)
+        return f_r
     if name == 'dinov2':
         from ml.dinov2 import features as fx
         net = fx.load_backbone(fx.DEFAULT_REPO_PATH, fx.DEFAULT_WEIGHTS_PATH)
@@ -97,7 +105,7 @@ def main():
                    'A = surface type only (ridge on surface one-hot). B = surface type + share of the patch\'s DINO squares in each',
                    'appearance cluster. Δ = RMSE(B) − RMSE(A); negative = clusters help. PASS = whole 95 % CI < 0.', '']
     TOK = {}
-    for model in ('dinov2', 'dinov3'):
+    for model in ('dinov2', 'dinov3', 'resnet18'):
         fwd = backbone(model); T = tokens_of(fwd, imgs); TOK[model] = T; del fwd; torch.cuda.empty_cache()
         print(model, 'tokens', tuple(T.shape), f'{time.time() - t0:.0f}s', flush=True)
         for k in (8, 16):

@@ -1,0 +1,725 @@
+{
+ "whole_frame": {
+  "J1|Mz": {
+   "n": 569,
+   "rmse": {
+    "resnet18": 0.173249774239928,
+    "dinov2": 0.15702992152576892,
+    "dinov3": 0.16617453495492612
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.016219852714159072,
+     "ci": [
+      0.007281269234960545,
+      0.026675565257165065
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.007075239285001866,
+     "ci": [
+      -0.014627945477842567,
+      0.02736721459520181
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.009144613429157206,
+     "ci": [
+      -0.029265521330576416,
+      0.006564414318029496
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "J1|Momega": {
+   "n": 569,
+   "rmse": {
+    "resnet18": 0.028462159532241137,
+    "dinov2": 0.025123993862998382,
+    "dinov3": 0.028729682608020276
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.0033381656692427555,
+     "ci": [
+      6.85451490788165e-05,
+      0.006273319342611033
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": -0.0002675230757791386,
+     "ci": [
+      -0.003816994352315757,
+      0.0034830030035452727
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.003605688745021894,
+     "ci": [
+      -0.007060858538411818,
+      -0.000485805414519629
+     ],
+     "verdict": "PASS"
+    }
+   },
+   "best": "dinov2"
+  },
+  "J2|Mz": {
+   "n": 889,
+   "rmse": {
+    "resnet18": 0.2008439311525276,
+    "dinov2": 0.19265550343981175,
+    "dinov3": 0.19053057787481695
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.008188427712715857,
+     "ci": [
+      -0.0021965033583452344,
+      0.01990166734652196
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.010313353277710657,
+     "ci": [
+      0.0006070623579159108,
+      0.021222459171301857
+     ],
+     "verdict": "FAIL"
+    },
+    "dinov2 - dinov3": {
+     "point": 0.0021249255649948007,
+     "ci": [
+      -0.0030813574138417997,
+      0.007522399895047701
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "J2|Momega": {
+   "n": 889,
+   "rmse": {
+    "resnet18": 0.03373947691654234,
+    "dinov2": 0.029025434506965306,
+    "dinov3": 0.029714908374945635
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.004714042409577034,
+     "ci": [
+      0.002593117376786864,
+      0.006970849543290805
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.004024568541596704,
+     "ci": [
+      0.002004137356190655,
+      0.006308790954184709
+     ],
+     "verdict": "FAIL"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.0006894738679803294,
+     "ci": [
+      -0.0019739822666364998,
+      0.0006786285691269325
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  }
+ },
+ "raw_image": {
+  "drone|J1|Mz": {
+   "n": 519,
+   "rmse": {
+    "resnet18": 0.19170612732774092,
+    "dinov2": 0.1833306267925098,
+    "dinov3": 0.18612488946623343
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.008375500535231117,
+     "ci": [
+      -0.012177719463163292,
+      0.026535294580822818
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.005581237861507493,
+     "ci": [
+      -0.014005993616093003,
+      0.022553459342522886
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.0027942626737236242,
+     "ci": [
+      -0.014240196693731635,
+      0.007206402442026604
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "drone|J1|Momega": {
+   "n": 519,
+   "rmse": {
+    "resnet18": 0.027562697502133922,
+    "dinov2": 0.02695211299681502,
+    "dinov3": 0.0286586687175882
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.0006105845053189021,
+     "ci": [
+      -0.0020896539074631037,
+      0.0028583905181322777
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "resnet18 - dinov3": {
+     "point": -0.001095971215454277,
+     "ci": [
+      -0.004254851060838599,
+      0.0017572884705611379
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.0017065557207731792,
+     "ci": [
+      -0.0034373925746620606,
+      0.00017708813785195096
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "drone|J3|Mz": {
+   "n": 133,
+   "rmse": {
+    "resnet18": 0.2073916188055715,
+    "dinov2": 0.2736017405001223,
+    "dinov3": 0.2704966359441602
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": -0.06621012169455082,
+     "ci": [
+      -0.1092598829204268,
+      -0.021110446737103227
+     ],
+     "verdict": "PASS"
+    },
+    "resnet18 - dinov3": {
+     "point": -0.06310501713858868,
+     "ci": [
+      -0.10659938524862055,
+      -0.017213326968487482
+     ],
+     "verdict": "PASS"
+    },
+    "dinov2 - dinov3": {
+     "point": 0.003105104555962135,
+     "ci": [
+      -0.009261335515216813,
+      0.014201758085056318
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": "resnet18"
+  },
+  "drone|J3|Momega": {
+   "n": 133,
+   "rmse": {
+    "resnet18": 0.04331142883363129,
+    "dinov2": 0.034869525875095495,
+    "dinov3": 0.03422678178401238
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.008441902958535794,
+     "ci": [
+      0.0010178480738184136,
+      0.014246862645128417
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.009084647049618907,
+     "ci": [
+      0.0015814370805216132,
+      0.015020472509498966
+     ],
+     "verdict": "FAIL"
+    },
+    "dinov2 - dinov3": {
+     "point": 0.0006427440910831139,
+     "ci": [
+      -0.001144909644812346,
+      0.003123644694450965
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "near|J1|Mz": {
+   "n": 517,
+   "rmse": {
+    "resnet18": 0.18206309275105692,
+    "dinov2": 0.16164185905047057,
+    "dinov3": 0.17195255200590603
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.02042123370058635,
+     "ci": [
+      0.007829220628873389,
+      0.03414052197491209
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.010110540745150887,
+     "ci": [
+      -0.0011178178924763588,
+      0.021579895172138465
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.010310692955435463,
+     "ci": [
+      -0.016214088523000696,
+      -0.0044906262466986166
+     ],
+     "verdict": "PASS"
+    }
+   },
+   "best": "dinov2"
+  },
+  "near|J1|Momega": {
+   "n": 517,
+   "rmse": {
+    "resnet18": 0.027977040017466006,
+    "dinov2": 0.02593431442493398,
+    "dinov3": 0.026973573253879227
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.0020427255925320256,
+     "ci": [
+      0.0002464577172595712,
+      0.00408080745134045
+     ],
+     "verdict": "FAIL"
+    },
+    "resnet18 - dinov3": {
+     "point": 0.0010034667635867786,
+     "ci": [
+      -0.0013539492141024178,
+      0.0033814135026817597
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.001039258828945247,
+     "ci": [
+      -0.002487448049870498,
+      0.0006010215599644275
+     ],
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "best": null
+  },
+  "near|J3|Mz": {
+   "n": 135,
+   "rmse": {
+    "resnet18": 0.22097964893147995,
+    "dinov2": 0.21121258711829533,
+    "dinov3": 0.24411308707502977
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": 0.009767061813184624,
+     "ci": [
+      -0.0012071776135508727,
+      0.017879794869720467
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "resnet18 - dinov3": {
+     "point": -0.023133438143549817,
+     "ci": [
+      -0.034547660521743344,
+      -0.01223101137672251
+     ],
+     "verdict": "PASS"
+    },
+    "dinov2 - dinov3": {
+     "point": -0.03290049995673444,
+     "ci": [
+      -0.04849541230233601,
+      -0.017724544913032377
+     ],
+     "verdict": "PASS"
+    }
+   },
+   "best": null
+  },
+  "near|J3|Momega": {
+   "n": 135,
+   "rmse": {
+    "resnet18": 0.04352224578370036,
+    "dinov2": 0.061124457524992994,
+    "dinov3": 0.05765880248258357
+   },
+   "diff": {
+    "resnet18 - dinov2": {
+     "point": -0.01760221174129263,
+     "ci": [
+      -0.03347692090919439,
+      0.0006200694458205404
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "resnet18 - dinov3": {
+     "point": -0.01413655669888321,
+     "ci": [
+      -0.028869944471735753,
+      0.0027846979544339733
+     ],
+     "verdict": "INCONCLUSIVE"
+    },
+    "dinov2 - dinov3": {
+     "point": 0.0034656550424094212,
+     "ci": [
+      0.0003373272234157751,
+      0.0062109031692318024
+     ],
+     "verdict": "FAIL"
+    }
+   },
+   "best": null
+  }
+ },
+ "table": [
+  {
+   "test": "Patches, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.19484611303601643,
+    "dinov2": 0.2073982754476195,
+    "dinov3": 0.20628324588672725
+   },
+   "constant": 0.24715639637755898,
+   "surface": 0.1908181588511438,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Patches, within s3 \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.032390228136786915,
+    "dinov2": 0.03330734784729504,
+    "dinov3": 0.03329442477080882
+   },
+   "constant": 0.06065246250296514,
+   "surface": 0.034194338807914434,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Patches, new field \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.18730597392175652,
+    "dinov2": 0.1925483803741881,
+    "dinov3": 0.19442041193767903
+   },
+   "constant": 0.1716994888749452,
+   "surface": 0.1809842418268164,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Patches, new field \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.06508641956564248,
+    "dinov2": 0.05144622756704897,
+    "dinov3": 0.051901646288342464
+   },
+   "constant": 0.09584439830772525,
+   "surface": 0.069647227099238,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Steady labels, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.20976212006734088,
+    "dinov2": 0.21743056319901835,
+    "dinov3": 0.2046505950790854
+   },
+   "constant": 0.23959364566872104,
+   "surface": 0.1962548080858884,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Steady labels, other days \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.2166225127703136,
+    "dinov2": 0.22489592735314456,
+    "dinov3": 0.2180670646089353
+   },
+   "constant": 0.24929392268595305,
+   "surface": 0.17742503915832067,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Steady labels, within s3 \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.0227049098946146,
+    "dinov2": 0.029349161067818444,
+    "dinov3": 0.028995188023870275
+   },
+   "constant": 0.05325479476603046,
+   "surface": 0.023477765948662698,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Steady labels, other days \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.03136542495626953,
+    "dinov2": 0.03215089525667001,
+    "dinov3": 0.03181354814468964
+   },
+   "constant": 0.06958038210860135,
+   "surface": 0.028470395532977574,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Drone map on other days \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.23119948471867588,
+    "dinov2": 0.22180213679394298,
+    "dinov3": 0.22684617896255188
+   },
+   "constant": 0.25475661460345456,
+   "surface": 0.18605036570862707,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Drone map on other days \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.032213921825924904,
+    "dinov2": 0.033068502525872234,
+    "dinov3": 0.0324435150673389
+   },
+   "constant": 0.06546724876346856,
+   "surface": 0.02801065022733267,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Drone map on other days \u2014 motor energy",
+   "rmse": {
+    "resnet18": 46.92960817091647,
+    "dinov2": 48.60978366314113,
+    "dinov3": 49.29168596464095
+   },
+   "constant": 50.2583133655463,
+   "surface": 41.97486559715535,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Paired patches, DRONE \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.17003010878484331,
+    "dinov2": 0.18732701671565374,
+    "dinov3": 0.18627866947608904
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Paired patches, FRONT camera \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.17282967510263567,
+    "dinov2": 0.17855664005416594,
+    "dinov3": 0.17622428069183177
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Battery energy per path, within s3",
+   "rmse": {
+    "resnet18": 6.487272580844072,
+    "dinov2": 3.2399235926360936,
+    "dinov3": 3.9397324048853544
+   },
+   "constant": 9.5383909953671,
+   "surface": 6.413687368994105,
+   "unit": "error %"
+  },
+  {
+   "test": "Battery energy per path, other days",
+   "rmse": {
+    "resnet18": 9.270016494965423,
+    "dinov2": 7.814638826588874,
+    "dinov3": 8.590068237637336
+   },
+   "constant": 14.05023881952768,
+   "surface": 8.661800101561177,
+   "unit": "error %"
+  },
+  {
+   "test": "Appearance clusters (k = 8) + surface, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.2097294977855877,
+    "dinov2": 0.246854158198206,
+    "dinov3": 0.1725381685871725
+   },
+   "constant": null,
+   "surface": 0.19996367399617893,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Appearance clusters (k = 8) + surface, other days \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.18373452716719524,
+    "dinov2": 0.183071774960812,
+    "dinov3": 0.19338027245728243
+   },
+   "constant": null,
+   "surface": 0.1774818412648261,
+   "unit": "RMSE"
+  },
+  {
+   "test": "WHOLE drone frame, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.173249774239928,
+    "dinov2": 0.15702992152576892,
+    "dinov3": 0.16617453495492612
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "WHOLE drone frame, other days \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.2008439311525276,
+    "dinov2": 0.19265550343981175,
+    "dinov3": 0.19053057787481695
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "WHOLE drone frame, within s3 \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.028462159532241137,
+    "dinov2": 0.025123993862998382,
+    "dinov3": 0.028729682608020276
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "WHOLE drone frame, other days \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.03373947691654234,
+    "dinov2": 0.029025434506965306,
+    "dinov3": 0.029714908374945635
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, DRONE, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.19170612732774092,
+    "dinov2": 0.1833306267925098,
+    "dinov3": 0.18612488946623343
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, DRONE, within s3 \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.027562697502133922,
+    "dinov2": 0.02695211299681502,
+    "dinov3": 0.0286586687175882
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, DRONE, NEW FIELD \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.2073916188055715,
+    "dinov2": 0.2736017405001223,
+    "dinov3": 0.2704966359441602
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, DRONE, NEW FIELD \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.04331142883363129,
+    "dinov2": 0.034869525875095495,
+    "dinov3": 0.03422678178401238
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, FRONT 2\u20135 m, within s3 \u2014 vibration",
+   "rmse": {
+    "resnet18": 0.18206309275105692,
+    "dinov2": 0.16164185905047057,
+    "dinov3": 0.17195255200590603
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  },
+  {
+   "test": "Own raw-image dataset, FRONT 2\u20135 m, NEW FIELD \u2014 bumpiness",
+   "rmse": {
+    "resnet18": 0.04352224578370036,
+    "dinov2": 0.061124457524992994,
+    "dinov3": 0.05765880248258357
+   },
+   "constant": null,
+   "surface": null,
+   "unit": "RMSE"
+  }
+ ]
+}

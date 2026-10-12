@@ -21,6 +21,14 @@ appearance cluster. Δ = RMSE(B) − RMSE(A); negative = clusters help. PASS = w
 | dinov3 | 16 | J1 | Momega | 571 | 0.0240 | 0.0240 | 0.0000 [-0.0025, 0.0028] | INCONCLUSIVE | asphalt -0.02, concrete -0.02, grass -0.08, gravel_loose -0.41, gravel_packed 0.56 |
 | dinov3 | 16 | J2 | Mz | 897 | 0.177 | 0.191 | 0.013 [0.005, 0.022] | FAIL | asphalt 0.06, grass 0.16 |
 | dinov3 | 16 | J2 | Momega | 897 | 0.0285 | 0.0277 | -0.0008 [-0.0028, 0.0015] | INCONCLUSIVE | asphalt 0.21, grass 0.18 |
+| resnet18 | 8 | J1 | Mz | 571 | 0.200 | 0.210 | 0.010 [0.003, 0.017] | FAIL | asphalt -0.20, concrete -0.23, grass -0.25, gravel_loose 0.34, gravel_packed -0.43 |
+| resnet18 | 8 | J1 | Momega | 571 | 0.0240 | 0.0258 | 0.0018 [0.0007, 0.0029] | FAIL | asphalt -0.18, concrete -0.17, grass -0.32, gravel_loose 0.21, gravel_packed -0.37 |
+| resnet18 | 8 | J2 | Mz | 897 | 0.177 | 0.184 | 0.006 [0.002, 0.012] | FAIL | asphalt -0.01, grass 0.01 |
+| resnet18 | 8 | J2 | Momega | 897 | 0.0285 | 0.0293 | 0.0009 [-0.0004, 0.0028] | INCONCLUSIVE | asphalt 0.05, grass 0.03 |
+| resnet18 | 16 | J1 | Mz | 571 | 0.200 | 0.179 | -0.021 [-0.043, 0.000] | INCONCLUSIVE | asphalt 0.10, concrete -0.00, grass -0.35, gravel_loose 0.09, gravel_packed -0.22 |
+| resnet18 | 16 | J1 | Momega | 571 | 0.0240 | 0.0265 | 0.0025 [-0.0007, 0.0055] | INCONCLUSIVE | asphalt 0.16, concrete 0.06, grass -0.36, gravel_loose -0.31, gravel_packed -0.15 |
+| resnet18 | 16 | J2 | Mz | 897 | 0.177 | 0.224 | 0.047 [0.014, 0.084] | FAIL | asphalt 0.06, grass 0.13 |
+| resnet18 | 16 | J2 | Momega | 897 | 0.0285 | 0.0293 | 0.0008 [-0.0019, 0.0044] | INCONCLUSIVE | asphalt 0.09, grass 0.21 |
 
 **Preregistered verdict (DINOv2, k = 8, Mz): J1 FAIL, J2 FAIL → no proven within-surface skill from DINO groups; the surface-level conclusion stands.**
 
@@ -37,4 +45,4 @@ appearance cluster. Δ = RMSE(B) − RMSE(A); negative = clusters help. PASS = w
 | 6 | pink | 132 | asphalt 111, gravel_packed 15, transition 4, grass 1, gravel_loose 1 | 0.399 |
 | 7 | grey | 0 |  | nan |
 
-Run time 13 s on NVIDIA RTX PRO 6000 Blackwell Workstation Edition. Figures: `cluster_map.png`, `cluster_examples.png`.
+Run time 15 s on NVIDIA RTX PRO 6000 Blackwell Workstation Edition. Figures: `cluster_map.png`, `cluster_examples.png`.

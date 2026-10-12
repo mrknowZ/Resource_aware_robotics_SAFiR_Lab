@@ -382,5 +382,197 @@
    "asphalt": NaN,
    "grass": NaN
   }
+ },
+ "resnet18|k8|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.2097294977855877,
+  "diff": {
+   "point": 0.009765823789408767,
+   "ci": [
+    0.0031403096019736836,
+    0.016851960346703686
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.19939767296445826,
+   "concrete": -0.23170731707317077,
+   "grass": -0.252331797235023,
+   "gravel_loose": 0.3415384615384615,
+   "gravel_packed": -0.427919645897174
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "resnet18|k8|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.025762939691851817,
+  "diff": {
+   "point": 0.0017784226376826966,
+   "ci": [
+    0.0007037402355388563,
+    0.0029019901930473105
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.18429146283532155,
+   "concrete": -0.16689895470383279,
+   "grass": -0.31995698924731175,
+   "gravel_loose": 0.21094017094017092,
+   "gravel_packed": -0.36784133469526736
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "resnet18|k8|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.18373452716719524,
+  "diff": {
+   "point": 0.006252685902369132,
+   "ci": [
+    0.0016560136495433109,
+    0.012065164523320345
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": -0.006324818526611911,
+   "grass": 0.008746807337319326
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "resnet18|k8|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.029338630545842414,
+  "diff": {
+   "point": 0.0008514832069931137,
+   "ci": [
+    -0.00038726408944000386,
+    0.0027758139101206327
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.051929646095496454,
+   "grass": 0.028631290996691247
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "resnet18|k16|J1|Mz": {
+  "n": 571,
+  "rmse_A": 0.19996367399617893,
+  "rmse_B": 0.1792506908395686,
+  "diff": {
+   "point": -0.020712983156610326,
+   "ci": [
+    -0.043216073489986004,
+    0.00048688697230922723
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.10045607394368654,
+   "concrete": -0.0036585365853658547,
+   "grass": -0.3462488479262672,
+   "gravel_loose": 0.08786324786324784,
+   "gravel_packed": -0.22373169901259793
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.3842993382166282,
+   "concrete": -0.07160278745644601,
+   "grass": -0.30332411674347154,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.22437861763704464
+  }
+ },
+ "resnet18|k16|J1|Momega": {
+  "n": 571,
+  "rmse_A": 0.02398451705416912,
+  "rmse_B": 0.02648156667569239,
+  "diff": {
+   "point": 0.002497049621523268,
+   "ci": [
+    -0.0007467211975771413,
+    0.005477019737938138
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.16358088561176212,
+   "concrete": 0.0637630662020906,
+   "grass": -0.36175729646697385,
+   "gravel_loose": -0.3135042735042735,
+   "gravel_packed": -0.1484848484848485
+  },
+  "within_surface_spearman_A": {
+   "asphalt": -0.32627174142833165,
+   "concrete": -0.3554006968641116,
+   "grass": -0.3732780337941628,
+   "gravel_loose": NaN,
+   "gravel_packed": -0.09019407558733403
+  }
+ },
+ "resnet18|k16|J2|Mz": {
+  "n": 897,
+  "rmse_A": 0.1774818412648261,
+  "rmse_B": 0.2241282290512148,
+  "diff": {
+   "point": 0.04664638778638869,
+   "ci": [
+    0.013908189449754534,
+    0.08445624907884212
+   ],
+   "verdict": "FAIL"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.06114114736392637,
+   "grass": 0.1282975126255297
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
+ },
+ "resnet18|k16|J2|Momega": {
+  "n": 897,
+  "rmse_A": 0.0284871473388493,
+  "rmse_B": 0.029327799778507635,
+  "diff": {
+   "point": 0.0008406524396583348,
+   "ci": [
+    -0.0019441067772872967,
+    0.004406002850659873
+   ],
+   "verdict": "INCONCLUSIVE"
+  },
+  "within_surface_spearman_B": {
+   "asphalt": 0.08900283826890715,
+   "grass": 0.21270280664073843
+  },
+  "within_surface_spearman_A": {
+   "asphalt": NaN,
+   "grass": NaN
+  }
  }
 }

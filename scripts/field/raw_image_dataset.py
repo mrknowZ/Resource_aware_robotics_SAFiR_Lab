@@ -32,14 +32,16 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(Path(__file__).resolve().p
 from build_odom_mosaic import frame_mappings  # noqa: E402
 from build_outdoor_patch_labels import read_table  # noqa: E402
 import front_camera_model as FCM  # noqa: E402
-from dino_whole_frame import REC, mlp_head, boot, dinov2, MEAN, STD, DEV  # noqa: E402
+from dino_whole_frame import REC, mlp_head, boot, dinov2, MEAN, STD, DEV, BACKBONE, PS as BPS  # noqa: E402
 from ml.terrain_costs.labels import compute_mz, compute_momega  # noqa: E402
 
-DS = ROOT / 'datasets/20261012_raw_image_dataset'; OUT = ROOT / 'results/20261012_raw_image_dataset'
+SUF = '' if BACKBONE == 'dinov2' else '_' + BACKBONE
+DS = ROOT / f'datasets/20261012_raw_image_dataset{SUF}'; OUT = ROOT / f'results/20261012_raw_image_dataset{SUF}'
+FH = 504 if BPS == 14 else 512                                                   # front image height: multiple of the stride
 TAB = {'s3r1': ROOT / 'datasets/field/20261007_jackal_outdoor_s3/20261007T212358Z_j100_0751_s3_clean_v1',
        's3r2': ROOT / 'datasets/field/20261007_jackal_outdoor_s3/20261007T220054Z_j100_0751_s3_clean_v1'}
 CAL = ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json'
-STEP, RES, HALF, PS = 0.35, 0.0125, 10.0, 14; NPX = int(2 * HALF / RES) // PS * PS; NT = NPX // PS
+STEP, RES, HALF, PS = 0.35, 0.0125, 10.0, BPS; NPX = int(2 * HALF / RES) // PS * PS; NT = NPX // PS
 
 
 # ------------------------------------------------------------------ 1. track points and labels from raw sensors
@@ -118,12 +120,12 @@ def front_features(rec, P, fwd):
     fr = np.array([int(r['frame']) for r in idx if int(r['frame']) in have])[::3]; ft = np.array([float(r['t']) for r in idx if int(r['frame']) in have])[::3]
     xy = np.array([[p['x'], p['y']] for p in P]); hd = np.array([p['heading'] for p in P]); tp = np.array([p['t'] for p in P])
     sq = np.array([[a, b] for a in np.linspace(-0.75, 0.75, 7) for b in np.linspace(-0.75, 0.75, 7)])
-    TW, TH = 672 // PS, 504 // PS; sx, sy = 672 / W, 504 / H
+    TW, TH = 672 // PS, FH // PS; sx, sy = 672 / W, FH / H
     acc = {'near': {}, 'far': {}, 'sky': {}}
     yaw_u = np.unwrap(od['yaw']); cx = np.interp(ft, od['t'], od['x']); cy = np.interp(ft, od['t'], od['y']); cyaw = np.interp(ft, od['t'], yaw_u)
     crl = np.interp(ft, im['t'], roll); cpt = np.interp(ft, im['t'], pitch)
     def load(f):
-        return cv2.resize(cv2.imread(str(jpg / f'{f:06d}.jpg'))[..., ::-1], (672, 504), interpolation=cv2.INTER_AREA)
+        return cv2.resize(cv2.imread(str(jpg / f'{f:06d}.jpg'))[..., ::-1], (672, FH), interpolation=cv2.INTER_AREA)
     with ThreadPoolExecutor(16) as ex:
         for b0 in range(0, len(fr), 64):
             bi = np.arange(b0, min(b0 + 64, len(fr))); imgs = list(ex.map(load, fr[bi]))

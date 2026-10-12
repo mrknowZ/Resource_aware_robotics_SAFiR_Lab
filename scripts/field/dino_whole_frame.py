@@ -19,6 +19,7 @@ Writes results/20261012_dino_whole_frame/{RESULTS.md, results.json, features.npz
 """
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -42,9 +43,11 @@ REC = {'s3r1': dict(video=E / 'DJI_20261007172955_0016_D.MP4', tel=E / 'drone_te
        's3r2': dict(video=E / 'DJI_20261007180743_0022_D.MP4', tel=E / 'drone_telemetry_0022.csv', track=E / 'robot_track_0022_step1.npz',
                     clock=E / 'clock_alignment_0022_20261007T220054Z.json', odom=F / '20261007T220054Z_j100_0751_s3_clean_v1/tables/platform__odom.csv.gz',
                     check=V / 'track_check_0022_all.csv', source='mosaic_s3r2')}
-D = ROOT / 'datasets/20261011_prior_map_v6_steady'; OUT = ROOT / 'results/20261012_dino_whole_frame'
-SCR = Path('/tmp/claude-1000/-home-holetown-resource-aware-exploration/bade8bcd-657b-49ec-a42d-fb1c20de1fe9/scratchpad/whole_frame_tokens')
-RES, HALF, NPX, PS = 0.025, 20.0, 1596, 14; NT = NPX // PS
+BACKBONE = os.environ.get('BACKBONE', 'dinov2')            # dinov2 | dinov3 | resnet18 (Addendum N); all frozen
+D = ROOT / 'datasets/20261011_prior_map_v6_steady'
+OUT = ROOT / ('results/20261012_dino_whole_frame' if BACKBONE == 'dinov2' else f'results/20261012_whole_frame_{BACKBONE}')
+SCR = Path('/tmp/claude-1000/-home-holetown-resource-aware-exploration/bade8bcd-657b-49ec-a42d-fb1c20de1fe9/scratchpad/whole_frame_tokens' + ('' if BACKBONE == 'dinov2' else '_' + BACKBONE))
+PS = 14 if BACKBONE == 'dinov2' else 16; RES, HALF = 0.025, 20.0; NPX = 1596 if PS == 14 else 1600; NT = NPX // PS
 DEV = 'cuda'; MEAN = torch.tensor([0.485, 0.456, 0.406], device=DEV).view(1, 3, 1, 1); STD = torch.tensor([0.229, 0.224, 0.225], device=DEV).view(1, 3, 1, 1)
 DMIN, DMAX, WORK_W = 1.9, 4.0, 1920
 MASK_R = float(sys.argv[sys.argv.index('--mask-robot') + 1]) if '--mask-robot' in sys.argv else 0.0
@@ -52,6 +55,18 @@ FEAT_NAME = 'features.npz' if MASK_R == 0 else f'features_maskrobot{MASK_R:g}.np
 
 
 def dinov2():
+    """Token extractor of the selected BACKBONE (name kept for the callers): x (B,3,H,W) normalised -> (B, N, C)."""
+    if BACKBONE == 'dinov3':
+        from ml.dinov3 import features as fx3
+        net3 = fx3.load_backbone(fx3.DEFAULT_MODEL).to(DEV).eval(); return lambda x: fx3.patch_tokens(net3, x)
+    if BACKBONE == 'resnet18':
+        from torchvision.models import resnet18
+        r = resnet18(weights=None); r.load_state_dict(torch.load(ROOT / 'models/pretrained/resnet18_imagenet1k_v1.pth', map_location='cpu', weights_only=True))
+        body = torch.nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool, r.layer1, r.layer2, r.layer3).to(DEV).eval()
+        def fwd_r(x):
+            with torch.no_grad():
+                return body(x).flatten(2).transpose(1, 2)                         # layer3: 256 channels, stride 16
+        return fwd_r
     from ml.dinov2 import features as fx
     net = fx.load_backbone(fx.DEFAULT_REPO_PATH, fx.DEFAULT_WEIGHTS_PATH).to(DEV).eval()
     return lambda x: fx.patch_tokens(net, x)
@@ -129,13 +144,12 @@ def stage1(S):
 
 
 def crop_features(S, ids):
-    from ml.dinov2 import features as fx
-    net = fx.load_backbone(fx.DEFAULT_REPO_PATH, fx.DEFAULT_WEIGHTS_PATH).to(DEV).eval(); out = {}
+    fwd_c = dinov2(); out = {}
     for i in range(0, len(ids), 128):
         b = ids[i:i + 128]
         x = torch.from_numpy(np.stack([np.asarray(Image.open(D / S[j]['image']).convert('RGB')) for j in b])).to(DEV).permute(0, 3, 1, 2).float().div(255)
         x = (Fnn.interpolate(x, size=(224, 224), mode='bilinear', align_corners=False, antialias=True) - MEAN) / STD
-        f = fx.patch_tokens(net, x).float().mean(1).cpu().numpy()
+        f = fwd_c(x).float().mean(1).cpu().numpy()
         for j, v in zip(b, f):
             out[S[j]['patch_id']] = v
     return out
