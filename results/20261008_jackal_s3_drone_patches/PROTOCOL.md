@@ -352,3 +352,28 @@ three sessions.
 - **Deployment figure (not a test):** head trained on all labelled patches → cost of every square in held-out frames,
   "unknown" where the feature is farther from all training patches than their 95th-percentile nearest-neighbour
   distance; shortest vs least-cost route across the frame.
+
+## Addendum M — own dataset from raw drone and front-camera images (registered 2026-10-12, BEFORE running)
+- **Idea (user, 2026-10-12):** build a new dataset straight from the raw recordings (no 1.5 m patch dataset): whole
+  drone images and whole front-camera images, labelled from the robot's own sensors along its track; compare drone vs
+  front camera.
+- **Track points:** every 0.35 m of wheel-odometry travel in s3 R1 and R2. Label window = time to travel 1.5 m centred
+  on the point (paper α). Mz = ln(1 + 1–20 Hz band power of imu_0/data_raw a_z), Mω = mean roll/pitch-rate norm
+  (`ml/terrain_costs/labels.py`, no smoothing). Kept only if STEADY in the window (speed > 0.2 m/s, speed CV < 0.10,
+  |acceleration| < 0.5 m/s², |yaw rate| < 10 °/s, joystick range < 0.05 m/s). Surface = terrain of the nearest
+  eye-verified dataset-v5 patch of the same recording within 0.6 m, else excluded.
+- **Drone feature:** DINOv2 ViT-S/14 on the whole drone frame resampled north-up at 1.25 cm/px (±10 m, robot blanked
+  within 1 m); a point's feature = mean token in its 1.5 m square (heading-aligned), over frames where the point is
+  1.9–4.0 m from the robot.
+- **Front feature:** DINOv2 on the whole D435 colour image (672 × 504, every 3rd frame); the 1.5 m ground square is
+  projected with `front_camera_model` (depth-derived mount, IMU roll/pitch, odometry pose) and the tokens it covers are
+  averaged; frames where the point is 2–5 m ahead (NEAR, as Table I) and, separately, 5–10 m ahead (FAR).
+- **Head (primary, the paper protocol):** 384-256-64-1 sigmoid, min-max labels, Adam 5e-5, batch 256, 100 epochs, best
+  of 10 % validation, 3 seeds. Baselines: constant; surface type (training mean per surface).
+- **Tests:** J1 = 5 folds of 40 m along-track blocks (s3 R1 + R2); J3 = train R1 → test R2 (other field). Mz primary,
+  Mω secondary. Cluster bootstrap over 10 m along-track stretches (5000). PASS = 95 % CI of the difference < 0.
+- **Decisions fixed now:**
+  - M1 drone vs surface type (J1 and J3): PASS = the drone image sees more than the surface type.
+  - M2 drone vs front NEAR on paired points (J1): PASS = paper Table I effect at 2–5 m.
+  - M3 drone vs front FAR on paired points (J1): PASS = drone better than looking 5–10 m ahead.
+  - A leak control is reported with every J1 result: test points > 10 m from every training point.
