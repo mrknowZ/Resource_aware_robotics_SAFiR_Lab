@@ -313,3 +313,19 @@ three sessions.
 - **Decision fixed now:**
   - if a model beats the surface oracle (whole CI < 0), cleaner labels expose within-surface skill;
   - if not, the surface-level conclusion stands with clean labels too.
+
+## Addendum K — DINO token clusters for within-surface differences (registered 2026-10-12, BEFORE running)
+- **Question (user, 2026-10-12):** DINO splits an image into small squares and groups them by appearance (coloured
+  clusters). Do these groups explain vibration differences WITHIN one surface, beyond knowing the surface type?
+- **Data:** `datasets/20261011_prior_map_v6_steady` (1468 steady patches, drone mosaic, 1.5 m, 2.5 cm/px source).
+- **Features:** frozen DINOv2 ViT-S/14 (primary) and DINOv3 ViT-S/16 (secondary) patch tokens at 224 px
+  (16 × 16 = 256 tokens of ≈ 9 cm each per patch). L2-normalised; k-means (GPU, cosine, 50 iterations, seed 0) with
+  k = 8 (primary) and 16, fitted on the TRAINING fold's tokens only. Per patch: the share of its tokens in each cluster.
+- **Predictors (ridge, α = 1, standardised, fitted on the training fold):** A = surface one-hot (≈ surface oracle);
+  B = surface one-hot + cluster shares.
+- **Tests:** J1 within s3 (5 folds, 40 m blocks); J2 cross-day s3 → s1 + s2. **Targets:** Mz (primary), Mω.
+- **Statistics:** cluster bootstrap over 10 m stretches (5000). PASS = 95 % CI of RMSE(B) − RMSE(A) entirely < 0.
+  Also the mean within-surface Spearman of B's predictions.
+- **Decision fixed now:** PASS on Mz in J1 AND J2 with DINOv2 k = 8 = DINO groups add within-surface skill. Otherwise
+  the surface-level conclusion stands; other k / DINOv3 / Mω results are reported as secondary, not as the verdict.
+- **Figure:** coloured cluster map of the s3 R1 mosaic (k = 8, fitted on all s3 tokens; unsupervised, figure only).
