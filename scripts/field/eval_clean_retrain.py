@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Evaluate Addendum J (clean / steady labels). REAL data; light (numpy).
+Also used for the battery-energy (paper Mp) runs: --out-dir results/20261012_battery_mp_training --metrics E_batt_J E_batt_drive_J.
 
 J1 within s3 (5 folds, 40 m blocks) and J2 cross-day (s3 → s1 + s2), DINOv2 / DINOv3 / ResNet18, Mz and Mω.
 Predictions: results/20261011_clean_label_retrain/<J>_<model>_<metric>/fold_*/<model>_s*_ev/predictions.json (seeds
@@ -9,6 +10,15 @@ Cluster bootstrap over 10 m stretches (site_id), 5000; PASS = 95 % CI of the RMS
 Also: the same numbers from the NON-clean runs (Addendum I, J2 only) for comparison.
 Writes results/20261011_clean_label_retrain/{RESULTS.md, results.json}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+import argparse
 import glob
 import json
 from pathlib import Path
@@ -40,9 +50,14 @@ def spear(a, b):
 
 
 def main():
+    global O, METRICS
+    overwrite = consume_overwrite_flag()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out-dir', type=Path, default=O); ap.add_argument('--metrics', nargs='+', default=list(METRICS))
+    ap.add_argument('--title', default='Clean-label retraining (Addendum J) — REAL Jackal'); a = ap.parse_args(); O, METRICS = a.out_dir, tuple(a.metrics)
+    guard_outputs([O / 'RESULTS.md', O / 'results.json'], overwrite=overwrite)
     S = {s['patch_id']: s for s in json.load(open(D / 'dataset.json'))['samples']}
     folds = {'J1': json.load(open(D / 'folds_s3_blocks5.json')), 'J2': json.load(open(D / 'folds_cross_day.json'))}
-    res = {}; L = ['# Clean-label retraining (Addendum J) — REAL Jackal', '',
+    res = {}; L = [f'# {a.title}', '',
                    'Only STEADY label windows (no speed change, acceleration, turning or joystick change). Seeds averaged.',
                    'Baselines from each fold\'s training samples. Δ = RMSE(model) − RMSE(baseline); PASS = whole 95 % CI < 0.', '']
     for J, title in (('J1', 'J1 — within session 3 (5 folds, 40 m blocks)'), ('J2', 'J2 — drone map of 7 Oct → drives of 26 Sep and 4 Oct')):
@@ -74,7 +89,7 @@ def main():
             ter = np.array([S[i]['terrain'] for i in ids])
             within = {mod: float(np.nanmean([spear(PR[mod][ter == t], y[ter == t]) for t in set(ter) if (ter == t).sum() >= 20])) for mod in P}
             res[f'{J}|{m}'] = dict(n=len(ids), rmse=rm, vs_constant=vc, vs_oracle=vo, within_surface_spearman_mean=within)
-            fm = (lambda v: f'{v:.4f}') if m == 'Momega' else (lambda v: f'{v:.3f}')
+            fm = (lambda v: f'{v:.4f}') if m == 'Momega' else ((lambda v: f'{v:.1f}') if m.startswith('E_') else (lambda v: f'{v:.3f}'))
             L += [f'## {title}: {m} (n = {len(ids)})', '', '| predictor | RMSE | − constant [95 % CI] | verdict | − surface oracle [95 % CI] | verdict | ranking within a surface (Spearman) |',
                   '|---|---|---|---|---|---|---|']
             for k in PR:

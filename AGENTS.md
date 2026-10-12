@@ -97,6 +97,12 @@ Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2/D
 
 HERCULES is the only future simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
 
+## The robot: Jackal j100_0751
+
+All real-robot work uses the Clearpath **Jackal**, not the paper's Warthog. Its measured specs, sensor rates, power,
+GPS accuracy, camera mount and the sessions/paths/surfaces driven are in `docs/field/JACKAL_REFERENCE.md`. Read it
+before using any paper setting.
+
 ## Paper inputs/outputs (field work)
 
 Before any Jackal field session or real-data analysis, read `docs/field/PAPER_INPUTS_OUTPUTS.md`: the supervisor's
