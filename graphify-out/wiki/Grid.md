@@ -1,6 +1,6 @@
 # Grid
 
-> God node · 44 connections · [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L139)
+> God node · 46 connections · [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L141)
 
 ## Call Trace Diagram
 
@@ -18,8 +18,8 @@ sequenceDiagram
     participant P9 as aligned_patch()
     participant P10 as dijkstra()
     participant P11 as .cell_of()
-    participant P12 as load_frames()
-    participant P13 as path_profile()
+    participant P12 as path_profile()
+    participant P13 as load_frames()
     participant P14 as surface_map()
     participant P15 as fuse_footprints()
     participant P16 as path_label_fractions()
@@ -34,39 +34,41 @@ sequenceDiagram
     participant P25 as HeightMap
     participant P26 as RaycastGeometry
     participant P27 as LidarModel
-    participant P28 as Unit tests for ml/costmap/costmap.py on hand-built maps with known answers.  Run
-    participant P29 as Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].
-    participant P30 as World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep
-    participant P31 as Rebuild every layer for one cost map. settings: the plan_drive_paths settings di
-    participant P32 as Adapter to ml/trajectory/geometry.py (Agent A, 2026-10-06; in progress, NOT vali
-    participant P33 as raycast' = Agent A's ml/trajectory/geometry.py via RaycastGeometry; 'standin' =
-    participant P34 as Cost of a cell path under the existing planner's edge cost: step * (distance_wei
-    participant P35 as Loads one trained checkpoint and predicts de-normalized labels for 64 px patches
-    participant P36 as Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si
-    participant P37 as Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...].
-    participant P38 as Unit tests for ml/costmap/multiobjective.py.  All maps here are FIXTURES: small
-    participant P39 as Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is heig
-    participant P40 as Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled b
-    participant P41 as Geometric predictors of the trajectory-outcome model (no learning).  Plan: docs/
-    participant P42 as A spinning multi-channel LiDAR: channels evenly spaced in elevation, n_azimuth s
-    participant P43 as Unit beam directions in the sensor frame (x forward, y right, z down), shape (n_
-    participant P44 as Raster of the drone survey. surface = top surface (terrain + objects), ground =
-    participant P45 as Row/col of world points and whether they are inside the grid.
-    participant P46 as Values of 'surface' or 'ground' at world points (NaN outside the grid).
-    participant P47 as World (E, N) of obstacle cell centres, shape (k, 2).
-    participant P48 as Fill NaN cells that have at least min_neighbours valid 8-neighbours with their m
-    participant P49 as Height and obstacle map from nadir DepthPlanar frames.      frames: [(depth (H,
-    participant P50 as AirSim quaternion (w, x, y, z), body FRD -> world NED rotation matrix.
-    participant P51 as Body FRD -> world NED for ZYX Euler angles (yaw clockwise from north, pitch nose
-    participant P52 as Ray-march every beam of one scan over hmap.surface.      sensor_en_up: sensor po
-    participant P53 as Per-scan labels with the definition of results/20261001_step2_brake_logging/lida
-    participant P54 as 0.5 m area cells whose centre lies on a known height-map cell (the region where
-    participant P55 as Poses every step_m along a polyline: arrays E, N, yaw_ned (heading of the local
-    participant P56 as Plane fitted to the drone ground in a corridor of half_width_m around the polyli
-    participant P57 as Horizontal distance (m) from each point to the nearest obstacle cell centre (inf
-    participant P58 as Geometric outcomes along one path.      poses: dict with arrays e, n, yaw (NED),
-    participant P59 as Measured labels from a logged drive (same definitions as lidar_check.py).      s
-    participant P60 as Per 2.5 m segment of arc length s: new area (m2) and minimum d over the rows in
+    participant P28 as Synthetic safety fixtures only; no robot, simulator or research outputs.
+    participant P29 as Unit tests for ml/costmap/costmap.py on hand-built maps with known answers.  Run
+    participant P30 as Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].
+    participant P31 as World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep
+    participant P32 as Rebuild every layer for one cost map. settings: the plan_drive_paths settings di
+    participant P33 as Adapter to ml/trajectory/geometry.py (Agent A, 2026-10-06; in progress, NOT vali
+    participant P34 as raycast' = Agent A's ml/trajectory/geometry.py via RaycastGeometry; 'standin' =
+    participant P35 as Cost of a cell path under the existing planner's edge cost: step * (distance_wei
+    participant P36 as Loads one trained checkpoint and predicts de-normalized labels for 64 px patches
+    participant P37 as Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si
+    participant P38 as Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...].
+    participant P39 as Unit tests for ml/costmap/multiobjective.py.  All maps here are FIXTURES: small
+    participant P40 as Explicit synthetic physical evidence; never fill missing layers in real data.
+    participant P41 as Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is heig
+    participant P42 as Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled b
+    participant P43 as Geometric predictors of the trajectory-outcome model (no learning).  Plan: docs/
+    participant P44 as A spinning multi-channel LiDAR: channels evenly spaced in elevation, n_azimuth s
+    participant P45 as Unit beam directions in the sensor frame (x forward, y right, z down), shape (n_
+    participant P46 as Raster of the drone survey. surface = top surface (terrain + objects), ground =
+    participant P47 as Row/col of world points and whether they are inside the grid.
+    participant P48 as Values of 'surface' or 'ground' at world points (NaN outside the grid).
+    participant P49 as World (E, N) of obstacle cell centres, shape (k, 2).
+    participant P50 as Fill NaN cells that have at least min_neighbours valid 8-neighbours with their m
+    participant P51 as Height and obstacle map from nadir DepthPlanar frames.      frames: [(depth (H,
+    participant P52 as AirSim quaternion (w, x, y, z), body FRD -> world NED rotation matrix.
+    participant P53 as Body FRD -> world NED for ZYX Euler angles (yaw clockwise from north, pitch nose
+    participant P54 as Ray-march every beam of one scan over hmap.surface.      sensor_en_up: sensor po
+    participant P55 as Per-scan labels with the definition of results/20261001_step2_brake_logging/lida
+    participant P56 as 0.5 m area cells whose centre lies on a known height-map cell (the region where
+    participant P57 as Poses every step_m along a polyline: arrays E, N, yaw_ned (heading of the local
+    participant P58 as Plane fitted to the drone ground in a corridor of half_width_m around the polyli
+    participant P59 as Horizontal distance (m) from each point to the nearest obstacle cell centre (inf
+    participant P60 as Geometric outcomes along one path.      poses: dict with arrays e, n, yaw (NED),
+    participant P61 as Measured labels from a logged drive (same definitions as lidar_check.py).      s
+    participant P62 as Per 2.5 m segment of arc length s: new area (m2) and minimum d over the rows in
     P0->>+ P1: uses
     P1-->>- P0: return
     P1->>+ P0: uses
@@ -87,10 +89,10 @@ sequenceDiagram
     P8-->>- P2: return
     P2->>+ P9: calls
     P9-->>- P2: return
-    P2->>+ P1: calls
-    P1-->>- P2: return
     P2->>+ P10: calls
     P10-->>- P2: return
+    P2->>+ P1: calls
+    P1-->>- P2: return
     P2->>+ P11: calls
     P11-->>- P2: return
     P2->>+ P12: calls
@@ -191,6 +193,10 @@ sequenceDiagram
     P59-->>- P0: return
     P0->>+ P60: uses
     P60-->>- P0: return
+    P0->>+ P61: uses
+    P61-->>- P0: return
+    P0->>+ P62: uses
+    P62-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -213,6 +219,7 @@ sequenceDiagram
 - [[HeightMap]] `INFERRED`
 - [[RaycastGeometry]] `INFERRED`
 - [[LidarModel]] `INFERRED`
+- [[Synthetic safety fixtures only; no robot, simulator or research outputs.]] `INFERRED`
 - [[Unit tests for ml/costmap/costmap.py on hand-built maps with known answers.  Run]] `INFERRED`
 - [[Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].]] `INFERRED`
 - [[World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep]] `INFERRED`
@@ -224,11 +231,10 @@ sequenceDiagram
 - [[Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si]] `INFERRED`
 - [[Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...].]] `INFERRED`
 - [[Unit tests for ml/costmap/multiobjective.py.  All maps here are FIXTURES: small]] `INFERRED`
+- [[Explicit synthetic physical evidence; never fill missing layers in real data.]] `INFERRED`
 - [[Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is heig]] `INFERRED`
 - [[Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled b]] `INFERRED`
 - [[Geometric predictors of the trajectory-outcome model (no learning).  Plan: docs/]] `INFERRED`
-- [[A spinning multi-channel LiDAR: channels evenly spaced in elevation, n_azimuth s]] `INFERRED`
-- [[Unit beam directions in the sensor frame (x forward, y right, z down), shape (n_]] `INFERRED`
 
 ---
 

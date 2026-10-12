@@ -1,10 +1,11 @@
 # Community 56
 
-> 1 nodes · cohesion 1.00
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [inspect_hits.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py#L1) (0 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py#L26) (1 connections)
+- [drive_coach.py](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py#L1) (1 connections)
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/inspect_hits.py)
+- [/home/holetown/resource_aware_exploration/scripts/drive_coach.py](file:///home/holetown/resource_aware_exploration/scripts/drive_coach.py)
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

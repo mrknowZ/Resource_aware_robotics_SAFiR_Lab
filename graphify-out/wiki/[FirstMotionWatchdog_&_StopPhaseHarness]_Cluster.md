@@ -1,6 +1,6 @@
 # [FirstMotionWatchdog & StopPhaseHarness] Cluster
 
-> 136 nodes · cohesion 0.03
+> 143 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -27,9 +27,9 @@
 - [observe_stop_command()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L140) (9 connections)
 - [completed_response()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L83) (8 connections)
 - [test_failed_response_is_retried_and_can_recover_before_timeout()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L316) (8 connections)
+- [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L669) (7 connections)
 - [poll_completed_responses()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L113) (7 connections)
-- [test_request_creation_failure_is_error_and_names_exact_blocker()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L354) (7 connections)
-- *... and 111 more nodes in this community*
+- *... and 118 more nodes in this community*
 
 ## Class Diagram
 
@@ -108,8 +108,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 546 (82%)
-- INFERRED: 118 (18%)
+- EXTRACTED: 572 (82%)
+- INFERRED: 128 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---
