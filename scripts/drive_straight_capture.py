@@ -35,6 +35,14 @@ keeps the controller of every earlier capture, which never brakes and so
 overspeeds downhill on smooth ground. --lidar-hz logs the LiDAR in its own
 process (lidar_logger.py); driving never uses the LiDAR.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs
+else:
+    try:
+        from field.output_safety import guard_outputs
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs
 import argparse
 import json
 import math
@@ -274,6 +282,7 @@ def main():
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out = Path("/home/holetown/resource_aware_exploration/experiments") / \
         f"{stamp}_{a.tag}_capture"
+    guard_outputs([out])
     (out / "Drone1" / "rgb").mkdir(parents=True, exist_ok=True)
     (out / "Husky1").mkdir(parents=True, exist_ok=True)
 

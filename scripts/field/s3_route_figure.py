@@ -5,6 +5,10 @@ it actually drove (in-sample: the final models were trained on these patches, so
 
 Usage: s3_route_figure.py --corridor r1|r2 --out PNG   (run with .venv-terrain/bin/python)
 """
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument
+else:
+    from output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -31,7 +35,9 @@ def route(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--corridor', required=True); ap.add_argument('--out', required=True)
+    add_overwrite_argument(ap)
     a = ap.parse_args(); c = a.corridor
+    guard_outputs([a.out], overwrite=a.overwrite)
     m = np.load(DEP / f'mosaic_{c}.npz'); rgb = m['rgb'][..., ::-1]; res = float(m['res']); x0, y0 = float(m['x0']), float(m['y0'])
     H, W = rgb.shape[:2]; ext_m = [x0, x0 + W * res, y0, y0 + H * res]
     k = max(1, int(round(0.05 / res))); small = rgb[::k, ::k]; valid = m['valid'][::k, ::k]

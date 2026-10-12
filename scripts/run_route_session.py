@@ -18,6 +18,14 @@ fails, the session stops: a first-run failure is treated as systematic.
 Inputs: --grid plan_grid.npz and --routes routes_checked.json written by
 scripts/plan_routes_from_topview.py. Both are copied into the session record.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs
+else:
+    try:
+        from field.output_safety import guard_outputs
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs
 import argparse
 import heapq
 import json
@@ -37,6 +45,8 @@ import hercules_cosysairsim as airsim
 from drive_control import gate_reported_speed
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from ml.costmap.feasibility import validate_path_feasibility, require_feasible
 PY = "/home/holetown/hercules_ws/herculesvenv/bin/python"
 DRONE_OFF = (3.0, 0.0, -1.0)
 # median-strip berm, measured on the top view: centreline end points and radius (m)
@@ -66,7 +76,7 @@ class Planner:
         clr = g["clearance"][::step, ::step]
         NN, EE = np.meshgrid(self.n, self.e, indexing="ij")
         berm = np.vectorize(lambda n, e: seg_dist((n, e), BERM[0], BERM[1]) < BERM[2])(NN, EE)
-        self.blocked = (clr < clearance) | berm
+        self.blocked = ~np.isfinite(clr) | (clr < clearance) | berm
         self.res = abs(self.n[1] - self.n[0])
 
     def cell(self, n, e):
@@ -87,9 +97,8 @@ class Planner:
 
     def plan(self, start, goal):
         blk = self.blocked.copy()
-        for p in (start, goal):                      # let the path leave/enter its ends
-            i, j = self.cell(*p)
-            blk[max(0, i - 3):i + 4, max(0, j - 3):j + 4] = False
+        for p in (start, goal):
+            require_feasible(validate_path_feasibility([self.cell(*p)], np.zeros(blk.shape), blocked=blk))
         s, g = self.cell(*start), self.cell(*goal)
         H, W = blk.shape
         openq = [(0.0, s)]; came = {s: None}; cost = {s: 0.0}
@@ -111,6 +120,9 @@ class Planner:
         cells = []; c = g
         while c is not None:
             cells.append(c); c = came[c]
+        require_feasible(validate_path_feasibility(list(reversed(cells)), np.zeros(blk.shape),
+            blocked=blk, expected_start=s, expected_goal=g,
+            research_fallback='simulation transit planner; no physical tilt layer'))
         pts = [self.world(*c) for c in reversed(cells)]
         pts[0], pts[-1] = start, goal
         out = [pts[0]]; k = 0                         # line-of-sight shortcutting
@@ -466,6 +478,7 @@ def main():
 
     session = a.session or datetime.now().strftime("%Y%m%d_%H%M%S") + "_routes"
     sdir = REPO / "experiments" / f"{session}_session"
+    guard_outputs([sdir])
     sdir.mkdir(parents=True, exist_ok=True)
     shutil.copy(a.grid, sdir / "plan_grid.npz"); shutil.copy(a.routes, sdir / "routes.json")
     logf = (sdir / "session.log").open("a")

@@ -20,6 +20,14 @@ Reported per eval dir, model (seeds averaged per sample) and row (whole, locatio
 CIs by run: RMSE model, RMSE prior baseline, RMSE constant, model - prior, model - constant, prior - constant.
 Model skill on Mp_sim = (model - prior) CI entirely below 0.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import sys
@@ -59,7 +67,9 @@ def main():
     ap.add_argument('--prior-s', type=float, default=5.0)
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--seed', type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
 
     data = json.loads(a.dataset.read_text())
     samples = {s['patch_id']: s for s in data['samples']}

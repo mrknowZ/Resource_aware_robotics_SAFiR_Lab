@@ -15,6 +15,14 @@ Output: CSV per frame + a JSON summary.
 
 Usage: verify_robot_track.py --track NPZ --telemetry CSV --clock JSON --odom TABLE --out PREFIX [--win 2.0]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import json
 import sys
@@ -33,7 +41,7 @@ def main():
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--win', type=float, default=2.0); ap.add_argument('--focal-px', type=float, default=2590.0)
     ap.add_argument('--stride', type=int, default=1, help='check every n-th processed frame (1 = all)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out + '.csv', a.out + '.json'], overwrite=a.overwrite)
     trk = np.load(a.track); tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
     off = json.load(open(a.clock))['offset_s']; od = read_table(a.odom)
     fr = trk['frame']; gp = tel['gimbal_pitch_deg'][fr]

@@ -1,38 +1,27 @@
-# HANDOFF — 2026-10-11
+# HANDOFF — 2026-10-12 (America/Toronto)
 
-**Plan:** `docs/plans/CLOSING_WORKPLAN_2026-10-11.md` (living checklist). Deadline 23 Oct 2026.
-One-page status for non-technical readers: `results/20261011_status_figure/STATUS.png`.
+## Verified this session
+- Read existing handoff, codebase map, research scope and lessons. User direction now explicitly targets
+  image-based global routing, LiDAR/camera local planning, feasible-path selection, velocity control and later exploration.
+- Saved ordered roadmap: `docs/plans/OFFROAD_NAVIGATION_SEQUENCE_2026-10-12.md`.
+  This is planning evidence, not an implemented or validated autonomous navigation stack.
+- Graphify check reported STALE due to `scripts/field/session_readings.py`; no graph inference used for diagnosis.
+  That source was not edited here. No source tests rerun for this documentation-only session.
 
-## Verified today (evidence)
-- **Data audit:** `results/20261011_data_audit/AUDIT.md`.
-  - s1/s2 were driven on the SAME ground as s3 (99–100 % within 10 m); C1 has been reworded to cross-day.
-  - Same-spot Mz repeatability r 0.08–0.30.
-  - Camera 34–45 ms early vs the IMU; odometry velocity 100 ms late (≤ 5 cm).
-- **D435 mount from depth:** 0.452 m, 3.7° up, roll −0.85° (sign fixed); `config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json`.
-- **LiDAR session registration:** s1 902/912, s2 689/689 patches, ≈ ±1 m; `results/20261011_session_registration/`.
-- **Prior-map cross-day test** (Addendum I, 27 GPU runs): `results/20261011_prior_map_cross_day/RESULTS.md`.
-  - All models beat the constant on Mz and Mω; none beats the surface oracle; energy inconclusive.
-- **Route level:** time 1.0 % MAPE (speed ratio 0.898 learned on s3); energy 30–37 % (day shift).
-  `ROUTE_LEVEL_resnet18.md`.
-- **Planner on real maps with other days' measured labels:** no measured gain (P2 − P0 Mz +0.001).
-  `results/20261011_planner_cross_day/`.
-- **Front vs drone pixel check:** same ground where paint exists (≤ 0.3 m); not matchable per patch on plain
-  surfaces. `results/20261011_front_drone_pixel_check/EXPLAINED.jpg`.
-- **Planner fail-closed fix:** `ml/costmap/` tests, 41 passed.
-- **LiDAR forward obstacle distance:** `d_min_front_m` (the old all-around value was the operator walking behind).
-- **Annotated frames** (every frame, front + drone): `datasets/20261011_annotated_frames/` (not in git, ~18 GB).
+## Prior verified evidence retained (not rerun)
+- `results/20261012_software_safety_hardening/REPORT.md`: 455 passing offline tests, two skips; 88 golden hashes
+  unchanged; software feasibility, writer/split boundaries, registration block, energy/provenance metadata.
+- That audit does not certify physical safety, integrated local navigation or independent-site prediction.
 
 ## Changed
-- Commits of 2026-10-11 (see `git log`), pushed to GitHub on the user's request.
+- New navigation sequence; appended direction clarification to `docs/knowledge_base/software_safety_hardening.md`.
+- No navigation source/configuration edits, simulator launch, physical commands, training, downloads or commit/push.
+  Prior uncommitted work and other-session edits preserved.
 
-## Left open
-- No jobs running. Disk at 99 % (33 GB free); the user declined deletions.
-- Not in git: datasets, weights, 13 screen-recording videos (`experiments/20261006_power_validation_videos/`), drone
-  mosaics `.npz`, `patches.json` > 5 MB, the paper PDF.
+## Open / running
+- No jobs started by this planning session. Other-session job state was not inspected.
+- Map/robot registration, physical platform limits, camera measurements, absolute battery-energy validity,
+  independent-site evidence and live navigation integration remain open. Existing environment limitations unchanged.
 
-## Blockers / decisions (user)
-- Field day by 15 Oct: a new site ≥ 200 m away, a route with a grass/road choice, battery % at start and end.
-- Weekly presentation Tue 13 Oct.
-
-## Next gate
-Repository clean-up using Graphify (user request), then report, paper draft, slides and handover.
+## Next single gate
+Demonstrate a registered image map, robot pose and multiple feasible global routes to one chosen target in an offline replay.

@@ -13,6 +13,14 @@ minimises the median residual. Rows while the Husky is (almost) still are exclud
 Pass: |best lag| <= 0.03 s and median residual at lag 0 <= 0.03 m.
 Interpreter: any python3 with numpy.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 from pathlib import Path
@@ -51,7 +59,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('captures', nargs='+')
     ap.add_argument('--out', type=Path)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out] if a.out else [], overwrite=a.overwrite)
     res = [check(c) for c in a.captures]
     for r in res:
         print(json.dumps(r))

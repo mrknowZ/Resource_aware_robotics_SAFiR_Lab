@@ -13,6 +13,14 @@ patch_id -> location JSON), and 'whole'. Per row and model (seeds averaged per s
 Cluster bootstrap by run (whole runs resampled; the two views share the resample, so the comparison is paired).
 A model "works" in a row only if its RMSE − constant CI lies below 0 (plan §5). Refuses mismatched samples/targets.
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import json
 import sys
@@ -41,7 +49,9 @@ def main():
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--title', default='')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out / 'table1.json', a.out / 'TABLE1.md'], overwrite=a.overwrite)
 
     surf = {}
     for f in a.surfaces:

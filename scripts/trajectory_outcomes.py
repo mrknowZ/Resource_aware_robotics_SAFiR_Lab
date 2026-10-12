@@ -53,6 +53,14 @@ Interpreter: /home/holetown/hercules_ws/herculesvenv/bin/python (check_capture i
 Example:
   trajectory_outcomes.py experiments/20261001_*_bev_tt*_capture --out results/X/bev --summary
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -486,7 +494,9 @@ def main():
     ap.add_argument("--summary", action="store_true", help="per-surface cluster-bootstrap summary of cruise windows")
     ap.add_argument("--reference-surface", default="smooth")
     ap.add_argument("--n-boot", type=int, default=5000)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     man = read_manifests(a.manifest)
     caps = sorted({c.resolve() for c in a.captures} | {Path(c) for c in man})
     if not caps:

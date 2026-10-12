@@ -22,6 +22,14 @@ Method, per 40 s window of the source session:
 Writes results/20261011_session_registration/{registration.json, registered_patches_<ses>.csv, overlays/*.png}.
 Usage: register_sessions_lidar.py --source s1|s2
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -182,7 +190,7 @@ def windows(rec):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--source', required=True, choices=['s1', 's2'])
-    a = ap.parse_args(); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([OUT / 'registration.json', OUT / f'registered_patches_{a.source}.csv', OUT / 'overlays'], overwrite=a.overwrite); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
     (OUT / 'overlays').mkdir(parents=True, exist_ok=True)
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     S = Session(a.source); T = {r: Session(r) for r in ('s3r1', 's3r2')}

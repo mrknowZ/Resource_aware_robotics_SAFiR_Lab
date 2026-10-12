@@ -15,6 +15,14 @@ Output: OUT/grid_overlay.jpg, OUT/bev_vs_drone.jpg, OUT/calibration_check.json.
 Usage: check_front_camera_calibration.py --calib A.json [B.json ...] --dataset DATASET_JSON --labels CSV [CSV]
        --tables DIR [DIR] --media DIR [DIR] --out DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -71,7 +79,7 @@ def main():
     ap.add_argument('--media', nargs='+', required=True); ap.add_argument('--out', required=True, type=Path)
     ap.add_argument('--n-frames', type=int, default=6); ap.add_argument('--n-patches', type=int, default=10)
     ap.add_argument('--pairs', type=int, default=150); ap.add_argument('--gap-s', type=float, default=0.4)
-    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); a.out.mkdir(parents=True, exist_ok=True)
     cals = [(Path(p).stem, *load_calib(p)[:2]) for p in a.calib]
     recs = [Rec(t, m) for t, m in zip(a.tables, a.media)]; rng = np.random.default_rng(0)
     result = dict(calibrations={n: dict(values=c, status=s) for n, c, s in cals})

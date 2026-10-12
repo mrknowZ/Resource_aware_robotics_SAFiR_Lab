@@ -12,6 +12,14 @@ Gimbal Euler angles (ZYX) are derived from the quaternion; pitch −90 = camera 
 
 Usage: extract_dji_telemetry.py VIDEO.MP4 OUT.csv
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import math
 import struct
@@ -124,6 +132,8 @@ def quat_euler(w, x, y, z):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([sys.argv[2]], overwrite=overwrite)
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     mp4 = Mp4(sys.argv[1])

@@ -29,7 +29,23 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /usr/bin/python3 -m pytest -q scripts/tests
 
 Inputs: synthetic fixtures built in pytest's temporary folder. Outputs: none kept.
 
-## Related
+## Combined offline suite (2026-10-11 audit)
+
+The installed pytest has two collection limitations: duplicate DINO test basenames in normal mode,
+and package-relative imports in `ml/energy` and `ml/terrain_costs` in importlib mode. Run these separately:
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv-terrain/bin/python -m pytest --import-mode=importlib -q ml scripts/tests scripts/field/tests scripts/aerial_demo/tests --ignore=ml/energy --ignore=ml/terrain_costs
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv-terrain/bin/python -m pytest -q ml/energy ml/terrain_costs
+PYTHONPATH=ros2_ws/src/terrain_geometry PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv-terrain/bin/python -m pytest --import-mode=importlib -q ros2_ws/src/terrain_geometry/test/test_core.py ros2_ws/src/terrain_geometry/test/test_geometry.py ros2_ws/src/terrain_geometry/test/test_visualization.py experiments/wp5_evaluation/tests simulation/hercules/jackal_j100/tests
+```
+
+Use a fresh `--basetemp=results/<audit>/fixture_<phase>` and `--junitxml=results/<audit>/<phase>.xml`
+for retained audit evidence. These tests include explicitly CPU-bound fixture/model checks; they are
+not research training. No live ROS lifecycle/watchdog tests, simulator scripts or operator motion tools
+belong in this offline invocation. Do not use unrestricted repository-wide pytest discovery.
+
+## Related documentation
 
 - [`../README.md`](../README.md) — index of all scripts.
 - [`../../docs/audit/REPO_AUDIT_2026-09-25.md`](../../docs/audit/REPO_AUDIT_2026-09-25.md) — test results per folder.

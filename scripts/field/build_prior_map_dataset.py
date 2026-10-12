@@ -10,6 +10,14 @@ Labels: s3 = results/20261008_jackal_s3_drone_patches/labels_smooth05; s1/s2 = r
 Clusters (site_id = run_id): <session>_<stretch>_<10 m block>. Fields: session (s1/s2/s3), recording, terrain, labels.
 Usage: build_prior_map_dataset.py --out datasets/20261011_prior_map_v5
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import shutil
 import csv
@@ -33,7 +41,7 @@ LABELS = ('Mz', 'Mz_1_15', 'Momega', 'E_batt_J', 'E_batt_drive_J', 'E_motor_J', 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--out', required=True, type=Path); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--out', required=True, type=Path); add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); a.out.mkdir(parents=True, exist_ok=True)
     P = json.load(open(IMG / 'mosaic_patches.json'))['patches']
     v4 = {s['patch_id']: s['terrain'] for s in json.load(open(ROOT / 'datasets/20261010_jackal_s3_drone_v4/dataset.json'))['samples']}
     S, rej = [], {}

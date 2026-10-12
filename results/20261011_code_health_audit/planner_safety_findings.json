@@ -1,0 +1,20 @@
+{
+  "missing_safety_layers_cells_passable": 4,
+  "cells_at_30_degree_tip_passable": 4,
+  "missing_path_score": {
+    "length_m": 1.0,
+    "time_s": 1.0,
+    "energy": 1.0,
+    "mz_integral": 1.0,
+    "mz_mean": 1.0,
+    "d_min_m": NaN,
+    "tilt_max_deg": NaN,
+    "clearance_violation": true,
+    "tilt_violation": true,
+    "safety_unknown": [
+      "clearance_m",
+      "tilt_deg"
+    ],
+    "J": 1.0
+  }
+}

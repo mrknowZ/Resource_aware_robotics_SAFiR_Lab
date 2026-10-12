@@ -185,3 +185,7 @@ experiments/**/drone/robot_track_step*.csv
 
 # Screen recordings: stored as GitHub Release assets (power-validation-videos-20261006), not in git
 experiments/20261006_power_validation_videos/*.webm
+
+# Synthetic pytest fixture outputs written by audits (tmp_*): regenerable, never research data
+results/20261011_code_health_audit/tmp_*/
+results/20261012_software_safety_hardening/tmp_*/

@@ -16,6 +16,14 @@ rho must be read against it.
 
 Writes ``bootstrap_summary.json`` and ``BOOTSTRAP.md`` in the evaluation dir.
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import json
 from collections import defaultdict
@@ -73,7 +81,7 @@ def main():
     ap.add_argument("--dataset", type=Path,
                     help="dataset.json whose run_id defines the bootstrap clusters (default: "
                          "the run in each fold directory's name, as written by loro_cv.py)")
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.eval_dir / 'bootstrap_summary.json', a.eval_dir / 'BOOTSTRAP.md'], overwrite=a.overwrite)
 
     run_of = ({s["patch_id"]: s["run_id"] for s in json.loads(a.dataset.read_text())["samples"]}
               if a.dataset else None)

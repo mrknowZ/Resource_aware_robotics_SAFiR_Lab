@@ -13,12 +13,23 @@ finds the centre of each corridor.
 
 Output: routes JSON (name, start, end, clearance, surface mix) on stdout / --out.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
 from pathlib import Path
 
 import numpy as np
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ml.costmap.feasibility import validate_sampled_line
 
 CLASS = {0: "gravel/road", 1: "grass", 2: "dirt/veg", 3: "dark/other"}
 
@@ -38,12 +49,19 @@ def main():
     ap.add_argument("--keep", type=int, default=6)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--seed", type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out] if a.out else [], overwrite=a.overwrite)
 
     g = np.load(a.grid)
     gn, ge = g["north"], g["east"]
     clr, tall, surf = g["clearance"], g["tall_clearance"], g["surface"]
+    height = g['height']
+    known = np.isfinite(height) & np.isfinite(clr) & np.isfinite(tall)
+    cost = np.where(known, 0., np.nan)
     res = abs(gn[1] - gn[0])
+    if not np.isfinite(res) or res <= 0:
+        raise ValueError('invalid planning grid resolution')
     rng = np.random.default_rng(a.seed)
 
     def cells(ns, es):
@@ -61,15 +79,24 @@ def main():
         i, j, ok = cells(ns, es)
         if not ok.all():
             continue
+        feasibility = validate_sampled_line(np.c_[i,j], cost, blocked=g['obstacle'],
+            layers={'clearance_m': clr}, min_clearance_m=a.clearance,
+            research_fallback='simulation straight-line survey; physical tilt unavailable; no navigation authorization')
+        if not feasibility.is_feasible:
+            continue
         c = float(clr[i, j].min())
         if c < a.clearance:
             continue
         id_, jd, okd = cells(ns + a.lead * math.cos(h), es + a.lead * math.sin(h))
         if not okd.all() or float(tall[id_, jd].min()) < a.drone_clearance:
             continue
+        drone_gate = validate_sampled_line(np.c_[id_,jd], cost,
+            layers={'clearance_m': tall}, min_clearance_m=a.drone_clearance)
+        if not drone_gate.is_feasible:
+            continue
         s = surf[i, j]
         mix = {CLASS[q]: round(float(np.mean(s == q)), 2) for q in CLASS if np.mean(s == q) > 0.02}
-        cands.append({"start": [round(n0, 2), round(e0, 2)], "end": [round(n1, 2), round(e1, 2)],
+        cands.append({"navigation_authorized": False, "feasibility": feasibility.as_dict(), "start": [round(n0, 2), round(e0, 2)], "end": [round(n1, 2), round(e1, 2)],
                       "length_m": round(L, 1), "min_clearance_m": round(c, 2), "surface_mix": mix,
                       "_pts": np.c_[ns, es]})
     cands.sort(key=lambda r: -r["min_clearance_m"])

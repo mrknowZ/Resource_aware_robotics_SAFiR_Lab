@@ -36,6 +36,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ml.costmap.costmap import (Grid, combine_frames, depth_heights, dijkstra, inflate, obstacle_cells,  # noqa: E402
                                 path_label_fractions, path_profile, straight_path)
 
+from ml.costmap.feasibility import validate_path_feasibility
+
 
 def waypoints(grid, path, spacing_m):
     """Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...]."""
@@ -124,7 +126,12 @@ def main():
     paths = {'straight': straight_path(start, goal),
              'planned': dijkstra(cost, start, goal, grid.cell, a.distance_weight)[0],
              'shortest': dijkstra(np.where(blocked, np.nan, 0.0), start, goal, grid.cell, 1.0)[0]}
+    rejected = {}
     for name, path in paths.items():
+        gate = validate_path_feasibility(path, cost, blocked=blocked, expected_start=start, expected_goal=goal)
+        if not gate.is_feasible:
+            rejected[name] = gate.as_dict()
+            continue
         wp, length = waypoints(grid, path, a.waypoint_spacing)
         crossed = {k: int(sum(bool(m[p]) for p in path)) for k, m in
                    (('obstacle', obstacles), ('fence', fence), ('unknown', unknown))}
@@ -136,6 +143,8 @@ def main():
             if a.normalise_cost:
                 rec['predicted_normalised'] = path_profile(path, pred, grid.cell)
         plan['paths'][name] = rec
+    plan['rejected_paths'] = rejected
+    plan['navigation_authorized'] = False
     (a.out / 'drive_plan.json').write_text(json.dumps(plan, indent=1))
     print(json.dumps({'blocked': plan['blocked_cells'], 'paths': {k: {kk: v[kk] for kk in
           ('length_m', 'length_by_region_m', 'blocked_cells_crossed')} for k, v in plan['paths'].items()}}, indent=1))
@@ -146,6 +155,8 @@ def main():
     over = np.zeros(grid.shape + (4,)); over[obstacles] = [0, 1, 1, .55]; over[fence] = [1, 1, 1, .45]
     ax.imshow(over, origin='lower', extent=grid.extent())
     for name, st in (('straight', 'w--'), ('planned', 'c-'), ('shortest', 'y:')):
+        if name not in plan['paths']:
+            continue
         wp = np.array(plan['paths'][name]['waypoints_en'])
         ax.plot(wp[:, 0], wp[:, 1], st, lw=2.2, label=f"{name} ({plan['paths'][name]['length_m']:.1f} m)")
     ax.plot(*a.start, 'o', c='lime', ms=8, mec='k'); ax.plot(*a.goal, '*', c='yellow', ms=14, mec='k')

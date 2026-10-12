@@ -100,6 +100,8 @@ def window_labels(imu, t, alpha, band, jitter_fraction, min_samples):
 
 def validate_splits(rows):
     """Conservative site holdout: same site, run, image or physical patch cannot cross splits."""
+    from ml.data_readiness.boundaries import validate_samples
+    validate_samples(rows)
     seen = {key: {} for key in ['site_id', 'run_id', 'patch_id', 'source_image_sha256']}
     domains = set()
     for row in rows:

@@ -10,6 +10,14 @@ simulator-clock origin), and one line in <out>/front_camera_pose.txt:
 plus front_camera_info.json (camera name, size, FOV from simGetCameraInfo). Stops on SIGTERM/SIGINT or --duration.
 Read-only towards the vehicle: requests images only, never sends controls.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import signal
@@ -37,7 +45,9 @@ def main():
     ap.add_argument("--port", type=int, default=41452)
     ap.add_argument("--camera", default="front_center")
     ap.add_argument("--vehicle", default="Husky1")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out / n for n in ('front_rgb','front_camera_info.json','front_camera_pose.txt')], overwrite=a.overwrite)
     signal.signal(signal.SIGTERM, _stop); signal.signal(signal.SIGINT, _stop)
     car = airsim.CarClient(port=a.port); car.confirmConnection()
     (a.out / "front_rgb").mkdir(parents=True, exist_ok=True)

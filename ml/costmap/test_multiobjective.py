@@ -15,12 +15,21 @@ from ml.costmap.costmap import Grid, dijkstra, inflate
 
 FIXTURE = 'fixture'  # every map below is synthetic
 
+def valid_fixture_layers(**kw):
+    """Explicit synthetic physical evidence; never fill missing layers in real data."""
+    shape = np.shape(kw['vibration'])
+    kw.setdefault('clearance_m', np.full(shape, 10.))
+    kw.setdefault('tilt_deg', np.zeros(shape))
+    return mo.CostLayers(**kw)
+
+
 
 def fixture_layers(shape=(20, 30), seed=0, **kw):
     rng = np.random.default_rng(seed)
     vib = rng.uniform(0.1, 1.6, shape)
     blocked = np.zeros(shape, bool); blocked[5:15, 12] = True
-    return mo.CostLayers(cell_m=0.25, vibration=vib, blocked=blocked, labels={'domain': FIXTURE}, **kw)
+    return valid_fixture_layers(cell_m=0.25, vibration=vib, blocked=blocked, labels={'domain': FIXTURE}, **kw)
+
 
 
 @pytest.mark.parametrize('seed', range(5))
@@ -29,6 +38,7 @@ def test_special_case_reproduces_existing_dijkstra_exactly(seed):
     old_path, old_cost = dijkstra(np.where(L.blocked, np.nan, L.vibration), (0, 0), (19, 29), 0.25, 0.1)
     path, cost = mo.plan(L, mo.Weights(w_T=0.1, w_M=1.0), mo.Safety(), (0, 0), (19, 29))
     assert path == old_path and cost == old_cost
+
 
 
 @pytest.mark.parametrize('seed', range(5))
@@ -41,6 +51,7 @@ def test_astar_finds_the_same_optimal_cost(seed):
     assert c_a == pytest.approx(c_d, rel=1e-12)
 
 
+
 def test_uniform_terms_fold_into_base():
     L = fixture_layers()
     base, varying, passable = mo.cell_cost(L, mo.Weights(w_T=0.5, w_E=2.0, w_M=1.0), mo.Safety())
@@ -50,18 +61,20 @@ def test_uniform_terms_fold_into_base():
     assert not passable[L.blocked].any()
 
 
+
 def test_slow_cells_are_avoided_when_time_matters():
     vib = np.full((3, 11), 0.5); r = np.ones((3, 11)); r[1, 3:8] = 0.1  # fixture: a slow patch on the direct row
-    L = mo.CostLayers(cell_m=1.0, vibration=vib, blocked=np.zeros((3, 11), bool), speed_ratio=r)
+    L = valid_fixture_layers(cell_m=1.0, vibration=vib, blocked=np.zeros((3, 11), bool), speed_ratio=r)
     path, _ = mo.plan(L, mo.Weights(w_T=1.0, w_M=0.0), mo.Safety(), (1, 0), (1, 10))
     assert all(r[p] == 1.0 for p in path)
     path0, _ = mo.plan(L, mo.Weights(w_T=0.0, w_M=1.0), mo.Safety(), (1, 0), (1, 10))
     assert any(r[p] < 1 for p in path0)          # vibration-only ignores speed
 
 
+
 def test_clearance_penalty_pushes_path_away_from_obstacle():
     shape = (21, 31); obs = np.zeros(shape, bool); obs[10, 15] = True     # fixture: one post on the direct line
-    L = mo.CostLayers(cell_m=0.25, vibration=np.full(shape, 0.2), blocked=inflate(obs, 0.25, 0.3),
+    L = valid_fixture_layers(cell_m=0.25, vibration=np.full(shape, 0.2), blocked=inflate(obs, 0.25, 0.3),
                       clearance_m=mo.clearance_map(obs, 0.25))
     s, g = (10, 0), (10, 30)
     p0, _ = mo.plan(L, mo.Weights(w_T=1.0, w_M=0.0), mo.Safety(d_safe_m=1.0), s, g)
@@ -71,9 +84,10 @@ def test_clearance_penalty_pushes_path_away_from_obstacle():
     assert d0 < 1.0 and d1 >= 1.0
 
 
+
 def test_hard_tilt_blocks_and_soft_tilt_penalises():
     shape = (5, 9); tilt = np.zeros(shape); tilt[:4, 4] = 25.0     # fixture: steep wall with a gap at row 4
-    L = mo.CostLayers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool), tilt_deg=tilt)
+    L = valid_fixture_layers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool), tilt_deg=tilt)
     hard = mo.Safety(theta_tip_deg=30.0, hard_tilt_fraction=0.8)
     path, _ = mo.plan(L, mo.Weights(w_T=1.0), hard, (0, 0), (0, 8))
     assert (4, 4) in path and all(tilt[p] == 0 for p in path)
@@ -87,10 +101,12 @@ def test_hard_tilt_blocks_and_soft_tilt_penalises():
     assert all(tilt[p] == 0 for p in p_soft)                       # soft penalty large enough to detour
 
 
+
 def test_clearance_map_matches_inflate():
     rng = np.random.default_rng(3); obs = rng.random((40, 40)) < 0.01
     for r in (0.5, 1.0, 1.5):
         assert np.array_equal(mo.clearance_map(obs, 0.25) <= r + 1e-9, inflate(obs, 0.25, r))
+
 
 
 def test_clearance_map_exempt_and_empty():
@@ -99,15 +115,17 @@ def test_clearance_map_exempt_and_empty():
     assert mo.clearance_map(obs, 1.0)[2, 4] == 2.0
 
 
+
 def test_tilt_from_elevation_of_a_plane():
     y, x = np.mgrid[0:20, 0:20] * 0.25
     t = mo.tilt_from_elevation(0.1 * x, 0.25, 1.0)      # fixture: 0.1 m/m ramp eastwards
     assert np.allclose(t[5:15, 5:15], math.degrees(math.atan(0.1)))
 
 
+
 def test_score_path_integrals():
     shape = (1, 5)
-    L = mo.CostLayers(cell_m=1.0, vibration=np.array([[1., 1., 3., 3., 3.]]), blocked=np.zeros(shape, bool),
+    L = valid_fixture_layers(cell_m=1.0, vibration=np.array([[1., 1., 3., 3., 3.]]), blocked=np.zeros(shape, bool),
                       v_ref=2.0, p_idle_w=10.0, clearance_m=np.array([[5., 4., 3., 4., 5.]]))
     path = [(0, i) for i in range(5)]
     s = mo.score_path(path, L, mo.Weights(w_T=1.0, w_E=1.0, w_M=1.0, lam1=7.0), mo.Safety(d_safe_m=3.5))
@@ -118,6 +136,7 @@ def test_score_path_integrals():
     assert s['J'] == pytest.approx(2.0 + 24.0 + 9.0 + 7.0)
 
 
+
 def test_disc_footprint_stand_in_area_and_label():
     g = Grid(0, 0, 10, 10, 1.0)
     geo = mo.DiscFootprintStandIn(g, np.ones(g.shape, bool), radius_m=1.0)
@@ -126,10 +145,11 @@ def test_disc_footprint_stand_in_area_and_label():
     assert geo.predict([(5.5, 5.5), (6.5, 5.5)])['area_m2'] == 8.0     # union, not sum
 
 
+
 def test_rerank_with_area_prefers_the_wider_view():
     shape = (11, 21); g = Grid(0, 0, 21, 11, 1.0)
     vib = np.full(shape, 0.5)
-    L = mo.CostLayers(cell_m=1.0, vibration=vib, blocked=np.zeros(shape, bool))
+    L = valid_fixture_layers(cell_m=1.0, vibration=vib, blocked=np.zeros(shape, bool))
     observable = np.zeros(shape, bool); observable[8:, :] = True        # fixture: only the north band is new ground
     geo = mo.DiscFootprintStandIn(g, observable, radius_m=2.0)
     direct = [(2, c) for c in range(21)]
@@ -137,6 +157,7 @@ def test_rerank_with_area_prefers_the_wider_view():
     cands = [('direct', direct), ('detour', detour)]
     assert mo.rerank(cands, L, mo.Weights(w_T=1.0), mo.Safety(), geo, g)[0]['tag'] == 'direct'
     assert mo.rerank(cands, L, mo.Weights(w_T=1.0, w_A=1.0), mo.Safety(), geo, g)[0]['tag'] == 'detour'
+
 
 
 def test_callable_geometry_adapter():
@@ -147,6 +168,7 @@ def test_callable_geometry_adapter():
     assert s['area_m2'] == 2.0 and s['d_min_geometry_m'] == 1.5 and s['area_source'] == 'test fn' and s['J'] == -2.0
 
 
+
 def test_candidate_paths_are_unique_and_include_diverse():
     L = fixture_layers()
     ws = [mo.Weights(w_T=0.1, w_M=m) for m in (0.0, 0.0, 1.0, 10.0)]
@@ -155,9 +177,11 @@ def test_candidate_paths_are_unique_and_include_diverse():
     assert len(keys) == len(set(keys)) and any(t.startswith('diverse') for t, _ in c)
 
 
+
 def test_pareto_mask():
     pts = [[1, 5, 1], [2, 4, 1], [2, 5, 1], [3, 3, 2], [3, 3, 1]]
     assert mo.pareto_mask(pts, ['min', 'min', 'max']).tolist() == [True, True, False, True, False]
+
 
 
 def test_input_validation():
@@ -186,14 +210,14 @@ def test_missing_safety_layers_fail_closed():
             mo.cell_cost(L, w, sf)
         with pytest.raises(ValueError):
             mo.score_path([(0, 0), (0, 1)], L, w, sf)
-    s = mo.score_path([(0, 0), (0, 1)], L, mo.Weights(), mo.Safety())       # no safety term on: allowed, but flagged
-    assert s['clearance_violation'] and s['tilt_violation'] and s['safety_unknown'] == ['clearance_m', 'tilt_deg']
+    with pytest.raises(ValueError, match='missing required'):
+        mo.score_path([(0, 0), (0, 1)], L, mo.Weights(), mo.Safety())
 
 
 def test_tilt_default_blocks_tip_angle_and_unknown_tilt():
     shape = (3, 5); tilt = np.zeros(shape); tilt[0, 2] = 31.0; tilt[1, 2] = np.nan   # fixture
-    L = mo.CostLayers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool), tilt_deg=tilt)
+    L = valid_fixture_layers(cell_m=1.0, vibration=np.full(shape, 0.1), blocked=np.zeros(shape, bool), tilt_deg=tilt)
     _, _, passable = mo.cell_cost(L, mo.Weights(), mo.Safety(theta_tip_deg=30.0))
     assert not passable[0, 2] and not passable[1, 2] and passable[2, 2]
-    s = mo.score_path([(1, c) for c in range(5)], L, mo.Weights(), mo.Safety())
-    assert s['tilt_violation'] and 'tilt_deg' in s['safety_unknown']
+    with pytest.raises(ValueError, match='invalid map layer'):
+        mo.score_path([(1, c) for c in range(5)], L, mo.Weights(), mo.Safety())

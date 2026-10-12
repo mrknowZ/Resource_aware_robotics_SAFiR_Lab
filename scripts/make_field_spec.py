@@ -12,6 +12,14 @@ box, with bare ground between them. Fills (object types, sizes, densities) are t
 Pure geometry; imports build_test_track only for SURFACE_FILLS (herculesvenv, no simulator connection).
 Tests: scripts/tests/test_make_field_spec.py.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -64,7 +72,9 @@ def main():
     ap.add_argument("--gap", type=float, default=2.5, help="minimum bare ground between blobs (m)")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from build_test_track import SURFACE_FILLS
     spec = make_spec(tuple(a.box), a.rock, a.gravel, a.radius, a.gap, a.seed, SURFACE_FILLS)

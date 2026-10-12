@@ -13,6 +13,14 @@ Each survey is written to OUT/<name>/ in the format
 scripts/plan_routes_from_topview.py reads (top_scene.png, top_depth.npy,
 top_meta.json). The drone returns to station over the Husky afterwards.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -44,7 +52,9 @@ def main():
     ap.add_argument("--settle-timeout", type=float, default=90.0)
     ap.add_argument("--move-timeout", type=float, default=240.0,
                     help="seconds to reach each point (the RPC timeout of 20 s alone ends a join after ~100 m)")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
 
     car = airsim.CarClient(port=41452, timeout_value=15); car.confirmConnection()
     d = airsim.MultirotorClient(port=41451, timeout_value=20); d.confirmConnection()

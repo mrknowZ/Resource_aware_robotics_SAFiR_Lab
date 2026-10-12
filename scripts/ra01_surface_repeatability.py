@@ -19,6 +19,14 @@ Usage (herculesvenv python; offline, reads files only):
     herculesvenv/bin/python scripts/ra01_surface_repeatability.py [CAPTURE ...] [--out results/<dir>]
 With no captures given: the original run plus every experiments/*_ra01_A*_capture folder.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -79,7 +87,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("captures", nargs="*", type=Path)
     ap.add_argument("--out", type=Path, default=REPO / "results/20260926_ra01_repeatability")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     caps = [c.resolve() for c in a.captures] or \
         [REF_RUN] + sorted(p for p in (REPO / "experiments").glob("*_ra01_A*_capture") if "INVALID" not in p.name)
     ref_xy = np.loadtxt(REF_RUN / "Husky1" / "pose_world_frame.txt", ndmin=2)[0, 1:3]

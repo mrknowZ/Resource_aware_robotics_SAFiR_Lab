@@ -118,6 +118,7 @@ def hash_rank(seed, tag, key):
 # ----------------------------------------------------------------------------------------------------- data loading
 def load_samples(dataset_paths, metric, views_field=None, allow_fixture=False):
     """Merge one or more dataset.json manifests. Each sample gets absolute canonical/view paths."""
+    from ml.data_readiness.boundaries import validate_samples
     samples, meta = [], []
     for path in dataset_paths:
         path = Path(path).resolve()
@@ -127,6 +128,7 @@ def load_samples(dataset_paths, metric, views_field=None, allow_fixture=False):
             raise ValueError(f'{path}: fixture dataset requires --allow-fixture (never research evidence)')
         if domain not in {'real', 'synthetic', 'fixture'}:
             raise ValueError(f'{path}: unknown domain {domain!r}')
+        validate_samples(data['samples'], metric=metric)
         base = path.parent
         for s in data['samples']:
             if s.get('domain', domain) != domain:
@@ -234,6 +236,10 @@ def to_model_input(batch_u, pixels):
 
 # ---------------------------------------------------------------------------------------------------------- folds
 def make_kfold(samples, group_field, n_folds, fold_seed, val_fraction):
+    from ml.data_readiness.boundaries import validate_samples, validate_folds
+    validate_samples(samples, group_fields=(group_field,))
+    if n_folds < 2 or not 0 < val_fraction < 1:
+        raise ValueError('invalid fold count or validation fraction')
     keys = sorted({str(s[group_field]) for s in samples})
     if len(keys) < n_folds:
         raise ValueError(f'{len(keys)} groups < {n_folds} folds')
@@ -246,6 +252,7 @@ def make_kfold(samples, group_field, n_folds, fold_seed, val_fraction):
         val_keys = _val_split(train_keys, fold_seed, f, val_fraction)
         folds.append({'name': f'k{f}', 'test_keys': sorted(test_keys), 'val_keys': sorted(val_keys),
                       'train_keys': sorted(set(train_keys) - val_keys), 'group_field': group_field})
+    validate_folds(folds)
     return folds
 
 
@@ -259,9 +266,16 @@ def _val_split(train_keys, fold_seed, tag, val_fraction):
 
 def make_explicit_folds(samples, spec, group_field, fold_seed, val_fraction):
     """Strict folds (e.g. leave-one-location-out). Groups never straddle train/val (grouped 10 % val)."""
+    from ml.data_readiness.boundaries import validate_samples, validate_folds
+    validate_samples(samples, group_fields=(group_field,))
     folds = []
     for i, f in enumerate(spec):
         field = f.get('field', 'run_id')
+        validate_samples(samples, group_fields=(field, group_field))
+        for role_name in ('train', 'val', 'test'):
+            values_list = f.get(role_name, [])
+            if len(values_list) != len(set(map(str, values_list))):
+                raise ValueError('duplicate group IDs in explicit fold')
         values = {str(s[field]) for s in samples}
         test_v = {str(v) for v in f['test']}
         unknown = test_v - values
@@ -290,6 +304,7 @@ def make_explicit_folds(samples, spec, group_field, fold_seed, val_fraction):
             train_keys = sorted(set(train_keys) - val_set)
         folds.append({'name': f.get('name', f'x{i}'), 'test_keys': test_keys, 'val_keys': val_keys,
                       'train_keys': train_keys, 'group_field': group_field, 'spec': f})
+    validate_folds(folds)
     return folds
 
 
@@ -304,7 +319,7 @@ def resnet18_model(weights):
     return model(weights)
 
 
-def dino_extractor(name, device):
+def dino_extractor(name, device, revision=None):
     """Return (forward(x)->(B,384) pooled features, metadata) for a frozen pinned backbone."""
     if name == 'dinov2':
         from ml.dinov2 import features as fx
@@ -313,8 +328,8 @@ def dino_extractor(name, device):
                 'weights_sha256': sha256_file(fx.DEFAULT_WEIGHTS_PATH), 'repo_commit': fx.REPO_COMMIT}
     else:
         from ml.dinov3 import features as fx
-        net = fx.load_backbone(fx.DEFAULT_MODEL).to(device).eval()
-        meta = {'variant': fx.DEFAULT_MODEL, 'hf_offline': os.environ.get('HF_HUB_OFFLINE'),
+        net = fx.load_backbone(fx.DEFAULT_MODEL, revision=revision).to(device).eval()
+        meta = {'variant': fx.DEFAULT_MODEL, 'requested_revision': revision, 'hf_offline': os.environ.get('HF_HUB_OFFLINE'),
                 'hf_commit': getattr(net.config, '_commit_hash', None)}
     for p in net.parameters():
         p.requires_grad_(False)
@@ -429,6 +444,7 @@ def build_parser():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--metric', default='Mz', help='label field, e.g. Mz, Momega, Mp_sim')
     ap.add_argument('--models', nargs='+', choices=MODEL_NAMES, default=['resnet18'])
+    ap.add_argument('--dinov3-revision', default=None, help='cached HF revision; recorded, never downloaded')
     ap.add_argument('--seeds', type=int, nargs='+', default=[0])
     ap.add_argument('--epochs', type=int, default=60)
     ap.add_argument('--batch-size', type=int, default=256)
@@ -530,7 +546,7 @@ def main(argv=None):
         wait_for_gpu() if m != 'resnet18' else None
         if m == 'resnet18':
             continue
-        fwd, net, dmeta = dino_extractor(m, device)
+        fwd, net, dmeta = dino_extractor(m, device, revision=args.dinov3_revision) if m == 'dinov3' and args.dinov3_revision else dino_extractor(m, device)
         chunks = []
         for i in range(0, len(imgs), 256):
             chunks.append(fwd(to_model_input(imgs[i:i + 256], args.dino_pixels)))

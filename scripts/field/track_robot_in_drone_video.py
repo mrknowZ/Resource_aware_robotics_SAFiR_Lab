@@ -16,6 +16,14 @@ Output: NPZ (arrays) + CSV (robot columns). Coordinates are at --width; scale = 
 Usage: track_robot_in_drone_video.py VIDEO OUT_PREFIX [--step 4] [--width 960] [--start F] [--end F] [--yellow-lo H S V]
 (video 0016: defaults; video 0022, flown higher over grass: --width 1920 --yellow-lo 12 70 120)
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 
@@ -82,7 +90,7 @@ def main():
     ap.add_argument('--start', type=int, default=0); ap.add_argument('--end', type=int, default=-1)
     ap.add_argument('--yellow-lo', type=int, nargs=3, default=list(YELLOW_LO), metavar=('H', 'S', 'V'),
                     help='lower HSV bound of the bumper yellow (video 0022, higher flight over grass: 12 70 120)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out + '.npz', a.out + '.csv'], overwrite=a.overwrite)
     lo = tuple(a.yellow_lo)
     cap = cv2.VideoCapture(a.video)
     N = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); end = N if a.end < 0 else min(a.end, N)

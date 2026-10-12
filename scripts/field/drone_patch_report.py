@@ -11,6 +11,14 @@ RMSE(dinov2|dinov3) − RMSE(resnet18). Gates G1/G2 as preregistered. Also per-s
 Usage: drone_patch_report.py EVAL_DIR DATASET_JSON --metric Mz [--n-boot 5000]
 Writes EVAL_DIR/gate_report.json and EVAL_DIR/GATE_REPORT.md.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import glob
 import json
@@ -29,7 +37,7 @@ def main():
     ap.add_argument('--metric', required=True); ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--partial', action='store_true', help='folds test only part of the data (e.g. train R1, test R2): '
                     'report on the tested samples; oracle means come from every untested sample')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.eval_dir / 'gate_report.json', a.eval_dir / 'GATE_REPORT.md'], overwrite=a.overwrite)
     D = json.load(open(a.dataset)); S = {s['patch_id']: s for s in D['samples']}
     preds = defaultdict(dict); const = {}; fold_of = {}
     for f in sorted(glob.glob(str(a.eval_dir / 'fold_*' / '*_ev' / 'predictions.json'))):

@@ -5,6 +5,14 @@ REAL data; read-only on the bag. Writes <out>/depth_png16/<t>.png (uint16 mm) an
 compressedDepth = 12-byte ConfigHeader (format enum + 2 floats) + PNG (image_transport compressed_depth_image_transport).
 Run with ROS sourced:  source /opt/ros/humble/setup.bash; python3 extract_depth_frames.py --bag DIR --out DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 from pathlib import Path
@@ -22,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--bag', required=True); ap.add_argument('--out', required=True, type=Path)
     ap.add_argument('--every', type=int, default=15)
-    a = ap.parse_args(); (a.out / 'depth_png16').mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / 'depth_index.csv', a.out / 'depth_png16'], overwrite=a.overwrite); (a.out / 'depth_png16').mkdir(parents=True, exist_ok=True)
     r = rosbag2_py.SequentialReader()
     r.open(rosbag2_py.StorageOptions(uri=a.bag, storage_id='mcap'), rosbag2_py.ConverterOptions('cdr', 'cdr'))
     r.set_filter(rosbag2_py.StorageFilter(topics=[TOPIC]))

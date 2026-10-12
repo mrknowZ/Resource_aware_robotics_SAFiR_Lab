@@ -24,6 +24,14 @@ bootstrap_eval.collect (clusters = the sample's own run_id from the dataset). Ad
 
 Writes EVAL_DIR/report.json and EVAL_DIR/REPORT.md. No training; no labels changed.
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import importlib.util
 import json
@@ -111,7 +119,9 @@ def main():
     ap.add_argument('--position-radius-m', type=float, default=1.0)
     ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'],
                     help='label the evaluation was trained on; oracle and position use the same label')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.eval_dir / 'report.json', a.eval_dir / 'REPORT.md'], overwrite=a.overwrite)
 
     ds_dir = ROOT / 'datasets' / a.dataset_name
     data = json.loads((ds_dir / 'dataset' / 'dataset.json').read_text())

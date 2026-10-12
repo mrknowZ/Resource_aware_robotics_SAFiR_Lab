@@ -17,6 +17,14 @@ Several videos: give --views/--labels/--telemetry/--video-sha256 once per video,
 Usage: build_drone_patch_dataset.py --views DIR/views.json --labels CSV --telemetry CSV --video-sha256 HEX --out DIR
        [--block-m 15] [--surfaces JSON]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import hashlib
@@ -48,7 +56,7 @@ def main():
     ap.add_argument('--sharpest', action='store_true', help='canonical image = sharpest kept view; views below '
                     '--blur-ratio x the median sharpness of their surface are dropped as blurred')
     ap.add_argument('--blur-ratio', type=float, default=0.4)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / 'dataset.json'], overwrite=a.overwrite)
     if not len(a.views) == len(a.labels) == len(a.telemetry) == len(a.video_sha256):
         raise SystemExit('--views, --labels, --telemetry and --video-sha256 need one entry per video')
     surf = json.load(open(a.surfaces)) if a.surfaces else {}

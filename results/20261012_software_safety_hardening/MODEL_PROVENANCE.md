@@ -1,0 +1,9 @@
+# Model provenance — PASS for recorded software provenance
+
+MODEL_RECORDS.json records the locally saved real paired-drone protocol for ResNet18, DINOv2 and DINOv3: exact variant, source/checkpoint identifier, available hash/revision, preprocessing, input size, embedding and head. It cites the original protocol rather than modifying historical files.
+
+ResNet18: torchvision ImageNet-1K local checkpoint; 512 -> 256 -> 64 -> 1, ReLU hidden/sigmoid output, 256 pixels. DINOv2: dinov2_vits14, repo commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8, 384-dimensional mean patch tokens, same regression head, 224 pixels. DINOv3: facebook/dinov3-vits16-pretrain-lvd1689m, saved HF commit 114c1379950215c8b35dfcd4e90a5c251dde0d32, 384-dimensional mean patch tokens, 224 pixels. Pixel preprocessing is recorded verbatim from protocol: stored patch, optional vertical blur, antialiased bilinear resize, ImageNet mean/std. DINO features are train-standardized by the protocol.
+
+Future standalone training configs include model_record metadata; DINOv2 records the actual checked local weight hash. DINOv3 load_backbone accepts optional revision and defaults local_files_only=true, records requested/resolved revision. paper_protocol_cv exposes --dinov3-revision; no default scientific model substitution. Missing historical fields remain unrecorded/None instead of inferred. Standalone DINOv3 captures the loaded model's resolved revision in its config.
+
+Evidence: provenance_repro.log (4 initial failures), provenance_after.log, final_focused.log. Loader test is monkeypatched and offline. No backbone redownload, real training or changed head/preprocessing occurred. Existing tests do run tiny explicitly labelled fixture heads; those are software tests, not research results. Audit reads metadata; it does not rehash every large checkpoint or prove all old runs pinned their models.

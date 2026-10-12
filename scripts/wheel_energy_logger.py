@@ -11,6 +11,14 @@ Rows: the same columns and row writer as drive_straight_capture.py (wheel_energy
 the simulator clock shared with every other stream. A row is written only when the plugin's energy_ticks advanced
 (a genuinely new sample); repeated polls of an unchanged sample are skipped. Stops on SIGTERM or after --duration.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import signal
 import sys
@@ -31,7 +39,9 @@ def main():
     ap.add_argument("--hz", type=float, default=40.0, help="poll rate (default 40 Hz, twice the 20 Hz gate)")
     ap.add_argument("--duration", type=float, default=300.0)
     ap.add_argument("--port", type=int, default=41452)
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([args.out_path], overwrite=args.overwrite)
 
     client = airsim.CarClient(port=args.port, timeout_value=5)
     client.confirmConnection()

@@ -13,6 +13,14 @@ Writes three PNGs:
   2_predicted_vs_actual.png  round 2, leave-one-run-out, seed-averaged predictions
   3_why_label_varies.png   Mz of every sample, grouped by run and surface
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, consume_overwrite_flag
+else:
+    try:
+        from field.output_safety import guard_outputs, consume_overwrite_flag
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, consume_overwrite_flag
 import importlib.util
 import json
 import sys
@@ -138,7 +146,9 @@ def fig3(out):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "results" / "20260924_figures"
+    guard_outputs([out], overwrite=overwrite)
     out.mkdir(parents=True, exist_ok=True)
     fig1(out); fig2(out); fig3(out)
     print("wrote", *sorted(p.name for p in out.glob("*.png")))

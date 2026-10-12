@@ -12,6 +12,11 @@ Usage:
     tt_mosaic.py OUT.png PHOTO.png [PHOTO.png ...] --n0 5 --n1 62 --e0 -27 --e1 31 [--res 0.04]
                  [--layout results/20260926_test_track/layout.json] [--routes routes.json]
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    from field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -32,7 +37,9 @@ def main():
     ap.add_argument("--layout", type=Path, default=None)
     ap.add_argument("--routes", type=Path, default=None, help="JSON list of {name, start_ne, end_ne}")
     ap.add_argument("--hfov", type=float, default=60.0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
 
     metas = [json.loads(p.with_suffix(".json").read_text()) for p in a.photos]
     gz = [m["drone_husky_frame_ned"][2] + 0.1 + m["centre_depth_m"] for m in metas if m.get("centre_depth_m")]

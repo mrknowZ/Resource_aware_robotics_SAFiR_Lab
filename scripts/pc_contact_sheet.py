@@ -20,6 +20,14 @@ dark shadows, so it is not specific to the robot).
 
 Plots use matplotlib: run with ``.venv-terrain/bin/python``.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -52,7 +60,9 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--cols', type=int, default=20)
     ap.add_argument('--tile', type=int, default=64)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
 
     ds_dir = REPO / 'datasets' / a.name
     data = json.loads((ds_dir / 'dataset' / 'dataset.json').read_text())

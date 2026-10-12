@@ -9,6 +9,14 @@ per run and per surface; samples lacking each metric; views per sample (multi-vi
 distance per sample/view (front datasets); rejection reasons; acceptance.json (or acceptance_of_source.json).
 Interpreter: any python3 with numpy.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 from collections import Counter
@@ -108,7 +116,9 @@ def main():
     ap.add_argument('names', nargs='+')
     ap.add_argument('--out', type=Path)
     ap.add_argument('--md', type=Path)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([p for p in (a.out,a.md) if p is not None], overwrite=a.overwrite)
     res = [stats(n) for n in a.names]
     text = '\n\n'.join(md(o) for o in res)
     print(text)

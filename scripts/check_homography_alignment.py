@@ -33,6 +33,11 @@ measured gap between them is its size.
 
 Read-only with --once: it reads poses and grabs a frame, and commands nothing.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    from field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -294,7 +299,9 @@ def main():
                          'frame) before measuring; COMMANDS THE DRONE')
     ap.add_argument('--agl', type=float, default=10.0,
                     help='height above the Husky ground plane for --goto-lead')
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([REPO / args.out / name for name in (f'frame_{args.tag}.png', f'annotated_{args.tag}.png', f'measurement_{args.tag}.json')], overwrite=args.overwrite)
 
     intr = load_nadir_camera_intrinsics(PILOT_CFG, 'Drone1', '3')
     offs = spawn_offsets()

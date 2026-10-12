@@ -1,0 +1,162 @@
+[
+  [
+    "scripts/analyze_drive_test.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/dataset_stats.py",
+    "[p for p in (a.out,a.md) if p is not None]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/tt_summarize_runs.py",
+    "[a.out / 'h2_runs.json', a.out / 'captures.md']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/search_routes.py",
+    "[a.out] if a.out else []",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/compare_views.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/geometric_predictors.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/pc_contact_sheet.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/blur_ablation.py",
+    "[a.out / n for n in (('blur_table.json','blur_table.md') if a.mode == 'table' else ('blur_report.json','BLUR_REPORT.md') if a.mode == 'report' else ('protocol.json',))]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/pc_patch_overlap.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/compare_evals_common.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/mpsim_prior_throttle_baseline.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/pc_figures.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/trajectory_outcomes.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/make_field_spec.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/plan_routes_from_topview.py",
+    "[a.dir / 'routes_checked.json']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/drone_tilt_registration_check.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/pc_registration_check.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/verify_control_clock.py",
+    "[a.out] if a.out else []",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/tt_strip_stats.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/pc_compare_evals.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/ra01_surface_repeatability.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/trajectory_test.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/positive_control_pipeline.py",
+    "[REPO / 'results' / (args.results_name or args.name)]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/wheel_energy_logger.py",
+    "[args.out_path]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/front_camera_logger.py",
+    "[a.out / n for n in ('front_rgb','front_camera_info.json','front_camera_pose.txt')]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/lidar_logger.py",
+    "[a.out / n for n in ('lidar','lidar_pose.txt','lidar_info.json')]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/imu_logger.py",
+    "[p for p in (args.out_path,args.pose_out,args.t0_out) if p]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/survey_topview.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/build_test_track.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/trajectory_stall_test.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/split_capture_clean_segments.py",
+    "[args.out_root]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/tt_probe.py",
+    "([Path(a.out).with_suffix(s) for s in ('.png','.depth.npy','.json')] if a.cmd == 'photo' else [a.out] if a.cmd == 'drive' else [])",
+    "argparse --overwrite"
+  ]
+]

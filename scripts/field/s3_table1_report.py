@@ -7,6 +7,14 @@ Table I: for each metric and backbone, RMSE of drone (UAV) and front-camera (UGV
 RMSE per simulated distance (fig4_blur_Mz/dXX). Writes TABLE1.md, table1.json, fig_table1.png, fig3_distance.png,
 fig4_blur.png into the results folder. Run with .venv-terrain/bin/python.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import glob
 import json
 from collections import defaultdict
@@ -37,6 +45,8 @@ def preds(run, model):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([O / 'table1.json', O / 'TABLE1.md', O / 'fig_table1.png', O / 'fig3_fig4.png'], overwrite=overwrite)
     rng = np.random.default_rng(0); res = {}; L = ['# Table I on REAL Jackal data — drone (UAV) vs front camera (UGV), same 885 patches', '',
         'Out-of-fold RMSE, seeds averaged; 5 spatial-block folds. Δ = RMSE_UGV − RMSE_UAV (> 0: drone better); paper figure = 100·Δ/RMSE_UGV. '
         '95 % paired cluster bootstrap over blocks (5000). Front-camera mount ESTIMATED (0.50 m, 3.5° up), not measured.', '']

@@ -16,6 +16,14 @@ Runs for both camera mounts (ESTIMATED 0.50 m, DEPTH 0.452 m).
 Writes results/20261011_front_drone_pixel_check/strips.{csv,md,json} and strip images
 datasets/20261011_front_drone_pixel_check/strips/<window>.jpg (front strip | drone strip at the assumed place | at the best shift).
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import gzip
 import json
@@ -40,6 +48,8 @@ RES = 0.025; WIN = 15.0; SEARCH = 1.0
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT / 'strips.csv', OUT / 'strips.md', OUT / 'strips.json', IMG], overwrite=overwrite)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
     OUT.mkdir(parents=True, exist_ok=True); IMG.mkdir(parents=True, exist_ok=True)
     cals = {k: load_calib(ROOT / f'config/field/camera/j100_0751_d435_mount_{f}.json')[0] for k, f in (('EST', 'ESTIMATED_20261010'), ('DEPTH', 'DEPTH_20261011'))}

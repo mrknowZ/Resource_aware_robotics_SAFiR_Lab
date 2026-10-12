@@ -1,10 +1,12 @@
 # scripts/field/ — passive Jackal field recording
 
-Tools for recording a real Clearpath Jackal (`/j100_0751`) outdoors with ROS 2. They **only listen**:
-they discover topics, sample them, record a rosbag and audit it. They never publish velocity,
-never send navigation goals and never change robot services or parameters. A field evaluation still
-needs separate approval (`AGENTS.md`, "Physical Robot Safety"). As of 2026-09-25 these tools are
-current for field work but dormant: the recent work was in simulation.
+Tools for real Clearpath Jackal (`/j100_0751`) recording and offline analysis. The recorder and stationary
+diagnostic tools below only listen; they never publish velocity or send navigation goals.
+**Exception: `lane_drive_operator.py` publishes motion commands. It is human-only and must never be
+started by an AI agent or included in automated smoke tests.** Its `GO` prompt requires a supervising
+operator; this README does not certify its runtime safety. Field evaluation needs separate approval
+(`AGENTS.md`, "Physical Robot Safety"). The current script inventory, including offline analysis and
+historical pipelines, is in [`../README.md`](../README.md).
 
 ## Contents
 

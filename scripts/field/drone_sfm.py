@@ -8,6 +8,14 @@
 Output: OUT/images, OUT/database.db, OUT/sparse/<k>/, OUT/sfm_summary.json.
 Usage: drone_sfm.py --video V --telemetry CSV --out DIR [--every 12] [--width 1920] [--frames F0 F1] [--gpu]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import json
 import time
@@ -26,7 +34,7 @@ def main():
     ap.add_argument('--mapping-only', action='store_true', help='reuse OUT/database.db (features + matches) and only run mapping')
     ap.add_argument('--global-sfm', action='store_true', help='GLOMAP global mapping instead of incremental (much faster)')
     ap.add_argument('--gpu', action='store_true', help='CUDA SIFT, matching and bundle adjustment (needs .venv-photo-gpu / pycolmap-cuda12)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     img_dir = a.out / 'images'; img_dir.mkdir(parents=True, exist_ok=True)
     tel = np.genfromtxt(a.telemetry, delimiter=',', names=True); gp = tel['gimbal_pitch_deg']
     f0, f1 = a.frames if a.frames else (0, len(gp) - 1)

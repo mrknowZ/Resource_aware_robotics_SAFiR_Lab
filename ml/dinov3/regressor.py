@@ -78,6 +78,8 @@ def train(dataset, output, metric='Mz', epochs=5, batch_size=16, lr=5e-5, seed=4
         raise ValueError('invalid training budget')
     grid_size(pixels)
     data = load_manifest(dataset, allow_fixture)
+    from ml.data_readiness.boundaries import validate_samples
+    validate_samples(data['samples'], metric=metric)
     rows = data['samples']; norm = normalization(rows, metric)
     tr = [r for r in rows if r['split']=='train']; va = [r for r in rows if r['split']=='val']
     if len(tr) < 2: raise ValueError('need at least two training samples')
@@ -101,12 +103,20 @@ def train(dataset, output, metric='Mz', epochs=5, batch_size=16, lr=5e-5, seed=4
               'git_dirty': bool(subprocess.check_output(['git','status','--porcelain'],text=True)),
               'normalization': norm, 'test_used_for_selection': False,
               'label_units': data['units'][metric], 'single_seed_preliminary': True}
+    from ml.data_readiness.model_provenance import model_record
+    config['model_provenance'] = model_record('dinov3', checkpoint=model_name,
+        preprocessing=config.get('preprocessing', 'RGB resize bilinear; ImageNet mean/std'), pixels=pixels,
+        checkpoint_sha256=config.get('weights_sha256'), resolved_revision=config.get('repo_commit'))
     (output/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     generator = torch.Generator().manual_seed(seed)
     training = DataLoader(Patches(dataset,tr,metric,norm,pixels), batch_size=batch_size,
                           shuffle=True, generator=generator, num_workers=0)
     validation = DataLoader(Patches(dataset,va,metric,norm,pixels), batch_size=batch_size, num_workers=0)
     net = build_model(model_name, backbone).to(device)
+    provenance = getattr(net.backbone, '_safir_provenance', {})
+    config['model_provenance'].update(provenance)
+    config['model_provenance']['revision_status'] = ('recorded' if provenance.get('resolved_revision') else 'unrecorded')
+    (output/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     optimizer = torch.optim.Adam((p for p in net.parameters() if p.requires_grad), lr=lr)
     if device.startswith('cuda'): torch.cuda.reset_peak_memory_stats()
     started = time.monotonic(); cpu_start = time.process_time(); history=[]; best=float('inf')

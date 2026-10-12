@@ -12,6 +12,14 @@ it crossed all three strips, and its folder name does not carry ``_INVALID``.
 Numbers are copied from the check files; nothing is recomputed or edited here.
 Interpreter: any python3 with the standard library.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 from pathlib import Path
@@ -40,7 +48,9 @@ def main():
     ap.add_argument("--glob", default="*_tt_run*_capture*",
                     help="default glob for auto-discovering capture folders when none are given on the command "
                          "line (e.g. '*_tth_run*_capture*' for the H6 held-out runs)")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out / 'h2_runs.json', a.out / 'captures.md'], overwrite=a.overwrite)
     out_dir = a.out
     caps = a.captures or sorted(p for p in (REPO / "experiments").glob(a.glob) if p.is_dir())
     rows, runs = [], []

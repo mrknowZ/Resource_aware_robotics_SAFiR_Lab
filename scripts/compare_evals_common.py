@@ -10,6 +10,14 @@ Per model (seeds averaged per sample, scripts/bootstrap_eval.collect): RMSE_a, R
 cluster bootstrap by run (whole runs resampled, same resample for both, i.e. paired), plus each one minus its own
 training-mean constant. Output: <out>/common_comparison.json, COMMON_COMPARISON.md.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import sys
@@ -36,7 +44,9 @@ def main():
     ap.add_argument('--target-tol', type=float, default=1e-9)
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--seed', type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     run_of = {}
     for d in (a.a, a.b):
         run_of.update({s['patch_id']: s['run_id'] for s in json.loads((d / 'cluster_map.json').read_text())['samples']})

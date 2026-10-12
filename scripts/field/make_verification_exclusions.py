@@ -11,6 +11,14 @@ Nothing is relabelled to another surface; no reading or image is changed.
 
 Usage: make_verification_exclusions.py VERIFICATION_DIR LABELS_DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -20,6 +28,8 @@ import numpy as np
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([Path(sys.argv[1]) / 'exclude_patches_v3.json', Path(sys.argv[1]) / 'surface_override_v3.json'], overwrite=overwrite)
     V, Ld = Path(sys.argv[1]), Path(sys.argv[2])
     excl, counts = {}, {}
     for ses, vid in (('s3r1', '0016'), ('s3r2', '0022')):

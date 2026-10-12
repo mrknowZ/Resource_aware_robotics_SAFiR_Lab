@@ -18,6 +18,14 @@ Writes results/20261011_front_drone_pixel_check/{pairs.csv, SUMMARY.md, summary.
 pair in datasets/20261011_front_drone_pixel_check/pairs/<patch_id>.jpg:
   [camera frame + patch outline] [front ground view 3 m] [drone map, assumed spot] [drone map, best match] [drone patch]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import gzip
 import json
@@ -73,6 +81,8 @@ def masked_ncc(A, MA, B):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT, IMG], overwrite=overwrite)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
     OUT.mkdir(parents=True, exist_ok=True); IMG.mkdir(parents=True, exist_ok=True)
     cals = {k: load_calib(ROOT / f'config/field/camera/j100_0751_d435_mount_{f}.json')[0] for k, f in (('EST', 'ESTIMATED_20261010'), ('DEPTH', 'DEPTH_20261011'))}

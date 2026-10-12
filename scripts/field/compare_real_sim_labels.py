@@ -8,6 +8,14 @@ IMU), so absolute values are context only, not a validation. Like-for-like label
 power of a_z, 1-15 Hz) over the patch window (the simulation's band); Momega = mean roll/pitch-rate norm.
 Usage: compare_real_sim_labels.py --real <patches.csv> --sim <dataset dir> [<dataset dir> ...] --out <dir>
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -28,7 +36,7 @@ def main():
     ap.add_argument('--real', required=True)
     ap.add_argument('--sim', nargs='+', required=True, help='dataset dirs with dataset/dataset.json + surface_labels.json')
     ap.add_argument('--out', required=True, type=Path)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     real = list(csv.DictReader(open(a.real)))
     out = {'caveat': 'one real surface (asphalt) -> no terrain-discrimination claim; different robot, speed, IMU rate',
            'real': {}, 'sim': {}}

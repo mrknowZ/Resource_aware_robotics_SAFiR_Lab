@@ -3,6 +3,14 @@
 sensitivity. REAL data; read-only on results. Paired cluster bootstrap over spatial blocks (5000), seeds averaged,
 out-of-fold. Writes results/20261010_s3_front_camera/FUSION_SENSITIVITY.md and .json.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import glob
 import json
 from collections import defaultdict
@@ -46,6 +54,8 @@ def oracle(S, ids, metric, const):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([O / 'FUSION_SENSITIVITY.md', O / 'fusion_sensitivity.json'], overwrite=overwrite)
     res = {}; L = ['# Addendum E — drone + front camera together (B) and camera-mount sensitivity (C)', '',
                    'REAL data, 885 paired patches (C: each variant\'s own paired set), 5 spatial-block folds, ResNet18, 3 seeds averaged. '
                    'Δ = RMSE(first) − RMSE(second); 95 % paired cluster bootstrap over blocks.', '']

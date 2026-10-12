@@ -22,6 +22,14 @@ passes.csv columns (next sessions): pass, t_start, t_end[, surface, direction]. 
 (default: session-1 / OUTDOOR_PLAN.md topic names, namespace stripped, '/' -> '__').
 Outputs: patches.csv, passes_used.csv, label_summary.json, README stub numbers.  numpy only (+ repo label code).
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -106,7 +114,7 @@ def main():
     ap.add_argument('--view-min', type=float, default=1.0, help='nearest ground ahead that the camera sees (m)')
     ap.add_argument('--view-max', type=float, default=5.0, help='farthest useful ground ahead (m)')
     ap.add_argument('--trim-m', type=float, default=1.0, help='skip patches this close to the pass ends (m)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
 
     cfg = json.load(open(a.config)) if a.config else {}
     tabs = {**DEFAULT_TABLES, **cfg.get('tables', {})}

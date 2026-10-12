@@ -13,6 +13,14 @@ Per patch (1.5 m square in the robot heading), from all contributing points:
   (p95 − p5 of raw heights).
 Usage: lidar_patch_features.py --lidar DIR --tables DIR --labels CSV --out CSV [--la-min 1.5] [--la-max 8]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import sys
@@ -43,7 +51,7 @@ def main():
     ap.add_argument('--lidar', required=True); ap.add_argument('--tables', required=True); ap.add_argument('--labels', required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--la-min', type=float, default=1.5); ap.add_argument('--la-max', type=float, default=8.0)
     ap.add_argument('--patch-m', type=float, default=1.5); ap.add_argument('--min-points', type=int, default=30)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     od = read_table(Path(a.tables) / 'platform__odom.csv.gz'); im = read_table(Path(a.tables) / 'sensors__imu_0__data.csv.gz')
     q = (im['qx'], im['qy'], im['qz'], im['qw']) if 'qx' in im else tuple(im['orientation.' + c] for c in 'xyzw')
     roll = np.arctan2(2 * (q[3] * q[0] + q[1] * q[2]), 1 - 2 * (q[0] ** 2 + q[1] ** 2)); pitch = np.arcsin(np.clip(2 * (q[3] * q[1] - q[2] * q[0]), -1, 1))

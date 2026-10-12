@@ -15,6 +15,8 @@ import math
 
 import numpy as np
 
+from ml.costmap.feasibility import validate_path_feasibility, require_feasible
+
 
 def nadir_world_to_pixel(centre_xy, yaw_ned_rad, m_per_px, width, height):
     """Homography (E, N, 1) -> (u, v, 1) for a nadir camera centred over centre_xy.
@@ -193,6 +195,8 @@ def dijkstra(cost, start, goal, cell_m, distance_weight=0.0):
     """8-connected Dijkstra on a cost map. Edge cost = step length (m) *
     (distance_weight + mean of the two cells' costs). NaN cells are impassable.
     Returns (list of (r, c) from start to goal, total cost); raises if unreachable."""
+    if not np.isfinite(cell_m) or cell_m <= 0 or not np.isfinite(distance_weight) or distance_weight < 0:
+        raise ValueError('invalid cell size or distance weight')
     cost = np.asarray(cost, dtype=float)
     if cost.ndim != 2 or np.nanmin(cost) < 0:
         raise ValueError('cost must be a 2-D non-negative map')
@@ -221,7 +225,9 @@ def dijkstra(cost, start, goal, cell_m, distance_weight=0.0):
     path = [goal]
     while path[-1] != start:
         path.append(parent[path[-1]])
-    return path[::-1], float(best[goal])
+    path = path[::-1]
+    require_feasible(validate_path_feasibility(path, cost, expected_start=start, expected_goal=goal))
+    return path, float(best[goal])
 
 
 def straight_path(start, goal):
@@ -238,6 +244,9 @@ def straight_path(start, goal):
 def path_profile(path, value_map, cell_m):
     """Length (m) and the length-weighted integral and mean of value_map along a cell path.
     Each step contributes step_length * mean(value at both ends). NaN values raise."""
+    require_feasible(validate_path_feasibility(path, value_map))
+    if not np.isfinite(cell_m) or cell_m <= 0:
+        raise ValueError('invalid cell size')
     length = integral = 0.
     for a, b in zip(path[:-1], path[1:]):
         va, vb = value_map[a], value_map[b]

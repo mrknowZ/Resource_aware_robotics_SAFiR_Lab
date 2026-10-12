@@ -19,6 +19,14 @@ Stops on SIGTERM/SIGINT or --duration. Read-only towards the vehicle: never send
 The Unreal LiDAR ray loop once segfaulted in a foliage-dense forest scene (2026-09-22, see drive_straight_capture.py);
 on RuralAustralia_Example_01 the same sensor ran enabled through every capture of 2026-09-30/10-01 without a crash.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import signal
@@ -48,7 +56,9 @@ def main():
     ap.add_argument("--port", type=int, default=41452)
     ap.add_argument("--lidar", default="lidar", help="sensor name in settings.json")
     ap.add_argument("--vehicle", default="Husky1")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out / n for n in ('lidar','lidar_pose.txt','lidar_info.json')], overwrite=a.overwrite)
     signal.signal(signal.SIGTERM, _stop); signal.signal(signal.SIGINT, _stop)
     car = airsim.CarClient(port=a.port); car.confirmConnection()
     (a.out / "lidar").mkdir(parents=True, exist_ok=True)

@@ -10,6 +10,14 @@
 Usage: build_front_session_dataset.py --session s1 --surface asphalt --labels CSV --readings CSV --tables DIR --media DIR
        --calib JSON --out DIR [--max-dist 5]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import hashlib
@@ -28,7 +36,7 @@ def main():
     for k in ('session', 'surface', 'labels', 'readings', 'tables', 'media', 'calib'):
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--out', required=True, type=Path); ap.add_argument('--max-dist', type=float, default=5.0)
-    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); a.out.mkdir(parents=True, exist_ok=True)
     R = {r['patch_id']: r for r in csv.DictReader(open(a.readings))}
     L = []; rej = {}
     for r in csv.DictReader(open(a.labels)):
@@ -43,7 +51,7 @@ def main():
     json.dump(dict(samples=[dict(patch_id=p) for p, _ in L]), open(stub, 'w'))
     subprocess.run([sys.executable, str(HERE / 'cut_front_camera_patches.py'), '--dataset', str(stub), '--labels', a.labels,
                     '--tables', a.tables, '--media', a.media, '--calib', a.calib, '--out', str(a.out), '--frame-step', '1',
-                    '--max-views', '6'], check=True)
+                    '--max-views', '6'] + (['--overwrite'] if a.overwrite else []), check=True)
     FV = json.load(open(a.out / 'front_views.json'))['views']; S = []
     for pid, r in L:
         vs = sorted([v for v in FV.get(pid, []) if v['distance_m'] <= a.max_dist], key=lambda v: v['distance_m'])

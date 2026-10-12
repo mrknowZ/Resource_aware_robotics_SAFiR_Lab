@@ -22,6 +22,14 @@ Examples
       --frames results/20260926_test_track/frames/v3_N*_20m.json \\
       --capture T2=experiments/20261001_132013_s2_brake02_capture --out results/20261006_geometric_predictors/validation
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import glob
@@ -249,7 +257,9 @@ def main():
                                        help='count area only on known survey cells, matching validate area_known_m2')
     sub.choices['validate'].add_argument('--capture', nargs='+', required=True, metavar='LABEL=capture_dir')
     sub.choices['validate'].add_argument('--every', type=int, default=2, help='use every n-th scan (lidar_check.py: 2)')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     if a.cmd == 'validate' and a.attitude == 'quat':
         pass  # uses the logged quaternion of each pose
     elif a.cmd == 'plans' and a.attitude == 'quat':

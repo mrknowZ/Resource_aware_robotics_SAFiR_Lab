@@ -14,6 +14,14 @@ Outputs: <out>/drive_test_summary.json and DRIVES.md (tables). Plots: --figure u
          possible here (this needs herculesvenv for check_capture's imports), so plot from the JSON.
 Interpreter: /home/holetown/hercules_ws/herculesvenv/bin/python (offline; opens no simulator connection).
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import statistics
@@ -114,7 +122,9 @@ def main():
     ap.add_argument("--window-m", type=float, default=3.0, help="3 m at 0.9 m/s is ~3.3 s, longer than one 2.56 s "
                     "Welch segment (2 m windows are flagged unreliable by check_capture)")
     ap.add_argument("--out", type=Path, required=True)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     layout = json.loads(a.layout.read_text())
     z = np.load(a.costmap, allow_pickle=False)
     drives = [analyze(c.resolve(), layout, z["mean"], z["grid"], a.window_m) for c in a.captures]

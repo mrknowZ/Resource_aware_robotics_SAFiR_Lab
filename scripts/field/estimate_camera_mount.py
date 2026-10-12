@@ -9,6 +9,14 @@ tilt from the normal. Medians over pairs are written to a jackal_d435_mount/v1 f
 Forward offset 0.20 m, lateral 0, yaw 0 are assumptions (not identifiable here).
 Usage: estimate_camera_mount.py --tables DIR --media DIR --out JSON [--pairs 400] [--session NAME]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -27,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tables', required=True); ap.add_argument('--media', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--pairs', type=int, default=400); ap.add_argument('--session', default='')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     info = read_table(Path(a.tables) / 'sensors__camera_0__color__camera_info.csv.gz')
     K = np.array([[info['k.0'][0], 0, info['k.2'][0]], [0, info['k.4'][0], info['k.5'][0]], [0, 0, 1]])
     H_img = int(info['height'][0]); W_img = int(info['width'][0])

@@ -20,6 +20,14 @@ counted (reasons in the CSV). Nothing is interpolated or invented: a patch witho
 
 Usage: cut_drone_patches.py --video V --telemetry CSV --track NPZ --clock JSON --labels CSV --odom TABLE --out DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -88,7 +96,7 @@ def main():
     ap.add_argument('--t-range', type=float, nargs=2, default=None, help='only label patches with centre time in range')
     ap.add_argument('--views-name', default='views.json', help='output file in --out (several videos can share --out)')
     ap.add_argument('--fit-stride', type=int, default=1, help='use every n-th detection in the anchor fit (4 for a step-1 track)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / a.views_name, a.out / 'patches'], overwrite=a.overwrite)
 
     tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
     trk = np.load(a.track); clk = json.load(open(a.clock))

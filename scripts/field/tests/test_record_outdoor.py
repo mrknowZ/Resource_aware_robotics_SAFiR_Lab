@@ -62,10 +62,18 @@ def test_wrong_type_and_ambiguous_camera_block():
 
 def test_fifty_hz_capture_is_not_a_thirty_hz_label_pass():
     cfg = config()
+    cfg['label_band_hz'] = [1.0, 30.0]  # explicit unsupported-band fixture, independent of current defaults
     report = assess(cfg, fixture_selection(cfg), fixture_reports(cfg))
     assert report['status'] == 'capture_checks_passed'
     assert not report['research_ready'] and not report['imu_nyquist_check_only']
     assert any('Mz' in x for x in report['warnings'])
+
+
+def test_supported_band_does_not_claim_research_readiness():
+    cfg = config()
+    report = assess(cfg, fixture_selection(cfg), fixture_reports(cfg))
+    assert report['imu_nyquist_check_only']
+    assert not report['research_ready']
 
 
 @pytest.mark.parametrize('failure',['empty','corrupt','gap','early_stop','tf','camera'])

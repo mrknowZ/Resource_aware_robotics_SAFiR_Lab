@@ -6,6 +6,14 @@ results/20261006_stall_analysis/WORKLOG.md. The fit command reads only the
 existing 83-drive trajectory corpus. Predict writes probabilities before
 new captures; score reads those frozen predictions and the new drive labels.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -147,7 +155,9 @@ def main():
     s = sub.add_parser("score"); s.add_argument("--predictions", type=Path, required=True)
     s.add_argument("--drives", type=Path, required=True); s.add_argument("--out", type=Path, required=True)
     s.add_argument("--manifest", type=Path, help="required for a registered PASS: checks every capture gate")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     {"fit": cmd_fit, "predict": cmd_predict, "score": cmd_score}[a.command](a)
 
 

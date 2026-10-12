@@ -35,10 +35,13 @@ def preprocess(rgb_uint8, pixels):
     a = (a - mean) / std
     return torch.from_numpy(a.transpose(2, 0, 1).copy())
 
-def load_backbone(model_name=DEFAULT_MODEL):
+def load_backbone(model_name=DEFAULT_MODEL, *, revision=None, local_files_only=True):
     """Load the frozen pretrained ViT-S/16 from HuggingFace transformers.
     """
-    net = AutoModel.from_pretrained(model_name)
+    net = AutoModel.from_pretrained(model_name, revision=revision, local_files_only=local_files_only)
+    net._safir_provenance = {'model_name': model_name, 'requested_revision': revision,
+                             'resolved_revision': getattr(net.config, '_commit_hash', None),
+                             'local_files_only': local_files_only}
     net.eval()
     for parameter in net.parameters():
         parameter.requires_grad_(False)

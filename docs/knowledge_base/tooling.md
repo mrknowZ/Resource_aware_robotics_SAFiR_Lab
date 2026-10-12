@@ -81,3 +81,24 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   cannot hit that error, and check the recorder is still alive 2 s after start. **Caveat (both methods):** whatever is
   on top of that rectangle is recorded — a re-test recorded a chat window that covered the simulator (deleted). Keep
   the simulator window on top while recording. Evidence: 7 s 960×540 test file after the change.
+
+### Software-health audit: pytest collection, metadata and evidence boundaries (2026-10-11)
+
+- **What happened:** combined offline pytest failed collection on duplicate DINO test names; switching to importlib
+  produced 42 package-import setup errors. Recording metadata still said 1–30 Hz; calibration accepted invalid values;
+  paired dataset generation could overwrite manifests; front cutter silently zipped unequal session lists. Field README
+  incorrectly described all tools as passive despite the human-only lane driver.
+- **Why:** pytest 6.2.5 import semantics, stale metadata/docs, missing preflight validation and reusable output folders.
+- **How found:** baseline logs, AST/source review, 13 failing new boundary cases, and historical artifact replay.
+- **Fix:** documented split pytest invocation in scripts/tests/README.md; recording band now 1–20 Hz (future metadata only);
+  finite six-value v1 calibration with legacy defaults preserved; paired outputs require a fresh prefix; unequal front
+  session lists fail before I/O; lane driver exception explicit. The 30 Hz negative test now sets its band explicitly,
+  independent of current defaults; 1–20 Hz still does not certify research readiness.
+- **Evidence:** `results/20261011_code_health_audit/`: 390 baseline tests pass after harness recovery; 406 final pass,
+  2 skip, zero final failures; 88 historical hashes unchanged. One real raw Mz window, one real LiDAR patch, all nine
+  paired drone model/seed RMSE/MAE results and two offline real-map routes reproduced. Full image recut not rerun.
+- **Environment:** nvidia-smi fails NVML driver/library mismatch, but PyTorch CUDA tensor arithmetic passed. No system
+  changes. Existing tests explicitly use CPU fixtures; real golden checks are bounded NumPy routines with no GPU path.
+- **Remaining:** generic Mz API can accept above-Nyquist bands; several output writers still overwrite; DINOv3 revision
+  pinning and full spatial-footprint leakage audit incomplete. See FINDINGS.md; never infer PASS from a green exit alone.
+- **Git:** user specifically forbade commits/pushes for this review; changes left uncommitted.

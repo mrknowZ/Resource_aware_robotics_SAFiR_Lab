@@ -27,6 +27,14 @@ Per unit (patch or segment), over the time the robot takes to cover it along the
 Units are laid along each pass (passes.csv / summary.json); with --all-motion also along every motion stretch of
 the session (> 0.05 m/s), so slow/turning driving is kept and flagged, never dropped.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -127,7 +135,7 @@ def main():
     ap.add_argument('--smooth-sigma-points', type=float, default=0.0,
                     help='paper §III-C: discretised Gaussian N(0, s^2) over consecutive 1.5 m patch labels of each run '
                          '(0.5 = paper). Applied to Mz, Mz_1_15, Momega and the energies; raw values kept as *_raw. 0 = off')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / f'{a.session}_meta.json', a.out / f'{a.session}_patch_1p5m.csv', a.out / f'{a.session}_segment_2p5m.csv'], overwrite=a.overwrite)
 
     T = {k: maybe_table(a.tables, s) for k, s in TABLES.items()}
     for k in ('odom', 'imu', 'feedback', 'power'):
@@ -184,7 +192,9 @@ def main():
                            t_start=round(float(ta), 3), t_end=round(float(tb), 3), T_s=round(float(tb - ta), 3))
                 row['x'], row['y'], row['yaw'] = (round(v, 3) for v in pose(tc))
                 E = trapz_window(pw['t'], P_tot, ta, tb)
-                row.update(E_batt_J=round(E, 2), E_batt_drive_J=round(E - P_idle * (tb - ta), 2),
+                from ml.energy.status import energy_record, subtract_idle
+                drive_energy = subtract_idle(energy_record(E, 'terminal_VI_estimate'), P_idle, tb - ta)['joules']
+                row.update(E_batt_J=round(E, 2), E_batt_drive_J=round(drive_energy, 2),
                            E_motor_J=round(trapz_window(fb['t'], P_mot, ta, tb), 2))
                 row['Mz'] = round(float(np.ravel(compute_mz(im['az'], im['t'], fs, half, [tc], freq_band=tuple(a.band), smooth=False))[0]), 5)
                 row['Mz_1_15'] = round(float(np.ravel(compute_mz(im['az'], im['t'], fs, half, [tc], freq_band=(1.0, 15.0), smooth=False))[0]), 5)
@@ -234,6 +244,8 @@ def main():
                 imu_rate_hz=round(float(fs), 2), tilt_source=tilt_src, mz_band_hz=a.band, cmd_vel=cmd is not None,
                 lidar=a.lidar_index is not None, counts={k: len(v) for k, v in out.items()},
                 settings={k: getattr(a, k) for k in ('slow', 'turn_deg', 'obs_height', 'self_radius', 'area_range', 'cell', 'view_min', 'view_max', 'all_motion', 'smooth_sigma_points')})
+    from ml.energy.status import field_energy_metadata
+    meta['energy_validity'] = field_energy_metadata()
     json.dump(meta, open(a.out / f'{a.session}_meta.json', 'w'), indent=1)
     print(json.dumps(meta, indent=1))
 

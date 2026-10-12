@@ -7,21 +7,40 @@ view; `views` = up to --max-views random (drone view, front view) pairs (fixed s
 image = SHA-256 of both source identities, so it cannot cross splits unless both do.
 Usage: build_fused_view_dataset.py PAIR_DRONE_DIR PAIR_FRONT_DIR OUT_DIR [--px 128] [--max-views 6]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import copy
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ml.data_readiness.boundaries import validate_samples
+
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('drone', type=Path); ap.add_argument('front', type=Path); ap.add_argument('out', type=Path)
     ap.add_argument('--px', type=int, default=128); ap.add_argument('--max-views', type=int, default=6)
-    a = ap.parse_args()
-    D = json.load(open(a.drone / 'dataset.json')); Fr = {s['patch_id']: s for s in json.load(open(a.front / 'dataset.json'))['samples']}
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
+    D = json.load(open(a.drone / 'dataset.json')); F = json.load(open(a.front / 'dataset.json'))
+    validate_samples(D['samples'], metric='Mz'); validate_samples(F['samples'], metric='Mz')
+    Fr = {s['patch_id']: s for s in F['samples']}
+    if {s['patch_id'] for s in D['samples']} != set(Fr):
+        raise ValueError('paired sample IDs disagree')
+    for row in D['samples']:
+        if any(row.get(k) != Fr[row['patch_id']].get(k) for k in ('Mz', 'run_id', 'site_id', 'split')):
+            raise ValueError('paired labels or split identities disagree')
     (a.out / 'patches_fused').mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(0); S = []
     rd = lambda base, im: cv2.resize(cv2.imread(str(base / im)), (a.px, a.px), interpolation=cv2.INTER_AREA)
     for s in D['samples']:

@@ -12,6 +12,14 @@ reference line (one RMSE, all distances).
 Per distance bin [b, b+1) m and model: n views, n patches, RMSE [95 % CI], RMSE − constant [95 % CI],
 RMSE − UAV RMSE on the same patches [95 % CI]. Cluster bootstrap by run (patch ids from cluster_map.json).
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import json
 import sys
@@ -50,7 +58,9 @@ def main():
     ap.add_argument('--bins', type=float, nargs='+', default=list(range(1, 11)))
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--seed', type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out / 'distance_report.json', a.out / 'DISTANCE_REPORT.md'], overwrite=a.overwrite)
     V = load_views(a.front, a.field)
     if not V:
         sys.exit('no views_predictions.json found (run paper_protocol_cv.py with --test-all-views)')

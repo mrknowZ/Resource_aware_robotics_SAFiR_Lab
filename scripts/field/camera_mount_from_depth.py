@@ -13,6 +13,14 @@ Grass gives the canopy, not the soil (LiDAR shows ≈ 8 cm), so the mount is tak
 Writes results/20261011_camera_from_depth/{mount_from_depth.json, README.md} and
 config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json (status "derived_from_depth", not "measured").
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import json
 import sys
 from pathlib import Path
@@ -51,6 +59,8 @@ def plane(d, K, rng):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT, ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json'], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(0)
     v4 = json.load(open(ROOT / 'datasets/20261010_jackal_s3_drone_v4/dataset.json'))['samples']
     tt = np.array([s['t'] for s in v4]); terr = np.array([s['terrain'] for s in v4]); res = {}; hard_all = []

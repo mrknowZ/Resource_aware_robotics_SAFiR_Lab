@@ -9,6 +9,14 @@ Ridge: α = 1, features standardised on training; features = slope_along, slope_
 |slope_along|. Verdict: PASS if Δ RMSE vs the constant has its whole 95 % CI < 0 (cluster bootstrap, 5000); FAIL if > 0;
 else INCONCLUSIVE. Writes results/20261011_lidar_baseline/{RESULTS.md, lidar_baseline.json}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 from pathlib import Path
@@ -53,6 +61,8 @@ def spear(a, b):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([O / 'RESULTS.md', O / 'lidar_baseline.json'], overwrite=overwrite)
     S3 = json.load(open(ROOT / 'datasets/20261010_jackal_s3_drone_v4/dataset.json'))['samples']
     f3 = feats(O / 'lidar_features_s3r1.csv') | feats(O / 'lidar_features_s3r2.csv')
     tr = [s for s in S3 if s['patch_id'] in f3]

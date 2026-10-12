@@ -19,6 +19,14 @@ pitch = nose DOWN, so nose-up = uphill = −pitch). Reported per recording; the 
 
 Usage: drone_dem.py --sfm DIR --telemetry CSV --track NPZ --clock JSON --odom TABLE --check CSV --labels CSV --out DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -56,7 +64,7 @@ def main():
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--every', type=int, default=12); ap.add_argument('--cell', type=float, default=0.25)
     ap.add_argument('--min-pts', type=int, default=2); ap.add_argument('--work-width', type=int, default=1920)
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     summ = json.load(open(Path(a.sfm) / 'sfm_summary.json'))
     rec = pycolmap.Reconstruction(str(Path(a.sfm) / summ.get('sparse_dir', 'sparse') / summ['best']))
     trk = np.load(a.track); tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)

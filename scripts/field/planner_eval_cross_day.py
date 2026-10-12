@@ -15,6 +15,14 @@ Measured per route: mean Mz (cells), energy = Σ step × measured energy per met
 Paired comparison P2 − P0 and P3 − P0 over pairs (bootstrap over start cells' 10 m blocks).
 Writes results/20261011_planner_cross_day/{RESULTS.md, results.json, example.png}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -30,6 +38,8 @@ OUT = ROOT / 'results/20261011_planner_cross_day'; RATIO, VREF = 0.898, 0.6
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True)
     z = np.load(DEP / 'r1_Mz/costmap.npz'); mz = z['cost']; x0, y0, cell = float(z['x0']), float(z['y0']), float(z['cell'])
     ze = np.load(DEP / 'r1_E_motor_J/costmap.npz'); en = ze['cost'] / 1.5          # predicted motor J per metre
@@ -53,7 +63,7 @@ def main():
     L_ = mo.CostLayers(cell_m=cell, vibration=vib, blocked=~dom, v_ref=VREF, speed_ratio=np.full((H, W), RATIO),
                        energy_per_m=np.where(dom, en, np.nan), labels={'vibration': 'predicted Mz, s3 ResNet18', 'energy_per_m': 'predicted motor J/m, s3 ResNet18'})
     PL = {'P0_shortest': mo.Weights(w_T=1.0, w_M=0.0), 'P2_vibration': mo.Weights(w_T=0.1, w_M=1.0), 'P3_energy_time': mo.Weights(w_T=10.0, w_E=1.0, w_M=0.0)}
-    safety = mo.Safety()
+    safety = mo.Safety(research_fallback='cross-day offline comparison lacks physical clearance/tilt layers; not navigation')
     from scipy import ndimage
     lab, n = ndimage.label(dom, structure=np.ones((3, 3))); rng = np.random.default_rng(0); cells = np.argwhere(dom); rows = []
     tries = 0
@@ -78,7 +88,7 @@ def main():
         rows.append(dict(start=a.tolist(), goal=b.tolist(), blk=f'{a[0] // 40}_{a[1] // 40}', identical=same,
                          **{f'{p}_{k}': v[k] for p, v in out.items() for k in ('length', 'time', 'Mz_meas', 'E_meas', 'Mz_pred', 'E_pred')}))
     R = {k: np.array([r[k] for r in rows]) for k in rows[0] if k not in ('start', 'goal')}
-    diff = ~R['identical']; res = dict(pairs=len(rows), pairs_with_different_routes=int(diff.sum()), domain_cells=int(dom.sum()))
+    diff = ~R['identical']; res = dict(research_fallback=safety.research_fallback, navigation_authorized=False, pairs=len(rows), pairs_with_different_routes=int(diff.sum()), domain_cells=int(dom.sum()))
 
     def boot(d, blk, nb=5000):
         g = np.random.default_rng(1); ub = np.unique(blk); mem = {u: np.flatnonzero(blk == u) for u in ub}; m = []

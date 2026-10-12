@@ -15,6 +15,14 @@ Slope per patch, two independent sources:
    Bootstrap over 10 m stretches; PASS = adding slope lowers RMSE with the whole 95 % CI < 0.
 Writes results/20261011_slope_check/{RESULTS.md, results.json}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -59,6 +67,8 @@ def ridge(Xtr, ytr, Xte, alpha=1.0):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True); res = {}; rows = {}
     for rec in A.REC:
         G = {}

@@ -10,6 +10,14 @@ Part 2 (EXPLORATORY): ridge stacking on the paired folds — oracle(+slope) and 
 from results/20261010_s3_geometry/{r1,r2}/patch_geometry.csv, |slope| > 30° set to missing (training-fold median).
 Writes results/20261010_s3_route_level/{RESULTS.md, route_level.json}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import glob
 import json
@@ -42,6 +50,8 @@ def boot_rmse_diff(err_a, err_b, blk, nb=5000, seed=0):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True)
     S = {s['patch_id']: s for s in json.load(open(ROOT / 'datasets/20261010_jackal_s3_pair_drone/dataset.json'))['samples']}
     lab = {}

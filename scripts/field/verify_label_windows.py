@@ -17,6 +17,14 @@ Flags (1 = suspicious): imu (rate < 45 Hz or gap > 0.1 s), odom_gap (> 0.1 s), s
 
 Usage: verify_label_windows.py --tables DIR --labels CSV --out CSV
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import sys
@@ -35,7 +43,7 @@ def smooth(y, k):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tables', required=True); ap.add_argument('--labels', required=True); ap.add_argument('--out', required=True)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     im = read_table(find_table(a.tables, 'sensors__imu_0__data_raw'))
     od = read_table(find_table(a.tables, 'platform__odom'))
     pw = read_table(find_table(a.tables, 'platform__mcu__status__power'))

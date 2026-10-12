@@ -13,6 +13,14 @@ Output: OUT/patches_front/*.png and OUT/front_views.json {patch_id: [{image, fra
 Usage: cut_front_camera_patches.py --dataset DATASET_JSON --labels CSV [CSV] --tables DIR [DIR] --media DIR [DIR]
        --calib JSON --out DIR [--max-views 4]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -37,7 +45,9 @@ def main():
     ap.add_argument('--min-dist', type=float, default=1.0); ap.add_argument('--max-dist', type=float, default=10.0)
     ap.add_argument('--max-views', type=int, default=4, help='per distance band (≤5 m and >5 m) and patch')
     ap.add_argument('--frame-step', type=int, default=3, help='use every n-th camera frame (30 fps)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / 'front_views.json', a.out / 'patches_front'], overwrite=a.overwrite)
+    if not len(a.labels) == len(a.tables) == len(a.media):
+        ap.error('--labels, --tables and --media must contain equal numbers of session inputs')
     cal, cal_status, cal_raw = load_calib(a.calib)          # all six mount values (front_camera_model.py)
     D = json.load(open(a.dataset)); want = {s['patch_id'] for s in D['samples']}
     a.out.mkdir(parents=True, exist_ok=True); (a.out / 'patches_front').mkdir(exist_ok=True)

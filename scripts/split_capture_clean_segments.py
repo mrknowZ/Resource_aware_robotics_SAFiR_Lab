@@ -14,6 +14,14 @@ all share ONE site_id by default: they come from a single physical drive, so
 treating them as independent sites would make a site-holdout evaluation
 optimistic. Nothing here resamples, interpolates or fills a missing sample.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -71,7 +79,9 @@ def main():
     ap.add_argument('--max-speed', type=float, default=1.5)
     ap.add_argument('--max-yaw-rate', type=float, default=0.2)
     ap.add_argument('--max-pose-gap-s', type=float, default=0.3)
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([args.out_root], overwrite=args.overwrite)
 
     cap = Path(args.capture_dir).resolve()
     out_root = Path(args.out_root).resolve()

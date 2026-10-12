@@ -15,6 +15,11 @@ How, per ACCEPTED window (results/20261011_session_registration/registration.jso
   the halves agree within 0.3 m. Otherwise keep the LiDAR transform and mark the window "lidar_only".
 Writes results/20261011_session_registration/{paint_refinement.json, registered_patches_s1_refined.csv}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, consume_overwrite_flag
+else:
+    from output_safety import guard_outputs, consume_overwrite_flag
 import csv
 import gzip
 import json
@@ -36,6 +41,7 @@ RES = 0.025; HALF = 2.0; SEARCH = 3.0
 
 
 def main():
+    guard_outputs([OUT / 'paint_refinement.json', OUT / 'registered_patches_s1_refined.csv'], overwrite=consume_overwrite_flag())
     cal, _, _ = load_calib(ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json')
     reg = json.load(open(OUT / 'registration.json'))['s1']; WIN = windows('s1')
     mos = np.load(ROOT / 'results/20261010_s3_deployment/mosaic_r1.npz'); M = cv2.cvtColor(mos['rgb'], cv2.COLOR_RGB2GRAY)

@@ -13,6 +13,14 @@ and partial people (legs, a cap) score low on the patch. Thresholds are chosen b
 
 Usage: screen_people_in_views.py VIDEO VIEWS_JSON OUT_JSON [--score 0.05] [--patch-score 0.10] [--margin 0.15]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import json
 
@@ -27,7 +35,7 @@ def main():
     ap.add_argument('video'); ap.add_argument('views'); ap.add_argument('out')
     ap.add_argument('--score', type=float, default=0.05); ap.add_argument('--patch-score', type=float, default=0.10); ap.add_argument('--margin', type=float, default=0.15)
     ap.add_argument('--det-width', type=int, default=1920)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     V = json.load(open(a.views))
     views = [(p['patch_id'], v) for p in V['patches'] for v in p['views'] if 'image' in v]
     frames = sorted({v['view_frame'] for _, v in views})

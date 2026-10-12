@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="1.289" timestamp="2026-10-11T23:11:08.884531" hostname="holetown-desktop"><testcase classname="" name="ml.dinov3.tests.test_features" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_features' has this __file__ attribute:
+  /home/holetown/resource_aware_exploration/ml/dinov2/tests/test_features.py
+which is not the same as the test file we want to collect:
+  /home/holetown/resource_aware_exploration/ml/dinov3/tests/test_features.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="ml.dinov3.tests.test_regressor" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_regressor' has this __file__ attribute:
+  /home/holetown/resource_aware_exploration/ml/dinov2/tests/test_regressor.py
+which is not the same as the test file we want to collect:
+  /home/holetown/resource_aware_exploration/ml/dinov3/tests/test_regressor.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase></testsuite></testsuites>

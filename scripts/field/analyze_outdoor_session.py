@@ -9,6 +9,15 @@ Stationary reference = windows with speed < 0.02 m/s and no motion within +-3 s.
 
     python3 analyze_outdoor_session.py --clean <clean_dir> [--markers lane_markers.json]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+from pathlib import Path
 import argparse
 import json
 import math
@@ -74,7 +83,7 @@ def main():
     ap.add_argument('--markers', default=None)
     ap.add_argument('--min-lane-m', type=float, default=40.0)
     ap.add_argument('--max-heading-dev', type=float, default=15.0)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([Path(a.clean) / 'analysis'], overwrite=a.overwrite)
     out = os.path.join(a.clean, 'analysis')
     os.makedirs(out, exist_ok=True)
     style()

@@ -13,6 +13,14 @@ the first/middle/last third of the video (drift).
 
 Usage: align_drone_robot_clock.py TRACK.npz TELEMETRY.csv ODOM_TABLE(.csv.gz) OUT.json
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import json
 import sys
 from pathlib import Path
@@ -61,6 +69,8 @@ def scan(offsets, tv, rv, ot, oyaw):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([sys.argv[4]], overwrite=overwrite)
     if len(sys.argv) != 5:
         raise SystemExit(__doc__)
     trk = np.load(sys.argv[1])

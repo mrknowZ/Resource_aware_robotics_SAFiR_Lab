@@ -36,6 +36,8 @@ from dataclasses import asdict, dataclass, field
 
 import numpy as np
 
+from ml.costmap.feasibility import validate_path_feasibility, require_feasible
+
 PLACEHOLDER_ENERGY = 'PLACEHOLDER (not measured, not validated): uniform energy per metre'
 
 
@@ -64,6 +66,8 @@ class Safety:
     rho: float = 0.5               # soft tilt threshold as a fraction of theta_tip (lam2)
     hard_tilt_fraction: float = 1.0       # block cells with tilt / theta_tip above this (fail-closed: at or past
                                           # the tip angle is never passable; pass math.inf only on purpose)
+
+    research_fallback: str = None  # explicit OFFLINE ONLY reason for missing physical evidence
 
     def as_dict(self):
         return asdict(self)
@@ -149,6 +153,8 @@ def tilt_from_elevation(elevation, cell_m, window_m=1.0):
 def _require_safety_layers(L, w, safety):
     """Fail closed: a safety rule that is switched on must have its layer. A missing clearance or tilt layer is never
     silently read as 'far from obstacles' (inf) or 'flat' (0)."""
+    if L.missing and not safety.research_fallback:
+        raise ValueError('missing required safety layers: ' + ', '.join(sorted(L.missing)))
     if 'clearance_m' in L.missing and (w.lam1 or safety.hard_clearance_m > 0):
         raise ValueError('clearance rule active (lam1 or hard_clearance_m) but no clearance_m layer was given')
     if 'tilt_deg' in L.missing and w.lam2:
@@ -174,7 +180,10 @@ def cell_cost(layers, w, safety):
     if w.lam2:
         terms.append(np.where(tilt_frac > safety.rho, w.lam2, 0.0))
     passable = ~L.blocked & np.isfinite(L.vibration) & np.isfinite(t) & (L.clearance_m > safety.hard_clearance_m)
-    passable &= np.isfinite(tilt_frac) & (tilt_frac <= safety.hard_tilt_fraction)   # NaN tilt = unknown = blocked
+    passable &= (L.vibration >= 0)
+    if 'clearance_m' not in L.missing:
+        passable &= np.isfinite(L.clearance_m)
+    passable &= np.isfinite(tilt_frac) & (np.abs(tilt_frac) < safety.hard_tilt_fraction)   # NaN tilt = unknown = blocked
     if w.w_E:
         passable &= np.isfinite(L.energy_per_m)
     base = 0.0; varying = np.zeros(L.vibration.shape)
@@ -238,7 +247,9 @@ def search(base, varying, start, goal, cell_m, astar=False):
 
 def plan(layers, w, safety, start, goal, astar=False):
     base, varying, _ = cell_cost(layers, w, safety)
-    return search(base, varying, start, goal, layers.cell_m, astar)
+    path, cost = search(base, varying, start, goal, layers.cell_m, astar)
+    require_feasible(path_feasibility(path, layers, w, safety, start, goal))
+    return path, cost
 
 
 # ---------------------------------------------------------------- stage 2: geometry predictors and path scoring
@@ -277,10 +288,24 @@ class DiscFootprintStandIn:
         return {'area_m2': float((seen & self.observable).sum() * self.grid.cell ** 2)}
 
 
+def path_feasibility(path, layers, w, safety, start=None, goal=None):
+    maps = {k: getattr(layers, k) for k in ('clearance_m', 'tilt_deg', 'speed_ratio') if k not in layers.missing}
+    if w.w_E:
+        maps['energy_per_m'] = layers.energy_per_m
+    required = ('clearance_m', 'tilt_deg') if not safety.research_fallback else ()
+    return validate_path_feasibility(
+        path, layers.vibration, blocked=layers.blocked, layers=maps, required_layers=required,
+        min_clearance_m=safety.hard_clearance_m if 'clearance_m' not in layers.missing else None,
+        max_tilt_deg=(safety.theta_tip_deg * safety.hard_tilt_fraction
+                      if math.isfinite(safety.hard_tilt_fraction) and 'tilt_deg' not in layers.missing else None),
+        expected_start=start, expected_goal=goal, research_fallback=safety.research_fallback)
+
+
 def score_path(path, layers, w, safety, geometry=None, grid=None):
     """Full objective of one cell path (stage 2). Integrals use the same trapezoid rule as path_profile."""
     L = layers
     _require_safety_layers(L, w, safety)
+    feasibility = require_feasible(path_feasibility(path, L, w, safety))
     t = L.time_per_m()
     length = T = E = Mz = 0.
     for a, b in zip(path[:-1], path[1:]):
@@ -301,6 +326,8 @@ def score_path(path, layers, w, safety, geometry=None, grid=None):
            'safety_unknown': sorted(k for k, ok in (('clearance_m', math.isfinite(d_min) or d_min == math.inf),
                                                      ('tilt_deg', tilt_known)) if not ok)}
     area = 0.
+    if w.w_A and geometry is None:
+        raise ValueError('required area geometry prediction missing')
     if geometry is not None:
         if grid is None:
             raise ValueError('a geometry predictor needs the grid to convert cells to (E, N)')
@@ -308,8 +335,15 @@ def score_path(path, layers, w, safety, geometry=None, grid=None):
         area = float(g['area_m2']); out['area_m2'] = area; out['area_source'] = geometry.name
         if 'd_min_m' in g:
             out['d_min_geometry_m'] = float(g['d_min_m'])
+            if not math.isfinite(out['d_min_geometry_m']) or out['d_min_geometry_m'] <= safety.hard_clearance_m:
+                raise ValueError('invalid or unsafe predicted clearance')
+    out['feasibility'] = feasibility.as_dict()
+    if not math.isfinite(area) or area < 0:
+        raise ValueError('invalid predicted area')
     out['J'] = (w.w_T * T + w.w_E * E - w.w_A * area + w.w_M * Mz
                 + w.lam1 * out['clearance_violation'] + w.lam2 * out['tilt_violation'])
+    if not math.isfinite(out['J']):
+        raise ValueError('invalid path objective')
     return out
 
 
@@ -320,6 +354,7 @@ def candidate_paths(layers, safety, start, goal, weight_settings, n_diverse=0, d
     that re-ranking by area has different routes to choose from). Duplicates removed. Returns [(tag, path)]."""
     out, seen = [], set()
     def add(tag, path):
+        require_feasible(path_feasibility(path, layers, base_weights or weight_settings[0], safety, start, goal))
         key = tuple(path)
         if key not in seen:
             seen.add(key); out.append((tag, path))

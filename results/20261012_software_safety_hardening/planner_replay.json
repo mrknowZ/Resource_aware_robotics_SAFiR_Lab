@@ -1,0 +1,44 @@
+{
+  "before_HEAD": {
+    "shortest": {
+      "length_m": 173.9,
+      "mean_pred": 0.5415,
+      "integral_pred": 94.169,
+      "cells": 545,
+      "path_sha256": "e0c81b862c538962115b925e83ea9685dd810fcbe4f14f92b62caf1c72518ebf",
+      "seconds": 0.274590851040557
+    },
+    "least_cost": {
+      "length_m": 176.83,
+      "mean_pred": 0.4576,
+      "integral_pred": 80.913,
+      "cells": 565,
+      "path_sha256": "010ac31f51ff0ae2e677b7edaf702686c1a0e9bf7d493599d07053d24f3c9789",
+      "seconds": 0.31676353816874325
+    }
+  },
+  "after": {
+    "shortest": {
+      "length_m": 173.9,
+      "mean_pred": 0.5415,
+      "integral_pred": 94.169,
+      "cells": 545,
+      "path_sha256": "e0c81b862c538962115b925e83ea9685dd810fcbe4f14f92b62caf1c72518ebf",
+      "seconds": 0.2782282189000398
+    },
+    "least_cost": {
+      "length_m": 176.83,
+      "mean_pred": 0.4576,
+      "integral_pred": 80.913,
+      "cells": 565,
+      "path_sha256": "010ac31f51ff0ae2e677b7edaf702686c1a0e9bf7d493599d07053d24f3c9789",
+      "seconds": 0.28935748781077564
+    }
+  },
+  "shape": [
+    918,
+    466
+  ],
+  "frame": "recording-local odometry; not globally navigable",
+  "distance_weight_note": "0.2 is source default; saved summary does not record it; reproduces all saved metrics"
+}

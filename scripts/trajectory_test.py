@@ -24,6 +24,14 @@ features at the reference segment centred on the window's driven midpoint (train
 look at the driven track).
 Interpreter: /home/holetown/ros2_env/bin/python3 (numpy). Run from the repository root.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -442,7 +450,9 @@ def main():
     c = sub.add_parser('reach-plans', help='DIAGNOSTIC: references cut at the reached arc length (post-drive information)')
     c.add_argument('--refs', required=True); c.add_argument('--drives', required=True, help='trajectory_outcomes drives.csv')
     c.add_argument('--out', type=Path, required=True)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     if a.cmd == 'run' and a.area_label == 'known' and not a.area_known_json:
         ap.error('--area-label known needs --area-known-json')
     if a.cmd == 'run' and not a.predict_only and (not a.test_segments or not a.test_drives):

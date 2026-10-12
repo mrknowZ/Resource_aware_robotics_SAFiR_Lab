@@ -12,6 +12,14 @@
    clusters as independent).
 Writes results/20261011_data_audit/sites_driving.{json,md} and sites_map.png.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -67,6 +75,8 @@ def enu(lat, lon, lat0, lon0):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT / 'sites_driving.json', OUT / 'sites_driving.md', OUT / 'sites_map.png'], overwrite=overwrite)
     D = {r: load(r) for r in REC}; allp = np.vstack([[[p['lat'], p['lon']] for p in v] for v in D.values()])
     lat0, lon0 = allp.mean(0); P = {r: enu(np.array([p['lat'] for p in v]), np.array([p['lon'] for p in v]), lat0, lon0) for r, v in D.items()}
     res = dict(overlap={}, driving={}, labels={}, revisits={})

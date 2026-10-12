@@ -14,6 +14,14 @@ Predictions per route: length, time = length / --speed, mean and max Mz, mean MÏ
 1.5 m patch Ã— length / 1.5. Cones: every 5 m along each route, numbered, with odometry coordinates relative to START.
 Usage: route_sheet.py --corridor r1 --out DIR [--length 50]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -25,6 +33,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from ml.costmap.feasibility import exact_cell, validate_path_feasibility, require_feasible
 from ml.costmap.costmap import dijkstra  # noqa: E402
 
 DEP = ROOT / 'results/20261010_s3_deployment'
@@ -45,7 +54,7 @@ def main():
     ap.add_argument('--length', type=float, default=50.0); ap.add_argument('--edge-m', type=float, default=0.5)
     ap.add_argument('--distance-weight', type=float, default=0.2); ap.add_argument('--min-sep', type=float, default=1.5)
     ap.add_argument('--speed', type=float, default=0.536, help='measured median driving speed, sessions 1-3 (m/s)')
-    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); a.out.mkdir(parents=True, exist_ok=True)
     mz, x0, y0, cell = load(a.corridor, 'Mz'); mo, *_ = load(a.corridor, 'Momega'); en, *_ = load(a.corridor, 'E_motor_J')
     ses = 's3r1' if a.corridor == 'r1' else 's3r2'
     meas = np.array([float(r['Mz']) for r in csv.DictReader(open(ROOT / f'results/20261008_jackal_s3_drone_patches/labels_smooth05/{ses}_patch_1p5m.csv'))])
@@ -60,13 +69,13 @@ def main():
     rows, cols = np.nonzero(gate)
     ref = np.array(json.load(open(DEP / f'{a.corridor}_Mz/route_shortest.json'))['waypoints_odom'])
     def cell_of(p):
-        r_, c_ = int((p[1] - y0) / cell), int((p[0] - x0) / cell); k = np.argmin((rows - r_) ** 2 + (cols - c_) ** 2); return (int(rows[k]), int(cols[k]))
+        return exact_cell(p, gate.shape, x0, y0, cell)
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(ref, axis=0).T))]
     best = None; tried = []
     for st in np.arange(0, s[-1] - a.length, 5.0):
         i0, i1 = np.searchsorted(s, st), np.searchsorted(s, st + a.length)
-        A, B = cell_of(ref[i0]), cell_of(ref[min(i1, len(ref) - 1)])
         try:
+            A, B = cell_of(ref[i0]), cell_of(ref[min(i1, len(ref) - 1)])
             p0, _ = dijkstra(flat, A, B, cell, distance_weight=1.0); p2, _ = dijkstra(cost2, A, B, cell, distance_weight=a.distance_weight)
         except ValueError:
             continue
@@ -81,6 +90,7 @@ def main():
         raise SystemExit('no window with separated routes passed the gate')
     _, st, p0, p2, A, B = best
     def summ(p):
+        require_feasible(validate_path_feasibility(p, mz, blocked=~gate, expected_start=A, expected_goal=B))
         P = path_xy(p, x0, y0, cell); L = float(np.hypot(*np.diff(P, axis=0).T).sum())
         z = np.array([mz[r_, c_] for r_, c_ in p]); w = np.array([mo[r_, c_] for r_, c_ in p]); e = np.array([en[r_, c_] for r_, c_ in p])
         return P, dict(length_m=round(L, 1), time_s=round(L / a.speed, 1), mean_Mz=round(float(z.mean()), 3), max_Mz=round(float(z.max()), 3),
@@ -90,7 +100,9 @@ def main():
         d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; ss = np.arange(0, d[-1], 5.0); ss = np.r_[ss, d[-1]]
         return [dict(id=k, s_m=round(float(v), 1), x_rel_m=round(float(np.interp(v, d, P[:, 0]) - origin[0]), 2),
                      y_rel_m=round(float(np.interp(v, d, P[:, 1]) - origin[1]), 2)) for k, v in enumerate(ss)]
-    sheet = dict(corridor=a.corridor, frame='session-3 odometry frame of this recording; positions relative to START',
+    sheet = dict(navigation_authorized=False, registration_status='local_verified',
+                 global_registration_status='global_unverified', energy_status='motor_proxy', energy_unit='J',
+                 energy_idle_subtracted=False, energy_overall_status='PARTIAL', corridor=a.corridor, frame='session-3 odometry frame of this recording; positions relative to START',
                  section_start_s_on_full_P0=float(st), safety_gate=gate_stats, P0=s0, P2=s2,
                  predicted_difference=dict(mean_Mz=round(s2['mean_Mz'] - s0['mean_Mz'], 3), energy_J=round(s2['energy_motor_J'] - s0['energy_motor_J'], 0),
                                            time_s=round(s2['time_s'] - s0['time_s'], 1)),

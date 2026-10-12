@@ -8,6 +8,14 @@ Statistics: cluster bootstrap over 10 m stretches (site_id), 5000 resamples; PAS
 difference is entirely < 0; FAIL if entirely > 0. Spearman within each session (ranking skill).
 Writes results/20261011_prior_map_cross_day/{RESULTS.md, results.json}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import json
 from pathlib import Path
 
@@ -41,6 +49,8 @@ def boot(y, P, cl, base, nb=5000, seed=0):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([O / 'RESULTS.md', O / 'results.json'], overwrite=overwrite)
     S = json.load(open(D))['samples']; tr = [s for s in S if s['session'] == 's3']; res = {}
     L = ['# Prior-map cross-day test (Addendum I) — REAL Jackal, 2026-10-11', '',
          'Images: s3 drone mosaic (7 Oct) for every session. Train: s3 (952 patches). Test: s1 (26 Sep, asphalt) + s2',

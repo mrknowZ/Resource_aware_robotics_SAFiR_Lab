@@ -13,6 +13,14 @@ uniqueness ≥ 1.2) with a small offset confirms the registration at ground leve
 peak; those patches are counted, not used.
 Writes results/20261011_session_registration/bev_check.{json,md} and bev_check_examples.jpg.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -45,6 +53,8 @@ def norm(g):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT / 'bev_check.json', OUT / 'bev_check_examples.jpg'], overwrite=overwrite)
     cal, status, _ = load_calib(ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json')
     reg = json.load(open(OUT / 'registration.json'))['s1']; WIN = windows('s1')
     mos = np.load(ROOT / 'results/20261010_s3_deployment/mosaic_r1.npz'); M = cv2.cvtColor(mos['rgb'], cv2.COLOR_RGB2GRAY) if mos['rgb'].shape[2] == 3 else mos['rgb']

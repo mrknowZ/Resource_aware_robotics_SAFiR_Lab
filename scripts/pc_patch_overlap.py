@@ -10,6 +10,14 @@ Computed on a 21 x 21 point grid inside the test square (exact up to the grid). 
 only -- on the permuted held-out track the same ground carries a different surface.
 Label-blind; nothing is modified. Appends/overwrites the entry ``--label`` in OUT_JSON.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 from pathlib import Path
@@ -41,7 +49,9 @@ def main():
     g.add_argument('--loro', action='store_true')
     g.add_argument('--folds', type=Path)
     ap.add_argument('--label', required=True)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     S = json.loads((ROOT / 'datasets' / a.dataset_name / 'dataset' / 'dataset.json').read_text())['samples']
     runs = sorted({s['run_id'] for s in S})
     if a.loro:

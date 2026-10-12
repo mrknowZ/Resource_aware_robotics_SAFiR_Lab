@@ -22,6 +22,11 @@ Usage (simulator already running and READY):
     herculesvenv/bin/python scripts/ue54_parity_probe.py \
         --reference experiments/20260924_001735_imu_rate_probe_capture --tag ue54_parity
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs
+else:
+    from field.output_safety import guard_outputs
 import argparse
 import json
 import math
@@ -106,6 +111,7 @@ def main():
     if run_dir is None:
         log("no capture directory found -- stopping"); sys.exit(1)
 
+    guard_outputs([run_dir / "capture_stdout.txt", run_dir / "parity.json"])
     (run_dir / "capture_stdout.txt").write_text(pr.stdout)
     write_report(a.reference, run_dir, pr.stdout, gaps, pr.returncode)
 

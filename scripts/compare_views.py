@@ -11,6 +11,14 @@ improvement figure 100 * (RMSE_front - RMSE_drone) / RMSE_front, and a 95 % clus
 Refuses if the two views do not hold exactly the same samples with the same targets.
 Output: <out>/view_comparison.json and VIEW_COMPARISON.md.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import sys
@@ -39,7 +47,9 @@ def main():
     ap.add_argument("--max-frame-err-m", type=float, default=1.0)
     ap.add_argument("--n-boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     run_of = {s["patch_id"]: s["run_id"] for s in json.loads(a.dataset.read_text())["samples"]}
     dr, fr = collect(a.drone, run_of), collect(a.front, run_of)
     if set(dr) != set(fr):

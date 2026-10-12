@@ -12,6 +12,14 @@ a check of the intrinsics and of the shift measurement; and the odometry-vs-IMU 
 Writes results/20261011_data_audit/camera_imu_lag.{json,md} and a plot.
 Usage: audit_camera_imu_lag.py [--recs s1 s2 s3r1 s3r2]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import json
 import sys
@@ -67,7 +75,7 @@ def xcorr(t, sig, tr, ref, lags):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--recs', nargs='+', default=list(REC))
-    a = ap.parse_args(); dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([OUT / 'camera_imu_lag.png', OUT / 'camera_imu_lag.json', OUT / 'camera_imu_lag.md'], overwrite=a.overwrite); dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     print('device', dev); lags = np.arange(-0.5, 0.5001, 0.002); res = {}
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, len(a.recs), figsize=(4 * len(a.recs), 3.2), squeeze=False)

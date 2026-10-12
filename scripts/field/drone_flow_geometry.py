@@ -22,6 +22,14 @@ summary with gate A: Spearman(slope_along, −pitch_mean) (ROS: +pitch = nose do
                              --labels CSV --out DIR [--gap 2.0] [--width 1280]
 Run with /home/holetown/ros2_env/bin/python3 (torch, torchvision, OpenCV).
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -218,7 +226,7 @@ def main():
         ap.add_argument('--' + k)
     ap.add_argument('--gap', type=float, default=2.0); ap.add_argument('--width', type=int, default=1280)
     ap.add_argument('--min-dist', type=float, default=1.6); ap.add_argument('--max-dist', type=float, default=5.0)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     a.frames_dir = a.frames_dir if hasattr(a, 'frames_dir') else None
     selftest() if a.mode == 'selftest' else run(a)
 

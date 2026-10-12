@@ -12,12 +12,20 @@
    and least predicted cost (Dijkstra, ml/costmap). Their predicted cost and length are reported. The predicted cost of
    a route that leaves the driven path is NOT measured: only the trained model's cross-validated error says how much
    to trust it.
-5. Export: waypoints every --wp m in the odometry frame and in WGS84 (similarity odometry -> local ENU fitted from the
-   robot's own GNSS track; standalone GNSS, metre-level). Nothing is sent to any robot.
+5. Export: offline local-odometry waypoints only; no endpoint snapping. Global export is blocked while
+   registration is global_unverified. Local frame identity does not certify physical alignment or safety.
 
 Usage: real_costmap_routes.py --video V --telemetry CSV --track NPZ --clock JSON --odom TABLE --check CSV --gps CSV
        --model resnet18 --checkpoint model.pt --out DIR [--mosaic NPZ]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -34,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from build_odom_mosaic import frame_mappings  # noqa: E402
 from build_outdoor_patch_labels import read_table  # noqa: E402
 from cut_drone_patches import fit_similarity  # noqa: E402
+from ml.costmap.feasibility import exact_cell, validate_path_feasibility, require_global_registration, route_record
 from ml.costmap.costmap import dijkstra  # noqa: E402
 
 
@@ -49,7 +58,10 @@ def main():
     ap.add_argument('--start', type=float, nargs=2, default=None); ap.add_argument('--goal', type=float, nargs=2, default=None)
     ap.add_argument('--distance-weight', type=float, default=0.2, help='added per metre to the cost (keeps routes sane)')
     ap.add_argument('--wp', type=float, default=1.0); ap.add_argument('--device', default='cuda')
-    a = ap.parse_args()
+    ap.add_argument('--export-global', action='store_true', help='requires validated global registration (unavailable for current data)')
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
+    if a.export_global:
+        require_global_registration('global_unverified')
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     trk = np.load(a.track); tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
     off = json.load(open(a.clock))['offset_s']; od = read_table(a.odom)
@@ -108,15 +120,14 @@ def main():
     # routes
     odt = od['t']
     st = np.array(a.start) if a.start else rp[0]; gl = np.array(a.goal) if a.goal else rp[-1]
-    cell_of = lambda p: (int((p[1] - gy0) / a.cell), int((p[0] - gx0) / a.cell))
-    def nearest_valid(p):
-        rr, cc = np.nonzero(np.isfinite(cost)); i = np.argmin((rr - cell_of(p)[0]) ** 2 + (cc - cell_of(p)[1]) ** 2)
-        return (int(rr[i]), int(cc[i]))
-    s_cell, g_cell = nearest_valid(st), nearest_valid(gl)
+    s_cell = exact_cell(st, cost.shape, gx0, gy0, a.cell)
+    g_cell = exact_cell(gl, cost.shape, gx0, gy0, a.cell)
     flat = np.where(np.isfinite(cost), 0.0, np.nan)
     shortest, _ = dijkstra(flat, s_cell, g_cell, a.cell, distance_weight=1.0)
     least, _ = dijkstra(cost, s_cell, g_cell, a.cell, distance_weight=a.distance_weight)
     def summary(path):
+        from ml.costmap.feasibility import require_feasible
+        require_feasible(validate_path_feasibility(path, cost, expected_start=s_cell, expected_goal=g_cell))
         P = np.array([[gx0 + (c + 0.5) * a.cell, gy0 + (r + 0.5) * a.cell] for r, c in path])
         L = float(np.hypot(*np.diff(P, axis=0).T).sum()); v = np.array([cost[r, c] for r, c in path])
         seg = np.hypot(*np.diff(P, axis=0).T); integ = float((0.5 * (v[1:] + v[:-1]) * seg).sum())
@@ -135,16 +146,22 @@ def main():
         d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s_ = np.arange(0, d[-1], a.wp)
         W = np.c_[np.interp(s_, d, P[:, 0]), np.interp(s_, d, P[:, 1])]; W = np.vstack([W, P[-1]])
         return W
-    res = dict(model=a.model, checkpoint=a.checkpoint, metric=pred.cfg.get('metric'), frames=len(maps), centres=len(cen),
+    res = dict(navigation_authorized=False, registration_status='local_verified',
+               global_registration_status='global_unverified', model=a.model, checkpoint=a.checkpoint, metric=pred.cfg.get('metric'), frames=len(maps), centres=len(cen),
                cell_m=a.cell, start_odom=st.tolist(), goal_odom=gl.tolist(), shortest=ss, least_cost=sl,
                gnss_fit=dict(rms_m=round(float(rms_g), 2), reflected=bool(refl_g), n=int(keep.sum()),
-                             note='standalone GNSS (metre-level); waypoints in WGS84 inherit that error'),
+                             note='standalone GNSS diagnostic only; global waypoint export blocked'),
                honesty='Predicted costs only. Off the driven path nothing was measured; trust is bounded by the model\'s '
                        'cross-validated result (it did not beat the surface oracle).')
     for name, P in (('shortest', Ps), ('least_cost', Pl)):
         W = waypoints(P)
-        json.dump(dict(frame='odometry of this recording (resets when the robot reboots)', waypoints_odom=W.round(3).tolist(),
-                       waypoints_wgs84=to_ll(W)), open(out / f'route_{name}.json', 'w'), indent=0)
+        path = shortest if name == 'shortest' else least
+        gate = validate_path_feasibility(path, cost, expected_start=s_cell, expected_goal=g_cell,
+            registration_status='local_verified', research_fallback='local recorded-frame prediction only; no physical safety layers')
+        record = route_record(W.round(3), gate, frame='odometry of this recording (resets when the robot reboots)',
+                              registration_status='local_verified')
+        record['global_registration_status'] = 'global_unverified'
+        json.dump(record, open(out / f'route_{name}.json', 'w'), indent=0)
     np.savez_compressed(out / 'costmap.npz', cost=cost, x0=gx0, y0=gy0, cell=a.cell, centres=cen, values=val)
     json.dump(res, open(out / 'routes_summary.json', 'w'), indent=1)
     # figure: cost over the mosaic (if given), routes

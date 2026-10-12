@@ -9,6 +9,14 @@ Scores per predictor (out-of-fold, seed-averaged, original units), with 95 % clu
 Figures (PNG, light surface): RMSE with CIs; predicted vs measured; per-surface RMSE; new-field test; verification.
 Run with .venv-terrain/bin/python (matplotlib). Usage: s3_result_figures.py OUT_DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import glob
 import json
@@ -104,6 +112,8 @@ def bar_rmse(ax, point, ci, title, unit):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([sys.argv[1]], overwrite=overwrite)
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     allscores = {}
     data = {}

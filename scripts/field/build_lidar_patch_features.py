@@ -8,6 +8,14 @@ and motion-compensation errors remain unknown. Refuses an existing output.
 All missing/invalid geometry remains missing with a validity flag; no synthetic
 feature values are generated. No ROS process or robot is touched.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -91,8 +99,8 @@ def main():
     ap.add_argument('--lead-s', type=float, default=3.0)
     ap.add_argument('--max-scan-gap-s', type=float, default=0.4)
     ap.add_argument('--max-rows', type=int, default=0, help='diagnostic subset; 0 means all')
-    a = ap.parse_args()
-    if a.out.exists():
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
+    if a.out.exists() and not a.overwrite:
         ap.error(f'output exists: {a.out}; refusing to overwrite')
     if a.lead_s <= a.max_scan_gap_s or a.max_scan_gap_s <= 0:
         ap.error('lead time must exceed scan tolerance, both positive')

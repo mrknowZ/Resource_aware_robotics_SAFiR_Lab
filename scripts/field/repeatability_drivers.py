@@ -14,6 +14,14 @@ Questions:
 Baseline: random pairs of the same surface in the same recording (what "no repeatability" looks like).
 Writes results/20261011_repeatability/{RESULTS.md, results.json, pairs.csv}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import json
 import sys
@@ -36,6 +44,8 @@ def sp(a, b):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True); allpairs = []; res = {}
     L = ['# Same spot, different vibration: is it the driving? (REAL, within-day pairs)', '',
          'Pairs = two passes (> 5 s apart, different 10 m stretches) whose patch centres are < 0.5 m apart in the SAME',

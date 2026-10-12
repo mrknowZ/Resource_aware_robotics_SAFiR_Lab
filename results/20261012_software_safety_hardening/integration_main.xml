@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="1.794" timestamp="2026-10-11T23:43:23.644940" hostname="holetown-desktop"><testcase classname="" name="scripts.tests.test_build_lidar_patch_features" time="0.000"><error message="collection failure">ImportError while importing test module '/home/holetown/resource_aware_exploration/scripts/tests/test_build_lidar_patch_features.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+scripts/tests/test_build_lidar_patch_features.py:11: in &lt;module&gt;
+    SPEC.loader.exec_module(MOD)
+scripts/field/build_lidar_patch_features.py:15: in &lt;module&gt;
+    from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+E   ModuleNotFoundError: No module named 'output_safety'</error></testcase></testsuite></testsuites>

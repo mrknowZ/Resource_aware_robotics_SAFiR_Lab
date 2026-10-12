@@ -31,3 +31,7 @@ Older, presentation-oriented defect record (2026-09-21 to 09-23):
 Datasets built under `results/` on 2026-09-24 (kept there; moving them would
 break absolute manifest paths): `results/20260924_cesium10_dataset`,
 `results/20260924_round2_dataset`, `results/20260924_round2_dataset_by_area`.
+
+- [Software safety hardening](software_safety_hardening.md): canonical route feasibility, unknown/endpoints,
+  writer protection, split/target validation, registration export, energy validity and model provenance;
+  fail-first evidence and 455-test offline result (2026-10-11).

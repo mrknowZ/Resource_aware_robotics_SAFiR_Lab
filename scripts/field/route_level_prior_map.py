@@ -14,6 +14,14 @@ motor energy E and mean vibration Mz for routes driven on OTHER days (s1 26 Sep,
 Writes results/20261011_prior_map_cross_day/ROUTE_LEVEL.md and route_level.json.
 Usage: route_level_prior_map.py [--model resnet18]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import glob
@@ -45,7 +53,7 @@ def boot(ea, eb, blk, nb=5000, seed=0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--model', default='resnet18'); a = ap.parse_args()
+    ap.add_argument('--model', default='resnet18'); add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([O / f'ROUTE_LEVEL_{a.model}.md', O / f'route_level_{a.model}.json'], overwrite=a.overwrite)
     S = {s['patch_id']: s for s in json.load(open(ROOT / 'datasets/20261011_prior_map_v5/dataset.json'))['samples']}
     tr = [s for s in S.values() if s['session'] == 's3']
     cE = np.mean([s['E_motor_J'] for s in tr]); cZ = np.mean([s['Mz'] for s in tr])

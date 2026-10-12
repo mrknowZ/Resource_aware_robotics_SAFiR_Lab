@@ -5,6 +5,14 @@ verify_label_windows.py readings. Adds block40 = <recording>_<stretch>_<40 m blo
 Writes <out>/dataset.json, patches/ (copied), folds_cross_day.json and folds_s3_blocks5.json.
 Usage: build_steady_dataset.py --src datasets/20261011_prior_map_v5 --out datasets/20261011_prior_map_v6_steady
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import hashlib
@@ -19,7 +27,7 @@ RD = {'s1': 'results/20261011_independent_sites/labels/readings_s1.csv', 's2': '
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--src', type=Path, required=True); ap.add_argument('--out', type=Path, required=True); a = ap.parse_args()
+    ap.add_argument('--src', type=Path, required=True); ap.add_argument('--out', type=Path, required=True); add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     (a.out / 'patches').mkdir(parents=True, exist_ok=True)
     R = {}
     for f in RD.values():

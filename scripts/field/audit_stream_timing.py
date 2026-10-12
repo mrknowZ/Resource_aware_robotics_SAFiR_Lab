@@ -8,6 +8,14 @@ For each stream with a header stamp (t) and a recording stamp (t_bag):
 Also the overlap of all streams (latest start, earliest end).
 Writes results/20261011_data_audit/stream_timing.{json,md}.
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import gzip
 import csv
 import json
@@ -65,6 +73,8 @@ def stats(t, tb):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([OUT / 'stream_timing.json', OUT / 'stream_timing.md'], overwrite=overwrite)
     OUT.mkdir(parents=True, exist_ok=True); res = {}
     for rec, (tab, med, lid) in REC.items():
         R = {}

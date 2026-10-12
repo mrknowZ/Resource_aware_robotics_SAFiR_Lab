@@ -23,6 +23,14 @@ Per-vehicle origins: simGetVehiclePose is measured from each vehicle's OWN spawn
 carry the spawn offset from settings.json. Omitting the X offset is what put
 every patch of the 2026-09-20 dataset 3 m from its label.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs
+else:
+    try:
+        from field.output_safety import guard_outputs
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs
 import argparse
 import json
 import math
@@ -95,6 +103,7 @@ def main():
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out = Path("/home/holetown/resource_aware_exploration/experiments") / \
         f"{stamp}_{args.tag}_capture"
+    guard_outputs([out])
     (out / "Drone1" / "rgb").mkdir(parents=True, exist_ok=True)
     (out / "Husky1").mkdir(parents=True, exist_ok=True)
 

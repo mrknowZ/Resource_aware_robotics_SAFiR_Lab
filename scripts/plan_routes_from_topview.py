@@ -19,12 +19,23 @@ clearance, drone-corridor clearance and surface mix, and the result printed.
 
 Surface classes are colour heuristics on the photo texture, not ground truth.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
 from pathlib import Path
 
 import numpy as np
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ml.costmap.feasibility import validate_sampled_line
 from PIL import Image, ImageDraw, ImageFont
 
 CLASS_NAMES = {0: "gravel/road", 1: "grass", 2: "dirt", 3: "dark/other"}
@@ -48,7 +59,9 @@ def main():
     ap.add_argument("--drone-agl", type=float, default=10.0)
     ap.add_argument("--drone-clearance", type=float, default=4.0)
     ap.add_argument("--routes", type=Path)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.dir / n for n in ('routes_checked.json','plan_grid.npz','plan_map.png')], overwrite=a.overwrite)
 
     m = json.loads((a.dir / "top_meta.json").read_text())
     rgb = np.asarray(Image.open(a.dir / "top_scene.png").convert("RGB")).astype(float)
@@ -124,12 +137,15 @@ def main():
     cls[(g > r + 4) & (g > b + 8) & (bright < 170)] = 1
     cls[(r > g + 6) & (g > b + 4) & (sat >= 25) & (bright < 190)] = 2
 
-    obstacle = height > a.obstacle_height
+    known = np.isfinite(height) & (ud >= 0) & (ud < Wd) & (vd >= 0) & (vd < Hd)
+    obstacle = (height > a.obstacle_height) | ~known
     # clearance: distance (m) from each cell to the nearest obstacle cell
     from scipy.ndimage import distance_transform_edt
     clearance = distance_transform_edt(~obstacle) * GRID
-    tall = height > (a.drone_agl - 2.0)
+    tall = (height > (a.drone_agl - 2.0)) | ~known
     tall_clear = distance_transform_edt(~tall) * GRID
+    clearance[~known] = np.nan
+    tall_clear[~known] = np.nan
     np.savez_compressed(a.dir / "plan_grid.npz", north=gn, east=ge, obstacle=obstacle,
                         clearance=clearance, height=height, surface=cls,
                         tall_clearance=tall_clear)
@@ -188,8 +204,15 @@ def main():
             jjd = np.clip(((ed - ge[0]) / GRID).astype(int), 0, len(ge) - 1)
             dclr = float(tall_clear[iid, jjd].min())
             mix = {CLASS_NAMES[c]: float(np.mean(cls[ii, jj] == c)) for c in CLASS_NAMES}
-            ok = inside.all() and clr >= a.husky_clearance and dclr >= a.drone_clearance
-            rt.update(length_m=round(L, 1), min_clearance_m=round(clr, 2),
+            route_gate = validate_sampled_line(np.c_[((gn[0]-ns)/GRID).astype(int), ((es-ge[0])/GRID).astype(int)],
+                np.where(known, 0., np.nan), blocked=obstacle, layers={'clearance_m': clearance},
+                min_clearance_m=a.husky_clearance,
+                research_fallback='simulation survey diagnostic; no physical tilt layer')
+            drone_gate = validate_sampled_line(np.c_[((gn[0]-nd)/GRID).astype(int), ((ed-ge[0])/GRID).astype(int)],
+                np.where(known, 0., np.nan), layers={'clearance_m': tall_clear}, min_clearance_m=a.drone_clearance)
+            drone_inside = (nd <= gn[0]) & (nd >= gn[-1]) & (ed >= ge[0]) & (ed <= ge[-1])
+            ok = route_gate.is_feasible and drone_gate.is_feasible and inside.all() and drone_inside.all() and np.isfinite(clr) and np.isfinite(dclr) and clr >= a.husky_clearance and dclr >= a.drone_clearance
+            rt.update(feasibility=route_gate.as_dict(), drone_feasibility=drone_gate.as_dict(), navigation_authorized=False, research_fallback='simulation survey diagnostic only; physical tilt unavailable', length_m=round(L, 1), min_clearance_m=round(clr, 2),
                       drone_clearance_m=round(dclr, 2), in_map=bool(inside.all()),
                       surface_mix={k: round(v, 2) for k, v in mix.items()}, ok=bool(ok))
             print(f"{rt['name']:<10}{L:6.1f}{clr:9.2f}{dclr:11.2f}  "

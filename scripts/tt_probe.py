@@ -24,6 +24,14 @@ place  --n N --e E --heading H teleport the Husky to (N, E) with heading H via
 Frames: AirSim NED of the current session, metres; Husky frame (drone frame = Husky frame - DRONE_OFF).
 Never talks to a physical robot.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -246,7 +254,9 @@ def main():
     s = sub.add_parser("place")
     s.add_argument("--n", type=float, required=True); s.add_argument("--e", type=float, required=True)
     s.add_argument("--heading", type=float, required=True); s.add_argument("--agl", type=float, default=20.0)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs(([Path(a.out).with_suffix(s) for s in ('.png','.depth.npy','.json')] if a.cmd == 'photo' else [a.out] if a.cmd == 'drive' else []), overwrite=a.overwrite)
     car, dr = clients()
     if a.cmd == "lift":
         return 0 if lift(car, dr, a.agl) else 2

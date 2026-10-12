@@ -14,8 +14,12 @@ import argparse
 import copy
 import hashlib
 import json
+import sys
 import os
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ml.data_readiness.boundaries import validate_samples
 
 
 def sha(p):
@@ -32,11 +36,16 @@ def link_tree(src, dst, rel):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('src', type=Path); ap.add_argument('out'); ap.add_argument('--max-dist', type=float, default=5.0)
     a = ap.parse_args()
+    destinations = {kind: Path(f'{a.out}_{kind}') for kind in ('drone', 'front', 'front_all')}
+    existing = [str(p) for p in destinations.values() if p.exists() or p.is_symlink()]
+    if existing:
+        ap.error(f'output exists: {existing}; refusing to overwrite; choose a new output prefix')
     D = json.load(open(a.src / 'dataset.json')); FV = json.load(open(a.src / 'front_views.json'))['views']
+    validate_samples(D['samples'], metric='Mz')
     keep = [s for s in D['samples'] if any(v['distance_m'] <= a.max_dist for v in FV.get(s['patch_id'], []))]
     outs = {}
     for kind in ('drone', 'front', 'front_all'):
-        od = Path(f'{a.out}_{kind}'); od.mkdir(parents=True, exist_ok=True); S = []
+        od = destinations[kind]; od.mkdir(parents=True, exist_ok=False); S = []
         for s in keep:
             s2 = copy.deepcopy(s)
             if kind != 'drone':

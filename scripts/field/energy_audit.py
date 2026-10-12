@@ -12,6 +12,14 @@ Are P = V·I and E = ∫P dt physically interpretable? The checks use quantities
 Verdict per check and overall: VALID / PARTIAL / BLOCKED (rules in the code, fixed before running).
 Usage: energy_audit.py OUT_DIR   (reads the clean_v1 tables of sessions 1–3)
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import json
 import sys
 from pathlib import Path
@@ -76,6 +84,8 @@ def audit(tdir):
 
 
 def main():
+    overwrite = consume_overwrite_flag()
+    guard_outputs([sys.argv[1]], overwrite=overwrite)
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); res = {k: audit(v) for k, v in REC.items()}
     # verdict rules (fixed before running)
     c1 = all(x['c1_decomposition_rel_err_median'] < 0.05 for x in res.values())

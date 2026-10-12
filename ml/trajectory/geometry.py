@@ -205,16 +205,16 @@ def yaw_of_quat(q):
 
 def ground_attitude(hmap, e, n, yaw_ned, half_m=0.6):
     """Pitch and roll (rad) of a robot resting on the drone ground plane around (E, N) with heading yaw_ned.
-    Falls back to (0, 0) when fewer than 6 ground cells are known."""
+    Rejects unknown ground rather than treating it as flat terrain."""
     g = hmap.grid
     k = max(1, int(round(half_m / g.cell)))
     r0, c0, ok = hmap.index(e, n)
     if not ok:
-        return 0.0, 0.0
+        raise ValueError("outside known ground map")
     rr, cc = np.mgrid[max(0, r0 - k):min(g.rows, r0 + k + 1), max(0, c0 - k):min(g.cols, c0 + k + 1)]
     z = hmap.ground[rr, cc]; m = np.isfinite(z)
     if m.sum() < 6:
-        return 0.0, 0.0
+        raise ValueError("unknown ground attitude: fewer than 6 known cells")
     x = g.x0 + (cc[m] + 0.5) * g.cell - e; y = g.y0 + (rr[m] + 0.5) * g.cell - n
     a, b, _ = np.linalg.lstsq(np.c_[x, y, np.ones(m.sum())], z[m], rcond=None)[0]   # dz/dE, dz/dN
     fe, fn = math.sin(yaw_ned), math.cos(yaw_ned)           # forward unit (E, N)

@@ -9,6 +9,14 @@ vs "out" (and asphalt return vs outbound), with the mean pitch per direction. Su
 SAME direction class where possible, and pooled. Never a terrain-discrimination claim beyond these two surfaces/sessions.
 Usage: compare_sessions.py --a <asphalt_segment.csv> --b <grass_segment.csv> --out <dir>
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -63,7 +71,7 @@ def main():
     ap.add_argument('--a', required=True, help='asphalt (session 1) segment csv')
     ap.add_argument('--b', required=True, help='grass (session 2) segment csv')
     ap.add_argument('--out', required=True, type=Path)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     (Aall, A), (Ball, B) = load(a.a), load(a.b)
     res = {'n_units': {'asphalt': [len(Aall), len(A)], 'grass': [len(Ball), len(B)]}, 'summary': {}, 'effects': {}}
     for name, R in (('asphalt', A), ('grass', B)):

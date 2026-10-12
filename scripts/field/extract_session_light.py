@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
 """Read-only light extract of a session bag: odom (10 Hz), cmd_vel, power, BMS, IMU tilt (10 Hz) -> CSV."""
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import sys, math, csv, rosbag2_py
 from rclpy.serialization import deserialize_message
 from rosidl_runtime_py.utilities import get_message
+overwrite = consume_overwrite_flag()
 bag, out = sys.argv[1], sys.argv[2]; N = '/j100_0751'
+guard_outputs([out], overwrite=overwrite)
 want = {N+'/platform/odom': 'odom', N+'/joy_teleop/cmd_vel': 'cmd', N+'/platform/mcu/status/power': 'power',
         N+'/platform/bms/state': 'bms', N+'/sensors/imu_0/data': 'imu', N+'/sensors/gps_0/fix': 'gps'}
 r = rosbag2_py.SequentialReader(); r.open(rosbag2_py.StorageOptions(uri=bag, storage_id='mcap'), rosbag2_py.ConverterOptions('cdr', 'cdr'))

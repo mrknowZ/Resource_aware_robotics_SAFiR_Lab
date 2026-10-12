@@ -11,6 +11,11 @@ be checked against the roughness the robot actually felt.
 Colour: blue = smooth, red = rough, scaled by percentile because Mz is heavily
 skewed (a few samples are 100x the median).
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    from field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -46,7 +51,9 @@ def main():
     ap.add_argument('--patch-m', type=float, default=2.0,
                     help='draw the labelled patch footprint at this size')
     ap.add_argument('--max-frames', type=int, default=12)
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([args.outdir], overwrite=args.overwrite)
 
     ds = Path(args.dataset).resolve()
     data = json.loads(ds.read_text())

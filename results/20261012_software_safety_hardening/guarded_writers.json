@@ -1,0 +1,297 @@
+[
+  [
+    "scripts/field/build_drone_patch_dataset.py",
+    "[a.out / 'dataset.json']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_front_session_dataset.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_fused_view_dataset.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_lidar_patch_features.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_outdoor_patch_labels.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_prior_map_dataset.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_steady_dataset.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_trajectory_labels.py",
+    "[a.out / f'{a.session}_meta.json', a.out / f'{a.session}_patch_1p5m.csv', a.out / f'{a.session}_segment_2p5m.csv']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/cut_front_camera_patches.py",
+    "[a.out / 'front_views.json', a.out / 'patches_front']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/cut_drone_patches.py",
+    "[a.out / a.views_name, a.out / 'patches']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/cut_mosaic_patches.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/decode_velodyne_scans.py",
+    "[a.out / 'lidar_index.csv', a.out / 'lidar_npz']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/drone_sfm.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/drone_dem.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/drone_flow_geometry.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/extract_depth_frames.py",
+    "[a.out / 'depth_index.csv', a.out / 'depth_png16']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/extract_outdoor_session.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/estimate_camera_mount.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/lidar_patch_features.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/make_block_folds.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/screen_people_in_views.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/verify_label_windows.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/check_front_camera_calibration.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/compare_real_sim_labels.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/compare_sessions.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/real_costmap_routes.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/route_sheet.py",
+    "[a.out]",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/build_odom_mosaic.py",
+    "[a.out + '.npz', a.out + '.jpg']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/verify_robot_track.py",
+    "[a.out + '.csv', a.out + '.json']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/track_robot_in_drone_video.py",
+    "[a.out + '.npz', a.out + '.csv']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/drone_patch_report.py",
+    "[a.eval_dir / 'gate_report.json', a.eval_dir / 'GATE_REPORT.md']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/annotate_frames.py",
+    "[OUT / f'{a.kind}_{a.which}']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/route_level_prior_map.py",
+    "[O / f'ROUTE_LEVEL_{a.model}.md', O / f'route_level_{a.model}.json']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/register_sessions_lidar.py",
+    "[OUT / 'registration.json', OUT / f'registered_patches_{a.source}.csv', OUT / 'overlays']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/audit_camera_imu_lag.py",
+    "[OUT / 'camera_imu_lag.png', OUT / 'camera_imu_lag.json', OUT / 'camera_imu_lag.md']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/analyze_outdoor_session.py",
+    "[Path(a.clean) / 'analysis']",
+    "argparse --overwrite"
+  ],
+  [
+    "scripts/field/audit_stream_timing.py",
+    "[OUT / 'stream_timing.json', OUT / 'stream_timing.md']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/audit_sites_driving.py",
+    "[OUT / 'sites_driving.json', OUT / 'sites_driving.md', OUT / 'sites_map.png']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/camera_mount_from_depth.py",
+    "[OUT, ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/check_registration_bev.py",
+    "[OUT / 'bev_check.json', OUT / 'bev_check_examples.jpg']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/compare_front_drone_pixels.py",
+    "[OUT, IMG]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/strip_align_front_drone.py",
+    "[OUT / 'strips.csv', OUT / 'strips.md', OUT / 'strips.json', IMG]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/repeatability_drivers.py",
+    "[OUT]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/slope_check.py",
+    "[OUT]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/planner_eval_cross_day.py",
+    "[OUT]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/s3_route_level_and_slope.py",
+    "[OUT]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/eval_prior_map.py",
+    "[O / 'RESULTS.md', O / 'results.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/eval_clean_retrain.py",
+    "[O / 'RESULTS.md', O / 'results.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/lidar_baseline_eval.py",
+    "[O / 'RESULTS.md', O / 'lidar_baseline.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/s3_table1_report.py",
+    "[O / 'table1.json', O / 'TABLE1.md', O / 'fig_table1.png', O / 'fig3_fig4.png']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/s3_fusion_sensitivity_report.py",
+    "[O / 'FUSION_SENSITIVITY.md', O / 'fusion_sensitivity.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/energy_audit.py",
+    "[sys.argv[1]]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/s3_result_figures.py",
+    "[sys.argv[1]]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/align_drone_robot_clock.py",
+    "[sys.argv[4]]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/extract_dji_telemetry.py",
+    "[sys.argv[2]]",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/make_verification_exclusions.py",
+    "[Path(sys.argv[1]) / 'exclude_patches_v3.json', Path(sys.argv[1]) / 'surface_override_v3.json']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/extract_color_frames.py",
+    "[out / 'color_jpg', out / 'd435_color_frames.csv.gz']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/extract_points_npz.py",
+    "[out / 'lidar_npz', out / 'lidar_index.csv']",
+    "explicit positional --overwrite"
+  ],
+  [
+    "scripts/field/extract_session_light.py",
+    "[out]",
+    "explicit positional --overwrite"
+  ]
+]

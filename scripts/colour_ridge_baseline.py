@@ -21,6 +21,14 @@ Features, all computed on the RGB patch:
 Ridge alpha is chosen on the validation split; the test split is touched once.
 Spearman is computed directly from ranks so scipy is not required.
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import json
 from pathlib import Path
@@ -70,7 +78,7 @@ def main():
     ap.add_argument('dataset')
     ap.add_argument('output')
     ap.add_argument('--metric', default='Mz', choices=['Mz', 'Momega', 'Mp_sim'])
-    args = ap.parse_args()
+    add_overwrite_argument(ap); args = ap.parse_args(); guard_outputs([args.output], overwrite=args.overwrite)
 
     ds = Path(args.dataset).resolve()
     data = json.loads(ds.read_text())

@@ -20,6 +20,14 @@ Also reports the drone tilt (angle of body-down from world-down) at the nearest 
 drone pose. Output: ``<out>/registration_<name>.json`` (per-sample + summary).
 Nothing is modified; the check is label-blind.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -97,7 +105,9 @@ def main():
                     help='multi-view datasets (sample["views"]): also check every listed view; the per-sample '
                          'record and husky_in_patch_ids stay those of the single (best) view, flagged extra views '
                          'are listed in summary.husky_in_view (patch_id, view image) for pc_exclude_samples.py')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     ds_dir = REPO / 'datasets' / a.name
     data = json.loads((ds_dir / 'dataset' / 'dataset.json').read_text())
     manifests, poses, dposes, cache = {}, {}, {}, {}

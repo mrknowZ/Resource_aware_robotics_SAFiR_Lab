@@ -14,6 +14,14 @@ Drawing has no GPU path; frames are processed in parallel on the CPU (--workers)
 Output: datasets/20261011_annotated_frames/<front_s3r1|front_s3r2|drone_0016|drone_0022>/<frame>.jpg
 Usage: annotate_frames.py front s3r1 | drone 0016 [--workers 40]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import gzip
@@ -120,7 +128,7 @@ def do_drone(rng_):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('kind', choices=['front', 'drone']); ap.add_argument('which'); ap.add_argument('--workers', type=int, default=40)
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([OUT / f'{a.kind}_{a.which}'], overwrite=a.overwrite)
     if a.kind == 'front':
         (OUT / f'front_{a.which}').mkdir(parents=True, exist_ok=True); init_front(a.which); med = G['med']
         ft = {int(r['frame']): float(r['t']) for r in csv.DictReader(gzip.open(med / 'd435_color_frames.csv.gz', 'rt'))}

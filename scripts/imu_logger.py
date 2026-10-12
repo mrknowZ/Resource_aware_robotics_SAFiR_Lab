@@ -33,6 +33,14 @@ there is no skew between the position and the time it is stamped with. A startup
 self-check compares that pose against ``simGetVehiclePose`` and aborts if they
 disagree, rather than assuming they are the same frame.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import math
 import signal
@@ -78,7 +86,9 @@ def main():
                          "calls are sequential, so a physics tick between them moves a "
                          "settling Husky by micrometres (UE 5.4: 2e-6 m aborted the old "
                          "1e-6 default, 2026-09-24). Corrupted kinematics are off by metres.")
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([p for p in (args.out_path,args.pose_out,args.t0_out) if p], overwrite=args.overwrite)
 
     # 5 s RPC timeout: the default (3600 s) made a stopped simulator hang the
     # logger inside a call, so it never reached the write and a whole run's IMU

@@ -14,6 +14,14 @@ Patch: 1.5 m square at the pose, top = robot forward, left = robot left (as cut_
 Writes <out>/patches/<patch_id>.png and <out>/mosaic_patches.json {patch_id: {image, source, pose, registration, valid}}.
 Usage: cut_mosaic_patches.py --out DIR
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -60,7 +68,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', required=True, type=Path); ap.add_argument('--pixels', type=int, default=128); ap.add_argument('--patch-m', type=float, default=1.5)
     ap.add_argument('--batch', type=int, default=256)
-    a = ap.parse_args(); (a.out / 'patches').mkdir(parents=True, exist_ok=True)
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite); (a.out / 'patches').mkdir(parents=True, exist_ok=True)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
     if dev != 'cuda':
         print('WARNING: no GPU, running on CPU')

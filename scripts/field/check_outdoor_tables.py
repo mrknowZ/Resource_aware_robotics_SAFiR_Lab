@@ -6,6 +6,11 @@ Env OUT (json path) and SAMPLES (dir) set output locations.
 """
 import numpy as np, csv, gzip, json, os
 import sys
+if __package__:
+    from .output_safety import guard_outputs, consume_overwrite_flag
+else:
+    from output_safety import guard_outputs, consume_overwrite_flag
+guard_outputs([os.environ.get('OUT', 'bag_checks.json'), os.environ.get('SAMPLES', 'samples')], overwrite=consume_overwrite_flag())
 T=(sys.argv[1] if len(sys.argv)>1 else 'clean_v1/tables').rstrip('/')+'/'
 def rd(n):
     with gzip.open(T+n+'.csv.gz','rt') as f:

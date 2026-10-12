@@ -15,6 +15,14 @@ median nearest-point distance 0.09 mm, 98.8 % of points within 5 mm. Output in t
 build_trajectory_labels.py: OUT/lidar_index.csv (file, t_bag, t, n_points) + OUT/lidar_npz/<t>.npz (xyz, intensity).
 Usage: decode_velodyne_scans.py BAG_DIR OUT_DIR [--rate 2] [--windows t0 t1 ...] [--calib VLP16db.yaml]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 from pathlib import Path
@@ -61,7 +69,7 @@ def main():
     ap.add_argument('--windows', type=float, nargs='*', default=[]); ap.add_argument('--min-range', type=float, default=0.9)
     ap.add_argument('--max-range', type=float, default=100.0)
     ap.add_argument('--calib', default='/opt/ros/humble/share/velodyne_pointcloud/params/VLP16db.yaml')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out / 'lidar_index.csv', a.out / 'lidar_npz'], overwrite=a.overwrite)
     vert, voff = load_cal(a.calib); wins = list(zip(a.windows[::2], a.windows[1::2]))
     (a.out / 'lidar_npz').mkdir(parents=True, exist_ok=True)
     r = rosbag2_py.SequentialReader()

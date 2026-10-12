@@ -14,6 +14,14 @@ offset by decimetres. People may appear (they move); inspect the preview.
 
 Usage: build_odom_mosaic.py --video V --telemetry CSV --track NPZ --clock JSON --odom TABLE --check CSV --out PREFIX
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import csv
 import json
@@ -77,7 +85,7 @@ def main():
     ap.add_argument('--max-dist', type=float, default=4.0, help='only paint cells within this distance (m) of the robot: '
                     'each frame is aligned from a few metres of robot track, so far cells drift (a boardwalk appeared '
                     'twice, ~11 m apart, with no limit)')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out + '.npz', a.out + '.jpg'], overwrite=a.overwrite)
     trk = np.load(a.track); tel = np.genfromtxt(a.telemetry, delimiter=',', names=True)
     off = json.load(open(a.clock))['offset_s']; od = read_table(a.odom)
     chk = {int(r['frame']): int(r['flag']) for r in csv.DictReader(open(a.check))}

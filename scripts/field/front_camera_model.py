@@ -36,17 +36,31 @@ def rot(roll, pitch, yaw):
 
 def load_calib(path):
     """Returns (values dict with all six KEYS, status, raw dict). Refuses a template with missing values."""
-    raw = json.load(open(path))
+    with open(path) as stream:
+        raw = json.load(stream)
+    if 'schema' in raw and raw['schema'] != 'jackal_d435_mount/v1':
+        raise SystemExit(f'{path}: unsupported calibration schema {raw["schema"]!r}')
     if raw.get('schema') == 'jackal_d435_mount/v1':
         v = dict(raw['values']); status = raw.get('status', 'unknown')
     else:                                                   # legacy flat file (pre 2026-10-11)
         v = {k: raw[k] for k in ('height_m', 'mount_pitch_deg', 'mount_roll_deg') if k in raw}
         v['forward_offset_m'] = raw.get('forward_offset_m', 0.20); status = 'estimated (legacy file)'
-    v.setdefault('lateral_offset_m', 0.0); v.setdefault('mount_yaw_deg', 0.0)
+        v['lateral_offset_m'] = 0.0; v['mount_yaw_deg'] = 0.0
     missing = [k for k in KEYS if v.get(k) is None]
     if missing:
         raise SystemExit(f'{path}: calibration values missing {missing} (status {status}); fill them in before use')
-    return {k: float(v[k]) for k in KEYS}, status, raw
+    values = {}
+    for k in KEYS:
+        try:
+            value = float(v[k])
+        except (TypeError, ValueError):
+            raise SystemExit(f'{path}: {k} must be a finite numeric value') from None
+        if isinstance(v[k], bool) or not np.isfinite(value):
+            raise SystemExit(f'{path}: {k} must be a finite numeric value')
+        values[k] = value
+    if values['height_m'] <= 0:
+        raise SystemExit(f'{path}: height_m must be positive')
+    return values, status, raw
 
 
 def camera_pose(cal, x, y, yaw, roll, pitch):

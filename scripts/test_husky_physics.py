@@ -13,6 +13,11 @@ Tests:
 3. Saves raw data to docs/status/logs/
 """
 
+if __package__:
+    from .field.output_safety import guard_outputs, consume_overwrite_flag
+else:
+    from field.output_safety import guard_outputs, consume_overwrite_flag
+
 import sys
 import os
 import time
@@ -87,6 +92,7 @@ def get_pose_and_state(client, vehicle_name=HUSKY_NAME):
 
 
 def main():
+    guard_outputs([LOG_OUT, JSON_OUT], overwrite=consume_overwrite_flag())
     os.makedirs(LOG_DIR, exist_ok=True)
     f_log = open(LOG_OUT, "w")
     

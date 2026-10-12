@@ -9,6 +9,14 @@
 Every number plotted is read from files written by the evaluation scripts; nothing is
 typed in by hand. Figures are saved at a DPI that keeps them under 500 KB.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import importlib.util
 import json
@@ -145,7 +153,9 @@ def main():
     ap.add_argument('--report', action='append', default=[])
     ap.add_argument('--eval-dir')
     ap.add_argument('--title', default='')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     if a.kind == 'scatter':
         a.dataset = a.dataset[0]
     {'labels': fig_labels, 'registration': fig_registration, 'forest': fig_forest, 'scatter': fig_scatter}[a.kind](a)

@@ -10,6 +10,14 @@ clusters = the sample's run in DATASET_JSON. For every model present in both: RM
 RMSE(B), RMSE(A) - RMSE(B) with a paired cluster-bootstrap 95 % CI. Also each side's
 constant RMSE. Nothing is retrained.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import importlib.util
 import json
@@ -34,7 +42,9 @@ def main():
     ap.add_argument('--dataset', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--n-boot', type=int, default=5000)
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     run_of = {s['patch_id']: s['run_id'] for s in json.loads(a.dataset.read_text())['samples']}
     A, B = be.collect(a.eval_a, run_of), be.collect(a.eval_b, run_of)
     if set(A) != set(B):

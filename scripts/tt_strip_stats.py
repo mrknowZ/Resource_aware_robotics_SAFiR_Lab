@@ -13,6 +13,14 @@ leave-one-photo-out nearest-centroid classifier on standardized features (accura
 Interpreter: herculesvenv (numpy + PIL only). Usage:
     tt_strip_stats.py OUT.json --layout results/20260926_test_track/layout.json PHOTO.png [PHOTO.png ...]
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -43,7 +51,9 @@ def main():
     ap.add_argument("--tile-m", type=float, default=2.0); ap.add_argument("--res-m", type=float, default=0.02)
     ap.add_argument("--margin-m", type=float, default=0.25); ap.add_argument("--hfov", type=float, default=60.0)
     ap.add_argument("--e-range", type=float, nargs=2, default=None, help="only tiles with centre E in this range")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     lay = json.loads(a.layout.read_text())
     strips = lay["strips"]
     rows = []

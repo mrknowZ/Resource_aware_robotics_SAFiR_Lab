@@ -59,6 +59,14 @@ Run only part of the pipeline, e.g. after the dataset already exists:
   scripts/positive_control_pipeline.py 20260926_positive_control \\
       --layout results/20260926_test_track/layout.json --steps labels,oracle
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import datetime
 import hashlib
@@ -550,7 +558,9 @@ def main():
     ap.add_argument('--resnet-weights', type=Path)
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--note', default='', help='free text stamped into pipeline_log.md, e.g. "DRY RUN"')
+    add_overwrite_argument(ap)
     args = ap.parse_args()
+    guard_outputs([REPO / 'results' / (args.results_name or args.name)], overwrite=args.overwrite)
 
     steps = [s.strip() for s in args.steps.split(',') if s.strip()]
     unknown = set(steps) - set(STEPS)

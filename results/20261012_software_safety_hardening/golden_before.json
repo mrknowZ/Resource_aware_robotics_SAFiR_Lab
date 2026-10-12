@@ -1,0 +1,192 @@
+{
+  "checks": {
+    "pairing": {
+      "n": 885,
+      "identity_sha256": "27fdb9ad2e911538f7a42c9f7b01103ace8f99d45e81f1e72daa0293667dfbb0",
+      "domain": "real"
+    },
+    "camera": {
+      "legacy_pose_exact": true,
+      "calibration": "results/20261010_s3_front_camera/camera_calibration_used.json",
+      "qualification": "algebra parity, not a full image recut"
+    },
+    "Mz": {
+      "saved_raw": 0.20759,
+      "recomputed_raw": 0.20758533925745615,
+      "abs_error": 4.6607425438494055e-06,
+      "tolerance": 1e-05,
+      "n_labels": 1427,
+      "label_sd": 0.18432511854071076
+    },
+    "evaluation": {
+      "resnet18": [
+        {
+          "seed": 0,
+          "rmse": 0.1723911909319404,
+          "mae": 0.12900803164626076
+        },
+        {
+          "seed": 1,
+          "rmse": 0.17132811429975275,
+          "mae": 0.12947401243413564
+        },
+        {
+          "seed": 2,
+          "rmse": 0.17215508379602187,
+          "mae": 0.12859131075850702
+        }
+      ],
+      "dinov2": [
+        {
+          "seed": 0,
+          "rmse": 0.18743809899573327,
+          "mae": 0.14577704429149224
+        },
+        {
+          "seed": 1,
+          "rmse": 0.19008227509854025,
+          "mae": 0.14781918970262398
+        },
+        {
+          "seed": 2,
+          "rmse": 0.18696582603769754,
+          "mae": 0.14734184166996614
+        }
+      ],
+      "dinov3": [
+        {
+          "seed": 0,
+          "rmse": 0.19252060931664325,
+          "mae": 0.14806373733605654
+        },
+        {
+          "seed": 1,
+          "rmse": 0.18387306692246777,
+          "mae": 0.14301539457338697
+        },
+        {
+          "seed": 2,
+          "rmse": 0.1846702674347301,
+          "mae": 0.14309659427424373
+        }
+      ],
+      "constant": {
+        "n": 885,
+        "rmse": 0.230615537818083,
+        "mae": 0.17656284877330755
+      }
+    },
+    "lidar": {
+      "patch_id": "s1_P1_00000",
+      "n_points": 5657,
+      "n_scans": 16,
+      "max_error": 5.10702591327572e-15,
+      "features": {
+        "slope_along_deg": -1.24659064055847,
+        "slope_cross_deg": -2.7412550407370007,
+        "rough_m": 0.010053156690321583,
+        "step_m": 0.11732403685100634,
+        "obst_m": 0.0391383606347766,
+        "z_range_m": 0.10157997371844218
+      }
+    },
+    "planner": {
+      "qualification": "artifact preservation only; offline planner unit suite run separately"
+    }
+  },
+  "timings": {
+    "Mz_one_window_s": 0.00024795602075755596,
+    "saved_metrics_s": 0.01025419495999813,
+    "lidar_one_patch_s": 0.031664344016462564
+  },
+  "hashes": {
+    "datasets/20261010_jackal_s3_pair_drone/dataset.json": "f0c6f93a64e5e96716787b4532ca44835e0dcc5ca82d149482a34f7a3c3a0034",
+    "datasets/20261010_jackal_s3_pair_drone/patches/s3r1_R1M1_00015_f04828.png": "807788e188ae756d8c38284322f417163c6e4fa94512243655d93817be474de2",
+    "datasets/20261010_jackal_s3_pair_front/dataset.json": "7c1820ad22832a4c65f8c432d56e6d12ee14a410db103fd74f21ff1854ddb364",
+    "datasets/20261010_jackal_s3_pair_front/patches_front/s3r1_R1M1_00015_c001876.png": "bd96cd976a23c76cded22c52cdcb9a48218130d0003f67dc9dc0dcb3f8a4dd7f",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_index.csv": "e0aab43038d8f7605bd69d173ee6535db6441f3953894731ff19aad5d4c26370",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446317.316228.npz": "273b41abe1be33b630fbf65af57cb4fb7127d47cbb6424042f8e858dfe9b99d0",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446317.820414.npz": "1bb79ae5920cf2d7e8aa0969d23bdd7a1e42513d47509797761d9a3ac74136e6",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446318.324746.npz": "03358499d8cd8de5200b39c86708d40f787d0638d5402c3977bb7e321edbaec9",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446318.829024.npz": "e32ab0b82f0684a64018075a5e581068e450d74a4f9e09f927e484753c652575",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446319.333251.npz": "06d57c6dc9916710fe4728dd1d07b7f0dd29963e95cf3c18e238eb92d1a68e5c",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446319.837541.npz": "3170bdda7e5b3bc78b20a1b34813e0e6dba310c12a280e893d50841d85357b0f",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446320.341785.npz": "5a294c14e262bb0af79a2452096300767dc4016ff1320e1c1b0b1bc460968ebc",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446320.846013.npz": "e24f3dd294fbb1bd742d342adbed863bcb5bc3f5811a94f94af6b750f3e443ff",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446321.350356.npz": "d00bbc072ec88f823705081f02b643c46ac2627d01553d972ccd456202c0130b",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446321.854625.npz": "bc014b4834ffd72eba6a5d0068e95df4d397b4aa5f59efc4250c54bec4f8559c",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446322.358984.npz": "4094103d7a5e0ce5f47aa603f2cd5252d256bf490cfc11921ec32c5cb77e9db7",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446322.863117.npz": "a081ce81889160b992095fb67f2441995e1032a4621c164b4ec80cba37b36ce3",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446323.367384.npz": "3e9558ecc0595ceaac3b74435015a6341efbcf2e1931c802e2a546e60dc8af1e",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446323.972442.npz": "4aeeb9ce84b07e74cde73b3fd5f290306e4e9bd5bde58eacd1bd9114b81ae758",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446324.476806.npz": "7cef588a2947c4a3e6d13b739b3775a4ffa023af6e1fccb23d18fd793941b5d1",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446324.981070.npz": "adbbe3cd7466c969fed1266060ebfc84f61271771d5905b4d8f88c28fdaedefb",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446325.485308.npz": "d5a9adc9e5a2fd2d4afbf3c86106f0b9c0d0213af358326d335268e90ba5dd7f",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446325.989589.npz": "8980b70dc9ff7e591e6ed31fbda136be1a6f3043ffe7ba58a1b91a300a186106",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446326.493782.npz": "8596c1d93e342a3c4fc525629e1d2511f0534b7dfa933cb1d47a7ead0e86614e",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446326.998103.npz": "10e87950eef5226da095d80fb00b02d4fd9a1e2ba30b16838f35b259a1c7ac72",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446327.502443.npz": "94595f0f011bb6eb7a3aa600fbb988168e6e038c705a69e9e4473c2eb4b04a6e",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446328.006675.npz": "a6b7ecaa3ce47500c076a5c4763e37b4b0be6bfdbd4b6d2c307eb90836aed6f4",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446328.510904.npz": "50c86bc4a99a649c02793bc6f8f6b212b8a22e3847ef8c347f82d7bc9b12aa0b",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446329.015141.npz": "b0a9d536eb0b0220bf2ac3cf94fa4b22567587ab1271a98fc28a50c6942b8463",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446329.620306.npz": "770e76e01b6cd9602e76bb74aa03f1210a4223b9ef7b1295e0a795a8f35f4700",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/media/lidar_npz/1790446330.124511.npz": "644d53fed27d426ee6d8a1d5dd41c415ec4b1715647c1fa4a2da399f89d3011a",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/tables/platform__odom.csv.gz": "a91181772d710aa63bc35bb7f83d5ca90ffb5bef9e710643258eb41341dc5e1f",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/tables/sensors__imu_0__data.csv.gz": "35920cf7b4e4a80e4e19b7df3c936611e83d0022e328c78c5d238ae07cb16f55",
+    "datasets/field/20260926_jackal_outdoor_s1/clean_v1/tables/sensors__imu_0__data_raw.csv.gz": "ff2a1c84808f53186a26907ff6367562d55a6ed0e410d8a08cb9562c3110677b",
+    "results/20261010_s3_deployment/r1_Mz/costmap.npz": "7082f910d47312a8fe18afdceebf05484deb2275267363885b87fee47dd656b8",
+    "results/20261010_s3_deployment/r1_Mz/route_least_cost.json": "d5ec52a425291b36c5374688dd73eb59c7f970936867078718384e0452cc32ba",
+    "results/20261010_s3_deployment/r1_Mz/route_shortest.json": "4a4897f19749d0901cc35f9475b8b06a09a3e10d2f9ff2e46e6e80b1349a725f",
+    "results/20261010_s3_deployment/r1_Mz/routes_summary.json": "ece0232db193b43cb9fe87be8e97cad7e0ecaf7195fcf2cd092b0d099ff9be5c",
+    "results/20261010_s3_front_camera/camera_calibration_used.json": "fc98c6642236e1d0f33c59cb9eb694019ffa9bac99a3b0b3db2a1ca1f179c538",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov2_s0_ev/predictions.json": "ea05dc95a4407838c8a6a56ccf6e6cbad105af310774ccc3040c23321cf3b177",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov2_s1_ev/predictions.json": "fa986e79c1b7e90112b372f9d1d590ec7e215024c22c64ee8ec46c3487f36c6f",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov2_s2_ev/predictions.json": "2119d00a7c3502222ff48e3d7e5c263795857c0d7a0bfa741a8905ed9a938fae",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov3_s0_ev/predictions.json": "8bcbe6d966db34e9e37c336aa264534fa7fa93bbf50b11d76b942f7f79c6e9a3",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov3_s1_ev/predictions.json": "10586ce3a351ea3427d76060732be96f29c720850c56a17c4a31478d1dadef81",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/dinov3_s2_ev/predictions.json": "f802d49db549b575290c93533817c2318bfcdf29daab4cc47af42aba0d829464",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/resnet18_s0_ev/predictions.json": "f1551de50e0afe390ce33ca7a3c4a89fb8bc194d202c1f2014c441578c7e063d",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/resnet18_s1_ev/predictions.json": "04536ddd8f876a030599ed247234a1e15c47300edee1760659d2433ef70f3dc1",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_0_blocks0/resnet18_s2_ev/predictions.json": "90f1e76ee0a6539ebc35441bba143118e55ddf7b8828a21067997af9972152f6",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov2_s0_ev/predictions.json": "f5335b9f34853204ff2f3131e4d3b28c3807b8964bef5ab2aa34856be5f669c3",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov2_s1_ev/predictions.json": "b8fe69ac566605569fffa328baa03b35ae464fd97b6a40938f68b141cadde5b0",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov2_s2_ev/predictions.json": "06c9ffb630353093b707970d37e6d0545143a89cd48ba5ab7e5d7450623a43c5",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov3_s0_ev/predictions.json": "9346d668725eeb5922bfc4a3e82581f27b5218773dc19d6a4582e6fab9dcfbac",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov3_s1_ev/predictions.json": "a2b771b03c76565fb3c97abe3f219ccafd53986e3dc547baa19689ec5f768a47",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/dinov3_s2_ev/predictions.json": "2f3a6ce0067c3577d383844215d52b9e30192557a05b3cff7df7bd0857dca20b",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/resnet18_s0_ev/predictions.json": "98c80e879326cfce9c3aefdc8d7aedbd749417739bb368dccd934afaad4e1a19",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/resnet18_s1_ev/predictions.json": "d8f29067f299cfde1b632d192b9b3eaa98ff76dbdb4199e2925cbe2bea1589ab",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_1_blocks1/resnet18_s2_ev/predictions.json": "bc05ba10036f02242f16f094c2892f1a238a9610477c5901cf7430bc553c96e1",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov2_s0_ev/predictions.json": "401b6d97dfce7de83a3633e5485abdd4ff8177ec7d92db9eaad8c11d9d54c03f",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov2_s1_ev/predictions.json": "6cdb933c1cc22979be088c0b31a6038eb4cf35488644cb4effcc33665dc9feca",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov2_s2_ev/predictions.json": "84c97d8fc0f2e6583d7d0a41e92b08e85cd2be7b732b17cf623bf0eb2a6274d0",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov3_s0_ev/predictions.json": "407a73b797f9151cb0a5d4dce1bf2ed1c68a9410ff2cdd069816d1f53d9c7d5a",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov3_s1_ev/predictions.json": "5ab0ac2de387d462a6afd88322512f235bac7f26a5074a8f1908a6d59c568a23",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/dinov3_s2_ev/predictions.json": "7e31d4cae32c737467b00b7f19197d31d6839e715782d1d5721f8d477cfe608c",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/resnet18_s0_ev/predictions.json": "578327210be3b24a33fe40485ef4e2971d06c749a442fc99040d25d1dbf3972e",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/resnet18_s1_ev/predictions.json": "7a6dd836594fd49be207b67ffa357599f22182b7479a67a78968d3b1618f872c",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_2_blocks2/resnet18_s2_ev/predictions.json": "49475b9d9e8291cd9f86c7f74d7648de013deebee1ebc1feaacff672667acb05",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov2_s0_ev/predictions.json": "1407dda6d7c000be16821b80b1eaf10a443d7d1e4f6c162818b105395b499047",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov2_s1_ev/predictions.json": "c4333646e73d540d430debe5f310320a61df886919c5196e3d563d7912e0b2ab",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov2_s2_ev/predictions.json": "f81fff4b275afb9038fa0d603ac15d6ee184ccfdf256220179ae1812dd5c94dd",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov3_s0_ev/predictions.json": "9dc7be53beb5e7fcb0c548c87bcaa82e8b32d8cd20df6e67c010690bc9546d7b",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov3_s1_ev/predictions.json": "96d2053066d20962f49724dd034950eced10876bb35c63237fa16333d2903378",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/dinov3_s2_ev/predictions.json": "20d6ab3c04458664a4069fd74adc33955fe01ce50ddd8b748253eb9ef2b1af4c",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/resnet18_s0_ev/predictions.json": "9bab1f3405c3ea82344b2aaf9b951a7d98133a4d71f924c44459a34defae1f61",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/resnet18_s1_ev/predictions.json": "ee5ec64331cbbece4ffdbad02173dc569a55d15648a5bb9b2a51ae01775c5b80",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_3_blocks3/resnet18_s2_ev/predictions.json": "7ee61cf46f28d6f4c1fe10f7d6257b7f297d788a16680e237f203e8374b0d174",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov2_s0_ev/predictions.json": "207207c4c4f9f45fcb2ce7583e81a69e3204200e71689422b731dd9a1c3a8391",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov2_s1_ev/predictions.json": "6865d5a54fdb0a6512ec2c72f79f3ab0918dbc8028e22048d787ad23529ebdc7",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov2_s2_ev/predictions.json": "eb23043a17694dbaa18a9645834268820621e9d0f3d40e5f7d9b05653c8887ee",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov3_s0_ev/predictions.json": "cf0b3b2b4739a32b9e56418c4222b4e0d7fdb44bbafcf82f0837b5d9d40f3838",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov3_s1_ev/predictions.json": "d9ef23acb5a8003af24c0a0b3f4908353ca14c027c80605efd9cadb5ef59bb49",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/dinov3_s2_ev/predictions.json": "0d9ed015040c6d125684d1fd8c542acf65632dfd5fd50ba3eaf95f040046c1b6",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/resnet18_s0_ev/predictions.json": "a7dd423270e7680e09cb180c6ebe71b792e03cb9c003ee4c0497015f9296c14c",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/resnet18_s1_ev/predictions.json": "af458ea79cea8c1d25a8feb1965d40d5717fb6c07b12aadb0fd565573f560d6d",
+    "results/20261010_s3_front_camera/pair_drone_Mz/fold_4_blocks4/resnet18_s2_ev/predictions.json": "d05511d216b59f99a655910f569962a5644d888cabd785bcc4f2986514c2895e",
+    "results/20261010_s3_front_camera/pair_drone_Mz/folds.json": "65547415c781d344d1a44438121832e37db838f56119a3a6012f7a77df1d6378",
+    "results/20261010_s3_front_camera/pair_drone_Mz/summary.json": "bc6a9500016a9643b6a3b9a0896ed83607bda37aab0d440ef5d552041bfa2beb",
+    "results/20261011_lidar_baseline/lidar_features_s1.csv": "c7699ecb66ef88692d8d7f648addf053886979e949a966d9800b1850a951f6b2",
+    "results/20261011_outcome_labels/s1/s1_patch_1p5m.csv": "acb5414514c1b339405e398ea699b7302dce2ffc9bce92a1c5eb79783ebd433e"
+  }
+}

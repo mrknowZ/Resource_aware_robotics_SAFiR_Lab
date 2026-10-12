@@ -22,6 +22,14 @@ Layers built here (all on the cost-map grid, 0.25 m):
               (Agent A; not yet validated), or 'standin' = labelled disc footprint, no occlusion
 Interpreter: .venv-terrain (numpy, scipy, matplotlib; no torch, no GPU).
 """
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
+
 import argparse
 import itertools
 import json
@@ -89,7 +97,7 @@ def build_layers(costmap_dir, frames, settings, cell_override=None):
     layers = mo.CostLayers(
         cell_m=grid.cell, vibration=z['mean'], blocked=blocked, v_ref=1.0,
         clearance_m=mo.clearance_map(raw, grid.cell, exempt=driven),
-        tilt_deg=np.where(np.isfinite(tilt), tilt, 0.0),
+        tilt_deg=tilt,  # unknown survey tilt remains unknown; never fabricate flat ground
         labels={'vibration': f'predicted Mz, {costmap_dir}/costmap.npz',
                 'blocked': f"obstacles (survey depth, inflate {settings['inflate']} m, driven area exempt) | fence | unknown",
                 'clearance_m': 'distance to nearest raw survey-depth obstacle cell (driven area exempt)',
@@ -323,7 +331,7 @@ def main():
     s.add_argument('--area-radius', type=float, default=10.0, help='stand-in sensor radius (m)')
     s.add_argument('--area', choices=['standin', 'raycast'], default='standin',
                    help="discovered-area predictor: 'raycast' = ml/trajectory/geometry.py (Agent A), 'standin' = disc")
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     return cmd_reproduce(a) if a.cmd == 'reproduce' else cmd_sweep(a)
 
 

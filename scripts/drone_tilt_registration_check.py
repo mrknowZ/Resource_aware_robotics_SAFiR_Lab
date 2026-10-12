@@ -24,6 +24,14 @@ AFTER each image) -- reported as a diagnostic only, never used to choose the pro
 
 Writes ``<out>/tiltcheck_<dataset>.json``. Interpreter: .venv-terrain/bin/python (numpy, scipy, PIL).
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import csv
 import json
@@ -90,7 +98,9 @@ def main():
     ap.add_argument('name', help='datasets/<name> (a level-projection drone dataset: its runs, frames, samples)')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--gap', type=float, default=1.3, help='drone pose bracket limit (s), as the builds')
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
     ds = REPO / 'datasets' / a.name
     data = json.loads((ds / 'dataset' / 'dataset.json').read_text())
     runs = sorted({s['run_id'] for s in data['samples']})

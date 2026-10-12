@@ -1,0 +1,214 @@
+scripts/field/analyze_outdoor_session.py:55:    out = []
+scripts/field/analyze_outdoor_session.py:77:    a = ap.parse_args()
+scripts/field/analyze_outdoor_session.py:78:    out = os.path.join(a.clean, 'analysis')
+scripts/field/analyze_outdoor_session.py:254:    json.dump(summary, open(os.path.join(out, 'summary.json'), 'w'), indent=2, default=str)
+scripts/field/build_outdoor_patch_labels.py:57:    out = {}
+scripts/field/build_outdoor_patch_labels.py:109:    a = ap.parse_args()
+scripts/field/build_outdoor_patch_labels.py:172:    with open(a.out / 'patches.csv', 'w', newline='') as f:
+scripts/field/build_outdoor_patch_labels.py:174:    with open(a.out / 'passes_used.csv', 'w', newline='') as f:
+scripts/field/build_outdoor_patch_labels.py:185:    json.dump(summ, open(a.out / 'label_summary.json', 'w'), indent=1)
+scripts/field/compare_real_sim_labels.py:31:    a = ap.parse_args()
+scripts/field/compare_real_sim_labels.py:33:    out = {'caveat': 'one real surface (asphalt) -> no terrain-discrimination claim; different robot, speed, IMU rate',
+scripts/field/compare_real_sim_labels.py:51:    json.dump(out, open(a.out / 'real_vs_sim_labels.json', 'w'), indent=1)
+scripts/field/compare_real_sim_labels.py:60:    (a.out / 'real_vs_sim_labels.md').write_text('\n'.join(lines) + '\n')
+scripts/field/energy_audit.py:79:    out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); res = {k: audit(v) for k, v in REC.items()}
+scripts/field/energy_audit.py:94:    json.dump(summ, open(out / 'energy_audit.json', 'w'), indent=1); print(json.dumps(summ, indent=1))
+scripts/field/lane_drive_operator.py:48:    a = ap.parse_args()
+scripts/field/lane_drive_operator.py:133:        with open(path, 'w') as f:
+scripts/field/route_level_prior_map.py:48:    ap.add_argument('--model', default='resnet18'); a = ap.parse_args()
+scripts/field/route_level_prior_map.py:123:    (O / f'ROUTE_LEVEL_{a.model}.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(O / f'route_level_{a.model}.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/align_drone_robot_clock.py:72:    out = dict(n_rate_samples=int(np.isfinite(rv).sum()))
+scripts/field/align_drone_robot_clock.py:99:    json.dump(out, open(sys.argv[4], 'w'), indent=1)
+scripts/field/verify_robot_track.py:36:    a = ap.parse_args()
+scripts/field/verify_robot_track.py:94:    with open(a.out + '.csv', 'w') as f:
+scripts/field/verify_robot_track.py:103:    json.dump(summ, open(a.out + '.json', 'w'), indent=1); print(json.dumps(summ))
+scripts/field/build_odom_mosaic.py:80:    a = ap.parse_args()
+scripts/field/repeatability_drivers.py:27:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'results/20261011_repeatability'
+scripts/field/repeatability_drivers.py:94:    (OUT / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(OUT / 'results.json', 'w'), indent=1)
+scripts/field/repeatability_drivers.py:95:    with open(OUT / 'pairs.csv', 'w', newline='') as fh:
+scripts/field/compare_front_drone_pixels.py:37:OUT = ROOT / 'results/20261011_front_drone_pixel_check'; IMG = ROOT / 'datasets/20261011_front_drone_pixel_check/pairs'
+scripts/field/compare_front_drone_pixels.py:164:    with open(OUT / 'pairs.csv', 'w', newline='') as f:
+scripts/field/compare_front_drone_pixels.py:189:    (OUT / 'SUMMARY.md').write_text('\n'.join(L) + '\n'); json.dump(summ, open(OUT / 'summary.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/verify_label_windows.py:38:    a = ap.parse_args()
+scripts/field/verify_label_windows.py:77:    with open(a.out, 'w', newline='') as f:
+scripts/field/drone_sfm.py:29:    a = ap.parse_args()
+scripts/field/drone_sfm.py:75:    json.dump(summ, open(a.out / 'sfm_summary.json', 'w'), indent=1); print(json.dumps(summ))
+scripts/field/field_dashboard.py:120:            out = subprocess.run(remote_cmd + [
+scripts/field/field_dashboard.py:248:    a = ap.parse_args()
+scripts/field/drone_patch_report.py:32:    a = ap.parse_args()
+scripts/field/drone_patch_report.py:72:    out = dict(metric=a.metric, n=len(y), n_blocks=len(ub), label_mean=float(y.mean()), label_sd=float(y.std()),
+scripts/field/drone_patch_report.py:87:    (a.eval_dir / 'gate_report.json').write_text(json.dumps(out, indent=1))
+scripts/field/drone_patch_report.py:99:    (a.eval_dir / 'GATE_REPORT.md').write_text('\n'.join(L) + '\n')
+scripts/field/register_sessions_lidar.py:40:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'results/20261011_session_registration'
+scripts/field/register_sessions_lidar.py:123:    cand.sort(key=lambda c: -c[0]); out = []
+scripts/field/register_sessions_lidar.py:147:    out = []
+scripts/field/register_sessions_lidar.py:173:    out = []
+scripts/field/register_sessions_lidar.py:185:    a = ap.parse_args(); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('device', dev)
+scripts/field/register_sessions_lidar.py:283:    allr[a.source] = res; json.dump(allr, open(js, 'w'), indent=1)
+scripts/field/register_sessions_lidar.py:284:    with open(OUT / f'registered_patches_{a.source}.csv', 'w', newline='') as f:
+scripts/field/check_registration_bev.py:29:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'results/20261011_session_registration'
+scripts/field/check_registration_bev.py:61:    rng = np.random.default_rng(0); rows_out = []; examples = []
+scripts/field/check_registration_bev.py:112:    json.dump(dict(summary=summ, rows=rows_out), open(OUT / 'bev_check.json', 'w'), indent=1)
+scripts/field/track_robot_in_drone_video.py:32:    out = []
+scripts/field/track_robot_in_drone_video.py:85:    a = ap.parse_args()
+scripts/field/track_robot_in_drone_video.py:131:    with open(a.out + '.csv', 'w', newline='') as f:
+scripts/field/extract_session_light.py:6:bag, out = sys.argv[1], sys.argv[2]; N = '/j100_0751'
+scripts/field/extract_session_light.py:12:W = {k: csv.writer(open(f'{out}/{k}.csv', 'w', newline='')) for k in set(want.values())}
+scripts/field/strip_align_front_drone.py:36:OUT = ROOT / 'results/20261011_front_drone_pixel_check'; IMG = ROOT / 'datasets/20261011_front_drone_pixel_check/strips'
+scripts/field/strip_align_front_drone.py:128:    with open(OUT / 'strips.csv', 'w', newline='') as f:
+scripts/field/strip_align_front_drone.py:140:    (OUT / 'strips.md').write_text('\n'.join(L) + '\n'); json.dump(summ, open(OUT / 'strips.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/refine_registration_paint.py:33:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'results/20261011_session_registration'
+scripts/field/refine_registration_paint.py:53:    rng = np.random.default_rng(0); out = []; rows_csv = []
+scripts/field/refine_registration_paint.py:108:    json.dump(out, open(OUT / 'paint_refinement.json', 'w'), indent=1)
+scripts/field/refine_registration_paint.py:109:    with open(OUT / 'registered_patches_s1_refined.csv', 'w', newline='') as f:
+scripts/field/drone_lane.py:127:    out = []
+scripts/field/drone_lane.py:302:    out = np.where(idx >= 0, v_src[np.clip(idx, 0, len(v_src) - 1)], np.nan)
+scripts/field/drone_lane.py:332:    out = []
+scripts/field/drone_lane.py:401:    out = []
+scripts/field/drone_lane.py:442:    out = []
+scripts/field/drone_lane.py:464:    out = {}
+scripts/field/drone_lane.py:498:    out = []
+scripts/field/check_outdoor_tables.py:69:json.dump(out,open(os.environ.get('OUT','bag_checks.json'),'w'),indent=1); print(json.dumps(out,indent=1))
+scripts/field/check_outdoor_tables.py:73:    with open(f'{S}/P1_60s_{nm}.csv','w',newline='') as f:
+scripts/field/extract_points_npz.py:14:bag, out = sys.argv[1], Path(sys.argv[2]); rate = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
+scripts/field/extract_points_npz.py:37:with open(out / 'lidar_index.csv', 'w', newline='') as f:
+scripts/field/build_lidar_patch_features.py:41:    out = dict(n_points=int(len(q)), valid=0, reason='too_few_points')
+scripts/field/build_lidar_patch_features.py:94:    a = ap.parse_args()
+scripts/field/build_lidar_patch_features.py:110:    output = []
+scripts/field/build_lidar_patch_features.py:138:    with open(a.out, 'w', newline='') as f:
+scripts/field/drone_flow_geometry.py:137:    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+scripts/field/drone_flow_geometry.py:196:    with open(out / 'patch_geometry.csv', 'w', newline='') as f:
+scripts/field/drone_flow_geometry.py:210:    json.dump(dict(summary=summ, pairs=pair_log), open(out / 'flow_geometry.json', 'w'), indent=0)
+scripts/field/drone_flow_geometry.py:221:    a = ap.parse_args()
+scripts/field/record_outdoor.py:416:    args = parser.parse_args(argv)
+scripts/field/extract_outdoor_session.py:57:    out = {} if out is None else out
+scripts/field/extract_outdoor_session.py:163:    out = []
+scripts/field/extract_outdoor_session.py:271:        with open(f'{a.out}/tables/{short(tp)}.txt', 'w') as f:
+scripts/field/extract_outdoor_session.py:281:    with open(f'{a.out}/qa_report.json', 'w') as f:
+scripts/field/extract_outdoor_session.py:355:    a = ap.parse_args()
+scripts/field/slope_check.py:28:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'results/20261011_slope_check'
+scripts/field/slope_check.py:146:    (OUT / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(OUT / 'results.json', 'w'), indent=1, default=float); print('\n'.join(L))
+scripts/field/check_front_camera_calibration.py:74:    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+scripts/field/check_front_camera_calibration.py:161:    json.dump(result, open(a.out / 'calibration_check.json', 'w'), indent=1); print(json.dumps(result, indent=1))
+scripts/field/build_fused_view_dataset.py:23:    a = ap.parse_args()
+scripts/field/build_fused_view_dataset.py:46:    out = dict(D, samples=S, adaptations=D.get('adaptations', []) + ['fused drone|front side-by-side images (addendum E, B2)'])
+scripts/field/build_fused_view_dataset.py:47:    (a.out / 'dataset.json').write_text(json.dumps(out, indent=1))
+scripts/field/screen_people_in_views.py:30:    a = ap.parse_args()
+scripts/field/screen_people_in_views.py:78:                   frame_person_boxes={str(f): b for f, b in boxes.items() if b}), open(a.out, 'w'), indent=0)
+scripts/field/real_costmap_routes.py:52:    a = ap.parse_args()
+scripts/field/real_costmap_routes.py:53:    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+scripts/field/real_costmap_routes.py:147:                       waypoints_wgs84=to_ll(W)), open(out / f'route_{name}.json', 'w'), indent=0)
+scripts/field/real_costmap_routes.py:149:    json.dump(res, open(out / 'routes_summary.json', 'w'), indent=1)
+scripts/field/drone_fixture.py:134:    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+scripts/field/drone_fixture.py:147:    with open(out / 'FIXTURE_layout.csv', 'w', newline='') as f:
+scripts/field/drone_fixture.py:152:    with open(out / 'FIXTURE_cmd_vel.csv', 'w', newline='') as f:   # ~18 Hz like joy_teleop/cmd_vel
+scripts/field/drone_fixture.py:156:    with open(out / 'FIXTURE_odom.csv', 'w', newline='') as f:
+scripts/field/drone_fixture.py:160:    with open(out / 'FIXTURE_truth.csv', 'w', newline='') as f:
+scripts/field/drone_fixture.py:171:    (out / 'FIXTURE_meta.json').write_text(json.dumps(meta, indent=2) + '\n')
+scripts/field/drone_fixture.py:179:    a = ap.parse_args()
+scripts/field/extract_dji_telemetry.py:28:        out = []
+scripts/field/extract_dji_telemetry.py:89:    out = {} if out is None else out
+scripts/field/extract_dji_telemetry.py:147:    with open(sys.argv[2], 'w', newline='') as f:
+scripts/field/build_drone_patch_dataset.py:51:    a = ap.parse_args()
+scripts/field/build_drone_patch_dataset.py:161:    out = dict(schema_version=1, status='generated', domain='real',
+scripts/field/build_drone_patch_dataset.py:176:    (a.out / 'dataset.json').write_text(json.dumps(out, indent=1))
+scripts/field/drone_dem.py:59:    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+scripts/field/drone_dem.py:132:    with open(out / 'patch_geometry.csv', 'w', newline='') as f:
+scripts/field/drone_dem.py:146:    json.dump(res, open(out / 'dem_summary.json', 'w'), indent=1); print(json.dumps(res, indent=1))
+scripts/field/camera_mount_from_depth.py:26:ROOT = Path(__file__).resolve().parents[2]; F = ROOT / 'datasets/field'; OUT = ROOT / 'results/20261011_camera_from_depth'
+scripts/field/camera_mount_from_depth.py:91:    json.dump(cal, open(ROOT / 'config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json', 'w'), indent=1)
+scripts/field/camera_mount_from_depth.py:92:    json.dump(res, open(OUT / 'mount_from_depth.json', 'w'), indent=1); print(json.dumps(cal['values']), cal['uncertainty'])
+scripts/field/calibrate_front_camera_motion.py:53:    a = ap.parse_args()
+scripts/field/calibrate_front_camera_motion.py:124:    json.dump(res, open(a.out, 'w'), indent=1); print(json.dumps(res, indent=1))
+scripts/field/s3_route_figure.py:29:    return np.array(json.load(open(path))['waypoints_odom'])
+scripts/field/s3_route_figure.py:34:    a = ap.parse_args(); c = a.corridor
+scripts/field/make_verification_exclusions.py:41:    json.dump(excl, open(V / 'exclude_patches_v3.json', 'w'), indent=0)
+scripts/field/make_verification_exclusions.py:42:    json.dump(over, open(V / 'surface_override_v3.json', 'w'), indent=0)
+scripts/field/process_drone_video.py:71:    out = new_dir(a.out)
+scripts/field/process_drone_video.py:191:    out = new_dir(a.out)
+scripts/field/process_drone_video.py:226:    out = new_dir(a.out); (out / 'patches').mkdir()
+scripts/field/process_drone_video.py:325:    a = ap.parse_args()
+scripts/field/extract_depth_frames.py:25:    a = ap.parse_args(); (a.out / 'depth_png16').mkdir(parents=True, exist_ok=True)
+scripts/field/extract_depth_frames.py:41:    with open(a.out / 'depth_index.csv', 'w', newline='') as f:
+scripts/field/calibrate_front_camera.py:59:    out = np.full(len(uv), np.nan); out[ok] = rgb[i[ok], j[ok]].astype(float).mean(1)
+scripts/field/calibrate_front_camera.py:88:    a = ap.parse_args()
+scripts/field/calibrate_front_camera.py:136:    json.dump(res, open(a.out, 'w'), indent=1); print(json.dumps(res, indent=1))
+scripts/field/planner_eval_cross_day.py:29:OUT = ROOT / 'results/20261011_planner_cross_day'; RATIO, VREF = 0.898, 0.6
+scripts/field/planner_eval_cross_day.py:65:        out = {}
+scripts/field/planner_eval_cross_day.py:70:                out = None; break
+scripts/field/planner_eval_cross_day.py:104:    (OUT / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(OUT / 'results.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/decode_velodyne_scans.py:64:    a = ap.parse_args()
+scripts/field/decode_velodyne_scans.py:82:    with open(a.out / 'lidar_index.csv', 'w', newline='') as f:
+scripts/field/cut_mosaic_patches.py:63:    a = ap.parse_args(); (a.out / 'patches').mkdir(parents=True, exist_ok=True)
+scripts/field/cut_mosaic_patches.py:69:    P = poses(); out = {}; cnt = {}
+scripts/field/cut_mosaic_patches.py:94:              open(a.out / 'mosaic_patches.json', 'w'), indent=1)
+scripts/field/build_trajectory_labels.py:130:    a = ap.parse_args()
+scripts/field/build_trajectory_labels.py:167:    out = {'patch_1.5m': [], 'segment_2.5m': []}
+scripts/field/build_trajectory_labels.py:231:        with open(a.out / f'{a.session}_{name.replace(".", "p")}.csv', 'w', newline='') as f:
+scripts/field/build_trajectory_labels.py:237:    json.dump(meta, open(a.out / f'{a.session}_meta.json', 'w'), indent=1)
+scripts/field/extract_color_frames.py:15:bag, out = sys.argv[1], Path(sys.argv[2])
+scripts/field/extract_color_frames.py:31:with gzip.open(out / 'd435_color_frames.csv.gz', 'wt', newline='') as f:
+scripts/field/make_block_folds.py:14:    a = ap.parse_args()
+scripts/field/make_block_folds.py:19:    out = [dict(name=f'blocks{i}', field='site_id', test=sorted(f)) for i, f in enumerate(folds)]
+scripts/field/make_block_folds.py:20:    json.dump(out, open(a.out, 'w'), indent=1)
+scripts/field/audit_sites_driving.py:96:    OUT.mkdir(parents=True, exist_ok=True); json.dump(res, open(OUT / 'sites_driving.json', 'w'), indent=1)
+scripts/field/audit_sites_driving.py:114:    (OUT / 'sites_driving.md').write_text('\n'.join(L) + '\n'); print('\n'.join(L))
+scripts/field/s3_table1_report.py:95:    json.dump(dict(table1=res, fig3=d3, fig4=d4), open(O / 'table1.json', 'w'), indent=1)
+scripts/field/s3_table1_report.py:96:    (O / 'TABLE1.md').write_text('\n'.join(L))
+scripts/field/build_steady_dataset.py:22:    ap.add_argument('--src', type=Path, required=True); ap.add_argument('--out', type=Path, required=True); a = ap.parse_args()
+scripts/field/build_steady_dataset.py:42:    out = dict(D, samples=S, rejected=drop, counts=cnt, split_counts=dict(train=len(S), val=0, test=0),
+scripts/field/build_steady_dataset.py:44:    (a.out / 'dataset.json').write_text(json.dumps(out, indent=1))
+scripts/field/build_steady_dataset.py:45:    (a.out / 'folds_cross_day.json').write_text(json.dumps([dict(name='s3_to_s1s2', field='session', test=['s1', 's2'], train=['s3'])], indent=1))
+scripts/field/build_steady_dataset.py:52:    (a.out / 'folds_s3_blocks5.json').write_text(json.dumps(folds, indent=1))
+scripts/field/audit_stream_timing.py:19:OUT = ROOT / 'results/20261011_data_audit'
+scripts/field/audit_stream_timing.py:41:        out = [[] for _ in names]
+scripts/field/audit_stream_timing.py:86:    json.dump(res, open(OUT / 'stream_timing.json', 'w'), indent=1)
+scripts/field/audit_stream_timing.py:99:    (OUT / 'stream_timing.md').write_text('\n'.join(L) + '\n'); print('\n'.join(L))
+scripts/field/s3_fusion_sensitivity_report.py:40:    out = {}
+scripts/field/s3_fusion_sensitivity_report.py:84:    (O / 'FUSION_SENSITIVITY.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(O / 'fusion_sensitivity.json', 'w'), indent=1)
+scripts/field/s3_result_figures.py:69:    out = dict(RMSE=float(np.sqrt(np.mean(e ** 2))), MAE=float(np.mean(np.abs(e))), R2=float(1 - (e ** 2).sum() / sst),
+scripts/field/s3_result_figures.py:107:    out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+scripts/field/s3_result_figures.py:117:    json.dump(allscores, open(out / 'scores.json', 'w'), indent=1)
+scripts/field/s3_result_figures.py:134:    (out / 'SCORES.md').write_text('\n'.join(L))
+scripts/field/s3_route_level_and_slope.py:22:FC = ROOT / 'results/20261010_s3_front_camera'; OUT = ROOT / 'results/20261010_s3_route_level'
+scripts/field/s3_route_level_and_slope.py:139:    (OUT / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(OUT / 'route_level.json', 'w'), indent=1)
+scripts/field/build_prior_map_dataset.py:36:    ap.add_argument('--out', required=True, type=Path); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+scripts/field/build_prior_map_dataset.py:71:    out = dict(schema_version=1, status='generated', domain='real', samples=S, rejected=rej, counts=cnt,
+scripts/field/build_prior_map_dataset.py:74:    (a.out / 'dataset.json').write_text(json.dumps(out, indent=1))
+scripts/field/build_prior_map_dataset.py:76:    (a.out / 'folds_cross_day.json').write_text(json.dumps(folds, indent=1))
+scripts/field/eval_clean_retrain.py:26:    rm = lambda p, ix: np.sqrt(np.mean((p[ix] - y[ix]) ** 2)); out = {}
+scripts/field/eval_clean_retrain.py:85:    (O / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(O / 'results.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/annotate_frames.py:32:ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / 'datasets/20261011_annotated_frames'
+scripts/field/annotate_frames.py:123:    a = ap.parse_args()
+scripts/field/build_front_session_dataset.py:31:    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+scripts/field/build_front_session_dataset.py:43:    json.dump(dict(samples=[dict(patch_id=p) for p, _ in L]), open(stub, 'w'))
+scripts/field/build_front_session_dataset.py:65:    out = dict(schema_version=1, status='generated', domain='real', samples=S, rejected=rej,
+scripts/field/build_front_session_dataset.py:69:    (a.out / 'dataset.json').write_text(json.dumps(out, indent=1)); stub.unlink()
+scripts/field/lidar_baseline_eval.py:24:    out = {}
+scripts/field/lidar_baseline_eval.py:39:    rm = lambda p, ix: np.sqrt(np.mean((p[ix] - y[ix]) ** 2)); out = {}
+scripts/field/lidar_baseline_eval.py:109:    (O / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(O / 'lidar_baseline.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/cut_front_camera_patches.py:40:    a = ap.parse_args()
+scripts/field/cut_front_camera_patches.py:48:    out = {}; stats = dict(patches=0, with_view=0, views=0)
+scripts/field/cut_front_camera_patches.py:106:    json.dump(dict(calib=cal, calib_status=cal_status, calib_file=str(a.calib), settings=vars(a) | {'out': str(a.out)}, views=out), open(a.out / 'front_views.json', 'w'), default=str)
+scripts/field/lidar_patch_features.py:46:    a = ap.parse_args()
+scripts/field/lidar_patch_features.py:77:    with open(a.out, 'w', newline='') as f:
+scripts/field/eval_prior_map.py:31:    rm = lambda p, ix: np.sqrt(np.mean((p[ix] - y[ix]) ** 2)); out = {}
+scripts/field/eval_prior_map.py:86:    (O / 'RESULTS.md').write_text('\n'.join(L) + '\n'); json.dump(res, open(O / 'results.json', 'w'), indent=1); print('\n'.join(L))
+scripts/field/audit_camera_imu_lag.py:34:    out = []; prev = None; win = None
+scripts/field/audit_camera_imu_lag.py:70:    a = ap.parse_args(); dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+scripts/field/audit_camera_imu_lag.py:103:    json.dump(res, open(OUT / 'camera_imu_lag.json', 'w'), indent=1)
+scripts/field/audit_camera_imu_lag.py:112:    (OUT / 'camera_imu_lag.md').write_text('\n'.join(L) + '\n'); print('\n'.join(L))
+scripts/field/cut_drone_patches.py:91:    a = ap.parse_args()
+scripts/field/cut_drone_patches.py:295:    json.dump(dict(settings=vars(a) | {'out': str(a.out)}, clock=clk, patches=rows), open(a.out / a.views_name, 'w'),
+scripts/field/estimate_camera_mount.py:30:    a = ap.parse_args()
+scripts/field/estimate_camera_mount.py:80:    json.dump(res, open(a.out, 'w'), indent=1); print(json.dumps({k: res[k] for k in ('values',)} | {'pairs': len(Hs), 'height_iqr': q(Hs), 'tilt_up_iqr': q(Ps)}))
+scripts/field/compare_sessions.py:66:    a = ap.parse_args()
+scripts/field/compare_sessions.py:84:    json.dump(res, open(a.out / 'grass_vs_asphalt.json', 'w'), indent=1)
+scripts/field/compare_sessions.py:92:    (a.out / 'grass_vs_asphalt.md').write_text('\n'.join(L) + '\n\n* = interval excludes 0.\n')
+scripts/field/route_sheet.py:48:    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+scripts/field/route_sheet.py:61:    ref = np.array(json.load(open(DEP / f'{a.corridor}_Mz/route_shortest.json'))['waypoints_odom'])
+scripts/field/route_sheet.py:101:    json.dump(sheet, open(a.out / 'route_sheet.json', 'w'), indent=1)
+scripts/field/build_paired_view_datasets.py:34:    a = ap.parse_args()
+scripts/field/build_paired_view_datasets.py:63:        out = dict(D, samples=S, split_counts=dict(train=len(S), val=0, test=0),
+scripts/field/build_paired_view_datasets.py:65:        (od / 'dataset.json').write_text(json.dumps(out, indent=1)); outs[kind] = len(S)
+scripts/field/bag_signal_audit.py:22:out = {"types": types}

@@ -38,6 +38,14 @@ Usage (herculesvenv python):
     build_test_track.py --destroy-only                  # remove all TT_* objects
 Never talks to a physical robot.
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import json
 import math
@@ -413,7 +421,9 @@ def main():
     ap.add_argument("--resurvey", action="store_true")
     ap.add_argument("--destroy-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="place and write files, spawn nothing")
+    add_overwrite_argument(ap)
     a = ap.parse_args()
+    guard_outputs([a.out], overwrite=a.overwrite)
 
     if a.spec:
         spec = json.loads(a.spec.read_text())

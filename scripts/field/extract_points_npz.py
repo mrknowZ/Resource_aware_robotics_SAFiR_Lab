@@ -2,6 +2,14 @@
 """PointCloud2 bag (from convert_velodyne_packets.sh) -> lidar_index.csv + lidar_npz/<t>.npz (xyz, intensity),
 the session-1 clean_v1 format. Keeps at most RATE clouds per second, optionally only inside windows [t0, t1].
 Usage: extract_points_npz.py <points_bag> <out_dir> [rate_hz] [t0 t1 ...]"""
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import csv
 import sys
 from pathlib import Path
@@ -11,7 +19,9 @@ import rosbag2_py
 from rclpy.serialization import deserialize_message
 from rosidl_runtime_py.utilities import get_message
 
+overwrite = consume_overwrite_flag()
 bag, out = sys.argv[1], Path(sys.argv[2]); rate = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
+guard_outputs([out / 'lidar_npz', out / 'lidar_index.csv'], overwrite=overwrite)
 w = [float(x) for x in sys.argv[4:]]; wins = list(zip(w[::2], w[1::2]))
 (out / 'lidar_npz').mkdir(parents=True, exist_ok=True)
 r = rosbag2_py.SequentialReader()

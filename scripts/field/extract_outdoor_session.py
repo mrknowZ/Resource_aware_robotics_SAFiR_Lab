@@ -9,6 +9,14 @@ subsampled inside detected passes.
     python3 extract_outdoor_session.py tables --bag <session>/bag --out <clean_dir>
     python3 extract_outdoor_session.py media  --bag <session>/bag --out <clean_dir> [--encoder h264_nvenc]
 """
+
+if __package__:
+    from .output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+else:
+    try:
+        from output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
+    except ModuleNotFoundError:  # importlib file-based loading from repository tests
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument, consume_overwrite_flag
 import argparse
 import gzip
 import json
@@ -352,7 +360,7 @@ def main():
     ap.add_argument('--encoder', default='h264_nvenc')
     ap.add_argument('--sub-hz', type=float, default=2.0, help='depth/LiDAR subsample rate inside passes')
     ap.add_argument('--margin', type=float, default=5.0, help='seconds added around each pass')
-    a = ap.parse_args()
+    add_overwrite_argument(ap); a = ap.parse_args(); guard_outputs([a.out], overwrite=a.overwrite)
     os.makedirs(a.out, exist_ok=True)
     {'tables': stage_tables, 'media': stage_media}[a.stage](a)
 

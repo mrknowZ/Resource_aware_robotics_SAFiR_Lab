@@ -156,3 +156,47 @@ Draft the **final report from existing evidence** (closing plan C6, user decisio
 - **2026-10-11 UTC, coordinating session (user: "work till end of the project"; closing plan `/home/holetown/.claude/plans/okay-evalauate-my-project-generic-russell.md`, end 23 Oct):** existing-data independent-site tests preregistered (PROTOCOL.md Addendum H/H1) and run. M2 front-camera: Mω PASS (all), Mz DINO PASS / ResNet18 INCONCLUSIVE, none > surface oracle; sensitivity with the raw s2 mount gives the same pattern. M3 LiDAR→Mz FAIL cross-session. M6 PARTIAL (relative energy only). S3 bags downloaded and SHA-checked; VLP-16 decoded directly (validated). C5 route sheet (`scripts/field/route_sheet.py`, `results/20261011_route_test_prep/`) shows the mapped S3 corridor offers only within-asphalt route choices, so a physical drive there would test the known-null within-surface ranking; deferred. Field session 4 protocol `docs/plans/FIELD_SESSION4_PROTOCOL_2026-10-14.md` kept on hold by the user's decision (existing data first). No commit, no push.
 - **2026-10-11:** Planner fail-closed fix (`ml/costmap/multiobjective.py`, knowledge base evaluation.md). Section 18 moved to the final report (user: work on existing data; session 4 on hold). M1 still `BLOCKED_HUMAN`.
 - **2026-10-11 (data audit):** `results/20261011_data_audit/AUDIT.md`. C1-front is cross-day, same-site (not cross-site); same-spot label repeatability is low (Mz r 0.08–0.30); timing offsets ≤ 5 cm. Claims reworded in the final report.
+
+## CODE HEALTH / REGRESSION AUDIT
+
+2026-10-11 (America/Toronto), baseline Git `146e71fc95bbb950a184d45264e01b7d46e78ea5`, main.
+Report/output folder: `results/20261011_code_health_audit/REPORT.md`.
+
+- **Status PARTIAL:** no new scientific regression found in selected golden checks; not a whole-stack or field-safety certification.
+- **Tests:** baseline 390 passing / 2 skipped after recovering pre-existing pytest collection/setup problems; final 406 passing,
+  0 failures/errors / 2 skipped. Initial two collection errors and 42 setup errors retained in audit logs. 285 Python syntax,
+  13 shell syntax and five config JSON checks pass. ROS motion/lifecycle tests intentionally not executed.
+- **Fixed:** invalid/non-finite calibration values, silently truncated front-camera session lists, paired-manifest overwrite,
+  stale 1–30 Hz recorder metadata, misleading passive-tool README. Reliable offline test invocation documented.
+- **Scientific behavior:** NO INTENDED SCIENTIFIC BEHAVIOR CHANGES for valid existing inputs. New invalid inputs are rejected;
+  existing paired output destinations are refused; future recorder metadata declares 1–20 Hz. Historical labels/configs untouched.
+- **Evidence unchanged:** 88 reference hashes; 885 pair identities; real raw Mz window; real LiDAR patch; three models × three
+  seeds' saved RMSE/MAE; two real-map routes cell-identical. Full recut, model retraining and hardware validation not repeated.
+- **Remaining debt:** planner missing-layer/default boundary limitations; other overwrite-prone writers; spatial independence,
+  DINOv3 pinning, calibration/packet boundaries and absolute energy/global registration. Details in FINDINGS.md (ten items).
+- **Recommendation:** fix remaining safety/reproducibility regressions before new experiments that depend on them. Existing
+  evidence remains available for offline reporting. No commit or push (explicit user instruction).
+
+## SOFTWARE SAFETY HARDENING
+
+2026-10-11 (America/Toronto), `main` / `146e71fc95bbb950a184d45264e01b7d46e78ea5`.
+**PASS for the audited software boundaries; physical safety is not certified.**
+Report/output folder: `results/20261012_software_safety_hardening/REPORT.md`.
+
+- [x] feasibility gate before path scoring
+- [x] exact-tip defect handled (configured value unchanged; equality rejected)
+- [x] missing safety layer handled (default refusal; explicit offline fallback recorded)
+- [x] unknown cells explicit (including ground attitude, survey and transit readers)
+- [x] NaN/Inf rejected
+- [x] real global route export blocked for unverified registration
+- [x] active outputs protected (writer_inventory.csv: protected/versioned; historical and infrastructure distinguished)
+- [x] split overlap checks present (duplicates, keys, targets and empty partitions also rejected)
+- [x] energy validity explicit (scientific energy remains PARTIAL)
+- [x] model provenance recorded (optional offline revision; historical unknowns remain unknown)
+- [x] golden outputs unchanged (88 hashes; Mz, 885 IDs, LiDAR, nine model metrics, two routes)
+- [x] no new unexplained test failures (455 passed / 0 failed / 2 skipped; baseline 406 passed)
+
+Safety/error behavior tightened; valid scientific formulas, thresholds, datasets, splits and calibration values unchanged.
+No real retraining/downloads, physical motion, driver/CUDA/ROS changes, commit or push. Existing camera/global-registration,
+absolute-energy and independent-site limitations remain. Next single milestone: close the existing-data research report
+with claims bounded by verified evidence and remaining measurement limitations.

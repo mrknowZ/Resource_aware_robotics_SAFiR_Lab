@@ -16,6 +16,14 @@ f = (W/2)/tan(HFOV/2). A ground point at horizontal distance d is seen at depres
 v = f tan(phi - p) below the centre. Ground distance of row v: D(v) = h / tan(p + atan(v/f)), so one row covers
 |dD/dv| = (h^2 + d^2) cos^2(phi - p) / (h f) metres. d = 0 means "no blur" (the unblurred reference run).
 """
+
+if __package__:
+    from .field.output_safety import guard_outputs, add_overwrite_argument
+else:
+    try:
+        from field.output_safety import guard_outputs, add_overwrite_argument
+    except ModuleNotFoundError:  # file-based test imports from the repository root
+        from scripts.field.output_safety import guard_outputs, add_overwrite_argument
 import argparse
 import glob
 import json
@@ -217,7 +225,9 @@ def main():
     ap.add_argument('--pitch-deg', type=float, default=-20.0, help='nominal mount pitch (negative = down)')
     ap.add_argument('--n-boot', type=int, default=5000)
     ap.add_argument('--seed', type=int, default=0)
+    add_overwrite_argument(ap)
     a = ap.parse_args(argv)
+    guard_outputs([a.out / n for n in (('blur_table.json','blur_table.md') if a.mode == 'table' else ('blur_report.json','BLUR_REPORT.md') if a.mode == 'report' else ('protocol.json',))], overwrite=a.overwrite)
     a.distances = [int(d) if float(d).is_integer() else d for d in a.distances]
     if a.mode == 'table':
         cmd_table(a)
