@@ -86,6 +86,7 @@ def main():
     ap.add_argument('--image', required=True); ap.add_argument('--mask'); ap.add_argument('--m-per-px', type=float, required=True)
     ap.add_argument('--start', type=float, nargs=2, required=True); ap.add_argument('--goal', type=float, nargs=2, required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--tag', default='')
+    ap.add_argument('--shuffle-labels', type=int, default=None, help='CONTROL: train on randomly shuffled labels (seed); destroys the model')
     ap.add_argument('--ignore-unknown', action='store_true', help='plan over every image cell (FORCED; untrustworthy where unknown)')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = a.tag or f'{a.m_per_px * 100:.2f}cm'
     # ---------- training data (our own raw-image dataset)
@@ -95,6 +96,8 @@ def main():
     X = np.array([F[p['point_id']] for p in P]); Y = {'Mz': np.array([float(p['Mz']) for p in P]), 'Momega': np.array([float(p['Momega']) for p in P]),
                                                       'E_motor_J': np.array([E[p['point_id']] for p in P])}
     blk = np.array([p['block40'] for p in P])
+    if a.shuffle_labels is not None:                                             # control: break image -> label link
+        perm = np.random.default_rng(a.shuffle_labels).permutation(len(P)); Y = {k: v[perm] for k, v in Y.items()}
     # ---------- image -> 1.25 cm/px, tiles -> tokens
     img = cv2.imread(a.image)[..., ::-1]; H0, W0 = img.shape[:2]
     mask = (cv2.imread(a.mask, 0) > 0) if a.mask else np.ones((H0, W0), bool)
@@ -186,7 +189,7 @@ def main():
         a_.plot(*a.start, 'wo', ms=12, mec='k', mew=2); a_.plot(*a.goal, 'wo', ms=12, mec='k', mew=2); a_.set_xlim(0, W0); a_.set_ylim(H0, 0); a_.axis('off')
     ax[0].legend(loc='lower right', fontsize=10)
     fig.savefig(out / f'routes_{tag}.png', dpi=70); plt.close(fig)
-    res = dict(forced=bool(a.ignore_unknown), known_share_true=float(known_true.sum() / max(full.sum(), 1)), snapped_m=snapped, image=a.image, m_per_px=a.m_per_px, start=a.start, goal=a.goal, unknown_threshold=thr, known_share=float(known.sum() / max(full.sum(), 1)),
+    res = dict(shuffled_labels=a.shuffle_labels, forced=bool(a.ignore_unknown), known_share_true=float(known_true.sum() / max(full.sum(), 1)), snapped_m=snapped, image=a.image, m_per_px=a.m_per_px, start=a.start, goal=a.goal, unknown_threshold=thr, known_share=float(known.sum() / max(full.sum(), 1)),
                n_training_points=len(P), routes=info, route_cells={k: [list(map(int, rc)) for rc in v] for k, v in routes.items()})
     json.dump(res, open(out / f'routes_{tag}.json', 'w'), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != 'route_cells'}, indent=1))

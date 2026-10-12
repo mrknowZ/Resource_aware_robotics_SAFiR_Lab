@@ -22,3 +22,10 @@ Start = left end of the road on grass (as in the paper's figure), goal = upper-r
 
 **Meaning:** the planner works end to end on a single drone image; the model needs training data from the kind of
 ground it will be used on. On the field day, include the surfaces of the test site in the training drives.
+
+## Proof the routes are computed, not copied (`proof/`, 2026-10-12)
+- The input (`experiments/20261012_paper_fig5_image/fortin2025_fig5_drone_mosaic.jpg`) has no paths drawn in it; the
+  paper's paths exist only on the PDF page (`proof/PROOF_routes_are_computed.png`, panel 2).
+- Labels shuffled (model knows nothing; seeds 1, 2): the routes move to the grass, 3.4–8.7 m on average from our routes
+  (`proof/PROOF.md`). Different start/goal points give different routes (`proof/routes_other_endpoints_*.png`).
+- Reproduce: `plan_from_drone_image.py ... --ignore-unknown [--shuffle-labels 1]`.
