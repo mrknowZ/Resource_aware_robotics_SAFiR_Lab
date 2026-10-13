@@ -4,6 +4,10 @@ Fixture-only tests of the guards that stop the evaluation and import code from p
 plausible but wrong result. No research data is used and nothing is trained. These guards exist
 because of the 2026-09-17 fabrication incident (see `AGENTS.md`, "Research Integrity").
 
+The standalone `run_fixture.py` command also lives here. From the repository
+root, `python3 -m scripts.tests.run_fixture` creates the explicitly synthetic
+`tmp_fixture/` dataset. It is a pipeline check, not research evidence.
+
 | File | What it tests | Status |
 |---|---|---|
 | `test_research_integrity.py` | `scripts/loro_cv.py`: a failed child command keeps its log and stops the run; incomplete, duplicated, NaN or mismatched predictions are rejected; an existing fold folder is never overwritten; site leakage is rejected. `scripts/import_scripted_capture.py`: staging uses the explicit historical settings file; pose dropouts are reported without modifying the fixture; an unknown clock is not certified. Fixtures come from `ml.aerial_features.hercules_fixture`. | test (12 tests; pass) |

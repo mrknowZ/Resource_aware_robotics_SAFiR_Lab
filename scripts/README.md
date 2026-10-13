@@ -6,8 +6,8 @@ draw figures. It also holds older scripts that are kept as a record but must not
 
 Active capture and analysis scripts remain at their established paths because they import each
 other by path and historical records cite them. The standalone synthetic fixture command was moved
-to [`fixtures/run_fixture.py`](fixtures/run_fixture.py); run it as
-`python3 -m scripts.fixtures.run_fixture` from the repository root.
+to [`tests/run_fixture.py`](tests/run_fixture.py); run it as
+`python3 -m scripts.tests.run_fixture` from the repository root.
 
 **Everyday use:** the command `tools/rae` wraps the current scripts with the right interpreter and
 safety checks, and prints the exact command it runs. See [`tools/README.md`](../tools/README.md) and

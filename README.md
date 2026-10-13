@@ -24,7 +24,6 @@ Resource-aware exploration is the longer-term goal.
 |---|---|
 | **run things** (simulator, drone, captures, checks, backups) | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — the `rae` command |
 | understand the code and pipeline | [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md), then [scripts/README.md](scripts/README.md) |
-| understand where files belong | [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) |
 | avoid re-solving a solved problem | [docs/knowledge_base/](docs/knowledge_base/README.md) |
 | see what has been captured / concluded | [experiments/INDEX.md](experiments/INDEX.md), [results/INDEX.md](results/INDEX.md) |
 | see plans and decisions | [docs/plans/](docs/plans/), [docs/audit/](docs/audit/) (repository audit and clean-up decisions) |

@@ -1,5 +1,18 @@
 # Tooling pitfalls (these recurred — check before running)
 
+### Folder structure correction (2026-10-13)
+
+- **What happened:** a structure review added several new guides, although the
+  requested improvement was to organize the existing tree.
+- **Why:** documentation was used in place of a focused file move.
+- **How found:** the user corrected the scope. The fixture runner was the only
+  safe root command to relocate without changing cited capture or model paths.
+- **Fix:** keep the runner in the existing `scripts/tests/` folder and document
+  its use in that folder's README. Remove the new guides and record this lesson
+  here. Existing data, results and historical paths stay where they are.
+- **Evidence:** `python3 -m scripts.tests.run_fixture` in a temporary directory
+  produced `domain: fixture`; Graphify freshness and commit record in handoff.
+
 | Pitfall | Correct form |
 |---|---|
 | `pgrep -f` / `pkill -f "pattern"` matches **your own shell** and kills it (exit 144) — happened again 2026-09-24 | `ps -eo pid,comm \| awk '$2=="UnrealEditor"'`, then `kill <PID>` |
