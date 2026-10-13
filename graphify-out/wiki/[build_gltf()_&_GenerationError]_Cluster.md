@@ -1,6 +1,6 @@
 # [build_gltf() & GenerationError] Cluster
 
-> 66 nodes · cohesion 0.07
+> 72 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -23,13 +23,13 @@
 - [decode_accessor()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L678) (5 connections)
 - [_mat3_vec()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L107) (5 connections)
 - [_safe_number()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L247) (5 connections)
+- [unreal_create_rough_demo.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py#L1) (5 connections)
+- [create_map()](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py#L45) (5 connections)
+- [require()](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py#L19) (5 connections)
 - [_apply()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L159) (4 connections)
 - [_BufferBuilder](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L444) (4 connections)
 - [.add_accessor()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L453) (4 connections)
-- [_find_element()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L301) (4 connections)
-- [_make_primitive()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L493) (4 connections)
-- [_mat3_mul()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py#L100) (4 connections)
-- *... and 41 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Class Diagram
 
@@ -77,11 +77,12 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/generate_j100_gltf.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tests/test_generate_j100_gltf.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tests/test_generate_j100_gltf.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/validate_j100_gltf.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/validate_j100_gltf.py)
+- [/home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/uav_husky/tools/unreal_create_rough_demo.py)
 
 ## Audit Trail
 
-- EXTRACTED: 287 (93%)
-- INFERRED: 23 (7%)
+- EXTRACTED: 309 (93%)
+- INFERRED: 25 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

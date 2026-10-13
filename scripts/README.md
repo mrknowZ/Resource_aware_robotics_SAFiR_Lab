@@ -273,6 +273,7 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/lane_drive_operator.py` | Operator-started straight lane pass for the Jackal (HUMAN MUST START AND SUPERVISE). | current (sessions 1-2) | 2026-09-28 |
 | `field/multiobjective_drone_routes.py` | Choose ONE route on a drone image by trading off Mz, Mω and motor energy: candidates, Pareto set, mission profiles (REAL, offline). | current | 2026-10-12 |
 | `field/planner_eval_cross_day.py` | Offline planner evaluation with MEASURED outcomes from other days (closing plan 3.4). | current | 2026-10-11 |
+| `field/predict_unseen_drone_frames.py` | Run the deployed real-data ResNet18 models on frames of an unseen drone video (no labels); overlays per frame; robot box filled with neighbouring ground. | current | 2026-10-13 |
 | `field/real_costmap_routes.py` | Predicted-vibration cost map along a REAL drone-surveyed corridor + least-cost vs shortest routes (offline only). | current | 2026-10-09 |
 | `field/route_level_prior_map.py` | Route-level outcomes with the drone PRIOR MAP (Addendum I, route part). | current | 2026-10-11 |
 | `field/route_sheet.py` | C5 route sheet: P0 (shortest) vs P2 (drone-prior, lowest predicted vibration) on a session-3 corridor, after the OFFLINE SAFETY GATE of PROTOCOL.md Addendum G. | current | 2026-10-11 |

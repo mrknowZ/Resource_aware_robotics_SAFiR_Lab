@@ -30,45 +30,46 @@ sequenceDiagram
     participant P21 as ground_footprint()
     participant P22 as main()
     participant P23 as main()
-    participant P24 as test_final_checkpoint_roundtrip_through_build_costmap()
-    participant P25 as HeightMap
-    participant P26 as RaycastGeometry
-    participant P27 as LidarModel
-    participant P28 as Synthetic safety fixtures only; no robot, simulator or research outputs.
-    participant P29 as Unit tests for ml/costmap/costmap.py on hand-built maps with known answers.  Run
-    participant P30 as Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].
-    participant P31 as World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep
-    participant P32 as Rebuild every layer for one cost map. settings: the plan_drive_paths settings di
-    participant P33 as Adapter to ml/trajectory/geometry.py (Agent A, 2026-10-06; in progress, NOT vali
-    participant P34 as raycast' = Agent A's ml/trajectory/geometry.py via RaycastGeometry; 'standin' =
-    participant P35 as Cost of a cell path under the existing planner's edge cost: step * (distance_wei
-    participant P36 as Loads one trained checkpoint and predicts de-normalized labels for 64 px patches
-    participant P37 as Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si
-    participant P38 as Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...].
-    participant P39 as Unit tests for ml/costmap/multiobjective.py.  All maps here are FIXTURES: small
-    participant P40 as Explicit synthetic physical evidence; never fill missing layers in real data.
-    participant P41 as Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is heig
-    participant P42 as Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled b
-    participant P43 as Geometric predictors of the trajectory-outcome model (no learning).  Plan: docs/
-    participant P44 as A spinning multi-channel LiDAR: channels evenly spaced in elevation, n_azimuth s
-    participant P45 as Unit beam directions in the sensor frame (x forward, y right, z down), shape (n_
-    participant P46 as Raster of the drone survey. surface = top surface (terrain + objects), ground =
-    participant P47 as Row/col of world points and whether they are inside the grid.
-    participant P48 as Values of 'surface' or 'ground' at world points (NaN outside the grid).
-    participant P49 as World (E, N) of obstacle cell centres, shape (k, 2).
-    participant P50 as Fill NaN cells that have at least min_neighbours valid 8-neighbours with their m
-    participant P51 as Height and obstacle map from nadir DepthPlanar frames.      frames: [(depth (H,
-    participant P52 as AirSim quaternion (w, x, y, z), body FRD -> world NED rotation matrix.
-    participant P53 as Body FRD -> world NED for ZYX Euler angles (yaw clockwise from north, pitch nose
-    participant P54 as Ray-march every beam of one scan over hmap.surface.      sensor_en_up: sensor po
-    participant P55 as Per-scan labels with the definition of results/20261001_step2_brake_logging/lida
-    participant P56 as 0.5 m area cells whose centre lies on a known height-map cell (the region where
-    participant P57 as Poses every step_m along a polyline: arrays E, N, yaw_ned (heading of the local
-    participant P58 as Plane fitted to the drone ground in a corridor of half_width_m around the polyli
-    participant P59 as Horizontal distance (m) from each point to the nearest obstacle cell centre (inf
-    participant P60 as Geometric outcomes along one path.      poses: dict with arrays e, n, yaw (NED),
-    participant P61 as Measured labels from a logged drive (same definitions as lidar_check.py).      s
-    participant P62 as Per 2.5 m segment of arc length s: new area (m2) and minimum d over the rows in
+    participant P24 as main()
+    participant P25 as test_final_checkpoint_roundtrip_through_build_costmap()
+    participant P26 as HeightMap
+    participant P27 as RaycastGeometry
+    participant P28 as LidarModel
+    participant P29 as Synthetic safety fixtures only; no robot, simulator or research outputs.
+    participant P30 as Unit tests for ml/costmap/costmap.py on hand-built maps with known answers.  Run
+    participant P31 as Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].
+    participant P32 as World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep
+    participant P33 as Rebuild every layer for one cost map. settings: the plan_drive_paths settings di
+    participant P34 as Adapter to ml/trajectory/geometry.py (Agent A, 2026-10-06; in progress, NOT vali
+    participant P35 as raycast' = Agent A's ml/trajectory/geometry.py via RaycastGeometry; 'standin' =
+    participant P36 as Cost of a cell path under the existing planner's edge cost: step * (distance_wei
+    participant P37 as Loads one trained checkpoint and predicts de-normalized labels for 64 px patches
+    participant P38 as Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si
+    participant P39 as Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...].
+    participant P40 as Unit tests for ml/costmap/multiobjective.py.  All maps here are FIXTURES: small
+    participant P41 as Explicit synthetic physical evidence; never fill missing layers in real data.
+    participant P42 as Planar depth of a nadir camera at (0,0), yaw 0, over ground whose height is heig
+    participant P43 as Smooth bump: the ray solver in _nadir_depth converges on it (a vertical-walled b
+    participant P44 as Geometric predictors of the trajectory-outcome model (no learning).  Plan: docs/
+    participant P45 as A spinning multi-channel LiDAR: channels evenly spaced in elevation, n_azimuth s
+    participant P46 as Unit beam directions in the sensor frame (x forward, y right, z down), shape (n_
+    participant P47 as Raster of the drone survey. surface = top surface (terrain + objects), ground =
+    participant P48 as Row/col of world points and whether they are inside the grid.
+    participant P49 as Values of 'surface' or 'ground' at world points (NaN outside the grid).
+    participant P50 as World (E, N) of obstacle cell centres, shape (k, 2).
+    participant P51 as Fill NaN cells that have at least min_neighbours valid 8-neighbours with their m
+    participant P52 as Height and obstacle map from nadir DepthPlanar frames.      frames: [(depth (H,
+    participant P53 as AirSim quaternion (w, x, y, z), body FRD -> world NED rotation matrix.
+    participant P54 as Body FRD -> world NED for ZYX Euler angles (yaw clockwise from north, pitch nose
+    participant P55 as Ray-march every beam of one scan over hmap.surface.      sensor_en_up: sensor po
+    participant P56 as Per-scan labels with the definition of results/20261001_step2_brake_logging/lida
+    participant P57 as 0.5 m area cells whose centre lies on a known height-map cell (the region where
+    participant P58 as Poses every step_m along a polyline: arrays E, N, yaw_ned (heading of the local
+    participant P59 as Plane fitted to the drone ground in a corridor of half_width_m around the polyli
+    participant P60 as Horizontal distance (m) from each point to the nearest obstacle cell centre (inf
+    participant P61 as Geometric outcomes along one path.      poses: dict with arrays e, n, yaw (NED),
+    participant P62 as Measured labels from a logged drive (same definitions as lidar_check.py).      s
+    participant P63 as Per 2.5 m segment of arc length s: new area (m2) and minimum d over the rows in
     P0->>+ P1: uses
     P1-->>- P0: return
     P1->>+ P0: uses
@@ -121,8 +122,8 @@ sequenceDiagram
     P23-->>- P1: return
     P1->>+ P24: calls
     P24-->>- P1: return
-    P0->>+ P25: uses
-    P25-->>- P0: return
+    P1->>+ P25: calls
+    P25-->>- P1: return
     P0->>+ P26: uses
     P26-->>- P0: return
     P0->>+ P27: uses
@@ -197,6 +198,8 @@ sequenceDiagram
     P61-->>- P0: return
     P0->>+ P62: uses
     P62-->>- P0: return
+    P0->>+ P63: uses
+    P63-->>- P0: return
 ```
 
 ## Connections by Relation

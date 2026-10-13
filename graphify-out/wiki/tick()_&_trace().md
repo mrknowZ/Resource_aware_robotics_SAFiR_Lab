@@ -4,9 +4,9 @@
 
 ## Key Concepts
 
-- [test_trace.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/test_trace.py#L1) (2 connections)
-- [tick()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/test_trace.py#L25) (2 connections)
-- [trace()](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/test_trace.py#L10) (2 connections)
+- [tick()](file:///home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py#L11) (3 connections)
+- [prepare_spawn.py](file:///home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py#L1) (2 connections)
+- [trace()](file:///home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py#L8) (2 connections)
 
 ## Relationships
 
@@ -14,12 +14,12 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/test_trace.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_diagnostics/test_trace.py)
+- [/home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py](file:///home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py)
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

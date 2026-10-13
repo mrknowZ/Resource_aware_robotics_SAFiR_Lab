@@ -49,62 +49,63 @@ sequenceDiagram
     participant P40 as main()
     participant P41 as main()
     participant P42 as main()
-    participant P43 as stage_media()
-    participant P44 as fig2()
-    participant P45 as main()
-    participant P46 as plot_plans()
-    participant P47 as fig3()
-    participant P48 as fig_bars()
-    participant P49 as fig_scatter()
-    participant P50 as save()
-    participant P51 as fig1()
-    participant P52 as _figures()
-    participant P53 as port_open()
-    participant P54 as plot_validation()
-    participant P55 as wait_port()
-    participant P56 as port_open()
-    participant P57 as build()
-    participant P58 as prepare()
-    participant P59 as run()
-    participant P60 as make_fixture()
-    participant P61 as train()
+    participant P43 as main()
+    participant P44 as stage_media()
+    participant P45 as fig2()
+    participant P46 as main()
+    participant P47 as plot_plans()
+    participant P48 as fig3()
+    participant P49 as fig_bars()
+    participant P50 as fig_scatter()
+    participant P51 as save()
+    participant P52 as fig1()
+    participant P53 as _figures()
+    participant P54 as port_open()
+    participant P55 as plot_validation()
+    participant P56 as wait_port()
+    participant P57 as port_open()
+    participant P58 as build()
+    participant P59 as prepare()
+    participant P60 as run()
+    participant P61 as make_fixture()
     participant P62 as train()
-    participant P63 as main()
+    participant P63 as train()
     participant P64 as main()
-    participant P65 as cmd_patches()
-    participant P66 as train()
-    participant P67 as make_hercules_fixture()
-    participant P68 as measure()
-    participant P69 as main()
-    participant P70 as annotate()
-    participant P71 as main()
+    participant P65 as main()
+    participant P66 as cmd_patches()
+    participant P67 as train()
+    participant P68 as make_hercules_fixture()
+    participant P69 as measure()
+    participant P70 as main()
+    participant P71 as annotate()
     participant P72 as main()
     participant P73 as main()
-    participant P74 as test_evaluate_rejects_backbone_stub_mismatch()
-    participant P75 as photo()
-    participant P76 as main()
-    participant P77 as test_views_field_and_dino_path_with_stub()
-    participant P78 as test_view_ranking_projects_xy_not_yx()
-    participant P79 as main()
+    participant P74 as main()
+    participant P75 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P76 as photo()
+    participant P77 as main()
+    participant P78 as test_views_field_and_dino_path_with_stub()
+    participant P79 as test_view_ranking_projects_xy_not_yx()
     participant P80 as main()
-    participant P81 as test_e2e_cli_zero_variance_rejected()
-    participant P82 as .test_zero_variance_input_exit_code_2()
-    participant P83 as .test_non_finite_input_exit_code_1()
-    participant P84 as .test_start_inside_obstacle_exit_code_3()
-    participant P85 as .test_unreachable_goal_exit_code_3()
-    participant P86 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P87 as test_camera_mount_translation_changes_projection()
-    participant P88 as test_manifest_tilt_option_with_level_poses_equals_default()
-    participant P89 as test_husky_track_ground_uses_track_height()
-    participant P90 as fig_registration()
-    participant P91 as fig_scatter()
-    participant P92 as .test_non_square_token_counts_raise_runtime_error()
-    participant P93 as .test_fixture_without_allow_fixture_prohibited()
-    participant P94 as test_zero_variance_costmap_rejection()
-    participant P95 as test_invalid_shape_tokens_rejected()
-    participant P96 as test_nan_tokens_rejected()
-    participant P97 as fig_labels()
-    participant P98 as fig_forest()
+    participant P81 as main()
+    participant P82 as test_e2e_cli_zero_variance_rejected()
+    participant P83 as .test_zero_variance_input_exit_code_2()
+    participant P84 as .test_non_finite_input_exit_code_1()
+    participant P85 as .test_start_inside_obstacle_exit_code_3()
+    participant P86 as .test_unreachable_goal_exit_code_3()
+    participant P87 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P88 as test_camera_mount_translation_changes_projection()
+    participant P89 as test_manifest_tilt_option_with_level_poses_equals_default()
+    participant P90 as test_husky_track_ground_uses_track_height()
+    participant P91 as fig_registration()
+    participant P92 as fig_scatter()
+    participant P93 as .test_non_square_token_counts_raise_runtime_error()
+    participant P94 as .test_fixture_without_allow_fixture_prohibited()
+    participant P95 as test_zero_variance_costmap_rejection()
+    participant P96 as test_invalid_shape_tokens_rejected()
+    participant P97 as test_nan_tokens_rejected()
+    participant P98 as fig_labels()
+    participant P99 as fig_forest()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -221,8 +222,8 @@ sequenceDiagram
     P55-->>- P1: return
     P1->>+ P56: calls
     P56-->>- P1: return
-    P0->>+ P57: calls
-    P57-->>- P0: return
+    P1->>+ P57: calls
+    P57-->>- P1: return
     P0->>+ P58: calls
     P58-->>- P0: return
     P0->>+ P59: calls
@@ -237,10 +238,10 @@ sequenceDiagram
     P63-->>- P0: return
     P0->>+ P64: calls
     P64-->>- P0: return
-    P0->>+ P25: calls
-    P25-->>- P0: return
     P0->>+ P65: calls
     P65-->>- P0: return
+    P0->>+ P25: calls
+    P25-->>- P0: return
     P0->>+ P66: calls
     P66-->>- P0: return
     P0->>+ P67: calls
@@ -253,12 +254,12 @@ sequenceDiagram
     P70-->>- P0: return
     P0->>+ P71: calls
     P71-->>- P0: return
+    P0->>+ P72: calls
+    P72-->>- P0: return
     P0->>+ P36: calls
     P36-->>- P0: return
     P0->>+ P39: calls
     P39-->>- P0: return
-    P0->>+ P72: calls
-    P72-->>- P0: return
     P0->>+ P73: calls
     P73-->>- P0: return
     P0->>+ P74: calls
@@ -311,6 +312,8 @@ sequenceDiagram
     P97-->>- P0: return
     P0->>+ P98: calls
     P98-->>- P0: return
+    P0->>+ P99: calls
+    P99-->>- P0: return
 ```
 
 ## Connections by Relation

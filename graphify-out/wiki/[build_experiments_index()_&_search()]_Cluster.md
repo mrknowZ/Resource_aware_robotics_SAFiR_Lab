@@ -1,6 +1,6 @@
 # [build_experiments_index() & search()] Cluster
 
-> 42 nodes · cohesion 0.10
+> 60 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -9,27 +9,43 @@
 - [search()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L215) (11 connections)
 - [build_results_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L576) (10 connections)
 - [build_datasets_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L665) (9 connections)
+- [telemetry_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L1) (8 connections)
 - [load_json()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L80) (7 connections)
 - [md_cell()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L87) (6 connections)
-- [parse_dji_srt()](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py#L494) (5 connections)
+- [resource_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py#L1) (5 connections)
 - [first_git_date()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L108) (5 connections)
 - [folder_note()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L372) (5 connections)
 - [git_tracked_counts()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L118) (5 connections)
 - [load_sessions()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L200) (5 connections)
 - [results_status()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L534) (5 connections)
+- [H](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L742) (5 connections)
 - [citation_texts()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L393) (4 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L706) (4 connections)
 - [shorten()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L165) (4 connections)
+- [Handler](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py#L270) (4 connections)
+- [.do_GET()](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L746) (4 connections)
+- [state_worker()](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py#L181) (4 connections)
+- **BaseHTTPRequestHandler** (3 connections)
 - [cited_in()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L419) (3 connections)
 - [count_files()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L133) (3 connections)
 - [date_from_name()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L99) (3 connections)
-- [environment()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L231) (3 connections)
-- [first_heading_and_paragraph()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L141) (3 connections)
-- [fmt_num()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L93) (3 connections)
-- [gate_result()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L268) (3 connections)
-- [key_numbers()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L248) (3 connections)
-- [kind_of()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L173) (3 connections)
-- *... and 17 more nodes in this community*
+- *... and 35 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class Handler {
+        +resource_dashboard.py()
+        +.log_message()
+        +.do_GET()
+    }
+    class H {
+        +telemetry_dashboard.py()
+        +.log_message()
+        +.do_GET()
+    }
+```
 
 ## Relationships
 
@@ -38,14 +54,14 @@
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py)
-- [/home/holetown/resource_aware_exploration/scripts/field/drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/drone_lane.py)
-- [/home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_drone_lane.py)
 - [/home/holetown/resource_aware_exploration/scripts/index_records.py](file:///home/holetown/resource_aware_exploration/scripts/index_records.py)
+- [/home/holetown/resource_aware_exploration/scripts/resource_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/resource_dashboard.py)
+- [/home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/telemetry_dashboard.py)
 
 ## Audit Trail
 
-- EXTRACTED: 167 (88%)
-- INFERRED: 23 (12%)
+- EXTRACTED: 214 (88%)
+- INFERRED: 29 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

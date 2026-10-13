@@ -373,3 +373,12 @@
   Clip C (real surface choice): chosen route −17 % Mω, −9 % Mz, −10 % motor energy, same length. Clips A and B (one
   surface): no detour gains ≥ 5 % → shortest kept. Tests: `ml/costmap/test_multiobjective.py` (73 pass).
 - **Limits:** predicted, not driven; no obstacle/tilt layer (offline fallback); 5 % rule is a chosen parameter.
+
+## Deployed models on an unseen drone video (DJI 0012, 15 Sep 2026) (2026-10-13)
+- **What:** ResNet18 deployment models (session 3) run on 14 straight-down frames of a video with no robot log.
+- **Found:** surface ordering transfers (gravel: high Mz, low Mω; grass: high Mω). Energy predictions are shifted
+  above every training median (sun/shadow, new place); tall vegetation and shrubs (never trained) get the LOWEST Mz.
+- **Pitfalls:** the DJI altitude field (≈ 100 m) is not height above ground; scale taken from the robot (assumed
+  Jackal, 1.56 mm/px). The robot sits on the road it drives on: skipping its box removes the road — fill the box with
+  neighbouring ground instead (`--fill`).
+- **Evidence:** `results/20261013_dji0012_unseen_filled/RESULTS.md`. No labels: not a test error.

@@ -129,15 +129,22 @@ Columns:
 | `20261012_clip_planning` | 2026-10-12 | 20261012_clip_planning: **What:** route planning on 20-second clips of our own session-3 drone video (R1), each stitched into ONE straight-down image (robot removed), with the planner `scripts/fiel... [README.md] | - | 10/10 | yes |
 | `20261012_dino_token_clusters` | 2026-10-12 | Addendum K — DINO token clusters vs vibration within a surface (REAL Jackal) [RESULTS.md] | - | 5/6 | yes |
 | `20261012_dino_whole_frame` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 10/13 | yes |
-| `20261012_multiobjective_routes` | 2026-10-12 | Multi-objective route choice: Mz + Mω + motor energy on real drone images (2026-10-12) [RESULTS.md] | - | 0/28 | no |
+| `20261012_hill_bump_check` | 2026-10-12 | 20261012_hill_bump_check: **What:** REAL Jackal, session 3 run R1M2, path 130–175 m: the uphill/downhill grass bank and the largest bump of the session, checked against the front-camera frames. Als... [README.md] | - | 0/2 | yes |
+| `20261012_jackal_patch_repair_v1` | 2026-10-12 | Jackal patch/window repair: real-data exploratory evaluation [RESULTS.md] | exploratory | 21/299 | yes |
+| `20261012_multiobjective_routes` | 2026-10-12 | Multi-objective route choice: Mz + Mω + motor energy on real drone images (2026-10-12) [RESULTS.md] | - | 25/28 | no |
 | `20261012_paper_fig5_planning` | 2026-10-12 | 20261012_paper_fig5_planning [README.md] | - | 25/25 | yes |
+| `20261012_paper_methodology_audit` | 2026-10-12 | Paper methodology audit — 2026-10-12 [RESULTS.md] | - | 2/2 | yes |
+| `20261012_paper_style_figures` | 2026-10-12 | Paper-style simulation and real Jackal figure pack [README.md] | - | 13/13 | yes |
 | `20261012_raw_image_dataset` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 6/8 | yes |
 | `20261012_raw_image_dataset_dinov3` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
 | `20261012_raw_image_dataset_resnet18` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
 | `20261012_session_readings` | 2026-10-12 | no summary file | - | 2/2 | no |
+| `20261012_skid_slip_check` | 2026-10-12 | 20261012_skid_slip_check: **What:** first look at slip on the skid-steer Jackal from its two motor sides (REAL, session 3 run R1, 7 Oct). Turn rate from the wheels, (v_right − v_left) / B_eff, is c... [README.md] | - | 0/3 | yes |
 | `20261012_software_safety_hardening` | 2026-10-12 | Software safety hardening output [README.md] | - | 42/9099 | yes |
 | `20261012_whole_frame_dinov3` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
 | `20261012_whole_frame_resnet18` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
+| `20261013_dji0012_unseen` | 2026-10-13 | no summary file | - | 0/15 | no |
+| `20261013_dji0012_unseen_filled` | 2026-10-13 | Deployed real-data models on an UNSEEN drone video (DJI_20260915105705_0012_D, 15 Sep 2026) [RESULTS.md] | - | 0/31 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -146,4 +153,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-127 folders.
+134 folders.

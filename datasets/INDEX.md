@@ -89,15 +89,15 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261002_paper_locD_r7_pair_drone_tiltreg | - | - | not cited | - |
 | 20261002_paper_locD_r7_pair_front | - | - | not cited | - |
 | 20261002_paper_locD_r7_pair_front_tiltreg | - | - | not cited | - |
-| 20261002_paper_pair_drone_ACD | - | - | in use | 20261002_paper_completion |
+| 20261002_paper_pair_drone_ACD | - | - | in use | 20261002_paper_completion, 20261012_paper_style_figures |
 | 20261002_paper_pair_drone_ACD_mpsim | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_pair_drone_ACD_r7 | - | - | in use | 20261002_paper_completion |
+| 20261002_paper_pair_drone_ACD_r7 | - | - | in use | 20261002_paper_completion, 20261012_paper_style_figures |
 | 20261002_paper_pair_drone_ACD_r7_mpsim | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_pair_drone_ACD_r7_tiltreg | - | - | not cited | - |
+| 20261002_paper_pair_drone_ACD_r7_tiltreg | - | - | in use | 20261012_paper_style_figures |
 | 20261002_paper_pair_drone_ACD_r7_tiltreg_mpsim | - | - | not cited | - |
-| 20261002_paper_pair_front_ACD | - | - | in use | 20261002_paper_completion |
+| 20261002_paper_pair_front_ACD | - | - | in use | 20261002_paper_completion, 20261012_paper_style_figures |
 | 20261002_paper_pair_front_ACD_mpsim | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_pair_front_ACD_r7 | - | - | not cited | - |
+| 20261002_paper_pair_front_ACD_r7 | - | - | in use | 20261012_paper_style_figures |
 | 20261002_paper_pair_front_ACD_r7_mpsim | - | - | not cited | - |
 | 20261002_paper_pair_front_ACD_r7_tiltreg | - | - | not cited | - |
 | 20261002_paper_pair_front_ACD_r7_tiltreg_mpsim | - | - | not cited | - |
@@ -169,9 +169,9 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261010_jackal_s3_drone_v3 | real | 952 | superseded | 20261008_jackal_s3_drone_patches, 20261009_s3_verification |
 | 20261010_jackal_s3_drone_v4 | real | 952 | in use | 20261008_jackal_s3_drone_patches |
 | 20261010_jackal_s3_drone_v4s | real | 824 | in use | 20261008_jackal_s3_drone_patches |
-| 20261010_jackal_s3_pair_drone | real | 885 | in use | 20261010_s3_front_camera, 20261011_code_health_audit, 20261012_software_safety_hardening |
-| 20261010_jackal_s3_pair_front | real | 885 | in use | 20261010_s3_front_camera, 20261011_code_health_audit, 20261012_software_safety_hardening |
-| 20261010_jackal_s3_pair_front_all | real | 885 | in use | 20261010_s3_front_camera |
+| 20261010_jackal_s3_pair_drone | real | 885 | in use | 20261010_s3_front_camera, 20261011_code_health_audit, 20261012_jackal_patch_repair_v1, 20261012_software_safety_hardening |
+| 20261010_jackal_s3_pair_front | real | 885 | in use | 20261010_s3_front_camera, 20261011_code_health_audit, 20261012_jackal_patch_repair_v1, 20261012_software_safety_hardening |
+| 20261010_jackal_s3_pair_front_all | real | 885 | in use | 20261010_s3_front_camera, 20261012_jackal_patch_repair_v1 |
 | 20261010_jackal_s3_pair_fused | real | 885 | in use | 20261008_jackal_s3_drone_patches, 20261010_s3_front_camera |
 | 20261010_jackal_s3_sens_h0.45_up2.0 | real | 952 | not cited | - |
 | 20261010_jackal_s3_sens_h0.45_up2.0_pair_drone | real | 892 | not cited | - |
@@ -200,7 +200,8 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261011_prior_map_v5 | real | 2068 | in use | 20261008_jackal_s3_drone_patches, 20261011_prior_map_cross_day |
 | 20261011_prior_map_v6_steady | real | 1468 | in use | 20261008_jackal_s3_drone_patches, 20261011_clean_label_retrain, 20261012_battery_mp_training |
 | 20261012_SAFIR_dataset | - | - | not cited | - |
-| 20261012_raw_image_dataset | - | - | not cited | - |
+| 20261012_jackal_patch_repair_v1 | real | 214 | in use | 20261012_paper_style_figures |
+| 20261012_raw_image_dataset | - | - | in use | 20261012_jackal_patch_repair_v1, 20261012_paper_methodology_audit |
 | 20261012_raw_image_dataset_dinov3 | - | - | not cited | - |
 | 20261012_raw_image_dataset_resnet18 | - | - | not cited | - |
 | field | - | - | raw | 20260914_field_desktop_validation, 20260914_m1_m3_software_readiness, 20260921_homography_alignment_check, 20260924_cesium10_eval, 20260924_ra03_test, 202609... |
