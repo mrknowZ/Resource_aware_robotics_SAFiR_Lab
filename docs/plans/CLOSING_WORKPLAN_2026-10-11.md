@@ -1,6 +1,9 @@
 # Closing work plan — SAFiR resource-aware terrain project (2026-10-11 → 23 Oct 2026)
 
 Living checklist: updated after every finished step (✅ done · 🟡 in progress · ⬜ open · 🔴 blocked).
+Methodology repair follow-up (first offline study completed; full plan open): [Jackal scale, windows and BEV](JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md).
+Offline implementation (12 Oct): endpoint/image-centre corrections and paired GPU scale/BEV experiment
+under `results/20261012_jackal_patch_repair_v1/`; physical calibration and new-site gates remain open.
 Inputs from the user (2026-10-11):
 - s1 = asphalt, s2 = grass, s3 = grass → asphalt → gravel → grass → road → grass.
 - All three sessions are the same campus area, and the **s3 drone video covers the s1 and s2 ground**.
@@ -119,3 +122,8 @@ Inputs from the user (2026-10-11):
 ### Decisions for the user
 - ⬜ Field day (new sites ≥ 200 m away + battery check): go / no-go by 15 Oct.
 - ⬜ Commit the uncommitted work (asked 2026-10-11).
+
+2026-10-12 offline repair follow-up completed: 214 paired points, 270 GPU fits; exact endpoint labels,
+three scales and BEV/perspective/UAV comparison. See `results/20261012_jackal_patch_repair_v1/ASSESSMENT.md`.
+No consistent BEV benefit or generalizable terrain capability established; registration/new-site
+collection and the rest of the ordered repair plan remain open.

@@ -10,6 +10,13 @@ historical pipelines, is in [`../README.md`](../README.md).
 
 ## Contents
 
+Offline methodology repair: `jackal_patch_study.py` is available as
+`rae jackal-study prepare|train|report --tag <new-name>`. It writes versioned data to `datasets/<tag>/`,
+evaluations to `results/<tag>/`, and checkpoints to `models/<tag>/`; CUDA is required.
+`jackal_window_sensitivity.py --out <new-results-folder>` measures the endpoint correction against
+historical real labels. `label_times.py` preserves spatial-centre timestamps through patch extraction.
+See `docs/plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md` for assumptions and remaining field gates.
+
 | File | What it does | Status | Interpreter |
 |---|---|---|---|
 | `record_outdoor.py` | Passive ROS 2 capture with four modes: `describe` (offline; prints the configured streams), `preflight` (samples each topic for `--probe-seconds` and checks rates and types), `record` (runs `ros2 bag record` into a new folder after a passing preflight), `audit` (offline check of a recorded session). Reads `config/field/j100_0751_recording.json` by default. Reports acquisition checks only; it never claims calibration or research acceptance. | current (field, dormant) | system python3 with ROS 2 Humble sourced |

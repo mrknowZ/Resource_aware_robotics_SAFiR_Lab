@@ -1,0 +1,59 @@
+{
+  "domain": "real",
+  "platform": "Jackal_j100_0751",
+  "scales_m": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "arms": [
+    "drone",
+    "front_bev",
+    "front_perspective"
+  ],
+  "center_policy": "existing paired centres; odometric distance endpoints around source centre time",
+  "nominal_source_spacing_m": 0.3,
+  "band_hz": [
+    1,
+    20
+  ],
+  "label_smoothing": false,
+  "images": "128px source UAV subcrops; GPU 128px front crops from original RGB; 256px ResNet inputs",
+  "frame_selection": "pre-traversal UAV check_err<=0.10m, prefer canonical then sharpness; front closest to 3m in 2-5m",
+  "split": "R1 20m squares with 2m interior margin, deterministic 60/20/20 groups; R2 external holdout",
+  "quality": "steady all scales; no IMU gaps >50ms; largest-scale geometry must fit",
+  "limitations": [
+    "front calibration estimated; independent 10cm ground registration not established",
+    "R1/R2 nearby fields, one day; historical test data, not newly unseen research evidence",
+    "small UAV crops inherit stored 128px sampling; no new full-resolution aerial information",
+    "0.5m spectral target has limited low-frequency support; exploratory",
+    "one canonical image per modality; no multiview or smoothing confound"
+  ],
+  "epochs": 60,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "models": [
+    "resnet18",
+    "dinov2",
+    "dinov3"
+  ],
+  "metrics": [
+    "Mz",
+    "Momega"
+  ],
+  "lr": 5e-05,
+  "batch_size": 256,
+  "selection": "minimum R1 validation RMSE; no test-based choices",
+  "preprocessing": "ImageNet mean/std for all arms; not paper minmax image preprocessing",
+  "input_sha256": {
+    "datasets/20261010_jackal_s3_pair_drone/dataset.json": "f0c6f93a64e5e96716787b4532ca44835e0dcc5ca82d149482a34f7a3c3a0034",
+    "datasets/20261010_jackal_s3_pair_front_all/dataset.json": "85da959ff62af8e94729f24e16a6f9596126a30714c2bb18a42e2cbfae652ace",
+    "config/field/camera/j100_0751_d435_mount_DEPTH_20261011.json": "0d9d9a4cbee27a8900b87605b865c54568b12c4328c14c48ddbd537d9f67e673"
+  },
+  "source_sha256": "3876be72cc1544c864de951267dc611783fe74285d36accb3460602f2fae1ff7",
+  "git_commit": "be481b9489c62fa8a2bad18fe1cbb965a6a7774c",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+}

@@ -11,6 +11,11 @@ results and git history cite those paths.
 safety checks, and prints the exact command it runs. See [`tools/README.md`](../tools/README.md) and
 [`docs/USER_GUIDE.md`](../docs/USER_GUIDE.md) (recipes and troubleshooting).
 
+New offline Jackal study (2026-10-12): `field/jackal_patch_study.py` via `rae jackal-study`
+(prepare/train/report; GPU; outputs `datasets/<tag>/`, `results/<tag>/`, `models/<tag>/`).
+`field/jackal_window_sensitivity.py` measures old versus corrected sensor intervals into a fresh
+results directory; `field/label_times.py` keeps spatial image centres distinct from sensor midpoints.
+
 Written 2026-09-25 from [`docs/audit/REPO_AUDIT_2026-09-25.md`](../docs/audit/REPO_AUDIT_2026-09-25.md)
 (source-verified), with spot checks of the source. Also read
 [`docs/CODEBASE_MAP.md`](../docs/CODEBASE_MAP.md) and [`docs/knowledge_base/`](../docs/knowledge_base/README.md).

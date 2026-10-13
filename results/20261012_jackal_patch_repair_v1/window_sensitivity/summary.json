@@ -1,0 +1,79 @@
+{
+  "domain": "real",
+  "sources_sha256": {
+    "/home/holetown/resource_aware_exploration/datasets/20261012_raw_image_dataset/points.csv": "24e1ce8af58ed995056e1916ac9370b4e61c88889da053aade840df1c3b55d9e",
+    "/home/holetown/resource_aware_exploration/datasets/field/20261007_jackal_outdoor_s3/20261007T212358Z_j100_0751_s3_clean_v1/tables/platform__odom.csv.gz": "bece6e817b6ceedc413cb927fe9205362b80f2aff9410c450a6372f88c379890",
+    "/home/holetown/resource_aware_exploration/datasets/field/20261007_jackal_outdoor_s3/20261007T212358Z_j100_0751_s3_clean_v1/tables/sensors__imu_0__data_raw.csv.gz": "3854e4f862d7e4d1ff36bdfc0082408ee6d676c1642a93dd6196355a19cf315a",
+    "/home/holetown/resource_aware_exploration/datasets/field/20261007_jackal_outdoor_s3/20261007T220054Z_j100_0751_s3_clean_v1/tables/platform__odom.csv.gz": "59670e9e850b6a40d874f6e0273602c03fee714a7de777840b124daadbc88389",
+    "/home/holetown/resource_aware_exploration/datasets/field/20261007_jackal_outdoor_s3/20261007T220054Z_j100_0751_s3_clean_v1/tables/sensors__imu_0__data_raw.csv.gz": "82334f484ba64236a0d03e851658289125658e615c95f95aebf9e45850590c97"
+  },
+  "source_sha256": "c6f785ba06da4cb3ce8bdd72dfd0fed03254d4d51ccc13558bc0e273461ce150",
+  "results": {
+    "s3r1": {
+      "n": 386,
+      "shift_s": {
+        "abs_median": 0.0037505626678466797,
+        "abs_p95": 0.025358736515045166,
+        "abs_max": 0.05045819282531738,
+        "rms": 0.01068578429574014
+      },
+      "delta_Mz": {
+        "abs_median": 4.163336342344337e-17,
+        "abs_p95": 0.004510269820614532,
+        "abs_max": 0.01289624981154891,
+        "rms": 0.002082279307568882
+      },
+      "delta_Momega": {
+        "abs_median": 0.0,
+        "abs_p95": 0.0007604914040325976,
+        "abs_max": 0.0033603226060003044,
+        "rms": 0.00036814974512369025
+      },
+      "old_reproduction_error_Mz": {
+        "abs_median": 2.6445908630490234e-06,
+        "abs_p95": 4.748107429307369e-06,
+        "abs_max": 4.993006444853343e-06,
+        "rms": 2.988897862057311e-06
+      },
+      "old_reproduction_error_Momega": {
+        "abs_median": 2.6522402419640323e-06,
+        "abs_p95": 4.785669997488251e-06,
+        "abs_max": 4.96588252883734e-06,
+        "rms": 3.0227907090041e-06
+      }
+    },
+    "s3r2": {
+      "n": 137,
+      "shift_s": {
+        "abs_median": 0.0018787384033203125,
+        "abs_p95": 0.005932092666625975,
+        "abs_max": 0.01181340217590332,
+        "rms": 0.0031435847869371856
+      },
+      "delta_Mz": {
+        "abs_median": 0.0,
+        "abs_p95": 0.0039350474518709535,
+        "abs_max": 0.01189609927371682,
+        "rms": 0.0019898188955871877
+      },
+      "delta_Momega": {
+        "abs_median": 0.0,
+        "abs_p95": 0.0009381522696277231,
+        "abs_max": 0.001376858034851075,
+        "rms": 0.0003031762489518699
+      },
+      "old_reproduction_error_Mz": {
+        "abs_median": 2.8035188385233667e-06,
+        "abs_p95": 4.74242592716223e-06,
+        "abs_max": 4.949802765330524e-06,
+        "rms": 3.044961679149288e-06
+      },
+      "old_reproduction_error_Momega": {
+        "abs_median": 2.7994970553113507e-06,
+        "abs_p95": 4.607274541951201e-06,
+        "abs_max": 4.98277094587718e-06,
+        "rms": 2.9263997589287604e-06
+      }
+    }
+  }
+}

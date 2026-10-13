@@ -3,7 +3,8 @@
 ## Purpose
 This folder holds planning documents for a paper about our reproduction of Fortin et al.,
 "UAV-Assisted Self-Supervised Terrain Awareness for Off-Road Navigation" (arXiv 2409.18253).
-The reproduction was done **in simulation only** (HERCULES / Cosys-AirSim). Nothing here is a real-robot result.
+The folder includes simulation (HERCULES / Cosys-AirSim) and later real Jackal methodology audits.
+Each source must identify its domain; simulation is not field evidence.
 The documents here do not produce results. They point to results that already exist under `results/`.
 Every claim must name the file it comes from. The research-integrity rules in `AGENTS.md` apply.
 Never upgrade a null, failed or invalid result. Never fill a TODO from memory.
@@ -13,6 +14,7 @@ Never upgrade a null, failed or invalid result. Never fill a TODO from memory.
 | File | What it does | Status |
 |---|---|---|
 | `README.md` | This file: what the folder is for. | Current |
+| `METHODOLOGY_AUDIT_2026-10-12.md` | Links the paper/BEV/window audit with simulation and real-data evidence. | Audit plus paired exploratory follow-up; see results/20261012_jackal_patch_repair_v1/ASSESSMENT.md. |
 | `OUTLINE_2026-10-03.md` | Paper outline: abstract draft, section plan, claims table (claim → numbers with CIs → evidence file), planned figures and tables with their sources, TODO placeholders for running work, limitations, likely reviewer questions. | Current (2026-10-03). Open TODOs: E5 gimballed drone, blur investigation, shadow analysis. |
 
 ## How to use it

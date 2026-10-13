@@ -34,6 +34,14 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .label_times import image_center_time
+else:
+    try:
+        from label_times import image_center_time
+    except ModuleNotFoundError:
+        from scripts.field.label_times import image_center_time
+
 LABELS = ('Mz', 'Mz_1_15', 'Momega', 'E_batt_J', 'E_batt_drive_J', 'E_motor_J', 'T_s', 'v_wheel', 'v_ref',
           'dV_wheel', 'roll_max_deg', 'pitch_max_deg', 'pitch_mean_deg', 'dheading_deg')
 
@@ -108,7 +116,7 @@ def main():
     def surface_of(c):
         if c['p']['patch_id'] in sover:
             return sover[c['p']['patch_id']]
-        t = (float(c['L']['t_start']) + float(c['L']['t_end'])) / 2; name = ''
+        t = image_center_time(c['L']); name = ''
         for t0, t1, nm in surf.get(c['L']['run'], []):
             if t0 <= t <= t1:
                 name = nm
@@ -148,7 +156,7 @@ def main():
             v['source_image_sha256'] = hashlib.sha256(f"{c['vsha']}:{v['view_frame']}".encode()).hexdigest()
             v['patch_sha256'] = sha(a.out / v['image'])
         b = views[0]; L = c['L']; p = c['p']; vid = b['video']
-        t = (float(L['t_start']) + float(L['t_end'])) / 2
+        t = image_center_time(L)
         surface = surface_of(c)
         s = dict(domain='real', site_id=c['block'], run_id=c['block'], split='train', platform='Jackal_j100_0751',
                  terrain=surface, stretch=L['run'], patch_id=p['patch_id'], image=b['image'],

@@ -29,6 +29,11 @@ are in `data_pipeline.md` and `evaluation.md`; this page is the short checklist.
 
 ## B. Mistakes in the field recordings (sessions 1–3) and the fix for the next session
 
+Additional audit (2026-10-12): distinguish camera distance, physical patch length and IMU time window;
+do not infer BEV benefit from experiments with different data/backbones/context. Raw-image label
+windows have a small distance-midpoint/time-midpoint inconsistency under variable speed; impact is
+not yet measured. See [paper methodology audit](paper_methodology_audit_20261012.md).
+
 | Mistake | Effect found in the data | Fix next time |
 |---|---|---|
 | All three sessions on the same campus area | No true new-site test | A new place ≥ 200 m away for each surface |
@@ -42,3 +47,8 @@ are in `data_pipeline.md` and `evaluation.md`; this page is the short checklist.
 | Drone flew only in session 3 | Drone results from one day only | Drone over every lane, before the robot drives it |
 | Camera mount never measured | Had to be estimated (now from depth: 0.452 m, 3.7° up) | Measure height and tilt once (tape + level) or keep the depth method |
 | No clock-sync event | Clock alignment had to be fitted from robot turns | Phone/drone/robot sync shot at start and end |
+
+- 2026-10-12: A lower held-out RMSE than the training mean can come from a better mean offset,
+  even with near-constant predictions and weak within-terrain correlation. Inspect prediction/label
+  variance and conditional correlation before claiming terrain awareness. Evidence:
+  `jackal_patch_repair_20261012.md`, paired study `validation_selected.json`.

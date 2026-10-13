@@ -13,6 +13,8 @@ Each entry: **Symptom → Cause → Fix → Where → Evidence.**
 | [data_pipeline.md](data_pipeline.md) | Import, IMU derivation, labels, patches, dataset building |
 | [evaluation.md](evaluation.md) | Cross-validation, statistics, what the results mean |
 | [tooling.md](tooling.md) | Shell / process pitfalls that recur |
+| [paper_methodology_audit_20261012.md](paper_methodology_audit_20261012.md) | Paper ≤5 m selection, BEV comparisons, window deviations and raw-image endpoint inconsistency |
+| [jackal_patch_repair_20261012.md](jackal_patch_repair_20261012.md) | Implemented interval/image-centre repair, paired GPU scale/BEV study and coverage limits |
 | [WHAT_WHY_HOW_2026-09-24.md](WHAT_WHY_HOW_2026-09-24.md) | Researcher record: what happened, why, how found, fix, evidence |
 
 Older, presentation-oriented defect record (2026-09-21 to 09-23):

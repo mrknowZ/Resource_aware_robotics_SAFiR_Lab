@@ -40,6 +40,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_outdoor_patch_labels import read_table  # noqa: E402
+from label_times import image_center_time  # noqa: E402
 
 
 def fit_similarity(src, dst):
@@ -123,12 +124,12 @@ def main():
         q = np.c_[P, np.ones(len(P))] @ H.T
         return q[:, :2] / q[:, 2:3]
     if a.t_range:
-        labels = [L for L in labels if a.t_range[0] <= (float(L['t_start']) + float(L['t_end'])) / 2 <= a.t_range[1]]
+        labels = [L for L in labels if a.t_range[0] <= image_center_time(L) <= a.t_range[1]]
 
     # plan: per patch, anchor index and candidate view indices
     plan = []
     for L in labels:
-        tc = (float(L['t_start']) + float(L['t_end'])) / 2
+        tc = image_center_time(L)
         j = int(np.argmin(np.abs(tr - tc)))
         rec = dict(label=L, tc=tc, j=j, views=[], status='')
         if abs(tr[j] - tc) > a.anchor_dt or not found[j]:

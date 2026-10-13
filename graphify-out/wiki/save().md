@@ -1,6 +1,6 @@
 # save()
 
-> God node · 45 connections · [/home/holetown/resource_aware_exploration/scripts/pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L38)
+> God node · 47 connections · [/home/holetown/resource_aware_exploration/scripts/pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L38)
 
 ## Call Trace Diagram
 
@@ -13,301 +13,307 @@ sequenceDiagram
     participant P4 as read_table()
     participant P5 as convert()
     participant P6 as load_dino_costmap()
-    participant P7 as main()
-    participant P8 as run()
-    participant P9 as analyze_capture()
-    participant P10 as main()
-    participant P11 as train()
+    participant P7 as prepare()
+    participant P8 as main()
+    participant P9 as run()
+    participant P10 as analyze_capture()
+    participant P11 as main()
     participant P12 as train()
-    participant P13 as build_images_manifest()
-    participant P14 as load_backbone()
-    participant P15 as main()
+    participant P13 as train()
+    participant P14 as build_images_manifest()
+    participant P15 as load_backbone()
     participant P16 as main()
     participant P17 as main()
     participant P18 as main()
     participant P19 as main()
-    participant P20 as run()
-    participant P21 as main()
-    participant P22 as export_evaluation_artifacts()
-    participant P23 as cmd_track()
-    participant P24 as cmd_patches()
-    participant P25 as main()
-    participant P26 as .run_cli()
-    participant P27 as validate_path_feasibility()
+    participant P20 as main()
+    participant P21 as run()
+    participant P22 as main()
+    participant P23 as export_evaluation_artifacts()
+    participant P24 as cmd_track()
+    participant P25 as cmd_patches()
+    participant P26 as main()
+    participant P27 as train()
     participant P28 as main()
-    participant P29 as main()
-    participant P30 as cmd_sync()
-    participant P31 as cmd_speed()
+    participant P29 as .run_cli()
+    participant P30 as validate_path_feasibility()
+    participant P31 as main()
     participant P32 as main()
-    participant P33 as main()
-    participant P34 as validate_samples()
-    participant P35 as cmd_run()
-    participant P36 as main()
-    participant P37 as make_fixture()
+    participant P33 as cmd_sync()
+    participant P34 as cmd_speed()
+    participant P35 as main()
+    participant P36 as validate_samples()
+    participant P37 as cmd_run()
     participant P38 as main()
-    participant P39 as .sample()
-    participant P40 as .run()
-    participant P41 as main()
-    participant P42 as inspect_bag()
-    participant P43 as ._poll_entry()
+    participant P39 as make_fixture()
+    participant P40 as main()
+    participant P41 as .sample()
+    participant P42 as .run()
+    participant P43 as main()
     participant P44 as main()
-    participant P45 as stage1()
-    participant P46 as main()
+    participant P45 as inspect_bag()
+    participant P46 as ._poll_entry()
     participant P47 as main()
-    participant P48 as main()
-    participant P49 as load_nadir_camera_intrinsics()
+    participant P48 as stage1()
+    participant P49 as main()
     participant P50 as main()
-    participant P51 as main()
-    participant P52 as stage()
+    participant P51 as load_nadir_camera_intrinsics()
+    participant P52 as main()
     participant P53 as main()
-    participant P54 as drone_features()
+    participant P54 as stage()
     participant P55 as main()
-    participant P56 as main()
+    participant P56 as drone_features()
     participant P57 as main()
     participant P58 as main()
     participant P59 as main()
-    participant P60 as load_samples()
-    participant P61 as make_kfold()
-    participant P62 as make_explicit_folds()
-    participant P63 as main()
-    participant P64 as main()
-    participant P65 as cmd_reach_plans()
+    participant P60 as main()
+    participant P61 as main()
+    participant P62 as load_samples()
+    participant P63 as make_kfold()
+    participant P64 as make_explicit_folds()
+    participant P65 as dino_extractor()
     participant P66 as main()
-    participant P67 as .connect()
-    participant P68 as main()
-    participant P69 as single_frame_reference()
-    participant P70 as deploy_figure()
+    participant P67 as main()
+    participant P68 as cmd_reach_plans()
+    participant P69 as main()
+    participant P70 as .connect()
     participant P71 as main()
-    participant P72 as main()
-    participant P73 as main()
-    participant P74 as build_datasets_index()
-    participant P75 as .add()
-    participant P76 as dino_extractor()
+    participant P72 as single_frame_reference()
+    participant P73 as deploy_figure()
+    participant P74 as main()
+    participant P75 as main()
+    participant P76 as main()
     participant P77 as main()
-    participant P78 as make_table()
-    participant P79 as main()
-    participant P80 as geometry_scores()
+    participant P78 as main()
+    participant P79 as build_datasets_index()
+    participant P80 as .add()
     participant P81 as main()
-    participant P82 as main()
+    participant P82 as make_table()
     participant P83 as main()
-    participant P84 as main()
+    participant P84 as geometry_scores()
     participant P85 as main()
     participant P86 as main()
     participant P87 as main()
     participant P88 as main()
     participant P89 as main()
-    participant P90 as analyze()
+    participant P90 as main()
     participant P91 as main()
-    participant P92 as cmd_score()
-    participant P93 as main()
-    participant P94 as cmd_run()
-    participant P95 as main()
+    participant P92 as main()
+    participant P93 as report()
+    participant P94 as main()
+    participant P95 as analyze()
     participant P96 as main()
-    participant P97 as load_frames()
-    participant P98 as step_labels()
-    participant P99 as main()
+    participant P97 as cmd_score()
+    participant P98 as main()
+    participant P99 as cmd_run()
     participant P100 as main()
     participant P101 as main()
-    participant P102 as main()
-    participant P103 as main()
+    participant P102 as load_frames()
+    participant P103 as step_labels()
     participant P104 as main()
-    participant P105 as test_final_checkpoint_roundtrip_through_build_costmap()
-    participant P106 as _run_cli()
+    participant P105 as main()
+    participant P106 as main()
     participant P107 as main()
     participant P108 as main()
-    participant P109 as main()
-    participant P110 as main()
-    participant P111 as build_map()
+    participant P109 as test_final_checkpoint_roundtrip_through_build_costmap()
+    participant P110 as _run_cli()
+    participant P111 as main()
     participant P112 as main()
-    participant P113 as export_control_log()
+    participant P113 as main()
     participant P114 as main()
-    participant P115 as .__init__()
-    participant P116 as sh()
-    participant P117 as main()
+    participant P115 as build_map()
+    participant P116 as main()
+    participant P117 as export_control_log()
     participant P118 as main()
-    participant P119 as still_detections()
-    participant P120 as test_views_field_and_dino_path_with_stub()
+    participant P119 as .__init__()
+    participant P120 as sh()
     participant P121 as main()
-    participant P122 as test_export_evaluation_artifacts_generates_all_files()
-    participant P123 as validate_folds()
-    participant P124 as ._check_velocity()
-    participant P125 as import_skeletal_source()
-    participant P126 as collect_report()
-    participant P127 as md_cell()
-    participant P128 as write_report()
-    participant P129 as main()
-    participant P130 as source_hashes()
-    participant P131 as main()
-    participant P132 as analyse()
+    participant P122 as main()
+    participant P123 as still_detections()
+    participant P124 as test_views_field_and_dino_path_with_stub()
+    participant P125 as main()
+    participant P126 as test_export_evaluation_artifacts_generates_all_files()
+    participant P127 as validate_folds()
+    participant P128 as ._check_velocity()
+    participant P129 as import_skeletal_source()
+    participant P130 as collect_report()
+    participant P131 as md_cell()
+    participant P132 as write_report()
     participant P133 as main()
-    participant P134 as main()
-    participant P135 as check_run()
-    participant P136 as main()
+    participant P134 as source_hashes()
+    participant P135 as main()
+    participant P136 as analyse()
     participant P137 as main()
-    participant P138 as load_passes()
-    participant P139 as oof()
-    participant P140 as preds()
+    participant P138 as main()
+    participant P139 as check_run()
+    participant P140 as main()
     participant P141 as main()
-    participant P142 as iter_video()
-    participant P143 as test_argv_preserves_spaces_without_shell_eval()
-    participant P144 as test_scripted_import_does_not_certify_unknown_clock()
-    participant P145 as test_e2e_cli_live_evaluation_execution()
-    participant P146 as build_backbone_metadata()
-    participant P147 as path_label_fractions()
-    participant P148 as simulation_transit_planner()
-    participant P149 as build_front_images()
-    participant P150 as ._consume_response()
-    participant P151 as finish()
-    participant P152 as main()
-    participant P153 as first_git_date()
-    participant P154 as main()
-    participant P155 as main()
-    participant P156 as crash_report()
-    participant P157 as load_scans()
-    participant P158 as check()
-    participant P159 as cmd_predict()
-    participant P160 as wheel_energy_build_info()
-    participant P161 as wheel_energy_line()
-    participant P162 as measured_pitch()
-    participant P163 as cmd_report()
-    participant P164 as main()
-    participant P165 as .lidar_ground_estimate()
-    participant P166 as step_models()
-    participant P167 as read_manifests()
-    participant P168 as preds()
-    participant P169 as load()
-    participant P170 as cols()
-    participant P171 as preds()
-    participant P172 as shifts()
-    participant P173 as init_drone()
-    participant P174 as main()
+    participant P142 as load_passes()
+    participant P143 as oof()
+    participant P144 as preds()
+    participant P145 as main()
+    participant P146 as iter_video()
+    participant P147 as test_argv_preserves_spaces_without_shell_eval()
+    participant P148 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P149 as test_e2e_cli_live_evaluation_execution()
+    participant P150 as build_backbone_metadata()
+    participant P151 as path_label_fractions()
+    participant P152 as simulation_transit_planner()
+    participant P153 as build_front_images()
+    participant P154 as ._consume_response()
+    participant P155 as finish()
+    participant P156 as main()
+    participant P157 as first_git_date()
+    participant P158 as main()
+    participant P159 as main()
+    participant P160 as crash_report()
+    participant P161 as load_scans()
+    participant P162 as check()
+    participant P163 as cmd_predict()
+    participant P164 as wheel_energy_build_info()
+    participant P165 as wheel_energy_line()
+    participant P166 as measured_pitch()
+    participant P167 as cmd_report()
+    participant P168 as main()
+    participant P169 as .lidar_ground_estimate()
+    participant P170 as step_models()
+    participant P171 as read_manifests()
+    participant P172 as preds()
+    participant P173 as load()
+    participant P174 as cols()
     participant P175 as preds()
-    participant P176 as source_provenance()
-    participant P177 as test_blocked_preflight_cannot_start_recorder()
-    participant P178 as test_fresh_pairing_preserves_sample_labels_groups_and_pixels()
-    participant P179 as test_reach_plans_cut_only_non_completed_drives_and_are_marked_post_drive()
-    participant P180 as make_fixture_capture()
-    participant P181 as test_paper_table1_paired_comparison()
-    participant P182 as test_explicit_overwrite_cli()
-    participant P183 as test_pair_builder_duplicate_is_rejected()
-    participant P184 as test_block_fold_builder_refuses_empty_test_group()
-    participant P185 as test_e2e_cli_zero_variance_rejected()
-    participant P186 as .test_zero_variance_input_exit_code_2()
-    participant P187 as .test_non_finite_input_exit_code_1()
-    participant P188 as .test_start_inside_obstacle_exit_code_3()
-    participant P189 as .test_unreachable_goal_exit_code_3()
-    participant P190 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P191 as test_visualize_start_equals_goal()
-    participant P192 as test_visualize_invalid_costmap_raises()
-    participant P193 as model_record()
-    participant P194 as main()
-    participant P195 as finish()
-    participant P196 as main()
-    participant P197 as main()
-    participant P198 as state_worker()
-    participant P199 as .do_GET()
-    participant P200 as camera_info()
-    participant P201 as cmd_refs()
-    participant P202 as main()
-    participant P203 as git_commit()
-    participant P204 as step_dataset()
-    participant P205 as read_table()
+    participant P176 as shifts()
+    participant P177 as init_drone()
+    participant P178 as main()
+    participant P179 as preds()
+    participant P180 as source_provenance()
+    participant P181 as test_blocked_preflight_cannot_start_recorder()
+    participant P182 as test_fresh_pairing_preserves_sample_labels_groups_and_pixels()
+    participant P183 as test_reach_plans_cut_only_non_completed_drives_and_are_marked_post_drive()
+    participant P184 as make_fixture_capture()
+    participant P185 as test_paper_table1_paired_comparison()
+    participant P186 as test_explicit_overwrite_cli()
+    participant P187 as test_pair_builder_duplicate_is_rejected()
+    participant P188 as test_block_fold_builder_refuses_empty_test_group()
+    participant P189 as test_e2e_cli_zero_variance_rejected()
+    participant P190 as .test_zero_variance_input_exit_code_2()
+    participant P191 as .test_non_finite_input_exit_code_1()
+    participant P192 as .test_start_inside_obstacle_exit_code_3()
+    participant P193 as .test_unreachable_goal_exit_code_3()
+    participant P194 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P195 as test_visualize_start_equals_goal()
+    participant P196 as test_visualize_invalid_costmap_raises()
+    participant P197 as model_record()
+    participant P198 as main()
+    participant P199 as finish()
+    participant P200 as main()
+    participant P201 as main()
+    participant P202 as state_worker()
+    participant P203 as .do_GET()
+    participant P204 as camera_info()
+    participant P205 as cmd_refs()
     participant P206 as main()
-    participant P207 as main()
-    participant P208 as recorder_command()
-    participant P209 as test_pairing_refuses_all_existing_destinations_before_input_io()
-    participant P210 as test_end_to_end_resnet18_on_fixture()
-    participant P211 as test_active_cli_refuses_existing_output_before_input_io()
-    participant P212 as test_score_requires_capture_gates_and_observed_event()
-    participant P213 as test_e2e_cli_quarantine_path_rejected()
-    participant P214 as test_load_dino_costmap_from_live_tokens()
-    participant P215 as test_load_dino_costmap_from_directory()
-    participant P216 as test_load_dino_costmap_with_fixture_weights()
-    participant P217 as test_fixture_without_allow_fixture_rejected()
-    participant P218 as test_quarantine_data_strictly_rejected()
-    participant P219 as main()
-    participant P220 as find_drone_image_dir()
-    participant P221 as generate_launch_description()
-    participant P222 as run()
-    participant P223 as fmt_num()
-    participant P224 as session_gate_summary()
-    participant P225 as main()
-    participant P226 as get_pose_and_state()
-    participant P227 as main()
-    participant P228 as .do_GET()
-    participant P229 as step_bootstrap()
-    participant P230 as rows()
-    participant P231 as .img()
-    participant P232 as do_front()
-    participant P233 as test_recorder_gracefully_stops_only_its_child()
-    participant P234 as test_front_cutter_rejects_zip_truncation_before_io()
-    participant P235 as test_fixture_refused_without_flag()
-    participant P236 as tick()
-    participant P237 as run_all_adversarial_tests()
-    participant P238 as .takeoff_callback()
-    participant P239 as main()
-    participant P240 as do_drone()
-    participant P241 as .takeoff_cb()
-    participant P242 as .land_cb()
-    participant P243 as .land_callback()
-    participant P244 as .__init__()
-    participant P245 as OPEN
-    participant P246 as path
-    participant P247 as ValueError
-    participant P248 as sha256()
-    participant P249 as norm()
-    participant P250 as validate_splits()
-    participant P251 as aligned_patch()
-    participant P252 as compute_mp_sim()
-    participant P253 as test_fixture_training_evaluation_and_integrity()
-    participant P254 as gaussian_smooth_1d()
-    participant P255 as test_evaluate_rejects_backbone_stub_mismatch()
-    participant P256 as test_fixture_training_evaluation_and_integrity()
-    participant P257 as read_csv()
-    participant P258 as window_labels()
-    participant P259 as test_view_ranking_projects_xy_not_yx()
-    participant P260 as interpolate_pose()
-    participant P261 as finite_array()
-    participant P262 as test_hercules_import_feeds_pipeline_build()
-    participant P263 as test_mp_sim_constant_control_gives_known_value()
-    participant P264 as test_mp_sim_absent_where_log_does_not_cover_window()
-    participant P265 as test_multi_view_lists_every_valid_view()
-    participant P266 as fixture_dataset()
-    participant P267 as fixture_dataset()
-    participant P268 as test_fixture_end_to_end_reproducible()
-    participant P269 as test_unverified_calibration_rejected()
-    participant P270 as test_stationary_data_cannot_generate_dataset()
-    participant P271 as test_clock_offset_and_stale_images_are_rejected()
-    participant P272 as test_gap_during_travel_window_rejected()
-    participant P273 as test_mp_sim_absent_without_control_log()
-    participant P274 as test_min_label_window()
-    participant P275 as main()
-    participant P276 as close()
-    participant P277 as make_fixture()
-    participant P278 as make_hercules_fixture()
-    participant P279 as measure()
-    participant P280 as main()
+    participant P207 as git_commit()
+    participant P208 as step_dataset()
+    participant P209 as read_table()
+    participant P210 as main()
+    participant P211 as main()
+    participant P212 as recorder_command()
+    participant P213 as test_pairing_refuses_all_existing_destinations_before_input_io()
+    participant P214 as test_end_to_end_resnet18_on_fixture()
+    participant P215 as test_active_cli_refuses_existing_output_before_input_io()
+    participant P216 as test_score_requires_capture_gates_and_observed_event()
+    participant P217 as test_e2e_cli_quarantine_path_rejected()
+    participant P218 as test_load_dino_costmap_from_live_tokens()
+    participant P219 as test_load_dino_costmap_from_directory()
+    participant P220 as test_load_dino_costmap_with_fixture_weights()
+    participant P221 as test_fixture_without_allow_fixture_rejected()
+    participant P222 as test_quarantine_data_strictly_rejected()
+    participant P223 as main()
+    participant P224 as find_drone_image_dir()
+    participant P225 as generate_launch_description()
+    participant P226 as run()
+    participant P227 as fmt_num()
+    participant P228 as session_gate_summary()
+    participant P229 as main()
+    participant P230 as get_pose_and_state()
+    participant P231 as main()
+    participant P232 as .do_GET()
+    participant P233 as step_bootstrap()
+    participant P234 as rows()
+    participant P235 as .img()
+    participant P236 as do_front()
+    participant P237 as test_recorder_gracefully_stops_only_its_child()
+    participant P238 as test_front_cutter_rejects_zip_truncation_before_io()
+    participant P239 as test_image_time_uses_spatial_center_and_preserves_legacy_labels()
+    participant P240 as test_source_frames_never_cross_spatial_roles()
+    participant P241 as test_fixture_refused_without_flag()
+    participant P242 as tick()
+    participant P243 as run_all_adversarial_tests()
+    participant P244 as .takeoff_callback()
+    participant P245 as main()
+    participant P246 as do_drone()
+    participant P247 as .takeoff_cb()
+    participant P248 as .land_cb()
+    participant P249 as .land_callback()
+    participant P250 as .__init__()
+    participant P251 as OPEN
+    participant P252 as path
+    participant P253 as ValueError
+    participant P254 as sha256()
+    participant P255 as norm()
+    participant P256 as validate_splits()
+    participant P257 as aligned_patch()
+    participant P258 as compute_mp_sim()
+    participant P259 as test_fixture_training_evaluation_and_integrity()
+    participant P260 as gaussian_smooth_1d()
+    participant P261 as test_evaluate_rejects_backbone_stub_mismatch()
+    participant P262 as test_fixture_training_evaluation_and_integrity()
+    participant P263 as read_csv()
+    participant P264 as window_labels()
+    participant P265 as test_view_ranking_projects_xy_not_yx()
+    participant P266 as interpolate_pose()
+    participant P267 as finite_array()
+    participant P268 as test_hercules_import_feeds_pipeline_build()
+    participant P269 as test_mp_sim_constant_control_gives_known_value()
+    participant P270 as test_mp_sim_absent_where_log_does_not_cover_window()
+    participant P271 as test_multi_view_lists_every_valid_view()
+    participant P272 as fixture_dataset()
+    participant P273 as fixture_dataset()
+    participant P274 as test_fixture_end_to_end_reproducible()
+    participant P275 as test_unverified_calibration_rejected()
+    participant P276 as test_stationary_data_cannot_generate_dataset()
+    participant P277 as test_clock_offset_and_stale_images_are_rejected()
+    participant P278 as test_gap_during_travel_window_rejected()
+    participant P279 as test_mp_sim_absent_without_control_log()
+    participant P280 as test_min_label_window()
     participant P281 as main()
-    participant P282 as annotate()
-    participant P283 as main()
-    participant P284 as main()
-    participant P285 as main()
-    participant P286 as photo()
+    participant P282 as close()
+    participant P283 as make_fixture()
+    participant P284 as make_hercules_fixture()
+    participant P285 as measure()
+    participant P286 as main()
     participant P287 as main()
-    participant P288 as main()
+    participant P288 as annotate()
     participant P289 as main()
-    participant P290 as test_camera_mount_translation_changes_projection()
-    participant P291 as test_manifest_tilt_option_with_level_poses_equals_default()
-    participant P292 as test_husky_track_ground_uses_track_height()
-    participant P293 as fig_registration()
-    participant P294 as fig_scatter()
-    participant P295 as .test_non_square_token_counts_raise_runtime_error()
-    participant P296 as .test_fixture_without_allow_fixture_prohibited()
-    participant P297 as test_zero_variance_costmap_rejection()
-    participant P298 as test_invalid_shape_tokens_rejected()
-    participant P299 as test_nan_tokens_rejected()
-    participant P300 as fig_labels()
-    participant P301 as fig_forest()
+    participant P290 as main()
+    participant P291 as main()
+    participant P292 as photo()
+    participant P293 as main()
+    participant P294 as main()
+    participant P295 as main()
+    participant P296 as test_camera_mount_translation_changes_projection()
+    participant P297 as test_manifest_tilt_option_with_level_poses_equals_default()
+    participant P298 as test_husky_track_ground_uses_track_height()
+    participant P299 as fig_registration()
+    participant P300 as fig_scatter()
+    participant P301 as .test_non_square_token_counts_raise_runtime_error()
+    participant P302 as .test_fixture_without_allow_fixture_prohibited()
+    participant P303 as test_zero_variance_costmap_rejection()
+    participant P304 as test_invalid_shape_tokens_rejected()
+    participant P305 as test_nan_tokens_rejected()
+    participant P306 as fig_labels()
+    participant P307 as fig_forest()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -798,26 +804,26 @@ sequenceDiagram
     P243-->>- P2: return
     P2->>+ P244: calls
     P244-->>- P2: return
-    P1->>+ P245: calls
-    P245-->>- P1: return
-    P1->>+ P246: calls
-    P246-->>- P1: return
-    P1->>+ P247: calls
-    P247-->>- P1: return
-    P1->>+ P0: calls
-    P0-->>- P1: return
-    P1->>+ P248: calls
-    P248-->>- P1: return
-    P1->>+ P249: calls
-    P249-->>- P1: return
-    P1->>+ P250: calls
-    P250-->>- P1: return
+    P2->>+ P245: calls
+    P245-->>- P2: return
+    P2->>+ P246: calls
+    P246-->>- P2: return
+    P2->>+ P247: calls
+    P247-->>- P2: return
+    P2->>+ P248: calls
+    P248-->>- P2: return
+    P2->>+ P249: calls
+    P249-->>- P2: return
+    P2->>+ P250: calls
+    P250-->>- P2: return
     P1->>+ P251: calls
     P251-->>- P1: return
     P1->>+ P252: calls
     P252-->>- P1: return
     P1->>+ P253: calls
     P253-->>- P1: return
+    P1->>+ P0: calls
+    P0-->>- P1: return
     P1->>+ P254: calls
     P254-->>- P1: return
     P1->>+ P255: calls
@@ -832,8 +838,6 @@ sequenceDiagram
     P259-->>- P1: return
     P1->>+ P260: calls
     P260-->>- P1: return
-    P1->>+ P144: calls
-    P144-->>- P1: return
     P1->>+ P261: calls
     P261-->>- P1: return
     P1->>+ P262: calls
@@ -846,6 +850,8 @@ sequenceDiagram
     P265-->>- P1: return
     P1->>+ P266: calls
     P266-->>- P1: return
+    P1->>+ P148: calls
+    P148-->>- P1: return
     P1->>+ P267: calls
     P267-->>- P1: return
     P1->>+ P268: calls
@@ -864,80 +870,84 @@ sequenceDiagram
     P274-->>- P1: return
     P1->>+ P275: calls
     P275-->>- P1: return
-    P0->>+ P276: calls
-    P276-->>- P0: return
-    P0->>+ P8: calls
-    P8-->>- P0: return
-    P0->>+ P277: calls
-    P277-->>- P0: return
-    P0->>+ P11: calls
-    P11-->>- P0: return
-    P0->>+ P12: calls
-    P12-->>- P0: return
-    P0->>+ P17: calls
-    P17-->>- P0: return
-    P0->>+ P21: calls
-    P21-->>- P0: return
-    P0->>+ P22: calls
-    P22-->>- P0: return
-    P0->>+ P24: calls
-    P24-->>- P0: return
-    P0->>+ P278: calls
-    P278-->>- P0: return
-    P0->>+ P279: calls
-    P279-->>- P0: return
-    P0->>+ P280: calls
-    P280-->>- P0: return
-    P0->>+ P281: calls
-    P281-->>- P0: return
-    P0->>+ P77: calls
-    P77-->>- P0: return
+    P1->>+ P276: calls
+    P276-->>- P1: return
+    P1->>+ P277: calls
+    P277-->>- P1: return
+    P1->>+ P278: calls
+    P278-->>- P1: return
+    P1->>+ P279: calls
+    P279-->>- P1: return
+    P1->>+ P280: calls
+    P280-->>- P1: return
+    P1->>+ P281: calls
+    P281-->>- P1: return
     P0->>+ P282: calls
     P282-->>- P0: return
+    P0->>+ P7: calls
+    P7-->>- P0: return
+    P0->>+ P9: calls
+    P9-->>- P0: return
     P0->>+ P283: calls
     P283-->>- P0: return
+    P0->>+ P12: calls
+    P12-->>- P0: return
+    P0->>+ P13: calls
+    P13-->>- P0: return
+    P0->>+ P18: calls
+    P18-->>- P0: return
+    P0->>+ P22: calls
+    P22-->>- P0: return
+    P0->>+ P23: calls
+    P23-->>- P0: return
+    P0->>+ P25: calls
+    P25-->>- P0: return
+    P0->>+ P27: calls
+    P27-->>- P0: return
     P0->>+ P284: calls
     P284-->>- P0: return
     P0->>+ P285: calls
     P285-->>- P0: return
-    P0->>+ P255: calls
-    P255-->>- P0: return
     P0->>+ P286: calls
     P286-->>- P0: return
     P0->>+ P287: calls
     P287-->>- P0: return
-    P0->>+ P120: calls
-    P120-->>- P0: return
-    P0->>+ P259: calls
-    P259-->>- P0: return
+    P0->>+ P81: calls
+    P81-->>- P0: return
     P0->>+ P288: calls
     P288-->>- P0: return
     P0->>+ P289: calls
     P289-->>- P0: return
-    P0->>+ P185: calls
-    P185-->>- P0: return
-    P0->>+ P186: calls
-    P186-->>- P0: return
-    P0->>+ P187: calls
-    P187-->>- P0: return
-    P0->>+ P188: calls
-    P188-->>- P0: return
-    P0->>+ P189: calls
-    P189-->>- P0: return
-    P0->>+ P190: calls
-    P190-->>- P0: return
     P0->>+ P290: calls
     P290-->>- P0: return
     P0->>+ P291: calls
     P291-->>- P0: return
+    P0->>+ P261: calls
+    P261-->>- P0: return
     P0->>+ P292: calls
     P292-->>- P0: return
     P0->>+ P293: calls
     P293-->>- P0: return
+    P0->>+ P124: calls
+    P124-->>- P0: return
+    P0->>+ P265: calls
+    P265-->>- P0: return
     P0->>+ P294: calls
     P294-->>- P0: return
     P0->>+ P295: calls
     P295-->>- P0: return
+    P0->>+ P189: calls
+    P189-->>- P0: return
+    P0->>+ P190: calls
+    P190-->>- P0: return
+    P0->>+ P191: calls
+    P191-->>- P0: return
+    P0->>+ P192: calls
+    P192-->>- P0: return
+    P0->>+ P193: calls
+    P193-->>- P0: return
+    P0->>+ P194: calls
+    P194-->>- P0: return
     P0->>+ P296: calls
     P296-->>- P0: return
     P0->>+ P297: calls
@@ -950,6 +960,18 @@ sequenceDiagram
     P300-->>- P0: return
     P0->>+ P301: calls
     P301-->>- P0: return
+    P0->>+ P302: calls
+    P302-->>- P0: return
+    P0->>+ P303: calls
+    P303-->>- P0: return
+    P0->>+ P304: calls
+    P304-->>- P0: return
+    P0->>+ P305: calls
+    P305-->>- P0: return
+    P0->>+ P306: calls
+    P306-->>- P0: return
+    P0->>+ P307: calls
+    P307-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -957,6 +979,7 @@ sequenceDiagram
 ### calls
 - [[build()]] `INFERRED`
 - [[close()]] `INFERRED`
+- [[prepare()]] `INFERRED`
 - [[run()]] `INFERRED`
 - [[make_fixture()]] `INFERRED`
 - [[train()]] `INFERRED`
@@ -965,6 +988,7 @@ sequenceDiagram
 - [[main()]] `INFERRED`
 - [[export_evaluation_artifacts()]] `INFERRED`
 - [[cmd_patches()]] `INFERRED`
+- [[train()]] `INFERRED`
 - [[make_hercules_fixture()]] `INFERRED`
 - [[measure()]] `INFERRED`
 - [[main()]] `INFERRED`
@@ -973,8 +997,6 @@ sequenceDiagram
 - [[annotate()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
-- [[main()]] `INFERRED`
-- [[test_evaluate_rejects_backbone_stub_mismatch()]] `INFERRED`
 
 ### contains
 - [[pc_figures.py]] `EXTRACTED`

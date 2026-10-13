@@ -26,6 +26,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .label_times import image_center_time
+else:
+    try:
+        from label_times import image_center_time
+    except ModuleNotFoundError:
+        from scripts.field.label_times import image_center_time
+
 HERE = Path(__file__).resolve().parent
 LABELS = ('Mz', 'Mz_1_15', 'Momega', 'E_batt_J', 'E_batt_drive_J', 'E_motor_J', 'T_s', 'v_wheel', 'v_ref', 'dV_wheel',
           'roll_max_deg', 'pitch_max_deg', 'pitch_mean_deg', 'dheading_deg')
@@ -64,7 +72,7 @@ def main():
         s = dict(domain='real', session=a.session, site_id=blk, run_id=blk, split='train', platform='Jackal_j100_0751', terrain=a.surface,
                  stretch=r['run'], patch_id=pid, image=views[0]['image'], patch_sha256=views[0]['patch_sha256'],
                  source_image_sha256=views[0]['source_image_sha256'], camera_distance_m=views[0]['distance_m'], views=views,
-                 xy_yaw=[float(r['x']), float(r['y']), float(r['yaw'])], t=(float(r['t_start']) + float(r['t_end'])) / 2,
+                 xy_yaw=[float(r['x']), float(r['y']), float(r['yaw'])], t=image_center_time(r),
                  patch_size_m=1.5, label_band_hz=[1.0, 20.0], flag_turning=int(r['flag_turning']), view_source='ugv_front_d435_bev')
         for k in LABELS:
             if r.get(k, '') != '':

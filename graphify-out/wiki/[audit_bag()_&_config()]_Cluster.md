@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (23 connections)
+- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (24 connections)
 - [test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L1) (18 connections)
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (12 connections)
@@ -55,8 +55,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 149 (65%)
-- INFERRED: 82 (35%)
+- EXTRACTED: 149 (64%)
+- INFERRED: 83 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

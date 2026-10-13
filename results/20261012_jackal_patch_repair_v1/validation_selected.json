@@ -1,0 +1,434 @@
+[
+  {
+    "model": "dinov3",
+    "scale_m": 0.5,
+    "arm": "front_perspective",
+    "metric": "Mz",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.38447498252969897,
+    "rmse": 0.37780761493176834,
+    "constant_rmse": 0.511708544706983,
+    "surface_rmse": 0.4441861138066806,
+    "relative_to_constant": 0.261674211150587,
+    "versus_constant": {
+      "delta": -0.13390092977521467,
+      "ci95": [
+        -0.30734822411913915,
+        -0.008785668670102192
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.06637849887491226,
+      "ci95": [
+        -0.09108406644573197,
+        -0.020138937987523836
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.09902133176437655,
+    "prediction_std": 0.15852899023828096,
+    "pearson_r": 0.681602822533877,
+    "prediction_mean": 0.5255842621364041,
+    "label_mean": 0.7555279774976107
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 0.5,
+    "arm": "front_perspective",
+    "metric": "Mz",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.18405402340507504,
+    "rmse": 0.24170510880665047,
+    "constant_rmse": 0.1965590511024741,
+    "surface_rmse": 0.1965590511024741,
+    "relative_to_constant": -0.2296819070450229,
+    "versus_constant": {
+      "delta": 0.04514605770417637,
+      "ci95": [
+        -0.09633402196611504,
+        0.10685972855006899
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": 0.04514605770417637,
+      "ci95": [
+        -0.09633402196611504,
+        0.10685972855006899
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.09902133176437655,
+    "prediction_std": 0.07008008125219013,
+    "pearson_r": 0.07250464098948467,
+    "prediction_mean": 0.6334870289628131,
+    "label_mean": 0.4868423442319879
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 0.5,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.03935930859838931,
+    "rmse": 0.038396083820860724,
+    "constant_rmse": 0.04755638845215376,
+    "surface_rmse": 0.04588945830076906,
+    "relative_to_constant": 0.19261985464916387,
+    "versus_constant": {
+      "delta": -0.009160304631293033,
+      "ci95": [
+        -0.014862108129541904,
+        0.014078244951718472
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.007493374479908339,
+      "ci95": [
+        -0.012297951945627973,
+        0.011235658887906674
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.011078453129042744,
+    "prediction_std": 0.019450261906051182,
+    "pearson_r": 0.38781581645501556,
+    "prediction_mean": 0.09492816351185998,
+    "label_mean": 0.10678460918932982
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 0.5,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.05250024584086311,
+    "rmse": 0.10859165530347688,
+    "constant_rmse": 0.11827340951194133,
+    "surface_rmse": 0.11827340951194133,
+    "relative_to_constant": 0.08185909452020113,
+    "versus_constant": {
+      "delta": -0.009681754208464455,
+      "ci95": [
+        -0.011250284230549523,
+        -0.005815763399893023
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": -0.009681754208464455,
+      "ci95": [
+        -0.011250284230549523,
+        -0.005815763399893023
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.011078453129042744,
+    "prediction_std": 0.007770026474223921,
+    "pearson_r": -0.18987311685346478,
+    "prediction_mean": 0.09215742309087435,
+    "label_mean": 0.1860754151967936
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 1.0,
+    "arm": "front_perspective",
+    "metric": "Mz",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.33741441717799214,
+    "rmse": 0.36652516533180857,
+    "constant_rmse": 0.4778085261593975,
+    "surface_rmse": 0.4101413482755105,
+    "relative_to_constant": 0.2329036731974613,
+    "versus_constant": {
+      "delta": -0.11128336082758894,
+      "ci95": [
+        -0.2042033832468455,
+        -0.001525141306721392
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.04361618294370195,
+      "ci95": [
+        -0.06194745624066572,
+        0.014588528852222615
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.07714715474045115,
+    "prediction_std": 0.13156789717024348,
+    "pearson_r": 0.7957240398091268,
+    "prediction_mean": 0.49441856864474104,
+    "label_mean": 0.7661373576398866
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 1.0,
+    "arm": "front_perspective",
+    "metric": "Mz",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.17328608775687418,
+    "rmse": 0.2316258688555776,
+    "constant_rmse": 0.18763524364779818,
+    "surface_rmse": 0.18763524364779818,
+    "relative_to_constant": -0.23444756087695473,
+    "versus_constant": {
+      "delta": 0.04399062520777941,
+      "ci95": [
+        -0.11066318636439351,
+        0.11565888320500828
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": 0.04399062520777941,
+      "ci95": [
+        -0.11066318636439351,
+        0.11565888320500828
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.07714715474045115,
+    "prediction_std": 0.047726635290914754,
+    "pearson_r": -0.022976652989533337,
+    "prediction_mean": 0.6445853062509563,
+    "label_mean": 0.4997937570315503
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 1.0,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.030606307432308032,
+    "rmse": 0.028480528983944164,
+    "constant_rmse": 0.039166617207650065,
+    "surface_rmse": 0.03673675800408554,
+    "relative_to_constant": 0.2728366396069223,
+    "versus_constant": {
+      "delta": -0.0106860882237059,
+      "ci95": [
+        -0.017363814189471104,
+        0.006339145755105816
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.008256229020141375,
+      "ci95": [
+        -0.01354004371561935,
+        0.0026435910544326535
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.008587972322751289,
+    "prediction_std": 0.01604392160885708,
+    "pearson_r": 0.6242701970902063,
+    "prediction_mean": 0.08974795252261725,
+    "label_mean": 0.10491623588037913
+  },
+  {
+    "model": "dinov3",
+    "scale_m": 1.0,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.04201599400883315,
+    "rmse": 0.08894196223392835,
+    "constant_rmse": 0.10687737644988075,
+    "surface_rmse": 0.10687737644988075,
+    "relative_to_constant": 0.16781300974732538,
+    "versus_constant": {
+      "delta": -0.017935414215952405,
+      "ci95": [
+        -0.020621692098320987,
+        -0.011991571208202184
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": -0.017935414215952405,
+      "ci95": [
+        -0.020621692098320987,
+        -0.011991571208202184
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.008587972322751289,
+    "prediction_std": 0.0071346830129204305,
+    "pearson_r": -0.3024352346079447,
+    "prediction_mean": 0.10185248904273093,
+    "label_mean": 0.17874919045504045
+  },
+  {
+    "model": "resnet18",
+    "scale_m": 1.5,
+    "arm": "front_bev",
+    "metric": "Mz",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.31821991423340706,
+    "rmse": 0.3497295050396784,
+    "constant_rmse": 0.4587044771847421,
+    "surface_rmse": 0.3825571058416903,
+    "relative_to_constant": 0.23757119793965797,
+    "versus_constant": {
+      "delta": -0.10897497214506369,
+      "ci95": [
+        -0.3629982163614982,
+        0.023804242151914165
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.03282760080201186,
+      "ci95": [
+        -0.12789489857724912,
+        0.006951369829713533
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.06673639034488031,
+    "prediction_std": 0.1527040780190608,
+    "pearson_r": 0.7045803425908027,
+    "prediction_mean": 0.5077597283282177,
+    "label_mean": 0.7650616852791943
+  },
+  {
+    "model": "resnet18",
+    "scale_m": 1.5,
+    "arm": "front_bev",
+    "metric": "Mz",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.15525489872355822,
+    "rmse": 0.17190089423024946,
+    "constant_rmse": 0.1674494902308738,
+    "surface_rmse": 0.1674494902308738,
+    "relative_to_constant": -0.02658356256109351,
+    "versus_constant": {
+      "delta": 0.004451403999375658,
+      "ci95": [
+        -0.08117344899741524,
+        0.07126119735783079
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": 0.004451403999375658,
+      "ci95": [
+        -0.08117344899741524,
+        0.07126119735783079
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.06673639034488031,
+    "prediction_std": 0.006839098312582717,
+    "pearson_r": 0.05475817743411968,
+    "prediction_mean": 0.5716862728969759,
+    "label_mean": 0.4974209011251101
+  },
+  {
+    "model": "resnet18",
+    "scale_m": 1.5,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "spatial_test",
+    "n": 14,
+    "label_std": 0.027158419553006304,
+    "rmse": 0.02334002005944663,
+    "constant_rmse": 0.03600761799091657,
+    "surface_rmse": 0.032607287359423365,
+    "relative_to_constant": 0.35180327492547603,
+    "versus_constant": {
+      "delta": -0.012667597931469939,
+      "ci95": [
+        -0.018665658512408135,
+        0.002402732471236747
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "versus_surface": {
+      "delta": -0.009267267299976734,
+      "ci95": [
+        -0.014030586496555402,
+        0.001739218043937809
+      ],
+      "groups": 3,
+      "interpretation": "descriptive only"
+    },
+    "mean_validation_rmse": 0.007390050765606399,
+    "prediction_std": 0.015891452331201986,
+    "pearson_r": 0.7636964319997664,
+    "prediction_mean": 0.0893928348677455,
+    "label_mean": 0.10401613879437639
+  },
+  {
+    "model": "resnet18",
+    "scale_m": 1.5,
+    "arm": "front_perspective",
+    "metric": "Momega",
+    "test": "external_test",
+    "n": 39,
+    "label_std": 0.038246306860333576,
+    "rmse": 0.09598971155465562,
+    "constant_rmse": 0.10408702572456882,
+    "surface_rmse": 0.10408702572456882,
+    "relative_to_constant": 0.07779369343629827,
+    "versus_constant": {
+      "delta": -0.008097314169913203,
+      "ci95": [
+        -0.00934936844310543,
+        -0.007830478639374736
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "versus_surface": {
+      "delta": -0.008097314169913203,
+      "ci95": [
+        -0.00934936844310543,
+        -0.007830478639374736
+      ],
+      "groups": 6,
+      "interpretation": "cluster bootstrap conditional on one split"
+    },
+    "mean_validation_rmse": 0.007390050765606399,
+    "prediction_std": 0.0010170701958952177,
+    "pearson_r": 0.18530013634215986,
+    "prediction_mean": 0.0890621250284468,
+    "label_mean": 0.17717924226671244
+  }
+]

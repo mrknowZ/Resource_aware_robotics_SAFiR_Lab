@@ -7,7 +7,7 @@
     },
     {
       "label": "FirstMotionWatchdog",
-      "risk": 0.615,
+      "risk": 0.614,
       "type": "CLASS"
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "label": "build()",
-      "risk": 0.397,
+      "risk": 0.396,
       "type": "FUNCTION"
     },
     {
@@ -27,10 +27,10 @@
     }
   ],
   "blast_radius": {
-    "OPEN": 196,
-    "path": 173,
-    "load()": 110,
-    "guard_outputs()": 109,
+    "OPEN": 199,
+    "path": 175,
+    "guard_outputs()": 114,
+    "load()": 111,
     "add_overwrite_argument()": 79
   }
 }

@@ -11,8 +11,10 @@ Preregistered in results/20261008_jackal_s3_drone_patches/PROTOCOL.md (Addendum 
    NEAR (2–5 m ahead) and FAR (5–10 m ahead), averaged over frames.
 4. Paper head (3 seeds) vs constant and surface type; J1 (40 m along-track blocks, 5 folds) and J3 (R1 -> R2);
    paired drone vs front; leak control (J1 test points > 10 m from training).
-Writes datasets/20261012_raw_image_dataset/{points.csv, features.npz, README.md} and
-results/20261012_raw_image_dataset/{RESULTS.md, results.json, rmse.png, run.log}.
+Endpoint-corrected version writes datasets/20261012_raw_image_dataset_endpoint_v2/ and
+results/20261012_raw_image_dataset_endpoint_v2/ (backbone suffix before endpoint_v2 when applicable).
+Historical uncorrected outputs remain unchanged. --reuse reads this version's cached features;
+--overwrite is required to replace an existing evaluation.
 """
 import csv
 import gzip
@@ -33,9 +35,9 @@ from build_odom_mosaic import frame_mappings  # noqa: E402
 from build_outdoor_patch_labels import read_table  # noqa: E402
 import front_camera_model as FCM  # noqa: E402
 from dino_whole_frame import REC, mlp_head, boot, dinov2, MEAN, STD, DEV, BACKBONE, PS as BPS  # noqa: E402
-from ml.terrain_costs.labels import compute_mz, compute_momega  # noqa: E402
+from ml.terrain_costs.windows import interval_labels  # noqa: E402
 
-SUF = '' if BACKBONE == 'dinov2' else '_' + BACKBONE
+SUF = ('' if BACKBONE == 'dinov2' else '_' + BACKBONE) + '_endpoint_v2'
 DS = ROOT / f'datasets/20261012_raw_image_dataset{SUF}'; OUT = ROOT / f'results/20261012_raw_image_dataset{SUF}'
 FH = 504 if BPS == 14 else 512                                                   # front image height: multiple of the stride
 TAB = {'s3r1': ROOT / 'datasets/field/20261007_jackal_outdoor_s3/20261007T212358Z_j100_0751_s3_clean_v1',
@@ -63,12 +65,12 @@ def track_points(rec, v5):
         px, py = np.interp(tc, t, x), np.interp(tc, t, y); h = float(np.interp(tc, t, yaw))
         d = np.hypot(vxy[:, 0] - px, vxy[:, 1] - py) if len(vxy) else np.array([np.inf])
         sur = vter[int(np.argmin(d))] if d.min() <= 0.6 else ''
-        half = (tb - ta) / 2
-        mz = float(np.ravel(compute_mz(im['az'], im['t'], fs, half, [tc], freq_band=(1.0, 20.0), smooth=False))[0])
-        mo = float(np.ravel(compute_momega(im['gx'], im['gy'], im['t'], half, [tc], smooth=False))[0])
+        labels = interval_labels(im['az'], im['gx'], im['gy'], im['t'], ta, tb, fs)
+        mz, mo = labels['Mz'], labels['Momega']
         pts.append(dict(point_id=f'{rec}_{len(pts):05d}', rec=rec, s_m=round(float(sk), 2), t=round(float(tc), 3), x=round(float(px), 3),
                         y=round(float(py), 3), heading=round(h, 4), Mz=round(mz, 5), Momega=round(mo, 5), steady=int(steady), surface=sur,
-                        block40=f'{rec}_{int(sk // 40):03d}', stretch10=f'{rec}_{int(sk // 10):04d}', speed=round(float(v.mean()), 3)))
+                        block40=f'{rec}_{int(sk // 40):03d}', stretch10=f'{rec}_{int(sk // 10):04d}', speed=round(float(v.mean()), 3),
+                        t_start=float(ta), t_end=float(tb), imu_center_t=labels['imu_center_t'], label_version='endpoint_v2'))
     return pts
 
 
@@ -159,6 +161,13 @@ def surface_pred(ytr, str_, ste):
 
 
 def main():
+    from output_safety import guard_outputs, consume_overwrite_flag
+    overwrite = consume_overwrite_flag()
+    reuse = '--reuse' in sys.argv and (DS / 'features.npz').exists()
+    targets = [OUT / 'results.json', OUT / 'RESULTS.md', OUT / 'rmse.png']
+    if not reuse:
+        targets += [DS / 'points.csv', DS / 'features.npz']
+    guard_outputs(targets, overwrite=overwrite)
     t0 = time.time(); DS.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     v5 = json.load(open(ROOT / 'datasets/20261011_prior_map_v5/dataset.json'))['samples']
     reuse = '--reuse' in sys.argv and (DS / 'features.npz').exists()

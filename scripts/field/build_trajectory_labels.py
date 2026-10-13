@@ -190,7 +190,10 @@ def main():
                 row = dict(session=a.session, run=R['pass_'], kind=R['kind'], surface=R['surface'], direction=R['direction'],
                            unit=k, s0_m=round(float(s0), 2), length_m=round(float(s1 - s0), 2),
                            t_start=round(float(ta), 3), t_end=round(float(tb), 3), T_s=round(float(tb - ta), 3))
-                row['x'], row['y'], row['yaw'] = (round(v, 3) for v in pose(tc))
+                spatial_center_t = float(np.interp((s0 + s1) / 2, s, t))
+                row['spatial_center_t'] = spatial_center_t
+                row['imu_center_t'] = float(tc)
+                row['x'], row['y'], row['yaw'] = (round(v, 3) for v in pose(spatial_center_t))
                 E = trapz_window(pw['t'], P_tot, ta, tb)
                 from ml.energy.status import energy_record, subtract_idle
                 drive_energy = subtract_idle(energy_record(E, 'terminal_VI_estimate'), P_idle, tb - ta)['joules']

@@ -9,6 +9,10 @@ Section III.
 
 ## What is here
 
+`windows.py` provides explicit closed-interval labels and refuses missing/gapped sensor intervals.
+It slices the measured [start,end] directly, so variable-speed spatial centres cannot shift the
+IMU window. Tests include an accelerating-motion fixture; fixtures are not terrain evidence.
+
 `labels.py` — pure functions, **numpy only**:
 
 | function | returns | formula |

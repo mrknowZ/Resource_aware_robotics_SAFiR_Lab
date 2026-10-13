@@ -259,3 +259,31 @@ Most problems have happened before; details in [`docs/knowledge_base/`](knowledg
 
 Still stuck: `rae status`, then the end of the Unreal log (`~/hercules_ws/launcher_logs/` for the
 editor, `experiments/<stamp>_sim_start/unreal.log` for the standalone simulator), then the knowledge base.
+
+## Offline Jackal patch/window study (2026-10-12)
+
+From the repository root, using a fresh tag:
+
+```bash
+rae jackal-study prepare --tag 20261012_jackal_patch_repair_v1
+rae jackal-study train --tag 20261012_jackal_patch_repair_v1
+rae jackal-study report --tag 20261012_jackal_patch_repair_v1
+```
+
+Prepare freezes the protocol before labels and training; train requires matching options and uses
+CUDA. Existing preparation/training destinations are refused. Inspect `DATA_CHECK.json` and
+`paired_crops.jpg` before training. Default study: 0.5/1/1.5 m, three views, ResNet18/DINOv2/DINOv3,
+Mz/Momega, three seeds, 60 epochs. Outputs: `datasets/<tag>/`, `results/<tag>/`, `models/<tag>/`.
+This is an offline exploratory comparison; estimated calibration and sparse held-out terrain remain
+limitations. It never connects to a physical robot.
+
+If validation is still improving at the frozen-head epoch limit, preserve the original fits and
+declare a validation-guided extension before inspecting test scores:
+
+```bash
+rae jackal-study extend --tag 20261012_jackal_patch_repair_v1 --head-epochs 600
+rae jackal-study report --tag 20261012_jackal_patch_repair_v1 --use-head-extension --head-epochs 600
+```
+
+The extension uses new fit/checkpoint folders; it is an explicit protocol amendment. The recorded
+12 Oct run used this extension. Do not rerun a completed tag as a fresh experiment.
