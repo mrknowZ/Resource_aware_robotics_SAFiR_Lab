@@ -20,6 +20,7 @@ from ml.costmap import multiobjective as mo  # noqa: E402
 E = ROOT / 'results/20261002_paper_completion/e4_fig5'; O = Path(__file__).resolve().parent
 PLANS = {'Mz': E / 'plan_Mz', 'Momega': E / 'plan_Momega', 'Mp_sim': E / 'plan_Mp_sim', 'traversability': O / 'plan_traversability'}
 COL = {'shortest': '#ffffff', 'Mz': '#00e5ff', 'Momega': '#39ff14', 'Mp_sim': '#ffd400', 'traversability': '#ff2d55'}
+TRAV_DRIVES = ['experiments/20261013_002850_trv_trav02_capture', 'experiments/20261013_003057_trv_trav03_capture']
 LAB = {'shortest': 'base (shortest)', 'Mz': 'Mz', 'Momega': 'Momega', 'Mp_sim': 'Mpsim', 'traversability': 'Traversability (Mz + Momega)'}
 
 
@@ -78,8 +79,10 @@ def main():
         k = {'base': 'shortest', 'Mz': 'Mz', 'Momega': 'Momega', 'Mpsim': 'Mp_sim'}[next(t for t in ('Momega', 'Mpsim', 'base', 'Mz') if Path(d['capture']).name.split('_e4_')[1].startswith(t))]
         p = np.loadtxt(ROOT / d['capture'] / 'Husky1/pose_world_frame.txt', usecols=(1, 2))   # columns: N, E
         ax.plot(p[:, 1], p[:, 0], color=COL[k], lw=1.6, label=None if k in done else f'{LAB[k]} (driven ×3)'); done.add(k)
-    t = np.asarray(paths['traversability']); ax.plot(t[:, 0], t[:, 1], color=COL['traversability'], lw=3.2, ls=(0, (6, 3)),
-                                                    label='Traversability Mz + Momega (planned, not driven)')
+    for i, cap in enumerate(TRAV_DRIVES):   # traversability path DRIVEN on 13 Oct (rebuilt field E)
+        p = np.loadtxt(ROOT / cap / 'Husky1/pose_world_frame.txt', usecols=(1, 2))
+        ax.plot(p[:, 1], p[:, 0], color=COL['traversability'], lw=2.6,
+                label=f'Traversability Mz + Momega (driven ×{len(TRAV_DRIVES)})' if i == 0 else None)
     ax.set_xlim(-6, 50); ax.set_ylim(-292, -262); ax.set_xlabel('East (m)'); ax.set_ylabel('North (m)')
     ax.legend(loc='lower right', fontsize=8, framealpha=0.85); fig.colorbar(im, ax=ax, fraction=0.035, label='predicted Mz')
     fig.savefig(O / 'fig5_with_traversability.png', dpi=110); plt.close(fig)

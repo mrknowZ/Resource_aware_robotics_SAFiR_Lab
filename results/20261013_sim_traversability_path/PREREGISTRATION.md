@@ -12,3 +12,9 @@ Pass rules (all three needed):
 3. Traversability path (mean of 3) within 10 % of the best measured single-metric path from E4 on both metrics:
    Mz x m <= 1.10 x 0.043 = 0.0473 and Momega x m <= 1.10 x 0.465 = 0.512 (E4 Momega path; values from E4_REPORT.md).
    Rule 3 compares with drives from 2 Oct (another simulator session): a FAIL by a small margin is reported as such.
+
+## Amendment (04:29Z, before any drive was analysed) — user: "I only need the traversable path"
+Drives changed to 3 traversability drives only (run 2 already driving, then 2 more); the remaining baseline drives are
+cancelled. Rule 2 now compares each traversability drive with the mean of the 4 recorded baseline drives on field E
+(E4: 18.63 / 24.51 / 18.95 Mz·m and 5.58 / 6.37 / 5.59 Momega·m; plus today's run 1), not a same-round baseline.
+Rules 1 and 3 unchanged.
