@@ -1,0 +1,52 @@
+digraph G {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.5, fontname="DejaVu Sans", fontsize=14, pad=0.25, newrank=true, compound=true];
+  node [shape=box, fontname="DejaVu Sans", fontsize=13, margin="0.16,0.07", color="#0e1e35", penwidth=1.4];
+  edge [color="#0e1e35", penwidth=1.4, arrowsize=0.8];
+  uav [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>UAV aerial image</B></TD></TR></TABLE>>];
+  ref [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Reference path + speed</B></TD></TR></TABLE>>];
+  rob [fillcolor="#e6ecf6", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Robot: Jackal</B></TD></TR></TABLE>>];
+  sen [fillcolor="#e6ecf6", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Sensors</B></TD></TR></TABLE>>];
+  seg [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(b) 1.5 m patches along the path</B></TD></TR></TABLE>>];
+  enc [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Visual encoder</B></TD></TR><TR><TD><B>ResNet18 · DINOv2 · DINOv3</B></TD></TR></TABLE>>];
+  hv [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Vibration Mz</B></TD></TR><TR><TD><B>Bumpiness Mω</B></TD></TR></TABLE>>];
+  he [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Energy</B></TD></TR></TABLE>>];
+  hp [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Speed loss ΔV</B></TD></TR><TR><TD><B>Tilt / slope</B></TD></TR></TABLE>>];
+  geo [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>LiDAR geometry</B></TD></TR><TR><TD><B>Area · obstacle distance</B></TD></TR></TABLE>>];
+  agg [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(d) Sum along the path</B></TD></TR><TR><TD><B>Time · energy · traversability · risk · area</B></TD></TR></TABLE>>];
+  plan [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(e) Multi-objective planner</B></TD></TR><TR><TD><B>Pareto + mission weights → one path</B></TD></TR></TABLE>>];
+  exe [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(f) Drive the path</B></TD></TR><TR><TD><B>Sim: pure pursuit ✓ · Real: Nav2 (planned)</B></TD></TR></TABLE>>];
+  mi [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>IMU</B></TD></TR><TR><TD><B>Mz · Mω · tilt</B></TD></TR></TABLE>>];
+  ml [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>LiDAR</B></TD></TR><TR><TD><B>Obstacle distance · area</B></TD></TR></TABLE>>];
+  mt [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Pose / time</B></TD></TR><TR><TD><B>Time ✓ · speed loss (planned)</B></TD></TR></TABLE>>];
+  me [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Battery + motors</B></TD></TR><TR><TD><B>Energy</B></TD></TR></TABLE>>];
+  ev [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(h) Evaluation</B></TD></TR><TR><TD><B>Predicted vs measured</B></TD></TR></TABLE>>];
+  subgraph cluster_in { label=<<B>(a) Inputs</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; uav ref rob sen; }
+  subgraph cluster_pred { label=<<B>(c) Prediction per patch (from the UAV image)</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; enc hv he hp geo; }
+  subgraph cluster_meas { label=<<B>(g) Measured by the robot = training labels</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; mi ml mt me; }
+  {rank=same; uav; ref; rob; sen;}
+  {rank=same; hv; he; hp; geo;}
+  {rank=same; mi; ml; mt; me;}
+  uav -> seg; ref -> seg;
+  seg -> enc; seg -> geo;
+  enc -> hv; enc -> he; enc -> hp;
+  hv -> agg; he -> agg; hp -> agg; geo -> agg;
+  agg -> plan; plan -> exe;
+  exe -> mi; exe -> ml; exe -> mt; exe -> me;
+  mi -> ev; ml -> ev; mt -> ev; me -> ev;
+  sen -> mi [style=invis];
+  uav -> ref -> rob -> sen [style=invis];
+  hv -> he -> hp -> geo [style=invis];
+  mi -> ml -> mt -> me [style=invis];
+  mi -> hv [color="#b8902a", penwidth=2.4, constraint=false];
+  me -> he [color="#b8902a", penwidth=2.4, constraint=false];
+  mt -> hp [color="#b8902a", penwidth=2.4, constraint=false, style=dashed];
+  subgraph cluster_leg { label=<<B>Status 13 Oct 2026</B>>; style="rounded"; color="#9aa5b8"; fontsize=12; margin=8;
+    l1 [style="rounded,filled", fillcolor="#dcefe3", label=<<B>Done</B>>, fontsize=12];
+    l2 [style="rounded,filled", fillcolor="#fcebcb", label=<<B>Partly done</B>>, fontsize=12];
+    l3 [style="rounded,dashed,filled", fillcolor="#ffffff", label=<<B>Planned</B>>, fontsize=12];
+    l4 [style="rounded,filled", fillcolor="#e6ecf6", label=<<B>Fixed</B>>, fontsize=12];
+    l5 [shape=plaintext, label=<<FONT COLOR="#b8902a"><B>━━▶  Robot measurements train the model</B></FONT>>, fontsize=12];
+    {rank=same; l1; l2; l3; l4; l5;}
+    l1 -> l2 -> l3 -> l4 -> l5 [style=invis]; }
+  ev -> l3 [style=invis];
+}
