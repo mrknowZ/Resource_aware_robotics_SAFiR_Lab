@@ -382,3 +382,9 @@
   Jackal, 1.56 mm/px). The robot sits on the road it drives on: skipping its box removes the road — fill the box with
   neighbouring ground instead (`--fill`).
 - **Evidence:** `results/20261013_dji0012_unseen_filled/RESULTS.md`. No labels: not a test error.
+
+## Paper Fig. 3 on the real Jackal (depth-measured mount, 3 seeds) (2026-10-13)
+- Front-camera error grows with distance; drone (same patches) stays flat. Drone reliably better only at 7–9.5 m
+  (Mz +16.7 % [+2.9, +32.1], Mω +15.4 % [+9.5, +33.6]); 2–7 m no reliable difference. The far bin is small (104 views).
+- Explains Table I: it used 2–5 m patches, where the front camera is at its best.
+- Evidence: `results/20261013_fig3_distance/FIG3.md`.
