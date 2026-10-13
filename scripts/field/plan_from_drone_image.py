@@ -11,6 +11,7 @@ single-frame session-3 point features measured against OTHER 40 m blocks (same p
 outside-image cells are impassable.
 Routes: Dijkstra (ml/costmap, feasibility gate) per metric between --start and --goal (pixels of the input image);
 baseline = shortest path over known cells.
+Also writes maps_<tag>.npz (predicted maps, known mask, start/goal cells) for multiobjective_drone_routes.py.
 Usage: plan_from_drone_image.py --image JPG [--mask PNG] --m-per-px 0.015 --start X Y --goal X Y --out DIR [--tag T]
 """
 import argparse
@@ -176,6 +177,9 @@ def main():
     for name, path in routes.items():
         L = float(sum(np.hypot(*np.subtract(path[i + 1], path[i])) for i in range(len(path) - 1)) * cell)
         info[name] = dict(length_m=round(L, 1), **{f'mean_pred_{k}': round(float(np.nanmean([pred[k][rc] for rc in path])), 4) for k, _, _ in METRICS})
+    # ---------- predicted maps for the multi-objective choice (scripts/field/multiobjective_drone_routes.py)
+    np.savez_compressed(out / f'maps_{tag}.npz', known=known, known_true=known_true, full=full, cell_m=cell, px_per_cell=PS / f,
+                        start=np.array(st), goal=np.array(gl), image=a.image, **{f'pred_{k}': pred[k].astype(np.float32) for k, _, _ in METRICS})
     # ---------- the route the robot really drove, scored by the same model
     if a.actual_path:
         ap_px = np.array(json.load(open(a.actual_path))); cells = sorted({g(xy_) for xy_ in ap_px}, key=lambda rc: 0)

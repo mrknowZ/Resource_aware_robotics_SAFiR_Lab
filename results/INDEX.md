@@ -66,7 +66,7 @@ Columns:
 | `20261001_outcome_labels_existing` | 2026-10-01 | Outcome labels from existing simulator drives — Step 1 of the trajectory-outcome plan (2026-10-01) [RESULTS.md] | exploratory, artefact | 20/20 | no |
 | `20261001_step2_brake_logging` | 2026-10-01 | Step 2 of the trajectory-outcome plan: control log, LiDAR logging, braking (simulation, 2026-10-01) [RESULTS.md] | artefact | 10/10 | no |
 | `20261001_step3_outcome_drives` | 2026-10-01 | no summary file | - | 16/18 | no |
-| `20261002_paper_completion` | 2026-10-02 | no summary file | - | 883/5585 | no |
+| `20261002_paper_completion` | 2026-10-02 | no summary file | - | 887/5585 | no |
 | `20261002_second_location` | 2026-10-02 | Replication at a second location on Rural Australia — 2026-10-02 [RESULTS.md] | artefact | 191/198 | no |
 | `20261002_third_location` | 2026-10-02 | Replication at a third location on Rural Australia (Location D) — 2026-10-02 [RESULTS.md] | - | 200/206 | no |
 | `20261003_blur_investigation` | 2026-10-03 | no summary file | - | 56/189 | no |
@@ -76,7 +76,7 @@ Columns:
 | `20261004_jackal_field_inspection` | 2026-10-04 | no summary file | - | 57/57 | no |
 | `20261004_jackal_s1_s2_labels` | 2026-10-04 | Real Jackal labels, session 1 (asphalt) + session 2 (grass) — supervisor's input/output list [README.md] | - | 12/12 | yes |
 | `20261004_presentation` | 2026-10-04 | no summary file | - | 4/4 | no |
-| `20261005_week08_presentation` | 2026-10-05 | Week-8 presentation (template: Ali_sher_Week_07.pptx) [README.md] | - | 91/92 | yes |
+| `20261005_week08_presentation` | 2026-10-05 | Week-8 presentation (template: Ali_sher_Week_07.pptx) [README.md] | - | 92/92 | yes |
 | `20261006_area_definition` | 2026-10-06 | One discovered-area definition for the next trajectory test (2026-10-06) [README.md] | - | 12/16 | yes |
 | `20261006_battery_model` | 2026-10-06 | Battery model: Jackal fit and leave-one-session-out validation (2026-10-06) [RESULTS.md] | - | 6/6 | no |
 | `20261006_docs_update` | 2026-10-06 | no summary file | - | 1/1 | no |
@@ -99,14 +99,15 @@ Columns:
 | `20261009_s3_verification` | 2026-10-09 | no summary file | - | 29/29 | no |
 | `20261010_energy_telemetry_audit` | 2026-10-10 | Real Jackal energy telemetry — evidence audit, 2026-10-10 EDT [README.md] | - | 1/1 | yes |
 | `20261010_lidar_mz_readiness` | 2026-10-10 | Real LiDAR → Mz readiness audit — 2026-10-10 EDT [README.md] | - | 6/6 | yes |
-| `20261010_s3_deployment` | 2026-10-10 | no summary file | - | 35/42 | no |
+| `20261010_s3_deployment` | 2026-10-10 | no summary file | - | 37/42 | no |
 | `20261010_s3_figures` | 2026-10-10 | no summary file | - | 9/9 | no |
 | `20261010_s3_front_camera` | 2026-10-10 | Results — paper Table I, Fig. 3 and Fig. 4 on REAL Jackal data (session 3), trained 2026-10-10 [RESULTS.md] | - | 195/978 | no |
 | `20261010_s3_geometry` | 2026-10-10 | no summary file | - | 4/4 | no |
 | `20261010_s3_route_level` | 2026-10-10 | Route-level predictions and exploratory drone slope (Addendum F, parts 2–3) — REAL data [RESULTS.md] | exploratory | 2/2 | no |
 | `20261011_camera_calibration_check` | 2026-10-11 | 20261011_camera_calibration_check [README.md] | - | 5/5 | yes |
 | `20261011_camera_from_depth` | 2026-10-11 | 20261011_camera_from_depth [README.md] | - | 3/3 | yes |
-| `20261011_clean_label_retrain` | 2026-10-11 | Clean-label retraining (Addendum J) — REAL Jackal [RESULTS.md] | - | 0/293 | yes |
+| `20261011_clean_label_retrain` | 2026-10-11 | Clean-label retraining (Addendum J) — REAL Jackal [RESULTS.md] | - | 65/293 | yes |
+| `20261011_code_health_audit` | 2026-10-11 | Code health audit — 2026-10-11 [README.md] | - | 32/3390 | yes |
 | `20261011_data_audit` | 2026-10-11 | 20261011_data_audit: **What:** Audit of all three real sessions: stream timing, camera/odometry vs IMU lag, site overlap, label repeatability, LiDAR mount, BEV content. [README.md] | - | 14/14 | yes |
 | `20261011_energy_audit` | 2026-10-11 | C4 energy telemetry audit — REAL Jackal j100_0751, sessions 1–3 (2026-10-11) [README.md] | - | 2/2 | yes |
 | `20261011_final_report` | 2026-10-11 | 20261011_final_report: **What:** Draft final report of the project (real-data results), for the supervisor. [README.md] | - | 3/3 | yes |
@@ -116,10 +117,27 @@ Columns:
 | `20261011_outcome_labels` | 2026-10-11 | 20261011_outcome_labels: **What:** Per-segment and per-patch outcome labels for all four recordings, with LiDAR obstacle distance and discovered area. [README.md] | - | 14/18 | yes |
 | `20261011_planner_cross_day` | 2026-10-11 | Planner evaluated with outcomes MEASURED on other days (REAL, offline) [RESULTS.md] | - | 3/3 | yes |
 | `20261011_prior_map_cross_day` | 2026-10-11 | Prior-map cross-day test (Addendum I) — REAL Jackal, 2026-10-11 [RESULTS.md] | - | 61/124 | yes |
-| `20261011_repeatability` | 2026-10-11 | Same spot, different vibration: is it the driving? (REAL, within-day pairs) [RESULTS.md] | artefact | 0/4 | yes |
+| `20261011_repeatability` | 2026-10-11 | Same spot, different vibration: is it the driving? (REAL, within-day pairs) [RESULTS.md] | artefact | 4/4 | yes |
 | `20261011_route_test_prep` | 2026-10-11 | 20261011_route_test_prep: **What:** C5 preparation: shortest vs drone-prior route sheet after an offline safety gate (nothing sent to a robot). [README.md] | - | 3/3 | yes |
 | `20261011_session_registration` | 2026-10-11 | 20261011_session_registration [README.md] | - | 40/40 | yes |
+| `20261011_slope_check` | 2026-10-11 | Does slope explain "same spot, different vibration"? (REAL) [RESULTS.md] | - | 3/3 | yes |
 | `20261011_status_figure` | 2026-10-11 | 20261011_status_figure: **What:** One-page project status in plain words (for meetings). [README.md] | - | 3/3 | yes |
+| `20261012_SAFIR_dataset` | 2026-10-12 | no summary file | - | 10/299 | no |
+| `20261012_backbone_comparison` | 2026-10-12 | 20261012_backbone_comparison [README.md] | - | 5/11 | yes |
+| `20261012_battery_energy` | 2026-10-12 | no summary file | - | 3/3 | no |
+| `20261012_battery_mp_training` | 2026-10-12 | Battery energy (paper Mp) — REAL Jackal, steady labels [RESULTS.md] | - | 67/295 | yes |
+| `20261012_clip_planning` | 2026-10-12 | 20261012_clip_planning: **What:** route planning on 20-second clips of our own session-3 drone video (R1), each stitched into ONE straight-down image (robot removed), with the planner `scripts/fiel... [README.md] | - | 10/10 | yes |
+| `20261012_dino_token_clusters` | 2026-10-12 | Addendum K — DINO token clusters vs vibration within a surface (REAL Jackal) [RESULTS.md] | - | 5/6 | yes |
+| `20261012_dino_whole_frame` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 10/13 | yes |
+| `20261012_multiobjective_routes` | 2026-10-12 | Multi-objective route choice: Mz + Mω + motor energy on real drone images (2026-10-12) [RESULTS.md] | - | 0/28 | no |
+| `20261012_paper_fig5_planning` | 2026-10-12 | 20261012_paper_fig5_planning [README.md] | - | 25/25 | yes |
+| `20261012_raw_image_dataset` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 6/8 | yes |
+| `20261012_raw_image_dataset_dinov3` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
+| `20261012_raw_image_dataset_resnet18` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
+| `20261012_session_readings` | 2026-10-12 | no summary file | - | 2/2 | no |
+| `20261012_software_safety_hardening` | 2026-10-12 | Software safety hardening output [README.md] | - | 42/9099 | yes |
+| `20261012_whole_frame_dinov3` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
+| `20261012_whole_frame_resnet18` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -128,4 +146,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-109 folders.
+127 folders.

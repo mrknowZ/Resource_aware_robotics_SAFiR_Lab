@@ -362,3 +362,14 @@
 - **Rule:** with whole-image features always run a no-ground control (sky/background tokens) and a new-field test; on
   the new field (R1 → R2) the front advantage vanished and the drone won for Mω.
 - **Evidence:** `results/20261012_raw_image_dataset/`.
+
+## Multi-objective route choice (Mz + Mω + motor energy) on real drone images (2026-10-12)
+- **What:** the planner could only plan one route per metric; nothing chose between them, and `ml/costmap/multiobjective.py`
+  had only Mz plus a placeholder energy layer.
+- **Fix:** bumpiness layer (`CostLayers.bumpiness`, weight `w_W`) and `choose()` (Pareto set, each metric ÷ the shortest
+  path's value, weighted by a mission profile, detour must gain ≥ `min_gain`). `plan_from_drone_image.py` now saves
+  `maps_<tag>.npz`; `scripts/field/multiobjective_drone_routes.py` builds candidates, scores and chooses.
+- **Evidence:** `results/20261012_multiobjective_routes/RESULTS.md`. Re-run reproduced all 15 earlier routes exactly.
+  Clip C (real surface choice): chosen route −17 % Mω, −9 % Mz, −10 % motor energy, same length. Clips A and B (one
+  surface): no detour gains ≥ 5 % → shortest kept. Tests: `ml/costmap/test_multiobjective.py` (73 pass).
+- **Limits:** predicted, not driven; no obstacle/tilt layer (offline fallback); 5 % rule is a chosen parameter.

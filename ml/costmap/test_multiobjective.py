@@ -221,3 +221,35 @@ def test_tilt_default_blocks_tip_angle_and_unknown_tilt():
     assert not passable[0, 2] and not passable[1, 2] and passable[2, 2]
     with pytest.raises(ValueError, match='invalid map layer'):
         mo.score_path([(1, c) for c in range(5)], L, mo.Weights(), mo.Safety())
+
+
+def test_bumpiness_layer_adds_its_term_and_is_scored():
+    L = fixture_layers(bumpiness=np.full((20, 30), 0.5))
+    base, varying, passable = mo.cell_cost(L, mo.Weights(w_M=0.0, w_W=2.0), mo.Safety())
+    assert base == pytest.approx(1.0) and np.allclose(varying[passable], 0)
+    path, _ = mo.plan(L, mo.Weights(w_M=1.0, w_W=1.0), mo.Safety(), (0, 0), (19, 29))
+    s = mo.score_path(path, L, mo.Weights(w_M=1.0, w_W=1.0), mo.Safety())
+    assert s['momega_integral'] == pytest.approx(0.5 * s['length_m'])
+    assert s['J'] == pytest.approx(s['mz_integral'] + s['momega_integral'])
+
+
+def test_bumpiness_weight_without_layer_raises():
+    with pytest.raises(ValueError, match='bumpiness'):
+        mo.cell_cost(fixture_layers(), mo.Weights(w_W=1.0), mo.Safety())
+
+
+def test_choose_never_picks_a_dominated_path():
+    sc = [dict(tag='short', mz_integral=10., momega_integral=2., energy=100., length_m=10.),
+          dict(tag='dominated', mz_integral=11., momega_integral=2.5, energy=120., length_m=12.),
+          dict(tag='smooth', mz_integral=6., momega_integral=1., energy=110., length_m=13.)]
+    best, J, par = mo.choose(sc, {'length_m': 1.0}, 'short')
+    assert best == 'short' and par == {'short': True, 'dominated': False, 'smooth': True}
+    best, J, _ = mo.choose(sc, {'mz_integral': 1.0, 'momega_integral': 1.0}, 'short')
+    assert best == 'smooth' and J['short'] == pytest.approx(2.0)
+
+
+def test_choose_keeps_reference_when_gain_is_small():
+    sc = [dict(tag='short', mz_integral=10., momega_integral=2., energy=100., length_m=10.),
+          dict(tag='tiny', mz_integral=9.9, momega_integral=1.98, energy=99., length_m=10.1)]
+    assert mo.choose(sc, {'mz_integral': 1.0}, 'short', min_gain=0.05)[0] == 'short'
+    assert mo.choose(sc, {'mz_integral': 1.0}, 'short', min_gain=0.0)[0] == 'tiny'

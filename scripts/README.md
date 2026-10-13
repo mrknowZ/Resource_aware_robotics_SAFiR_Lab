@@ -266,6 +266,7 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/compare_sessions.py` | Grass (session 2) vs asphalt (session 1) label comparison, separating the slope (out vs back) from the surface. | current (sessions 1-2) | 2026-10-04 |
 | `field/eval_prior_map.py` | Evaluate the prior-map cross-day test (PROTOCOL.md Addendum I). | current | 2026-10-11 |
 | `field/lane_drive_operator.py` | Operator-started straight lane pass for the Jackal (HUMAN MUST START AND SUPERVISE). | current (sessions 1-2) | 2026-09-28 |
+| `field/multiobjective_drone_routes.py` | Choose ONE route on a drone image by trading off Mz, Mω and motor energy: candidates, Pareto set, mission profiles (REAL, offline). | current | 2026-10-12 |
 | `field/planner_eval_cross_day.py` | Offline planner evaluation with MEASURED outcomes from other days (closing plan 3.4). | current | 2026-10-11 |
 | `field/real_costmap_routes.py` | Predicted-vibration cost map along a REAL drone-surveyed corridor + least-cost vs shortest routes (offline only). | current | 2026-10-09 |
 | `field/route_level_prior_map.py` | Route-level outcomes with the drone PRIOR MAP (Addendum I, route part). | current | 2026-10-11 |

@@ -1,6 +1,6 @@
 # [main() & solve()] Cluster
 
-> 34 nodes · cohesion 0.11
+> 36 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - [register_sessions_lidar.py](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L1) (13 connections)
 - [solve()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L140) (13 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L69) (11 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L82) (9 connections)
 - [slope_check.py](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L1) (7 connections)
 - [calibrate_front_camera.py](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L1) (6 connections)
 - [peaks()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L118) (6 connections)
@@ -23,13 +24,12 @@
 - [enu()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L96) (3 connections)
 - [icp()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L168) (3 connections)
 - [rigid()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L100) (3 connections)
+- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L55) (3 connections)
 - [visits()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L153) (3 connections)
 - [windows()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L177) (3 connections)
 - [boot_diff()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L54) (3 connections)
 - [ridge()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L63) (3 connections)
-- [sp()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L44) (3 connections)
-- [grad()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera.py#L63) (2 connections)
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,8 +55,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 120 (79%)
-- INFERRED: 31 (21%)
+- EXTRACTED: 124 (76%)
+- INFERRED: 39 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

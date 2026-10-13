@@ -1,7 +1,7 @@
 """Multi-objective global planner on the 0.25 m cost-map grid (offline; Step 6 of
 docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md, box (e) of results/20261006_trajectory_model_figure).
 
-    tau* = argmin_tau  w_T T + w_E E - w_A A + w_M  int Mz ds
+    tau* = argmin_tau  w_T T + w_E E - w_A A + w_M  int Mz ds + w_W int Momega ds
                        + lam1 [min d < d_safe] + lam2 [max tilt / theta_tip > rho]
 
 Two stages, because the terms are of two kinds:
@@ -10,6 +10,7 @@ Two stages, because the terms are of two kinds:
        energy    e + P_idle * t        J/m   (energy-per-metre layer; NO VALIDATED LAYER EXISTS YET: the default is an
                                               explicitly labelled placeholder, see placeholder_energy_layer)
        vibration Mz                    1/m   (existing predicted cost maps, results/20260930_costmap_heldout)
+       bumpiness Momega                1/m   (optional layer 'bumpiness'; weight w_W; 2026-10-12)
        safety, soft: lam1 per metre in cells with clearance < d_safe, lam2 per metre in cells with tilt/theta_tip > rho
        (a cell-additive surrogate of the path-level indicators, which are used exactly in stage 2)
        safety, hard: layers.blocked (inflated obstacles, no-go zones, unknown), optional clearance and tilt limits.
@@ -49,6 +50,7 @@ class Weights:
     w_E: float = 0.0
     w_A: float = 0.0
     w_M: float = 1.0
+    w_W: float = 0.0               # bumpiness Momega (needs layers.bumpiness)
     lam1: float = 0.0
     lam2: float = 0.0
 
@@ -85,6 +87,7 @@ class CostLayers:
     p_idle_w: float = 0.0               # W
     clearance_m: np.ndarray = None      # distance to the nearest obstacle; MISSING if not given (see missing)
     tilt_deg: np.ndarray = None         # predicted / geometric tilt; MISSING if not given (see missing)
+    bumpiness: np.ndarray = None        # predicted Momega per cell; NOT SUPPLIED -> zeros, and w_W != 0 raises
     labels: dict = field(default_factory=dict)  # provenance of each layer, copied into every output
     missing: set = field(default_factory=set)   # layers not supplied: any safety term that needs one raises
 
@@ -102,7 +105,10 @@ class CostLayers:
         if self.tilt_deg is None:
             self.tilt_deg = np.zeros(shp); self.missing.add('tilt_deg')
             self.labels.setdefault('tilt_deg', 'MISSING (tilt not checked)')
-        for k in ('speed_ratio', 'energy_per_m', 'clearance_m', 'tilt_deg', 'blocked'):
+        self.has_bumpiness = self.bumpiness is not None
+        if not self.has_bumpiness:
+            self.bumpiness = np.zeros(shp); self.labels.setdefault('bumpiness', 'not supplied')
+        for k in ('speed_ratio', 'energy_per_m', 'clearance_m', 'tilt_deg', 'bumpiness', 'blocked'):
             setattr(self, k, np.asarray(getattr(self, k), bool if k == 'blocked' else float))
             if getattr(self, k).shape != shp:
                 raise ValueError(f'layer {k} has shape {getattr(self, k).shape}, expected {shp}')
@@ -174,6 +180,10 @@ def cell_cost(layers, w, safety):
         terms.append(w.w_E * (L.energy_per_m + L.p_idle_w * t))
     if w.w_M:
         terms.append(w.w_M * L.vibration)
+    if w.w_W:
+        if not L.has_bumpiness:
+            raise ValueError('w_W > 0 but no bumpiness layer was given')
+        terms.append(w.w_W * L.bumpiness)
     tilt_frac = L.tilt_deg / safety.theta_tip_deg
     if w.lam1:
         terms.append(np.where(L.clearance_m < safety.d_safe_m, w.lam1, 0.0))
@@ -186,6 +196,8 @@ def cell_cost(layers, w, safety):
     passable &= np.isfinite(tilt_frac) & (np.abs(tilt_frac) < safety.hard_tilt_fraction)   # NaN tilt = unknown = blocked
     if w.w_E:
         passable &= np.isfinite(L.energy_per_m)
+    if w.w_W:
+        passable &= np.isfinite(L.bumpiness) & (L.bumpiness >= 0)
     base = 0.0; varying = np.zeros(L.vibration.shape)
     for m in terms:
         v = m[passable]
@@ -307,18 +319,20 @@ def score_path(path, layers, w, safety, geometry=None, grid=None):
     _require_safety_layers(L, w, safety)
     feasibility = require_feasible(path_feasibility(path, L, w, safety))
     t = L.time_per_m()
-    length = T = E = Mz = 0.
+    length = T = E = Mz = Mw = 0.
     for a, b in zip(path[:-1], path[1:]):
         step = L.cell_m * math.hypot(b[0] - a[0], b[1] - a[1])
         length += step
         T += step * 0.5 * (t[a] + t[b])
         E += step * 0.5 * (L.energy_per_m[a] + L.energy_per_m[b] + L.p_idle_w * (t[a] + t[b]))
         Mz += step * 0.5 * (L.vibration[a] + L.vibration[b])
+        Mw += step * 0.5 * (L.bumpiness[a] + L.bumpiness[b])
     idx = tuple(np.array(path).T)
     d_min = float('nan') if 'clearance_m' in L.missing else float(np.min(L.clearance_m[idx]))
     tilt_known = 'tilt_deg' not in L.missing and np.isfinite(L.tilt_deg[idx]).all()
     tilt_max = float(np.max(L.tilt_deg[idx])) if tilt_known else float('nan')
     out = {'length_m': length, 'time_s': T, 'energy': E, 'mz_integral': Mz, 'mz_mean': Mz / length if length else math.nan,
+           'momega_integral': Mw if L.has_bumpiness else math.nan,
            'd_min_m': d_min, 'tilt_max_deg': tilt_max,
            # unknown (missing layer or a NaN tilt on the path) counts as a violation: fail closed
            'clearance_violation': bool(not d_min >= safety.d_safe_m),
@@ -340,7 +354,7 @@ def score_path(path, layers, w, safety, geometry=None, grid=None):
     out['feasibility'] = feasibility.as_dict()
     if not math.isfinite(area) or area < 0:
         raise ValueError('invalid predicted area')
-    out['J'] = (w.w_T * T + w.w_E * E - w.w_A * area + w.w_M * Mz
+    out['J'] = (w.w_T * T + w.w_E * E - w.w_A * area + w.w_M * Mz + w.w_W * Mw
                 + w.lam1 * out['clearance_violation'] + w.lam2 * out['tilt_violation'])
     if not math.isfinite(out['J']):
         raise ValueError('invalid path objective')
@@ -387,3 +401,27 @@ def pareto_mask(points, senses):
         dominated = np.all(p <= p[i], 1) & np.any(p < p[i], 1)
         keep[i] = not dominated.any()
     return keep
+
+
+def choose(scored, prefs, ref, keys=('mz_integral', 'momega_integral', 'energy', 'length_m'), min_gain=0.0):
+    """Pick one path for a mission. scored = list of score_path dicts (each with 'tag'); ref = tag of the reference
+    path (normally the shortest). Each metric is divided by the reference path's value (1.0 = same as the reference,
+    0.8 = 20 % better), so metrics with different units can be added. prefs = {key: weight >= 0}.
+    Only Pareto-optimal paths (not beaten on every metric by another path) can be chosen.
+    min_gain: the best path must beat the reference's J by at least this fraction, otherwise the reference is kept
+    (predicted differences smaller than the model's reliability are not worth a detour).
+    Returns (chosen tag, {tag: normalised J}, {tag: is_pareto})."""
+    R = {s['tag']: s for s in scored}
+    if ref not in R:
+        raise ValueError(f'reference path {ref!r} not among the candidates')
+    for k in keys:
+        if not (math.isfinite(R[ref][k]) and R[ref][k] > 0):
+            raise ValueError(f'reference value of {k} must be finite and > 0')
+    tags = [s['tag'] for s in scored]
+    pts = np.array([[R[t][k] for k in keys] for t in tags], float)
+    par = dict(zip(tags, map(bool, pareto_mask(pts, ['min'] * len(keys)))))
+    J = {t: float(sum(prefs.get(k, 0.0) * R[t][k] / R[ref][k] for k in keys)) for t in tags}
+    best = min((t for t in tags if par[t]), key=lambda t: (J[t], t))
+    if par[ref] and J[ref] - J[best] < min_gain * J[ref]:
+        best = ref
+    return best, J, par

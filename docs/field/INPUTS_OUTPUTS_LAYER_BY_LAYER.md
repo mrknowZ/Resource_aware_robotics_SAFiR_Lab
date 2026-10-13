@@ -15,7 +15,7 @@ Source list: `docs/field/PAPER_INPUTS_OUTPUTS.md` (decision D-016). Status from 
 | L5 Features | ResNet18 (paper, fine-tuned) or frozen DINOv2 / DINOv3 / ResNet18 tokens | `scripts/paper_protocol_cv.py`, `ml/dinov2`, `ml/dinov3`, `dino_whole_frame.py` | Input 1 |
 | L6 Head | Image features → one predicted value per patch / square (384-256-64-1, sigmoid) | `paper_protocol_cv.py`, `dino_whole_frame.mlp_head` | Learns Mz, Mω, energy from L3 |
 | L7 Cost map | Prediction for every square of a drone image; unknown squares masked | `plan_from_drone_image.py`, `real_costmap_routes.py` | Input 1 → predicted Mz, Mω, energy |
-| L8 Planner | Shortest vs least-cost route (Dijkstra; fail-closed safety layers) | `ml/costmap/costmap.py`, `ml/costmap/multiobjective.py` | Input 2 (start, goal, speed) + L7 |
+| L8 Planner | Shortest vs least-cost route (Dijkstra; fail-closed safety layers); one route chosen from Mz + Mω + motor energy by Pareto set and mission weights (`results/20261012_multiobjective_routes/`) | `ml/costmap/costmap.py`, `ml/costmap/multiobjective.py`, `scripts/field/multiobjective_drone_routes.py` | Input 2 (start, goal, speed) + L7 |
 | L9 Route outcome | Predicted vs measured time and energy for a whole route | `route_level_prior_map.py`, `battery_mp_paths.py` | Outputs T, E summed along the route |
 
 ## Inputs
