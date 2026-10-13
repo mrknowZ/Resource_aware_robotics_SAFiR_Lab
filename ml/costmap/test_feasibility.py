@@ -11,7 +11,7 @@ def layers():
 
 
 def test_exact_tip_angle_rejected():
-    x = layers(); x.tilt_deg[0, 1] = 30.
+    x = layers(); x.tilt_deg[0, 1] = mo.Safety().theta_tip_deg
     assert not mo.cell_cost(x, mo.Weights(), mo.Safety())[2][0, 1]
 
 

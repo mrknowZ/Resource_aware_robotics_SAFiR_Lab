@@ -14,7 +14,9 @@ one drone image; unknown cells blocked). Light: numpy only, no GPU.
    gains are inside the model's error: within-surface differences were not reliable in the earlier tests).
 Safety: no clearance or tilt layer exists from one drone image -> OFFLINE research fallback; obstacles (cars, posts)
 are avoided only when the model marks them unknown. Motor energy is V x (I_L + I_R), NOT the paper's battery Mp.
-Usage: multiobjective_drone_routes.py --maps DIR/maps_clip.npz [--actual-path JSON] --out DIR
+Missions (--mission rescue / explore): print a mission brief (goal, weights, drive speed for the human, tip limit, safety
+status) BEFORE the plan and report that mission's choice first.
+Usage: multiobjective_drone_routes.py --maps DIR/maps_clip.npz [--actual-path JSON] --out DIR [--mission rescue|explore]
 """
 import argparse
 import json
@@ -44,6 +46,16 @@ PROFILES = {  # mission -> weights on (Mz, Momega, energy, length), each relativ
     'gentle ride (sensors, data quality)': dict(mz_integral=1.0, momega_integral=1.0, energy=0.25),
     'low battery': dict(mz_integral=0.25, momega_integral=0.25, energy=1.0),
     'in a hurry': dict(mz_integral=0.25, momega_integral=0.25, energy=0.25, length_m=1.0),
+    'rescue (carry a person: slow, least shaking)': dict(mz_integral=1.0, momega_integral=1.0, energy=0.1),
+    'explore (cover ground: short, fast)': dict(mz_integral=0.1, momega_integral=0.1, energy=0.5, length_m=1.0),
+}
+# Mission -> speed the HUMAN driver is told to use (joystick), and what the mission optimises. Only 0.54 m/s was ever
+# driven: every prediction (Mz, Mw, energy) is for about 0.54 m/s; other speeds are NOT validated (one-speed data).
+MISSIONS = {
+    'rescue': dict(profile='rescue (carry a person: slow, least shaking)', v_drive=0.4,
+                   goal='least vibration and bumpiness; energy and length matter little'),
+    'explore': dict(profile='explore (cover ground: short, fast)', v_drive=1.0,
+                    goal='shortest path first, then energy; shaking matters little'),
 }
 KEYS = ('mz_integral', 'momega_integral', 'energy', 'length_m')
 
@@ -62,6 +74,20 @@ def layers(z, normalise):
                                  'normalised': bool(normalise)})
 
 
+def mission_brief(mission, safety):
+    """What the planner is about to optimise, said BEFORE the plan, so the operator can stop it."""
+    m = MISSIONS[mission]; w = PROFILES[m['profile']]
+    return [f'## Mission brief: {mission}',
+            f"- Goal: {m['goal']}.",
+            f"- Weights on (Mz, Mω, energy, length): {', '.join(f'{w.get(k, 0):g}' for k in KEYS)}.",
+            f"- Drive speed for the human driver: {m['v_drive']} m/s (joystick). Predictions are for about {V_REF} m/s "
+            f"only; effects of other speeds are NOT validated.",
+            f'- Tip-over limit: {safety.theta_tip_deg:g}° (user setting, not measured); '
+            f'NOT checked here: no tilt layer from one drone image.',
+            f'- Safety status: {FALLBACK}.',
+            '- A human drives; nothing here sends commands to the robot.']
+
+
 def actual_scores(path_px, z, Lr):
     """The route the robot really drove, scored on the same predicted maps (unknown cells skipped, share reported)."""
     p = np.asarray(path_px, float); k = float(z['px_per_cell']); rc = np.c_[p[:, 1] / k - 0.5, p[:, 0] / k - 0.5]
@@ -76,9 +102,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--maps', required=True); ap.add_argument('--actual-path'); ap.add_argument('--out', required=True)
     ap.add_argument('--name', default=None); ap.add_argument('--min-gain', type=float, default=0.05)
+    ap.add_argument('--mission', choices=sorted(MISSIONS), default=None,
+                    help='print the mission brief and report this mission\'s choice first (all profiles are still scored)')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); z = np.load(a.maps)
     name = a.name or Path(a.maps).parent.name
     Ln, Lr = layers(z, True), layers(z, False); safety = mo.Safety(research_fallback=FALLBACK)
+    brief = mission_brief(a.mission, safety) if a.mission else []
+    if brief:
+        print('\n'.join(brief) + '\n')
     st, gl = tuple(map(int, z['start'])), tuple(map(int, z['goal']))
     cands = mo.candidate_paths(Ln, safety, st, gl, [w for _, _, w in SEARCH], n_diverse=2, diverse_radius_m=2.0,
                                base_weights=SEARCH[4][2])
@@ -87,8 +118,9 @@ def main():
     # duplicates were removed by candidate_paths; a setting whose path equals an earlier one keeps the earlier tag
     same_as = {t: next(t2 for t2, p2 in named if p2 == mo.plan(Ln, w, safety, st, gl)[0]) for t, _, w in SEARCH}
     scored = [dict(tag=t, path=p, **mo.score_path(p, Lr, mo.Weights(w_M=1.0, w_W=1.0, w_E=1.0), safety)) for t, p in named]
+    v_time = MISSIONS[a.mission]['v_drive'] if a.mission else V_REF
     for s in scored:
-        s['time_s'] = s['length_m'] / V_REF
+        s['time_s'] = s['length_m'] / v_time
     choices = {}
     for prof, w in PROFILES.items():
         best, J, par = mo.choose(scored, w, 'shortest', KEYS, a.min_gain)
@@ -115,8 +147,13 @@ def main():
     for prof, c in choices.items():
         w = PROFILES[prof]; ws = ', '.join(f"{w.get(k, 0):g}" for k in KEYS)
         L.append(f"| {prof} ({ws}) | {lab[c['chosen']]} | {c['J'][c['chosen']]:.3f} (shortest {c['J']['shortest']:.3f}) |")
+    if a.mission:
+        m = MISSIONS[a.mission]; c = choices[m['profile']]
+        L = brief + ['', f"**Mission {a.mission}: chosen path = {lab[c['chosen']]}**, "
+                         f"{next(s for s in scored if s['tag'] == c['chosen'])['length_m']:.1f} m, about "
+                         f"{next(s for s in scored if s['tag'] == c['chosen'])['time_s']:.0f} s at {m['v_drive']} m/s.", ''] + L
     (out / f'{name}.md').write_text('\n'.join(L) + '\n')
-    json.dump(dict(name=name, maps=a.maps, safety=FALLBACK, layers=Lr.labels, v_ref=V_REF, profiles=PROFILES, choices=choices,
+    json.dump(dict(name=name, maps=a.maps, mission=a.mission, safety=FALLBACK, layers=Lr.labels, v_ref=V_REF, profiles=PROFILES, choices=choices,
                    candidates=[{k: v for k, v in s.items() if k not in ('path', 'feasibility')} | {'cells': [list(map(int, c)) for c in s['path']]}
                                for s in scored], robot_drove=act, same_as=same_as),
               open(out / f'{name}.json', 'w'), indent=1)

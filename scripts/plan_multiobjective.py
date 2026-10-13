@@ -321,7 +321,7 @@ def main():
     s.add_argument('--out', type=Path, required=True)
     s.add_argument('--inflate', type=float, default=1.0, help='hard obstacle margin (m) for the sweep')
     s.add_argument('--d-safe', type=float, default=2.5)
-    s.add_argument('--theta-tip', type=float, default=30.0, help='PLACEHOLDER static tip angle (deg); real value UNKNOWN')
+    s.add_argument('--theta-tip', type=float, default=40.0, help='static tip angle (deg): user setting 2026-10-12, real value UNKNOWN')
     s.add_argument('--rho', type=float, default=0.5)
     s.add_argument('--w-t', type=float, default=0.1)
     s.add_argument('--w-m', type=float, nargs='+', default=[0.0, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0])

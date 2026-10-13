@@ -64,7 +64,7 @@ class Safety:
     hard_clearance_m: float = 0.0  # extra hard rule: block cells with clearance <= this (0 = obstacle cells only).
                                    # The scripts build layers.blocked with costmap.inflate exactly as plan_drive_paths
                                    # --inflate (driven-area exemption included) and leave this at 0.
-    theta_tip_deg: float = 30.0    # PLACEHOLDER: the Husky / Jackal static tip angles are UNKNOWN (plan section 2)
+    theta_tip_deg: float = 40.0    # USER SETTING (2026-10-12), not measured: the Jackal static tip angle is UNKNOWN
     rho: float = 0.5               # soft tilt threshold as a fraction of theta_tip (lam2)
     hard_tilt_fraction: float = 1.0       # block cells with tilt / theta_tip above this (fail-closed: at or past
                                           # the tip angle is never passable; pass math.inf only on purpose)
