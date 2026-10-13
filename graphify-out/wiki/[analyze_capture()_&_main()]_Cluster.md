@@ -1,6 +1,6 @@
 # [analyze_capture() & main()] Cluster
 
-> 79 nodes · cohesion 0.04
+> 78 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - [windows_from_track()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L103) (7 connections)
 - [track_distance()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L89) (6 connections)
 - [analyse()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L56) (6 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L86) (6 connections)
 - [polyline_curvature()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L194) (6 connections)
 - [analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L1) (5 connections)
 - [check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L1) (5 connections)
@@ -29,7 +28,8 @@
 - [surface_of()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L269) (5 connections)
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L50) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
-- *... and 54 more nodes in this community*
+- [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 219 (72%)
-- INFERRED: 85 (28%)
+- EXTRACTED: 217 (73%)
+- INFERRED: 81 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

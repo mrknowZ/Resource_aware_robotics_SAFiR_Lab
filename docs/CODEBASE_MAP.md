@@ -3,6 +3,12 @@
 For any person or AI agent arriving at this repository. Read this, then
 `docs/knowledge_base/README.md`, before touching code. Updated 2026-09-25.
 
+For folder ownership and new-file placement, see
+[`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md). The main pipeline below is the
+simulation path; the current Jackal paired-imagery repair is in
+[`plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md`](plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md)
+and `scripts/field/jackal_patch_study.py` (`rae jackal-study`).
+
 **Every script** (71+, current and legacy, with interpreter and outputs) is indexed in
 [`scripts/README.md`](../scripts/README.md); this map covers only the main path. The full inventory and
 anomaly list is [`docs/audit/REPO_AUDIT_2026-09-25.md`](audit/REPO_AUDIT_2026-09-25.md).

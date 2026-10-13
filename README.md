@@ -24,6 +24,7 @@ Resource-aware exploration is the longer-term goal.
 |---|---|
 | **run things** (simulator, drone, captures, checks, backups) | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — the `rae` command |
 | understand the code and pipeline | [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md), then [scripts/README.md](scripts/README.md) |
+| understand where files belong | [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) |
 | avoid re-solving a solved problem | [docs/knowledge_base/](docs/knowledge_base/README.md) |
 | see what has been captured / concluded | [experiments/INDEX.md](experiments/INDEX.md), [results/INDEX.md](results/INDEX.md) |
 | see plans and decisions | [docs/plans/](docs/plans/), [docs/audit/](docs/audit/) (repository audit and clean-up decisions) |
@@ -56,7 +57,7 @@ rae backup "msg" -- path/to/new_file  # new code/docs files must be named explic
 | [simulation/](simulation/README.md) | HERCULES settings, level scripts, patches, the Jackal plugin |
 | [ros2_ws/](ros2_ws/README.md) | ROS 2 packages (field robot integration) |
 | [experiments/](experiments/README.md) | captures and sessions; raw streams stay local, record files are tracked |
-| [results/](results/README.md) | datasets, evaluations, `RESULTS.md` write-ups, figures |
+| [results/](results/README.md) | evaluations, `RESULTS.md` write-ups, figures; some historical datasets remain here |
 | [datasets/](datasets/README.md), [models/](models/README.md) | datasets and weights (not in git) |
 | [rosbags/](rosbags/README.md) | field recordings (Git LFS) |
 | [docs/](docs/README.md) | guide, codebase map, knowledge base, plans, status, audit |

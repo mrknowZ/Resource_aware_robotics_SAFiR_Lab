@@ -1,4 +1,4 @@
-# Community 42
+# Community 41
 
 > 4 nodes · cohesion 0.50
 

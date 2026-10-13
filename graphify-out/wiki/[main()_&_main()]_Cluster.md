@@ -1,13 +1,12 @@
 # [main() & main()] Cluster
 
-> 54 nodes · cohesion 0.07
+> 52 nodes · cohesion 0.07
 
 ## Key Concepts
 
 - [paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L1) (21 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L475) (21 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_final_train.py#L32) (18 connections)
-- [validate_samples()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py#L5) (15 connections)
 - [test_paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L1) (15 connections)
 - [train_one()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L352) (14 connections)
 - [dino_extractor()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L322) (10 connections)
@@ -19,17 +18,18 @@
 - [validate_folds()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py#L26) (7 connections)
 - [ImageStore](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L199) (7 connections)
 - [sha256_file()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L100) (7 connections)
-- [test_views_field_and_dino_path_with_stub()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L133) (7 connections)
 - [_val_split()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L259) (6 connections)
 - [wait_for_gpu()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L73) (6 connections)
 - [blur_vertical()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L185) (5 connections)
 - [test_paper_table1_paired_comparison()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L214) (5 connections)
 - [hash_rank()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L114) (4 connections)
 - [vertical_gaussian_kernel()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L177) (4 connections)
-- [test_missing_target_group_and_empty_fold()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py#L32) (4 connections)
+- [test_end_to_end_resnet18_on_fixture()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L102) (4 connections)
 - [boundaries.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py#L1) (3 connections)
 - [git_state()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L104) (3 connections)
-- *... and 29 more nodes in this community*
+- [predict_resnet()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L343) (3 connections)
+- [resnet18_model()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L317) (3 connections)
+- *... and 27 more nodes in this community*
 
 ## Class Diagram
 
@@ -57,8 +57,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 166 (59%)
-- INFERRED: 114 (41%)
+- EXTRACTED: 162 (62%)
+- INFERRED: 98 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

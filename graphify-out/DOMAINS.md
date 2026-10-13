@@ -62,4 +62,3 @@
 | 57 | Community 57 |  |
 | 58 | Community 58 |  |
 | 59 | Community 59 |  |
-| 60 | Community 60 |  |
