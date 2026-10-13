@@ -41,3 +41,5 @@ stays flat, and the drone becomes reliably better only beyond 7 m (+17 % Mz, +15
 small (104 views, 61 patches, few sites) because the low, slightly upward-tilted D435 rarely sees ground that far.
 Within 2–7 m (Table I range) there is no reliable difference. Files: `fig3_distance.png`, `fig3.json`,
 `fig3_paired.json`; training `run.sh`, `front_all_{Mz,Momega}/`.
+
+Paper-style figure (layout from the paper caption: UAV patch left, the same patch from the front camera at increasing distance, Mz RMSE vs distance with the UAV line): `fig3_paper_style.png` (`make_fig3_paper.py`). UAV line = drone RMSE on all 887 patches, 0.167 [0.132, 0.202]; the per-bin paired drone comparison is in the table above.
