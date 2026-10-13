@@ -1,28 +1,22 @@
-# HANDOFF — 2026-10-12
+# HANDOFF — 2026-10-13
 
 ## Verified / evidence
-- Created five paper-style figure pages from existing measured/simulated records, exported as PNG,
-  individual PDF and combined `results/20261012_paper_style_figures/figures.pdf`.
-- Model comparison, historical Figure 3 distance curves, paired simulation imagery, real Jackal
-  UAV/BEV/perspective imagery and real patch-size sensitivity. All five PNGs visually inspected.
-- Sources and selected image IDs hashed in `results/20261012_paper_style_figures/SOURCES.json`.
-  Simulation domain confirmed `synthetic`, recorded Jackal `real`. No data synthesis or new training.
-- Figure captions distinguish historical sim 1.5 m / 2 s, historical range curves and corrected real
-  traversal-window study. No simulation perspective comparison or new physical route test implied.
-- Script compile, `bash -n tools/rae`, diff checks passed. Graph rebuilt/freshness checked separately.
+- All pending work committed and pushed to `origin/main`: mission profiles (rescue/explore) and the 40° tip
+  default (`fc97908`, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q ml/costmap` → 73 passed), and the
+  12–13 Oct records and knowledge-base entries on dV_wheel and skid slip (`378c355`).
+- Code clean-up (`736a55a`): 43 legacy, broken or one-off tracked files removed. Recovery tag
+  `pre-cleanup-20261013` (pushed). Record and the list of kept files: `docs/audit/CLEANUP_2026-10-13.md`.
+- Tests after clean-up: 245 passed, 1 failed (`scripts/field/tests/test_drone_lane.py::
+  test_sync_recovers_offset_within_one_frame`, 0.0388 s vs 1/30 s). That code was not touched; the failure was
+  already there and is still open.
+- Graphify rebuilt; `--check` → CURRENT (304 sources).
 
-## Changes / commits
-- `scripts/paper_style_figures.py`, `rae paper-figures`, script inventory, KB figure-export entry,
-  figure pack and refreshed Graphify. Final session commit: see `git log -1`; no push.
-- Prior implementation/training commit: `40cd90b`. Detailed findings remain in
-  `results/20261012_jackal_patch_repair_v1/ASSESSMENT.md` (270 completed GPU fits, 214 paired points).
-- All figure outputs: `results/20261012_paper_style_figures/`. No datasets or weights changed.
+## Left untracked on purpose (>1 MB data)
+- `results/20261013_dji0012_unseen_filled/*.jpg`, `results/20261012_whole_frame_*/features.npz`,
+  `experiments/20261013_dji0012_unseen/telemetry.csv`, `results/20261012_software_safety_hardening/starting.patch`.
 
 ## Running / blockers / next gate
-- No simulator, recording, training or robot motion launched. Plotting finished; other jobs not audited.
-- Unrelated dirty data_pipeline.md and multiobjective sources, plus untracked experiments, preserved.
-  Graph reflects shared working tree, including those uncommitted sources.
-- No general BEV benefit, optimal Jackal scale or transferable terrain capability established.
-  Estimated ground registration, missing training grass and only 3 spatial-test groups remain limits.
-- Next research gate: independent ground checks and balanced repeated terrain/speed data at a new site.
-  Full repair plan remains open: `docs/plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md`.
+- No simulator, recording or training started this session.
+- Waiting for the user's yes on the data deletions in `docs/audit/CLEANUP_2026-10-13.md` (D1 16.5 GB fold
+  checkpoints, log/, superseded datasets, 1.1 GB git tmp packs). Nothing in that list was deleted.
+- Research gate unchanged: `docs/plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md`.
