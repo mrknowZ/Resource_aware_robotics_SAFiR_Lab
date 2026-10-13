@@ -471,3 +471,25 @@
 - **Conclusion:** the front and drone patches show the same ground (verified by eye where features exist); a
   quantitative per-patch alignment check is not possible on most surfaces with this camera.
 - Evidence: `results/20261011_front_drone_pixel_check/` (`EXPLAINED.jpg`, `SUMMARY.md`, `strips.md`).
+
+### Field speed-loss label `dV_wheel` is a constant controller offset, not slip (2026-10-12)
+- **What happened:** the outcome labels have a `dV_wheel` column (v_ref − wheel speed), which looks like the
+  supervisor's speed-loss output ΔV.
+- **Cause:** v_ref is the joystick command (0.60 m/s, normal-mode maximum) and the wheels settle at 0.54 m/s, so
+  `dV_wheel` ≈ 0.06 m/s on every surface and session (median 0.060–0.065, p95 ≤ 0.067). Wheel odometry cannot see
+  slip, and only one speed was driven.
+- **How found:** summary of all four `*_segment_2p5m.csv` files while answering the supervisor's input/output
+  questions.
+- **Fix / rule:** do not train or report ΔV from `dV_wheel`. True ground speed needs the drone cone track (GPS is
+  ±3.8 m); drive several speeds. Wheel-speed drops (e.g. 0.30 m/s at the top of the s3 R1M2 bank) are real speed
+  drops but not slip.
+- Evidence: `results/20261012_hill_bump_check/README.md`.
+
+### Skid-steer slip is visible as a wheel-vs-gyro turn-rate gap (2026-10-12)
+- **What:** the user pointed out that the Jackal is differential/skid-steer, so the two motor sides reveal slip.
+- **How found:** per-side `measured_velocity` (50 Hz, rad/s; × 0.098 m) gives the wheel turn rate
+  (v_R − v_L)/B_eff; fitted B_eff = 0.522 m against gyro gz (corr 0.75). On 251 straight s3 segments the gap correlates
+  with motor energy (Spearman 0.81), not with Mz (0.11).
+- **Use / limits:** a candidate speed-loss/slip label for turning slip; not validated, gyro bias and slope not removed;
+  straight-line slip still needs the drone cone track. Do not use `dV_wheel` (see the entry above).
+- Evidence: `results/20261012_skid_slip_check/README.md`.

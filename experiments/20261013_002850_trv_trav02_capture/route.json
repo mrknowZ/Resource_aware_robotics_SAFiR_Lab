@@ -1,0 +1,43 @@
+{
+ "run": "trv_trav02",
+ "capture_dir": "experiments/20261013_002850_trv_trav02_capture",
+ "created": "2026-10-13T00:29:58",
+ "frame": "AirSim NED of the current session (origin = PlayerStart on RA01; Husky spawn = (0,0))",
+ "map": "/Game/RuralAustralia/Maps/RuralAustralia_Example_01",
+ "layout": "results/20261013_sim_traversability_path/field_E_rebuild/layout.json",
+ "layout_version": "field_seed4_r3.2_rock3_gravel3",
+ "layout_seed": 4,
+ "start_ne_planned": [
+  -272.875,
+  -2.875
+ ],
+ "end_ne_planned": [
+  -272.875,
+  47.125
+ ],
+ "heading_deg": 97.02,
+ "waypoints_file": "results/20261013_sim_traversability_path/plan_traversability/drive_plan.json",
+ "path_name": "planned",
+ "path_length_m": 52.54,
+ "length_m": 52.5379438733818,
+ "direction": "path:planned",
+ "lane_e_m": -2.875,
+ "lane_n_m": null,
+ "start_ne_actual": [
+  -272.876,
+  -2.872
+ ],
+ "end_ne_actual": [
+  -273.166,
+  46.958
+ ],
+ "travel_m": 51.45,
+ "strips_crossed": [],
+ "check_segments": "",
+ "hover_agl_m": 20.0,
+ "speed_m_s": 0.9,
+ "throttle_ki": 0.3,
+ "fixed_throttle": null,
+ "log_wheel_energy": false,
+ "note": "simulation positive control; spawned props (build_test_track.py), not real terrain"
+}

@@ -1,0 +1,67 @@
+following 53 waypoints, 52.5 m (/home/holetown/resource_aware_exploration/results/20261013_sim_traversability_path/plan_traversability/drive_plan.json:planned)
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+Connected!
+Client Ver:3 (Min Req: 3), Server Ver:3 (Min Req: 3)
+
+spawn offsets: {'Husky1': [0.0, 0.0, 0.0], 'Drone1': [3.0, 0.0, -1.0]} -> station shift [-3.0, 0.0, 1.0]
+Husky is 0.00 m from the first waypoint
+ground=1.184  drone target z=-17.816  holding heading 97.0 deg  footprint +/-11.55 m
+drone on station: yes (error 0.02 m, speed 0.01 m/s, tilt 0.1 deg, 2.5 s)
+simulator-clock origin t0_ns=1791865730490332000
+imu_logger ready: imu_logger: simulator-clock origin t0_ns=1791865730490332000 (pose source verified to 2.25e-05 m)
+
+*** DRIVING 94s at 0.90 m/s -- LiDAR not used ***
+
+t=   0.3s spd= 0.00 hdg_err=  -2.2deg usable=   0.0s husky= 4.00/11.5m SEEN frames=1 path=  0.0/52.5m xte=0.00m
+t=   1.5s spd= 0.90 hdg_err=  -2.6deg usable=   1.0s husky= 3.06/11.5m SEEN frames=2 path=  0.9/52.5m xte=0.10m
+t=   2.7s spd= 0.90 hdg_err=  -2.6deg usable=   2.0s husky= 2.05/11.5m SEEN frames=3 path=  2.1/52.5m xte=0.06m
+t=   4.0s spd= 0.89 hdg_err=  -2.1deg usable=   3.0s husky= 2.33/11.5m SEEN frames=4 path=  3.2/52.5m xte=0.00m
+t=   5.2s spd= 0.89 hdg_err=  -0.4deg usable=   4.0s husky= 3.18/11.5m SEEN frames=5 path=  4.3/52.5m xte=0.03m
+t=   6.5s spd= 0.88 hdg_err=  +1.9deg usable=   5.0s husky= 4.00/11.5m SEEN frames=6 path=  5.4/52.5m xte=0.05m
+t=   7.7s spd= 0.88 hdg_err=  +1.9deg usable=   6.0s husky= 4.11/11.5m SEEN frames=7 path=  6.5/52.5m xte=0.10m
+t=   8.9s spd= 0.88 hdg_err=  +1.8deg usable=   7.0s husky= 3.76/11.5m SEEN frames=8 path=  7.6/52.5m xte=0.04m
+t=  10.2s spd= 0.86 hdg_err=  +1.8deg usable=   8.0s husky= 3.56/11.5m SEEN frames=9 path=  8.7/52.5m xte=0.02m
+t=  11.4s spd= 0.90 hdg_err=  +8.1deg usable=   9.0s husky= 3.53/11.5m SEEN frames=10 path=  9.7/52.5m xte=0.03m
+t=  12.6s spd= 0.89 hdg_err= +13.5deg usable=   9.3s husky= 3.66/11.5m SEEN frames=11 path= 10.8/52.5m xte=0.10m
+t=  13.9s spd= 0.90 hdg_err= +14.0deg usable=   9.3s husky= 3.69/11.5m SEEN frames=12 path= 12.0/52.5m xte=0.27m
+t=  15.1s spd= 0.90 hdg_err=  +7.3deg usable=  10.0s husky= 3.71/11.5m SEEN frames=13 path= 13.2/52.5m xte=0.01m
+t=  16.4s spd= 0.89 hdg_err=  +1.6deg usable=  11.0s husky= 3.68/11.5m SEEN frames=14 path= 14.3/52.5m xte=0.21m
+t=  17.6s spd= 0.90 hdg_err=  -8.6deg usable=  12.0s husky= 3.70/11.5m SEEN frames=15 path= 15.5/52.5m xte=0.36m
+t=  18.8s spd= 0.90 hdg_err= -13.4deg usable=  12.3s husky= 3.81/11.5m SEEN frames=16 path= 16.6/52.5m xte=0.27m
+t=  20.1s spd= 0.90 hdg_err= -13.4deg usable=  12.3s husky= 3.68/11.5m SEEN frames=17 path= 17.9/52.5m xte=0.24m
+t=  21.3s spd= 0.89 hdg_err= -10.5deg usable=  12.7s husky= 3.65/11.5m SEEN frames=18 path= 18.9/52.5m xte=0.03m
+t=  22.6s spd= 0.88 hdg_err=  -7.0deg usable=  13.7s husky= 3.69/11.5m SEEN frames=19 path= 20.0/52.5m xte=0.16m
+t=  23.8s spd= 0.87 hdg_err=  -4.0deg usable=  14.7s husky= 3.76/11.5m SEEN frames=20 path= 21.1/52.5m xte=0.20m
+t=  25.0s spd= 0.85 hdg_err=  -1.8deg usable=  15.7s husky= 3.88/11.5m SEEN frames=21 path= 22.2/52.5m xte=0.18m
+t=  26.3s spd= 0.87 hdg_err=  -0.4deg usable=  16.7s husky= 3.80/11.5m SEEN frames=22 path= 23.2/52.5m xte=0.15m
+t=  27.5s spd= 0.85 hdg_err=  +0.4deg usable=  17.7s husky= 3.65/11.5m SEEN frames=23 path= 24.3/52.5m xte=0.10m
+t=  28.7s spd= 0.86 hdg_err=  +0.8deg usable=  18.7s husky= 3.61/11.5m SEEN frames=24 path= 25.4/52.5m xte=0.06m
+t=  30.0s spd= 0.89 hdg_err=  +0.8deg usable=  19.7s husky= 3.58/11.5m SEEN frames=25 path= 26.4/52.5m xte=0.03m
+t=  31.2s spd= 0.86 hdg_err=  +0.6deg usable=  20.7s husky= 3.67/11.5m SEEN frames=26 path= 27.5/52.5m xte=0.01m
+t=  32.4s spd= 0.85 hdg_err=  +0.3deg usable=  21.7s husky= 3.73/11.5m SEEN frames=27 path= 28.6/52.5m xte=0.00m
+t=  33.7s spd= 0.87 hdg_err=  -3.5deg usable=  22.7s husky= 3.72/11.5m SEEN frames=28 path= 29.7/52.5m xte=0.01m
+t=  34.9s spd= 0.85 hdg_err=  -4.2deg usable=  23.7s husky= 3.76/11.5m SEEN frames=29 path= 30.7/52.5m xte=0.06m
+t=  36.1s spd= 0.87 hdg_err=  -0.6deg usable=  24.7s husky= 3.65/11.5m SEEN frames=30 path= 31.8/52.5m xte=0.10m
+t=  37.4s spd= 0.88 hdg_err=  +1.3deg usable=  25.7s husky= 3.61/11.5m SEEN frames=31 path= 32.8/52.5m xte=0.05m
+t=  38.6s spd= 0.89 hdg_err=  +2.0deg usable=  26.7s husky= 3.67/11.5m SEEN frames=32 path= 33.9/52.5m xte=0.13m
+t=  39.8s spd= 0.87 hdg_err=  +2.0deg usable=  27.7s husky= 3.76/11.5m SEEN frames=33 path= 35.0/52.5m xte=0.06m
+t=  41.1s spd= 0.88 hdg_err=  +1.6deg usable=  28.7s husky= 3.80/11.5m SEEN frames=34 path= 36.1/52.5m xte=0.02m
+t=  42.3s spd= 0.85 hdg_err=  +1.1deg usable=  29.7s husky= 3.67/11.5m SEEN frames=35 path= 37.2/52.5m xte=0.01m
+t=  43.6s spd= 0.87 hdg_err=  -1.9deg usable=  30.7s husky= 3.66/11.5m SEEN frames=36 path= 38.3/52.5m xte=0.02m
+t=  44.8s spd= 0.85 hdg_err=  -4.3deg usable=  31.7s husky= 3.72/11.5m SEEN frames=37 path= 39.3/52.5m xte=0.05m
+t=  46.0s spd= 0.86 hdg_err=  -1.9deg usable=  32.7s husky= 3.74/11.5m SEEN frames=38 path= 40.4/52.5m xte=0.13m
+t=  47.3s spd= 0.84 hdg_err=  -8.6deg usable=  33.7s husky= 3.72/11.5m SEEN frames=39 path= 41.5/52.5m xte=0.03m
+t=  48.5s spd= 0.85 hdg_err=  -3.9deg usable=  34.7s husky= 3.56/11.5m SEEN frames=40 path= 42.5/52.5m xte=0.03m
+t=  49.7s spd= 0.85 hdg_err=  +1.9deg usable=  35.7s husky= 3.57/11.5m SEEN frames=41 path= 43.5/52.5m xte=0.18m
+t=  51.0s spd= 0.86 hdg_err=  +4.0deg usable=  36.7s husky= 3.68/11.5m SEEN frames=42 path= 44.9/52.5m xte=0.33m
+t=  52.2s spd= 0.88 hdg_err=  -1.9deg usable=  37.6s husky= 3.73/11.5m SEEN frames=43 path= 46.0/52.5m xte=0.13m
+t=  53.4s spd= 0.85 hdg_err=  -2.5deg usable=  38.6s husky= 3.73/11.5m SEEN frames=44 path= 47.0/52.5m xte=0.08m
+t=  54.7s spd= 0.86 hdg_err=  -8.0deg usable=  39.6s husky= 3.63/11.5m SEEN frames=45 path= 48.1/52.5m xte=0.16m
+t=  55.9s spd= 0.83 hdg_err= -10.9deg usable=  40.6s husky= 3.67/11.5m SEEN frames=46 path= 49.1/52.5m xte=0.07m
+t=  57.1s spd= 0.83 hdg_err=  -9.4deg usable=  41.6s husky= 3.69/11.5m SEEN frames=47 path= 50.2/52.5m xte=0.15m
+t=  58.4s spd= 0.84 hdg_err=  -8.7deg usable=  42.6s husky= 3.72/11.5m SEEN frames=48 path= 51.3/52.5m xte=0.04m
+reached the end of the path (52.0 of 52.5 m)
+
+DONE frames=48 (48 with the Husky in frame) imu_rows=22726 usable=43.1s -> /home/holetown/resource_aware_exploration/experiments/20261013_002850_trv_trav02_capture
