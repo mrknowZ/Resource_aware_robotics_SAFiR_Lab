@@ -1,0 +1,13 @@
+{
+ "train_config": {
+  "normalization": {
+   "min": 0.0,
+   "max": 1.0
+  }
+ },
+ "note": "traversability = mean of normalised Mz and Momega predictions (each min-max by its own training range); SIMULATION field E",
+ "sources": [
+  "results/20261002_paper_completion/e4_fig5/costmap/Mz/resnet18",
+  "results/20261002_paper_completion/e4_fig5/costmap/Momega/resnet18"
+ ]
+}

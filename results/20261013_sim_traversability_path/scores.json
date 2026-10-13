@@ -1,0 +1,106 @@
+{
+ "note": "SIMULATION field E. predicted = normalised map value x metres along the PLANNED path; measured = mean of the 3 driven drives (Mp_sim is a commanded-energy proxy, not power). The traversability path was planned, NOT driven.",
+ "predicted": {
+  "Mz": {
+   "tag": "Mz",
+   "length_m": 52.560334966032414,
+   "pred_Mz": 2.9514992147261405,
+   "pred_Momega": 7.507881729166922,
+   "pred_Mp_sim": 13.839971867262019
+  },
+  "Momega": {
+   "tag": "Momega",
+   "length_m": 52.59442504932287,
+   "pred_Mz": 3.0904784633942026,
+   "pred_Momega": 7.323577827821463,
+   "pred_Mp_sim": 13.449906588932853
+  },
+  "Mp_sim": {
+   "tag": "Mp_sim",
+   "length_m": 54.59127466031406,
+   "pred_Mz": 4.240961540267636,
+   "pred_Momega": 8.404138304147125,
+   "pred_Mp_sim": 10.987643804224433
+  },
+  "traversability": {
+   "tag": "traversability",
+   "length_m": 52.5379438733818,
+   "pred_Mz": 2.9881222486341366,
+   "pred_Momega": 7.34400882317536,
+   "pred_Mp_sim": 13.46249951649221
+  },
+  "shortest": {
+   "tag": "shortest",
+   "length_m": 50.0,
+   "pred_Mz": 5.889925848521565,
+   "pred_Momega": 10.027644179072231,
+   "pred_Mp_sim": 15.563388997763392
+  }
+ },
+ "measured": {
+  "shortest": {
+   "tag": "shortest",
+   "n_drives": 3,
+   "length_m": 49.79,
+   "mz_integral": 20.695666666666668,
+   "momega_integral": 5.846666666666667,
+   "energy": 28.923000000000002
+  },
+  "Mz": {
+   "tag": "Mz",
+   "n_drives": 3,
+   "length_m": 51.23666666666667,
+   "mz_integral": 0.050333333333333334,
+   "momega_integral": 0.48066666666666663,
+   "energy": 23.879666666666665
+  },
+  "Momega": {
+   "tag": "Momega",
+   "n_drives": 3,
+   "length_m": 51.51666666666667,
+   "mz_integral": 0.043333333333333335,
+   "momega_integral": 0.465,
+   "energy": 24.048
+  },
+  "Mp_sim": {
+   "tag": "Mp_sim",
+   "n_drives": 3,
+   "length_m": 53.29,
+   "mz_integral": 1.942,
+   "momega_integral": 0.9380000000000001,
+   "energy": 21.617
+  }
+ },
+ "choice": {
+  "traversability (Mz + Momega)": {
+   "chosen": "Momega",
+   "J": {
+    "shortest": 2.0,
+    "Mz": 0.0846441577850656,
+    "Momega": 0.08162633321811512,
+    "Mp_sim": 0.2542693640672203
+   },
+   "pareto": {
+    "shortest": true,
+    "Mz": true,
+    "Momega": true,
+    "Mp_sim": true
+   }
+  },
+  "traversability + Mp_sim": {
+   "chosen": "Mz",
+   "J": {
+    "shortest": 3.0,
+    "Mz": 0.9102731266564367,
+    "Momega": 0.9130753530293378,
+    "Mp_sim": 1.0016676284243062
+   },
+   "pareto": {
+    "shortest": true,
+    "Mz": true,
+    "Momega": true,
+    "Mp_sim": true
+   }
+  }
+ }
+}

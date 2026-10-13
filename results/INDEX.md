@@ -143,8 +143,9 @@ Columns:
 | `20261012_software_safety_hardening` | 2026-10-12 | Software safety hardening output [README.md] | - | 42/9099 | yes |
 | `20261012_whole_frame_dinov3` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
 | `20261012_whole_frame_resnet18` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
-| `20261013_dji0012_unseen` | 2026-10-13 | no summary file | - | 0/15 | no |
-| `20261013_dji0012_unseen_filled` | 2026-10-13 | Deployed real-data models on an UNSEEN drone video (DJI_20260915105705_0012_D, 15 Sep 2026) [RESULTS.md] | - | 0/31 | no |
+| `20261013_dji0012_unseen` | 2026-10-13 | no summary file | - | 15/15 | no |
+| `20261013_dji0012_unseen_filled` | 2026-10-13 | Deployed real-data models on an UNSEEN drone video (DJI_20260915105705_0012_D, 15 Sep 2026) [RESULTS.md] | - | 17/31 | no |
+| `20261013_sim_traversability_path` | 2026-10-13 | Simulation Fig. 5 (field E) + ONE traversability path (2026-10-13) [README.md] | - | 9/9 | yes |
 | `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
 
 ## Loose files in results/
@@ -153,4 +154,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-134 folders.
+135 folders.
