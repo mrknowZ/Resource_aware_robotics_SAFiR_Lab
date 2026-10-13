@@ -5,8 +5,8 @@ An `ament_cmake` package with two unrelated halves:
 - **(a) HERCULES ROS bridge** (2026-09-11 era): Python nodes that connect the HERCULES simulator
   (AirSim RPC) to ROS 2 — odometry, TF, cameras, LiDAR for OctoMap, and velocity commands to the simulated
   Husky and drone — plus a launch file with RViz. **Not used by the current pipeline**, which talks to the
-  simulator directly without ROS. Only the legacy `start_rviz.sh` (repository root) and
-  `scripts/run_uav_husky_simulation.sh` start it.
+  simulator directly without ROS. Only the legacy `start_rviz.sh` and `run_uav_husky_simulation.sh` started it (removed 2026-10-13;
+  recover with `git checkout pre-cleanup-20261013 -- <path>`).
 - **(b) J100 Phase-1 Nav2**: Nav2 configuration for a Clearpath J100 in the Clearpath/Gazebo simulation,
   a simulation-only motion watchdog, a visualization-only RViz profile, and a passive map-freshness probe.
   **Frozen evidence** (decision D-012: Gazebo kept as frozen evidence; Phase 1 not marked passed).
@@ -47,7 +47,7 @@ pytest on `test/` with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`; the exact command the
 ## Safety
 
 - With `husky_api_control:=true` the bridge takes API control of the simulated Husky and drives it from
-  `/cmd_vel`. `scripts/hercules_teleop.py` and the root `run_final_capture.sh` publish `/cmd_vel` (audit A3).
+  `/cmd_vel`. `scripts/hercules_teleop.py` publishes `/cmd_vel` (audit A3).
   Keep this off any ROS domain a physical robot uses.
 - Never launch the J100 Nav2 files against the real Jackal (`/j100_0751`) without explicit human approval
   (`AGENTS.md`, "Physical Robot Safety"). The first-motion profile is approved only for `j100_0000`.

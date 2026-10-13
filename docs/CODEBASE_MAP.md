@@ -59,23 +59,20 @@ Also current: `unreal_launcher.sh` (open UE 5.4/5.2), `ue54_parity_probe.py` (5.
 |---|---|
 | `check_homography_alignment.py` | registration check, Husky as fiducial |
 | `overlay_labels_on_frames.py` | draw labels on aerial frames |
-| `split_capture_clean_segments.py`, `trim_to_clean_segment.py`, `dedupe_imu.py` | older IMU clean-up (pre-resampling) |
 | `build_knowledge_graph.py` | Graphify build / freshness check |
 | `ask_local.py` | ask the local Ollama model |
 
-## Legacy — do not use for new captures
+## Legacy — removed 2026-10-13
 
-| Script | Why not |
+The legacy, broken and one-off simulator scripts (CityMap/Cesium era capture tools, settings-overwriting
+launchers, `/cmd_vel` publishers, in-place IMU editors, `hercules_diagnostics/`, `sync_to_jackal.sh`) were removed
+from the tree. The list and the reason for each are in `scripts/README.md` §7. Recover any of them with
+`git checkout pre-cleanup-20261013 -- <path>`.
+
+| Script | Note |
 |---|---|
-| `hold_until_cesium_ground.py`, `pin_until_ground.py` | pausing stops Cesium streaming; use `start_cesium_sim.py` |
-| `drone_follow.py` | per-tick velocity loop orbits the drone at 35–45° tilt |
-| `autonomous_avoid_capture.py`, `hercules_obstacle_avoid_drive.py`, `reactive_nav.py` | LiDAR segfaults on foliage |
-| `run_corridor_session.py`, `capture_landscape_runs.py` | superseded by `run_route_session.py` |
-| `telemetry_dashboard.py` | tight RPC polling slows the sim; "Refresh Map" teleports the drone |
 | `scripts/run_australia_simulation.sh` | **start Rural Australia (RA01)**: simulator, drone, follower, RViz, checks (`all`, `drivecheck`, `stop`, …); never touches `settings.json` |
-| `start_hercules.sh`, `start_forest_simulation.sh`, `run_uav_husky_simulation.sh`, `clean_start_hercules.sh` | overwrite `~/Documents/AirSim/settings.json` from the template (template fixed 2026-09-25); some kill every editor — see `scripts/README.md` hazards |
-| `run_capture.sh`, `run_final_capture.sh` | publish `/cmd_vel` on the default ROS domain — never near a physical robot |
-| `record_human_drive.py`, `record_manual_drive_capture.py` | manual-drive recorders; fine for human driving, not the route pipeline |
+| `drone_follow.py` | kept: the follower started by `run_australia_simulation.sh follow` (an older per-tick mode orbits the drone at 35–45° tilt) |
 
 ## Outputs — where everything goes
 

@@ -12,8 +12,8 @@ sequenceDiagram
     participant P3 as str
     participant P4 as path
     participant P5 as ValueError
-    participant P6 as save()
-    participant P7 as sha256()
+    participant P6 as sha256()
+    participant P7 as save()
     participant P8 as grid()
     participant P9 as dijkstra()
     participant P10 as aligned_patch()

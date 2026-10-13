@@ -29,19 +29,14 @@ Written 2026-09-25 from [`docs/audit/REPO_AUDIT_2026-09-25.md`](../docs/audit/RE
 
 | # | Script | What goes wrong |
 |---|---|---|
-| A1 | `../start_hercules.sh` (the "HERCULES Unreal Engine 5" menu entry), `../start_forest_simulation.sh`, `run_uav_husky_simulation.sh` (modes `unreal`, `all`), `clean_start_hercules.sh` | Each **copies** `simulation/hercules/uav_husky/config/pilot_leader_follower.json` **over** the live `~/Documents/AirSim/settings.json`. Until 2026-09-25 this silently undid the 2026-09-24 clock fix, so timestamps ran 20 % slow. **Fixed in commit `45f8cc4`:** the template now equals the live file, so the clock is no longer reverted. It is still an overwrite: any later change made only in the live file would be lost. |
-| A2 | `run_uav_husky_simulation.sh clean` / `restart`, `clean_all_hercules.sh` | **Kill processes.** `run_uav_husky_simulation.sh` runs `pkill -9 -f "UnrealEditor"` (every editor, SIGKILL, unsaved work lost) and `pkill -9 -f "ros2 launch"`. `clean_all_hercules.sh` matches `UnrealEditor.*Blocks\.uproject`, which is **both** the 5.2 and the 5.4 project. |
-| A3 | `../run_final_capture.sh`, `hercules_teleop.py` | **Publish `/cmd_vel`.** `run_final_capture.sh` sends `Twist x=1.0` continuously on the default ROS domain; `hercules_teleop.py` publishes `/cmd_vel` and `/drone/cmd_vel`. They cannot know whether a physical robot is listening. Never run them with a robot on the network. |
+| A3 | `hercules_teleop.py` | **Publishes `/cmd_vel`.** `hercules_teleop.py` publishes `/cmd_vel` and `/drone/cmd_vel`. It cannot know whether a physical robot is listening. Never run it with a robot on the network. |
 | A4 | `../setup/install_hercules.sh` | Runs **`git add .`** and commits. About 1.1 GB of untracked capture streams would be staged. |
 | A5 | `../setup/build_hercules.sh` | **Rebuilds HERCULES.** A rebuild can drop the GFrameCounter kinematics guard; captures then look healthy and are worthless. After any build, verify the patch (see [`simulation/hercules/patches/README.md`](../simulation/hercules/patches/README.md)). |
-| A13 | `clean_start_hercules.sh` | Also **broken**: it takes the "backup" of `settings.json` *after* overwriting it, and points to `scripts/create_player_start.py` and `scripts/monitor_spawn_agent.py`, which are in `hercules_diagnostics/`. |
-| A15 | `sync_to_jackal.sh` | `rsync` of the **whole repository** to the Jackal (`administrator@192.168.131.1`). Its excludes are stale, so it would copy about 22 GB: `experiments/` (18 GB), `results/` (3.5 GB), the quarantine folder, `.venv-terrain/`, `models/` and `.git/`. Fix the excludes before any field use. |
 
 Other scripts that **move vehicles in the simulator** (fine in simulation, but never while another
 script drives): `drone_up.py`, `husky_turn.py`, `survey_topview.py`, `run_route_session.py`,
 `drive_straight_capture.py`, `start_cesium_sim.py`, `ue54_parity_probe.py`,
-`check_homography_alignment.py` (moves the drone), `test_husky_physics.py` (drives the Husky 30 s),
-`run_cesium_cold_test.py` (teleports the drone), and every legacy capture tool. **Only one script may
+`check_homography_alignment.py` (moves the drone). **Only one script may
 drive the simulator at a time.**
 
 ---
@@ -164,7 +159,6 @@ Field evaluation needs separate approval (AGENTS.md). These tools are passive un
 | `field/record_outdoor.py` | Passive ROS 2 recorder: `describe`, `preflight`, `record`, `audit`. Never commands motion. See [`field/README.md`](field/README.md). | current for field work (dormant) | ROS | `rosbags/<stamp>_<scenario>/` and a JSON report |
 | `record_jackal_outdoor.sh` | Wrapper: `record_outdoor.py record --scenario SCENARIO --output-base OUTPUT_BASE`. | current (field) | bash, then ROS | same |
 | `field/collect_stationary_diagnostics.sh` | Read-only `ros2` CLI snapshots, 8 s timeout each, into a new folder. | current (field) | bash + ROS | `NEW_OUTPUT_DIRECTORY/*.txt` |
-| `sync_to_jackal.sh` | `rsync` of the repository to the Jackal. **Hazard A15** (see top). | dormant | bash | remote copy |
 | `hercules_teleop.py` | ROS keyboard teleop for the old ROS-bridge path. **Publishes `/cmd_vel`** (A3). | legacy | ROS | ROS topics |
 
 
@@ -283,47 +277,29 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/s3_route_level_and_slope.py` | PROTOCOL.md Addendum F, parts 2 and 3 (REAL session-3 data). | current | 2026-10-10 |
 | `field/s3_table1_report.py` | Paper Table I / Fig. | current | 2026-10-10 |
 
-## 7. Legacy — do not use for new captures
+## 7. Removed 2026-10-13 (legacy, broken and one-off)
 
-Kept as a record. The reason for each comes from `docs/CODEBASE_MAP.md` and the audit.
+These were removed from the tree to keep the code base small. They were CityMap/Cesium-era capture tools,
+launchers that overwrote `~/Documents/AirSim/settings.json` or `pkill -9`'d every editor, `/cmd_vel` publishers,
+scripts that rewrote capture files in place, broken one-offs, the `hercules_diagnostics/` editor scripts and the
+`sync_to_jackal.sh` whole-repository rsync. Old WORKLOGs and results still cite them; that is history.
 
-| File | What it did | Why not now | Interp. |
-|---|---|---|---|
-| `run_uav_husky_simulation.sh` | Modes `all`, `unreal`, `ros`, `teleop`, `clean`, `restart` for the ROS-bridge setup (UE 5.2, Cesium city map) | **Hazard A1, A2** | bash |
-| `run_australia_simulation.sh` | **Rural Australia (RA01), UE 5.4 standalone.** Modes `all` (sim + drone 10 m + follower + RViz + check), `sim`, `rviz`, `follow`, `bridge` (ROS bridge + RViz2, /cmd_vel; on UE 5.4 odometry/LiDAR ~1.6 Hz, no camera images), `teleop`, `check`, `drivecheck` (drives the Husky 3 m, checks it moved and the drone followed), `status`, `stop`. Never touches `settings.json`; exact-PID stops, no `pkill -f`. Verified 2026-10-02 (`results/20261002_second_location/WORKLOG.md` Step 1) | current | bash |
-| `clean_all_hercules.sh` | TERM then KILL of HERCULES, AirSim and ROS processes | **Hazard A2** (matches both 5.2 and 5.4 editors) | bash |
-| `clean_start_hercules.sh` | Copies the settings template and restarts | **Hazard A1**, broken (A13) | bash |
-| `hold_until_cesium_ground.py` | Pauses physics until Cesium ground exists | pausing stops Cesium streaming; use `start_cesium_sim.py` | H |
-| `pin_until_ground.py` | Re-applies the pose at 5 Hz until ground exists | same | H |
-| `drone_follow.py` | Per-tick velocity follower | orbits the drone at 35–45° tilt | H |
-| `autonomous_avoid_capture.py` | LiDAR-avoiding drive plus nadir capture | LiDAR segfaults on foliage. Still the documented reproduction path of the 3 LFS captures | H |
-| `hercules_obstacle_avoid_drive.py` | LiDAR forward-corridor avoider | same | H |
-| `reactive_nav.py` | VFH-style sector steering (library for the above) | same | any |
-| `run_corridor_session.py` | Back-and-forth runs on one corridor | superseded by `run_route_session.py` | H |
-| `capture_landscape_runs.py` | Traverse set on the validation landscape | superseded | H |
-| `telemetry_dashboard.py` | Web telemetry board | tight RPC polling slows the sim; "Refresh Map" teleports the drone and overwrites `simulation/hercules/forest/hercules_forest_orthomap_full.png` | H |
-| `record_human_drive.py` | Human-drive recorder, IMU in a thread | the GIL starves the IMU thread | H |
-| `record_manual_drive_capture.py` | Human-drive recorder, IMU in a subprocess | fine for human driving, not the route pipeline | H |
-| `capture_recorder.py` | Original 2026-09-17 recorder; hard-codes `moveToZAsync(-10)`, teleports the Husky | altitude defect; called only by the legacy root scripts `run_capture.sh`, `run_final_capture.sh` | H |
-| `spawn_guard.py` | 1,724-line CityMap underground-spawn guard (`--dry-run`, `--self-test`) | CityMap era; replaced by `start_cesium_sim.py` | H |
-| `hercules_preflight_clear_spawn.py` | Nudges vehicles out of Cesium tile collision | 2026-09-17 era | H |
-| `trim_to_clean_segment.py` | Keeps the longest gap-free IMU segment; **edits the capture in place** (originals saved as `.fulltake`) | pre-resampling IMU clean-up | any |
-| `split_capture_clean_segments.py` | One staged view per clean IMU segment (symlinked frames) | same | any |
-| `dedupe_imu.py` | Collapses repeated IMU polls; **rewrites `Husky1/imu.txt` in place** (backup `imu_raw_polled.txt`) | same (thread-poller era) | any |
-| `run_cesium_cold_test.py` | Cold-start test of the Husky on the Cesium city map (HERCULES Python client) | Cesium/CityMap era, superseded by Rural Australia (RA01) | HERCULES venv |
-| `test_husky_physics.py` | Issue-1 check: Husky Chaos-vehicle drift on Cesium terrain with zero input for 30 s | Cesium/CityMap era; the physics issue is recorded in the knowledge base | HERCULES venv |
+Recover any of them with `git checkout pre-cleanup-20261013 -- <path>` (the pre-clean-up `scripts/README.md`
+describes each one and its hazard).
 
-## 8. One-off experiments and environment builders
+Scripts: `run_uav_husky_simulation.sh` (here and at the root), `clean_all_hercules.sh`, `clean_start_hercules.sh`, `hold_until_cesium_ground.py`, `pin_until_ground.py`, `autonomous_avoid_capture.py`, `hercules_obstacle_avoid_drive.py`, `reactive_nav.py`, `run_corridor_session.py`, `capture_landscape_runs.py`, `telemetry_dashboard.py`, `record_human_drive.py`, `record_manual_drive_capture.py`, `capture_recorder.py`, `spawn_guard.py`, `hercules_preflight_clear_spawn.py`, `trim_to_clean_segment.py`, `split_capture_clean_segments.py`, `dedupe_imu.py`, `run_cesium_cold_test.py`, `test_husky_physics.py`, `setup_forest_environment.py`, `build_forest_map.sh`, `hercules_diagnostics/`, `sync_to_jackal.sh`.
+Repository root: `run_capture.sh`, `run_final_capture.sh`, `start_hercules.sh`, `start_forest_simulation.sh`,
+`start_rviz.sh`, and the empty `features/` placeholder.
+
+Still current although once listed here: `run_australia_simulation.sh` (start RA01, see §1) and `drone_follow.py`
+(the follower it starts).
+
+## 8. One-off demos
 
 | File | What it does | Status | Interp. | Output / note |
 |---|---|---|---|---|
-| `test_husky_physics.py` | Issue-1 physics test. **Drives the Husky** for 30 s. | one-off (2026-09-18) | H | writes into `docs/status/logs/` (A16) |
-| `run_cesium_cold_test.py` | Cesium camera-registration experiment; teleports the drone. | one-off; **broken**: needs `/tmp/cesium_deregister.py`, which does not exist | H | writes PNGs into `docs/status/logs/` (A16) |
-| `setup_forest_environment.py` | Checks whether the Fab "Chestnuts_Pack" is installed. | one-off (forest, 2026-09-22) | any | stdout |
-| `build_forest_map.sh` | Headless UE 5.2 run of `simulation/hercules/forest/build_forest_map.py`. | one-off (forest) | bash (runs Unreal) | `HerculesForestMap.umap` in the HERCULES project |
-| `hercules_diagnostics/` | 9 Unreal-editor scripts from the CityMap spawn investigation. Some **write `settings.json` or save the level**. See [its README](hercules_diagnostics/README.md). | one-off / legacy | UE | — |
-| `aerial_demo/` | One ROS frame → frozen DINOv2 tokens → PCA, k-means, synthetic costs. See [its README](aerial_demo/README.md). | one-off demo | ROS + T | `experiments/aerial_demo/` |
-| `dinov3_demo/` | Frozen DINOv3 tokens and PCA on one UAV image. See [its README](dinov3_demo/README.md). | one-off demo | T | `experiments/dinov3_uav_demo/results/` |
+| `aerial_demo/` | One ROS frame → frozen DINOv2 tokens → PCA, k-means, synthetic costs. See [its README](aerial_demo/README.md). Imported by `ml/dinov2/features.py`. | one-off demo | ROS + T | `experiments/aerial_demo/` |
+| `dinov3_demo/` | Frozen DINOv3 tokens and PCA on one UAV image. See [its README](dinov3_demo/README.md). Imported by the week-8 figure scripts. | one-off demo | T | `experiments/dinov3_uav_demo/results/` |
 
 ## 9. Tests
 
