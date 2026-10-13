@@ -137,8 +137,6 @@ Older IMU clean-up scripts are listed under Legacy (section 7).
 | `pc_registration_check.py`, `pc_exclude_samples.py` | Husky bumper as fiducial on patch-source frames (registration error, robot-in-patch flags); derive a `_clean` dataset without the flagged samples. | current (2026-09-26) | **P** | `registration_<name>.json`; `datasets/<name>_clean/` |
 | `pc_merge_datasets.py`, `pc_contact_sheet.py`, `pc_figures.py` | Merge positive-control datasets (transfer split container); contact sheet of all patches; figures for `results/20260926_positive_control_eval/`. | current (2026-09-26) | merge **P**; contact sheet and figures **T** | `datasets/<name>/`; JPG/PNG |
 | `plot_round_results.py` | Three figures for the 2026-09-24 Cesium rounds. Input paths are **hard-coded** to `results/20260924_*`. | current (for those results) | **T** (matplotlib) | 3 PNGs in the given folder (used: `results/20260924_figures/`) |
-| `plot_wp5_comparison.py` | Figures for the 2026-09-20 WP5 three-way comparison. | one-off (historical) | T | `results/20260920_wp5_three_way_comparison/figures/` |
-| `plot_wp5_expanded.py` | Figures for the 2026-09-21 expanded WP5 comparison (167 samples, 3 seeds). | one-off (historical) | T | `results/20260921_wp5_expanded_dataset/figures/` |
 
 ## 5. Verification and diagnostics
 
@@ -146,9 +144,6 @@ Older IMU clean-up scripts are listed under Legacy (section 7).
 |---|---|---|---|---|
 | `check_homography_alignment.py` | Uses the Husky as a fiducial to check the aerial-patch homography. **Moves the drone** (`--goto-lead`). | current verification tool | H | `--out` (default `results/20260921_homography_alignment_check/`) |
 | `overlay_labels_on_frames.py` | Draws the measured roughness (Mz) onto aerial frames for a human to inspect. | current verification tool | any | `outdir/*.png` |
-| `drive_coach.py` | Read-only live feedback: does the current human driving produce valid samples? | dormant (manual-drive era, 2026-09-20) | H | stdout |
-| `resource_dashboard.py` | Local web dashboard on port 8760. Polls RPC at 20 Hz by default; its own docstring warns of IMU contention. Do not run during captures. | dormant (2026-09-21) | H | web page |
-| `check_states.py` | Prints both vehicles' poses and collision state (read-only; no arguments). | one-off | H | stdout |
 
 ## 6. Field (Jackal) and ROS
 
@@ -194,12 +189,9 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/cut_drone_patches.py` | Cut drone-video patches for real Jackal label patches. | current | 2026-10-09 |
 | `field/cut_mosaic_patches.py` | Drone "prior map" patches for every session from the s3 drone mosaics. | current | 2026-10-11 |
 | `field/drone_dem.py` | Height map in the robot's odometry frame from a COLMAP drone reconstruction + per-patch geometry + gate A. | current | 2026-10-10 |
-| `field/drone_fixture.py` | SYNTHETIC FIXTURE (domain="fixture") for testing scripts/field/drone_lane.py and process_drone_video.py. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
 | `field/drone_flow_geometry.py` | Terrain slope per label patch from a REAL drone video, on the GPU (PROTOCOL.md Addendum E, part A; replaces the CPU COLMAP mapping at the user's request 2026-10-10). | current | 2026-10-10 |
-| `field/drone_lane.py` | Drone nadir video -> lane frame: time sync, marker (cone) registration, robot track, true speed, slip, patches. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
 | `field/drone_patch_report.py` | Gate report for a finished paper_protocol_cv.py run on a REAL drone-patch dataset (results/20261008_jackal_s3_drone_patches/PROTOCOL.md). | current | 2026-10-09 |
 | `field/drone_sfm.py` | COLMAP structure-from-motion on a REAL drone video (PROTOCOL.md Addendum E, part A). | current | 2026-10-10 |
-| `field/process_drone_video.py` | Process a drone NADIR video of a marked lane (field session 3) into robot-clock true speed, slip and aerial patches. | legacy (superseded by the 2026-10-08 pipeline) | 2026-10-10 |
 | `field/screen_people_in_views.py` | Exclude drone-patch views whose ground footprint overlaps a PERSON in the full source frame. | current | 2026-10-09 |
 | `field/track_robot_in_drone_video.py` | Find the Jackal in a drone video and track the ground between frames. | current | 2026-10-09 |
 | `field/verify_robot_track.py` | Per-frame check of the robot's position and heading in a drone video against wheel odometry. | current | 2026-10-09 |
@@ -221,8 +213,6 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/build_front_session_dataset.py` | Front-camera (D435 BEV) dataset for ONE session without drone video (PROTOCOL.md Addendum H / H1). | current | 2026-10-11 |
 | `field/build_fused_view_dataset.py` | Fused drone / front-camera dataset (PROTOCOL.md Addendum E, B2). | current | 2026-10-10 |
 | `field/build_paired_view_datasets.py` | Paired drone / front-camera datasets for the paper's Table I (REAL data). | current | 2026-10-09 |
-| `field/calibrate_front_camera.py` | Estimate the D435 mounting pose on the Jackal from the drone map (the mount was never recorded). | superseded by `camera_mount_from_depth.py` (drone-map matching was not identifiable) | 2026-10-09 |
-| `field/calibrate_front_camera_motion.py` | Estimate the D435 height and tilt from its own ground motion + odometry (plane-induced homography). | superseded by `camera_mount_from_depth.py` | 2026-10-09 |
 | `field/camera_mount_from_depth.py` | Front-camera (D435) mount from its own depth stream: height above the ground and tilt, per session. | current | 2026-10-11 |
 | `field/check_front_camera_calibration.py` | Validate one or more D435 mount calibrations on REAL session-3 frames (read-only; nothing is modified). | diagnostic | 2026-10-11 |
 | `field/compare_front_drone_pixels.py` | Pixel-by-pixel check: is the FRONT-camera patch the same ground as the DRONE patch? | diagnostic (per-patch matching limited, see EXPLAINED.jpg) | 2026-10-11 |
@@ -239,7 +229,6 @@ script says ROS (`source /opt/ros/humble/setup.bash`). Outputs and results: see 
 | `field/check_registration_bev.py` | Ground-level check of the LiDAR session registration: s1 front-camera bird's-eye view vs the s3 drone mosaic. | diagnostic | 2026-10-11 |
 | `field/lidar_baseline_eval.py` | C3 evaluation (PROTOCOL.md Addendum H): LiDAR geometry -> Mz (and Mω, secondary), REAL Jackal. | current | 2026-10-11 |
 | `field/lidar_patch_features.py` | C3: LiDAR geometry features per label patch, from scans taken BEFORE the robot reaches the patch (look-ahead), so they are pre-drive inputs. | current | 2026-10-11 |
-| `field/refine_registration_paint.py` | Refine the s1 → s3 R1 LiDAR registration per window with ROAD PAINT seen by the s1 front camera and the s3 drone mosaic. | kept for the record — did not work (knowledge base 2026-10-11) | 2026-10-11 |
 | `field/register_sessions_lidar.py` | Register session-1/2 drives into a session-3 odometry frame with the VLP-16 LiDAR. | current | 2026-10-11 |
 
 ### 6.6 Data audit and inspection
@@ -290,6 +279,13 @@ describes each one and its hazard).
 Scripts: `run_uav_husky_simulation.sh` (here and at the root), `clean_all_hercules.sh`, `clean_start_hercules.sh`, `hold_until_cesium_ground.py`, `pin_until_ground.py`, `autonomous_avoid_capture.py`, `hercules_obstacle_avoid_drive.py`, `reactive_nav.py`, `run_corridor_session.py`, `capture_landscape_runs.py`, `telemetry_dashboard.py`, `record_human_drive.py`, `record_manual_drive_capture.py`, `capture_recorder.py`, `spawn_guard.py`, `hercules_preflight_clear_spawn.py`, `trim_to_clean_segment.py`, `split_capture_clean_segments.py`, `dedupe_imu.py`, `run_cesium_cold_test.py`, `test_husky_physics.py`, `setup_forest_environment.py`, `build_forest_map.sh`, `hercules_diagnostics/`, `sync_to_jackal.sh`.
 Repository root: `run_capture.sh`, `run_final_capture.sh`, `start_hercules.sh`, `start_forest_simulation.sh`,
 `start_rviz.sh`, and the empty `features/` placeholder.
+
+Second pass (same day): `plot_wp5_comparison.py`, `plot_wp5_expanded.py` (historical figures), `drive_coach.py`,
+`resource_dashboard.py` (dormant), `check_states.py`, `field/calibrate_front_camera.py` and
+`field/calibrate_front_camera_motion.py` (superseded by `camera_mount_from_depth.py`),
+`field/refine_registration_paint.py` (did not work), and the superseded drone-lane pipeline
+`field/drone_lane.py`, `field/process_drone_video.py`, `field/drone_fixture.py` with its test
+`field/tests/test_drone_lane.py`.
 
 Still current although once listed here: `run_australia_simulation.sh` (start RA01, see §1) and `drone_follow.py`
 (the follower it starts).

@@ -90,10 +90,10 @@ sequenceDiagram
     P8-->>- P2: return
     P2->>+ P9: calls
     P9-->>- P2: return
-    P2->>+ P10: calls
-    P10-->>- P2: return
     P2->>+ P1: calls
     P1-->>- P2: return
+    P2->>+ P10: calls
+    P10-->>- P2: return
     P2->>+ P11: calls
     P11-->>- P2: return
     P2->>+ P12: calls

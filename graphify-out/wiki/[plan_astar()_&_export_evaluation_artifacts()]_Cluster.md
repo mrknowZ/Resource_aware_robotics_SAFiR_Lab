@@ -6,7 +6,7 @@
 
 - [plan_astar()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/planner.py#L74) (28 connections)
 - [test_adversarial_planner.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_planner.py#L1) (19 connections)
-- [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (17 connections)
+- [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (16 connections)
 - [test_planner.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_planner.py#L1) (13 connections)
 - [test_export_evaluation_artifacts_generates_all_files()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py#L49) (8 connections)
 - [planner.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/planner.py#L1) (7 connections)
@@ -48,7 +48,7 @@
 ## Audit Trail
 
 - EXTRACTED: 200 (70%)
-- INFERRED: 85 (30%)
+- INFERRED: 84 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

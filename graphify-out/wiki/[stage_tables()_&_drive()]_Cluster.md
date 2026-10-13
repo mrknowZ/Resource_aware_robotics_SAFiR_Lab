@@ -1,13 +1,12 @@
-# [stage_tables() & StubBackbone] Cluster
+# [stage_tables() & drive()] Cluster
 
-> 44 nodes · cohesion 0.08
+> 33 nodes · cohesion 0.12
 
 ## Key Concepts
 
 - [extract_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L1) (14 connections)
 - [stage_tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L205) (13 connections)
 - [tt_probe.py](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L1) (12 connections)
-- [StubBackbone](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py#L16) (10 connections)
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L160) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L242) (9 connections)
 - [flatten()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L64) (7 connections)
@@ -20,16 +19,17 @@
 - [place()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L232) (5 connections)
 - [open_reader()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L46) (4 connections)
 - [yaw_of()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L60) (4 connections)
-- [stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/stub_backbone.py#L1) (4 connections)
-- [.forward_features()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py#L28) (4 connections)
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L59) (4 connections)
 - [.feed()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L112) (3 connections)
 - [.tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L131) (3 connections)
 - [segment_passes()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L153) (3 connections)
 - [stamp()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L56) (3 connections)
-- [.forward()](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/stub_backbone.py#L29) (3 connections)
-- [.__init__()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py#L17) (3 connections)
-- *... and 19 more nodes in this community*
+- [dm()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L100) (2 connections)
+- [nmea_ok()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L90) (2 connections)
+- [qa()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L193) (2 connections)
+- [short()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L85) (2 connections)
+- [clients()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L53) (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Class Diagram
 
@@ -41,21 +41,6 @@ classDiagram
         +.feed()
         +.tables()
     }
-    class StubBackbone {
-        +stub_backbone.py()
-        +.__init__()
-        +.forward()
-        +stub_backbone.py()
-        +.forward_features()
-    }
-    class StubConfig {
-        +stub_backbone.py()
-        +.__init__()
-    }
-    class StubOutput {
-        +stub_backbone.py()
-        +.__init__()
-    }
 ```
 
 ## Relationships
@@ -64,15 +49,13 @@ classDiagram
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/stub_backbone.py)
-- [/home/holetown/resource_aware_exploration/ml/dinov3/tests/stub_backbone.py](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/stub_backbone.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/tt_probe.py](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py)
 
 ## Audit Trail
 
-- EXTRACTED: 147 (80%)
-- INFERRED: 37 (20%)
+- EXTRACTED: 121 (82%)
+- INFERRED: 27 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---
