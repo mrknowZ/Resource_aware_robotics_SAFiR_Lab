@@ -23,9 +23,8 @@ nodes = {
     "enc": (DONE, ["Visual encoder", "ResNet18 · DINOv2 · DINOv3"], False),
     "hv": (DONE, ["Vibration Mz", "Bumpiness Mω"], False),
     "he": (PART, ["Energy"], False),
-    "hp": (PLAN, ["Speed loss ΔV", "Tilt / slope"], True),
-    "geo": (PLAN, ["LiDAR geometry", "Area · obstacle distance"], True),
-    "agg": (PART, ["(d) Sum along the path", "Time · energy · traversability · risk · area"], False),
+    "hp": (PLAN, ["Speed loss ΔV"], True),
+    "agg": (PART, ["(d) Sum along the path", "Time · energy · traversability"], False),
     "plan": (DONE, ["(e) Multi-objective planner", "Pareto + mission weights → one path"], False),
     "exe": (PART, ["(f) Drive the path", "Sim: pure pursuit ✓ · Real: Nav2 (planned)"], False),
     "mi": (DONE, ["IMU", "Mz · Mω · tilt"], False),
@@ -58,22 +57,22 @@ def cluster(name, title, members):
 
 
 cluster("in", "(a) Inputs", ["uav", "ref", "rob", "sen"])
-cluster("pred", "(c) Prediction per patch (from the UAV image)", ["enc", "hv", "he", "hp", "geo"])
+cluster("pred", "(c) Prediction per patch (from the UAV image)", ["enc", "hv", "he", "hp"])
 cluster("meas", "(g) Measured by the robot = training labels", ["mi", "ml", "mt", "me"])
 dot += [
     "  {rank=same; uav; ref; rob; sen;}",
-    "  {rank=same; hv; he; hp; geo;}",
+    "  {rank=same; hv; he; hp;}",
     "  {rank=same; mi; ml; mt; me;}",
     "  uav -> seg; ref -> seg;",
-    "  seg -> enc; seg -> geo;",
+    "  seg -> enc;",
     "  enc -> hv; enc -> he; enc -> hp;",
-    "  hv -> agg; he -> agg; hp -> agg; geo -> agg;",
+    "  hv -> agg; he -> agg; hp -> agg;",
     "  agg -> plan; plan -> exe;",
     "  exe -> mi; exe -> ml; exe -> mt; exe -> me;",
     "  mi -> ev; ml -> ev; mt -> ev; me -> ev;",
     "  sen -> mi [style=invis];",
     "  uav -> ref -> rob -> sen [style=invis];",
-    "  hv -> he -> hp -> geo [style=invis];",
+    "  hv -> he -> hp [style=invis];",
     "  mi -> ml -> mt -> me [style=invis];",
     f'  mi -> hv [color="{GOLD}", penwidth=2.4, constraint=false];',
     f'  me -> he [color="{GOLD}", penwidth=2.4, constraint=false];',

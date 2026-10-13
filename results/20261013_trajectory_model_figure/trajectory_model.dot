@@ -10,9 +10,8 @@ digraph G {
   enc [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Visual encoder</B></TD></TR><TR><TD><B>ResNet18 · DINOv2 · DINOv3</B></TD></TR></TABLE>>];
   hv [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Vibration Mz</B></TD></TR><TR><TD><B>Bumpiness Mω</B></TD></TR></TABLE>>];
   he [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Energy</B></TD></TR></TABLE>>];
-  hp [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Speed loss ΔV</B></TD></TR><TR><TD><B>Tilt / slope</B></TD></TR></TABLE>>];
-  geo [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>LiDAR geometry</B></TD></TR><TR><TD><B>Area · obstacle distance</B></TD></TR></TABLE>>];
-  agg [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(d) Sum along the path</B></TD></TR><TR><TD><B>Time · energy · traversability · risk · area</B></TD></TR></TABLE>>];
+  hp [fillcolor="#ffffff", style="rounded,dashed,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Speed loss ΔV</B></TD></TR></TABLE>>];
+  agg [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(d) Sum along the path</B></TD></TR><TR><TD><B>Time · energy · traversability</B></TD></TR></TABLE>>];
   plan [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(e) Multi-objective planner</B></TD></TR><TR><TD><B>Pareto + mission weights → one path</B></TD></TR></TABLE>>];
   exe [fillcolor="#fcebcb", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(f) Drive the path</B></TD></TR><TR><TD><B>Sim: pure pursuit ✓ · Real: Nav2 (planned)</B></TD></TR></TABLE>>];
   mi [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>IMU</B></TD></TR><TR><TD><B>Mz · Mω · tilt</B></TD></TR></TABLE>>];
@@ -21,21 +20,21 @@ digraph G {
   me [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>Battery + motors</B></TD></TR><TR><TD><B>Energy</B></TD></TR></TABLE>>];
   ev [fillcolor="#dcefe3", style="rounded,filled", label=<<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1"><TR><TD><B>(h) Evaluation</B></TD></TR><TR><TD><B>Predicted vs measured</B></TD></TR></TABLE>>];
   subgraph cluster_in { label=<<B>(a) Inputs</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; uav ref rob sen; }
-  subgraph cluster_pred { label=<<B>(c) Prediction per patch (from the UAV image)</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; enc hv he hp geo; }
+  subgraph cluster_pred { label=<<B>(c) Prediction per patch (from the UAV image)</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; enc hv he hp; }
   subgraph cluster_meas { label=<<B>(g) Measured by the robot = training labels</B>>; style="rounded"; color="#9aa5b8"; fontcolor="#0e1e35"; margin=12; mi ml mt me; }
   {rank=same; uav; ref; rob; sen;}
-  {rank=same; hv; he; hp; geo;}
+  {rank=same; hv; he; hp;}
   {rank=same; mi; ml; mt; me;}
   uav -> seg; ref -> seg;
-  seg -> enc; seg -> geo;
+  seg -> enc;
   enc -> hv; enc -> he; enc -> hp;
-  hv -> agg; he -> agg; hp -> agg; geo -> agg;
+  hv -> agg; he -> agg; hp -> agg;
   agg -> plan; plan -> exe;
   exe -> mi; exe -> ml; exe -> mt; exe -> me;
   mi -> ev; ml -> ev; mt -> ev; me -> ev;
   sen -> mi [style=invis];
   uav -> ref -> rob -> sen [style=invis];
-  hv -> he -> hp -> geo [style=invis];
+  hv -> he -> hp [style=invis];
   mi -> ml -> mt -> me [style=invis];
   mi -> hv [color="#b8902a", penwidth=2.4, constraint=false];
   me -> he [color="#b8902a", penwidth=2.4, constraint=false];
