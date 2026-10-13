@@ -1,0 +1,68 @@
+{
+  "sha256": {
+    "results/20261002_paper_completion/e1_strict/ACD_r7_tiltreg_lolo/table1/table1.json": "8044068a99017c60e47ac84ced048ea38dd27d91c174f6aac1670444d944f0f0",
+    "results/20261012_jackal_patch_repair_v1/results.json": "417374cf8b8b09ca4bb55ae02270a36d90230da5de0ee75a8b91303231148891",
+    "results/20261002_paper_completion/e2_distance/regionA_p15/front_Mz/report/distance_report.json": "e343b3526d75e0cf7a31663206ea3afae531767a7f07191f8de90909a71270bd",
+    "results/20261010_s3_front_camera/table1.json": "61d139f6d1ded0058da3b8add77f5790bb60a777c162f91c6ef83d261a3906d6",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/dataset.json": "33a9c1a2170d533713be8dc96ad1b5e96cb77feba69af860ceb8202204e9ac12",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/dataset.json": "0a07a8c15734cf2d24354949a364e6d6130da13f4fc5f26a213f8a0809f5d590",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/patches/7597035d583b1eca79ab0ca6.png": "8622fe78478a2e013b256f0f10623d4116297c9fcb27233592fa2808f4686c2d",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/patches/7597035d583b1eca79ab0ca6.png": "9d15e8d21f593310cdb5e4b5f6c4e4f04d182808e231b384e881380195557c08",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/patches/941bd418e336ce65d43289f1.png": "9364dbb402d59a5caf8716308981cb7eadc72ce910d252ae160e174a60812ac3",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/patches/941bd418e336ce65d43289f1.png": "1433b11070ba87f4107ebddbc2ab030753be312595b4a2e798a8f48324af10bd",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/patches/773ef98642e22c7bd1c10cca.png": "d6a5dbd94bdd5ec74618fd1548ddd3c272bf87e7b05030b5a0f96b3946486266",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/patches/773ef98642e22c7bd1c10cca.png": "3b95244cb556884af361349010f3742b1adc2818e439cf8260bf6652b4acce92",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/patches/1dbfd45461179c74fd52c94e.png": "f4dbea55462d47a01987aaf47c30d2f86c416ba344ba985eb22881b5de2110ea",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/patches/1dbfd45461179c74fd52c94e.png": "6493d8f6044cb21c01070843cbc8c56a2dd838374ec065f664346a319974e2a5",
+    "datasets/20261002_paper_pair_drone_ACD_r7_tiltreg/dataset/patches/e2bacc15b2c1fad9cfefa0a0.png": "e2824cf0cd806febd7b29b9711517519c838b0e23c67198f6cf26b57c40a88e1",
+    "datasets/20261002_paper_pair_front_ACD_r7/dataset/patches/e2bacc15b2c1fad9cfefa0a0.png": "5212d6bc60583e021aba7428a2efee6bfa7f21b9efe2c54facf184d911ae8513",
+    "datasets/20261012_jackal_patch_repair_v1/dataset.json": "14ab5b0e03c9fc0e4f0174415f4a3d716aa983a37738750691b51fa797592fc5",
+    "datasets/20261012_jackal_patch_repair_v1/images.npz": "22e2c48be3e92ecf07d59bfbe7718e3f9d022a006887b0957760c26f8fc6d67a"
+  },
+  "image_selection": [
+    {
+      "domain": "simulation",
+      "patch_id": "7597035d583b1eca79ab0ca6"
+    },
+    {
+      "domain": "simulation",
+      "patch_id": "941bd418e336ce65d43289f1"
+    },
+    {
+      "domain": "simulation",
+      "patch_id": "773ef98642e22c7bd1c10cca"
+    },
+    {
+      "domain": "simulation",
+      "patch_id": "1dbfd45461179c74fd52c94e"
+    },
+    {
+      "domain": "simulation",
+      "patch_id": "e2bacc15b2c1fad9cfefa0a0"
+    },
+    {
+      "domain": "real",
+      "patch_id": "s3r1_R1M1_00183",
+      "terrain": "asphalt",
+      "split": "spatial_test"
+    },
+    {
+      "domain": "real",
+      "patch_id": "s3r1_R1M1_00856",
+      "terrain": "gravel_loose",
+      "split": "spatial_test"
+    },
+    {
+      "domain": "real",
+      "patch_id": "s3r1_R1M2_00182",
+      "terrain": "gravel_packed",
+      "split": "spatial_test"
+    },
+    {
+      "domain": "real",
+      "patch_id": "s3r2_R2M1_00060",
+      "terrain": "grass",
+      "split": "external_test"
+    }
+  ]
+}

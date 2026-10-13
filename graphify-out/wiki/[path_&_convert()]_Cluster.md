@@ -1,10 +1,11 @@
-# [convert() & build_images_manifest()] Cluster
+# [path & convert()] Cluster
 
-> 143 nodes · cohesion 0.03
+> 205 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [convert()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L532) (42 connections)
+- [path](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3) (177 connections)
+- [convert()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L532) (43 connections)
 - [hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L1) (26 connections)
 - [build_images_manifest()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L401) (21 connections)
 - [grab()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L192) (15 connections)
@@ -17,19 +18,18 @@
 - [test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py#L1) (12 connections)
 - [measure()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L246) (11 connections)
 - [tilted_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L338) (11 connections)
+- [blur_ablation.py](file:///home/holetown/resource_aware_exploration/scripts/blur_ablation.py#L1) (11 connections)
 - [import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L1) (11 connections)
 - [stage()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L256) (11 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/build_paired_view_datasets.py#L36) (10 connections)
+- [test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L1) (10 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L375) (10 connections)
 - [preflight()](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py#L307) (10 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L290) (8 connections)
-- [projection()](file:///home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py#L67) (8 connections)
-- [camera_world_to_pixel()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L34) (8 connections)
-- [quat_wxyz_to_matrix()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py#L23) (8 connections)
-- [interpolate_ned_pose()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L310) (8 connections)
-- [quat_wxyz_to_yaw_ned()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L181) (8 connections)
-- [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L98) (7 connections)
-- [ned_pose_row_to_enu()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L185) (7 connections)
-- *... and 118 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L85) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py#L43) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/s3_result_figures.py#L114) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/split_cv.py#L59) (10 connections)
+- *... and 180 more nodes in this community*
 
 ## Relationships
 
@@ -37,22 +37,31 @@
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py)
-- [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_front_bev.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_hercules_import.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_tilt_projection.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_tilt_projection.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
+- [/home/holetown/resource_aware_exploration/scripts/blur_ablation.py](file:///home/holetown/resource_aware_exploration/scripts/blur_ablation.py)
+- [/home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py](file:///home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
+- [/home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py](file:///home/holetown/resource_aware_exploration/scripts/colour_ridge_baseline.py)
+- [/home/holetown/resource_aware_exploration/scripts/dedupe_imu.py](file:///home/holetown/resource_aware_exploration/scripts/dedupe_imu.py)
 - [/home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py](file:///home/holetown/resource_aware_exploration/scripts/drone_tilt_registration_check.py)
+- [/home/holetown/resource_aware_exploration/scripts/expand_views.py](file:///home/holetown/resource_aware_exploration/scripts/expand_views.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/build_paired_view_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_paired_view_datasets.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py](file:///home/holetown/resource_aware_exploration/scripts/field/process_drone_video.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/s3_result_figures.py](file:///home/holetown/resource_aware_exploration/scripts/field/s3_result_figures.py)
 - [/home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py](file:///home/holetown/resource_aware_exploration/scripts/import_scripted_capture.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
+- [/home/holetown/resource_aware_exploration/scripts/loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py)
+- [/home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py](file:///home/holetown/resource_aware_exploration/scripts/overlay_labels_on_frames.py)
 
 ## Audit Trail
 
-- EXTRACTED: 418 (62%)
-- INFERRED: 259 (38%)
+- EXTRACTED: 575 (51%)
+- INFERRED: 545 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

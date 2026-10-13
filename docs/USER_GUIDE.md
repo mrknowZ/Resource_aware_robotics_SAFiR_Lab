@@ -287,3 +287,7 @@ rae jackal-study report --tag 20261012_jackal_patch_repair_v1 --use-head-extensi
 
 The extension uses new fit/checkpoint folders; it is an explicit protocol amendment. The recorded
 12 Oct run used this extension. Do not rerun a completed tag as a fresh experiment.
+
+Paper-style simulation and real Jackal plots: `rae paper-figures` writes PNG/PDF files to
+`results/20261012_paper_style_figures/`; start with `figures.pdf`. It uses existing results and refuses
+to replace a completed pack. Historical and corrected protocols are labeled separately.

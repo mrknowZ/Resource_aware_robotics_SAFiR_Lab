@@ -1,6 +1,6 @@
 # [main() & main()] Cluster
 
-> 46 nodes · cohesion 0.07
+> 51 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L403) (15 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L75) (15 connections)
 - [ground_survey()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L183) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py#L47) (6 connections)
 - [Rec](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L43) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L65) (5 connections)
 - [collision_z()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L292) (4 connections)
@@ -16,6 +17,7 @@
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L134) (4 connections)
 - [move_drone()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L149) (4 connections)
 - [place_strip()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L353) (4 connections)
+- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L44) (4 connections)
 - [clear_vehicle()](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py#L47) (4 connections)
 - [check_front_camera_calibration.py](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L1) (4 connections)
 - [_blocked()](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py#L288) (3 connections)
@@ -27,9 +29,7 @@
 - [hercules_preflight_clear_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py#L1) (3 connections)
 - [start_cesium_sim.py](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L1) (3 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/pin_until_ground.py#L34) (3 connections)
-- [ground_ahead()](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L53) (3 connections)
-- [port_open()](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py#L46) (3 connections)
-- *... and 21 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Class Diagram
 
@@ -51,6 +51,7 @@ classDiagram
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/scripts/build_test_track.py](file:///home/holetown/resource_aware_exploration/scripts/build_test_track.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py](file:///home/holetown/resource_aware_exploration/scripts/field/calibrate_front_camera_motion.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_preflight_clear_spawn.py)
 - [/home/holetown/resource_aware_exploration/scripts/pin_until_ground.py](file:///home/holetown/resource_aware_exploration/scripts/pin_until_ground.py)
@@ -58,8 +59,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 145 (79%)
-- INFERRED: 38 (21%)
+- EXTRACTED: 152 (77%)
+- INFERRED: 46 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

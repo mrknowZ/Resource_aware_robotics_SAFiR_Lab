@@ -424,3 +424,5 @@ Notes:
 - [`docs/audit/REPO_AUDIT_2026-09-25.md`](../docs/audit/REPO_AUDIT_2026-09-25.md) — per-script purpose, callers, anomalies A1–A24.
 - [`docs/knowledge_base/`](../docs/knowledge_base/README.md) — every solved problem; `capture.md` and `simulator.md` for these scripts.
 - [`docs/plans/`](../docs/plans/README.md) — plans, including `CESIUM_10RUN_TEST_PLAN.md` (the capture gates).
+
+- `paper_style_figures.py`: `rae paper-figures`; renders existing simulation and real Jackal metrics/images into `results/20261012_paper_style_figures/` (PNG and PDF, provenance recorded). No training.

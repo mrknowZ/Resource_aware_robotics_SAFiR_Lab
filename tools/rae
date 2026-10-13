@@ -127,6 +127,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae check <capture_dir> [--segments 1:7,9:21] [--window-m 2]   gates + vibration
     rae dataset ...                    build a dataset (scripts/build_route_dataset.py)
     rae eval ...                       leave-one-run-out evaluation (scripts/loro_cv.py)
+    rae paper-figures                         render simulation/Jackal figure pack
     rae jackal-study prepare|train|report ...   offline paired patch/window/BEV experiment
     rae bootstrap <eval_dir>           confidence intervals (scripts/bootstrap_eval.py)
     rae figures <out_dir>              the 2026-09-24 round figures (plot_round_results.py)
@@ -970,6 +971,7 @@ main() {
         check)     cmd_check "$@" ;;
         dataset)   cmd_dataset "$@" ;;
         eval)      cmd_eval "$@" ;;
+        paper-figures) run "$PLOTPY" scripts/paper_style_figures.py "$@" ;;
         jackal-study) run "$PLOTPY" scripts/field/jackal_patch_study.py "$@" ;;
         bootstrap) cmd_bootstrap "$@" ;;
         figures)   cmd_figures "$@" ;;

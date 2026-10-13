@@ -37,3 +37,4 @@ break absolute manifest paths): `results/20260924_cesium10_dataset`,
 - [Software safety hardening](software_safety_hardening.md): canonical route feasibility, unknown/endpoints,
   writer protection, split/target validation, registration export, energy validity and model provenance;
   fail-first evidence and 455-test offline result (2026-10-11).
+- [Paper-style figures](paper_style_figures_20261012.md): simulation versus real Jackal plots and imagery, source provenance and interpretation limits.

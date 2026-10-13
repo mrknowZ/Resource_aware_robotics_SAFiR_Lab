@@ -8,7 +8,7 @@
 - [spawn_guard.py](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1) (20 connections)
 - [.drop_probe()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L839) (17 connections)
 - [.measure_ground()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L945) (15 connections)
-- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (13 connections)
+- [inspect_bag()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py#L35) (14 connections)
 - [self_test()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1490) (13 connections)
 - [.run()](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L1361) (13 connections)
 - [Vehicle](file:///home/holetown/resource_aware_exploration/scripts/spawn_guard.py#L508) (13 connections)
@@ -103,7 +103,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 422 (92%)
-- INFERRED: 35 (8%)
+- INFERRED: 36 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---
