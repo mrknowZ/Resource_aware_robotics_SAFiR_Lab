@@ -1,6 +1,6 @@
 # [Parameters & main()] Cluster
 
-> 115 nodes · cohesion 0.03
+> 116 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [.receive()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L51) (6 connections)
 - [.connect_sim()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py#L90) (5 connections)
 - [node.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L1) (5 connections)
-- *... and 90 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Class Diagram
 
@@ -120,8 +120,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 258 (59%)
-- INFERRED: 181 (41%)
+- EXTRACTED: 259 (58%)
+- INFERRED: 184 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

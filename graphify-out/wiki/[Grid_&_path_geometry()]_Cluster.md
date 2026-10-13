@@ -1,35 +1,35 @@
-# [Grid & grid()] Cluster
+# [Grid & path_geometry()] Cluster
 
-> 165 nodes · cohesion 0.03
+> 78 nodes · cohesion 0.05
 
 ## Key Concepts
 
 - [Grid](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L141) (46 connections)
-- [grid()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py#L6) (26 connections)
-- [run()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L191) (22 connections)
 - [geometry.py](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L1) (19 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py#L55) (19 connections)
-- [test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L1) (17 connections)
-- [cmd_sweep()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L201) (17 connections)
-- [costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L1) (16 connections)
-- [build_layers()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L62) (16 connections)
-- [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L194) (15 connections)
 - [path_geometry()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L373) (14 connections)
-- [depth_heights()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L67) (13 connections)
 - [.index()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L82) (13 connections)
 - [geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L1) (13 connections)
-- [cmd_reproduce()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L159) (13 connections)
 - [Predictor](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L64) (12 connections)
 - [cmd_validate()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L161) (12 connections)
 - [survey_height_map()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L128) (12 connections)
-- [plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L1) (12 connections)
 - [cmd_plans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L94) (11 connections)
-- [.cell_of()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L160) (10 connections)
-- [path_profile()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L244) (10 connections)
 - [HeightMap](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L65) (10 connections)
-- [load_frames()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L51) (8 connections)
 - [._init_paper()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L93) (8 connections)
-- *... and 140 more nodes in this community*
+- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L68) (7 connections)
+- [build_map()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L76) (7 connections)
+- [plot_plans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L126) (6 connections)
+- [ground_attitude()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L206) (6 connections)
+- [.sample()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L89) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/session_readings.py#L57) (6 connections)
+- [.extent()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L170) (5 connections)
+- [load_scans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L153) (5 connections)
+- [cast_scan()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L227) (5 connections)
+- [known_area_cells()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L298) (5 connections)
+- [LidarModel](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L33) (5 connections)
+- [.directions_frd()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L49) (5 connections)
+- [measured_drive_labels()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L434) (5 connections)
+- [resample_path()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L310) (5 connections)
+- *... and 53 more nodes in this community*
 
 ## Class Diagram
 
@@ -63,24 +63,12 @@ classDiagram
         +.elevations_rad()
         +.directions_frd()
     }
-    class RaycastGeometry {
-        +plan_multiobjective.py()
-        +.__init__()
-        +.predict()
-    }
-    class _Grid {
-        +test_build_costmap_surface_map.py()
-        +.__init__()
-        +.centres()
-    }
     Predictor --> Grid
-    Grid --> RaycastGeometry
     Grid --> Predictor
     Grid --> LidarModel
     Grid --> HeightMap
     HeightMap --> Grid
     LidarModel --> Grid
-    RaycastGeometry --> Grid
 ```
 
 ## Relationships
@@ -90,22 +78,17 @@ classDiagram
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py)
-- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py)
 - [/home/holetown/resource_aware_exploration/ml/trajectory/geometry.py](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/session_readings.py](file:///home/holetown/resource_aware_exploration/scripts/field/session_readings.py)
 - [/home/holetown/resource_aware_exploration/scripts/geometric_predictors.py](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py)
-- [/home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py)
 - [/home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_build_costmap_surface_map.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_build_costmap_surface_map.py)
 
 ## Audit Trail
 
-- EXTRACTED: 466 (55%)
-- INFERRED: 375 (45%)
+- EXTRACTED: 231 (60%)
+- INFERRED: 153 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

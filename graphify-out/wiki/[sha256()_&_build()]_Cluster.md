@@ -1,6 +1,6 @@
 # [sha256() & build()] Cluster
 
-> 102 nodes · cohesion 0.04
+> 108 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [signal()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py#L35) (8 connections)
 - [test_evaluate_rejects_backbone_stub_mismatch()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_regressor.py#L81) (8 connections)
 - [model()](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py#L64) (7 connections)
-- *... and 77 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Class Diagram
 
@@ -95,13 +95,15 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/traversability/baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/baseline.py)
 - [/home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py](file:///home/holetown/resource_aware_exploration/ml/traversability/tests/test_baseline.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py)
+- [/home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/pc_merge_datasets.py)
+- [/home/holetown/resource_aware_exploration/scripts/tests/test_model_provenance_boundary.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_model_provenance_boundary.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_paper_final_train.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_final_train.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py)
 
 ## Audit Trail
 
-- EXTRACTED: 299 (50%)
-- INFERRED: 300 (50%)
+- EXTRACTED: 307 (50%)
+- INFERRED: 308 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

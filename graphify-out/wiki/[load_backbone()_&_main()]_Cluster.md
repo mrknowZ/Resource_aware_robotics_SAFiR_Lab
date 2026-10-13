@@ -1,6 +1,6 @@
 # [load_backbone() & main()] Cluster
 
-> 75 nodes · cohesion 0.05
+> 72 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_real_model_loading_and_features()](file:///home/holetown/resource_aware_exploration/ml/dinov3/tests/test_features.py#L36) (5 connections)
 - [test_real_pinned_checkpoint_loads_and_produces_expected_feature_shape()](file:///home/holetown/resource_aware_exploration/ml/dinov2/tests/test_features.py#L68) (5 connections)
 - [backbone()](file:///home/holetown/resource_aware_exploration/scripts/field/dino_frame_features.py#L26) (4 connections)
-- *... and 50 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Class Diagram
 
@@ -61,11 +61,10 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/field/slope_check.py](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py)
 - [/home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_linear_probe.py](file:///home/holetown/resource_aware_exploration/scripts/pc_linear_probe.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_model_provenance_boundary.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_model_provenance_boundary.py)
 
 ## Audit Trail
 
-- EXTRACTED: 211 (66%)
+- EXTRACTED: 206 (66%)
 - INFERRED: 107 (34%)
 - AMBIGUOUS: 0 (0%)
 

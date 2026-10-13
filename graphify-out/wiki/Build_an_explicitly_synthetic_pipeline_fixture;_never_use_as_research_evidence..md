@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- [run_fixture.py](file:///home/holetown/resource_aware_exploration/scripts/fixtures/run_fixture.py#L1) (1 connections)
-- [Build an explicitly synthetic pipeline fixture; never use as research evidence.](file:///home/holetown/resource_aware_exploration/scripts/fixtures/run_fixture.py#L1) (1 connections)
+- [run_fixture.py](file:///home/holetown/resource_aware_exploration/scripts/tests/run_fixture.py#L1) (1 connections)
+- [Build an explicitly synthetic pipeline fixture; never use as research evidence.](file:///home/holetown/resource_aware_exploration/scripts/tests/run_fixture.py#L1) (1 connections)
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/scripts/fixtures/run_fixture.py](file:///home/holetown/resource_aware_exploration/scripts/fixtures/run_fixture.py)
+- [/home/holetown/resource_aware_exploration/scripts/tests/run_fixture.py](file:///home/holetown/resource_aware_exploration/scripts/tests/run_fixture.py)
 
 ## Audit Trail
 
