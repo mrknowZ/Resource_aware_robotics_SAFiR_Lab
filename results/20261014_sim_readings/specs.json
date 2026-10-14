@@ -1,0 +1,331 @@
+{
+ "study": "sim_readings_20261014",
+ "domain": "sim",
+ "purpose": "supervisor I/O readings (T, wheel-energy proxy, area, Mz/Momega/dv, d_min/tilt, resources) per 2.5 m segment",
+ "speeds_mps": [
+  0.5,
+  0.7,
+  0.85
+ ],
+ "speed_note": "sim Husky governor ~0.85 m/s (results/20261003_power_model/SIM_SIGNALS.md)",
+ "locations": {
+  "seed4": {
+   "layout_src": "results/20261007_time_area_gate/track_seed4",
+   "seed": 4,
+   "order": "coarse_rock,fine_gravel,smooth",
+   "spec": null,
+   "ground_cache": "results/20260926_test_track_heldout/ground_grid_collision.npz",
+   "lane_key": "lane_e",
+   "lanes": [
+    5.0,
+    8.0,
+    11.0
+   ],
+   "direction": "south"
+  },
+  "C": {
+   "layout_src": "results/20261002_second_location/track_C",
+   "seed": 2,
+   "order": null,
+   "spec": "results/20261002_second_location/track_C_spec.json",
+   "ground_cache": "results/20261002_second_location/track_C/ground_grid_collision.npz",
+   "lane_key": "lane_n",
+   "lanes": [
+    -88.0,
+    -85.0,
+    -82.0
+   ],
+   "direction": "east"
+  }
+ },
+ "drives": [
+  {
+   "name": "sr_seed4_l1_v050_r1",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l1_v070_r1",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l1_v085_r1",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l2_v050_r1",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l2_v070_r1",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l2_v085_r1",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l3_v050_r1",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l3_v070_r1",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l3_v085_r1",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_seed4_l1_v050_r2",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l1_v070_r2",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l1_v085_r2",
+   "location": "seed4",
+   "lane_e": 5.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l2_v050_r2",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l2_v070_r2",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l2_v085_r2",
+   "location": "seed4",
+   "lane_e": 8.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l3_v050_r2",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l3_v070_r2",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_seed4_l3_v085_r2",
+   "location": "seed4",
+   "lane_e": 11.0,
+   "direction": "south",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l1_v050_r1",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l1_v070_r1",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l1_v085_r1",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l2_v050_r1",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l2_v070_r1",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l2_v085_r1",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l3_v050_r1",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l3_v070_r1",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l3_v085_r1",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "sr_C_l1_v050_r2",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l1_v070_r2",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l1_v085_r2",
+   "location": "C",
+   "lane_n": -88.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l2_v050_r2",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l2_v070_r2",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l2_v085_r2",
+   "location": "C",
+   "lane_n": -85.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l3_v050_r2",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l3_v070_r2",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "sr_C_l3_v085_r2",
+   "location": "C",
+   "lane_n": -82.0,
+   "direction": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # [save() & load_dino_costmap()] Cluster
 
-> 95 nodes · cohesion 0.03
+> 131 nodes · cohesion 0.02
 
 ## Key Concepts
 
@@ -8,28 +8,28 @@
 - [load_dino_costmap()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py#L134) (30 connections)
 - [TestCLIErrorHandlingStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L539) (16 connections)
 - [.run_cli()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L542) (16 connections)
+- [check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L1) (13 connections)
+- [measure()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L246) (11 connections)
 - [test_costmap.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L1) (10 connections)
+- [stitch_costmap_patches()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py#L42) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L290) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py#L45) (8 connections)
 - [TestInputShapeAndAnomalyStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L264) (8 connections)
 - [TestZeroVarianceStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L59) (8 connections)
+- [project()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L98) (7 connections)
 - [pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L1) (7 connections)
+- [TestMultiPatchStitchingStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L136) (7 connections)
+- [annotate()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L184) (6 connections)
 - [costmap.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/costmap.py#L1) (6 connections)
 - [.test_non_finite_input_exit_code_1()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L623) (5 connections)
 - [.test_start_inside_obstacle_exit_code_3()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L635) (5 connections)
 - [.test_unreachable_goal_exit_code_3()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L649) (5 connections)
 - [.test_valid_execution_with_allow_fixture_exit_code_0()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L664) (5 connections)
 - [.test_zero_variance_input_exit_code_2()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L613) (5 connections)
-- [extract_features.py](file:///home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py#L1) (4 connections)
-- [fig_registration()](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L69) (4 connections)
-- [fig_scatter()](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L119) (4 connections)
-- [.test_fixture_without_allow_fixture_prohibited()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L335) (4 connections)
-- [.test_non_square_token_counts_raise_runtime_error()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L267) (4 connections)
-- [test_fixture_without_allow_fixture_rejected()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L139) (4 connections)
-- [test_invalid_shape_tokens_rejected()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L159) (4 connections)
-- [test_load_dino_costmap_from_directory()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L54) (4 connections)
-- [test_load_dino_costmap_from_live_tokens()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L38) (4 connections)
-- [test_load_dino_costmap_with_fixture_weights()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py#L65) (4 connections)
-- *... and 70 more nodes in this community*
+- [detect_fiducial()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L136) (4 connections)
+- [goto_lead()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L202) (4 connections)
+- [spawn_offsets()](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py#L64) (4 connections)
+- *... and 106 more nodes in this community*
 
 ## Class Diagram
 
@@ -56,6 +56,14 @@ classDiagram
         +.test_quarantine_path_strictly_prohibited()
         +.test_fixture_without_allow_fixture_prohibited()
     }
+    class TestMultiPatchStitchingStress {
+        +test_adversarial_stress.py()
+        +.test_disjoint_patches_unobserved_masking()
+        +.test_non_overlapping_abutting_bounding_boxes()
+        +.test_negative_world_coordinates()
+        +.test_multi_patch_weighted_accumulation_accuracy()
+        +.test_stitching_invalid_inputs_raise_value_error()
+    }
     class TestZeroVarianceStress {
         +test_adversarial_stress.py()
         +.test_strictly_flat_arrays_rejected()
@@ -78,13 +86,14 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
+- [/home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py](file:///home/holetown/resource_aware_exploration/scripts/check_homography_alignment.py)
 - [/home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py](file:///home/holetown/resource_aware_exploration/scripts/dinov3_demo/extract_features.py)
 - [/home/holetown/resource_aware_exploration/scripts/pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py)
 
 ## Audit Trail
 
-- EXTRACTED: 228 (65%)
-- INFERRED: 122 (35%)
+- EXTRACTED: 319 (68%)
+- INFERRED: 148 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

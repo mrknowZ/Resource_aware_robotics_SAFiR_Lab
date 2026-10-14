@@ -388,3 +388,24 @@
   (Mz +16.7 % [+2.9, +32.1], Mω +15.4 % [+9.5, +33.6]); 2–7 m no reliable difference. The far bin is small (104 views).
 - Explains Table I: it used 2–5 m patches, where the front camera is at its best.
 - Evidence: `results/20261013_fig3_distance/FIG3.md`.
+
+## Simulated battery for HERCULES: physics model, not the simulator's wheel energy (2026-10-14)
+- **Need:** the supervisor's energy output and the explorer's return reserve need a battery state in simulation. The
+  simulator has no battery.
+- **Why not the simulator signal:** the Chaos wheel-energy counters failed the physics checks
+  (`results/20261003_power_model/`): the simulated Husky is 500 kg, has no rolling resistance, and turning costs no
+  wheel power.
+- **Fix:**
+  - `ml/energy/drive_power.py`: P_mech = v·(m g Crr cosθ + m g sinθ + m a) + μ_lat m g L/4 · |ω|, using Husky A200
+    spec values (manual fetched 2026-10-14) and literature Crr / μ_lat per surface.
+  - `ml/energy/battery.py` HUSKY_A200: the battery.
+  - `scripts/sim_battery.py`: applies both to a capture.
+  - Outputs carry `"status": "modelled"` and list every placeholder.
+- **Rules:**
+  - Never call this measured energy.
+  - Do not credit an image model for "predicting" it: the energy depends on the surface map that we give the
+    model.
+  - Unknown surfaces are counted (`unknown_surface_fraction`), never hidden.
+- **Evidence:** 18 tests (`ml/energy/test_drive_power.py`, `test_battery.py`). On a 10-07 capture: smooth 87 W,
+  fine gravel 121 W, coarse rock 166 W at about 0.9 m/s. That is close to the A200's rated 3 h average runtime
+  (about 160 W from 480 Wh).

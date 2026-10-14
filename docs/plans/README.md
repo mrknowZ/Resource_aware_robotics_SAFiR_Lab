@@ -21,6 +21,7 @@ knowledge base. Current overall state: [`../status/PROJECT_STATUS_2026-09-24.md`
 | `CESIUM_SETUP_PLAN.md` | Cesium for Unreal on Linux, step plan (Steps 3–4 used `simulation/hercules/cesium/`) | historical (Cesium is working) |
 | `JACKAL_OUTDOOR_SESSION1_PLAN_2026-09-26.md` | First outdoor Jackal session: go/no-go checks, lanes and passes, recording call sheet, success criteria, output folders | done 2026-09-26 (asphalt only, no drone; `results/20260926_jackal_outdoor_s1/`) |
 | `JACKAL_OUTDOOR_SESSION2_PROTOCOL_2026-10-01.md` | Second session: paired drone + Jackal capture on 2–3 surfaces; paper (Warthog) vs Jackal adaptations, pre-session fixes, lanes crossing surface boundaries, hover plan, stop–go sync pattern, success criteria C1–C6, processing to build | **current** (planned, not yet run) |
+| `SIM_READINGS_EXPLORER_PLAN_2026-10-14.md` | **Plan to 23 Oct:** Woodland readings with modelled Husky A200 battery → predictor f → resource-aware explorer (B1 vs B4) → report | **current** (approved 2026-10-14) |
 | `TRAJECTORY_OUTCOME_PLAN_2026-10-01.md` | The per-frontier predictor (R0) — predict what a trajectory will cost from the drone view + reference trajectory (x, ẋ): time, energy, discovered area, traversability (IMU, ΔV), risk (closest obstacle, tip-over); per-segment prediction, 7 gated steps | **current** (approved 2026-10-01, D-016) |
 | `JACKAL_SENSOR_FIX_PLAN.md` | Jackal stationary sensor diagnosis | historical / open field item |
 | `SCOPE_ALIGNMENT_20260914.md` | Record of the 2026-09-14 scope change | historical record |

@@ -198,22 +198,24 @@ JACKAL_J100 = BatteryParams(
 HUSKY_A200 = BatteryParams(
     name='husky_a200',
     capacity_ah=20.0,
-    ocv_soc=(0.0, 1.0),
-    ocv_v=(23.0, 25.6),
+    ocv_soc=(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0),
+    ocv_v=(22.62, 23.02, 23.32, 23.68, 23.96, 24.24, 24.48, 24.72, 24.92, 25.16, 25.40),
     r_int_ohm=0.030,
     v_cutoff=19.0,
-    p_idle_w=50.0,
+    p_idle_w=60.0,
     eta_drive=0.5,
     sources={
-        'capacity_ah': 'manufacturer spec (Husky A200 user manual v0.20, Table 2: 24 V sealed lead-acid 20 Ah; via '
-                       'ELECTRICAL_MODEL.md)',
-        'ocv_soc': 'PLACEHOLDER (no OCV curve for this pack)',
-        'ocv_v': 'PLACEHOLDER (generic 24 V lead-acid range, not a Husky measurement)',
+        'capacity_ah': 'manufacturer spec (Clearpath Husky A200 user manual: 20 Ah @ 24 V sealed lead-acid; '
+                       're-checked at docs.clearpathrobotics.com 2026-10-14)',
+        'ocv_soc': 'PLACEHOLDER (generic rested sealed-lead-acid table, 2 x 12 V blocks; not a Husky measurement)',
+        'ocv_v': 'PLACEHOLDER (generic rested sealed-lead-acid table: 12.70 V full ... 11.31 V empty per 12 V block, '
+                 'doubled; not a Husky measurement)',
         'r_int_ohm': 'PLACEHOLDER (28-32 mOhm only if the pack is 2 x PS-12180-class cells; pack identity unconfirmed)',
         'v_cutoff': 'manufacturer spec (husky_diagnostics.cpp under-voltage warning 19 V, error 18 V; via '
                     'ELECTRICAL_MODEL.md)',
-        'p_idle_w': 'PLACEHOLDER (manual "8 h standby" with 20 Ah x 24 V implies <= 60 W; payload-dependent)',
-        'eta_drive': 'PLACEHOLDER (unknown)',
+        'p_idle_w': 'derived from manufacturer spec (A200 manual: 8 h standby; 20 Ah x 24 V / 8 h = 60 W, an upper bound '
+                    'from nominal capacity; payload-dependent)',
+        'eta_drive': 'PLACEHOLDER (unknown; manual gives only motor current 10.7 A continuous and 3 h average runtime)',
         'regen_fraction': 'model default 0 (PLACEHOLDER: no Husky regeneration data)',
         'soc_min': 'PLACEHOLDER (lead-acid usable depth not specified here)',
     },
