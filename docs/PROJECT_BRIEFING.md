@@ -1,5 +1,9 @@
 # UAV-Assisted Terrain Awareness — Project Briefing (as of 2026-10-04; updated 2026-10-06)
 
+> **Historical brief (2026-10-06).** On 2026-10-13 the active project returned to resource-aware off-road exploration
+> (D-017, `docs/plans/RESEARCH_SCOPE.md`). This brief describes the paper-reproduction workstream, which is now
+> the aerial-prior component.
+
 **2026-10-06 audit update:** The current evidence and unresolved gates are consolidated in
 [`results/20261006_sprint/FINAL_REPORT.md`](../results/20261006_sprint/FINAL_REPORT.md). Both new simulated substep
 wheel-energy signals failed the unchanged validation criteria, so simulated Mp remains unavailable. E5's held-out

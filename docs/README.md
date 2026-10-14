@@ -1,5 +1,10 @@
 # Documentation index
 
+**2026-10-13 (D-017):** the active project is resource-aware off-road exploration. Scope:
+[`plans/RESEARCH_SCOPE.md`](plans/RESEARCH_SCOPE.md); work packages R0–R7:
+[`plans/PROJECT_PLAN.md`](plans/PROJECT_PLAN.md); last session: [`HANDOFF.md`](HANDOFF.md). The paper-reproduction
+documents below are kept as the evidence for the aerial-prior component (R0).
+
 Rewritten 2026-09-25. The earlier version (2026-09-16) sent readers to
 `status/ISSUE_RESOLUTION_20260921.md` first and did not list the knowledge base, the codebase map or
 several folders (audit A21). Its folder descriptions are kept below where they are still true.
@@ -13,9 +18,10 @@ several folders (audit A21). Its folder descriptions are kept below where they a
    index, backup.
 3. **[`knowledge_base/`](knowledge_base/README.md)** — every problem already solved
    (symptom → cause → fix → where → evidence). Check it before diagnosing anything.
-4. **[`plans/`](plans/README.md)** — scope and plans; `plans/RESEARCH_SCOPE.md` is the authoritative scope.
-5. **[`status/PROJECT_STATUS_2026-09-24.md`](status/PROJECT_STATUS_2026-09-24.md)** — the current state:
-   what works, results so far (all null in simulation), why, next steps.
+4. **[`plans/`](plans/README.md)** — scope and plans; `plans/RESEARCH_SCOPE.md` is the authoritative scope
+   (resource-aware exploration since 2026-10-13).
+5. **[`SAFIR_MASTER_EXECUTION_PLAN.md`](SAFIR_MASTER_EXECUTION_PLAN.md)** and
+   [`status/CURRENT_STATUS.md`](status/CURRENT_STATUS.md) — verified evidence, gates and claims to date.
 6. **[`audit/`](audit/README.md)** — the 2026-09-25 repository audit (every script's purpose, interpreter,
    outputs; anomalies A1–A24) and the clean-up report.
 

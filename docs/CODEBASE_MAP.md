@@ -13,6 +13,12 @@ anomaly list is [`docs/audit/REPO_AUDIT_2026-09-25.md`](audit/REPO_AUDIT_2026-09
 
 ## What the project does, in one line
 
+**Since 2026-10-13 (D-017):** resource-aware off-road exploration for the Jackal. The robot picks frontiers by the
+predicted area gained against time, energy, compute and terrain risk, using a UAV aerial prior and local sensing
+(`plans/RESEARCH_SCOPE.md`). No frontier or resource-monitor code exists yet. The pipeline below is the
+aerial-prior component (R0), which already exists:
+
+
 A drone photographs the ground ahead of a ground robot; the robot's IMU measures
 how rough it was; the photo is the input, the vibration the label; models
 (ResNet18, DINOv2, DINOv3) learn to predict roughness from the photo.

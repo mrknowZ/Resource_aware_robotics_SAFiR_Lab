@@ -1,4 +1,4 @@
-# UAV-Assisted Terrain Awareness with DINO Features
+# Resource-Aware Off-Road Exploration (Jackal + UAV prior)
 
 ## Start here (every person and agent)
 
@@ -47,9 +47,12 @@ Standing rules from the user:
 
 ## Project
 
-Immediate research: UAV-assisted terrain-awareness reproduction and a DINOv2/DINOv3 comparison using Jackal field data and HERCULES. The broader resource-aware exploration system is deferred.
+Active research (D-017, 2026-10-13): resource-aware off-road exploration for the Jackal. The robot discovers as much
+area as possible per unit of time, battery energy and compute, under a hard terrain-risk gate. It uses a UAV aerial
+prior together with local LiDAR/camera sensing. The UAV-assisted terrain-awareness reproduction and the DINOv2/DINOv3
+comparison are finished as a workstream and are reused as the aerial-prior component.
 
-The broader roadmap (not all immediate implementation scope) includes:
+The roadmap includes:
 
 - ROS 2
 - Nav2
@@ -91,11 +94,28 @@ Navigation:
 
 ## Active Research Goal and Milestones
 
-The immediate scope is reproducing UAV-assisted self-supervised terrain awareness and evaluating DINOv2 and DINOv3 features against the paper's ResNet18 baseline. See docs/plans/RESEARCH_SCOPE.md for authoritative requirements, docs/plans/PROJECT_PLAN.md for work packages and docs/status/CURRENT_STATUS.md for evidence. Resource-aware exploration is deferred.
+Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages: `docs/plans/PROJECT_PLAN.md`. Evidence:
+`docs/status/CURRENT_STATUS.md` and `docs/SAFIR_MASTER_EXECUTION_PLAN.md`.
 
-Milestones: data readiness; aligned labeled patches; ResNet18 baseline; DINOv2/DINOv3 comparison; offline terrain maps/routes; separately approved field evaluation. Original Phase 1 is not marked passed. D-013 allows parallel simulation/offline development. Do not interpret the old Phase-1-only restriction as blocking this user-approved scope.
+The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`) is the per-frontier predictor:
+- inputs: aerial view + reference trajectory (x, ẋ), with the robot and sensors fixed;
+- outputs: time, energy, discovered area, traversability (IMU, ΔV) and risk (d_min, tip-over).
 
-HERCULES is the only future simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
+A classical utility U(f) chooses the next frontier, under a hard risk gate and a return-energy reserve (D-001).
+
+Milestones:
+- R0: aerial prior (exists, with limits);
+- R1: resource monitor;
+- R2: map and discovered area;
+- R3: frontier detection and B1;
+- R4: terrain-aware utility (B2/B3);
+- R5: energy/compute terms and degraded modes (B4);
+- R6: HERCULES B0–B4 ablation;
+- R7: supervised Jackal validation.
+
+JAFAR and RL/CMDP are deferred. Original Phase 1 is not marked passed.
+
+HERCULES is the only simulator; preserve Gazebo as frozen evidence (D-012). Desktop handles simulation/ML, field laptop RViz/recording, onboard Jackal existing drivers. Synthetic Husky results are not real Jackal results.
 
 ## The robot: Jackal j100_0751
 
@@ -103,7 +123,7 @@ All real-robot work uses the Clearpath **Jackal**, not the paper's Warthog. Its 
 GPS accuracy, camera mount and the sessions/paths/surfaces driven are in `docs/field/JACKAL_REFERENCE.md`. Read it
 before using any paper setting.
 
-## Paper inputs/outputs (field work)
+## Supervisor inputs/outputs (the per-frontier predictor)
 
 Before any Jackal field session or real-data analysis, read `docs/field/PAPER_INPUTS_OUTPUTS.md`: the supervisor's
 input/output list for the trajectory-cost model, mapped to the Jackal's ROS topics. Full plan:
@@ -160,7 +180,7 @@ Workspace:
 
 ros2_ws/
 
-Deferred broader-roadmap packages may eventually include:
+Planned packages (create each only when its work package starts, see docs/plans/PROJECT_PLAN.md):
 
 - resource_monitor
 - aerial_prior
@@ -277,4 +297,14 @@ doubt, report the uncertainty rather than resolving it in your own favor.
 
 ## Current Priority
 
-Align and implement the paper/DINO workstream incrementally, starting with data validity and paired imagery. DINOv2 and DINOv3 adapters and exploratory comparisons exist; no validated terrain-prediction capability or model superiority is established. See docs/status/ISSUE_RESOLUTION_20260921.md for current blockers. Do not implement deferred frontier exploration, JAFAR or RL as part of this scope. Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz label band unchanged.
+Start R1 (resource monitor) and R2 (map and discovered-area definition) in HERCULES, then R3 (frontier
+detection, B1 explorer). Reuse the existing aerial prior, cost-map and feasibility code; do not retrain it unless a
+gate needs it.
+
+Do not claim:
+- a validated terrain-prediction capability;
+- a backbone ranking;
+- absolute battery energy (the M6 audit is PARTIAL).
+
+Do not claim field evidence from another AI's report is locally verified. A 50 Hz IMU cannot reproduce a 1–30 Hz
+label band unchanged.

@@ -1,5 +1,9 @@
 # Project brief — UAV-assisted terrain awareness with DINO features
 
+> **Historical brief (2026-09-28).** On 2026-10-13 the active project returned to resource-aware off-road exploration
+> (D-017, `docs/plans/RESEARCH_SCOPE.md`). This brief describes the paper-reproduction workstream, which is now
+> the aerial-prior component.
+
 *A self-contained summary for a reader who has not seen the repository (a person or another AI). State on
 2026-09-28. Current state: `docs/HANDOFF.md`. Binding rules: `AGENTS.md`.*
 

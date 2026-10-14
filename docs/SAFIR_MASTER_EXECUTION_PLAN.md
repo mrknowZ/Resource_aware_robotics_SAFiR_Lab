@@ -6,6 +6,11 @@ Legend: ✅ validated · 🟡 partial · 🔴 blocked · ⬜ not started · ❌ 
 
 ## 1. Research Goal
 
+**Update 2026-10-13 (D-017):** the active goal is resource-aware off-road exploration
+(`docs/plans/RESEARCH_SCOPE.md`, work packages R0–R7 in `docs/plans/PROJECT_PLAN.md`). The trajectory-outcome
+predictor below is the per-frontier predictor inside the explorer. Milestones M1–M12 below remain the evidence
+record for that predictor and its gates. Next single action: section 18.
+
 For a fixed Jackal and sensor configuration, use an aerial view and a reference trajectory to predict segment and route outcomes: time, valid battery energy, observed area, vibration, speed loss and risk. Apply a hard safety gate before choosing a route, compare staged planners, then evaluate measured outcomes under human supervision. The immediate validated subproblem is real aerial/front imagery → 1–20 Hz log-band-power vibration; broader exploration is still deferred. Evidence: `docs/plans/RESEARCH_SCOPE.md`, `docs/field/PAPER_INPUTS_OUTPUTS.md` (2026-09-14/2026-10-04; current baseline `7f69231`). Next dependency: keep every outcome tied to its measurement and gate.
 
 ## 2. Original September Plan
@@ -126,6 +131,10 @@ The supervisor's October 1 input is one fixed robot/sensor suite, a UAV observat
 At creation: `main` / `7f69231`; 2 tracked modified files (pre-existing camera work), about 979 untracked status entries, including recordings and model/result artifacts. The pasted checkpoint's “no tracked changes” is stale. User explicitly forbids commits/pushes for this task; no commit or push will be made. Keep raw data in place, record Git SHA and domain for every future experiment, and preserve failed outputs. Evidence: `git status --short`, `git log -n 10`, `git diff`; 2026-10-10 EDT. Next: verify and record each new artifact under its output folder.
 
 ## 18. Next Single Action
+
+**2026-10-13 (D-017):** start R1 (resource monitor) and R2 (map and discovered-area definition) in HERCULES.
+The paragraph below was the next action before the pivot. M1 (D435 measurement) stays open as a human item.
+
 
 Draft the **final report from existing evidence** (closing plan C6, user decision 2026-10-11: "try on existing data"): sessions 1–3, C1 front-camera cross-site test, C3 LiDAR FAIL, C4 energy PARTIAL, Table I on the estimated mount. Output: `results/20261011_final_report/`. The D435 measurement (M1/C2) stays the only human-blocked item; when values arrive, rerun Table I on the GPU. Field session 4 only if the user judges the results unsatisfactory (`docs/plans/FIELD_SESSION4_PROTOCOL_2026-10-14.md`, on hold).
 

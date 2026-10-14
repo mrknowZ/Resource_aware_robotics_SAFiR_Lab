@@ -1,5 +1,8 @@
 # UAV-assisted terrain-awareness architecture
 
+> **2026-10-13 (D-017):** this diagram is the aerial-prior component (R0) of the resource-aware explorer. The
+> target system flow is in `../plans/RESEARCH_SCOPE.md` and `../plans/OFFROAD_NAVIGATION_SEQUENCE_2026-10-12.md`.
+
 See [active scope](../plans/RESEARCH_SCOPE.md). This is an implementation target; only the components labeled implemented in ../status/CURRENT_STATUS.md should be treated as available.
 
 ```mermaid

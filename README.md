@@ -1,22 +1,32 @@
-# UAV-Assisted Terrain Awareness with DINO Features
+# Resource-Aware Off-Road Exploration (Jackal + UAV prior)
 
-A drone photographs the ground ahead of a ground robot. The robot's IMU measures how rough that ground was: the
-photo is the input and the vibration is the label. Models (ResNet18, DINOv2, DINOv3) learn to predict roughness
-from the photo alone. This repository reproduces Fortin et al., *UAV-Assisted Self-Supervised Terrain Awareness
-for Off-Road Navigation* (ICRA 2025, [arXiv:2409.18253](https://arxiv.org/abs/2409.18253)) in the HERCULES
-simulator (Unreal Engine + Cosys-AirSim) and compares its ResNet18 with frozen DINOv2/DINOv3 features.
-Resource-aware exploration is the longer-term goal.
+A Clearpath Jackal explores off-road terrain. The goal is to discover as much area as possible for the time,
+battery energy and onboard compute it spends, without taking unsafe terrain risk. A drone's top-down view gives a
+long-range terrain prior, and the robot's LiDAR, camera and IMU decide what is safe close by. For each candidate
+frontier, a predictor estimates **time, energy, discovered area, traversability and risk** from the aerial view and
+the planned trajectory (the supervisor's input/output list,
+[docs/field/PAPER_INPUTS_OUTPUTS.md](docs/field/PAPER_INPUTS_OUTPUTS.md)). A classical utility then picks the next
+frontier, under a hard risk gate and a return-energy reserve.
 
-**Status (2026-09-26):**
-- The capture → label → train → evaluate pipeline works end to end.
-- **Positive control passed:** on a simulated test track with rocks that are both felt and visible from 20 m,
-  ResNet18, DINOv2 and DINOv3 all predict vibration far better than a constant. They also transfer to a
-  re-arranged track, so they read the rocks, not soil colour or position.
-- The earlier Cesium and road nulls came from terrain whose roughness is not visible in the images.
-- It is simulation only, and there is no robust backbone ranking yet.
-- Details: [docs/status/PROJECT_STATUS_2026-09-26.md](docs/status/PROJECT_STATUS_2026-09-26.md) and
-  [results/INDEX.md](results/INDEX.md).
-- Next: real data ([checklist](docs/plans/REAL_DATA_READINESS_CHECKLIST.md)).
+Scope: [docs/plans/RESEARCH_SCOPE.md](docs/plans/RESEARCH_SCOPE.md) (decision D-017, 2026-10-13).
+Work packages: [docs/plans/PROJECT_PLAN.md](docs/plans/PROJECT_PLAN.md).
+
+**Status (2026-10-13):**
+- **Done, reused as the aerial-prior component:** a reproduction of Fortin et al., *UAV-Assisted Self-Supervised
+  Terrain Awareness* (ICRA 2025, [arXiv:2409.18253](https://arxiv.org/abs/2409.18253)), with a comparison of
+  ResNet18, DINOv2 and DINOv3:
+  - In simulation (HERCULES) the paper's main claim reproduced.
+  - On real Jackal + drone data, the models predict the surface type and nothing finer.
+  - There is no robust backbone ranking.
+  - Evidence: [results/INDEX.md](results/INDEX.md) and
+    [docs/SAFIR_MASTER_EXECUTION_PLAN.md](docs/SAFIR_MASTER_EXECUTION_PLAN.md).
+- **Partial:**
+  - trajectory-outcome heads (simulation time, stall and area gates failed);
+  - battery energy (relative energy is valid, absolute scale is not);
+  - offline cost maps and a fail-closed feasibility gate (`ml/costmap/`).
+- **Not started:** the resource monitor, frontier detection, the frontier explorer, degraded modes, and the
+  B0–B4 ablation.
+- **Next:** R1 (resource monitor) and R2 (map and discovered-area definition) in HERCULES.
 
 ## Start here
 
@@ -52,9 +62,9 @@ rae backup "msg" -- path/to/new_file  # new code/docs files must be named explic
 |---|---|
 | [scripts/](scripts/README.md) | every runnable script, grouped by purpose (current vs legacy marked) |
 | [tools/](tools/README.md) | `rae`, the user command |
-| [ml/](ml/README.md) | Python packages: labels, aerial patches, ResNet18 baseline, DINOv2/DINOv3 regressors |
+| [ml/](ml/README.md) | ROS-free Python: labels, aerial patches, ResNet18/DINOv2/DINOv3 regressors, cost maps, energy |
 | [simulation/](simulation/README.md) | HERCULES settings, level scripts, patches, the Jackal plugin |
-| [ros2_ws/](ros2_ws/README.md) | ROS 2 packages (field robot integration) |
+| [ros2_ws/](ros2_ws/README.md) | ROS 2 packages (field integration; future `resource_monitor`, `frontier_detector`, planner) |
 | [experiments/](experiments/README.md) | captures and sessions; raw streams stay local, record files are tracked |
 | [results/](results/README.md) | evaluations, `RESULTS.md` write-ups, figures; some historical datasets remain here |
 | [datasets/](datasets/README.md), [models/](models/README.md) | datasets and weights (not in git) |

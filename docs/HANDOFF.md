@@ -1,29 +1,30 @@
-# HANDOFF — 2026-10-13
+# HANDOFF — 2026-10-13 (project direction change)
 
 ## Verified / evidence
-- The root fixture command now lives in the existing `scripts/tests/` folder.
-  Run `python3 -m scripts.tests.run_fixture` from the repository root; a
-  temporary-directory run produced a dataset marked `domain: fixture`.
-- Main and script navigation now points to the active Jackal study and the
-  relocated fixture command (`README.md`, `docs/CODEBASE_MAP.md`,
-  `scripts/README.md`, `scripts/tests/README.md`).
-- Graphify was rebuilt and `--check` reported CURRENT, 292 sources.
-- No research evaluation or simulator run was performed this session.
+- The active project is resource-aware off-road exploration again. User request in conversation; recorded as
+  decision D-017 in `docs/status/DECISIONS.md`.
+- Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages R0–R7 and the staged baselines B0–B4:
+  `docs/plans/PROJECT_PLAN.md`. Status per milestone: `docs/plans/PHASES.md`.
+- The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`) is the per-frontier predictor in the
+  utility U(f). The paper/DINO work is the aerial-prior component (R0), with its limits stated.
+- Frontier detection, the resource monitor and degraded modes have no code yet. Checked with
+  `grep -ril frontier ml scripts ros2_ws tools` and a search for `psutil` (no hits).
+- The earlier handoff of today is kept at `docs/handoffs/HANDOFF_2026-10-13_cleanup.md`.
 
-## Changed / commits
-- `d3a3f5b` initially moved the fixture runner and added new guide files.
-- The follow-up commit removed those guides after the user's correction and
-  placed the runner in the existing tests folder. See git history for its hash.
-- Structural mistake and fix recorded in `docs/knowledge_base/tooling.md`.
+## Changed
+- Rewritten: `README.md`, `AGENTS.md` (title, Project, Active Goal, Current Priority, ROS packages),
+  `docs/plans/RESEARCH_SCOPE.md`, `PROJECT_PLAN.md`, `PHASES.md`.
+- Pointers added: `docs/README.md`, `docs/plans/README.md`, `docs/status/CURRENT_STATUS.md`,
+  `docs/CODEBASE_MAP.md`, `docs/SAFIR_MASTER_EXECUTION_PLAN.md` (§1, §18), `docs/reference/ARCHITECTURE.md`,
+  `docs/PROJECT_BRIEF.md`, `docs/PROJECT_BRIEFING.md` and the week-9 record.
+- Previous paper-scope versions: git commit `c4a692e0`. Dated plans and results were not edited (historical).
 
 ## Running / open / blockers
-- No simulator, recording or training started this session. Existing process
-  state was not inspected. Pre-existing log symlink deletions and untracked
-  experiment/result data were left untouched.
-- The prior selected suite had 228 passing tests; it was not rerun here.
-- Research gate remains independent registration and new-site data in
-  `docs/plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md` (not reassessed).
+- Nothing running. No simulator, recording or training was started.
+- **End date unclear:** `docs/plans/CLOSING_WORKPLAN_2026-10-11.md` says 23 Oct, and D-013 says 2 Nov. The user
+  must confirm, because it decides how far R6/R7 can go.
+- Still open from R0: D435 mount measurement (human), absolute battery energy (PARTIAL), and independent-site data.
 
 ## Next gate
-Improve environment checks and test entry points in existing files. Move any
-further code only after checking imports, cited paths and behavior.
+R1 (resource monitor: CPU/GPU/RAM/temperature/battery log, ROS-free core) and R2 (map and one discovered-area
+definition in HERCULES). Then R3 (frontier detection and the B1 explorer).

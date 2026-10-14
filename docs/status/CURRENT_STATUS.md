@@ -1,5 +1,11 @@
 # Current status
 
+## Latest — 2026-10-13: project returns to resource-aware exploration (D-017)
+The user moved the active work back to the internship project: resource-aware off-road exploration
+([scope](../plans/RESEARCH_SCOPE.md), [work packages R0–R7](../plans/PROJECT_PLAN.md)). The paper reproduction and
+DINO comparison below are kept as the aerial-prior component (R0). The resource monitor, frontier detection,
+explorer, degraded modes and B0–B4 ablation are not started. No new experiment was run for this change.
+
 ## Latest — 2026-10-10: verified v3 data, retrained, deployment prepared (no new session)
 Every frame, reading and patch of session 3 verified (`results/20261009_s3_verification/VERIFICATION.md`). v3 = 952
 patches. Models beat the constant but never the surface oracle, so the conclusion is unchanged after verification.

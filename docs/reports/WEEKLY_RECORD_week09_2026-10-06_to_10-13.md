@@ -127,3 +127,8 @@ UTC). Every item names its evidence. Simulation results are not real-robot resul
   median ~2 cm), reading (3 286; no gaps, 137 driving artefacts) and patch (982 by eye) checked. v3 = 952 patches:
   models beat constant, still not surface type. Drone maps + cost maps + routes prepared (R1 least-cost −14 % predicted
   vibration); GNSS/odometry disagree by metres → no global waypoints. Supervised route test is the next gate.
+- 2026-10-13 **Project direction: back to resource-aware exploration** (decision D-017). The supervisor's
+  input/output list (aerial view + reference trajectory → time, energy, discovered area, traversability, risk) becomes
+  the per-frontier predictor of a classical explorer with a hard risk gate and a return-energy reserve. The paper/DINO
+  work is the aerial-prior component. Plan R0–R7 with staged baselines B0–B4: `docs/plans/PROJECT_PLAN.md`. Next: the
+  resource monitor and the discovered-area map in HERCULES. Documentation only; no experiment was run.
