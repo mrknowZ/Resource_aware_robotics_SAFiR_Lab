@@ -72,8 +72,8 @@ if the fork is ever lost or the engine is migrated.
 - **UE 5.4.** The sentence "The plugin has not been built against any other engine version" is out of
   date. The fixes are carried by branch `ue54` (worktree `~/hercules_ws/HERCULES54`), which was built with
   UE 5.4 and checked against 5.2 on 2026-09-24 (`results/20260924_ue54_verification/RESULTS.md`;
-  `docs/plans/UE54_UPGRADE_PLAN.md`). The 5.2 checkout `~/hercules_ws/HERCULES` (branch `main`, commit
-  `802f3348`) contains the patch as a commit.
+  `docs/plans/UE54_UPGRADE_PLAN.md`). The former 5.2 checkout (branch `main`, commit
+  `802f3348`, on the fork as `mine/main`) contains the patch as a commit; the checkout itself was removed 2026-10-13.
 - **Guard present in both checkouts** (read-only `grep -c` on 2026-09-25): `1` in each of the four
   `PawnSimApi.cpp` copies (`Unreal/Plugins/AirSim/Source/` and
   `Unreal/Environments/Blocks/Plugins/AirSim/Source/`, in `HERCULES` and in `HERCULES54`).

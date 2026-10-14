@@ -26,7 +26,7 @@
 | Telemetry dashboard polls in a tight loop (one UE thread at 100%) | don't run it during captures |
 | A long `sleep` in a Bash call is blocked | background command with an `until` loop, or Monitor |
 | `matplotlib` crashes on import under the terminal's default `python3` (`~/ros2_env`, NumPy 2.2.6; the system matplotlib was compiled against NumPy 1.x). `/usr/bin/python3` (NumPy 1.21.5) imports it fine (checked 2026-09-25) | plot with the project venv: `.venv-terrain/bin/python scripts/plot_round_results.py results/<dir>` |
-| `git switch`/`checkout` in `~/hercules_ws/HERCULES` silently **overwrites git-ignored files** (e.g. `Blocks.uproject`) — broke the 5.2 project on 2026-09-24 | never switch branches in the simulator's checkout; use `git worktree add` for other branches |
+| `git switch`/`checkout` in the simulator checkout (then `~/hercules_ws/HERCULES`, now `~/hercules_ws/HERCULES54`) silently **overwrites git-ignored files** (e.g. `Blocks.uproject`) — broke the 5.2 project on 2026-09-24 | never switch branches in the simulator's checkout; use `git worktree add` for other branches |
 | Shared y-axes in matplotlib: calling `invert_yaxis()` on every subplot flips the shared axis back and forth; blanking tick labels on one blanks them on all | don't share y for categorical rows; set `ylim` explicitly per panel |
 
 ### Opening Unreal (added 2026-09-24)
@@ -133,3 +133,25 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
 - **Evidence:** free space went from 17 GB to 93 GB (`df -h ~`); `bash -n tools/rae`; `rae unreal 52` prints the
   removal message.
 - **Limit:** `ue54_parity_probe.py` (5.2 vs 5.4) cannot be rerun. To get 5.2 back, re-download it from Epic.
+
+## Old UE 5.2 `HERCULES` checkout removed; `HERCULES54` made standalone (2026-10-13)
+- **What happened:** the user asked to remove everything related to UE 5.2 (the old checkout took 12 GB).
+- **Cause:** it could not simply be deleted.
+  - `HERCULES54` was a git worktree whose history lived in `HERCULES/.git`.
+  - `scripts/run_australia_simulation.sh` sourced `HERCULES/ros2/install`.
+  - 16 scripts and 3 ROS nodes imported `HERCULES/PythonClient`.
+- **How found:** `git -C HERCULES worktree list` and a grep for `hercules_ws/HERCULES/` (2026-10-13).
+- **Fix:**
+  1. All paths now use `HERCULES54` (commit `a286d5a2`). The `HERCULES54/PythonClient` copy is a superset
+     (it adds the wheel-energy fields).
+  2. Rebuilt the ROS bridge in `HERCULES54/ros2` with `colcon build` (11 packages, conda stripped from PATH).
+  3. The user copied `HERCULES/.git` into `HERCULES54/.git` (taking the worktree's HEAD and index, removing
+     `worktrees/`), then deleted `HERCULES`.
+  4. The unpushed branches `substep-energy` and `wheel-energy-counters` were pushed to `mine`.
+- **Evidence:**
+  - Live test before the deletion: `rae sim australia` reached READY with Drone1 and Husky1 up; the bridge
+    published Husky odom, LiDAR and `/map` at 1.6 Hz (the documented 5.4 rate).
+  - After the deletion: `git -C HERCULES54 status` is clean on `substep-energy`, which is on `mine`, and
+    `ros2/install/setup.bash` exists.
+- **Rule:** `HERCULES54` is now the only simulator checkout. Historical docs and results that mention
+  `~/hercules_ws/HERCULES` or `UE_5.2` describe the past, not current paths.

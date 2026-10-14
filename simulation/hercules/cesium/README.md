@@ -29,7 +29,8 @@ command). H = `/home/holetown/hercules_ws/herculesvenv/bin/python`.
 
 ## Inputs and outputs
 
-- Input: the open Blocks project (`~/hercules_ws/HERCULES`, UE 5.2) and its Cesium maps.
+- Input: the open Blocks project and its Cesium maps. Written for the UE 5.2 project, which was removed on 2026-10-13;
+  the UE 5.4 project (`~/hercules_ws/HERCULES54`) has its own Cesium 2.21.1 and `CityMapCalibrated`.
 - Output: changed and saved Unreal levels inside that project (outside this repository); printed logs;
   `coexistence_probe.py` camera snapshots (location set by its arguments; unverified).
 

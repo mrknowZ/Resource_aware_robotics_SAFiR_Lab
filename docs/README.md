@@ -2,7 +2,8 @@
 
 **2026-10-13 (D-017):** the active project is resource-aware off-road exploration. Scope:
 [`plans/RESEARCH_SCOPE.md`](plans/RESEARCH_SCOPE.md); work packages R0–R7:
-[`plans/PROJECT_PLAN.md`](plans/PROJECT_PLAN.md); last session: [`HANDOFF.md`](HANDOFF.md). The paper-reproduction
+[`plans/PROJECT_PLAN.md`](plans/PROJECT_PLAN.md); last session: [`HANDOFF.md`](HANDOFF.md); supervisor I/O flowchart:
+[`diagrams/11_supervisor_io_flow.png`](diagrams/11_supervisor_io_flow.png). The paper-reproduction
 documents below are kept as the evidence for the aerial-prior component (R0).
 
 Rewritten 2026-09-25. The earlier version (2026-09-16) sent readers to

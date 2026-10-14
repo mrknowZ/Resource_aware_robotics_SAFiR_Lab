@@ -11,6 +11,10 @@ trajectory** and predicts what driving that trajectory will **cost** and how **r
 between candidate paths. Prediction is per 2.5 m segment (labels also per 1.5 m patch, Fortin et al.), summed along
 the path.
 
+Flowchart (inputs → model f → outputs → frontier utility, with measured training labels and current status):
+[`docs/diagrams/11_supervisor_io_flow.png`](../diagrams/11_supervisor_io_flow.png) (source `.mmd`). Since 2026-10-13 (D-017) f is the
+per-frontier predictor of the resource-aware explorer (`docs/plans/RESEARCH_SCOPE.md`).
+
 ```
 INPUTS                                    OUTPUTS (per trajectory, and per segment)
 1 UAV aerial view (drone nadir)           time T (s)

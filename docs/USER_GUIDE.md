@@ -24,7 +24,7 @@ simulator, never an editor window.
 | Command | What it does | Output folder |
 |---|---|---|
 | `rae status` | Read-only: Unreal processes (editor or standalone), RPC ports, Husky pose/heading/speed, drone height above the Husky. Warns about a crashed Unreal or corrupted kinematics | — |
-| `rae unreal 54` | Open the UE 5.4 editor on our 5.4 project (`54-browser`, `52`, `52-browser` too; no choice = menu) | editor log: `~/hercules_ws/launcher_logs/` |
+| `rae unreal 54` | Open the UE 5.4 editor on our 5.4 project (`54-browser` too; no choice = menu). Adds `r.Vulkan.KeepSwapChain=0` so Fab downloads do not crash the editor. UE 5.2 was removed 2026-10-13 | editor log: `~/hercules_ws/launcher_logs/` |
 | `scripts/run_australia_simulation.sh` | **Everything for Rural Australia in one go:** simulator, drone up to 10 m, drone follower, RViz, then a PASS/FAIL check. Other modes: `drivecheck` (drive the Husky 3 m, check it and the drone), `bridge` + `teleop` (keyboard driving), `status`, `stop`. | `experiments/<stamp>_sim_start/`, `log/` |
 | `rae sim australia` | **The usual start:** Rural Australia (RA01) simulator on UE 5.4, then RViz once it is `READY` (`--no-rviz` = simulator only) | `experiments/<YYYYmmdd_HHMMSS>_sim_start/`, `log/rviz_terrain_<stamp>.log` |
 | `rae sim start --ue 54 --map /Game/...` | Start the standalone simulator, land the vehicles on loaded ground, prints `READY` (`--map ra01` = Rural Australia, `--rviz` = then RViz) | `experiments/<YYYYmmdd_HHMMSS>_sim_start/` |
@@ -101,6 +101,7 @@ After several good captures: `rae dataset`, `rae eval`, `rae bootstrap` (section
 | open Unreal 5.4 to edit a map or use Fab | `rae unreal 54` |
 | run the simulator without the editor | `rae sim start --ue 54 --map /Game/CityMapCalibrated` |
 | start Rural Australia and RViz in one go | `rae sim australia` |
+| run a Brushify forest map (added 2026-10-14; `Forest` first needs its GameMode Override cleared) | `rae sim start --map /Game/Brushify/Maps/Forest/Woodland --rviz` |
 | open / close RViz on the running simulator | `rae rviz start` / `rae rviz stop` |
 | stop the standalone simulator | `rae sim stop` (if it hangs: `rae sim stop --force`); also stops RViz |
 | lift the drone that sits on the ground | `rae drone up` (higher: `rae drone up --agl 20`) |

@@ -91,7 +91,7 @@ installed `SkidVehiclePawn` implementation:
 
 ## Unreal import gate
 
-For a future approved Unreal import, use UE 5.2 Interchange with skeletal mesh
+For a future approved Unreal import, use UE 5.4 Interchange (UE 5.2 was removed 2026-10-13) with skeletal mesh
 import enabled, scale `1.0`, zero import offsets, and no existing skeleton on
 the first import. A generated physics asset may be used only as a starting
 point and must be inspected and tuned. The wheel radius, width, suspension,

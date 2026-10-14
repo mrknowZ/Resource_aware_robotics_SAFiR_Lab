@@ -19,6 +19,8 @@ Research questions (from the internship plan, `../archive/pre_dino_alignment_202
 
 ## How the supervisor's inputs and outputs fit
 
+Flowchart: [`../diagrams/11_supervisor_io_flow.png`](../diagrams/11_supervisor_io_flow.png).
+
 The supervisor's list ([`../field/PAPER_INPUTS_OUTPUTS.md`](../field/PAPER_INPUTS_OUTPUTS.md)) is the
 **predictor** inside the explorer. For every candidate frontier f and the reference trajectory τ to reach it:
 

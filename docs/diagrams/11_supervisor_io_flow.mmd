@@ -1,0 +1,54 @@
+%% Supervisor's input/output model (D-016, D-017). Source: docs/field/PAPER_INPUTS_OUTPUTS.md.
+%% Status colours reflect evidence on 2026-10-14 (docs/SAFIR_MASTER_EXECUTION_PLAN.md); they are not research acceptance.
+flowchart TB
+    classDef input fill:#dcecff,stroke:#315d9c,color:#10284a
+    classDef fixed fill:#eeeeee,stroke:#777,color:#333
+    classDef model fill:#e8dcff,stroke:#5b3c9c,color:#24104a
+    classDef partial fill:#fff3bf,stroke:#b08900,color:#3d3300
+    classDef blocked fill:#ffd8d8,stroke:#a33,color:#4a1010
+    classDef use fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+
+    subgraph IN["INPUTS (before driving)"]
+        UAV["1 UAV aerial view<br/>drone nadir image, one fixed altitude 15–20 m"]:::input
+        TRAJ["2 Reference trajectory τ<br/>x_ref(t), v_ref(t)"]:::input
+        ROBOT["3 Robot: Jackal J100 (fixed)<br/>geometry, mass, static tip angle"]:::fixed
+        SENS["4 Sensors (fixed)<br/>IMU 50 Hz, VLP-16 10 Hz, D435, GNSS, BMS 1 Hz"]:::fixed
+    end
+
+    UAV --> REG["Register image to the ground<br/>local map frame; global GNSS not usable (6–26 m)"]:::partial
+    TRAJ --> SEG["Cut τ into 2.5 m segments<br/>length, speed, heading change, slope"]:::input
+    REG --> PATCH["Image patch under each segment"]:::input
+    SEG --> PATCH
+    PATCH --> FEAT["Image features<br/>ResNet18 / DINOv2 / DINOv3"]:::input
+
+    FEAT --> F
+    SEG --> F
+    ROBOT -. constants .-> F
+    SENS -. constants .-> F
+    F(["Model f: predicts per segment"]):::model
+
+    subgraph OUT["OUTPUTS (per segment, summed along the path)"]
+        T["Time T (s)"]:::blocked
+        E["Energy E (J)<br/>battery V·I"]:::partial
+        A["Discovered area A (m²)<br/>new 0.5 m LiDAR cells"]:::blocked
+        V["Traversability<br/>Mz, Mω (IMU) and ΔV = v_ref − v_real"]:::partial
+        R["Risk<br/>d_min (LiDAR) and tip-over (gyro, roll/pitch)"]:::partial
+    end
+    F --> T & E & A & V & R
+
+    subgraph LBL["TRAINING LABELS (measured on the Jackal, human-driven)"]
+        L_T["header stamps → T"]
+        L_E["/platform/mcu/status/power, BMS → E"]
+        L_A["velodyne_packets → A, d_min"]
+        L_V["imu_0/data_raw → Mz (1–20 Hz), Mω<br/>cmd_vel vs drone cone track → ΔV"]
+        L_R["imu_0/data orientation + geometry → tip-over"]
+    end
+    LBL -. compare, train .-> F
+
+    T & E & A & V & R --> U["Frontier utility<br/>U(f) = w_A·A − w_T·T − w_E·E − w_V·V − w_C·C"]:::use
+    R --> GATE{"Hard risk gate and<br/>return-energy reserve"}:::use
+    U --> GATE
+    GATE -->|pass| PICK["Choose next frontier / path"]:::use
+    GATE -->|fail| REJ["Reject candidate"]:::blocked
+    PICK --> RUN["Simulation first (HERCULES),<br/>then human-supervised Jackal"]:::use
+    RUN -. new measured labels .-> LBL

@@ -1,34 +1,38 @@
-# HANDOFF — 2026-10-13 (project direction change)
+# HANDOFF — 2026-10-14
 
 ## Verified / evidence
-- The active project is resource-aware off-road exploration again. User request in conversation; recorded as
-  decision D-017 in `docs/status/DECISIONS.md`.
-- Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages R0–R7 and the staged baselines B0–B4:
-  `docs/plans/PROJECT_PLAN.md`. Status per milestone: `docs/plans/PHASES.md`.
-- The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`) is the per-frontier predictor in the
-  utility U(f). The paper/DINO work is the aerial-prior component (R0), with its limits stated.
-- Frontier detection, the resource monitor and degraded modes have no code yet. Checked with
-  `grep -ril frontier ml scripts ros2_ws tools` and a search for `psutil` (no hits).
-- The earlier handoff of today is kept at `docs/handoffs/HANDOFF_2026-10-13_cleanup.md`.
+- **Project direction (D-017):** resource-aware off-road exploration.
+  - Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages: R0–R7, staged baselines B0–B4.
+  - The supervisor's input/output list is the per-frontier predictor. Flowchart:
+    `docs/diagrams/11_supervisor_io_flow.png` (source `.mmd`; colours show evidence status).
+- **Simulator setup (only one now):** `~/hercules_ws/UE_5.4` + `~/hercules_ws/HERCULES54`.
+  - UE 5.2, its zip and the old `HERCULES` checkout were deleted. Free disk is about 81 GB after Brushify.
+  - `HERCULES54` is a standalone repository on `substep-energy`, pushed to `mine`. `git status` is clean.
+  - All scripts use `HERCULES54/PythonClient` and `HERCULES54/ros2/install`.
+  - Live check: `rae sim australia` reached READY, and the ROS bridge published odom, LiDAR and map at 1.6 Hz.
+  - Record: `docs/knowledge_base/tooling.md`.
+- **Brushify installed:** 588 files, 6.0 GB, in `HERCULES54/.../Content/Brushify/`. Maps: `Woodland`, `Forest`,
+  `Lake_Showcase`.
+  - Fab downloads crashed the editor (`VK_ERROR_DEVICE_LOST`). Fixed with `r.Vulkan.KeepSwapChain=0`, which
+    `rae unreal` now always passes.
+  - Log: `~/hercules_ws/launcher_logs/20261014_165304_54_brushify_test2.log`. Record:
+    `docs/knowledge_base/simulator.md`.
 
-## Changed
-- Rewritten: `README.md`, `AGENTS.md` (title, Project, Active Goal, Current Priority, ROS packages),
-  `docs/plans/RESEARCH_SCOPE.md`, `PROJECT_PLAN.md`, `PHASES.md`.
-- Pointers added: `docs/README.md`, `docs/plans/README.md`, `docs/status/CURRENT_STATUS.md`,
-  `docs/CODEBASE_MAP.md`, `docs/SAFIR_MASTER_EXECUTION_PLAN.md` (§1, §18), `docs/reference/ARCHITECTURE.md`,
-  `docs/PROJECT_BRIEF.md`, `docs/PROJECT_BRIEFING.md` and the week-9 record.
-- Previous paper-scope versions: git commit `c4a692e0`. Dated plans and results were not edited (historical).
-
-- UE 5.2 engine and installer zip deleted (user's choice); free disk 17 GB → 93 GB. `~/hercules_ws/HERCULES` kept
-  (HERCULES54 is its worktree; its ros2/PythonClient are used). `rae`, `unreal_launcher.sh` and
-  `start_cesium_sim.py` now use only UE 5.4. Record: `docs/knowledge_base/tooling.md`.
+## Changed (commits)
+- `19d5802a` scope change D-017.
+- `7f112967` UE 5.2 removed from the tools.
+- `a286d5a2` scripts now use HERCULES54.
+- Last commit of this session: current docs updated for the removed checkout, the Brushify maps, the editor fix and
+  the flowchart. Historical docs, handoffs, results and dated plans keep their old paths on purpose.
 
 ## Running / open / blockers
-- Nothing running. No simulator, recording or training was started.
-- **End date unclear:** `docs/plans/CLOSING_WORKPLAN_2026-10-11.md` says 23 Oct, and D-013 says 2 Nov. The user
-  must confirm, because it decides how far R6/R7 can go.
-- Still open from R0: D435 mount measurement (human), absolute battery energy (PARTIAL), and independent-site data.
+- The UE 5.4 editor may still be open with Brushify, from the user's session. Nothing else is running.
+- The Brushify maps have not been run in the simulator. `Forest` overrides the game mode to a missing
+  `BP_FirstPersonGameMode`; clear it before use. Ground roughness is unverified.
+- **End date unconfirmed:** 23 Oct or 2 Nov.
+- Open from R0: the D435 mount measurement, absolute battery energy, and independent-site data.
 
 ## Next gate
-R1 (resource monitor: CPU/GPU/RAM/temperature/battery log, ROS-free core) and R2 (map and one discovered-area
-definition in HERCULES). Then R3 (frontier detection and the B1 explorer).
+Start the supervisor I/O work with one output end to end. Suggested: time T and speed loss ΔV. The main gap is
+true ground speed, which needs the drone-video cone track. In parallel, R1 (resource monitor) and R2 (discovered-area
+definition) in HERCULES.

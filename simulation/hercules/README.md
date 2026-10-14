@@ -1,8 +1,8 @@
 # simulation/hercules/ — material for the HERCULES simulator
 
 Files this project keeps for HERCULES (Unreal Engine + Cosys-AirSim). The simulator checkouts
-themselves are outside the repository (`~/hercules_ws/HERCULES` for UE 5.2, `~/hercules_ws/HERCULES54`
-for UE 5.4); see [`../README.md`](../README.md) for how they fit together.
+checkout is outside the repository (`~/hercules_ws/HERCULES54`, UE 5.4; the UE 5.2 checkout was removed
+2026-10-13); see [`../README.md`](../README.md) for how they fit together.
 
 ## Contents
 

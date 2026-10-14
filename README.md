@@ -74,9 +74,13 @@ rae backup "msg" -- path/to/new_file  # new code/docs files must be named explic
 | `_QUARANTINE_FABRICATED_DATA_20260917/` | permanent record of fabricated data from a past AI session; **never use or delete** |
 
 **Outside the repository:**
-- engine: `~/hercules_ws/UE_5.4` (UE 5.2 was removed on 2026-10-13 to free disk space);
-- simulator code: `~/hercules_ws/HERCULES` (UE 5.2, branch `main`) and `~/hercules_ws/HERCULES54` (UE 5.4
-  worktree, branch `ue54`). Never switch branches inside the 5.2 checkout: it overwrites git-ignored project files;
+- engine: `~/hercules_ws/UE_5.4`. UE 5.2 and the old `~/hercules_ws/HERCULES` checkout were removed on 2026-10-13;
+- simulator code: `~/hercules_ws/HERCULES54`.
+  - It is a standalone git repository (fork `github.com/mrknowZ/HERCULES`, remote `mine`), on branch
+    `substep-energy`, which is `ue54` plus the wheel-energy commits.
+  - It holds the Unreal project `Unreal/Environments/Blocks`, the Python client `PythonClient/` and the ROS bridge
+    `ros2/install/`.
+  - Never `git switch` in it while the simulator is in use: it overwrites git-ignored project files;
 - live simulator settings: `~/Documents/AirSim/settings.json`. It equals
   `simulation/hercules/uav_husky/config/pilot_leader_follower.json`; change both together.
 

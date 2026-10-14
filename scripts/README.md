@@ -324,9 +324,8 @@ T=.venv-terrain/bin/python
 # 0. What is running?                                      (rae status)
 $H scripts/sim_status.py
 
-# 1. Launch the simulator standalone on the Cesium map     (rae sim start --ue 52)
-#    UE 5.4: add --ue ~/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor
-#            --project ~/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject --rpc-timeout 600
+# 1. Launch the simulator standalone                        (rae sim start; rae sim australia for RA01)
+#    Defaults: UE 5.4 + HERCULES54 project; use --rpc-timeout 600 on a first launch (shader compile)
 mkdir -p experiments/<stamp>_sim_start
 $H -u scripts/start_cesium_sim.py --log experiments/<stamp>_sim_start/unreal.log
 

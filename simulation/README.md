@@ -26,15 +26,15 @@ HERCULES is the only simulator for future work; Gazebo results are frozen eviden
 
 | Path | What it is |
 |---|---|
-| `~/hercules_ws/HERCULES` | HERCULES checkout for **UE 5.2**, branch `main` (fork `github.com/mrknowZ/HERCULES`, remote `mine`). The standard simulator for all 2026-09-24 captures. **Never switch branches here**: `git switch` silently overwrites git-ignored project files such as `Blocks.uproject` (happened 2026-09-24; [`docs/knowledge_base/tooling.md`](../docs/knowledge_base/tooling.md)). |
-| `~/hercules_ws/HERCULES54` | A `git worktree` of the same repository on branch **`ue54`**, for **UE 5.4**. It has the Fab plugin, which works on Linux in 5.4, and the Rural Australia environment (maps `RuralAustralia_Example_01..03`). Its `Blocks` project has its own copy of the JackalJ100 plugin, not a symlink. Port verified against 5.2 on 2026-09-24 (`results/20260924_ue54_verification/RESULTS.md`). |
-| `~/hercules_ws/UE_5.4` | The Unreal engine (`Engine/Binaries/Linux/UnrealEditor`). UE 5.2 and its installer zip were removed on 2026-10-13 to free disk space; the `HERCULES` checkout is kept because `HERCULES54` is its worktree and its `ros2/` and `PythonClient/` are still used |
+| `~/hercules_ws/HERCULES54` | **The only simulator checkout** (UE 5.4). Since 2026-10-13 it is a standalone git repository (fork `github.com/mrknowZ/HERCULES`, remote `mine`) on branch `substep-energy` (= `ue54` + wheel-energy counters). It contains the Unreal project `Unreal/Environments/Blocks`, `PythonClient/` (used by every script) and the ROS bridge workspace `ros2/` (built 2026-10-13, 11 packages). Maps: Rural Australia (`/Game/RuralAustralia/Maps/RuralAustralia_Example_01..03`), Brushify (`/Game/Brushify/Maps/Forest/Woodland`, `Forest`, `Lake_Showcase`, added 2026-10-14) and `CityMapCalibrated` (Cesium). **Never `git switch` here while the project is in use**: it silently overwrites git-ignored files such as `Blocks.uproject` ([`docs/knowledge_base/tooling.md`](../docs/knowledge_base/tooling.md)). |
+| `~/hercules_ws/UE_5.4` | The Unreal engine (`Engine/Binaries/Linux/UnrealEditor`), with the Fab plugin. UE 5.2, its zip and the old `~/hercules_ws/HERCULES` (5.2) checkout were removed on 2026-10-13 |
 | `~/hercules_ws/herculesvenv` | Python venv with the AirSim client (`msgpackrpc`); run every simulator script with it |
 | `~/Documents/AirSim/settings.json` | The **live** AirSim settings read at every Play or launch. Since 2026-09-25 (commit `45f8cc4`) it is byte-identical to `hercules/uav_husky/config/pilot_leader_follower.json`: `ScalableClock` at 1.0 and picture-in-picture sub-windows hidden. |
 
-Both projects are `Unreal/Environments/Blocks/Blocks.uproject` in their checkout. Never open one project
-in two editors, and never point the 5.4 project at files the 5.2 project uses
-([`docs/knowledge_base/simulator.md`](../docs/knowledge_base/simulator.md), UE 5.4 section).
+The project is `HERCULES54/Unreal/Environments/Blocks/Blocks.uproject`. Never open it in two editors at once.
+Open the editor with `rae unreal 54`: it adds `r.Vulkan.KeepSwapChain=0`, without which a Fab download crashes the
+editor on this NVIDIA driver ([`docs/knowledge_base/simulator.md`](../docs/knowledge_base/simulator.md), Brushify entry).
+A map you add needs a PlayerStart and must not override the game mode (AirSim needs `AirSimGameMode`).
 
 ## How to open and run the simulator
 
@@ -43,7 +43,8 @@ Use the current tools, not the old launchers:
 ```bash
 cd /home/holetown/resource_aware_exploration
 tools/rae unreal 54                 # or scripts/unreal_launcher.sh 54 — open the 5.4 editor
-tools/rae sim start --ue 52         # standalone simulator via scripts/start_cesium_sim.py
+tools/rae sim australia            # standalone simulator on Rural Australia + RViz
+tools/rae sim start --map /Game/Brushify/Maps/Forest/Woodland   # any other map in the project
 tools/rae status                    # read-only: what is running
 ```
 

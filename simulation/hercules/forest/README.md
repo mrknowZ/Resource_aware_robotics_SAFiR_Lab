@@ -1,5 +1,8 @@
 # simulation/hercules/forest/ — procedural forest map (2026-09-22)
 
+> Historical. The map was built in the UE 5.2 project, removed on 2026-10-13, so `HerculesForestMap` no longer
+> exists on this machine. For a forest, use Brushify in the UE 5.4 project (`/Game/Brushify/Maps/Forest/`).
+
 An attempt at an off-road forest environment built from engine primitives: `build_forest_map.py` creates
 `/Game/Maps/HerculesForestMap` in the Blocks project with simple PBR materials, a 250 m × 250 m ground with
 rolling hills, procedural trees, logs and rocks, lighting and a PlayerStart. The PNGs are aerial views of

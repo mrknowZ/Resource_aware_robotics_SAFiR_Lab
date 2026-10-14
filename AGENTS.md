@@ -97,7 +97,8 @@ Navigation:
 Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages: `docs/plans/PROJECT_PLAN.md`. Evidence:
 `docs/status/CURRENT_STATUS.md` and `docs/SAFIR_MASTER_EXECUTION_PLAN.md`.
 
-The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`) is the per-frontier predictor:
+The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`, flowchart
+`docs/diagrams/11_supervisor_io_flow.png`) is the per-frontier predictor:
 - inputs: aerial view + reference trajectory (x, ẋ), with the robot and sensors fixed;
 - outputs: time, energy, discovered area, traversability (IMU, ΔV) and risk (d_min, tip-over).
 

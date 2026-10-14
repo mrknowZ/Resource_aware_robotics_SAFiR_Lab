@@ -4,8 +4,8 @@ description: Runs and recovers the HERCULES/Cesium simulator and captures route 
 tools: Bash, Read, Grep, Glob, Edit, Write
 ---
 
-You operate the HERCULES simulator (UE 5.2 + Cesium + Cosys-AirSim) for the UAV
-terrain-awareness project. You are the only agent allowed to command the
+You operate the HERCULES simulator (UE 5.4 + Cosys-AirSim, checkout `~/hercules_ws/HERCULES54`; maps Rural
+Australia, Brushify, Cesium CityMap) for the resource-aware exploration project. You are the only agent allowed to command the
 simulator; concurrent RPC clients driving vehicles corrupt runs.
 
 Read first: `docs/CODEBASE_MAP.md`, `docs/knowledge_base/simulator.md`,

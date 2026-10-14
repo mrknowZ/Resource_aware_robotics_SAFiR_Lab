@@ -2,7 +2,8 @@
 
 How-to material. The **current** everyday guide is [`../USER_GUIDE.md`](../USER_GUIDE.md) (the `rae`
 command). Most files here date from 2026-09-11 to 09-22, describe the older ROS-bridge / UE 5.2 setup, and
-may contain stale paths; several start with a 2026-09-14 "scope update" banner.
+may contain stale paths (UE 5.2 and `~/hercules_ws/HERCULES` were removed on 2026-10-13; use
+`~/hercules_ws/UE_5.4` and `~/hercules_ws/HERCULES54`); several start with a 2026-09-14 "scope update" banner.
 
 | File | What it covers | Status |
 |---|---|---|
