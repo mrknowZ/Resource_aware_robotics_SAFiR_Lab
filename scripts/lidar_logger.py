@@ -36,7 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim  # noqa: E402
 
 STOP = False

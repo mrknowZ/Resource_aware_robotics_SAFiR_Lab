@@ -31,7 +31,7 @@ RAE=$REPO/tools/rae
 HPY=/home/holetown/hercules_ws/herculesvenv/bin/python
 SETTINGS=$HOME/Documents/AirSim/settings.json
 ROS_SETUP=/opt/ros/humble/setup.bash
-HERC_ROS=/home/holetown/hercules_ws/HERCULES/ros2/install/setup.bash
+HERC_ROS=/home/holetown/hercules_ws/HERCULES54/ros2/install/setup.bash
 FOLLOW_ARGS=(--agl 10 --lead 4.0 --vmax 5.0 --duration 0)
 mkdir -p log
 

@@ -35,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim
 
 UE = "/home/holetown/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor"  # UE 5.2 removed 2026-10-13

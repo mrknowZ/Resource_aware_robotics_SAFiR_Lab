@@ -15,7 +15,7 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 
-sys.path.append('/home/holetown/hercules_ws/HERCULES/PythonClient')
+sys.path.append('/home/holetown/hercules_ws/HERCULES54/PythonClient')
 import setup_path
 import hercules_cosysairsim as airsim
 

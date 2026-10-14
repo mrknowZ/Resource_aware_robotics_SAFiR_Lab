@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim
 
 # Drone1 nadir camera "3" in settings.json: square sensor, 60 deg FOV.

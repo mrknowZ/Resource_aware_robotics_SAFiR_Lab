@@ -48,7 +48,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim
 
 

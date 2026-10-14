@@ -40,7 +40,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 
 PORTS = {41451: "drone (multirotor) API", 41452: "Husky (car) API"}
 RPC_TIMEOUT_S = 5

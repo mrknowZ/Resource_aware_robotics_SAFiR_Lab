@@ -52,7 +52,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim
 from drive_control import lane_reference, speed_command
 import gimbal

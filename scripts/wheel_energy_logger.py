@@ -25,7 +25,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hercules_cosysairsim as airsim  # noqa: E402
 from drive_straight_capture import WHEEL_ENERGY_ARRAYS, WHEEL_ENERGY_COUNTERS, wheel_energy_line  # noqa: E402

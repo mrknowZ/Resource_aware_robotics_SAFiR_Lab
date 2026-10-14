@@ -26,7 +26,7 @@ from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger, SetBool
 import tf2_ros
 
-sys.path.append('/home/holetown/hercules_ws/HERCULES/PythonClient')
+sys.path.append('/home/holetown/hercules_ws/HERCULES54/PythonClient')
 import setup_path
 import hercules_cosysairsim as airsim
 

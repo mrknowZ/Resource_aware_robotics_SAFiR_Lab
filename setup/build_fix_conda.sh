@@ -8,7 +8,7 @@ export LD_LIBRARY_PATH=$(echo $LD_LIBRARY_PATH | tr ':' '\n' | grep -v "conda" |
 echo "=== Cleaned Environment Variables ==="
 echo "Building the ROS 2 workspace..."
 
-cd /home/holetown/hercules_ws/HERCULES/ros2
+cd /home/holetown/hercules_ws/HERCULES54/ros2
 
 # Clean previous failed build
 rm -rf build/hercules-ros2 install/hercules-ros2

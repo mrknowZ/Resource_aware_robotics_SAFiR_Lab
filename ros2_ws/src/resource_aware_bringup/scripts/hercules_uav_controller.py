@@ -18,7 +18,7 @@ from std_msgs.msg import String, Bool
 from std_srvs.srv import Trigger, SetBool
 
 # AirSim Python client for reliable multirotor flight commands
-sys.path.append('/home/holetown/hercules_ws/HERCULES/PythonClient')
+sys.path.append('/home/holetown/hercules_ws/HERCULES54/PythonClient')
 import setup_path
 import hercules_cosysairsim as airsim
 

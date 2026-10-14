@@ -27,7 +27,7 @@ import time
 
 import numpy as np
 
-sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
+sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import setup_path  # noqa: E402
 import hercules_cosysairsim as airsim  # noqa: E402
 

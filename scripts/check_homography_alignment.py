@@ -49,7 +49,7 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-sys.path.append('/home/holetown/hercules_ws/HERCULES/PythonClient')
+sys.path.append('/home/holetown/hercules_ws/HERCULES54/PythonClient')
 
 import hercules_cosysairsim as airsim  # noqa: E402
 

@@ -1,5 +1,5 @@
 # Preparation only -- NOT run, NOT validated against a live sim. This is a copy of
-# ~/hercules_ws/HERCULES/dataset_pipeline/configs/smalltown.yaml's structure, retargeted at
+# ~/hercules_ws/HERCULES54/dataset_pipeline/configs/smalltown.yaml's structure, retargeted at
 # this project's Husky1/Drone1 pilot (simulation/hercules/uav_husky/config/
 # pilot_leader_follower.json) on the rough-terrain map /Game/Maps/HerculesHillyTerrainDemoV2
 # (chosen per docs/HERCULES_PILOT_PLAN.md and docs/AI_HANDOFF_STAGE_REPORT.md precisely
@@ -7,7 +7,7 @@
 # Mz/Momega vibration, unlike a flat demo level).
 #
 # Usage once a human has completed the prerequisites below:
-#   cd ~/hercules_ws/HERCULES/dataset_pipeline
+#   cd ~/hercules_ws/HERCULES54/dataset_pipeline
 #   python3 generate_dataset.py <path-to-this-file> --dry-run   # inspect the commands first
 #   python3 generate_dataset.py <path-to-this-file>
 # then convert the output with:
@@ -17,13 +17,13 @@
 # ---------------------------------------------------------------------------
 # PREREQUISITES THIS FILE DOES NOT SATISFY (do these by hand before running):
 # ---------------------------------------------------------------------------
-# 1. Open the Blocks UE project (~/hercules_ws/HERCULES/Unreal/Environments/Blocks),
+# 1. Open the Blocks UE project (~/hercules_ws/HERCULES54/Unreal/Environments/Blocks),
 #    load /Game/Maps/HerculesHillyTerrainDemoV2, and press Play (AirSim active).
 # 2. Copy simulation/hercules/uav_husky/config/pilot_leader_follower.json to wherever
 #    `airsim_settings` below points (AirSim reads settings.json at editor startup, so this
 #    must happen BEFORE step 1's Play, not after).
 # 3. Record Husky1_trajectory.txt and Drone1_trajectory.txt into `trajectory_dir` below using
-#    the teleop recorders in ~/hercules_ws/HERCULES/PythonClient/hero/ -- none exist yet for
+#    the teleop recorders in ~/hercules_ws/HERCULES54/PythonClient/hero/ -- none exist yet for
 #    this pilot. Keep the drone's planned path directly above (or gently leading/following,
 #    per the "leader_follower" pilot name) the Husky's path so nadir frames stay centered on
 #    it, and keep the drone's planned altitude comfortably above the tallest terrain feature
@@ -110,5 +110,5 @@ labels:
                                         # ml.aerial_features.hercules_import needs only collect+post
 
 paths:
-  cosys_root: ~/hercules_ws/HERCULES
-  ue_saved_dir: ~/hercules_ws/HERCULES/Unreal/Environments/Blocks/Saved
+  cosys_root: ~/hercules_ws/HERCULES54
+  ue_saved_dir: ~/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Saved

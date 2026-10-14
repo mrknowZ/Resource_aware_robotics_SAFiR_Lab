@@ -22,7 +22,7 @@ from .core import transform
 class ReadOnlyLidar(Node):
     def __init__(self):
         super().__init__('hercules_lidar_readonly')
-        self.declare_parameter('python_client_path', str(Path.home()/'hercules_ws/HERCULES/PythonClient'))
+        self.declare_parameter('python_client_path', str(Path.home()/'hercules_ws/HERCULES54/PythonClient'))
         self.declare_parameter('port',41452)
         self.declare_parameter('vehicle','Husky1')
         self.declare_parameter('lidar','lidar')
