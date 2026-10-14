@@ -336,3 +336,48 @@
   slopes), fixed physics dt, traction signal only with E_brake = 0 pre-registered; then a fresh full T0–T7 validation
   (+ slope site B, Track-C run 6, slope speed sweep 0.3/0.6/0.85 m/s, ≥ 3 frame-rate repeats). Existing captures stay
   failed evidence; never rescale them.
+
+### Brushify download from Fab crashes the UE 5.4 editor (2026-10-13, SOLVED 2026-10-14)
+- **What happened:** three times, the editor crashed seconds after a Fab download of Brushify started.
+  - The latest crash was a fresh download into `HERCULES54` (`BuildPatchResumeData file found: false`).
+  - It failed with `VK_ERROR_DEVICE_LOST` in `FVulkanSwapChain::AcquireImageIndex`, followed by a SIGSEGV.
+- **Ruled out:**
+  - Stale resume data (my first guess, wrong): the third crash happened with no resume data.
+  - Asset engine version: staged `.uasset` headers say `++UE5+Release-5.3`.
+  - Disk space: 93 GB free.
+  - A GPU hardware fault: no NVIDIA Xid in `/var/log/kern.log`.
+  - Driver mismatch: the kernel module and the libraries are both 595.99.02.
+- **Facts:**
+  - The NVIDIA driver changed from 595.91.07 to 595.99.02 on 2026-10-12.
+  - On this new driver, the morning download (15:01 UTC) ran 5 minutes without crashing; it stopped only because the
+    disk was full (`Out of HDD space ... DS02`).
+  - Fab's browser (EpicWebHelper/CEF) renders through ANGLE on Vulkan on the same GPU
+    (`LogCEFBrowser: CEF GPU acceleration enabled`). That was also the case on 2026-09-24, when Rural Australia
+    downloaded fine.
+- **Fourth crash (02:40 UTC, `HERCULES54/.../Saved/Logs/Blocks.log`):**
+  - CEF GPU was confirmed off (`CEF GPU acceleration disabled`), so the Fab browser's GPU rendering is ruled out.
+  - The crash came 11.8 s after `LogFab: ... Base Url`, before any BuildPatch line, so before any file was written.
+    The editor drew only 5 frames in those 11.8 s, then `VK_ERROR_DEVICE_LOST`.
+  - X display re-detection times in `/var/log/syslog` do not line up with the crashes.
+- **Next tests:**
+  - (a) `-ini:Engine:[ConsoleVariables]:r.Vulkan.WaitForIdleOnSubmit=1` (the cvar exists in the 5.4 VulkanRHI);
+  - (b) get `Content/Brushify` from a Windows machine with the Epic launcher and copy it here.
+- **Fifth crash (2026-10-14 20:52 UTC, `launcher_logs/20261014_165145_54_brushify_test.log`, verbose LogVulkanRHI):**
+  - `r.Vulkan.WaitForIdleOnSubmit=1` did not help.
+  - After the download click, Unreal **recreated a window swapchain on every frame** (frames 520–524, each logged as
+    `No swapchain format requested`). This is likely the download progress notification window.
+  - The next frame (525) hung for 11.4 s, then `VK_ERROR_DEVICE_LOST` in `AcquireImageIndex`.
+  - Before the click, swapchains were only created at startup.
+  - Suspect: rapid swapchain recreation on NVIDIA 595.99.02. Next test: `r.Vulkan.KeepSwapChain=0`
+    (`launcher_logs/20261014_165304_54_brushify_test2.log`).
+- **FIX (verified 2026-10-14):** start the editor with `-ini:Engine:[ConsoleVariables]:r.Vulkan.KeepSwapChain=0`.
+  - Unreal still recreated the popup's swapchain every frame, but the GPU no longer hung.
+  - The download finished: `ProcessSuccess: TRUE`, 588/588 files, 6.0 GB in `HERCULES54/.../Content/Brushify/`
+    (maps under `Brushify/Maps/Forest/`). The log has no `VK_ERROR`.
+  - Log: `launcher_logs/20261014_165304_54_brushify_test2.log`.
+  - `scripts/unreal_launcher.sh` (`rae unreal`) now always passes this flag.
+- **Superseded test (run 02:40, did not help):** start the editor with the Fab browser's GPU rendering off:
+  `-ini:Engine:[ConsoleVariables]:r.CEFGPUAcceleration=0`. The log should then say
+  `CEF GPU acceleration disabled`.
+- **Evidence:** `~/hercules_ws/launcher_logs/20261013_105136_54.log`, `20261013_221954_54-browser.log`,
+  `20261013_223251_54.log`.

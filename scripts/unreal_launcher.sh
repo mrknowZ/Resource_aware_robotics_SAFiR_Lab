@@ -15,6 +15,9 @@ set -u
 UE54=/home/holetown/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor
 PROJ54=/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject
 LOGDIR=/home/holetown/hercules_ws/launcher_logs
+# Do not reuse the old Vulkan swapchain when a window is resized: with NVIDIA 595.99 the Fab download popup
+# otherwise hangs the GPU (VK_ERROR_DEVICE_LOST). See docs/knowledge_base/simulator.md, Brushify entry (2026-10-14).
+VK_FIX="-ini:Engine:[ConsoleVariables]:r.Vulkan.KeepSwapChain=0"
 mkdir -p "$LOGDIR"
 
 say() {  # message to the window if there is one, else the terminal
@@ -53,8 +56,8 @@ fi
 
 log="$LOGDIR/$(date +%Y%m%d_%H%M%S)_${choice}.log"
 if [ -n "$proj" ]; then
-    setsid nohup "$ue" "$proj" -stdout -FullStdOutLogOutput >"$log" 2>&1 </dev/null &
+    setsid nohup "$ue" "$proj" "$VK_FIX" -stdout -FullStdOutLogOutput >"$log" 2>&1 </dev/null &
 else
-    setsid nohup "$ue" -stdout -FullStdOutLogOutput >"$log" 2>&1 </dev/null &
+    setsid nohup "$ue" "$VK_FIX" -stdout -FullStdOutLogOutput >"$log" 2>&1 </dev/null &
 fi
 echo "started $choice (PID $!) — log: $log"
