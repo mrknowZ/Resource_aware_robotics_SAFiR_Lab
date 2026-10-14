@@ -1,6 +1,7 @@
 # Jackal j100_0751 — reference sheet (the research robot)
 
-**Read this before any analysis that depends on the robot.** The research robot is the Clearpath **Jackal**
+**Read this before any analysis that depends on the robot.** The SIMULATION robot is a Husky, with its own sheet:
+`docs/reference/HUSKY_SIM_REFERENCE.md`. Never use a Jackal value for the simulated Husky, or the reverse. The research robot is the Clearpath **Jackal**
 `cpr-j100-0751`, not the paper's Warthog (Fortin et al.). Every number below comes from the robot's own recorded data
 or URDF, with its source; "not measured" means nobody has measured it yet. Update this file when something new is
 measured. Last update: 2026-10-12.

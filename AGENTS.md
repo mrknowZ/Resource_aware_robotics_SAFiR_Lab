@@ -124,6 +124,9 @@ All real-robot work uses the Clearpath **Jackal**, not the paper's Warthog. Its 
 GPS accuracy, camera mount and the sessions/paths/surfaces driven are in `docs/field/JACKAL_REFERENCE.md`. Read it
 before using any paper setting.
 
+In simulation the robot is the **Husky** (`CPHusky`, 500 kg, speed cap 0.85 m/s; real A200 specs and the
+modelled battery): `docs/reference/HUSKY_SIM_REFERENCE.md`. Never mix Jackal readings with simulated-Husky values.
+
 ## Supervisor inputs/outputs (the per-frontier predictor)
 
 Before any Jackal field session or real-data analysis, read `docs/field/PAPER_INPUTS_OUTPUTS.md`: the supervisor's

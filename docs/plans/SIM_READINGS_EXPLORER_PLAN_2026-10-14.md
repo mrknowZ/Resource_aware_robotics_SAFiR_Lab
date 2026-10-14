@@ -118,3 +118,44 @@ energy, discovered area, traversability, risk) is the per-frontier predictor
   drive set, already prepared in `results/20261014_sim_readings/`.
 - **Phase D is the largest:** if time runs short, keep the offline explorer comparison and report live runs as not
   done.
+
+## Subtasks (2026-10-14; each one is checked before the next starts)
+
+**A. Woodland readings (14–16 Oct)**
+- [x] A1 Commit the Husky reference sheet.
+- [ ] A2 User closes the editor. Start Woodland; check the spawn, drone, IMU rate ≥ 60/s, render rate and collisions.
+- [ ] A3 Drone survey at 60 m, 2–4 points.
+- [ ] A4 Find straight 25–30 m lanes with the existing route search; pick 6 lanes in 2 areas.
+- [ ] A5 Draw the surface map (grass/dirt/rock/forest floor). **The user confirms it.**
+- [ ] A6 Write the Woodland `drive_set.sh` (36 drives) and do a dry run.
+- [ ] A7 **The user confirms the Husky is positioned.** One pilot drive, then a full check (capture gates, battery,
+  resources).
+- [ ] A8 Run the 36 drives, then restart the drone follower.
+
+**B. Readings table (16–17 Oct)**
+- [ ] B1 `trajectory_outcomes.py` → per-segment and per-drive outcomes.
+- [ ] B2 `sim_battery.py` on every drive.
+- [ ] B3 `join_readings.py`: outcomes + battery + resources + inputs (patch, x, ẋ).
+- [ ] B4 Integrity checks: nonconstant values, stalls kept, gate failures listed.
+- [ ] B5 `RESULTS.md` (by area × surface × speed; measured vs modelled).
+
+**C. Predictor f (17–19 Oct)**
+- [ ] C1 Cut a drone patch per segment and extract DINOv2/ResNet18 features (GPU).
+- [ ] C2 Build the feature table: image features + v_ref, curvature, grade.
+- [ ] C3 Baselines: constant, speed-only, surface-oracle.
+- [ ] C4 Train heads per output; grouped CV by lane and by area.
+- [ ] C5 Bootstrap CIs and pass/fail per output; write RESULTS.
+
+**D. Resource-aware explorer (19–21 Oct)**
+- [ ] D1 `ml/exploration/`: discovered-area grid + frontier detection, with tests.
+- [ ] D2 Utility U(f), risk gate, battery return reserve, with tests.
+- [ ] D3 Freeze the weights and the protocol.
+- [ ] D4 Offline comparison B1 vs B3/B4 on the Woodland survey map.
+- [ ] D5 Live runs in simulation (B1 vs B4, same start and budget).
+- [ ] D6 Results: area, time, modelled energy, risk, resources.
+
+**E. Report (22–23 Oct)**
+- [ ] E1 Final report.
+- [ ] E2 Slides / weekly record.
+- [ ] E3 Docs, knowledge base, handoff, index, Graphify.
+- [ ] E4 Commit and push.

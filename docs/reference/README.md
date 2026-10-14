@@ -8,6 +8,7 @@ name folders that do not exist (`ml/energy/`, `ml/energy_model/`, `ml/jafar/`) �
 |---|---|---|
 | `REPOSITORY_MAP.md` | Old repository organisation map | **stale** — use [`../CODEBASE_MAP.md`](../CODEBASE_MAP.md) |
 | `CODEBASE_KNOWLEDGE.md` | Graphify-generated code map of 2026-09-09 (cites `scripts/j100_first_motion_watchdog.py`, which is in `ros2_ws/src/resource_aware_bringup/scripts/`) | **stale** — use `../CODEBASE_MAP.md` and `graphify-out/` |
+| `HUSKY_SIM_REFERENCE.md` | **The simulation robot:** real Husky A200 specs, the simulated CPHusky as it behaves (500 kg, 0.85 m/s cap, rear drive), and the modelled battery. Counterpart of `../field/JACKAL_REFERENCE.md` | **current** (2026-10-14) |
 | `ARCHITECTURE.md` | Target architecture (Mermaid) for the paper/DINO workstream | background; an implementation target, not a status |
 | `CODEBASE_VISUALIZATION.md` | Visual guide with the four active diagrams of `../diagrams/` | partly stale (DINO shown as software-only) |
 | `LITERATURE_REVIEW.md` | Pointer to `literature/` | current pointer |
