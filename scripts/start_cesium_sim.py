@@ -38,8 +38,8 @@ import numpy as np
 sys.path.append("/home/holetown/hercules_ws/HERCULES/PythonClient")
 import hercules_cosysairsim as airsim
 
-UE = "/home/holetown/hercules_ws/UE_5.2/Engine/Binaries/Linux/UnrealEditor"
-PROJECT = "/home/holetown/hercules_ws/HERCULES/Unreal/Environments/Blocks/Blocks.uproject"
+UE = "/home/holetown/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor"  # UE 5.2 removed 2026-10-13
+PROJECT = "/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject"
 DRONE_OFF = (3.0, 0.0, -1.0)
 
 
@@ -70,8 +70,8 @@ def main():
     ap.add_argument("--dilation", type=float, default=0.02)
     ap.add_argument("--max-wait", type=float, default=240.0)
     ap.add_argument("--agl", type=float, default=10.0)
-    ap.add_argument("--ue", default=UE, help="UnrealEditor binary (UE 5.4: ~/hercules_ws/UE_5.4/...)")
-    ap.add_argument("--project", default=PROJECT, help="Blocks.uproject (UE 5.4: ~/hercules_ws/HERCULES54/...)")
+    ap.add_argument("--ue", default=UE, help="UnrealEditor binary (default UE 5.4)")
+    ap.add_argument("--project", default=PROJECT, help="Blocks.uproject (default: the UE 5.4 HERCULES54 project)")
     ap.add_argument("--rpc-timeout", type=float, default=180.0,
                     help="seconds to wait for RPC; a first launch on a new engine compiles shaders for much longer")
     ap.add_argument("--ue-arg", action="append", default=[],

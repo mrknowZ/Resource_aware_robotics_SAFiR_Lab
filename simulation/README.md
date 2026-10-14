@@ -28,7 +28,7 @@ HERCULES is the only simulator for future work; Gazebo results are frozen eviden
 |---|---|
 | `~/hercules_ws/HERCULES` | HERCULES checkout for **UE 5.2**, branch `main` (fork `github.com/mrknowZ/HERCULES`, remote `mine`). The standard simulator for all 2026-09-24 captures. **Never switch branches here**: `git switch` silently overwrites git-ignored project files such as `Blocks.uproject` (happened 2026-09-24; [`docs/knowledge_base/tooling.md`](../docs/knowledge_base/tooling.md)). |
 | `~/hercules_ws/HERCULES54` | A `git worktree` of the same repository on branch **`ue54`**, for **UE 5.4**. It has the Fab plugin, which works on Linux in 5.4, and the Rural Australia environment (maps `RuralAustralia_Example_01..03`). Its `Blocks` project has its own copy of the JackalJ100 plugin, not a symlink. Port verified against 5.2 on 2026-09-24 (`results/20260924_ue54_verification/RESULTS.md`). |
-| `~/hercules_ws/UE_5.2`, `~/hercules_ws/UE_5.4` | The two Unreal engines (`Engine/Binaries/Linux/UnrealEditor`) |
+| `~/hercules_ws/UE_5.4` | The Unreal engine (`Engine/Binaries/Linux/UnrealEditor`). UE 5.2 and its installer zip were removed on 2026-10-13 to free disk space; the `HERCULES` checkout is kept because `HERCULES54` is its worktree and its `ros2/` and `PythonClient/` are still used |
 | `~/hercules_ws/herculesvenv` | Python venv with the AirSim client (`msgpackrpc`); run every simulator script with it |
 | `~/Documents/AirSim/settings.json` | The **live** AirSim settings read at every Play or launch. Since 2026-09-25 (commit `45f8cc4`) it is byte-identical to `hercules/uav_husky/config/pilot_leader_follower.json`: `ScalableClock` at 1.0 and picture-in-picture sub-windows hidden. |
 

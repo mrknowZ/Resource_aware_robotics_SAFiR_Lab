@@ -1,7 +1,7 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-10-13)
 
 ## Corpus Check
-- 290 files · ~3,858,607 words
+- 290 files · ~3,858,850 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

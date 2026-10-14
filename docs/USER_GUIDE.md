@@ -100,7 +100,6 @@ After several good captures: `rae dataset`, `rae eval`, `rae bootstrap` (section
 | see it as JSON (for a script) | `rae status --json` |
 | open Unreal 5.4 to edit a map or use Fab | `rae unreal 54` |
 | run the simulator without the editor | `rae sim start --ue 54 --map /Game/CityMapCalibrated` |
-| run the old 5.2 simulator | `rae sim start --ue 52` |
 | start Rural Australia and RViz in one go | `rae sim australia` |
 | open / close RViz on the running simulator | `rae rviz start` / `rae rviz stop` |
 | stop the standalone simulator | `rae sim stop` (if it hangs: `rae sim stop --force`); also stops RViz |

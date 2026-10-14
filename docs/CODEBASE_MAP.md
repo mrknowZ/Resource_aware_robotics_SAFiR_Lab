@@ -52,7 +52,7 @@ Reproduction of Fortin et al., ICRA 2025, in the HERCULES simulator.
 New helpers it uses (all in `scripts/`): `sim_status.py` (read-only status, crash detection), `drone_up.py`,
 `husky_turn.py` (simulation only), `check_capture.py` (gates + per-segment vibration; never overwrites an
 existing `check.json`), `index_records.py` (regenerates `experiments/INDEX.md`, `results/INDEX.md`).
-Also current: `unreal_launcher.sh` (open UE 5.4/5.2), `ue54_parity_probe.py` (5.4 vs 5.2 check).
+Also current: `unreal_launcher.sh` (open UE 5.4; UE 5.2 removed 2026-10-13). `ue54_parity_probe.py` (5.4 vs 5.2 check) is historical.
 
 ## Which Python
 

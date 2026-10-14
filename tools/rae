@@ -29,8 +29,6 @@ SYSPY=/usr/bin/python3                                              # standard-l
 
 UE54=/home/holetown/hercules_ws/UE_5.4/Engine/Binaries/Linux/UnrealEditor
 PROJ54=/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject
-UE52=/home/holetown/hercules_ws/UE_5.2/Engine/Binaries/Linux/UnrealEditor
-PROJ52=/home/holetown/hercules_ws/HERCULES/Unreal/Environments/Blocks/Blocks.uproject
 RA01_MAP=/Game/RuralAustralia/Maps/RuralAustralia_Example_01                # rae sim australia / --map ra01
 ROS_SETUP=/opt/ros/humble/setup.bash                                        # rae rviz
 
@@ -113,7 +111,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae status                         what is running: Unreal, RPC ports, Husky and drone
   Unreal / simulator
     rae unreal [54|54-browser|52|52-browser]   open the Unreal editor (menu if no choice)
-    rae sim start [--ue 54|52] [--map /Game/...|ra01] [--rviz]   start the standalone simulator
+    rae sim start [--ue 54] [--map /Game/...|ra01] [--rviz]   start the standalone simulator
     rae sim australia [--no-rviz]      Rural Australia (RA01) simulator, then RViz: one command
     rae sim stop [--force]             stop the standalone simulator (never an editor) and RViz
     rae rviz [start|stop|status]       RViz: live LiDAR + terrain map of the running simulator
@@ -152,12 +150,11 @@ rae status [--json]
 EOF
 }
 help_unreal() { cat <<'EOF'
-rae unreal [54 | 54-browser | 52 | 52-browser]
+rae unreal [54 | 54-browser]
   Open the Unreal editor via scripts/unreal_launcher.sh.
     54          UE 5.4 editor, our 5.4 project (Fab, Rural Australia)
     54-browser  UE 5.4 project browser
-    52          UE 5.2 editor, the 5.2 project
-    52-browser  UE 5.2 project browser
+    (UE 5.2 was removed from this machine on 2026-10-13.)
   No choice: a menu window. Refuses to open a project that is already open.
   Editor log: ~/hercules_ws/launcher_logs/.
   Example:  rae unreal 54
@@ -172,11 +169,11 @@ rae sim australia [--no-rviz] [--raytracing] [--rpc-timeout SECONDS]
     --no-rviz  start the simulator only
   Example:  rae sim australia
 
-rae sim start [--ue 54|52] [--map /Game/...|ra01] [--rviz] [--rpc-timeout SECONDS] [--raytracing]
+rae sim start [--ue 54] [--map /Game/...|ra01] [--rviz] [--rpc-timeout SECONDS] [--raytracing]
   Start the standalone simulator (-game) with scripts/start_cesium_sim.py: the
   world is slowed (slomo) until the ground has loaded under the Husky, then the
   Husky lands and the drone is taken off. Prints READY when usable.
-    --ue           54 (default) or 52
+    --ue           54 (default; UE 5.2 was removed 2026-10-13)
     --map          default /Game/CityMapCalibrated. Rural Australia (5.4 only):
                    /Game/RuralAustralia/Maps/RuralAustralia_Example_01 (asphalt/gravel road);
                    'ra01' is short for it
@@ -383,8 +380,9 @@ cmd_unreal() {
     local choice=${1:-}
     case $choice in
         "") run bash scripts/unreal_launcher.sh ;;
-        54|54-browser|52|52-browser) run bash scripts/unreal_launcher.sh "$choice" ;;
-        *) die "unknown choice '$choice' (use 54, 54-browser, 52 or 52-browser)" ;;
+        54|54-browser) run bash scripts/unreal_launcher.sh "$choice" ;;
+        52|52-browser) die "UE 5.2 was removed from this machine on 2026-10-13; use 54" ;;
+        *) die "unknown choice '$choice' (use 54 or 54-browser)" ;;
     esac
 }
 
@@ -416,8 +414,8 @@ sim_start() {
     local bin proj
     case $ue in
         54) bin=$UE54; proj=$PROJ54; tmo=${tmo:-600} ;;
-        52) bin=$UE52; proj=$PROJ52; tmo=${tmo:-180} ;;
-        *) die "--ue must be 54 or 52" ;;
+        52) die "UE 5.2 was removed from this machine on 2026-10-13; use --ue 54" ;;
+        *) die "--ue must be 54" ;;
     esac
     is_num "$tmo" || die "--rpc-timeout must be a number of seconds"
     case $map in ra01|RA01) map=$RA01_MAP ;; esac

@@ -74,7 +74,7 @@ rae backup "msg" -- path/to/new_file  # new code/docs files must be named explic
 | `_QUARANTINE_FABRICATED_DATA_20260917/` | permanent record of fabricated data from a past AI session; **never use or delete** |
 
 **Outside the repository:**
-- engines: `~/hercules_ws/UE_5.2`, `~/hercules_ws/UE_5.4`;
+- engine: `~/hercules_ws/UE_5.4` (UE 5.2 was removed on 2026-10-13 to free disk space);
 - simulator code: `~/hercules_ws/HERCULES` (UE 5.2, branch `main`) and `~/hercules_ws/HERCULES54` (UE 5.4
   worktree, branch `ue54`). Never switch branches inside the 5.2 checkout: it overwrites git-ignored project files;
 - live simulator settings: `~/Documents/AirSim/settings.json`. It equals

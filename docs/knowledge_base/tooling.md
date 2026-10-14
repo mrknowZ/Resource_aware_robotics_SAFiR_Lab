@@ -115,3 +115,21 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
 - **Remaining:** generic Mz API can accept above-Nyquist bands; several output writers still overwrite; DINOv3 revision
   pinning and full spatial-footprint leakage audit incomplete. See FINDINGS.md; never infer PASS from a green exit alone.
 - **Git:** user specifically forbade commits/pushes for this review; changes left uncommitted.
+
+## UE 5.2 removed to free disk space (2026-10-13)
+- **What happened:** the root disk was at 100 % with 17 GB free, and the old UE 5.2 engine was no longer used.
+- **Cause:** two Unreal engines were installed side by side: UE 5.2 (57 GB) plus its 21 GB installer zip, and the
+  UE 5.4 engine used by `rae sim australia`.
+- **How found:** `du -sh ~/hercules_ws/*` and `df -h ~`. The user asked for the removal and chose "engine +
+  installer zip".
+- **Fix:**
+  - Deleted `~/hercules_ws/UE_5.2` and `~/hercules_ws/Linux_Unreal_Engine_5.2.1.zip`.
+  - **Kept `~/hercules_ws/HERCULES`.** `HERCULES54` is a git worktree of it (`git -C HERCULES worktree list`), and
+    `scripts/run_australia_simulation.sh`, `sim_status.py` and `start_cesium_sim.py` use its `ros2/install` and
+    `PythonClient`. Deleting it would break the 5.4 simulator.
+  - Updated the scripts: `rae unreal 52` and `rae sim start --ue 52` now stop with a clear message,
+    `unreal_launcher.sh` offers only 5.4, and `start_cesium_sim.py` defaults to UE 5.4 + `HERCULES54`
+    (`CityMapCalibrated.umap` exists there).
+- **Evidence:** free space went from 17 GB to 93 GB (`df -h ~`); `bash -n tools/rae`; `rae unreal 52` prints the
+  removal message.
+- **Limit:** `ue54_parity_probe.py` (5.2 vs 5.4) cannot be rerun. To get 5.2 back, re-download it from Epic.

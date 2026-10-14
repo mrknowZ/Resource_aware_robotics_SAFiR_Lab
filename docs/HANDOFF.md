@@ -19,6 +19,10 @@
   `docs/PROJECT_BRIEF.md`, `docs/PROJECT_BRIEFING.md` and the week-9 record.
 - Previous paper-scope versions: git commit `c4a692e0`. Dated plans and results were not edited (historical).
 
+- UE 5.2 engine and installer zip deleted (user's choice); free disk 17 GB → 93 GB. `~/hercules_ws/HERCULES` kept
+  (HERCULES54 is its worktree; its ros2/PythonClient are used). `rae`, `unreal_launcher.sh` and
+  `start_cesium_sim.py` now use only UE 5.4. Record: `docs/knowledge_base/tooling.md`.
+
 ## Running / open / blockers
 - Nothing running. No simulator, recording or training was started.
 - **End date unclear:** `docs/plans/CLOSING_WORKPLAN_2026-10-11.md` says 23 Oct, and D-013 says 2 Nov. The user
