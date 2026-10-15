@@ -409,3 +409,15 @@
 - **Evidence:** 18 tests (`ml/energy/test_drive_power.py`, `test_battery.py`). On a 10-07 capture: smooth 87 W,
   fine gravel 121 W, coarse rock 166 W at about 0.9 m/s. That is close to the A200's rated 3 h average runtime
   (about 160 W from 480 Wh).
+
+## Survey-image predictors read slope through shading (sim Lake_Showcase, 2026-10-15)
+- **What happened:** image+speed models beat speed-only for modelled energy (lane-out RMSE 115 vs 141 J) and slightly
+  for Mz (−5 to −8 %), while the surface oracle did not help.
+- **Cause:** sunlit survey patches are the uphill lanes. Brightness vs grade r = 0.74; grade vs modelled energy
+  r = 0.91; brightness vs Mz r = 0.50 (grass). The models learn slope from shading, a cue that depends on the sun
+  angle.
+- **How found:** a confound check after the evaluation (`results/20261015_predictor/RESULTS.md`).
+- **Rule:**
+  - Give slope explicitly (DEM from the survey depth) before crediting images.
+  - Never call a modelled-energy prediction terrain evidence.
+  - Vary the lighting or the map before any generalisation claim.

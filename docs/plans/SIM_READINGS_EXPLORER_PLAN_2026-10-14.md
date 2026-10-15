@@ -145,11 +145,11 @@ energy, discovered area, traversability, risk) is the per-frontier predictor
 - [x] B5 `RESULTS.md` (by area × surface × speed; measured vs modelled).
 
 **C. Predictor f (17–19 Oct)**
-- [ ] C1 Cut a drone patch per segment and extract DINOv2/ResNet18 features (GPU).
-- [ ] C2 Build the feature table: image features + v_ref, curvature, grade.
-- [ ] C3 Baselines: constant, speed-only, surface-oracle.
-- [ ] C4 Train heads per output; grouped CV by lane and by area.
-- [ ] C5 Bootstrap CIs and pass/fail per output; write RESULTS.
+- [x] C1 Cut a drone patch per segment and extract DINOv2/ResNet18 features (GPU).
+- [x] C2 Build the feature table: image features + v_ref, curvature, grade.
+- [x] C3 Baselines: constant, speed-only, surface-oracle.
+- [x] C4 Train heads per output; grouped CV by lane and by area.
+- [x] C5 Bootstrap CIs and pass/fail per output; write RESULTS.
 
 **D. Resource-aware explorer (19–21 Oct)**
 - [ ] D1 `ml/exploration/`: discovered-area grid + frontier detection, with tests.
