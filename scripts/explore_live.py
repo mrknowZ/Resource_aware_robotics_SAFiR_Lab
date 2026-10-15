@@ -181,6 +181,18 @@ def husky_pose():
     return h["position_ned"][0], h["position_ned"][1], h["heading_deg"]
 
 
+def place_husky(n, e, heading_deg, log):
+    """Teleport the simulated Husky to (n, e) facing heading_deg, with the same placement the lane captures use
+    (run_route_session.Rig.place: drop to the ground, drone back on station)."""
+    code = ("import math,sys; sys.path.insert(0,'scripts'); import run_route_session as rrs; "
+            "rig=rrs.Rig(20.0,4.0); rig.drone.isApiControlEnabled('Drone1') or rig.drone.enableApiControl(True,'Drone1'); "
+            f"err=rig.place({n},{e},math.radians({heading_deg}),print); print('PLACE_ERR',err)")
+    out = subprocess.run([HPY, "-c", code], cwd=REPO, capture_output=True, text=True)
+    ok = "PLACE_ERR None" in out.stdout
+    log(f"placed the Husky at N {n:.1f} E {e:.1f}, heading {heading_deg:.0f}: {'ok' if ok else 'FAILED ' + out.stdout[-300:] + out.stderr[-300:]}")
+    return ok
+
+
 def snap(world, trav, n, e):
     i, j = world.to_cell(n, e)
     if 0 <= i < trav.shape[0] and 0 <= j < trav.shape[1] and trav[i, j]:
@@ -324,6 +336,7 @@ def main():
     ap.add_argument("--state", type=Path, default=None, help="start from a saved learned state (state.json)")
     ap.add_argument("--tag", default="", help="added to the run folder name, e.g. on / off")
     ap.add_argument("--no-record", action="store_true", help="no screen recording / screenshots")
+    ap.add_argument("--place-ne", type=float, nargs=2, default=None, help="teleport the Husky here first (simulator only)")
     a = ap.parse_args()
 
     world = World.load(WORLD)
@@ -366,6 +379,8 @@ def main():
     if a.offline:
         n0, e0 = a.start_ne or (0.0, 0.0); hdg = 0.0
     else:
+        if a.place_ne and not place_husky(a.place_ne[0], a.place_ne[1], 0.0, log):
+            sys.exit("placement failed")
         n0, e0, hdg = husky_pose()
     start = snap(world, trav, n0, e0)
     pos, trail = start, [(n0, e0)]
