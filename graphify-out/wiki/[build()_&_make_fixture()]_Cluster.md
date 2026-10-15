@@ -1,6 +1,6 @@
 # [build() & make_fixture()] Cluster
 
-> 78 nodes · cohesion 0.05
+> 80 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [windows()](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py#L62) (5 connections)
 - [loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L1) (5 connections)
 - [boot_diff()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L57) (5 connections)
-- *... and 53 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
@@ -40,6 +40,7 @@
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/fixture.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py](file:///home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py](file:///home/holetown/resource_aware_exploration/scripts/field/analyze_outdoor_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/loro_cv.py](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py)
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 203 (54%)
-- INFERRED: 173 (46%)
+- EXTRACTED: 205 (54%)
+- INFERRED: 177 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

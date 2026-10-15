@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Watch the explorer decide and drive, in RViz (SIMULATION ONLY; never a physical robot). 2026-10-15, plan step D.
+
+Every decision: frontiers of the discovered area become candidates; each gets a shortest path on the map and the
+supervisor's predicted outputs (time, modelled energy, vibration, new area) and a score, or a rejection reason (risk
+gate, battery reserve, outside the chosen area). The best one is driven by the simulated Husky
+(scripts/tt_capture_run.py --no-place --waypoints, after `rae husky turn`), then its measured time and the battery
+energy modelled from the real driven poses (scripts/sim_battery.py) are compared with the prediction.
+
+RViz (frame `lake_map`, x = north, y = west; `rae explore rviz`):
+  /explore/world       map: water blue, sand tan, grass green, trees brown (1 m cells)
+  /explore/known       discovered area (light overlay)
+  /explore/candidates  frontier goals + candidate paths, coloured by score (yellow best ... purple worst), grey rejected
+  /explore/chosen      the path chosen this decision (thick)
+  /explore/robot       the robot; /explore/trail its driven track; /explore/info battery / area / decision text
+Policies (ml/exploration/explorer.py): B1 geometry only (water looks free), B3 + aerial risk gate, B4 + utility and
+return reserve. Energy is MODELLED (Husky A200 battery model). The world map is the Lake_Showcase survey world
+(results/20261015_explorer/world.npz, rebuild with build_world.py).
+
+Usage (ROS 2 sourced; `rae explore` does this):
+  python3 scripts/explore_live.py --policy B4 --budget-kj 60 --area east --step       # drive in the simulator
+  python3 scripts/explore_live.py --policy B1 --budget-kj 60 --offline --start-ne 0 0  # no simulator: virtual moves
+Output: experiments/<YYYYmmdd_HHMMSS>_explore_<policy>/ (decisions.jsonl, legs/, summary.json); captures of driven
+legs go to experiments/ as usual.
+"""
+import argparse
+import json
+import math
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from ml.exploration.explorer import decide  # noqa: E402
+from ml.exploration.planner import dijkstra, extract, path_outcomes  # noqa: E402
+from ml.exploration.world import World  # noqa: E402
+
+import rclpy  # noqa: E402
+from rclpy.qos import DurabilityPolicy, QoSProfile  # noqa: E402
+from geometry_msgs.msg import Point  # noqa: E402
+from std_msgs.msg import ColorRGBA  # noqa: E402
+from visualization_msgs.msg import Marker, MarkerArray  # noqa: E402
+
+HPY = "/home/holetown/hercules_ws/herculesvenv/bin/python"
+WORLD = REPO / "results/20261015_explorer/world.npz"
+LAYOUT = REPO / "results/20261014_sim_readings/lake/layout"
+FRAME = "lake_map"
+AREAS = {"east": (55.0, 146.0), "west": (-146.0, -55.0), "centre": (-47.0, 47.0)}
+CLS_RGB = {0: (0.16, 0.35, 0.86), 1: (0.94, 0.80, 0.63), 2: (0.47, 0.67, 0.43), 3: (0.35, 0.24, 0.16)}
+
+
+def rgba(r, g, b, a=1.0):
+    return ColorRGBA(r=float(r), g=float(g), b=float(b), a=float(a))
+
+
+def score_colour(t):
+    """t in [0, 1]: 0 purple (worst) ... 1 yellow (best), a viridis-like ramp."""
+    stops = [(0.27, 0.00, 0.33), (0.23, 0.32, 0.55), (0.13, 0.57, 0.55), (0.37, 0.79, 0.38), (0.99, 0.91, 0.14)]
+    t = min(1.0, max(0.0, t)) * (len(stops) - 1)
+    i = min(int(t), len(stops) - 2); f = t - i
+    return rgba(*[stops[i][k] + f * (stops[i + 1][k] - stops[i][k]) for k in range(3)])
+
+
+class Viz:
+    def __init__(self, world):
+        rclpy.init()
+        self.node = rclpy.create_node("explore_viz")
+        q = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.pub = {n: self.node.create_publisher(Marker, f"/explore/{n}", q)
+                    for n in ("world", "known", "chosen", "robot", "trail", "info")}
+        self.cand = self.node.create_publisher(MarkerArray, "/explore/candidates", q)
+        self.w = world
+        self.n_cands = 0
+
+    def P(self, n, e, z=0.0):
+        return Point(x=float(n), y=float(-e), z=float(z))           # NED north/east -> NWU x/y
+
+    def base(self, ns, mid, typ, scale, z=0.0):
+        m = Marker(); m.header.frame_id = FRAME; m.header.stamp = self.node.get_clock().now().to_msg()
+        m.ns, m.id, m.type, m.action = ns, mid, typ, Marker.ADD
+        m.pose.orientation.w = 1.0
+        m.scale.x, m.scale.y, m.scale.z = (float(v) for v in scale)
+        return m
+
+    def cells(self, mask_or_cls, ns, step, z, colour_fn):
+        w = self.w
+        m = self.base(ns, 0, Marker.CUBE_LIST, (step * w.res, step * w.res, 0.05))
+        for i in range(0, w.cls.shape[0], step):
+            for j in range(0, w.cls.shape[1], step):
+                c = colour_fn(i, j)
+                if c is None:
+                    continue
+                n, e = w.to_ne(i, j)
+                m.points.append(self.P(n, e, z)); m.colors.append(c)
+        return m
+
+    def world_map(self):
+        w = self.w
+        self.pub["world"].publish(self.cells(None, "world", 4, -0.1,
+                                             lambda i, j: rgba(*CLS_RGB[int(w.cls[i, j])]) if int(w.cls[i, j]) in CLS_RGB else None))
+
+    def known(self, known):
+        self.pub["known"].publish(self.cells(None, "known", 4, -0.04,
+                                             lambda i, j: rgba(1, 1, 1, 0.35) if known[i, j] else None))
+
+    def robot(self, n, e, heading_deg, trail, text):
+        a = self.base("robot", 0, Marker.ARROW, (2.0, 0.6, 0.6), 0.3)
+        a.pose.position = self.P(n, e, 0.3)
+        yaw = -math.radians(heading_deg)                            # NED heading -> NWU yaw
+        a.pose.orientation.z, a.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+        a.color = rgba(0.9, 0.1, 0.1)
+        self.pub["robot"].publish(a)
+        t = self.base("trail", 0, Marker.LINE_STRIP, (0.35, 0, 0), 0.2)
+        t.color = rgba(0.9, 0.1, 0.1, 0.9)
+        t.points = [self.P(x, y, 0.2) for x, y in trail] if len(trail) > 1 else [self.P(n, e, 0.2)] * 2
+        self.pub["trail"].publish(t)
+        i = self.base("info", 0, Marker.TEXT_VIEW_FACING, (0, 0, 1.6), 4.0)
+        i.pose.position = self.P(n, e, 4.0); i.color = rgba(1, 1, 1); i.text = text
+        self.pub["info"].publish(i)
+
+    def candidates(self, cands, best):
+        arr = MarkerArray()
+        d = Marker(); d.header.frame_id = FRAME; d.action = Marker.DELETEALL; arr.markers.append(d)
+        scores = [c["score"] for c in cands if c["score"] is not None]
+        lo, hi = (min(scores), max(scores)) if scores else (0, 1)
+        mid = 1
+        ranked = sorted([c for c in cands if c["score"] is not None], key=lambda c: -c["score"])
+        rank = {id(c): k + 1 for k, c in enumerate(ranked)}
+        for c in cands:
+            ok = c["score"] is not None
+            col = score_colour((c["score"] - lo) / (hi - lo + 1e-9)) if ok else rgba(0.6, 0.6, 0.6, 0.6)
+            s = self.base("goals", mid, Marker.SPHERE, (1.2, 1.2, 1.2), 0.6); mid += 1
+            s.pose.position = self.P(*c["goal_ne"], 0.6); s.color = col; arr.markers.append(s)
+            if c["path"]:
+                ln = self.base("paths", mid, Marker.LINE_STRIP, (0.15 if ok else 0.08, 0, 0), 0.15); mid += 1
+                ln.color = rgba(col.r, col.g, col.b, 0.85 if ok else 0.35)
+                ln.points = [self.P(*self.w.to_ne(i, j), 0.15) for i, j in c["path"][::2]]
+                arr.markers.append(ln)
+            tx = self.base("labels", mid, Marker.TEXT_VIEW_FACING, (0, 0, 0.9), 2.0); mid += 1
+            tx.pose.position = self.P(*c["goal_ne"], 2.0); tx.color = rgba(1, 1, 1) if ok else rgba(0.7, 0.7, 0.7)
+            tx.text = f"#{rank[id(c)]} {c['score']:.2f}" if ok else f"x {c['rejected']}"
+            arr.markers.append(tx)
+        self.cand.publish(arr)
+        ch = self.base("chosen", 0, Marker.LINE_STRIP, (0.5, 0, 0), 0.3)
+        ch.color = rgba(1.0, 0.95, 0.2)
+        if best is not None and cands[best]["path"]:
+            ch.points = [self.P(*self.w.to_ne(i, j), 0.3) for i, j in cands[best]["path"]]
+        else:
+            ch.action = Marker.DELETE
+        self.pub["chosen"].publish(ch)
+
+    def spin(self, t=0.3):
+        end = time.time() + t
+        while time.time() < end:
+            rclpy.spin_once(self.node, timeout_sec=0.05)
+
+
+def husky_pose():
+    out = subprocess.run([HPY, str(REPO / "scripts/sim_status.py"), "--json"], capture_output=True, text=True, cwd=REPO)
+    h = json.loads(out.stdout)["sim"]["husky"]
+    return h["position_ned"][0], h["position_ned"][1], h["heading_deg"]
+
+
+def snap(world, trav, n, e):
+    i, j = world.to_cell(n, e)
+    if 0 <= i < trav.shape[0] and 0 <= j < trav.shape[1] and trav[i, j]:
+        return (i, j)
+    pts = np.argwhere(trav)
+    k = np.argmin(((pts - [i, j]) ** 2).sum(1))
+    return tuple(int(x) for x in pts[k])
+
+
+def drive_leg(world, path, run_dir, k, speed, log):
+    """Drive one leg in the simulator; returns (driven NE track, measured T, modelled E from real motion, capture)."""
+    ne = [world.to_ne(i, j) for i, j in path]
+    wp = ne[::6] + ([ne[-1]] if (len(ne) - 1) % 6 else [])
+    plan = run_dir / "legs" / f"leg{k:02d}.json"
+    plan.parent.mkdir(parents=True, exist_ok=True)
+    plan.write_text(json.dumps({"paths": {f"leg{k:02d}": {"waypoints_ned": [list(p) for p in wp]}}}))
+    sys.path.insert(0, str(REPO / "scripts"))
+    from path_follow import PathFollower                      # the heading tt_capture_run.py checks against
+    heading = math.degrees(PathFollower([list(p) for p in wp]).initial_heading())
+    log(f"  turning to {heading:.0f} deg, then driving {len(wp)} waypoints")
+    subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:.1f}"], cwd=REPO, capture_output=True)
+    cmd = [HPY, str(REPO / "scripts/tt_capture_run.py"), "--no-place", "--run", str(k), "--tag-prefix", f"ex_{run_dir.name[-2:]}_",
+           "--layout-dir", str(LAYOUT), "--waypoints", str(plan), "--path-name", f"leg{k:02d}", "--speed", f"{speed:g}",
+           "--steer-kp", "3.0", "--lookahead", "3.0", "--smooth-brake", "--stuck-s", "5"]
+    out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+    (run_dir / "legs" / f"leg{k:02d}_stdout.txt").write_text(out.stdout + out.stderr)
+    cap = next((l.split()[-1] for l in out.stdout.splitlines() if l.startswith("CAPTURE_DIR")), None)
+    if cap is None:
+        log("  CAPTURE FAILED (see legs/ stdout); stopping")
+        return None
+    capd = REPO / cap
+    pose = np.loadtxt(capd / "Husky1/pose_world_frame.txt", ndmin=2)
+    subprocess.run([sys.executable, str(REPO / "scripts/sim_battery.py"), str(capd), "--layout", str(LAYOUT / "layout.json")],
+                   cwd=REPO, capture_output=True)
+    bat = json.loads((capd / "Husky1/battery_model.json").read_text())["totals"]
+    return [(float(a), float(b)) for a, b in pose[:, 1:3]], float(pose[-1, 0] - pose[0, 0]), bat["energy_terminal_j"], cap
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--policy", choices=["B1", "B3", "B4"], default="B4")
+    ap.add_argument("--budget-kj", type=float, default=60.0, help="energy allowance incl. the return home (kJ)")
+    ap.add_argument("--area", choices=["all", "east", "west", "centre"], default="all",
+                    help="explore only frontiers in this part of the map")
+    ap.add_argument("--center-ne", type=float, nargs=2, default=None, help="or: explore within --radius of this point")
+    ap.add_argument("--radius", type=float, default=30.0)
+    ap.add_argument("--step", action="store_true", help="wait for Enter before each leg")
+    ap.add_argument("--offline", action="store_true", help="no simulator: move virtually along each chosen path")
+    ap.add_argument("--start-ne", type=float, nargs=2, default=None, help="start point (offline; default the spawn 0 0)")
+    ap.add_argument("--speed", type=float, default=0.7)
+    ap.add_argument("--max-legs", type=int, default=25)
+    ap.add_argument("--no-return", action="store_true", help="do not drive home at the end")
+    ap.add_argument("--hold-s", type=float, default=1800.0, help="keep the final picture in RViz this long (Ctrl-C ends)")
+    a = ap.parse_args()
+
+    world = World.load(WORLD)
+    geo = (world.cls != 255) & (world.d_obst >= 1.0)
+    trav = geo if a.policy == "B1" else world.traversable
+    region = None
+    if a.center_ne:
+        N, E = np.meshgrid(world.north, world.east, indexing="ij")
+        region = np.hypot(N - a.center_ne[0], E - a.center_ne[1]) <= a.radius
+    elif a.area != "all":
+        lo, hi = AREAS[a.area]
+        region = np.broadcast_to(((world.east >= lo) & (world.east <= hi))[None, :], world.cls.shape)
+    run_dir = REPO / "experiments" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_explore_{a.policy}"
+    run_dir.mkdir(parents=True)
+    logf = (run_dir / "console.txt").open("w")
+
+    def log(m):
+        print(m, flush=True); logf.write(m + "\n"); logf.flush()
+
+    log(f"SIMULATION ONLY. policy {a.policy}, allowance {a.budget_kj:g} kJ, area {a.center_ne or a.area}, "
+        f"{'offline' if a.offline else 'driving the simulated Husky'}; output {run_dir.relative_to(REPO)}")
+    viz = Viz(world)
+    viz.world_map()
+    if a.offline:
+        n0, e0 = a.start_ne or (0.0, 0.0); hdg = 0.0
+    else:
+        n0, e0, hdg = husky_pose()
+    start = snap(world, trav, n0, e0)
+    pos, trail = start, [(n0, e0)]
+    known = np.zeros(world.cls.shape, bool)
+    dist_home, prev_home = dijkstra(trav, start)
+    budget = a.budget_kj * 1000.0
+    E_used = T_used = 0.0
+    dec = (run_dir / "decisions.jsonl").open("w")
+    for k in range(1, a.max_legs + 1):
+        known |= world.visible_from(*pos)
+        cands, best, _, _ = decide(world, known, pos, start, a.policy, budget, E_used, trav, dist_home, prev_home,
+                                   v_plan=a.speed, region=region)
+        area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
+        info = f"{a.policy} decision {k}\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ\narea {area:.0f} m2"
+        viz.known(known); viz.candidates(cands, best); viz.robot(*world.to_ne(*pos), hdg, trail, info); viz.spin()
+        ok = sorted([c for c in cands if c["score"] is not None], key=lambda c: -c["score"])
+        rej = {}
+        for c in cands:
+            if c["rejected"]:
+                rej[c["rejected"]] = rej.get(c["rejected"], 0) + 1
+        log(f"\n=== decision {k}: {len(cands)} frontier candidates, {len(ok)} feasible; rejected {rej or 'none'}")
+        log(f"  {'#':>2} {'goal N,E':>14} {'new m2':>7} {'L m':>6} {'T s':>6} {'E kJ':>6} {'vib':>6} {'score':>7}")
+        for r, c in enumerate(ok[:10], 1):
+            o = c["o"]
+            log(f"  {r:>2} {c['goal_ne'][0]:6.1f},{c['goal_ne'][1]:6.1f} {c['gain_m2']:7.0f} {o['L']:6.1f} {o['T']:6.1f} "
+                f"{o['E'] / 1000:6.2f} {o['V']:6.3f} {c['score']:7.3f}{'  <- chosen' if c is cands[best] else ''}")
+        rec = {"k": k, "pos_ne": world.to_ne(*pos), "E_used_j": E_used, "area_m2": area,
+               "candidates": [{"goal_ne": c["goal_ne"], "score": c["score"], "rejected": c["rejected"], "gain_m2": c["gain_m2"],
+                               **({kk: c["o"][kk] for kk in ("L", "T", "E", "V", "max_slope")} if c["o"] else {})} for c in cands]}
+        if best is None:
+            log("  no feasible candidate: exploration ends"); dec.write(json.dumps(rec) + "\n"); break
+        c = cands[best]
+        if a.policy in ("B1", "B3") and E_used + c["o"]["E"] > budget:
+            log("  allowance spent (B1/B3 have no energy model): exploration ends"); dec.write(json.dumps(rec) + "\n"); break
+        if a.step:
+            ans = input("  Enter = drive the chosen path, q = stop exploring: ").strip().lower()
+            if ans == "q":
+                dec.write(json.dumps(rec) + "\n"); break
+        if a.offline:
+            pos = c["path"][-1]
+            trail += [world.to_ne(i, j) for i, j in c["path"]]
+            for i, j in c["path"][::8]:
+                known |= world.visible_from(i, j)
+            E_used += c["o"]["E"]; T_used += c["o"]["T"]
+            rec["measured"] = {"mode": "offline (prediction applied)"}
+        else:
+            res = drive_leg(world, c["path"], run_dir, k, a.speed, log)
+            if res is None:
+                dec.write(json.dumps(rec) + "\n"); break
+            track, T_m, E_m, cap = res
+            trail += track
+            for n, e in track[::10]:
+                known |= world.visible_from(*world.to_cell(n, e))
+            n1, e1, hdg = husky_pose()
+            pos = snap(world, trav, n1, e1)
+            E_used += E_m; T_used += T_m
+            rec["measured"] = {"capture": cap, "T_s": T_m, "E_model_on_real_motion_j": E_m,
+                               "predicted_T_s": c["o"]["T"], "predicted_E_j": c["o"]["E"]}
+            log(f"  leg done: time {T_m:.1f} s (predicted {c['o']['T']:.1f}), energy {E_m / 1000:.2f} kJ "
+                f"(predicted {c['o']['E'] / 1000:.2f}) -> {cap}")
+        dec.write(json.dumps(rec) + "\n"); dec.flush()
+    # return home
+    back = None
+    if pos != start and not a.no_return:
+        path = extract(prev_home, start, pos)
+        if path:
+            path = path[::-1]
+            back = path_outcomes(world, path, a.speed, {"grass": 0.0176, "sand": 0.0258})
+            log(f"\n=== returning home: {back['L']:.0f} m, predicted {back['E'] / 1000:.2f} kJ")
+            viz.candidates([{"goal_ne": world.to_ne(*start), "score": 1.0, "rejected": None, "path": path, "o": back}], 0); viz.spin()
+            if a.step:
+                input("  Enter = drive home: ")
+            if a.offline:
+                E_used += back["E"]; T_used += back["T"]; trail += [world.to_ne(i, j) for i, j in path]; pos = start
+            else:
+                res = drive_leg(world, path, run_dir, 99, a.speed, log)
+                if res:
+                    trail += res[0]; T_used += res[1]; E_used += res[2]
+                    n1, e1, hdg = husky_pose(); pos = snap(world, trav, n1, e1)
+    area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
+    summary = {"policy": a.policy, "allowance_kj": a.budget_kj, "area_m2": area, "energy_kj": E_used / 1000,
+               "time_s": T_used, "returned_within_allowance": bool(pos == start and E_used <= budget),
+               "water_cells_on_trail": int(sum(1 for n, e in trail if 0 <= world.to_cell(n, e)[0] < world.cls.shape[0]
+                                               and 0 <= world.to_cell(n, e)[1] < world.cls.shape[1]
+                                               and world.cls[world.to_cell(n, e)] == 0)),
+               "mode": "offline" if a.offline else "simulator", "energy_status": "modelled"}
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=1))
+    viz.known(known); viz.robot(*world.to_ne(*pos), hdg, trail,
+                                f"{a.policy} done\narea {area:.0f} m2\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ"); viz.spin(1.0)
+    log(f"\nSUMMARY {json.dumps(summary)}\noutput: {run_dir.relative_to(REPO)}")
+    if a.step:
+        input("Enter = close (the picture disappears from RViz): ")
+    else:
+        log(f"keeping the final picture in RViz for {a.hold_s:.0f} s (Ctrl-C to close)")
+        try:
+            viz.spin(a.hold_s)
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

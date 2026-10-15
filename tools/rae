@@ -115,6 +115,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae sim australia [--no-rviz]      Rural Australia (RA01) simulator, then RViz: one command
     rae sim stop [--force]             stop the standalone simulator (never an editor) and RViz
     rae rviz [start|stop|status]       RViz: live LiDAR + terrain map of the running simulator
+    rae explore [rviz | options]       watch the explorer's candidates and chosen paths in RViz (sim)
   Move things (simulation only)
     rae drone up [--agl 10]            get the drone airborne above the Husky
     rae husky turn <heading_deg>       turn the Husky in place (north 0, east 90)
@@ -195,6 +196,25 @@ rae sim stop [--force]
   "Exiting." with the RPC ports closed (2026-10-01, knowledge base). Use rae sim stop.
   Example:  rae sim stop
 EOF
+}
+help_explore() { cat <<'EOF2'
+rae explore rviz
+rae explore [--policy B1|B3|B4] [--budget-kj KJ] [--area all|east|west|centre | --center-ne N E --radius M]
+            [--step] [--offline [--start-ne N E]] [--speed M/S] [--max-legs K] [--no-return]
+  SIMULATION ONLY. Watch the explorer decide and drive, in RViz.
+    rviz        open RViz with the exploration view (config/rviz/explore.rviz, frame lake_map)
+    (no 'rviz') run scripts/explore_live.py: every decision shows the frontier candidates,
+                their paths coloured by score (grey = rejected, with the reason), the chosen
+                path, the discovered area, battery and area text; the terminal prints the
+                candidate table. --step waits for Enter before each leg. Without --offline
+                the simulated Husky drives each leg (Lake_Showcase must be running) and the
+                measured time and modelled energy are compared with the prediction.
+    B1 = geometry only, B3 = + aerial risk gate, B4 = + time/energy/vibration score and
+    return reserve. Energy is modelled (Husky A200 battery model).
+  Output: experiments/<YYYYmmdd_HHMMSS>_explore_<policy>/ (console.txt, decisions.jsonl, legs/, summary.json)
+  Example:  rae explore rviz
+            rae explore --policy B4 --budget-kj 60 --area east --step
+EOF2
 }
 help_rviz() { cat <<'EOF'
 rae rviz [start | stop | status]
@@ -877,6 +897,21 @@ rviz_pids() {
         } }'
 }
 
+cmd_explore() {
+    wants_help "$@" && { help_explore; return 0; }
+    [ -f "$ROS_SETUP" ] || die "ROS 2 not found: $ROS_SETUP"
+    if [ "${1:-}" = rviz ]; then
+        mkdir -p log
+        local logf; logf=log/rviz_explore_$(date +%Y%m%d_%H%M%S).log
+        run setsid -f nohup bash -c "source $ROS_SETUP && exec rviz2 -d config/rviz/explore.rviz" > "$logf" 2>&1 < /dev/null
+        say "RViz (exploration view) started; log $logf"
+        return 0
+    fi
+    [ -f results/20261015_explorer/world.npz ] || die "world map missing: .venv-terrain/bin/python results/20261015_explorer/build_world.py"
+    if [[ " $* " != *" --offline "* ]]; then require_sim; fi
+    run bash -c "source $ROS_SETUP && exec $MLPY scripts/explore_live.py $*"
+}
+
 cmd_rviz() {
     local sub=${1:-status}; shift || true
     case $sub in
@@ -962,6 +997,7 @@ main() {
         unreal)    cmd_unreal "$@" ;;
         sim)       cmd_sim "$@" ;;
         rviz)      cmd_rviz "$@" ;;
+        explore)   cmd_explore "$@" ;;
         drone)     cmd_drone "$@" ;;
         husky)     cmd_husky "$@" ;;
         survey)    cmd_survey "$@" ;;

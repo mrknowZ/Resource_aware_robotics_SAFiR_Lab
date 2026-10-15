@@ -1,0 +1,49 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Marker
+      Name: Map (water, sand, grass, trees)
+      Enabled: true
+      Topic: {Value: /explore/world, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Discovered area
+      Enabled: true
+      Topic: {Value: /explore/known, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Frontier candidates and paths
+      Enabled: true
+      Topic: {Value: /explore/candidates, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Chosen path
+      Enabled: true
+      Topic: {Value: /explore/chosen, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Robot
+      Enabled: true
+      Topic: {Value: /explore/robot, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Driven track
+      Enabled: true
+      Topic: {Value: /explore/trail, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Battery and area
+      Enabled: true
+      Topic: {Value: /explore/info, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+  Global Options:
+    Fixed Frame: lake_map
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top-down
+      Scale: 6
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1400
+  Height: 900

@@ -1,6 +1,6 @@
 # [audit_bag() & config()] Cluster
 
-> 40 nodes · cohesion 0.11
+> 48 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (11 connections)
 - [config()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L19) (11 connections)
+- [test_scientific_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py#L1) (10 connections)
 - [Samples](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L94) (10 connections)
 - [assess()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L185) (9 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L403) (8 connections)
@@ -25,11 +26,10 @@
 - [test_rejects_recording_failures()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L80) (5 connections)
 - [test_samples_detect_invalid_imu_and_timing()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L109) (5 connections)
 - [test_supported_band_does_not_claim_research_readiness()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L72) (5 connections)
+- [calibration()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py#L15) (5 connections)
 - [recorder_command()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L329) (4 connections)
 - [fixture_reports()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L27) (4 connections)
-- [test_battery_empty_frame_is_valid_but_bad_calibration_is_not()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L178) (4 connections)
-- [test_fixture_sqlite_is_decoded_offline_and_missing_streams_rejected()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L123) (4 connections)
-- *... and 15 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Class Diagram
 
@@ -51,12 +51,13 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py)
 - [/home/holetown/resource_aware_exploration/scripts/merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/merge_datasets.py)
 
 ## Audit Trail
 
-- EXTRACTED: 145 (65%)
-- INFERRED: 78 (35%)
+- EXTRACTED: 168 (66%)
+- INFERRED: 85 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

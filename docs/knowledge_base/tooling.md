@@ -155,3 +155,19 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
     `ros2/install/setup.bash` exists.
 - **Rule:** `HERCULES54` is now the only simulator checkout. Historical docs and results that mention
   `~/hercules_ws/HERCULES` or `UE_5.2` describe the past, not current paths.
+
+## Live explorer view in RViz: `rae explore` (2026-10-15)
+- **What:** `scripts/explore_live.py` publishes the following in frame `lake_map` (NWU) on `/explore/*`, with
+  transient-local QoS: the map, the discovered area, frontier candidates and their paths coloured by score (rejected
+  ones grey, with the reason), the chosen path, the robot, its track, and battery/area text. Without `--offline` it
+  drives each leg in the simulator and logs predicted vs measured time and energy.
+- **Pitfalls found while building it:**
+  - RViz markers need float `scale` values: an int 0 raised "The 'y' field must be of type 'float'".
+  - The turn before a leg must use `path_follow.PathFollower.initial_heading()`, the heading `rae capture` checks
+    (± 10°). A 3 m look-ahead heading was 107° off on a grid path, and the capture refused.
+  - A finished run's markers vanish from RViz with the publisher, so the tool now holds the final picture
+    (`--hold-s`).
+  - `ros2 topic list/echo` hung on a stale daemon. Use `--no-daemon`, or a small rclpy subscriber.
+- **Evidence:** offline B4 from L8 with 60 kJ returned home, 0 water, 5129 m². The live run
+  `experiments/20261015_151457_explore_B4/` drove 2 legs: time 26.8 / 22.4 s against 20.8 / 20.5 s predicted;
+  energy 3.18 / 2.47 kJ against 2.62 / 2.83 kJ.

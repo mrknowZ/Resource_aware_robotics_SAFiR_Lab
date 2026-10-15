@@ -103,8 +103,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 553 (82%)
-- INFERRED: 125 (18%)
+- EXTRACTED: 553 (81%)
+- INFERRED: 126 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

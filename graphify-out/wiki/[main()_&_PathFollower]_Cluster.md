@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L139) (24 connections)
-- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (15 connections)
+- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (19 connections)
 - [test_drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py#L1) (11 connections)
 - [gimbal_relative()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L60) (10 connections)
 - [qmul()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L22) (9 connections)
@@ -13,11 +13,11 @@
 - [speed_command()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L38) (8 connections)
 - [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L68) (7 connections)
 - [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L36) (7 connections)
+- [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (7 connections)
 - [body()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L12) (7 connections)
 - [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (6 connections)
 - [drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L1) (6 connections)
 - [test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (6 connections)
-- [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (6 connections)
 - [test_gimbal_cancels_roll_and_pitch_and_keeps_yaw()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L24) (6 connections)
 - [drive()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L10) (6 connections)
 - [gate_reported_speed()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L80) (5 connections)
@@ -61,8 +61,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 182 (65%)
-- INFERRED: 99 (35%)
+- EXTRACTED: 182 (64%)
+- INFERRED: 104 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
