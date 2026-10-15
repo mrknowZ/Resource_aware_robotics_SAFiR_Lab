@@ -40,6 +40,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from ml.exploration.explorer import DEFAULT_W, SCALE, decide  # noqa: E402
 from ml.exploration.input_sheet import SurveyImagery, render  # noqa: E402
+from ml.exploration.online import OnlineModel  # noqa: E402
+sys.path.insert(0, str(REPO / "scripts"))
+import record_screen  # noqa: E402
 from ml.exploration.planner import dijkstra, extract, path_outcomes  # noqa: E402
 from ml.exploration.world import World  # noqa: E402
 
@@ -187,7 +190,7 @@ def snap(world, trav, n, e):
     return tuple(int(x) for x in pts[k])
 
 
-def drive_leg(world, path, run_dir, k, speed, log):
+def drive_leg(world, path, run_dir, k, speed, log, prefix="ex_"):
     """Drive one leg in the simulator; returns (driven NE track, measured T, modelled E from real motion, capture)."""
     ne = [world.to_ne(i, j) for i, j in path]
     wp = ne[::6] + ([ne[-1]] if (len(ne) - 1) % 6 else [])
@@ -199,7 +202,7 @@ def drive_leg(world, path, run_dir, k, speed, log):
     heading = math.degrees(PathFollower([list(p) for p in wp]).initial_heading())
     log(f"  turning to {heading:.0f} deg, then driving {len(wp)} waypoints")
     subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:.1f}"], cwd=REPO, capture_output=True)
-    cmd = [HPY, str(REPO / "scripts/tt_capture_run.py"), "--no-place", "--run", str(k), "--tag-prefix", f"ex_{run_dir.name[-2:]}_",
+    cmd = [HPY, str(REPO / "scripts/tt_capture_run.py"), "--no-place", "--run", str(k), "--tag-prefix", prefix,
            "--layout-dir", str(LAYOUT), "--waypoints", str(plan), "--path-name", f"leg{k:02d}", "--speed", f"{speed:g}",
            "--steer-kp", "3.0", "--lookahead", "3.0", "--smooth-brake", "--stuck-s", "5"]
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
@@ -214,6 +217,92 @@ def drive_leg(world, path, run_dir, k, speed, log):
                    cwd=REPO, capture_output=True)
     bat = json.loads((capd / "Husky1/battery_model.json").read_text())["totals"]
     return [(float(a), float(b)) for a, b in pose[:, 1:3]], float(pose[-1, 0] - pose[0, 0]), bat["energy_terminal_j"], cap
+
+
+def measure_leg(capd, world, out_dir):
+    """Measured leg outcomes: time from motion start to stop and Mz per 2.5 m (trajectory_outcomes.py), and the battery
+    model's energy over the same span, computed from the REAL driven motion (sim_battery.py)."""
+    out_dir.parent.mkdir(parents=True, exist_ok=True)       # trajectory_outcomes.py refuses an existing --out folder
+    r = subprocess.run([HPY, str(REPO / "scripts/trajectory_outcomes.py"), str(capd), "--out", str(out_dir)], cwd=REPO,
+                       capture_output=True, text=True)
+    if not (out_dir / "drives.csv").exists():
+        raise RuntimeError(f"trajectory_outcomes failed for {capd}: {r.stderr[-400:]}")
+    import csv
+    drv = next(csv.DictReader((out_dir / "drives.csv").open()))
+    segs = list(csv.DictReader((out_dir / "segments.csv").open()))
+    b = np.genfromtxt(capd / "Husky1/battery_model.csv", delimiter=",", names=True, dtype=None, encoding=None)
+    t0 = float(segs[0]["t0"]) if segs else float(b["t"][0])
+    t1 = float(segs[-1]["t1"]) if segs else float(b["t"][-1])
+    k = (b["t"] >= t0) & (b["t"] <= t1)
+    E = float(np.trapz(b["voltage_v"][k] * b["current_a"][k], b["t"][k])) if k.sum() > 1 else float("nan")
+    mz = []
+    for sg in segs:
+        if sg["phase"] in ("cruise", "end"):
+            i, j = world.to_cell(float(sg["n_mid"]), float(sg["e_mid"]))
+            if 0 <= i < world.cls.shape[0] and 0 <= j < world.cls.shape[1]:
+                mz.append((world.surface(i, j), float(sg["Mz"])))
+    stuck = str(drv.get("stuck", "")).strip() not in ("", "None", "False", "nan") or drv.get("completed") == "False"
+    return {"T": float(drv["T_s"]), "L": float(drv["L_m"]), "E": E, "mz": mz, "stuck": stuck}
+
+
+def drone_video(capd, out_mp4, fps=2):
+    import shutil
+    ff = shutil.which("ffmpeg")
+    frames = sorted((capd / "Drone1/rgb").glob("*.png"), key=lambda p: float(p.stem))
+    if not ff or not frames:
+        return None
+    lst = out_mp4.with_suffix(".txt")
+    lst.write_text("".join(f"file '{f}'\nduration {1 / fps}\n" for f in frames))
+    subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf",
+                    "scale=640:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out_mp4)])
+    lst.unlink()
+    return out_mp4
+
+
+def git_commit():
+    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True)
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO, capture_output=True, text=True)
+    return r.stdout.strip() + (" (+ uncommitted changes)" if dirty.stdout.strip() else "")
+
+
+def write_record(run_dir, a, summary, legs, t_start, log):
+    """RUN_RECORD.md with the AGENTS experiment fields, predicted vs measured per leg, resources and media."""
+    import csv
+    res = list(csv.DictReader((run_dir / "resources.csv").open())) if (run_dir / "resources.csv").exists() else []
+    f = lambda c, op: (op([float(r[c]) for r in res if r[c] not in ("", None)]) if res else float("nan"))
+    L = [f"# Run record — {run_dir.name}", "",
+         "**SIMULATION** (HERCULES UE 5.4, Brushify Lake_Showcase, simulated Husky; energy MODELLED with the Husky A200",
+         "battery model). Not a Jackal result.", "",
+         "| Field | Value |", "|---|---|",
+         f"| Date | {datetime.fromtimestamp(t_start).strftime('%Y-%m-%d %H:%M')} |",
+         f"| Git commit | {git_commit()} |",
+         "| Robot / simulator | simulated Husky (CPHusky) / HERCULES UE 5.4 |",
+         "| Environment | Brushify Lake_Showcase; world map results/20261015_explorer/world.npz |",
+         f"| Planner | {a.policy} ({'learning ON' if a.learn else 'fixed model'}{', from ' + str(a.state) if a.state else ''}) |",
+         f"| Parameters | allowance {a.budget_kj:g} kJ, area {a.center_ne or a.area}, speed {a.speed} m/s, "
+         f"{'offline' if a.offline else 'driven'}, max legs {a.max_legs} |",
+         f"| Path length | {sum(r['L_driven_m'] for r in legs):.1f} m driven (excl. return) |" if legs else "| Path length | — |",
+         f"| Mission time | {summary['time_s']:.0f} s |",
+         f"| Area coverage | {summary['area_m2']:.0f} m² |",
+         f"| Energy (modelled) | {summary['energy_kj']:.1f} kJ of {a.budget_kj:g} kJ |",
+         f"| CPU | mean {f('cpu_pct', lambda v: sum(v) / len(v)):.0f} % |",
+         f"| GPU | mean {f('gpu_util_pct', lambda v: sum(v) / len(v)):.0f} %, max {f('gpu_mem_mb', max):.0f} MB |",
+         f"| RAM | max {f('ram_used_gb', max):.1f} GB |",
+         f"| Temperature | GPU max {f('gpu_temp_c', max):.0f} °C, CPU max {f('cpu_tctl_c', max):.0f} °C |",
+         f"| Success | returned within allowance: {summary['returned_within_allowance']}; water cells on track: {summary['water_cells_on_trail']} |",
+         "| Notes | |", "",
+         "## Predicted vs measured per leg", "",
+         "| Leg | T pred (s) | T meas (s) | T error | E pred (kJ) | E meas (kJ) | E error | model |", "|---|---|---|---|---|---|---|---|"]
+    for r in legs:
+        L.append(f"| {r['leg']} | {r['T_used_s']:.1f} | {r['T_meas_s']:.1f} | {r['err_T_used_pct']:+.0f}% | "
+                 f"{r['E_used_j'] / 1000:.2f} | {r['E_meas_j'] / 1000:.2f} | {r['err_E_used_pct']:+.0f}% | {r['model']} ({r['legs_learned_before']} legs) |")
+    if summary.get("learned_state"):
+        L += ["", "## Learned at the end", "", "```", json.dumps(summary["learned_state"], indent=1), "```"]
+    media = sorted(p.relative_to(run_dir).as_posix() for p in (run_dir / "media").glob("*") if p.is_file()) if (run_dir / "media").exists() else []
+    L += ["", "## Media", ""] + [f"- `{m}`" for m in media] + ["- `inputs_decKK.png`: input sheet per decision", "",
+          "Files: console.txt, decisions.jsonl, legs.csv, summary.json, resources.csv, legs/ (plans, stdout, per-leg outcomes)."]
+    (run_dir / "RUN_RECORD.md").write_text("\n".join(L) + "\n")
+    log(f"run record: {(run_dir / 'RUN_RECORD.md').relative_to(REPO)}")
 
 
 def main():
@@ -231,6 +320,10 @@ def main():
     ap.add_argument("--max-legs", type=int, default=25)
     ap.add_argument("--no-return", action="store_true", help="do not drive home at the end")
     ap.add_argument("--hold-s", type=float, default=1800.0, help="keep the final picture in RViz this long (Ctrl-C ends)")
+    ap.add_argument("--learn", action="store_true", help="update the model after every driven leg and use it (plan L3)")
+    ap.add_argument("--state", type=Path, default=None, help="start from a saved learned state (state.json)")
+    ap.add_argument("--tag", default="", help="added to the run folder name, e.g. on / off")
+    ap.add_argument("--no-record", action="store_true", help="no screen recording / screenshots")
     a = ap.parse_args()
 
     world = World.load(WORLD)
@@ -243,7 +336,7 @@ def main():
     elif a.area != "all":
         lo, hi = AREAS[a.area]
         region = np.broadcast_to(((world.east >= lo) & (world.east <= hi))[None, :], world.cls.shape)
-    run_dir = REPO / "experiments" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_explore_{a.policy}"
+    run_dir = REPO / "experiments" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_explore_{a.policy}{'_' + a.tag if a.tag else ''}"
     run_dir.mkdir(parents=True)
     logf = (run_dir / "console.txt").open("w")
 
@@ -252,6 +345,21 @@ def main():
 
     log(f"SIMULATION ONLY. policy {a.policy}, allowance {a.budget_kj:g} kJ, area {a.center_ne or a.area}, "
         f"{'offline' if a.offline else 'driving the simulated Husky'}; output {run_dir.relative_to(REPO)}")
+    if a.learn and a.offline:
+        sys.exit("--learn needs driven legs (no --offline)")
+    model = OnlineModel.load(a.state) if a.state else OnlineModel()
+    correct = model.correct if (a.learn or a.state) else None
+    state_out = REPO / "models/online_explorer" / run_dir.name / "state.json"
+    t_start = time.time()
+    procs = {}
+    if not a.no_record:
+        procs["screen"] = subprocess.Popen([sys.executable, str(REPO / "scripts/record_screen.py"), "--out", str(run_dir / "media")],
+                                           stdout=(run_dir / "record_screen.log").open("w"), stderr=subprocess.STDOUT)
+    procs["res"] = subprocess.Popen(["/usr/bin/python3", str(REPO / "scripts/resource_logger.py"), "--out", str(run_dir / "resources.csv")],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    log(f"model: {'learning ON' if a.learn else 'fixed'}{' from ' + str(a.state) if a.state else ''}; "
+        f"recording {'off' if a.no_record else 'on (media/)'}; resources -> resources.csv")
+    legs_rows = []
     viz = Viz(world)
     imagery = SurveyImagery(REPO / "experiments/20261014_lake_survey")
     viz.world_map()
@@ -269,16 +377,26 @@ def main():
     for k in range(1, a.max_legs + 1):
         known |= world.visible_from(*pos)
         cands, best, _, _ = decide(world, known, pos, start, a.policy, budget, E_used, trav, dist_home, prev_home,
-                                   v_plan=a.speed, region=region)
+                                   v_plan=a.speed, region=region, correct=correct)
         area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
         info = f"{a.policy} decision {k}\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ\narea {area:.0f} m2"
+        if correct is not None:
+            sm = model.summary()
+            info += (f"\nlearned ({sm['legs']} legs): time x{sm['k_T']['grass']:.2f} grass x{sm['k_T']['sand']:.2f} sand"
+                     f"\nenergy x{sm['k_E']['grass']:.2f} grass x{sm['k_E']['sand']:.2f} sand")
         viz.known(known); viz.candidates(cands, best); viz.robot(*world.to_ne(*pos), hdg, trail, info)
         if best is not None:
             sheet = render(world, imagery, cands[best], k=k, policy=a.policy, v_plan=a.speed, E_used=E_used,
                            budget_j=budget, reserve_j=0.10 * budget, weights=DEFAULT_W, scales=SCALE,
-                           mz={"grass": 0.0176, "sand": 0.0258})
+                           mz={"grass": 0.0176, "sand": 0.0258},
+                           learned=model.summary() if correct is not None else None)
             sheet.save(run_dir / f"inputs_dec{k:02d}.png"); viz.sheet(sheet)
-        viz.spin()
+        viz.spin(1.2)
+        if not a.no_record:
+            try:
+                record_screen.shot(run_dir / "media" / f"decision_{k:02d}.jpg")
+            except OSError as exc:
+                log(f"  screenshot failed: {exc}")
         ok = sorted([c for c in cands if c["score"] is not None], key=lambda c: -c["score"])
         rej = {}
         for c in cands:
@@ -310,10 +428,31 @@ def main():
             E_used += c["o"]["E"]; T_used += c["o"]["T"]
             rec["measured"] = {"mode": "offline (prediction applied)"}
         else:
-            res = drive_leg(world, c["path"], run_dir, k, a.speed, log)
+            res = drive_leg(world, c["path"], run_dir, k, a.speed, log, prefix=f"ex_{a.policy}{a.tag}_")
             if res is None:
                 dec.write(json.dumps(rec) + "\n"); break
             track, T_m, E_m, cap = res
+            meas = measure_leg(REPO / cap, world, run_dir / "legs" / f"leg{k:02d}_outcomes")
+            T_m, E_m = meas["T"], meas["E"]
+            o = c["o"]
+            row = {"leg": k, "capture": cap, "L_pred_m": o["L"], "L_driven_m": meas["L"],
+                   "T_base_s": o.get("T_base", o["T"]), "T_used_s": o["T"], "T_meas_s": T_m,
+                   "E_base_j": o.get("E_base", o["E"]), "E_used_j": o["E"], "E_meas_j": E_m,
+                   "model": "learned" if correct is not None else "fixed", "legs_learned_before": model.legs,
+                   "stuck": meas["stuck"]}
+            for q in ("T", "E"):
+                row[f"err_{q}_base_pct"] = 100 * (row[f"{q}_base_{'s' if q == 'T' else 'j'}"] / row[f"{q}_meas_{'s' if q == 'T' else 'j'}"] - 1)
+                row[f"err_{q}_used_pct"] = 100 * (row[f"{q}_used_{'s' if q == 'T' else 'j'}"] / row[f"{q}_meas_{'s' if q == 'T' else 'j'}"] - 1)
+            legs_rows.append(row)
+            if meas["stuck"]:
+                log("  STUCK: the leg was not completed (map said drivable); kept as an outcome, NOT used for learning")
+            elif a.learn:
+                model.update(o["by_surface"], T_m, E_m, meas["mz"])
+                model.save(state_out)
+            try:
+                drone_video(REPO / cap, run_dir / "media" / f"drone_leg{k:02d}.mp4")
+            except OSError:
+                pass
             trail += track
             for n, e in track[::10]:
                 known |= world.visible_from(*world.to_cell(n, e))
@@ -322,8 +461,12 @@ def main():
             E_used += E_m; T_used += T_m
             rec["measured"] = {"capture": cap, "T_s": T_m, "E_model_on_real_motion_j": E_m,
                                "predicted_T_s": c["o"]["T"], "predicted_E_j": c["o"]["E"]}
-            log(f"  leg done: time {T_m:.1f} s (predicted {c['o']['T']:.1f}), energy {E_m / 1000:.2f} kJ "
-                f"(predicted {c['o']['E'] / 1000:.2f}) -> {cap}")
+            log(f"  leg done: time {T_m:.1f} s (predicted {c['o']['T']:.1f}, error {row['err_T_used_pct']:+.0f}%), "
+                f"energy {E_m / 1000:.2f} kJ (predicted {c['o']['E'] / 1000:.2f}, error {row['err_E_used_pct']:+.0f}%) -> {cap}")
+            if a.learn:
+                sm = model.summary()
+                log(f"  learned after {sm['legs']} legs: time x{sm['k_T']['grass']:.2f} grass / x{sm['k_T']['sand']:.2f} sand, "
+                    f"energy x{sm['k_E']['grass']:.2f} / x{sm['k_E']['sand']:.2f}, Mz {sm['mz']['grass']:.4f} / {sm['mz']['sand']:.4f}")
         dec.write(json.dumps(rec) + "\n"); dec.flush()
     # return home
     back = None
@@ -332,6 +475,8 @@ def main():
         if path:
             path = path[::-1]
             back = path_outcomes(world, path, a.speed, {"grass": 0.0176, "sand": 0.0258})
+            if correct is not None:
+                back = correct(back)
             log(f"\n=== returning home: {back['L']:.0f} m, predicted {back['E'] / 1000:.2f} kJ")
             viz.candidates([{"goal_ne": world.to_ne(*start), "score": 1.0, "rejected": None, "path": path, "o": back}], 0); viz.spin()
             if a.step:
@@ -339,18 +484,39 @@ def main():
             if a.offline:
                 E_used += back["E"]; T_used += back["T"]; trail += [world.to_ne(i, j) for i, j in path]; pos = start
             else:
-                res = drive_leg(world, path, run_dir, 99, a.speed, log)
+                res = drive_leg(world, path, run_dir, 99, a.speed, log, prefix=f"ex_{a.policy}{a.tag}_home_")
                 if res:
-                    trail += res[0]; T_used += res[1]; E_used += res[2]
+                    trail += res[0]
+                    mh = measure_leg(REPO / res[3], world, run_dir / "legs" / "leg99_outcomes")
+                    T_used += mh["T"]; E_used += mh["E"]
                     n1, e1, hdg = husky_pose(); pos = snap(world, trav, n1, e1)
+                    log(f"  home leg done: time {mh['T']:.1f} s (predicted {back['T']:.1f}), energy {mh['E'] / 1000:.2f} kJ "
+                        f"(predicted {back['E'] / 1000:.2f}){' STUCK' if mh['stuck'] else ''}; now {math.dist(world.to_ne(*pos), world.to_ne(*start)):.1f} m from home")
     area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
     summary = {"policy": a.policy, "allowance_kj": a.budget_kj, "area_m2": area, "energy_kj": E_used / 1000,
-               "time_s": T_used, "returned_within_allowance": bool(pos == start and E_used <= budget),
+               "time_s": T_used, "returned_within_allowance": bool(math.dist(world.to_ne(*pos), world.to_ne(*start)) <= 3.0
+                                                                   and E_used <= budget),
                "water_cells_on_trail": int(sum(1 for n, e in trail if 0 <= world.to_cell(n, e)[0] < world.cls.shape[0]
                                                and 0 <= world.to_cell(n, e)[1] < world.cls.shape[1]
                                                and world.cls[world.to_cell(n, e)] == 0)),
                "mode": "offline" if a.offline else "simulator", "energy_status": "modelled"}
+    summary.update({"model": "learned" if a.learn else ("loaded state" if a.state else "fixed"),
+                    "learned_state": model.summary() if correct is not None else None, "legs_driven": len(legs_rows)})
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=1))
+    import csv
+    if legs_rows:
+        with (run_dir / "legs.csv").open("w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=list(legs_rows[0])); wr.writeheader(); wr.writerows(legs_rows)
+    for name in ("res", "screen"):
+        if name in procs:
+            procs[name].send_signal(2)
+    for name in ("res", "screen"):
+        if name in procs:
+            try:
+                procs[name].wait(timeout=600)
+            except subprocess.TimeoutExpired:
+                procs[name].kill()
+    write_record(run_dir, a, summary, legs_rows, t_start, log)
     viz.known(known); viz.robot(*world.to_ne(*pos), hdg, trail,
                                 f"{a.policy} done\narea {area:.0f} m2\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ"); viz.spin(1.0)
     log(f"\nSUMMARY {json.dumps(summary)}\noutput: {run_dir.relative_to(REPO)}")

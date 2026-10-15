@@ -171,3 +171,12 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
 - **Evidence:** offline B4 from L8 with 60 kJ returned home, 0 water, 5129 m². The live run
   `experiments/20261015_151457_explore_B4/` drove 2 legs: time 26.8 / 22.4 s against 20.8 / 20.5 s predicted;
   energy 3.18 / 2.47 kJ against 2.62 / 2.83 kJ.
+
+## Online-learning explorer: per-leg measurement pitfalls (2026-10-15)
+- `trajectory_outcomes.py --out DIR` refuses a DIR that already exists. Create only the parent. The failed run is
+  kept as `experiments/20261015_172809_explore_B4_ontest_FAILED_outcomes_dir`.
+- "Returned home" must be a distance test (≤ 3 m). The robot never stops on the exact start cell.
+- A leg can get STUCK on a path the map called drivable (`experiments/20261015_152550_explore_B4/legs/leg14_stdout.txt`:
+  no progress at throttle 0.85). Such legs are flagged and kept as outcomes, but not learned from.
+- Recording: `scripts/record_screen.py` (PIL ImageGrab, display :1, 1 fps, about 240 KB/frame at 0.75 scale); ffmpeg is
+  now installed for MP4.

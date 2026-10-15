@@ -1,9 +1,10 @@
-# [parse_nvidia_smi() & sample()] Cluster
+# [main() & parse_nvidia_smi()] Cluster
 
-> 12 nodes · cohesion 0.24
+> 13 nodes · cohesion 0.23
 
 ## Key Concepts
 
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/resource_logger.py#L71) (6 connections)
 - [parse_nvidia_smi()](file:///home/holetown/resource_aware_exploration/scripts/resource_logger.py#L28) (6 connections)
 - [resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/resource_logger.py#L1) (5 connections)
 - [test_resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_resource_logger.py#L1) (5 connections)
@@ -28,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 30 (68%)
+- INFERRED: 14 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

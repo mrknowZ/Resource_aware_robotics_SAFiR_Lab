@@ -21,10 +21,11 @@ SCALE = {"A": 100.0, "T": 60.0, "E": 10000.0, "V": 0.2, "C": 1.0}
 
 
 def decide(world, known, pos, start, policy, energy_budget_j, E_used, trav, dist_home, prev_home, v_plan=0.7,
-           mz=None, reserve_frac=0.10, weights=None, range_m=15.0, region=None):
+           mz=None, reserve_frac=0.10, weights=None, range_m=15.0, region=None, correct=None):
     """One decision: every frontier as a candidate with its path, predicted outcomes, score, and why it was rejected.
 
-    region: optional boolean mask; frontiers outside it are rejected ("outside area"). Returns (candidates, best_index
+    region: optional boolean mask; frontiers outside it are rejected ("outside area"). correct: optional function
+    applied to every predicted outcome (the online-learned model, ml/exploration/online.py); None = fixed model. Returns (candidates, best_index
     or None, dist, prev). B1/B3 score = new area per metre; B4 = utility U with the return-energy reserve."""
     w = dict(DEFAULT_W, **(weights or {}))
     mz = mz or {"grass": 0.0176, "sand": 0.0258}
@@ -45,6 +46,8 @@ def decide(world, known, pos, start, policy, energy_budget_j, E_used, trav, dist
         o = path_outcomes(world, path, v_plan, mz)
         if o is None:
             c["rejected"] = "no path"; continue
+        if correct is not None:
+            o = correct(o)
         c["path"], c["o"] = path, o
         gain = float((world.visible_from(*g, range_m=range_m) & ~known & (world.cls != 255)).sum()) * world.res ** 2
         c["gain_m2"] = gain
@@ -52,6 +55,8 @@ def decide(world, known, pos, start, policy, energy_budget_j, E_used, trav, dist
             s = gain / max(o["L"], 1.0)
         else:
             back = path_outcomes(world, extract(prev_home, start, g)[::-1], v_plan, mz) if np.isfinite(dist_home[g]) else None
+            if back is not None and correct is not None:
+                back = correct(back)
             c["E_back"] = None if back is None else back["E"]
             if back is None:
                 c["rejected"] = "no way home"; continue

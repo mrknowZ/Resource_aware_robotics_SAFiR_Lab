@@ -1,9 +1,10 @@
-# [make_spec() & _Grid] Cluster
+# [main() & make_spec()] Cluster
 
-> 17 nodes · cohesion 0.17
+> 18 nodes · cohesion 0.16
 
 ## Key Concepts
 
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/make_field_spec.py#L66) (6 connections)
 - [make_spec()](file:///home/holetown/resource_aware_exploration/scripts/make_field_spec.py#L58) (6 connections)
 - [make_field_spec.py](file:///home/holetown/resource_aware_exploration/scripts/make_field_spec.py#L1) (5 connections)
 - [_Grid](file:///home/holetown/resource_aware_exploration/scripts/tests/test_build_costmap_surface_map.py#L13) (5 connections)
@@ -45,8 +46,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 41 (80%)
-- INFERRED: 10 (20%)
+- EXTRACTED: 43 (75%)
+- INFERRED: 14 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

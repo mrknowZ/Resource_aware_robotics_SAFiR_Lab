@@ -64,7 +64,12 @@ def path_outcomes(world, path, v_plan, mz_by_surface, payload_kg=0.0):
     dt = ds / v_plan
     E = float(np.sum(p_el * dt))
     V = float(sum(mz_by_surface.get(s, max(mz_by_surface.values())) * d / 2.5 for s, d in zip(surf, ds)))
-    return {"L": L, "T": L / v_plan, "E": E, "V": V,
+    by = {}
+    for sname, d, tt, ee in zip(surf, ds, dt, p_el * dt):
+        b = by.setdefault(sname, {"L": 0.0, "T": 0.0, "E": 0.0, "V": 0.0})
+        b["L"] += float(d); b["T"] += float(tt); b["E"] += float(ee)
+        b["V"] += float(mz_by_surface.get(sname, max(mz_by_surface.values())) * d / 2.5)
+    return {"L": L, "T": L / v_plan, "E": E, "V": V, "by_surface": by,
             "max_slope": float(np.nanmax(world.slope[P[:, 0], P[:, 1]])),
             "min_clear_obst": float(world.d_obst[P[:, 0], P[:, 1]].min()),
             "min_clear_water": float(world.d_water[P[:, 0], P[:, 1]].min()), "n": n, "e": e}

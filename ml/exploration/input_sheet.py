@@ -109,7 +109,7 @@ def segments(world, path, v_plan, mz, seg_m=2.5):
 
 
 def render(world, imagery, cand, *, k, policy, v_plan, E_used, budget_j, reserve_j, weights, scales, mz,
-           limits=(15.0, 1.0, 2.0), max_segments=10):
+           limits=(15.0, 1.0, 2.0), max_segments=10, learned=None):
     """One sheet (PIL RGB image) for the chosen candidate."""
     W, H = 1500, 930
     im = Image.new("RGB", (W, H), BG)
@@ -211,6 +211,14 @@ def render(world, imagery, cand, *, k, policy, v_plan, E_used, budget_j, reserve
     else:
         d.text((x0, yb), f"{policy} score = new area / path length = {cand['gain_m2']:.0f} / {o['L']:.1f} = {cand['score']:.2f} m²/m"
                          f"   ({'no battery model' if policy != 'B4' else ''})", font=font(14), fill=ACC)
+    if learned:
+        y = 700
+        d.rounded_rectangle((24, y, 484, y + 150), 10, outline=ACC, width=2)
+        d.text((38, y + 10), f"Learned from {learned['legs']} driven legs (prior = unlearned model)", font=font(15, True), fill=ACC)
+        for i, s in enumerate(("grass", "sand")):
+            d.text((38, y + 40 + i * 24), f"{s:5s}  time x{learned['k_T'][s]:.2f}   energy x{learned['k_E'][s]:.2f}   "
+                                          f"Mz {learned['mz'][s]:.4f} ({learned['mz_segments'][s]} seg)", font=font(14), fill=FG)
+        d.text((38, y + 96), "predictions on this sheet already use these factors", font=font(13), fill=MUTED)
     d.text((24, H - 34), "How the drone view is used: the survey photo and its depth give the surface map (water / sand / grass /"
                           " trees) and the elevation map; the model reads surface and slope from them. Patches are shown for reference.",
            font=font(13), fill=MUTED)
