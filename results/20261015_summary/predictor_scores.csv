@@ -1,0 +1,81 @@
+split,output,model,rmse,rmse_vs_speed_pct,ci_lo_pct,ci_hi_pct
+lane_out,time,const,0.88615,125.33,,
+lane_out,time,speed,0.39327,0.0,,
+lane_out,time,oracle,0.39301,-0.06,,
+lane_out,time,dinov2+speed,0.40077,1.91,0.36,3.58
+lane_out,time,resnet18+speed,0.3975,1.08,-0.39,2.87
+lane_out,speed loss,const,0.05399,0.95,,
+lane_out,speed loss,speed,0.05348,0.0,,
+lane_out,speed loss,oracle,0.05357,0.16,,
+lane_out,speed loss,dinov2+speed,0.05379,0.57,-0.34,1.39
+lane_out,speed loss,resnet18+speed,0.05371,0.42,-0.51,1.21
+lane_out,vibration Mz,const,0.01709,0.44,,
+lane_out,vibration Mz,speed,0.01701,0.0,,
+lane_out,vibration Mz,oracle,0.01737,2.12,,
+lane_out,vibration Mz,dinov2+speed,0.01565,-7.97,-12.19,-4.26
+lane_out,vibration Mz,resnet18+speed,0.01622,-4.67,-8.07,-1.6
+lane_out,bumpiness,const,0.03239,2.75,,
+lane_out,bumpiness,speed,0.03152,0.0,,
+lane_out,bumpiness,oracle,0.03153,0.01,,
+lane_out,bumpiness,dinov2+speed,0.032,1.51,-0.83,3.93
+lane_out,bumpiness,resnet18+speed,0.03178,0.82,-1.94,3.73
+lane_out,tilt,const,1.84132,-0.07,,
+lane_out,tilt,speed,1.84262,0.0,,
+lane_out,tilt,oracle,1.88672,2.39,,
+lane_out,tilt,dinov2+speed,1.84331,0.04,-0.95,0.91
+lane_out,tilt,resnet18+speed,1.8485,0.32,-0.65,1.25
+lane_out,obstacle distance,const,4.09066,-0.2,,
+lane_out,obstacle distance,speed,4.09889,0.0,,
+lane_out,obstacle distance,oracle,4.30728,5.08,,
+lane_out,obstacle distance,dinov2+speed,4.20723,2.64,-1.07,6.76
+lane_out,obstacle distance,resnet18+speed,4.17107,1.76,0.09,3.76
+lane_out,new area,const,29.31883,-0.05,,
+lane_out,new area,speed,29.33328,0.0,,
+lane_out,new area,oracle,29.36905,0.12,,
+lane_out,new area,dinov2+speed,29.25022,-0.28,-2.11,1.9
+lane_out,new area,resnet18+speed,30.20127,2.96,-0.89,7.54
+lane_out,energy (modelled),const,143.18147,1.48,,
+lane_out,energy (modelled),speed,141.09861,0.0,,
+lane_out,energy (modelled),oracle,136.66797,-3.14,,
+lane_out,energy (modelled),dinov2+speed,120.77476,-14.4,-18.34,-10.13
+lane_out,energy (modelled),resnet18+speed,114.98928,-18.5,-22.44,-14.81
+area_out,time,const,0.89049,126.05,,
+area_out,time,speed,0.39394,0.0,,
+area_out,time,oracle,0.3932,-0.19,,
+area_out,time,dinov2+speed,0.40076,1.73,-0.7,4.03
+area_out,time,resnet18+speed,0.40872,3.75,2.52,5.38
+area_out,speed loss,const,0.0541,0.91,,
+area_out,speed loss,speed,0.05361,0.0,,
+area_out,speed loss,oracle,0.05353,-0.15,,
+area_out,speed loss,dinov2+speed,0.05365,0.08,-0.91,0.85
+area_out,speed loss,resnet18+speed,0.05393,0.59,-0.49,1.49
+area_out,vibration Mz,const,0.01758,0.27,,
+area_out,vibration Mz,speed,0.01754,0.0,,
+area_out,vibration Mz,oracle,0.01792,2.19,,
+area_out,vibration Mz,dinov2+speed,0.01726,-1.59,-4.82,1.54
+area_out,vibration Mz,resnet18+speed,0.01677,-4.35,-8.36,-0.64
+area_out,bumpiness,const,0.03357,3.09,,
+area_out,bumpiness,speed,0.03256,0.0,,
+area_out,bumpiness,oracle,0.0331,1.66,,
+area_out,bumpiness,dinov2+speed,0.0333,2.26,-0.11,4.42
+area_out,bumpiness,resnet18+speed,0.03246,-0.32,-2.52,1.93
+area_out,tilt,const,1.94042,0.04,,
+area_out,tilt,speed,1.93971,0.0,,
+area_out,tilt,oracle,2.00032,3.12,,
+area_out,tilt,dinov2+speed,1.92161,-0.93,-2.15,0.14
+area_out,tilt,resnet18+speed,1.94814,0.43,-1.86,2.35
+area_out,obstacle distance,const,4.47025,-0.56,,
+area_out,obstacle distance,speed,4.49542,0.0,,
+area_out,obstacle distance,oracle,5.15966,14.78,,
+area_out,obstacle distance,dinov2+speed,4.95194,10.16,6.85,13.37
+area_out,obstacle distance,resnet18+speed,4.71523,4.89,2.68,7.26
+area_out,new area,const,29.18769,-0.06,,
+area_out,new area,speed,29.20659,0.0,,
+area_out,new area,oracle,29.23064,0.08,,
+area_out,new area,dinov2+speed,28.82312,-1.31,-2.01,-0.64
+area_out,new area,resnet18+speed,29.45878,0.86,-1.09,2.95
+area_out,energy (modelled),const,157.8549,-0.22,,
+area_out,energy (modelled),speed,158.19588,0.0,,
+area_out,energy (modelled),oracle,168.99081,6.82,,
+area_out,energy (modelled),dinov2+speed,151.31397,-4.35,-8.5,-0.18
+area_out,energy (modelled),resnet18+speed,148.81142,-5.93,-10.84,-1.16

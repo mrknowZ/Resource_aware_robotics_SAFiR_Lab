@@ -1,0 +1,417 @@
+<style>
+.lx { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); max-width: 72rem; margin-inline: auto; }
+.lx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.lx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.lx h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.lx p { margin: 0; max-width: 68ch; line-height: 1.5; }
+.lx .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.lx .lede { color: var(--color-fg-muted); }
+.lx .lede b, .lx .card b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lx section { display: grid; gap: var(--cds-gap-md); }
+.lx .grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.lx .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius);
+  padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+.lx .chart { position: relative; min-height: 220px; }
+.lx .chart svg { display: block; overflow: visible; }
+.lx .steps { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); counter-reset: s; }
+.lx .step { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); background: var(--color-panel); }
+.lx .step h3::before { counter-increment: s; content: counter(s) "  "; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.lx .verdict { display: inline-flex; gap: var(--cds-gap-xs); align-items: center; font-size: var(--cds-font-size-caption); }
+.lx .dot { width: .5rem; height: .5rem; border-radius: 50%; display: inline-block; }
+.lx .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.lx .legend span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+.lx .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
+  border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm);
+  font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.lx .tip .k { color: var(--cds-text-secondary); }
+.lx table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.lx th, .lx td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.lx th:first-child, .lx td:first-child { text-align: left; }
+.lx th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.lx .tablewrap { overflow-x: auto; }
+.lx ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--cds-gap-xs); max-width: 70ch; line-height: 1.45; }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="lx">
+  <header style="display:grid;gap:var(--cds-gap-sm)">
+    <h1>Lake simulation results</h1>
+    <p class="lede" id="takeaway">In simulation, the resource-aware explorer got home in
+      <b data-source="explorer_summary" data-field="returned" data-where="explorer=B4" class="dash-skeleton">—</b> of
+      <b data-source="explorer_summary" data-field="missions" data-where="explorer=B4" class="dash-skeleton">—</b> missions, against
+      <b data-source="explorer_summary" data-field="returned" data-where="explorer=B1" class="dash-skeleton">—</b> for plain frontier exploration,
+      which also drove into the lake in <b data-source="explorer_summary" data-field="water_missions" data-where="explorer=B1" class="dash-skeleton">—</b> missions.
+      The drone image predicted little beyond speed and slope.</p>
+    <p class="muted">Simulated Husky on Brushify Lake_Showcase (HERCULES, UE 5.4). Battery energy is modelled from Husky A200 specs, not measured. Not a Jackal result.</p>
+  </header>
+
+  <section id="workflow">
+    <h2>How the work flowed</h2>
+    <div class="steps">
+      <div class="step"><h3>Drive and record</h3><p class="muted">Survey the map from 80 m, pick straight lanes, drive each at three speeds twice, log IMU, LiDAR, pose, drone images and computer load.</p></div>
+      <div class="step"><h3>Verify and fix</h3><p class="muted">Check every reading. Two simulator faults were found and fixed: no brake, then an on/off brake that shook the robot.</p></div>
+      <div class="step"><h3>Readings table</h3><p class="muted">Per 2.5 m segment: time, speed loss, vibration, tilt, obstacle distance, new area, modelled energy.</p></div>
+      <div class="step"><h3>Predictor</h3><p class="muted">From the drone survey patch and the planned speed, predict each output; test on lanes and areas never seen in training.</p></div>
+      <div class="step"><h3>Explorer</h3><p class="muted">Use the predictions to pick frontiers; compare three explorers on the same map, starts and energy allowance.</p></div>
+    </div>
+  </section>
+
+  <section id="verification">
+    <h2>Verification: the simulator had to be fixed before the data was usable</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Did the robot drive at the planned speed?</h3>
+        <p class="muted">Each dot is one lane's average cruise speed. On the dashed line, achieved speed equals the target.</p>
+        <div class="legend" id="speed-legend" data-source="speed"></div>
+        <div class="chart" id="speed-chart" data-source="speed"></div>
+        <p class="muted">Without a brake the robot ran away on flat and downhill lanes. With the smooth brake every lane sits on the target.</p>
+      </div>
+      <div class="card">
+        <h3>Did braking shake the robot?</h3>
+        <p class="muted">Vibration Mz on the two uphill lanes, by brake type and target speed. The on/off brake toggled about 12 times a second.</p>
+        <div class="legend" id="vib-legend" data-source="vib"></div>
+        <div class="chart" id="vib-chart" data-source="vib"></div>
+        <p class="muted">The on/off brake raised vibration roughly tenfold at 0.5 and 0.7 m/s; the smooth brake brings it back to the no-brake level.</p>
+      </div>
+      <div class="card">
+        <h3>Is the survey elevation map right?</h3>
+        <p class="muted">Ground height from the drone's depth image, compared with the height the robot actually drove along each lane.</p>
+        <div class="tablewrap">
+          <table data-source="elev" data-row-key="lane">
+            <thead><tr><th data-field="lane">Lane</th><th data-field="driven_height_range_m">Driven rise (m)</th><th data-field="map_height_range_m">Map rise (m)</th><th data-field="error_rmse_m">Error (m)</th></tr></thead>
+            <tbody id="elev-body"></tbody>
+          </table>
+        </div>
+        <p class="muted">Errors stay at a few centimetres, so the map can give slope to the planner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="readings">
+    <h2>Readings: what each surface and speed cost</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Vibration Mz by surface and speed</h3>
+        <p class="muted">Average over cruise segments of drives that passed every check.</p>
+        <div class="legend" id="surf-legend" data-source="cells"></div>
+        <div class="chart" id="mz-chart" data-source="cells"></div>
+        <p class="muted">Sand shakes more than grass at every speed, but the spread inside each group is as large as the mean.</p>
+      </div>
+      <div class="card">
+        <h3>Modelled energy per metre</h3>
+        <p class="muted">Battery energy from the Husky A200 model, including 60 W idle draw.</p>
+        <div class="chart" id="energy-chart" data-source="cells"></div>
+        <p class="muted">Faster is cheaper per metre because idle power runs for less time. Sand costs more because of the rolling resistance we gave it, so this is not terrain evidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="predictor">
+    <h2>Predictor: does the drone image add anything beyond speed?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Error change against a speed-only model</h3>
+        <p class="muted">Leave-one-lane-out. Left of zero means the image model makes smaller errors. Bars are 95% intervals from resampling whole drives.</p>
+        <div class="legend" id="pred-legend" data-source="pred"></div>
+        <div class="chart" id="pred-chart" data-source="pred"></div>
+        <p class="muted">Only vibration and modelled energy improve. Time is fully explained by speed; the other outputs have no signal on this map.</p>
+      </div>
+      <div class="card">
+        <h3>Why the image helps: shading shows the slope</h3>
+        <p class="muted">Each dot is one grass segment: survey patch brightness against the slope the robot drove.</p>
+        <div class="chart" id="shade-chart" data-source="shading"></div>
+        <p class="muted">Sunlit patches are the uphill lanes, and slope drives energy. The image reads slope through shading, which only works for this sun angle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer">
+    <h2>Explorer: plain vs aerial-safe vs resource-aware</h2>
+    <p class="muted">Offline grid simulation on the Lake map: 8 start points, 2 energy allowances, the same weights for every mission. B1 sees only obstacles, B3 adds the aerial no-go map (water, steep slope), B4 also scores time, energy and vibration and keeps enough energy to return.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Got home within the energy allowance</h3>
+        <div class="chart" id="ret-chart" data-source="explorer_summary"></div>
+      </div>
+      <div class="card">
+        <h3>Missions that drove into the lake</h3>
+        <div class="chart" id="water-chart" data-source="explorer_summary"></div>
+      </div>
+      <div class="card">
+        <h3>Area discovered per kJ (median)</h3>
+        <div class="chart" id="eff-chart" data-source="explorer_summary"></div>
+      </div>
+    </div>
+    <p class="muted">B4 gives up a little total area to keep its return reserve, and finds more area per unit of energy.</p>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>Simulation only, one map, one sun angle, two surfaces. The simulated Husky weighs 500 kg and has no rolling resistance.</li>
+      <li>Energy is modelled, not measured; predicting it from images is circular.</li>
+      <li>The explorer comparison is offline. The three survey photos do not touch, so each mission stays in one photo. Live runs in the simulator were skipped.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+dash.calc('explorer_summary', {
+  title: 'Explorer results by policy',
+  description: 'Per explorer: missions, missions that returned within the allowance, missions with water cells, median area per kJ.',
+  inputs: ['missions'],
+  fn: (missions) => ['B1', 'B3', 'B4'].map(p => {
+    const m = missions.filter(r => r.explorer === p);
+    const eff = m.map(r => +r.area_per_kJ).sort((a, b) => a - b);
+    const mid = eff.length ? (eff.length % 2 ? eff[(eff.length - 1) / 2] : (eff[eff.length / 2 - 1] + eff[eff.length / 2]) / 2) : null;
+    return { explorer: p, missions: m.length, returned: m.filter(r => r.returned === 'yes').length,
+             water_missions: m.filter(r => +r.water_cells > 0).length, median_area_per_kJ: mid };
+  })
+});
+</script>
+
+<script>
+(() => {
+  const C = () => dash.colors;
+  const fmt2 = d3.format('.2f'), fmt3 = d3.format('.3f');
+  const css = (v) => `var(${v})`;
+
+  function tipFor(box) {
+    let t = box.querySelector('.tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); }
+    return t;
+  }
+  function showTip(box, ev, lines) {
+    const t = tipFor(box);
+    t.replaceChildren();
+    lines.forEach(([k, v], i) => { const d = document.createElement('div'); if (i === 0) d.className = 'k'; d.textContent = v === undefined ? k : `${k}: ${v}`; t.appendChild(d); });
+    t.hidden = false;
+    const r = box.getBoundingClientRect();
+    let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+    const w = t.offsetWidth, h = t.offsetHeight;
+    if (x + w > r.width) x = ev.clientX - r.left - w - 12;
+    if (y + h > r.height) y = Math.max(0, ev.clientY - r.top - h - 12);
+    t.style.left = `${Math.max(0, x)}px`; t.style.top = `${y}px`;
+  }
+  const hideTip = (box) => { const t = box.querySelector('.tip'); if (t) t.hidden = true; };
+
+  function legend(el, items) {
+    el.replaceChildren();
+    items.forEach(([name, color]) => {
+      const s = document.createElement('span'); const d = document.createElement('i');
+      d.className = 'dot'; d.style.background = color; s.append(d, document.createTextNode(name)); el.appendChild(s);
+    });
+  }
+  function failed(el, st) {
+    el.replaceChildren();
+    if (st === 'error') { el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center';
+      const d = document.createElement('span'); d.className = 'verdict';
+      const dot = document.createElement('i'); dot.className = 'dot'; dot.style.background = 'var(--color-bad)';
+      d.append(dot, document.createTextNode('Failed to load')); d.style.color = 'var(--color-fg-muted)'; el.appendChild(d);
+    } else el.classList.add('dash-skeleton');
+  }
+  function ready(el) { el.classList.remove('dash-skeleton'); el.style.display = ''; el.replaceChildren(); }
+  function axisStyle(g) {
+    g.attr('font-size', null).attr('font-family', null);
+    g.selectAll('text').attr('fill', css('--color-fg-muted')).style('font-size', 'var(--cds-font-size-caption)');
+    g.selectAll('.domain').attr('stroke', css('--cds-chart-axis'));
+    g.selectAll('.tick line').attr('stroke', css('--cds-chart-grid'));
+  }
+  function svgIn(el, H) {
+    const W = Math.max(280, el.clientWidth);
+    return [d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H), W];
+  }
+  function textW(svg, s) { const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)').text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; }
+
+  // ---- speed vs target, small multiples by controller ----
+  function drawSpeed() {
+    const el = document.getElementById('speed-chart'); const d = dash.data('speed');
+    if (d.status !== 'ok') return failed(el, d.status);
+    ready(el);
+    const rows = d.data.map(r => ({ lane: r.lane, ctrl: r.controller, v: +r.v_ref, real: +r.v_real }));
+    const ctrls = ['no brake', 'on/off brake', 'smooth brake'];
+    legend(document.getElementById('speed-legend'), ctrls.map((c, i) => [c, C()[i]]));
+    const H = 240; const [svg, W] = svgIn(el, H);
+    const m = { t: 18, r: 8, b: 34, l: 0 };
+    const yMax = Math.max(1.5, d3.max(rows, r => r.real) * 1.05);
+    const y = d3.scaleLinear([0.3, yMax], [H - m.b, m.t]);
+    m.l = textW(svg, '1.40') + 30;
+    const pw = (W - m.l - m.r) / 3;
+    ctrls.forEach((c, i) => {
+      const x0 = m.l + i * pw;
+      const x = d3.scaleLinear([0.4, 0.95], [x0 + 6, x0 + pw - 10]);
+      const g = svg.append('g');
+      g.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([0.5, 0.7, 0.85]).tickFormat(d3.format('.2f')).tickSizeOuter(0)).call(axisStyle);
+      if (i === 0) g.append('g').attr('transform', `translate(${x0},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.1f')).tickSize(-(W - m.l - m.r))).call(axisStyle).call(s => s.select('.domain').remove());
+      g.append('line').attr('x1', x(0.45)).attr('y1', y(0.45)).attr('x2', x(0.92)).attr('y2', y(0.92))
+        .attr('stroke', css('--cds-chart-reference')).attr('stroke-dasharray', '4 3');
+      g.append('text').attr('x', x0 + pw / 2).attr('y', 10).attr('text-anchor', 'middle').attr('fill', css('--color-fg'))
+        .style('font-size', 'var(--cds-font-size-caption)').text(c);
+      g.selectAll('circle').data(rows.filter(r => r.ctrl === c)).join('circle')
+        .attr('cx', r => x(r.v)).attr('cy', r => y(r.real)).attr('r', 4.5).attr('fill', C()[i])
+        .attr('stroke', css('--color-panel')).attr('stroke-width', 1.5)
+        .on('mousemove', (ev, r) => showTip(el, ev, [[`${r.lane}, ${c}`], ['target', `${fmt2(r.v)} m/s`], ['achieved', `${fmt2(r.real)} m/s`]]))
+        .on('mouseleave', () => hideTip(el));
+    });
+    svg.append('text').attr('x', m.l + (W - m.l - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').attr('fill', css('--color-fg-muted'))
+      .style('font-size', 'var(--cds-font-size-caption)').text('target speed (m/s)');
+    svg.append('text').attr('transform', `translate(10,${(H - m.b + m.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('fill', css('--color-fg-muted'))
+      .style('font-size', 'var(--cds-font-size-caption)').text('achieved (m/s)');
+  }
+
+  // ---- grouped bars helper ----
+  function groupedBars(el, rows, groups, series, colors, val, yLabel, yFmt, tipFmt, panelKey, panels) {
+    const H = 230; const [svg, W] = svgIn(el, H);
+    const m = { t: panels ? 18 : 8, r: 8, b: 34, l: 0 };
+    const yMax = d3.max(rows, val) * 1.12;
+    const y = d3.scaleLinear([0, yMax], [H - m.b, m.t]).nice();
+    m.l = textW(svg, yFmt(y.domain()[1])) + 30;
+    const P = panels || [null];
+    const pw = (W - m.l - m.r) / P.length;
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt).tickSize(-(W - m.l - m.r))).call(axisStyle).call(s => s.select('.domain').remove());
+    P.forEach((p, pi) => {
+      const x0 = m.l + pi * pw;
+      const x = d3.scaleBand(groups, [x0 + 4, x0 + pw - 4]).padding(0.25);
+      const xs = d3.scaleBand(series, [0, x.bandwidth()]).padding(0.12);
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
+      if (p) svg.append('text').attr('x', x0 + pw / 2).attr('y', 10).attr('text-anchor', 'middle').attr('fill', css('--color-fg'))
+        .style('font-size', 'var(--cds-font-size-caption)').text(p);
+      const sub = rows.filter(r => !p || r[panelKey] === p);
+      svg.append('g').selectAll('rect').data(sub).join('rect')
+        .attr('x', r => x(r.g) + xs(r.s)).attr('width', Math.min(32, xs.bandwidth()))
+        .attr('y', r => y(val(r))).attr('height', r => y(0) - y(val(r))).attr('rx', 3)
+        .attr('fill', r => colors[series.indexOf(r.s)])
+        .on('mousemove', (ev, r) => showTip(el, ev, tipFmt(r))).on('mouseleave', () => hideTip(el));
+    });
+    svg.append('text').attr('transform', `translate(10,${(H - m.b + m.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('fill', css('--color-fg-muted'))
+      .style('font-size', 'var(--cds-font-size-caption)').text(yLabel);
+  }
+
+  function drawVib() {
+    const el = document.getElementById('vib-chart'); const d = dash.data('vib');
+    if (d.status !== 'ok') return failed(el, d.status);
+    ready(el);
+    const series = ['no brake', 'on/off brake', 'smooth brake'];
+    legend(document.getElementById('vib-legend'), series.map((c, i) => [c, C()[i]]));
+    const rows = d.data.map(r => ({ lane: r.lane, g: `${(+r.v_ref).toFixed(2)} m/s`, s: r.controller, mz: +r.Mz, v: +r.v_real }));
+    groupedBars(el, rows, ['0.50 m/s', '0.70 m/s', '0.85 m/s'], series, C().slice(0, 3), r => r.mz, 'vibration Mz', d3.format('.2f'),
+      r => [[`${r.lane}, target ${r.g}`], [r.s, fmt3(r.mz)], ['achieved speed', `${fmt2(r.v)} m/s`]], 'lane', ['L1', 'L2']);
+  }
+
+  function drawCells() {
+    const d = dash.data('cells');
+    const el1 = document.getElementById('mz-chart'), el2 = document.getElementById('energy-chart');
+    if (d.status !== 'ok') { failed(el1, d.status); failed(el2, d.status); return; }
+    ready(el1); ready(el2);
+    const series = ['grass', 'sand'];
+    legend(document.getElementById('surf-legend'), series.map((c, i) => [c, C()[i]]));
+    const rows = d.data.map(r => ({ g: `${(+r.v_ref).toFixed(2)} m/s`, s: r.surface, mz: +r.Mz, e: +r.energy_J_per_m, n: +r.segments, p: +r.power_W }));
+    const groups = ['0.50 m/s', '0.70 m/s', '0.85 m/s'];
+    groupedBars(el1, rows, groups, series, C().slice(0, 2), r => r.mz, 'vibration Mz', d3.format('.3f'),
+      r => [[`${r.s}, ${r.g}`], ['Mz', fmt3(r.mz)], ['segments', r.n]]);
+    groupedBars(el2, rows, groups, series, C().slice(0, 2), r => r.e, 'J per metre', d3.format(',.0f'),
+      r => [[`${r.s}, ${r.g}`], ['energy', `${d3.format(',.0f')(r.e)} J/m`], ['power', `${d3.format(',.0f')(r.p)} W`]]);
+  }
+
+  function drawPred() {
+    const el = document.getElementById('pred-chart'); const d = dash.data('pred');
+    if (d.status !== 'ok') return failed(el, d.status);
+    ready(el);
+    const models = ['dinov2+speed', 'resnet18+speed'];
+    legend(document.getElementById('pred-legend'), [['DINOv2 + speed', C()[0]], ['ResNet18 + speed', C()[1]]]);
+    const rows = d.data.filter(r => r.split === 'lane_out' && models.includes(r.model))
+      .map(r => ({ out: r.output, model: r.model, pct: +r.rmse_vs_speed_pct, lo: +r.ci_lo_pct, hi: +r.ci_hi_pct }));
+    const outs = ['time', 'speed loss', 'vibration Mz', 'bumpiness', 'tilt', 'obstacle distance', 'new area', 'energy (modelled)'];
+    const rowH = 30; const H = outs.length * rowH + 34; const [svg, W] = svgIn(el, H);
+    const m = { t: 6, r: 12, b: 30, l: d3.max(outs, o => textW(svg, o)) + 14 };
+    const ext = d3.extent(rows.flatMap(r => [r.lo, r.hi, 0]));
+    const x = d3.scaleLinear([Math.min(-5, ext[0] * 1.1), Math.max(5, ext[1] * 1.1)], [m.l, W - m.r]).nice();
+    const y = d3.scaleBand(outs, [m.t, H - m.b]).padding(0.2);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(v => `${v > 0 ? '+' : ''}${v}%`).tickSize(-(H - m.b - m.t))).call(axisStyle).call(s => s.select('.domain').remove());
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', css('--cds-chart-reference')).attr('stroke-width', 1.5);
+    svg.append('g').selectAll('text').data(outs).join('text').attr('x', m.l - 8).attr('y', o => y(o) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .attr('text-anchor', 'end').attr('fill', css('--color-fg')).style('font-size', 'var(--cds-font-size-caption)').text(o => o);
+    const off = (mdl) => (mdl === models[0] ? -5 : 5);
+    const g = svg.append('g').selectAll('g').data(rows).join('g')
+      .on('mousemove', (ev, r) => showTip(el, ev, [[`${r.out}, ${r.model === models[0] ? 'DINOv2' : 'ResNet18'} + speed`],
+        ['error vs speed-only', `${r.pct > 0 ? '+' : ''}${fmt2(r.pct)}%`], ['95% interval', `${fmt2(r.lo)}% to ${fmt2(r.hi)}%`],
+        ['verdict', r.hi < 0 ? 'better than speed-only' : 'no clear gain']]))
+      .on('mouseleave', () => hideTip(el));
+    g.append('line').attr('x1', r => x(r.lo)).attr('x2', r => x(r.hi)).attr('y1', r => y(r.out) + y.bandwidth() / 2 + off(r.model))
+      .attr('y2', r => y(r.out) + y.bandwidth() / 2 + off(r.model)).attr('stroke', r => C()[models.indexOf(r.model)]).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('circle').attr('cx', r => x(r.pct)).attr('cy', r => y(r.out) + y.bandwidth() / 2 + off(r.model)).attr('r', 4.5)
+      .attr('fill', r => C()[models.indexOf(r.model)]).attr('stroke', css('--color-panel')).attr('stroke-width', 1.5);
+  }
+
+  function drawShade() {
+    const el = document.getElementById('shade-chart'); const d = dash.data('shading');
+    if (d.status !== 'ok') return failed(el, d.status);
+    ready(el);
+    const rows = d.data.map(r => ({ seg: r.segment, lane: r.lane, b: +r.brightness, g: +r.grade_deg, e: +r.energy_J }));
+    const H = 240; const [svg, W] = svgIn(el, H);
+    const m = { t: 8, r: 10, b: 34, l: 0 };
+    const x = d3.scaleLinear(d3.extent(rows, r => r.b), [0, 1]).nice();
+    const y = d3.scaleLinear(d3.extent(rows, r => r.g), [H - m.b, m.t]).nice();
+    m.l = textW(svg, '-8') + 34; x.range([m.l, W - m.r]);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0)).call(axisStyle);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r))).call(axisStyle).call(s => s.select('.domain').remove());
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r.b)).attr('cy', r => y(r.g)).attr('r', 4)
+      .attr('fill', C()[0]).attr('fill-opacity', 0.65).attr('stroke', css('--color-panel')).attr('stroke-width', 1)
+      .on('mousemove', (ev, r) => showTip(el, ev, [[`${r.lane}, segment`], ['brightness', fmt2(r.b)], ['slope', `${fmt2(r.g)}°`], ['energy', `${d3.format(',.0f')(r.e)} J`]]))
+      .on('mouseleave', () => hideTip(el));
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').attr('fill', css('--color-fg-muted'))
+      .style('font-size', 'var(--cds-font-size-caption)').text('patch brightness (0–255)');
+    svg.append('text').attr('transform', `translate(10,${(H - m.b + m.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('fill', css('--color-fg-muted'))
+      .style('font-size', 'var(--cds-font-size-caption)').text('slope driven (°)');
+  }
+
+  function hbar(id, key, fmt, maxV, note) {
+    const el = document.getElementById(id); const d = dash.data('explorer_summary');
+    if (d.status !== 'ok') return failed(el, d.status);
+    ready(el);
+    const rows = d.data;
+    const names = { B1: 'B1 plain', B3: 'B3 aerial-safe', B4: 'B4 resource-aware' };
+    const H = 3 * 36 + 10; const [svg, W] = svgIn(el, H); el.style.minHeight = `${H}px`;
+    const lw = d3.max(rows, r => textW(svg, names[r.explorer])) + 12;
+    const vw = d3.max(rows, r => textW(svg, fmt(r))) + 10;
+    const x = d3.scaleLinear([0, maxV(rows)], [lw, W - vw]);
+    const y = d3.scaleBand(rows.map(r => r.explorer), [4, H - 6]).padding(0.3);
+    const g = svg.selectAll('g').data(rows).join('g');
+    g.append('text').attr('x', lw - 8).attr('y', r => y(r.explorer) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .attr('fill', css('--color-fg')).style('font-size', 'var(--cds-font-size-caption)').text(r => names[r.explorer]);
+    g.append('rect').attr('x', lw).attr('y', r => y(r.explorer)).attr('height', Math.min(24, y.bandwidth())).attr('rx', 4)
+      .attr('width', r => Math.max(2, x(+r[key]) - lw)).attr('fill', r => r.explorer === 'B4' ? C()[0] : css('--cds-chart-muted'));
+    g.append('text').attr('x', r => Math.max(lw + 2, x(+r[key])) + 6).attr('y', r => y(r.explorer) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .attr('fill', css('--color-fg')).style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums').text(r => fmt(r));
+  }
+
+  function drawElev() {
+    const tb = document.getElementById('elev-body'); const d = dash.data('elev');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach(r => {
+      const tr = document.createElement('tr');
+      [r.lane, r.driven_height_range_m, r.map_height_range_m, r.error_rmse_m].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function fillText() {
+    const d = dash.data('explorer_summary');
+    document.querySelectorAll('#takeaway [data-source="explorer_summary"]').forEach(b => {
+      if (d.status !== 'ok') return;
+      b.classList.remove('dash-skeleton');
+      const p = b.dataset.where.split('=')[1]; const r = d.data.find(x => x.explorer === p);
+      b.textContent = r ? String(r[b.dataset.field]) : '—';
+    });
+  }
+
+  dash.onData(() => {
+    drawSpeed(); drawVib(); drawCells(); drawPred(); drawShade(); drawElev(); fillText();
+    hbar('ret-chart', 'returned', r => `${r.returned} of ${r.missions}`, rows => d3.max(rows, r => r.missions));
+    hbar('water-chart', 'water_missions', r => `${r.water_missions} of ${r.missions}`, rows => d3.max(rows, r => r.missions));
+    hbar('eff-chart', 'median_area_per_kJ', r => `${d3.format('.1f')(r.median_area_per_kJ)} m²/kJ`, rows => d3.max(rows, r => r.median_area_per_kJ));
+  });
+})();
+</script>
