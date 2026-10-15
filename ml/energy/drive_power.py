@@ -27,17 +27,19 @@ G = 9.81
 
 # Rolling-resistance coefficient per surface: midpoints of published ranges for pneumatic tyres
 # (Wong, Theory of Ground Vehicles, 4th ed., Table 1.2-type ranges; asphalt 0.01-0.02, gravel 0.02-0.05,
-# grass/turf 0.05-0.1, loose rock/rough 0.08-0.15). Not measured on a Husky.
+# grass/turf 0.05-0.1, loose rock/rough 0.08-0.15, sand: firm 0.06-0.1, loose 0.15-0.3). Not measured on a Husky.
 CRR_LITERATURE = {
     'smooth': 0.015, 'asphalt': 0.015, 'concrete': 0.015,
     'fine_gravel': 0.035, 'gravel': 0.035, 'dirt': 0.04,
     'grass': 0.075, 'coarse_rock': 0.11, 'forest_floor': 0.08,
+    'sand': 0.12,   # between firm (0.06-0.1) and loose (0.15-0.3) sand; added 2026-10-15 (Lake beach lanes)
 }
 # Lateral friction for skid-steer turning (tyre on ground); literature 0.4-0.8. Not measured on a Husky.
 MU_LAT_LITERATURE = {
     'smooth': 0.7, 'asphalt': 0.7, 'concrete': 0.7,
     'fine_gravel': 0.6, 'gravel': 0.6, 'dirt': 0.55,
     'grass': 0.5, 'coarse_rock': 0.65, 'forest_floor': 0.5,
+    'sand': 0.5,
 }
 UNKNOWN_SURFACE = 'unknown'
 CRR_UNKNOWN = 0.05       # mid of all ranges; flagged per sample

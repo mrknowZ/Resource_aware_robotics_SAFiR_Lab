@@ -47,3 +47,11 @@ def test_unknown_surface_is_flagged_not_hidden():
 def test_bad_time_stamps_rejected():
     with pytest.raises(ValueError):
         motion_from_pose([0, 1, 1], [0, 1, 2], [0, 0, 0], [0, 0, 0], [0, 0, 0])
+
+
+def test_every_lake_surface_has_constants():
+    # 2026-10-15: 'sand' was missing and silently used the unknown-surface default
+    from ml.energy.drive_power import CRR_LITERATURE, MU_LAT_LITERATURE
+    for s in ('sand', 'grass', 'smooth', 'fine_gravel', 'coarse_rock'):
+        assert s in CRR_LITERATURE and s in MU_LAT_LITERATURE
+    assert CRR_LITERATURE['sand'] > CRR_LITERATURE['grass']

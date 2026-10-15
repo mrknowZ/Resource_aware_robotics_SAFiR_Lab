@@ -1,6 +1,6 @@
 # [Battery & synth()] Cluster
 
-> 64 nodes · cohesion 0.06
+> 65 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -10,10 +10,10 @@
 - [synth()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L18) (11 connections)
 - [BatteryParams](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L33) (10 connections)
 - [simulate()](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L52) (9 connections)
-- [mechanical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L112) (8 connections)
+- [mechanical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L114) (8 connections)
 - [battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L1) (8 connections)
-- [motion_from_pose()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L84) (7 connections)
-- [test_drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_drive_power.py#L1) (7 connections)
+- [test_drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_drive_power.py#L1) (8 connections)
+- [motion_from_pose()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L86) (7 connections)
 - [Terrain-cost self-supervised labels (sim-agnostic).  Shared by the HERCULES UAV-](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py#L1) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L72) (7 connections)
 - [.soc_from_ocv()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L65) (5 connections)
@@ -25,11 +25,11 @@
 - [test_step_mech_uses_power_split()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L92) (5 connections)
 - [.step_mech()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L140) (4 connections)
 - [get_params()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L250) (4 connections)
-- [.placeholders()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L57) (4 connections)
+- [.placeholders()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L59) (4 connections)
 - [drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L1) (4 connections)
 - [test_coulomb_counting_and_energy()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L46) (4 connections)
 - [test_cutoff_latches_depleted()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L65) (4 connections)
-- *... and 39 more nodes in this community*
+- *... and 40 more nodes in this community*
 
 ## Class Diagram
 
@@ -77,7 +77,7 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 164 (62%)
+- EXTRACTED: 166 (62%)
 - INFERRED: 102 (38%)
 - AMBIGUOUS: 0 (0%)
 

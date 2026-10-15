@@ -537,10 +537,10 @@ sequenceDiagram
     P113-->>- P1: return
     P1->>+ P4: calls
     P4-->>- P1: return
-    P1->>+ P114: calls
-    P114-->>- P1: return
     P1->>+ P5: calls
     P5-->>- P1: return
+    P1->>+ P114: calls
+    P114-->>- P1: return
     P1->>+ P115: calls
     P115-->>- P1: return
     P1->>+ P116: calls

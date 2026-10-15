@@ -1,0 +1,355 @@
+{
+ "study": "sim_readings_lake_20261014",
+ "domain": "sim",
+ "map": "/Game/Brushify/Maps/Forest/Lake_Showcase",
+ "robot": "simulated Husky (CPHusky); see docs/reference/HUSKY_SIM_REFERENCE.md",
+ "speeds_mps": [
+  0.5,
+  0.7,
+  0.85
+ ],
+ "speed_note": "simulated Husky governor ~0.85 m/s (real A200: 1.0 m/s)",
+ "drives": [
+  {
+   "name": "ls_L1_v050_r1",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L1_v070_r1",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L1_v085_r1",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L2_v050_r1",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L2_v070_r1",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L2_v085_r1",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L3_v050_r1",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L3_v070_r1",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L3_v085_r1",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L4_v050_r1",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L4_v070_r1",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L4_v085_r1",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L5_v050_r1",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L5_v070_r1",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L5_v085_r1",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L6_v050_r1",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L6_v070_r1",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L6_v085_r1",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L7_v050_r1",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L7_v070_r1",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L7_v085_r1",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L8_v050_r1",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.5,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L8_v070_r1",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.7,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L8_v085_r1",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.85,
+   "repeat": 1
+  },
+  {
+   "name": "ls_L1_v050_r2",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L1_v070_r2",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L1_v085_r2",
+   "lane": "L1",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L2_v050_r2",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L2_v070_r2",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L2_v085_r2",
+   "lane": "L2",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L3_v050_r2",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L3_v070_r2",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L3_v085_r2",
+   "lane": "L3",
+   "area": "east",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L4_v050_r2",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L4_v070_r2",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L4_v085_r2",
+   "lane": "L4",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L5_v050_r2",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L5_v070_r2",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L5_v085_r2",
+   "lane": "L5",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L6_v050_r2",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L6_v070_r2",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L6_v085_r2",
+   "lane": "L6",
+   "area": "west",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L7_v050_r2",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L7_v070_r2",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L7_v085_r2",
+   "lane": "L7",
+   "area": "beach",
+   "v_ref": 0.85,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L8_v050_r2",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.5,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L8_v070_r2",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.7,
+   "repeat": 2
+  },
+  {
+   "name": "ls_L8_v085_r2",
+   "lane": "L8",
+   "area": "beach",
+   "v_ref": 0.85,
+   "repeat": 2
+  }
+ ],
+ "controller": "speed_command_smooth (signed PI, filtered API brake; --smooth-brake) on the api-brake plugin a1d5f739; tests bt_*_smooth 2026-10-15",
+ "previous_sets": [
+  "runs_nobrake/ (no brake: speed not held on flat/downhill)",
+  "runs_chatter/ (bang-bang api brake: Mz invalid at 0.5/0.7)"
+ ]
+}

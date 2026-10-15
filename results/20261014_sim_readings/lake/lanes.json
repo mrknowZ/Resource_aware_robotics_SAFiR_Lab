@@ -1,0 +1,166 @@
+{
+ "candidates_kept": 43,
+ "lanes": [
+  {
+   "name": "E17",
+   "area": "east",
+   "start": [
+    -33.63,
+    63.88
+   ],
+   "end": [
+    -33.56,
+    92.01
+   ],
+   "length_m": 28.1,
+   "surface": {
+    "sand": 0.17,
+    "grass": 0.83
+   },
+   "min_water_dist_m": 4.1,
+   "clearance_m": null,
+   "lane": "L1"
+  },
+  {
+   "name": "E5",
+   "area": "east",
+   "start": [
+    -21.68,
+    58.63
+   ],
+   "end": [
+    -23.21,
+    86.2
+   ],
+   "length_m": 27.6,
+   "surface": {
+    "sand": 0.01,
+    "grass": 0.98
+   },
+   "min_water_dist_m": 8.8,
+   "clearance_m": null,
+   "lane": "L2"
+  },
+  {
+   "name": "C3",
+   "area": "east",
+   "start": [
+    15.77,
+    -44.14
+   ],
+   "end": [
+    26.23,
+    -19.2
+   ],
+   "length_m": 27.0,
+   "surface": {
+    "sand": 0.0,
+    "grass": 1.0
+   },
+   "min_water_dist_m": 31.5,
+   "clearance_m": null,
+   "lane": "L3"
+  },
+  {
+   "name": "W1",
+   "area": "west",
+   "start": [
+    1.64,
+    -144.76
+   ],
+   "end": [
+    5.55,
+    -119.97
+   ],
+   "length_m": 25.1,
+   "surface": {
+    "sand": 0.0,
+    "grass": 1.0
+   },
+   "min_water_dist_m": 26.5,
+   "clearance_m": null,
+   "lane": "L4"
+  },
+  {
+   "name": "W2",
+   "area": "west",
+   "start": [
+    -1.85,
+    -138.2
+   ],
+   "end": [
+    0.12,
+    -112.19
+   ],
+   "length_m": 26.1,
+   "surface": {
+    "sand": 0.0,
+    "grass": 1.0
+   },
+   "min_water_dist_m": 21.8,
+   "clearance_m": null,
+   "lane": "L5"
+  },
+  {
+   "name": "W3",
+   "area": "west",
+   "start": [
+    7.31,
+    -140.61
+   ],
+   "end": [
+    14.01,
+    -115.93
+   ],
+   "length_m": 25.6,
+   "surface": {
+    "sand": 0.0,
+    "grass": 1.0
+   },
+   "min_water_dist_m": 31.6,
+   "clearance_m": null,
+   "lane": "L6"
+  },
+  {
+   "name": "beach1",
+   "area": "beach",
+   "start": [
+    -25.342158117338414,
+    56.50696576123522
+   ],
+   "end": [
+    -42.239017353071056,
+    74.93238700385099
+   ],
+   "length_m": 25.0,
+   "surface": {
+    "sand": 1.0,
+    "grass": 0.0
+   },
+   "min_water_dist_m": 3.5,
+   "clearance_m": null,
+   "lane": "L7"
+  },
+  {
+   "name": "beach2",
+   "area": "beach",
+   "start": [
+    -4.842158117338414,
+    15.756965761235222
+   ],
+   "end": [
+    -8.085699899196124,
+    -9.031729983183105
+   ],
+   "length_m": 25.0,
+   "surface": {
+    "sand": 1.0,
+    "grass": 0.0
+   },
+   "min_water_dist_m": 3.0,
+   "clearance_m": null,
+   "lane": "L8"
+  }
+ ],
+ "sand_lane_rule": "water margin 2.0 m (user approved 2 m instead of 3 m, 2026-10-15)"
+}

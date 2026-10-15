@@ -24,6 +24,10 @@ targets >= 0.84 m/s, so past gate results at 0.9 m/s are unchanged.
 lane_reference: the reference point of a heading-hold drive, i.e. the projection of the vehicle position on the straight
 line from the start along the held heading, and the signed cross-track distance (NED: + = right of the heading).
 
+api_brake (2026-10-15): with the plugin branch api-brake (HERCULES54 a1d5f739) the API brake field reaches Chaos.
+Then over speed the command is throttle = min_throttle (0.02 by default, never exactly 0) plus a POSITIVE brake
+min(max_brake, brake_kp * excess), so the vehicle slows without the negative-throttle hard stops.
+
 Plain math, no simulator imports; tests in scripts/tests/test_drive_control.py.
 """
 import math
@@ -32,19 +36,40 @@ FEEDFORWARD = 0.35
 
 
 def speed_command(v_ref, v, integ, dt, kp=0.55, ki=0.0, max_throttle=0.85, brake_kp=0.0, brake_deadband=0.05,
-                  max_brake=1.0, feedforward=FEEDFORWARD, min_throttle=None):
-    """Return (throttle to send, effective brake, integ) for target speed v_ref and measured speed v (m/s).
+                  max_brake=1.0, feedforward=FEEDFORWARD, min_throttle=None, api_brake=False):
+    """Return (throttle to send, brake, integ) for target speed v_ref and measured speed v (m/s).
 
-    Brake mode (brake_kp > 0) sends braking as a negative throttle; the effective brake is then -throttle."""
+    Brake mode (brake_kp > 0) sends braking as a negative throttle; the effective brake is then -throttle.
+    With api_brake=True the brake is sent in the API brake field instead and the throttle stays at its floor."""
     excess = v - v_ref - brake_deadband
+    low = min_throttle if min_throttle is not None else (0.02 if brake_kp > 0 else 0.0)
     if brake_kp > 0 and excess > 0:
         b = min(max_brake, brake_kp * excess)
-        return -b, b, integ
+        return (max(low, 0.0), b, integ) if api_brake else (-b, b, integ)
     e = v_ref - v
     if ki > 0:
         integ = max(-0.5 / ki, min(0.5 / ki, integ + e * dt))
-    low = min_throttle if min_throttle is not None else (0.02 if brake_kp > 0 else 0.0)
     return max(low, min(max_throttle, kp * e + ki * integ + feedforward)), 0.0, integ
+
+
+def speed_command_smooth(v_ref, v, state, dt, kp=0.6, ki=0.5, feedforward=0.1, min_throttle=0.02, brake_gain=1.0,
+                         max_throttle=0.85, max_brake=0.6, tau=0.3):
+    """Chatter-free speed control for the api-brake plugin (2026-10-15). One signed command
+    u = feedforward + kp*e + ki*I (e = v_ref - v, integral clamped to +-1/ki and never frozen);
+    u >= min_throttle -> throttle u, brake 0; u < min_throttle -> throttle min_throttle, brake brake_gain*(min_throttle-u).
+    Both outputs pass a first-order low-pass (time constant tau s), so the brake rises and falls smoothly instead of
+    toggling every tick (the bang-bang api_brake mode toggled ~12 times per second at 0.5-0.7 m/s and the jolts raised
+    Mz about 11x; docs/knowledge_base/simulator.md). state = (integ, throttle_f, brake_f); returns (throttle, brake, state)."""
+    integ, thr_f, brk_f = state
+    e = v_ref - v
+    integ = max(-1.0 / ki, min(1.0 / ki, integ + e * dt)) if ki > 0 else 0.0
+    u = feedforward + kp * e + ki * integ
+    thr = min(max_throttle, max(min_throttle, u))
+    brk = min(max_brake, max(0.0, brake_gain * (min_throttle - u)))
+    a = dt / (tau + dt) if tau > 0 else 1.0
+    thr_f += a * (thr - thr_f)
+    brk_f += a * (brk - brk_f)
+    return max(min_throttle, thr_f), brk_f, (integ, thr_f, brk_f)
 
 
 def gate_speed_floor(target_speed=None):

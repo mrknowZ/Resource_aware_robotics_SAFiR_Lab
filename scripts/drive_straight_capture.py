@@ -54,7 +54,7 @@ from pathlib import Path
 
 sys.path.append("/home/holetown/hercules_ws/HERCULES54/PythonClient")
 import hercules_cosysairsim as airsim
-from drive_control import lane_reference, speed_command
+from drive_control import lane_reference, speed_command, speed_command_smooth
 import gimbal
 
 DRONE_KP, DRONE_VMAX, DRONE_DEADBAND, DRONE_SMOOTH = 0.8, 5.0, 0.35, 0.30
@@ -191,6 +191,12 @@ def main():
                          "integral frozen; otherwise throttle >= 0.02, never exactly 0 (a hard stop on this vehicle). "
                          "0 = never brake (default; the controller of every capture before 2026-10-01)")
     ap.add_argument("--brake-deadband", type=float, default=0.05, help="m/s above the target before braking")
+    ap.add_argument("--smooth-brake", action="store_true",
+                    help="chatter-free signed PI speed control with a filtered API brake (drive_control."
+                         "speed_command_smooth; needs the api-brake plugin). Overrides --brake-kp/--api-brake")
+    ap.add_argument("--api-brake", action="store_true",
+                    help="send the brake in the API brake field (needs the HERCULES54 api-brake plugin build) with the "
+                         "throttle kept at its floor, instead of as a negative throttle")
     ap.add_argument("--min-throttle", type=float, default=None,
                     help="throttle floor; default 0.02 with --brake-kp > 0 and 0 without. With the brake off a floor "
                          "(e.g. 0.02) keeps the PI from sending exactly 0 (a hard stop) on slow uphill/flat drives, "
@@ -409,6 +415,7 @@ def main():
     dvx = dvy = 0.0
     last_glide = 0.0
     speed_int = 0.0
+    smooth_state = (0.0, 0.0, 0.0)   # speed_command_smooth: (integral, filtered throttle, filtered brake)
     stuck_ref = [time.time(), start_xy[0], start_xy[1]]
     stuck_reason = None
     nimg = seen = 0
@@ -442,11 +449,14 @@ def main():
             # label windows were rejected for > +-20% change); brakes only with --brake-kp > 0
             thr, brk, speed_int = speed_command(
                 a.target_speed, spd, speed_int, dt, kp=a.throttle_kp, ki=a.throttle_ki, max_throttle=a.max_throttle,
-                brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake, min_throttle=a.min_throttle)
+                brake_kp=a.brake_kp, brake_deadband=a.brake_deadband, max_brake=a.max_brake, min_throttle=a.min_throttle,
+                api_brake=a.api_brake)
+            if a.smooth_brake:
+                thr, brk, smooth_state = speed_command_smooth(a.target_speed, spd, smooth_state, dt)
             if a.fixed_throttle is not None:     # open loop (outcome plan Step 3): no speed control at all
                 thr, brk = a.fixed_throttle, 0.0
             # HERCULES skid-steer: the API brake field is ignored; braking = negative throttle (brk = -thr then)
-            ctl.throttle, ctl.brake = thr, 0.0
+            ctl.throttle, ctl.brake = thr, (brk if (a.api_brake or a.smooth_brake) else 0.0)
             ctl.handbrake = False
             car.setCarControls(ctl, "Husky1")
             # control log, every tick, on the pose log's clock: reference, commands, reported state, collisions
@@ -683,7 +693,7 @@ def main():
             "drone_update_s": a.drone_update_s, "drone_vmax_m_s": a.drone_vmax,
             "reverse_at_m": a.reverse_at_m,
             "throttle_kp": a.throttle_kp, "throttle_ki": a.throttle_ki,
-            "brake_kp": a.brake_kp, "brake_deadband_m_s": a.brake_deadband, "max_brake": a.max_brake,
+            "brake_kp": a.brake_kp, "api_brake": a.api_brake, "smooth_brake": a.smooth_brake, "brake_deadband_m_s": a.brake_deadband, "max_brake": a.max_brake,
             "brake_mode": ("negative throttle (HERCULES skid-steer: the API brake is ignored), throttle floor "
                            f"{0.02 if a.min_throttle is None else a.min_throttle:g}" if a.brake_kp > 0 else
                            "none (never brakes), throttle floor "

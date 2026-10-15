@@ -381,3 +381,81 @@
   `CEF GPU acceleration disabled`.
 - **Evidence:** `~/hercules_ws/launcher_logs/20261013_105136_54.log`, `20261013_221954_54-browser.log`,
   `20261013_223251_54.log`.
+
+### Brushify Woodland: closed canopy and fog, unusable for nadir drone images (2026-10-14)
+- **What happened:** the simulator runs on `/Game/Brushify/Maps/Forest/Woodland`, but every top-down survey shows
+  only treetops and haze. This held at the spawn (60 m) and at N/S/E/W 150 m out (100 m): no ground was visible.
+- **Other facts:**
+  - the Husky lands at the spawn (drop 0.9 m) and drives (3.18 m test);
+  - parked IMU rate is 45.6/s (the capture gate is ≥ 33; the pre-drive wait is ≥ 45), with the GPU at 93 % on
+    foliage.
+- **Why it matters:** the supervisor's input is the drone view of the ground the robot drives on. Under the canopy
+  the drone patch shows leaves, not terrain.
+- **Evidence:** `experiments/20261014_woodland_survey/C/`, `experiments/20261014_woodland_wide_survey/{N,S,E,W}/`.
+
+### Brushify Lake_Showcase: open ground, usable (2026-10-14)
+- Survey at 80 m, centre and ±100 m N/S/E/W (`experiments/20261014_lake_survey/`):
+  - the centre, E and W show open terrain (rocky/grassy slopes, a sandy shore, scattered small trees) beside a lake;
+  - N and S are mostly water;
+  - the lighting is dim (low sun).
+- The Husky lands at the spawn (z 1.02). Parked IMU rate is 60.6/s, GPU 88 %.
+
+### Simulated Husky runs away downhill: speed targets cannot be held on a −4 % slope (2026-10-14)
+- **What happened:** on Lake_Showcase lane L6 (−4.2 % grade), all six drives (targets 0.5/0.7/0.85 m/s) ran at
+  ≈ 1.34–1.36 m/s and failed the ground-vs-reported speed gate.
+- **Cause:** the CPHusky governor only cuts engine torque; the API brake is ignored and `--brake-kp 0` sends no
+  negative throttle. A 500 kg vehicle with no rolling resistance therefore accelerates down a mild slope
+  (`docs/reference/HUSKY_SIM_REFERENCE.md`).
+- **Consequence:** downhill speed loss / time readings describe this simulator, not a real Husky. Keep the drives as
+  flagged outcomes; do not drop them.
+- **Possible fix (untested):** braking through negative throttle (`--brake-kp > 0`; earlier brake mode limit-cycled
+  at low speeds), or downhill lanes driven uphill only.
+- **Evidence:** `results/20261014_sim_readings/lake/runs/20261015_014352/`, captures `experiments/20261014_*_lk_L6_*`.
+
+### FIXED: the simulated Husky now brakes (API brake honoured; `--api-brake`) (2026-10-15)
+- **Problem:** without a brake the simulated Husky held a target speed only uphill. On flat and downhill lanes of
+  Lake_Showcase, targets of 0.5–0.85 m/s gave 0.94–1.38 m/s, so the speed input was not really varied.
+- **Cause:** `SkidVehiclePawnApi::updateMovement` always set the API brake to 0; braking existed only as a negative
+  throttle, which causes hard stops (`capture.md`).
+- **Fix:**
+  - HERCULES54 branch `api-brake` (commit `a1d5f739`, on top of substep-energy): if not handbraking, apply
+    `max(negative-throttle brake, clamp(controls.brake, 0, 1))`.
+  - Deployed with `results/20261014_sim_readings/brake_fix/deploy_api_brake.sh` (8 s incremental build; .so md5
+    `b017121f…`, stamp updated). Backup of the previous build: `~/hercules_ws/backup_plugin_20261015_substep/`.
+  - Controller: `drive_control.speed_command(api_brake=True)` keeps the throttle at 0.02 and sends a positive brake
+    `min(max_brake, brake_kp × excess)`. Flags `--api-brake` in `drive_straight_capture.py` and
+    `tt_capture_run.py`. Tests in `scripts/tests/test_drive_control.py`.
+- **Evidence (target 0.5 m/s):**
+
+  | Lane | Before (no brake) | brake kp 1.0 | brake kp 0.5 (chosen) |
+  |---|---|---|---|
+  | L6 downhill | 1.36 | median 0.50, p10–p90 0.32–0.64, gate fail | median 0.55, p10–p90 0.42–0.64, gates pass |
+  | L4 flat | 0.94 | — | median 0.55, p10–p90 0.43–0.64, gates pass |
+
+  Captures: `experiments/20261015_01*_bt_*`.
+- **Remaining:** the speed sits about 0.05 above target (the brake deadband) and oscillates by about ±0.1 m/s.
+
+### Brake chatter contaminates vibration labels at 0.5 and 0.7 m/s (2026-10-15)
+- **What happened:** in the braked Lake set (`results/20261014_sim_readings/lake/runs/20261015_053326/`, 48 drives)
+  the speed is held (0.53/0.72/0.87 for 0.5/0.7/0.85), but cruise Mz is 0.19–0.28 at 0.5/0.7 m/s against 0.017 at
+  0.85 m/s.
+- **Cause:** bang-bang control. The brake toggles about 12 times per second (control tick 51 ms) at 0.5/0.7 m/s:
+  feed-forward throttle 0.35 → overspeed → brake → release → throttle again. Those jolts are what the IMU measures.
+  At 0.85 m/s the brake toggles only 0.8 times per second.
+- **How it was found:** the integrity check (Mz falling with speed is implausible). On the same lane and speed
+  (L1, 0.73 m/s), Mz is 0.0135 without the brake against 0.149 with it. At 0.85 m/s the two agree (0.021 / 0.025).
+- **Consequence:** in the braked set, Mz and Mω at 0.5/0.7 m/s are controller artefacts and must not be used as
+  terrain labels. T, speed, area, d_min and the modelled energy from pose speed are usable (energy includes the
+  chatter accelerations).
+- **Fix (2026-10-15):** `drive_control.speed_command_smooth` (`--smooth-brake`).
+  - One signed PI command (feed-forward 0.1, kp 0.6, ki 0.5, integral never frozen). Its positive part is the
+    throttle (floor 0.02); its negative part is a brake (gain 1, max 0.6). Both are low-pass filtered (τ 0.3 s).
+  - Live tests at 0.5 m/s (`experiments/20261015_*_bt_*_smooth_01_capture`):
+
+    | Lane | Speed median | Brake switches | Cruise Mz | Gates |
+    |---|---|---|---|---|
+    | L4 flat | 0.50 | 0.99/s | 0.0049 | pass |
+    | L6 downhill | 0.51 | 0.95/s | 0.026 | pass |
+
+    With the chattering brake, Mz was ≈ 0.25.
+  - All 48 Lake drives were re-run with it. The chattering set is kept in `lake/runs_chatter/`.

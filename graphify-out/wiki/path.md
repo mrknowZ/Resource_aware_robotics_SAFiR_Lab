@@ -14,8 +14,8 @@ sequenceDiagram
     participant P5 as build()
     participant P6 as load_dino_costmap()
     participant P7 as prepare()
-    participant P8 as read()
-    participant P9 as main()
+    participant P8 as main()
+    participant P9 as read()
     participant P10 as run()
     participant P11 as analyze_capture()
     participant P12 as main()
@@ -828,8 +828,8 @@ sequenceDiagram
     P0-->>- P1: return
     P1->>+ P7: calls
     P7-->>- P1: return
-    P1->>+ P9: calls
-    P9-->>- P1: return
+    P1->>+ P8: calls
+    P8-->>- P1: return
     P1->>+ P234: calls
     P234-->>- P1: return
     P1->>+ P19: calls
@@ -1362,8 +1362,8 @@ sequenceDiagram
 - [[convert()]] `INFERRED`
 - [[build()]] `INFERRED`
 - [[load_dino_costmap()]] `INFERRED`
-- [[read()]] `INFERRED`
 - [[main()]] `INFERRED`
+- [[read()]] `INFERRED`
 - [[run()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[train()]] `INFERRED`

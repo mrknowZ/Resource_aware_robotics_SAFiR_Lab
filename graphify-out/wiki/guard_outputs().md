@@ -52,8 +52,8 @@ sequenceDiagram
     participant P43 as read_table()
     participant P44 as build()
     participant P45 as load_dino_costmap()
-    participant P46 as read()
-    participant P47 as main()
+    participant P46 as main()
+    participant P47 as read()
     participant P48 as run()
     participant P49 as analyze_capture()
     participant P50 as main()
@@ -871,8 +871,8 @@ sequenceDiagram
     P4-->>- P0: return
     P0->>+ P5: calls
     P5-->>- P0: return
-    P0->>+ P47: calls
-    P47-->>- P0: return
+    P0->>+ P46: calls
+    P46-->>- P0: return
     P0->>+ P261: calls
     P261-->>- P0: return
     P0->>+ P56: calls

@@ -1,5 +1,7 @@
 """Tests for scripts/drive_control.py (pure control helpers of drive_straight_capture.py)."""
 import math
+
+import numpy as np
 import random
 import sys
 from pathlib import Path
@@ -66,3 +68,40 @@ def test_gate_reported_speed_floor_scales_with_the_target():
     assert math.isclose(dc.gate_reported_speed(printed, 0.5), 0.49)   # the old fixed 0.5 floor gave 0.6
     assert math.isclose(dc.gate_reported_speed(printed), 0.6)
     assert dc.gate_reported_speed([0.1, 0.2], 0.9) is None
+
+
+def test_api_brake_keeps_throttle_floor_and_sends_positive_brake():
+    # 2026-10-15 api-brake plugin: over speed -> throttle stays at its floor (never 0, never negative), brake > 0
+    thr, brk, integ = dc.speed_command(0.5, 0.9, 0.1, 0.05, ki=0.3, brake_kp=1.0, max_brake=0.5, api_brake=True)
+    assert thr == 0.02 and math.isclose(brk, 0.35) and integ == 0.1       # integral frozen while braking
+    thr, brk, _ = dc.speed_command(0.5, 3.0, 0.0, 0.05, brake_kp=1.0, max_brake=0.5, api_brake=True)
+    assert thr == 0.02 and brk == 0.5                                       # clipped at max_brake
+    # under speed: identical to the PI path of brake mode
+    a = dc.speed_command(0.5, 0.3, 0.0, 0.05, ki=0.3, brake_kp=1.0, api_brake=True)
+    b = dc.speed_command(0.5, 0.3, 0.0, 0.05, ki=0.3, brake_kp=1.0)
+    assert a == b and a[1] == 0.0
+    # api_brake without brake_kp never brakes (the default controller is unchanged)
+    assert dc.speed_command(0.5, 3.0, 0.0, 0.05, api_brake=True)[1] == 0.0
+
+
+def test_smooth_brake_has_no_chatter_on_a_simulated_frictionless_cart():
+    # explicitly synthetic: 500 kg cart, no rolling resistance, slight downhill; throttle/brake forces in N
+    v, state, dt = 0.0, (0.0, 0.0, 0.0), 0.05
+    brakes, speeds = [], []
+    for k in range(1200):                                    # 60 s
+        thr, brk, state = dc.speed_command_smooth(0.5, v, state, dt)
+        f = 1500 * thr - 4000 * brk * (1 if v > 0 else 0) + 500 * 9.81 * 0.02   # 2 % downhill
+        v = max(0.0, v + f / 500 * dt)
+        brakes.append(brk); speeds.append(v)
+    b = np.array(brakes[400:]); s = np.array(speeds[400:])
+    on = b > 1e-3
+    switches = np.sum(on[1:] != on[:-1]) / (len(b) * dt)
+    assert abs(np.median(s) - 0.5) < 0.05 and switches < 1.0      # holds speed, brake does not toggle
+    assert np.all(np.diff(b) <= 0.2)                              # filtered: no step changes
+
+
+def test_smooth_outputs_bounded():
+    state = (0.0, 0.0, 0.0)
+    for v in (0.0, 0.5, 2.0, 5.0):
+        thr, brk, state = dc.speed_command_smooth(0.5, v, state, 0.05)
+        assert 0.02 <= thr <= 0.85 and 0.0 <= brk <= 0.6
