@@ -13,6 +13,8 @@ RViz (frame `lake_map`, x = north, y = west; `rae explore rviz`):
   /explore/candidates  frontier goals + candidate paths, coloured by score (yellow best ... purple worst), grey rejected
   /explore/chosen      the path chosen this decision (thick)
   /explore/robot       the robot; /explore/trail its driven track; /explore/info battery / area / decision text
+  /explore/inputs      image: how the inputs (survey view, path, speed) go through the model to the outputs, for the
+                       chosen candidate (also saved as inputs_decKK.png in the run folder)
 Policies (ml/exploration/explorer.py): B1 geometry only (water looks free), B3 + aerial risk gate, B4 + utility and
 return reserve. Energy is MODELLED (Husky A200 battery model). The world map is the Lake_Showcase survey world
 (results/20261015_explorer/world.npz, rebuild with build_world.py).
@@ -36,7 +38,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from ml.exploration.explorer import decide  # noqa: E402
+from ml.exploration.explorer import DEFAULT_W, SCALE, decide  # noqa: E402
+from ml.exploration.input_sheet import SurveyImagery, render  # noqa: E402
 from ml.exploration.planner import dijkstra, extract, path_outcomes  # noqa: E402
 from ml.exploration.world import World  # noqa: E402
 
@@ -45,6 +48,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile  # noqa: E402
 from geometry_msgs.msg import Point  # noqa: E402
 from std_msgs.msg import ColorRGBA  # noqa: E402
 from visualization_msgs.msg import Marker, MarkerArray  # noqa: E402
+from sensor_msgs.msg import Image as RosImage  # noqa: E402
 
 HPY = "/home/holetown/hercules_ws/herculesvenv/bin/python"
 WORLD = REPO / "results/20261015_explorer/world.npz"
@@ -74,6 +78,7 @@ class Viz:
         self.pub = {n: self.node.create_publisher(Marker, f"/explore/{n}", q)
                     for n in ("world", "known", "chosen", "robot", "trail", "info")}
         self.cand = self.node.create_publisher(MarkerArray, "/explore/candidates", q)
+        self.img = self.node.create_publisher(RosImage, "/explore/inputs", q)
         self.w = world
         self.n_cands = 0
 
@@ -153,6 +158,13 @@ class Viz:
         else:
             ch.action = Marker.DELETE
         self.pub["chosen"].publish(ch)
+
+    def sheet(self, pil):
+        a = np.asarray(pil.convert("RGB"))
+        m = RosImage(); m.header.frame_id = FRAME; m.header.stamp = self.node.get_clock().now().to_msg()
+        m.height, m.width = a.shape[0], a.shape[1]; m.encoding = "rgb8"; m.step = a.shape[1] * 3
+        m.data = a.tobytes()
+        self.img.publish(m)
 
     def spin(self, t=0.3):
         end = time.time() + t
@@ -241,6 +253,7 @@ def main():
     log(f"SIMULATION ONLY. policy {a.policy}, allowance {a.budget_kj:g} kJ, area {a.center_ne or a.area}, "
         f"{'offline' if a.offline else 'driving the simulated Husky'}; output {run_dir.relative_to(REPO)}")
     viz = Viz(world)
+    imagery = SurveyImagery(REPO / "experiments/20261014_lake_survey")
     viz.world_map()
     if a.offline:
         n0, e0 = a.start_ne or (0.0, 0.0); hdg = 0.0
@@ -259,7 +272,13 @@ def main():
                                    v_plan=a.speed, region=region)
         area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
         info = f"{a.policy} decision {k}\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ\narea {area:.0f} m2"
-        viz.known(known); viz.candidates(cands, best); viz.robot(*world.to_ne(*pos), hdg, trail, info); viz.spin()
+        viz.known(known); viz.candidates(cands, best); viz.robot(*world.to_ne(*pos), hdg, trail, info)
+        if best is not None:
+            sheet = render(world, imagery, cands[best], k=k, policy=a.policy, v_plan=a.speed, E_used=E_used,
+                           budget_j=budget, reserve_j=0.10 * budget, weights=DEFAULT_W, scales=SCALE,
+                           mz={"grass": 0.0176, "sand": 0.0258})
+            sheet.save(run_dir / f"inputs_dec{k:02d}.png"); viz.sheet(sheet)
+        viz.spin()
         ok = sorted([c for c in cands if c["score"] is not None], key=lambda c: -c["score"])
         rej = {}
         for c in cands:

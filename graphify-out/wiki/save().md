@@ -1,6 +1,6 @@
 # save()
 
-> God node · 45 connections · [/home/holetown/resource_aware_exploration/scripts/pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L38)
+> God node · 46 connections · [/home/holetown/resource_aware_exploration/scripts/pc_figures.py](file:///home/holetown/resource_aware_exploration/scripts/pc_figures.py#L38)
 
 ## Call Trace Diagram
 
@@ -274,30 +274,31 @@ sequenceDiagram
     participant P265 as test_min_label_window()
     participant P266 as main()
     participant P267 as close()
-    participant P268 as make_fixture()
-    participant P269 as make_hercules_fixture()
-    participant P270 as measure()
-    participant P271 as main()
+    participant P268 as main()
+    participant P269 as make_fixture()
+    participant P270 as make_hercules_fixture()
+    participant P271 as measure()
     participant P272 as main()
     participant P273 as main()
     participant P274 as main()
     participant P275 as main()
-    participant P276 as photo()
-    participant P277 as main()
-    participant P278 as annotate()
-    participant P279 as main()
-    participant P280 as test_camera_mount_translation_changes_projection()
-    participant P281 as test_manifest_tilt_option_with_level_poses_equals_default()
-    participant P282 as test_husky_track_ground_uses_track_height()
-    participant P283 as fig_registration()
-    participant P284 as fig_scatter()
-    participant P285 as .test_non_square_token_counts_raise_runtime_error()
-    participant P286 as .test_fixture_without_allow_fixture_prohibited()
-    participant P287 as test_zero_variance_costmap_rejection()
-    participant P288 as test_invalid_shape_tokens_rejected()
-    participant P289 as test_nan_tokens_rejected()
-    participant P290 as fig_labels()
-    participant P291 as fig_forest()
+    participant P276 as main()
+    participant P277 as photo()
+    participant P278 as main()
+    participant P279 as annotate()
+    participant P280 as main()
+    participant P281 as test_camera_mount_translation_changes_projection()
+    participant P282 as test_manifest_tilt_option_with_level_poses_equals_default()
+    participant P283 as test_husky_track_ground_uses_track_height()
+    participant P284 as fig_registration()
+    participant P285 as fig_scatter()
+    participant P286 as .test_non_square_token_counts_raise_runtime_error()
+    participant P287 as .test_fixture_without_allow_fixture_prohibited()
+    participant P288 as test_zero_variance_costmap_rejection()
+    participant P289 as test_invalid_shape_tokens_rejected()
+    participant P290 as test_nan_tokens_rejected()
+    participant P291 as fig_labels()
+    participant P292 as fig_forest()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -840,14 +841,16 @@ sequenceDiagram
     P267-->>- P0: return
     P0->>+ P7: calls
     P7-->>- P0: return
+    P0->>+ P268: calls
+    P268-->>- P0: return
     P0->>+ P10: calls
     P10-->>- P0: return
     P0->>+ P13: calls
     P13-->>- P0: return
     P0->>+ P14: calls
     P14-->>- P0: return
-    P0->>+ P268: calls
-    P268-->>- P0: return
+    P0->>+ P269: calls
+    P269-->>- P0: return
     P0->>+ P18: calls
     P18-->>- P0: return
     P0->>+ P23: calls
@@ -856,36 +859,36 @@ sequenceDiagram
     P25-->>- P0: return
     P0->>+ P27: calls
     P27-->>- P0: return
-    P0->>+ P269: calls
-    P269-->>- P0: return
     P0->>+ P270: calls
     P270-->>- P0: return
     P0->>+ P271: calls
     P271-->>- P0: return
     P0->>+ P272: calls
     P272-->>- P0: return
-    P0->>+ P73: calls
-    P73-->>- P0: return
     P0->>+ P273: calls
     P273-->>- P0: return
     P0->>+ P274: calls
     P274-->>- P0: return
+    P0->>+ P73: calls
+    P73-->>- P0: return
     P0->>+ P275: calls
     P275-->>- P0: return
-    P0->>+ P246: calls
-    P246-->>- P0: return
     P0->>+ P276: calls
     P276-->>- P0: return
+    P0->>+ P246: calls
+    P246-->>- P0: return
     P0->>+ P277: calls
     P277-->>- P0: return
+    P0->>+ P278: calls
+    P278-->>- P0: return
     P0->>+ P116: calls
     P116-->>- P0: return
     P0->>+ P250: calls
     P250-->>- P0: return
-    P0->>+ P278: calls
-    P278-->>- P0: return
     P0->>+ P279: calls
     P279-->>- P0: return
+    P0->>+ P280: calls
+    P280-->>- P0: return
     P0->>+ P175: calls
     P175-->>- P0: return
     P0->>+ P176: calls
@@ -898,8 +901,6 @@ sequenceDiagram
     P179-->>- P0: return
     P0->>+ P180: calls
     P180-->>- P0: return
-    P0->>+ P280: calls
-    P280-->>- P0: return
     P0->>+ P281: calls
     P281-->>- P0: return
     P0->>+ P282: calls
@@ -922,6 +923,8 @@ sequenceDiagram
     P290-->>- P0: return
     P0->>+ P291: calls
     P291-->>- P0: return
+    P0->>+ P292: calls
+    P292-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -930,6 +933,7 @@ sequenceDiagram
 - [[build()]] `INFERRED`
 - [[close()]] `INFERRED`
 - [[prepare()]] `INFERRED`
+- [[main()]] `INFERRED`
 - [[run()]] `INFERRED`
 - [[train()]] `INFERRED`
 - [[train()]] `INFERRED`
@@ -946,7 +950,6 @@ sequenceDiagram
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
-- [[test_evaluate_rejects_backbone_stub_mismatch()]] `INFERRED`
 
 ### contains
 - [[pc_figures.py]] `EXTRACTED`

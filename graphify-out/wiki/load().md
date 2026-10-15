@@ -278,9 +278,9 @@ sequenceDiagram
     participant P269 as main()
     participant P270 as main()
     participant P271 as main()
-    participant P272 as extract()
-    participant P273 as dinov2()
-    participant P274 as main()
+    participant P272 as main()
+    participant P273 as extract()
+    participant P274 as dinov2()
     participant P275 as main()
     participant P276 as main()
     participant P277 as main()
@@ -932,20 +932,20 @@ sequenceDiagram
     P273-->>- P0: return
     P0->>+ P274: calls
     P274-->>- P0: return
-    P0->>+ P79: calls
-    P79-->>- P0: return
     P0->>+ P275: calls
     P275-->>- P0: return
+    P0->>+ P79: calls
+    P79-->>- P0: return
+    P0->>+ P276: calls
+    P276-->>- P0: return
     P0->>+ P80: calls
     P80-->>- P0: return
     P0->>+ P83: calls
     P83-->>- P0: return
-    P0->>+ P276: calls
-    P276-->>- P0: return
-    P0->>+ P84: calls
-    P84-->>- P0: return
     P0->>+ P277: calls
     P277-->>- P0: return
+    P0->>+ P84: calls
+    P84-->>- P0: return
     P0->>+ P86: calls
     P86-->>- P0: return
     P0->>+ P278: calls

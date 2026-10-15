@@ -6,8 +6,8 @@
 
 - [Listener](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L43) (11 connections)
 - [count()](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L39) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/battery_path_energy.py#L44) (6 connections)
 - [field_dashboard.py](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L1) (6 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/battery_path_energy.py#L44) (5 connections)
 - [load()](file:///home/holetown/resource_aware_exploration/scripts/field/battery_path_energy.py#L28) (4 connections)
 - [Handler](file:///home/holetown/resource_aware_exploration/scripts/field/field_dashboard.py#L222) (4 connections)
 - [j100_map_freshness_probe.cpp](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/src/j100_map_freshness_probe.cpp#L1) (4 connections)
@@ -69,8 +69,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 71 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 71 (84%)
+- INFERRED: 14 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # path
 
-> God node · 158 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3)
+> God node · 159 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3)
 
 ## Call Trace Diagram
 
@@ -346,7 +346,7 @@ sequenceDiagram
     participant P337 as sha()
     participant P338 as sha()
     participant P339 as .__init__()
-    participant P340 as font()
+    participant P340 as .__init__()
     participant P341 as .setUp()
     participant P342 as prior_throttle()
     participant P343 as truth_medians()
@@ -355,9 +355,10 @@ sequenceDiagram
     participant P346 as load_manifest()
     participant P347 as link_tree()
     participant P348 as .__init__()
-    participant P349 as .__init__()
-    participant P350 as write_provenance_files()
-    participant P351 as .__init__()
+    participant P349 as font()
+    participant P350 as .__init__()
+    participant P351 as write_provenance_files()
+    participant P352 as .__init__()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -1326,10 +1327,10 @@ sequenceDiagram
     P339-->>- P0: return
     P0->>+ P198: calls
     P198-->>- P0: return
-    P0->>+ P340: calls
-    P340-->>- P0: return
     P0->>+ P200: calls
     P200-->>- P0: return
+    P0->>+ P340: calls
+    P340-->>- P0: return
     P0->>+ P209: calls
     P209-->>- P0: return
     P0->>+ P210: calls
@@ -1358,6 +1359,8 @@ sequenceDiagram
     P350-->>- P0: return
     P0->>+ P351: calls
     P351-->>- P0: return
+    P0->>+ P352: calls
+    P352-->>- P0: return
 ```
 
 ## Connections by Relation

@@ -1,6 +1,6 @@
 # [Grid & path_geometry()] Cluster
 
-> 71 nodes · cohesion 0.06
+> 74 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -17,8 +17,10 @@
 - [plot_plans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L126) (6 connections)
 - [ground_attitude()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L206) (6 connections)
 - [.sample()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L89) (6 connections)
+- [RaycastGeometry](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L111) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/session_readings.py#L57) (6 connections)
 - [.extent()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L170) (5 connections)
+- [load_scans()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L153) (5 connections)
 - [cast_scan()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L227) (5 connections)
 - [known_area_cells()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L298) (5 connections)
 - [LidarModel](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L33) (5 connections)
@@ -27,9 +29,7 @@
 - [resample_path()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L310) (5 connections)
 - [session_readings.py](file:///home/holetown/resource_aware_exploration/scripts/field/session_readings.py#L1) (5 connections)
 - [load_frames()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L52) (4 connections)
-- [write_csv()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L82) (4 connections)
-- [_fill_holes()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L114) (4 connections)
-- *... and 46 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,10 +55,17 @@ classDiagram
         +.elevations_rad()
         +.directions_frd()
     }
+    class RaycastGeometry {
+        +plan_multiobjective.py()
+        +.__init__()
+        +.predict()
+    }
+    Grid --> RaycastGeometry
     Grid --> LidarModel
     Grid --> HeightMap
     HeightMap --> Grid
     LidarModel --> Grid
+    RaycastGeometry --> Grid
 ```
 
 ## Relationships
@@ -76,8 +83,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 214 (62%)
-- INFERRED: 129 (38%)
+- EXTRACTED: 221 (62%)
+- INFERRED: 137 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

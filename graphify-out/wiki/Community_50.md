@@ -1,10 +1,10 @@
-# Community 51
+# Community 50
 
 > 1 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py#L1) (0 connections)
+- [__init__.py](file:///home/holetown/resource_aware_exploration/ml/trajectory/__init__.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/costmap/__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py)
+- [/home/holetown/resource_aware_exploration/ml/trajectory/__init__.py](file:///home/holetown/resource_aware_exploration/ml/trajectory/__init__.py)
 
 ## Audit Trail
 

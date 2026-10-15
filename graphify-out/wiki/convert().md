@@ -1,6 +1,6 @@
 # convert()
 
-> God node · 42 connections · [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L532)
+> God node · 44 connections · [/home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/hercules_import.py#L532)
 
 ## Call Trace Diagram
 
@@ -310,17 +310,19 @@ sequenceDiagram
     participant P301 as .__getitem__()
     participant P302 as write_csv()
     participant P303 as detect_bumper()
-    participant P304 as ._paper_batch()
-    participant P305 as test_hercules_import_feeds_pipeline_build()
-    participant P306 as convert_imu_table()
-    participant P307 as load_rgb()
-    participant P308 as test_fixture_domain_rejected_for_real_config()
-    participant P309 as write_provenance_files()
-    participant P310 as patch_features()
-    participant P311 as dark_blob_fraction()
-    participant P312 as test_missing_husky_imu_raises()
-    participant P313 as test_missing_drone_images_raises()
-    participant P314 as test_gravity_sign_warning_flagged()
+    participant P304 as .sheet()
+    participant P305 as ._paper_batch()
+    participant P306 as test_hercules_import_feeds_pipeline_build()
+    participant P307 as convert_imu_table()
+    participant P308 as load_rgb()
+    participant P309 as .__init__()
+    participant P310 as test_fixture_domain_rejected_for_real_config()
+    participant P311 as write_provenance_files()
+    participant P312 as patch_features()
+    participant P313 as dark_blob_fraction()
+    participant P314 as test_missing_husky_imu_raises()
+    participant P315 as test_missing_drone_images_raises()
+    participant P316 as test_gravity_sign_warning_flagged()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -1071,10 +1073,10 @@ sequenceDiagram
     P305-->>- P0: return
     P0->>+ P306: calls
     P306-->>- P0: return
-    P0->>+ P264: calls
-    P264-->>- P0: return
     P0->>+ P307: calls
     P307-->>- P0: return
+    P0->>+ P264: calls
+    P264-->>- P0: return
     P0->>+ P308: calls
     P308-->>- P0: return
     P0->>+ P309: calls
@@ -1089,6 +1091,10 @@ sequenceDiagram
     P313-->>- P0: return
     P0->>+ P314: calls
     P314-->>- P0: return
+    P0->>+ P315: calls
+    P315-->>- P0: return
+    P0->>+ P316: calls
+    P316-->>- P0: return
 ```
 
 ## Connections by Relation

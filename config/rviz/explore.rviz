@@ -32,6 +32,10 @@ Visualization Manager:
       Name: Battery and area
       Enabled: true
       Topic: {Value: /explore/info, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Image
+      Name: Model inputs and outputs (chosen path)
+      Enabled: true
+      Topic: {Value: /explore/inputs, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
   Global Options:
     Fixed Frame: lake_map
     Background Color: 48; 48; 48
