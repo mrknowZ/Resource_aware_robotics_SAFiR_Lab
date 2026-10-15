@@ -1,35 +1,35 @@
 # [Battery & synth()] Cluster
 
-> 65 nodes · cohesion 0.06
+> 98 nodes · cohesion 0.04
 
 ## Key Concepts
 
+- [.run()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L144) (35 connections)
 - [Battery](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L108) (16 connections)
 - [.step()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L121) (16 connections)
 - [test_battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L1) (15 connections)
+- [test_safety_data_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py#L1) (13 connections)
+- [sim_status.py](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L1) (11 connections)
 - [synth()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L18) (11 connections)
 - [BatteryParams](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L33) (10 connections)
+- [mechanical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L114) (9 connections)
 - [simulate()](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L52) (9 connections)
-- [mechanical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L114) (8 connections)
 - [battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L1) (8 connections)
 - [test_drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_drive_power.py#L1) (8 connections)
+- [Terrain-cost self-supervised labels (sim-agnostic).  Shared by the HERCULES UAV-](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py#L1) (8 connections)
+- [sample()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py#L8) (8 connections)
 - [motion_from_pose()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L86) (7 connections)
-- [Terrain-cost self-supervised labels (sim-agnostic).  Shared by the HERCULES UAV-](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py#L1) (7 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L72) (7 connections)
+- [electrical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L80) (6 connections)
+- [path_outcomes()](file:///home/holetown/resource_aware_exploration/ml/exploration/planner.py#L49) (6 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L316) (6 connections)
+- [query_sim()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L143) (6 connections)
 - [.soc_from_ocv()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L65) (5 connections)
 - [current_from_power()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L86) (5 connections)
-- [electrical_power()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L80) (5 connections)
+- [get_params()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L250) (5 connections)
 - [sim_battery.py](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L1) (5 connections)
-- [test_run_matches_steps()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L99) (5 connections)
-- [test_soc_from_ocv_roundtrip_and_init()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L84) (5 connections)
-- [test_step_mech_uses_power_split()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L92) (5 connections)
-- [.step_mech()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L140) (4 connections)
-- [get_params()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L250) (4 connections)
-- [.placeholders()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L59) (4 connections)
-- [drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L1) (4 connections)
-- [test_coulomb_counting_and_energy()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L46) (4 connections)
-- [test_cutoff_latches_depleted()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L65) (4 connections)
-- *... and 40 more nodes in this community*
+- [crash_report()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L86) (5 connections)
+- *... and 73 more nodes in this community*
 
 ## Class Diagram
 
@@ -72,13 +72,17 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ml/energy/drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py)
 - [/home/holetown/resource_aware_exploration/ml/energy/test_battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py)
 - [/home/holetown/resource_aware_exploration/ml/energy/test_drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/test_drive_power.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/__init__.py](file:///home/holetown/resource_aware_exploration/ml/exploration/__init__.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/planner.py](file:///home/holetown/resource_aware_exploration/ml/exploration/planner.py)
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/__init__.py)
 - [/home/holetown/resource_aware_exploration/scripts/sim_battery.py](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py)
+- [/home/holetown/resource_aware_exploration/scripts/sim_status.py](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py)
+- [/home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py)
 
 ## Audit Trail
 
-- EXTRACTED: 166 (62%)
-- INFERRED: 102 (38%)
+- EXTRACTED: 262 (61%)
+- INFERRED: 167 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

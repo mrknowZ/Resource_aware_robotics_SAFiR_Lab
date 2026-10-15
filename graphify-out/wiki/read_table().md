@@ -295,15 +295,15 @@ sequenceDiagram
     participant P286 as .land_cb()
     participant P287 as .land_callback()
     participant P288 as .__init__()
-    participant P289 as load()
-    participant P290 as front_features()
-    participant P291 as init_front()
-    participant P292 as audit()
-    participant P293 as motor_energy()
-    participant P294 as track_points()
-    participant P295 as maybe_table()
-    participant P296 as .__init__()
-    participant P297 as intrinsics()
+    participant P289 as front_features()
+    participant P290 as init_front()
+    participant P291 as audit()
+    participant P292 as motor_energy()
+    participant P293 as track_points()
+    participant P294 as maybe_table()
+    participant P295 as .__init__()
+    participant P296 as intrinsics()
+    participant P297 as load()
     participant P298 as .__init__()
     P0->>+ P1: calls
     P1-->>- P0: return
@@ -989,8 +989,6 @@ sequenceDiagram
     P287-->>- P1: return
     P1->>+ P288: calls
     P288-->>- P1: return
-    P0->>+ P289: calls
-    P289-->>- P0: return
     P0->>+ P4: calls
     P4-->>- P0: return
     P0->>+ P6: calls
@@ -1041,16 +1039,18 @@ sequenceDiagram
     P53-->>- P0: return
     P0->>+ P54: calls
     P54-->>- P0: return
-    P0->>+ P290: calls
-    P290-->>- P0: return
+    P0->>+ P289: calls
+    P289-->>- P0: return
     P0->>+ P63: calls
     P63-->>- P0: return
     P0->>+ P65: calls
     P65-->>- P0: return
-    P0->>+ P291: calls
-    P291-->>- P0: return
+    P0->>+ P290: calls
+    P290-->>- P0: return
     P0->>+ P177: calls
     P177-->>- P0: return
+    P0->>+ P291: calls
+    P291-->>- P0: return
     P0->>+ P292: calls
     P292-->>- P0: return
     P0->>+ P293: calls
@@ -1071,7 +1071,6 @@ sequenceDiagram
 
 ### calls
 - [[str]] `INFERRED`
-- [[load()]] `INFERRED`
 - [[prepare()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
@@ -1090,6 +1089,7 @@ sequenceDiagram
 - [[main()]] `INFERRED`
 - [[deploy_figure()]] `INFERRED`
 - [[drone_features()]] `INFERRED`
+- [[main()]] `INFERRED`
 
 ### contains
 - [[build_outdoor_patch_labels.py]] `EXTRACTED`

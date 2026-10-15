@@ -421,3 +421,11 @@
   - Give slope explicitly (DEM from the survey depth) before crediting images.
   - Never call a modelled-energy prediction terrain evidence.
   - Vary the lighting or the map before any generalisation claim.
+
+## Survey depth gives a usable DEM; geometry-only maps see the lake as ground (sim Lake, 2026-10-15)
+- **DEM:** elevation = −(drone_z + ground depth), with trees removed by the planner's grey-opening filter. Against
+  the driven pose height: RMSE 4–8 cm, corr 0.997 on sloped lanes (`results/20261015_explorer/world_validation.json`).
+- **Geometry-only exploration (B1)** drove into the lake in 11/16 offline missions. The aerial surface map (B3) gave
+  0. The return-reserve explorer (B4) returned 16/16, against 4/16 for B1/B3.
+- **Limit:** disjoint survey photos confine each mission to one photo. Survey a gap-free mosaic for exploration
+  studies.

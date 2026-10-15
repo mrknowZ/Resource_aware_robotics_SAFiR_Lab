@@ -152,10 +152,10 @@ energy, discovered area, traversability, risk) is the per-frontier predictor
 - [x] C5 Bootstrap CIs and pass/fail per output; write RESULTS.
 
 **D. Resource-aware explorer (19–21 Oct)**
-- [ ] D1 `ml/exploration/`: discovered-area grid + frontier detection, with tests.
-- [ ] D2 Utility U(f), risk gate, battery return reserve, with tests.
-- [ ] D3 Freeze the weights and the protocol.
-- [ ] D4 Offline comparison B1 vs B3/B4 on the Woodland survey map.
+- [x] D1 `ml/exploration/`: discovered-area grid + frontier detection, with tests.
+- [x] D2 Utility U(f), risk gate, battery return reserve, with tests.
+- [x] D3 Freeze the weights and the protocol.
+- [x] D4 Offline comparison B1 vs B3/B4 on the Woodland survey map.
 - [ ] D5 Live runs in simulation (B1 vs B4, same start and budget).
 - [ ] D6 Results: area, time, modelled energy, risk, resources.
 
