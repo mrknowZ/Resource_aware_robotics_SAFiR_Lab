@@ -156,8 +156,8 @@ energy, discovered area, traversability, risk) is the per-frontier predictor
 - [x] D2 Utility U(f), risk gate, battery return reserve, with tests.
 - [x] D3 Freeze the weights and the protocol.
 - [x] D4 Offline comparison B1 vs B3/B4 on the Woodland survey map.
-- [ ] D5 Live runs in simulation (B1 vs B4, same start and budget).
-- [ ] D6 Results: area, time, modelled energy, risk, resources.
+- [ ] ~~D5~~ SKIPPED by user decision 2026-10-15 (live HERCULES runs not done; offline result only) — Live runs in simulation (B1 vs B4, same start and budget).
+- [x] D6 Results: area, time, modelled energy, risk, resources.
 
 **E. Report (22–23 Oct)**
 - [ ] E1 Final report.

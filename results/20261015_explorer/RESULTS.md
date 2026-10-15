@@ -43,4 +43,6 @@ Paired over the 16 start × allowance cases:
 - **Not separated:** the return reserve and the utility weights in B4. A "B3 + reserve only" run would separate
   them; it was not preregistered and was not run.
 - **Not run:** B2 (local traversability).
+- **Not driven live (D5):** skipped by the user on 2026-10-15. Predicted outcomes along the explorers' paths
+  are not yet checked against a driven run.
 - **Scope:** one simulated map, one robot model. Not a Jackal result.
