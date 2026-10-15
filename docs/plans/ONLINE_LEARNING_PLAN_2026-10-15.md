@@ -68,7 +68,7 @@ frames are kept and turned into videos later.
   hook that records the mission and takes a screenshot at every decision.
 - [x] R2 Video assembly (MP4 via ffmpeg when installed) for the screen and the drone camera.
 - [x] R3 Auto `RUN_RECORD.md` per mission, with the resource logger running during the mission (CPU/GPU/RAM/temp).
-- [ ] R4 Media index for the presentation, and the weekly record updated after each step.
+- [x] R4 Media index for the presentation, and the weekly record updated after each step.
 
 ## Timeline
 R1–R3 and L1–L5 on 16 Oct; L6–L7 and R4 on 17 Oct. Phase E (report, slides, handoff) stays on 18–23 Oct.
