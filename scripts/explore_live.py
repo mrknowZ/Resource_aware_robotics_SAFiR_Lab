@@ -187,6 +187,9 @@ def place_husky(n, e, heading_deg, log):
     code = ("import math,sys; sys.path.insert(0,'scripts'); import run_route_session as rrs; "
             "rig=rrs.Rig(20.0,4.0); rig.drone.isApiControlEnabled('Drone1') or rig.drone.enableApiControl(True,'Drone1'); "
             f"err=rig.place({n},{e},math.radians({heading_deg}),print); print('PLACE_ERR',err)")
+    # Rig.place only corrects the drone horizontally once it is near the station, so a drone already overhead at the
+    # wrong height never passes its vertical check (2026-10-15, west start). Put the drone at 20 m first.
+    subprocess.run([str(REPO / "tools/rae"), "drone", "up", "--agl", "20"], cwd=REPO, capture_output=True)
     out = subprocess.run([HPY, "-c", code], cwd=REPO, capture_output=True, text=True)
     ok = "PLACE_ERR None" in out.stdout
     log(f"placed the Husky at N {n:.1f} E {e:.1f}, heading {heading_deg:.0f}: {'ok' if ok else 'FAILED ' + out.stdout[-300:] + out.stderr[-300:]}")
@@ -360,6 +363,10 @@ def main():
         f"{'offline' if a.offline else 'driving the simulated Husky'}; output {run_dir.relative_to(REPO)}")
     if a.learn and a.offline:
         sys.exit("--learn needs driven legs (no --offline)")
+    if a.place_ne and not a.offline:
+        ok = place_husky(a.place_ne[0], a.place_ne[1], 0.0, log) or place_husky(a.place_ne[0], a.place_ne[1], 0.0, log)
+        if not ok:
+            sys.exit("placement failed twice (nothing recorded)")
     model = OnlineModel.load(a.state) if a.state else OnlineModel()
     correct = model.correct if (a.learn or a.state) else None
     state_out = REPO / "models/online_explorer" / run_dir.name / "state.json"
@@ -379,8 +386,6 @@ def main():
     if a.offline:
         n0, e0 = a.start_ne or (0.0, 0.0); hdg = 0.0
     else:
-        if a.place_ne and not place_husky(a.place_ne[0], a.place_ne[1], 0.0, log):
-            sys.exit("placement failed")
         n0, e0, hdg = husky_pose()
     start = snap(world, trav, n0, e0)
     pos, trail = start, [(n0, e0)]

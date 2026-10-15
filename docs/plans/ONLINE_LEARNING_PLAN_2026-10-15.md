@@ -32,19 +32,19 @@ gate stays fixed.
   (`trajectory_outcomes.py` on the leg capture), next to the prediction with and without the learned factors.
 - [x] L3 `--learn` (update after every leg and use the factors in the next decision) and `--state` (start from a saved
   state). Without `--learn` the model stays fixed.
-- [~] L4 Visuals (RViz text + sheet box done; learning.png comes with L7):
+- [x] L4 Visuals:
   - RViz info text shows the current factors.
   - The input sheet gets a "learned so far" box (k_T, k_E, Mz per surface, with the number of legs).
   - A per-run chart `learning.png`: prediction error per leg, learning on vs off.
-- [ ] L5 Protocol, frozen before running (`results/<date>_online_learning/PROTOCOL.md`):
+- [x] L5 Protocol, frozen before running (`results/<date>_online_learning/PROTOCOL.md`):
   - 3 starts (east, centre, west) × B4 × 40 kJ.
   - Each start run twice: **learning OFF** and **learning ON** (fresh prior), the same start and allowance.
   - Metrics: absolute % error of T and E per leg, by leg number; mean over legs 1–2 vs legs 5+.
   - Return within allowance; how much reserve was left at home (predicted vs actual).
   - Success: ON error over legs 5+ is lower than OFF over legs 5+ on T and E, and no loss of safety (0 water, returns
     home).
-- [ ] L6 Run the 6 missions in HERCULES (about 1.5 h). The user confirms the Husky is positioned before the first.
-- [ ] L7 Results: `RESULTS.md` and a chart, error vs leg number for ON vs OFF. Knowledge base entry, worklog,
+- [x] L6 Run the 6 missions in HERCULES (about 1.5 h). The user confirms the Husky is positioned before the first.
+- [x] L7 Results: `RESULTS.md` and a chart, error vs leg number for ON vs OFF. Knowledge base entry, worklog,
   commit; add to the results page.
 
 ## Record keeping for the presentation (user request 2026-10-15)
@@ -92,3 +92,8 @@ R1–R3 and L1–L5 on 16 Oct; L6–L7 and R4 on 17 Oct. Phase E (report, slides
   - Bugs found and fixed: `trajectory_outcomes` refuses an existing `--out` folder (failed run kept as
     `..._ontest_FAILED_outcomes_dir`); the return check needed an exact cell.
   - Earlier demo: leg 14 got STUCK where the map said drivable.
+- 2026-10-15 evening:
+  - L5 protocol frozen (3802581e).
+  - L6: 6 missions. West ON was re-run after a placement fix: the drone must be raised to 20 m first.
+  - L7: success. Energy error on legs 5+ 13.5 → 5.7 %; time 2.7 → 2.3 %; all returned home, 0 water.
+    `results/20261016_online_learning/RESULTS.md`.

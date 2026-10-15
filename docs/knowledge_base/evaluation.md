@@ -429,3 +429,12 @@
   0. The return-reserve explorer (B4) returned 16/16, against 4/16 for B1/B3.
 - **Limit:** disjoint survey photos confine each mission to one photo. Survey a gap-free mosaic for exploration
   studies.
+
+## Online learning roughly halves the explorer's energy prediction error in simulation (2026-10-15)
+- **Result:** B4 at 40 kJ, 3 starts, OFF vs ON. Pooled mean absolute energy error on legs 5+ was 13.5 % (OFF) vs
+  5.7 % (ON); time 2.7 vs 2.3 %. Same safety (3/3 home, 0 water). The fixed model over-predicts energy by about 10 %;
+  learned factors 0.82–0.94.
+- **Caveat:** one run per condition, and the energy truth is the battery model on the real motion.
+- **Evidence:** `results/20261016_online_learning/`.
+- **Placement pitfall:** `run_route_session.Rig.place` never corrects the drone's height when it is already
+  horizontally over the destination. Raise it first: `rae drone up --agl 20`.

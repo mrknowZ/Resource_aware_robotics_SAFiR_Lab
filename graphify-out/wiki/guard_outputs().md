@@ -53,8 +53,8 @@ sequenceDiagram
     participant P44 as test_missing_drone_images_raises()
     participant P45 as test_gravity_sign_warning_flagged()
     participant P46 as read_table()
-    participant P47 as build()
-    participant P48 as main()
+    participant P47 as main()
+    participant P48 as build()
     participant P49 as load_dino_costmap()
     participant P50 as main()
     participant P51 as read()
@@ -168,116 +168,116 @@ sequenceDiagram
     participant P159 as main()
     participant P160 as source_hashes()
     participant P161 as main()
-    participant P162 as analyse()
-    participant P163 as main()
+    participant P162 as place_husky()
+    participant P163 as analyse()
     participant P164 as main()
-    participant P165 as check_run()
-    participant P166 as main()
+    participant P165 as main()
+    participant P166 as check_run()
     participant P167 as main()
-    participant P168 as load_passes()
-    participant P169 as oof()
-    participant P170 as preds()
-    participant P171 as test_argv_preserves_spaces_without_shell_eval()
-    participant P172 as test_scripted_import_does_not_certify_unknown_clock()
-    participant P173 as test_e2e_cli_live_evaluation_execution()
-    participant P174 as build_backbone_metadata()
-    participant P175 as path_label_fractions()
-    participant P176 as simulation_transit_planner()
-    participant P177 as build_front_images()
-    participant P178 as ._consume_response()
-    participant P179 as finish()
-    participant P180 as main()
-    participant P181 as first_git_date()
-    participant P182 as make_mp4()
-    participant P183 as main()
-    participant P184 as crash_report()
-    participant P185 as load_scans()
-    participant P186 as cmd_predict()
-    participant P187 as wheel_energy_build_info()
-    participant P188 as wheel_energy_line()
-    participant P189 as measured_pitch()
-    participant P190 as cmd_report()
-    participant P191 as main()
-    participant P192 as step_models()
-    participant P193 as read_manifests()
-    participant P194 as preds()
-    participant P195 as load()
-    participant P196 as cols()
-    participant P197 as preds()
-    participant P198 as shifts()
-    participant P199 as init_drone()
-    participant P200 as main()
-    participant P201 as preds()
-    participant P202 as source_provenance()
-    participant P203 as test_blocked_preflight_cannot_start_recorder()
-    participant P204 as test_fresh_pairing_preserves_sample_labels_groups_and_pixels()
-    participant P205 as test_reach_plans_cut_only_non_completed_drives_and_are_marked_post_drive()
-    participant P206 as make_fixture_capture()
-    participant P207 as test_paper_table1_paired_comparison()
-    participant P208 as test_explicit_overwrite_cli()
-    participant P209 as test_pair_builder_duplicate_is_rejected()
-    participant P210 as test_block_fold_builder_refuses_empty_test_group()
-    participant P211 as test_e2e_cli_zero_variance_rejected()
-    participant P212 as .test_zero_variance_input_exit_code_2()
-    participant P213 as .test_non_finite_input_exit_code_1()
-    participant P214 as .test_start_inside_obstacle_exit_code_3()
-    participant P215 as .test_unreachable_goal_exit_code_3()
-    participant P216 as .test_valid_execution_with_allow_fixture_exit_code_0()
-    participant P217 as test_visualize_start_equals_goal()
-    participant P218 as test_visualize_invalid_costmap_raises()
-    participant P219 as model_record()
-    participant P220 as finish()
-    participant P221 as set_table()
-    participant P222 as main()
-    participant P223 as check()
-    participant P224 as husky_pose()
-    participant P225 as drone_video()
-    participant P226 as camera_info()
-    participant P227 as cmd_refs()
-    participant P228 as main()
-    participant P229 as git_commit()
-    participant P230 as step_dataset()
-    participant P231 as main()
+    participant P168 as main()
+    participant P169 as load_passes()
+    participant P170 as oof()
+    participant P171 as preds()
+    participant P172 as test_argv_preserves_spaces_without_shell_eval()
+    participant P173 as test_scripted_import_does_not_certify_unknown_clock()
+    participant P174 as test_e2e_cli_live_evaluation_execution()
+    participant P175 as build_backbone_metadata()
+    participant P176 as path_label_fractions()
+    participant P177 as simulation_transit_planner()
+    participant P178 as build_front_images()
+    participant P179 as ._consume_response()
+    participant P180 as finish()
+    participant P181 as main()
+    participant P182 as first_git_date()
+    participant P183 as make_mp4()
+    participant P184 as main()
+    participant P185 as crash_report()
+    participant P186 as load_scans()
+    participant P187 as cmd_predict()
+    participant P188 as wheel_energy_build_info()
+    participant P189 as wheel_energy_line()
+    participant P190 as measured_pitch()
+    participant P191 as cmd_report()
+    participant P192 as main()
+    participant P193 as step_models()
+    participant P194 as read_manifests()
+    participant P195 as preds()
+    participant P196 as load()
+    participant P197 as cols()
+    participant P198 as preds()
+    participant P199 as shifts()
+    participant P200 as init_drone()
+    participant P201 as main()
+    participant P202 as preds()
+    participant P203 as source_provenance()
+    participant P204 as test_blocked_preflight_cannot_start_recorder()
+    participant P205 as test_fresh_pairing_preserves_sample_labels_groups_and_pixels()
+    participant P206 as test_reach_plans_cut_only_non_completed_drives_and_are_marked_post_drive()
+    participant P207 as make_fixture_capture()
+    participant P208 as test_paper_table1_paired_comparison()
+    participant P209 as test_explicit_overwrite_cli()
+    participant P210 as test_pair_builder_duplicate_is_rejected()
+    participant P211 as test_block_fold_builder_refuses_empty_test_group()
+    participant P212 as test_e2e_cli_zero_variance_rejected()
+    participant P213 as .test_zero_variance_input_exit_code_2()
+    participant P214 as .test_non_finite_input_exit_code_1()
+    participant P215 as .test_start_inside_obstacle_exit_code_3()
+    participant P216 as .test_unreachable_goal_exit_code_3()
+    participant P217 as .test_valid_execution_with_allow_fixture_exit_code_0()
+    participant P218 as test_visualize_start_equals_goal()
+    participant P219 as test_visualize_invalid_costmap_raises()
+    participant P220 as model_record()
+    participant P221 as finish()
+    participant P222 as set_table()
+    participant P223 as main()
+    participant P224 as check()
+    participant P225 as husky_pose()
+    participant P226 as drone_video()
+    participant P227 as camera_info()
+    participant P228 as cmd_refs()
+    participant P229 as main()
+    participant P230 as git_commit()
+    participant P231 as step_dataset()
     participant P232 as main()
-    participant P233 as recorder_command()
-    participant P234 as test_pairing_refuses_all_existing_destinations_before_input_io()
-    participant P235 as test_end_to_end_resnet18_on_fixture()
-    participant P236 as test_active_cli_refuses_existing_output_before_input_io()
-    participant P237 as test_score_requires_capture_gates_and_observed_event()
-    participant P238 as test_e2e_cli_quarantine_path_rejected()
-    participant P239 as test_load_dino_costmap_from_live_tokens()
-    participant P240 as test_load_dino_costmap_from_directory()
-    participant P241 as test_load_dino_costmap_with_fixture_weights()
-    participant P242 as test_fixture_without_allow_fixture_rejected()
-    participant P243 as test_quarantine_data_strictly_rejected()
-    participant P244 as main()
-    participant P245 as generate_launch_description()
-    participant P246 as page()
-    participant P247 as run()
-    participant P248 as fmt_num()
-    participant P249 as session_gate_summary()
-    participant P250 as main()
+    participant P233 as main()
+    participant P234 as recorder_command()
+    participant P235 as test_pairing_refuses_all_existing_destinations_before_input_io()
+    participant P236 as test_end_to_end_resnet18_on_fixture()
+    participant P237 as test_active_cli_refuses_existing_output_before_input_io()
+    participant P238 as test_score_requires_capture_gates_and_observed_event()
+    participant P239 as test_e2e_cli_quarantine_path_rejected()
+    participant P240 as test_load_dino_costmap_from_live_tokens()
+    participant P241 as test_load_dino_costmap_from_directory()
+    participant P242 as test_load_dino_costmap_with_fixture_weights()
+    participant P243 as test_fixture_without_allow_fixture_rejected()
+    participant P244 as test_quarantine_data_strictly_rejected()
+    participant P245 as main()
+    participant P246 as generate_launch_description()
+    participant P247 as page()
+    participant P248 as run()
+    participant P249 as fmt_num()
+    participant P250 as session_gate_summary()
     participant P251 as main()
-    participant P252 as step_bootstrap()
-    participant P253 as rows()
-    participant P254 as .img()
-    participant P255 as do_front()
-    participant P256 as do_drone()
-    participant P257 as test_recorder_gracefully_stops_only_its_child()
-    participant P258 as test_front_cutter_rejects_zip_truncation_before_io()
-    participant P259 as test_image_time_uses_spatial_center_and_preserves_legacy_labels()
-    participant P260 as test_source_frames_never_cross_spatial_roles()
-    participant P261 as test_fixture_refused_without_flag()
-    participant P262 as test_refuses_existing_file()
-    participant P263 as tick()
-    participant P264 as run_all_adversarial_tests()
-    participant P265 as .takeoff_callback()
-    participant P266 as main()
-    participant P267 as .takeoff_cb()
-    participant P268 as .land_cb()
-    participant P269 as .land_callback()
-    participant P270 as .__init__()
-    participant P271 as main()
+    participant P252 as main()
+    participant P253 as step_bootstrap()
+    participant P254 as rows()
+    participant P255 as .img()
+    participant P256 as do_front()
+    participant P257 as do_drone()
+    participant P258 as test_recorder_gracefully_stops_only_its_child()
+    participant P259 as test_front_cutter_rejects_zip_truncation_before_io()
+    participant P260 as test_image_time_uses_spatial_center_and_preserves_legacy_labels()
+    participant P261 as test_source_frames_never_cross_spatial_roles()
+    participant P262 as test_fixture_refused_without_flag()
+    participant P263 as test_refuses_existing_file()
+    participant P264 as tick()
+    participant P265 as run_all_adversarial_tests()
+    participant P266 as .takeoff_callback()
+    participant P267 as main()
+    participant P268 as .takeoff_cb()
+    participant P269 as .land_cb()
+    participant P270 as .land_callback()
+    participant P271 as .__init__()
     participant P272 as main()
     participant P273 as main()
     participant P274 as main()
@@ -328,7 +328,8 @@ sequenceDiagram
     participant P319 as main()
     participant P320 as main()
     participant P321 as main()
-    participant P322 as test_output_overwrite_requires_explicit_flag()
+    participant P322 as main()
+    participant P323 as test_output_overwrite_requires_explicit_flag()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -791,10 +792,10 @@ sequenceDiagram
     P218-->>- P1: return
     P1->>+ P219: calls
     P219-->>- P1: return
-    P1->>+ P29: calls
-    P29-->>- P1: return
     P1->>+ P220: calls
     P220-->>- P1: return
+    P1->>+ P29: calls
+    P29-->>- P1: return
     P1->>+ P221: calls
     P221-->>- P1: return
     P1->>+ P222: calls
@@ -843,10 +844,10 @@ sequenceDiagram
     P243-->>- P1: return
     P1->>+ P244: calls
     P244-->>- P1: return
-    P1->>+ P35: calls
-    P35-->>- P1: return
     P1->>+ P245: calls
     P245-->>- P1: return
+    P1->>+ P35: calls
+    P35-->>- P1: return
     P1->>+ P246: calls
     P246-->>- P1: return
     P1->>+ P247: calls
@@ -897,14 +898,16 @@ sequenceDiagram
     P269-->>- P1: return
     P1->>+ P270: calls
     P270-->>- P1: return
+    P1->>+ P271: calls
+    P271-->>- P1: return
     P0->>+ P4: calls
     P4-->>- P0: return
     P0->>+ P6: calls
     P6-->>- P0: return
     P0->>+ P50: calls
     P50-->>- P0: return
-    P0->>+ P271: calls
-    P271-->>- P0: return
+    P0->>+ P272: calls
+    P272-->>- P0: return
     P0->>+ P59: calls
     P59-->>- P0: return
     P0->>+ P61: calls
@@ -923,20 +926,20 @@ sequenceDiagram
     P73-->>- P0: return
     P0->>+ P75: calls
     P75-->>- P0: return
-    P0->>+ P272: calls
-    P272-->>- P0: return
     P0->>+ P273: calls
     P273-->>- P0: return
     P0->>+ P274: calls
     P274-->>- P0: return
+    P0->>+ P275: calls
+    P275-->>- P0: return
     P0->>+ P76: calls
     P76-->>- P0: return
     P0->>+ P80: calls
     P80-->>- P0: return
-    P0->>+ P275: calls
-    P275-->>- P0: return
     P0->>+ P276: calls
     P276-->>- P0: return
+    P0->>+ P277: calls
+    P277-->>- P0: return
     P0->>+ P81: calls
     P81-->>- P0: return
     P0->>+ P82: calls
@@ -957,52 +960,52 @@ sequenceDiagram
     P12-->>- P0: return
     P0->>+ P14: calls
     P14-->>- P0: return
-    P0->>+ P277: calls
-    P277-->>- P0: return
     P0->>+ P278: calls
     P278-->>- P0: return
     P0->>+ P279: calls
     P279-->>- P0: return
+    P0->>+ P280: calls
+    P280-->>- P0: return
     P0->>+ P105: calls
     P105-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
-    P0->>+ P280: calls
-    P280-->>- P0: return
-    P0->>+ P107: calls
-    P107-->>- P0: return
     P0->>+ P281: calls
     P281-->>- P0: return
+    P0->>+ P107: calls
+    P107-->>- P0: return
     P0->>+ P282: calls
     P282-->>- P0: return
     P0->>+ P283: calls
     P283-->>- P0: return
+    P0->>+ P284: calls
+    P284-->>- P0: return
     P0->>+ P110: calls
     P110-->>- P0: return
     P0->>+ P113: calls
     P113-->>- P0: return
-    P0->>+ P284: calls
-    P284-->>- P0: return
-    P0->>+ P116: calls
-    P116-->>- P0: return
     P0->>+ P285: calls
     P285-->>- P0: return
+    P0->>+ P116: calls
+    P116-->>- P0: return
+    P0->>+ P286: calls
+    P286-->>- P0: return
     P0->>+ P117: calls
     P117-->>- P0: return
     P0->>+ P118: calls
     P118-->>- P0: return
     P0->>+ P119: calls
     P119-->>- P0: return
-    P0->>+ P286: calls
-    P286-->>- P0: return
+    P0->>+ P287: calls
+    P287-->>- P0: return
     P0->>+ P121: calls
     P121-->>- P0: return
     P0->>+ P122: calls
     P122-->>- P0: return
     P0->>+ P123: calls
     P123-->>- P0: return
-    P0->>+ P287: calls
-    P287-->>- P0: return
+    P0->>+ P288: calls
+    P288-->>- P0: return
     P0->>+ P125: calls
     P125-->>- P0: return
     P0->>+ P16: calls
@@ -1015,14 +1018,14 @@ sequenceDiagram
     P130-->>- P0: return
     P0->>+ P132: calls
     P132-->>- P0: return
-    P0->>+ P288: calls
-    P288-->>- P0: return
     P0->>+ P289: calls
     P289-->>- P0: return
     P0->>+ P290: calls
     P290-->>- P0: return
     P0->>+ P291: calls
     P291-->>- P0: return
+    P0->>+ P292: calls
+    P292-->>- P0: return
     P0->>+ P135: calls
     P135-->>- P0: return
     P0->>+ P136: calls
@@ -1031,18 +1034,16 @@ sequenceDiagram
     P140-->>- P0: return
     P0->>+ P141: calls
     P141-->>- P0: return
-    P0->>+ P292: calls
-    P292-->>- P0: return
     P0->>+ P293: calls
     P293-->>- P0: return
     P0->>+ P294: calls
     P294-->>- P0: return
     P0->>+ P295: calls
     P295-->>- P0: return
-    P0->>+ P145: calls
-    P145-->>- P0: return
     P0->>+ P296: calls
     P296-->>- P0: return
+    P0->>+ P145: calls
+    P145-->>- P0: return
     P0->>+ P297: calls
     P297-->>- P0: return
     P0->>+ P298: calls
@@ -1051,22 +1052,22 @@ sequenceDiagram
     P299-->>- P0: return
     P0->>+ P300: calls
     P300-->>- P0: return
+    P0->>+ P301: calls
+    P301-->>- P0: return
     P0->>+ P149: calls
     P149-->>- P0: return
     P0->>+ P159: calls
     P159-->>- P0: return
     P0->>+ P161: calls
     P161-->>- P0: return
-    P0->>+ P163: calls
-    P163-->>- P0: return
     P0->>+ P164: calls
     P164-->>- P0: return
-    P0->>+ P166: calls
-    P166-->>- P0: return
+    P0->>+ P165: calls
+    P165-->>- P0: return
     P0->>+ P167: calls
     P167-->>- P0: return
-    P0->>+ P301: calls
-    P301-->>- P0: return
+    P0->>+ P168: calls
+    P168-->>- P0: return
     P0->>+ P302: calls
     P302-->>- P0: return
     P0->>+ P303: calls
@@ -1081,10 +1082,10 @@ sequenceDiagram
     P307-->>- P0: return
     P0->>+ P308: calls
     P308-->>- P0: return
-    P0->>+ P183: calls
-    P183-->>- P0: return
     P0->>+ P309: calls
     P309-->>- P0: return
+    P0->>+ P184: calls
+    P184-->>- P0: return
     P0->>+ P310: calls
     P310-->>- P0: return
     P0->>+ P311: calls
@@ -1095,10 +1096,10 @@ sequenceDiagram
     P313-->>- P0: return
     P0->>+ P314: calls
     P314-->>- P0: return
-    P0->>+ P200: calls
-    P200-->>- P0: return
     P0->>+ P315: calls
     P315-->>- P0: return
+    P0->>+ P201: calls
+    P201-->>- P0: return
     P0->>+ P316: calls
     P316-->>- P0: return
     P0->>+ P317: calls
@@ -1113,6 +1114,8 @@ sequenceDiagram
     P321-->>- P0: return
     P0->>+ P322: calls
     P322-->>- P0: return
+    P0->>+ P323: calls
+    P323-->>- P0: return
 ```
 
 ## Connections by Relation

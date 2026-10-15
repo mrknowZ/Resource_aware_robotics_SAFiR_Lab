@@ -13,7 +13,7 @@
 7. `Grid` (46 edges)
 8. `convert()` (45 edges)
 9. `read_table()` (41 edges)
-10. `build()` (35 edges)
+10. `main()` (35 edges)
 
 ## System Layers
 - **L0: Global/Entry**:

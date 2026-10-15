@@ -11,8 +11,8 @@ sequenceDiagram
     participant P2 as OPEN
     participant P3 as sha256()
     participant P4 as convert()
-    participant P5 as build()
-    participant P6 as main()
+    participant P5 as main()
+    participant P6 as build()
     participant P7 as prepare()
     participant P8 as main()
     participant P9 as make_fixture()

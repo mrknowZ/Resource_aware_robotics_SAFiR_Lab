@@ -1,0 +1,30 @@
+{
+ "runs": {
+  "off/east": "20261015_173749_explore_B4_offeast",
+  "off/centre": "20261015_180741_explore_B4_offcentre",
+  "off/west": "20261015_183505_explore_B4_offwest",
+  "on/east": "20261015_175118_explore_B4_oneast",
+  "on/centre": "20261015_182106_explore_B4_oncentre",
+  "on/west": "20261015_185354_explore_B4_onwest"
+ },
+ "pooled": {
+  "T": {
+   "off_late_mean_abs_pct": 2.710935082717974,
+   "on_late_mean_abs_pct": 2.2555486830935996,
+   "off_early": 6.171998960396372,
+   "on_early": 9.991573142391042,
+   "n_off_late": 24,
+   "n_on_late": 29
+  },
+  "E": {
+   "off_late_mean_abs_pct": 13.46227572369269,
+   "on_late_mean_abs_pct": 5.735641520470226,
+   "off_early": 22.290533609963575,
+   "on_early": 24.571100168801625,
+   "n_off_late": 24,
+   "n_on_late": 29
+  },
+  "success": true,
+  "safety_no_worse": true
+ }
+}

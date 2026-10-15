@@ -726,10 +726,10 @@ sequenceDiagram
     P144-->>- P1: return
     P0->>+ P6: calls
     P6-->>- P0: return
-    P0->>+ P7: calls
-    P7-->>- P0: return
     P0->>+ P182: calls
     P182-->>- P0: return
+    P0->>+ P7: calls
+    P7-->>- P0: return
     P0->>+ P183: calls
     P183-->>- P0: return
     P0->>+ P9: calls
@@ -1105,8 +1105,8 @@ sequenceDiagram
 ### calls
 - [[sha256()]] `INFERRED`
 - [[convert()]] `INFERRED`
-- [[build()]] `INFERRED`
 - [[main()]] `INFERRED`
+- [[build()]] `INFERRED`
 - [[prepare()]] `INFERRED`
 - [[main()]] `INFERRED`
 - [[main()]] `INFERRED`
