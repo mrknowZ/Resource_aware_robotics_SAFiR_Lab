@@ -104,3 +104,7 @@ Read [AGENTS.md](AGENTS.md):
 Some legacy scripts are hazardous: they kill every editor, publish `/cmd_vel`, run `git add .`, or sync 22 GB to
 the robot. They are listed with warnings in [scripts/README.md](scripts/README.md) and
 [docs/audit/CLEANUP_REPORT_2026-09-25.md](docs/audit/CLEANUP_REPORT_2026-09-25.md).
+
+## Repository navigation (2026-10-16)
+
+Start with [the folder guide](docs/STRUCTURE.md), [complete source index](docs/audit/SOURCE_INDEX.md), and [current audit/status](docs/audit/REPOSITORY_STATUS_2026-10-16.md). Regenerate the source index with `rae structure --write`.

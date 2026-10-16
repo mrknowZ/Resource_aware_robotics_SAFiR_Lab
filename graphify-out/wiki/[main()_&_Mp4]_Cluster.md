@@ -1,19 +1,23 @@
 # [main() & Mp4] Cluster
 
-> 17 nodes · cohesion 0.22
+> 21 nodes · cohesion 0.17
 
 ## Key Concepts
 
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L134) (12 connections)
 - [Mp4](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L29) (9 connections)
-- [parse()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L95) (8 connections)
+- [parse()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L95) (9 connections)
 - [extract_dji_telemetry.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L1) (7 connections)
 - [.samples()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L58) (6 connections)
 - [.boxes()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L35) (5 connections)
 - [.child()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L49) (5 connections)
 - [.stsd_format()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L78) (4 connections)
+- [render()](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L51) (4 connections)
 - [.handler()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L73) (3 connections)
 - [.tracks()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L54) (3 connections)
+- [source_index.py](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L1) (3 connections)
+- [inventory()](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L19) (3 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L71) (3 connections)
 - [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L30) (2 connections)
 - [quat_euler()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L127) (2 connections)
 - [s64()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py#L123) (2 connections)
@@ -46,11 +50,12 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py](file:///home/holetown/resource_aware_exploration/scripts/field/extract_dji_telemetry.py)
+- [/home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py)
 
 ## Audit Trail
 
-- EXTRACTED: 60 (81%)
-- INFERRED: 14 (19%)
+- EXTRACTED: 70 (80%)
+- INFERRED: 18 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

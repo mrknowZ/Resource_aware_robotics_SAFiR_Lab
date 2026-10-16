@@ -78,3 +78,5 @@ On another machine without `~/.local/bin` on the `PATH`, either add
    moves; call `require_sim` and `require_idle` before motion.
 4. Test: `bash -n tools/rae`, `rae <name> --help`, and the read-only paths for real.
 5. Document it in `docs/USER_GUIDE.md`.
+
+`rae structure [--write|--check]` calls the standard-library-only `scripts/maintenance/source_index.py`. It reads source without importing it; its generated output is `docs/audit/SOURCE_INDEX.md`.

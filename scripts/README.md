@@ -400,3 +400,7 @@ Notes:
 - [`docs/plans/`](../docs/plans/README.md) — plans, including `CESIUM_10RUN_TEST_PLAN.md` (the capture gates).
 
 - `paper_style_figures.py`: `rae paper-figures`; renders existing simulation and real Jackal metrics/images into `results/20261012_paper_style_figures/` (PNG and PDF, provenance recorded). No training.
+
+## Current structural index — 2026-10-16
+
+The historical tables above are incomplete for newer code. [SOURCE_INDEX.md](../docs/audit/SOURCE_INDEX.md) covers every first-party source path in scope, grouped by actual folder. Monitoring now lives in [monitoring/](monitoring/README.md), screen recording in [media/](media/README.md), and inventory maintenance in [maintenance/](maintenance/README.md). Original CLI paths remain compatibility links. Exploration entry point: `explore_live.py` (`rae explore`); core: `ml/exploration/`.

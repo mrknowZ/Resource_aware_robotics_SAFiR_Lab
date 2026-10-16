@@ -131,6 +131,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae bootstrap <eval_dir>           confidence intervals (scripts/bootstrap_eval.py)
     rae figures <out_dir>              the 2026-09-24 round figures (plot_round_results.py)
   Records and code
+    rae structure [--write|--check]     source files grouped by folder
     rae index                          rebuild experiments/INDEX.md and results/INDEX.md
     rae graph [check]                  rebuild / check the Graphify code graph
     rae backup "<message>" [--dry-run] commit record files + tracked changes, push
@@ -1009,6 +1010,7 @@ main() {
         jackal-study) run "$PLOTPY" scripts/field/jackal_patch_study.py "$@" ;;
         bootstrap) cmd_bootstrap "$@" ;;
         figures)   cmd_figures "$@" ;;
+        structure) run "$SYSPY" scripts/maintenance/source_index.py "$@" ;;
         index)     cmd_index "$@" ;;
         graph)     cmd_graph "$@" ;;
         backup)    cmd_backup "$@" ;;

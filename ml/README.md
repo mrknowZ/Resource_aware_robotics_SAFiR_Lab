@@ -88,3 +88,7 @@ ground looks like; it does not show that any model is better or worse in general
 - [`docs/knowledge_base/data_pipeline.md`](../docs/knowledge_base/data_pipeline.md) and
   [`evaluation.md`](../docs/knowledge_base/evaluation.md) — solved problems in this code.
 - [`docs/plans/RESEARCH_SCOPE.md`](../docs/plans/RESEARCH_SCOPE.md) — scope.
+
+## Current additions — 2026-10-16
+
+[exploration/](exploration/README.md), [energy/](energy/README.md), and [trajectory/](trajectory/README.md) now exist. The dated statements above are historical. See [current status](../docs/audit/REPOSITORY_STATUS_2026-10-16.md) for limits; code availability is not a milestone pass.

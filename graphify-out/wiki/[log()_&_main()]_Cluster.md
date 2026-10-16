@@ -1,6 +1,6 @@
 # [log() & main()] Cluster
 
-> 72 nodes · cohesion 0.06
+> 78 nodes · cohesion 0.05
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - [Rig](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L137) (16 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py#L61) (12 connections)
 - [.husky()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L144) (11 connections)
+- [.pose()](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py#L57) (10 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L55) (10 connections)
 - [.place()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L240) (9 connections)
 - [.rescue()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L164) (9 connections)
@@ -28,8 +29,7 @@
 - [.drive_to()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L333) (6 connections)
 - [.glide()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L148) (6 connections)
 - [write_report()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L119) (6 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L182) (6 connections)
-- *... and 47 more nodes in this community*
+- *... and 53 more nodes in this community*
 
 ## Class Diagram
 
@@ -65,8 +65,10 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py](file:///home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py)
 - [/home/holetown/resource_aware_exploration/scripts/drone_up.py](file:///home/holetown/resource_aware_exploration/scripts/drone_up.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py](file:///home/holetown/resource_aware_exploration/scripts/field/check_front_camera_calibration.py)
 - [/home/holetown/resource_aware_exploration/scripts/husky_turn.py](file:///home/holetown/resource_aware_exploration/scripts/husky_turn.py)
 - [/home/holetown/resource_aware_exploration/scripts/run_route_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py)
+- [/home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py)
 - [/home/holetown/resource_aware_exploration/scripts/tt_capture_run.py](file:///home/holetown/resource_aware_exploration/scripts/tt_capture_run.py)
 - [/home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py)
@@ -75,8 +77,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 260 (75%)
-- INFERRED: 87 (25%)
+- EXTRACTED: 274 (74%)
+- INFERRED: 98 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

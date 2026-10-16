@@ -1,5 +1,9 @@
 # Current status
 
+## Current check — 2026-10-16
+
+Resource logging, frontier detection, B1/B3/B4 exploration and online-correction code now exist. R1–R6 remain partial: ray-cast visibility, modelled energy, omitted compute score term, missing B2/full ablation and unestablished degraded modes. The October 13 “not started” statement below is historical. [Source-checked status and evidence](../audit/REPOSITORY_STATUS_2026-10-16.md). 32 relevant unit tests passed; existing offline mission CSVs were recounted, not replayed. No new field validation.
+
 ## Latest — 2026-10-13: project returns to resource-aware exploration (D-017)
 The user moved the active work back to the internship project: resource-aware off-road exploration
 ([scope](../plans/RESEARCH_SCOPE.md), [work packages R0–R7](../plans/PROJECT_PLAN.md)). The paper reproduction and

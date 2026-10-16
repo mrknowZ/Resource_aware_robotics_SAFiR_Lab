@@ -1,38 +1,31 @@
-# HANDOFF — 2026-10-14
+# HANDOFF — 2026-10-16
 
 ## Verified / evidence
-- **Project direction (D-017):** resource-aware off-road exploration.
-  - Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages: R0–R7, staged baselines B0–B4.
-  - The supervisor's input/output list is the per-frontier predictor. Flowchart:
-    `docs/diagrams/11_supervisor_io_flow.png` (source `.mmd`; colours show evidence status).
-- **Simulator setup (only one now):** `~/hercules_ws/UE_5.4` + `~/hercules_ws/HERCULES54`.
-  - UE 5.2, its zip and the old `HERCULES` checkout were deleted. Free disk is about 81 GB after Brushify.
-  - `HERCULES54` is a standalone repository on `substep-energy`, pushed to `mine`. `git status` is clean.
-  - All scripts use `HERCULES54/PythonClient` and `HERCULES54/ros2/install`.
-  - Live check: `rae sim australia` reached READY, and the ROS bridge published odom, LiDAR and map at 1.6 Hz.
-  - Record: `docs/knowledge_base/tooling.md`.
-- **Brushify installed:** 588 files, 6.0 GB, in `HERCULES54/.../Content/Brushify/`. Maps: `Woodland`, `Forest`,
-  `Lake_Showcase`.
-  - Fab downloads crashed the editor (`VK_ERROR_DEVICE_LOST`). Fixed with `r.Vulkan.KeepSwapChain=0`, which
-    `rae unreal` now always passes.
-  - Log: `~/hercules_ws/launcher_logs/20261014_165304_54_brushify_test2.log`. Record:
-    `docs/knowledge_base/simulator.md`.
+- Structural inventory: 318 first-party source paths, 46 folders; `rae structure --check`.
+  `docs/audit/SOURCE_INDEX.md` contains descriptions/symbols/imports; this is not a complete correctness review.
+- 32 resource logger, energy and exploration tests pass: `results/20261016_repository_audit/tests.txt`.
+- Existing offline mission CSV recounted: B1/B3/B4 each 16 missions, returns within allowance 4/4/16;
+  modelled energy, ray-cast visibility, not live driving. `mission_check.json` in the same audit output folder.
+- Lake_Showcase was responding; Husky stationary, drone hovering. `sim_status.json` in that folder.
+- 10,158 previously existing tracked regular-file paths remain readable; moved tools are byte-identical and
+  old/new CLI help passes. `preservation.json`. Fresh Graphify source hashes match.
 
-## Changed (commits)
-- `19d5802a` scope change D-017.
-- `7f112967` UE 5.2 removed from the tools.
-- `a286d5a2` scripts now use HERCULES54.
-- Last commit of this session: current docs updated for the removed checkout, the Brushify maps, the editor fix and
-  the flowchart. Historical docs, handoffs, results and dated plans keep their old paths on purpose.
+## Changed (session commit)
+- Organization/status commit: `git log -1` after this session. Added `docs/STRUCTURE.md`, source index,
+  `rae structure`, missing READMEs; moved logger/recorder into monitoring/media with compatibility symlinks.
+- Corrected stale current status; scientific algorithms/data unchanged. Full report:
+  `docs/audit/REPOSITORY_STATUS_2026-10-16.md`. Knowledge-base entry: `tooling.md`.
+- Prior handoff preserved in `docs/handoffs/HANDOFF_before_2026-10-16_organization.md`.
+- Graphify omitted 16 old generated files during rebuilding; restored and labelled in
+  `graphify-out/PRESERVED_HISTORY.md`. No deletion. No push.
 
 ## Running / open / blockers
-- The UE 5.4 editor may still be open with Brushify, from the user's session. Nothing else is running.
-- The Brushify maps have not been run in the simulator. `Forest` overrides the game mode to a missing
-  `BP_FirstPersonGameMode`; clear it before use. Ground roughness is unverified.
-- **End date unconfirmed:** 23 Oct or 2 Nov.
-- Open from R0: the D435 mount measurement, absolute battery energy, and independent-site data.
+- Simulator left running. No active explorer/logger/recorder/route session found at process-check time.
+  Scheduled jobs not inspected. Existing SVG edit, missing log links and untracked captures/assets untouched.
+- R1–R6 partial: actual LiDAR area validation, B2/full ablation, compute score term and degraded modes open.
+  B4 `decide()` defines a compute weight but omits it from the score. Absolute battery energy unvalidated.
+- R7/new-site Jackal validation and the earlier D435 measurement/deadline questions remain open.
 
 ## Next gate
-Start the supervisor I/O work with one output end to end. Suggested: time T and speed loss ΔV. The main gap is
-true ground speed, which needs the drone-video cone track. In parallel, R1 (resource monitor) and R2 (discovered-area
-definition) in HERCULES.
+Validate discovered area against actual LiDAR and define/test the compute/degraded-mode contribution before
+claiming milestone completion. Preserve modelled Husky versus measured Jackal distinctions.

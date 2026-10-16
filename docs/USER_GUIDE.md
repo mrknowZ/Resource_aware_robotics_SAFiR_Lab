@@ -292,3 +292,7 @@ The extension uses new fit/checkpoint folders; it is an explicit protocol amendm
 Paper-style simulation and real Jackal plots: `rae paper-figures` writes PNG/PDF files to
 `results/20261012_paper_style_figures/`; start with `figures.pdf`. It uses existing results and refuses
 to replace a completed pack. Historical and corrected protocols are labeled separately.
+
+## Browse the code
+
+`rae structure` prints the first-party source inventory grouped by folder. `rae structure --write` refreshes `docs/audit/SOURCE_INDEX.md`; `rae structure --check` checks freshness. See `docs/STRUCTURE.md` for the directory guide. Neither command executes the inventoried source.

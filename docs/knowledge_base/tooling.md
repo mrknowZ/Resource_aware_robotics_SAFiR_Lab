@@ -180,3 +180,12 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   no progress at throttle 0.85). Such legs are flagged and kept as outcomes, but not learned from.
 - Recording: `scripts/record_screen.py` (PIL ImageGrab, display :1, 1 fps, about 240 KB/frame at 0.75 scale); ffmpeg is
   now installed for MP4.
+
+## Source organization and status drift (2026-10-16)
+- **What happened:** current summaries said no explorer/resource monitor existed, while newer code and offline results were present; newer packages lacked README navigation.
+- **Why:** dated summaries and manually maintained script tables did not track the October 14–15 additions. Flat scripts also depend on sibling imports and `__file__` depth, making bulk moves unsafe.
+- **How found:** fresh Graphify navigation, complete source-text/AST inventory, source inspection of `world.py`, `explorer.py`, `online.py`, and direct recount of the existing mission CSV.
+- **Fix:** added `rae structure`, a generated folder/symbol/import index, folder guide and missing READMEs; moved two location-independent tools with compatibility symlinks; corrected current status without changing scientific code or historical evidence.
+- **Open discovery:** B4 defines a compute weight but `decide()` does not subtract compute cost; visibility is ray-cast and energy modelled. These remain research gates, not organization fixes.
+- **Evidence:** `docs/audit/REPOSITORY_STATUS_2026-10-16.md`; `results/20261016_repository_audit/` (32 passing tests, mission recount, simulator snapshot, preservation/compatibility checks). No deletion.
+- **Preservation check finding:** Graphify rebuild moves the old tree to `/tmp/graphify-previous-*/graphify-out` and can omit old cache/wiki files. Restored all 16 omitted tracked files from that preserved tree; `graphify-out/PRESERVED_HISTORY.md` labels them historical. Final preservation check passed for 10,158 prior tracked regular files.

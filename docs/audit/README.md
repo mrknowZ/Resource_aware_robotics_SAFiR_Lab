@@ -20,3 +20,6 @@ These documents are dated snapshots: re-check anything that may have changed sin
 
 Related: [`../../scripts/README.md`](../../scripts/README.md) (the script index built from the audit) ·
 [`../plans/REPO_ORGANIZATION_PLAN_2026-09-25.md`](../plans/REPO_ORGANIZATION_PLAN_2026-09-25.md) · [`../README.md`](../README.md)
+
+- [2026-10-16 repository/status audit](REPOSITORY_STATUS_2026-10-16.md): organization, preserved paths, current implementation and open gates.
+- [Complete source index](SOURCE_INDEX.md): generated folder/file/symbol/import inventory (`rae structure --write`).

@@ -15,7 +15,7 @@ anomaly list is [`docs/audit/REPO_AUDIT_2026-09-25.md`](audit/REPO_AUDIT_2026-09
 
 **Since 2026-10-13 (D-017):** resource-aware off-road exploration for the Jackal. The robot picks frontiers by the
 predicted area gained against time, energy, compute and terrain risk, using a UAV aerial prior and local sensing
-(`plans/RESEARCH_SCOPE.md`). No frontier or resource-monitor code exists yet. The pipeline below is the
+(`plans/RESEARCH_SCOPE.md`). As of 2026-10-16, resource logging and B1/B3/B4 exploration code exist; see `ml/exploration/`, `scripts/monitoring/` and [the current audit](audit/REPOSITORY_STATUS_2026-10-16.md). Their milestone gates are not all passed. The pipeline below is the
 aerial-prior component (R0), which already exists:
 
 

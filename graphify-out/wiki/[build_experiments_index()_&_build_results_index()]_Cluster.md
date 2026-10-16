@@ -1,6 +1,6 @@
 # [build_experiments_index() & build_results_index()] Cluster
 
-> 38 nodes · cohesion 0.12
+> 36 nodes · cohesion 0.12
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - [build_experiments_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L426) (21 connections)
 - [build_results_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L576) (10 connections)
 - [build_datasets_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L665) (9 connections)
-- [search()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L215) (9 connections)
 - [load_json()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L80) (7 connections)
 - [md_cell()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L87) (6 connections)
 - [first_git_date()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L108) (5 connections)
@@ -29,7 +28,8 @@
 - [key_numbers()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L248) (3 connections)
 - [kind_of()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L173) (3 connections)
 - [manifest_fields()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L215) (3 connections)
-- *... and 13 more nodes in this community*
+- [pose_flags()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L320) (3 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
@@ -37,13 +37,12 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py)
 - [/home/holetown/resource_aware_exploration/scripts/index_records.py](file:///home/holetown/resource_aware_exploration/scripts/index_records.py)
 
 ## Audit Trail
 
-- EXTRACTED: 161 (90%)
-- INFERRED: 17 (10%)
+- EXTRACTED: 156 (93%)
+- INFERRED: 12 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

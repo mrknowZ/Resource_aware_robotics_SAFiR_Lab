@@ -1,0 +1,77 @@
+{
+  "unreal": [
+    {
+      "pid": 2921741,
+      "uptime_s": 94757,
+      "engine": "5.4",
+      "kind": "standalone simulator (-game)",
+      "standalone": true,
+      "project": "/home/holetown/hercules_ws/HERCULES54/Unreal/Environments/Blocks/Blocks.uproject",
+      "map": "/Game/Brushify/Maps/Forest/Lake_Showcase",
+      "crash_report": null
+    }
+  ],
+  "ports": {
+    "41451": {
+      "open": true,
+      "owner": {
+        "name": "UnrealEditor",
+        "pid": 2921741
+      }
+    },
+    "41452": {
+      "open": true,
+      "owner": {
+        "name": "UnrealEditor",
+        "pid": 2921741
+      }
+    }
+  },
+  "sim": {
+    "errors": [],
+    "answered": true,
+    "spawn_offsets_ned": {
+      "Husky1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Drone1": [
+        3.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "vehicles": [
+      "Drone1",
+      "Husky1"
+    ],
+    "paused": false,
+    "husky": {
+      "position_ned": [
+        -0.081,
+        -99.557,
+        -1.025
+      ],
+      "heading_deg": -95.96,
+      "tilt_deg": 3.06,
+      "speed_m_s": -0.0,
+      "pose_vs_kinematics_m": 0.0,
+      "api_control": false
+    },
+    "drone": {
+      "position_ned": [
+        -3.061,
+        -104.268,
+        -19.826
+      ],
+      "heading_deg": 21.7,
+      "tilt_deg": 0.0,
+      "speed_m_s": 0.0,
+      "landed_state": "flying",
+      "api_control": true,
+      "height_above_husky_m": 19.8,
+      "horizontal_from_husky_m": 4.71
+    }
+  }
+}
