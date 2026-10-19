@@ -189,3 +189,12 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
 - **Open discovery:** B4 defines a compute weight but `decide()` does not subtract compute cost; visibility is ray-cast and energy modelled. These remain research gates, not organization fixes.
 - **Evidence:** `docs/audit/REPOSITORY_STATUS_2026-10-16.md`; `results/20261016_repository_audit/` (32 passing tests, mission recount, simulator snapshot, preservation/compatibility checks). No deletion.
 - **Preservation check finding:** Graphify rebuild moves the old tree to `/tmp/graphify-previous-*/graphify-out` and can omit old cache/wiki files. Restored all 16 omitted tracked files from that preserved tree; `graphify-out/PRESERVED_HISTORY.md` labels them historical. Final preservation check passed for 10,158 prior tracked regular files.
+
+### Explorer RViz view now shows slope and obstacles (2026-10-18)
+- **What:** user asked for an RViz view with slope, obstacles and path. `scripts/explore_live.py` publishes
+  `/explore/slope` (green 0° → red at the 15° gate, magenta above), `/explore/obstacles` (trees, 1.5 m columns),
+  `/explore/blocked` (land the static risk gate blocks); displays added to `config/rviz/explore.rviz`.
+- **Pitfall avoided:** each layer has its own transient-local depth-1 topic; two markers on one latched topic would
+  show only the last to a late-starting RViz.
+- **Run:** `rae explore rviz`, then `rae explore --policy B4 --budget-kj 40 --area centre --offline` (no simulator)
+  or without `--offline` with Lake_Showcase running. Evidence: `results/20261018_lidar_area_check/rviz_slope_obstacles_path.jpg`.

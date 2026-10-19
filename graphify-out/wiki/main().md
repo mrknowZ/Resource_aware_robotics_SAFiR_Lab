@@ -1,6 +1,6 @@
 # main()
 
-> God node · 35 connections · [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L323)
+> God node · 37 connections · [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L349)
 
 ## Call Trace Diagram
 
@@ -316,21 +316,23 @@ sequenceDiagram
     participant P307 as SurveyImagery
     participant P308 as decide()
     participant P309 as .spin()
-    participant P310 as render()
-    participant P311 as path_outcomes()
-    participant P312 as .candidates()
-    participant P313 as .to_ne()
-    participant P314 as .visible_from()
-    participant P315 as .correct()
-    participant P316 as .robot()
-    participant P317 as .summary()
-    participant P318 as shot()
-    participant P319 as .world_map()
-    participant P320 as .known()
-    participant P321 as .sheet()
-    participant P322 as .to_cell()
-    participant P323 as extract()
-    participant P324 as snap()
+    participant P310 as .to_ne()
+    participant P311 as render()
+    participant P312 as path_outcomes()
+    participant P313 as .obstacles()
+    participant P314 as .candidates()
+    participant P315 as .visible_from()
+    participant P316 as .correct()
+    participant P317 as .robot()
+    participant P318 as .summary()
+    participant P319 as shot()
+    participant P320 as .world_map()
+    participant P321 as .known()
+    participant P322 as .sheet()
+    participant P323 as .to_cell()
+    participant P324 as extract()
+    participant P325 as .slope_map()
+    participant P326 as snap()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P2: calls
@@ -1065,20 +1067,20 @@ sequenceDiagram
     P311-->>- P0: return
     P0->>+ P312: calls
     P312-->>- P0: return
-    P0->>+ P164: calls
-    P164-->>- P0: return
     P0->>+ P313: calls
     P313-->>- P0: return
-    P0->>+ P175: calls
-    P175-->>- P0: return
     P0->>+ P314: calls
     P314-->>- P0: return
+    P0->>+ P164: calls
+    P164-->>- P0: return
+    P0->>+ P175: calls
+    P175-->>- P0: return
     P0->>+ P315: calls
     P315-->>- P0: return
-    P0->>+ P191: calls
-    P191-->>- P0: return
     P0->>+ P316: calls
     P316-->>- P0: return
+    P0->>+ P191: calls
+    P191-->>- P0: return
     P0->>+ P317: calls
     P317-->>- P0: return
     P0->>+ P318: calls
@@ -1093,12 +1095,16 @@ sequenceDiagram
     P322-->>- P0: return
     P0->>+ P323: calls
     P323-->>- P0: return
+    P0->>+ P324: calls
+    P324-->>- P0: return
+    P0->>+ P325: calls
+    P325-->>- P0: return
     P0->>+ P249: calls
     P249-->>- P0: return
     P0->>+ P250: calls
     P250-->>- P0: return
-    P0->>+ P324: calls
-    P324-->>- P0: return
+    P0->>+ P326: calls
+    P326-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -1118,12 +1124,12 @@ sequenceDiagram
 - [[decide()]] `INFERRED`
 - [[.spin()]] `EXTRACTED`
 - [[drive_leg()]] `EXTRACTED`
+- [[.to_ne()]] `INFERRED`
 - [[render()]] `INFERRED`
 - [[path_outcomes()]] `INFERRED`
+- [[.obstacles()]] `EXTRACTED`
 - [[.candidates()]] `EXTRACTED`
 - [[measure_leg()]] `EXTRACTED`
-- [[.to_ne()]] `INFERRED`
-- [[write_record()]] `EXTRACTED`
 
 ### contains
 - [[explore_live.py]] `EXTRACTED`

@@ -438,3 +438,12 @@
 - **Evidence:** `results/20261016_online_learning/`.
 - **Placement pitfall:** `run_route_session.Rig.place` never corrects the drone's height when it is already
   horizontally over the destination. Raise it first: `rae drone up --agl 20`.
+
+### Explorer discovered area (2-D ray cast) over-counts LiDAR area by ≈ 46 % (2026-10-18)
+- **What happened:** `World.visible_from` (15 m ray cast on world.npz) gives median 1329 m² per Lake drive; the LiDAR
+  saw 926 m² of the same surveyed region (84 drives). Recall 1.00, precision 0.69.
+- **Why:** the excess is all 5–15 m from the track (LiDAR coverage 1.00 at ≤ 3 m, 0.61 at 10 m, 0.27 at 14 m). Sparse
+  16-channel ground returns at range and 3-D occlusion are the candidates; not isolated.
+- **How found:** `results/20261018_lidar_area_check/check_area.py`, `by_distance.py` on the lk/ls captures.
+- **Fix:** open. Do not report explorer areas as LiDAR-measured; options: effective range ≈ 10 m or distance weighting,
+  then re-run B1/B3/B4. Evidence: `results/20261018_lidar_area_check/README.md`.

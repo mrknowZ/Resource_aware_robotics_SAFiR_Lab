@@ -1,0 +1,33 @@
+{
+ "n_drives": 84,
+ "median": {
+  "lidar_m2_all": 1001.0,
+  "lidar_m2_surveyed": 925.5,
+  "ray_m2": 1328.5,
+  "ratio_ray_over_lidar": 1.4556757451593592,
+  "recall_lidar_in_ray": 0.9997319353684353,
+  "precision_ray_seen_by_lidar": 0.6868738264118794,
+  "iou": 0.68681030271424,
+  "lidar_outside_survey_frac": 0.10478222795730197
+ },
+ "min": {
+  "lidar_m2_all": 861.75,
+  "lidar_m2_surveyed": 737.75,
+  "ray_m2": 924.25,
+  "ratio_ray_over_lidar": 1.1370949467482439,
+  "recall_lidar_in_ray": 0.9694656488549618,
+  "precision_ray_seen_by_lidar": 0.6144640109420414,
+  "iou": 0.6094624385280651,
+  "lidar_outside_survey_frac": 0.0
+ },
+ "max": {
+  "lidar_m2_all": 1292.25,
+  "lidar_m2_surveyed": 1116.0,
+  "ray_m2": 1487.0,
+  "ratio_ray_over_lidar": 1.6059857221306975,
+  "recall_lidar_in_ray": 1.0,
+  "precision_ray_seen_by_lidar": 0.853328019131128,
+  "iou": 0.8316177898621091,
+  "lidar_outside_survey_frac": 0.3174711080897349
+ }
+}

@@ -10,6 +10,9 @@ energy modelled from the real driven poses (scripts/sim_battery.py) are compared
 RViz (frame `lake_map`, x = north, y = west; `rae explore rviz`):
   /explore/world       map: water blue, sand tan, grass green, trees brown (1 m cells)
   /explore/known       discovered area (light overlay)
+  /explore/slope       ground slope (world.npz, 1 m cells): green 0 deg -> yellow -> red at the risk gate (15 deg), magenta above it
+  /explore/obstacles   trees (obstacle cells) as 1.5 m dark-red columns
+  /explore/blocked     flat red: land the static risk gate blocks (within 1 m of trees, 2 m of water, or slope > 15 deg)
   /explore/candidates  frontier goals + candidate paths, coloured by score (yellow best ... purple worst), grey rejected
   /explore/chosen      the path chosen this decision (thick)
   /explore/robot       the robot; /explore/trail its driven track; /explore/info battery / area / decision text
@@ -79,7 +82,7 @@ class Viz:
         self.node = rclpy.create_node("explore_viz")
         q = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.pub = {n: self.node.create_publisher(Marker, f"/explore/{n}", q)
-                    for n in ("world", "known", "chosen", "robot", "trail", "info")}
+                    for n in ("world", "known", "slope", "obstacles", "blocked", "chosen", "robot", "trail", "info")}
         self.cand = self.node.create_publisher(MarkerArray, "/explore/candidates", q)
         self.img = self.node.create_publisher(RosImage, "/explore/inputs", q)
         self.w = world
@@ -111,6 +114,29 @@ class Viz:
         w = self.w
         self.pub["world"].publish(self.cells(None, "world", 4, -0.1,
                                              lambda i, j: rgba(*CLS_RGB[int(w.cls[i, j])]) if int(w.cls[i, j]) in CLS_RGB else None))
+
+    def slope_map(self):
+        w, gate = self.w, self.w.max_slope_deg
+
+        def col(i, j):
+            v = w.slope[i, j]
+            if w.cls[i, j] in (0, 255) or not np.isfinite(v):
+                return None
+            if v > gate:
+                return rgba(0.85, 0.1, 0.85, 0.9)
+            t = v / gate                                                # green -> yellow -> red at the gate
+            return rgba(min(1.0, 2 * t), min(1.0, 2 * (1 - t)), 0.1, 0.85)
+        self.pub["slope"].publish(self.cells(None, "slope", 4, -0.07, col))
+
+    def obstacles(self, trav):
+        w = self.w
+        m = self.cells(None, "blocked", 2, -0.02, lambda i, j: rgba(0.9, 0.15, 0.1, 0.45)
+                       if w.cls[i, j] in (1, 2) and not trav[i, j] else None)
+        t = self.base("trees", 1, Marker.CUBE_LIST, (2 * w.res, 2 * w.res, 1.5))
+        for i, j in np.argwhere(w.cls[::2, ::2] == 3) * 2:
+            n, e = w.to_ne(i, j)
+            t.points.append(self.P(n, e, 0.75)); t.colors.append(rgba(0.45, 0.08, 0.05))
+        self.pub["blocked"].publish(m); self.pub["obstacles"].publish(t)
 
     def known(self, known):
         self.pub["known"].publish(self.cells(None, "known", 4, -0.04,
@@ -382,7 +408,7 @@ def main():
     legs_rows = []
     viz = Viz(world)
     imagery = SurveyImagery(REPO / "experiments/20261014_lake_survey")
-    viz.world_map()
+    viz.world_map(); viz.slope_map(); viz.obstacles(trav)
     if a.offline:
         n0, e0 = a.start_ne or (0.0, 0.0); hdg = 0.0
     else:

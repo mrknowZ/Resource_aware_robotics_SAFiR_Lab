@@ -203,7 +203,8 @@ rae explore rviz
 rae explore [--policy B1|B3|B4] [--budget-kj KJ] [--area all|east|west|centre | --center-ne N E --radius M]
             [--step] [--offline [--start-ne N E]] [--speed M/S] [--max-legs K] [--no-return]
   SIMULATION ONLY. Watch the explorer decide and drive, in RViz.
-    rviz        open RViz with the exploration view (config/rviz/explore.rviz, frame lake_map)
+    rviz        open RViz with the exploration view (config/rviz/explore.rviz, frame lake_map):
+                map, slope, trees, land blocked by the risk gate, discovered area, paths
     (no 'rviz') run scripts/explore_live.py: every decision shows the frontier candidates,
                 their paths coloured by score (grey = rejected, with the reason), the chosen
                 path, the discovered area, battery and area text; the terminal prints the

@@ -1,6 +1,6 @@
 # [cmd_run() & cmd_reach_plans()] Cluster
 
-> 53 nodes · cohesion 0.07
+> 56 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -22,14 +22,14 @@
 - [project_s()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L69) (5 connections)
 - [resample()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L167) (5 connections)
 - [test_trajectory_stall_test.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_stall_test.py#L1) (4 connections)
+- [test_score_requires_capture_gates_and_observed_event()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_stall_test.py#L34) (4 connections)
 - [test_default_area_is_the_label_and_adds_no_keys()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_test_area.py#L26) (4 connections)
 - [test_known_label_uses_survey_region_area()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_trajectory_test_area.py#L35) (4 connections)
 - [cell()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_stall_test.py#L33) (4 connections)
 - [route_probability()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_stall_test.py#L61) (4 connections)
 - [cmd_refs()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L149) (4 connections)
 - [final_pose_en()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L94) (4 connections)
-- [reference_en()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_test.py#L50) (4 connections)
-- *... and 28 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,8 +55,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 168 (77%)
-- INFERRED: 50 (23%)
+- EXTRACTED: 171 (75%)
+- INFERRED: 57 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

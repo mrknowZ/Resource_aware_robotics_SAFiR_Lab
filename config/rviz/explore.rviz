@@ -9,6 +9,18 @@ Visualization Manager:
       Enabled: true
       Topic: {Value: /explore/world, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
     - Class: rviz_default_plugins/Marker
+      Name: Slope (green 0 deg, red 15 deg gate, magenta above)
+      Enabled: true
+      Topic: {Value: /explore/slope, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Obstacles (trees)
+      Enabled: true
+      Topic: {Value: /explore/obstacles, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
+      Name: Blocked by risk gate
+      Enabled: true
+      Topic: {Value: /explore/blocked, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Marker
       Name: Discovered area
       Enabled: true
       Topic: {Value: /explore/known, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
