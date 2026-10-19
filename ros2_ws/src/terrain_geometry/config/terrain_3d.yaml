@@ -1,0 +1,21 @@
+# 3D display preset (rae rviz start --height), 2026-10-19: finer 0.25 m cells with 6 s of LiDAR history.
+# Replay test results/20261019_terrain_cell_size/: 74 % of cells within 10 m seen while driving (0.4 m / 2 s: 71 %).
+# Display preset only: hazard/cost thresholds unchanged but evaluated on 0.25 m cells; updates every 2 s.
+terrain_mapper:
+  ros__parameters:
+    input_topic: /terrain/input_points
+    fixed_frame: terrain_map
+    tracking_frame: terrain_sensor
+    resolution: 0.25
+    width_m: 24.0
+    min_points: 3
+    fit_radius_cells: 3
+    min_neighbors: 10
+    slope_limit_deg: 20.0
+    obstacle_height_m: 0.25
+    step_height_m: 0.20
+    max_plane_residual_m: 0.10
+    max_age_s: 6.0
+    update_hz: 0.5
+    max_points: 300000
+    max_frames: 60

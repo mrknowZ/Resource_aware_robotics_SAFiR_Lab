@@ -1,6 +1,6 @@
 # [FirstMotionWatchdog & StopPhaseHarness] Cluster
 
-> 143 nodes · cohesion 0.03
+> 144 nodes · cohesion 0.03
 
 ## Key Concepts
 
@@ -11,8 +11,8 @@
 - [StopPhaseHarness](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L512) (18 connections)
 - [j100_first_motion_watchdog.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1) (17 connections)
 - [command_evidence()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L47) (17 connections)
+- [.poll()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L70) (16 connections)
 - [make_monitor()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L97) (16 connections)
-- [.poll()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L44) (15 connections)
 - [.snapshot()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L310) (14 connections)
 - [FakeClient](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L54) (13 connections)
 - [FakeFuture](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L24) (13 connections)
@@ -25,20 +25,23 @@
 - [test_pending_lost_response_expires_detaches_and_retries()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L262) (10 connections)
 - [._tick()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L1732) (9 connections)
 - [observe_stop_command()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L140) (9 connections)
+- [Teleop](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L45) (8 connections)
 - [completed_response()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L83) (8 connections)
 - [test_failed_response_is_retried_and_can_recover_before_timeout()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L316) (8 connections)
-- [.__init__()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/j100_first_motion_watchdog.py#L669) (7 connections)
-- [poll_completed_responses()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py#L113) (7 connections)
-- *... and 118 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L132) (7 connections)
+- *... and 119 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class ReadOnlyLidar {
-        +hercules_readonly.py()
+    class Teleop {
+        +hercules_teleop.py()
         +.__init__()
-        +.poll()
+        +._status_cb()
+        +.set_from_key()
+        +._call()
+        +.tick()
     }
     class FirstMotionWatchdog {
         +j100_first_motion_watchdog.py()
@@ -105,11 +108,12 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_lifecycle.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py)
+- [/home/holetown/resource_aware_exploration/scripts/hercules_teleop.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py)
 
 ## Audit Trail
 
-- EXTRACTED: 572 (82%)
-- INFERRED: 129 (18%)
+- EXTRACTED: 577 (81%)
+- INFERRED: 133 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

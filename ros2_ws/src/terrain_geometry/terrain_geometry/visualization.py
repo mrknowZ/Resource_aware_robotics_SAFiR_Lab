@@ -12,9 +12,11 @@ def height_colour(h, lo, hi):
     return [*(RAINBOW[i]+f*(RAINBOW[i+1]-RAINBOW[i])),1.]
 
 
-def surface_mesh(grid, slope_limit=20.0, edge_limit=.2, colour='slope'):
+def surface_mesh(grid, slope_limit=20.0, edge_limit=.2, colour='slope', subdiv=1):
     """colour='slope': green -> amber by slope, hazard cells red. colour='height': rainbow by height over the
-    2-98 % range of the observed cells (hazards then show only in the hazard layers)."""
+    2-98 % range of the observed cells (hazards then show only in the hazard layers).
+    subdiv=k draws each measured cell as k x k quads blended bilinearly between its four corner heights and colours:
+    display smoothing only, same cells, no holes filled, costs untouched."""
     z, cost = grid['elevation'], grid['cost']
     seen = z[(cost >= 0) & np.isfinite(z)]
     lo, hi = (np.percentile(seen,2), np.percentile(seen,98)) if seen.size else (0., 1.)
@@ -39,6 +41,15 @@ def surface_mesh(grid, slope_limit=20.0, edge_limit=.2, colour='slope'):
                     [.15+.80*t,.65-.15*t,.48-.38*t,1.])
             corners.append(([grid['origin'][0]+cx*grid['resolution'],
                              grid['origin'][1]+cy*grid['resolution'],height],rgba))
-        for i in (0,1,2,0,2,3):
+        for i in range(4):
             vertices.append(corners[i][0]); colors.append(corners[i][1])
-    return np.asarray(vertices).reshape(-1,3), np.asarray(colors).reshape(-1,4)
+    P = np.asarray(vertices,float).reshape(-1,4,3); C = np.asarray(colors,float).reshape(-1,4,4)
+    k = max(1,int(subdiv))
+    t = np.linspace(0,1,k+1); u, v = np.meshgrid(t,t)                # u along x, v along y
+    w = np.stack([(1-u)*(1-v), u*(1-v), u*v, (1-u)*v], -1)           # corner order (0,0),(0,1),(1,1),(1,0)
+    gp = np.einsum('abq,nqd->nabd',w,P); gc = np.einsum('abq,nqd->nabd',w,C)
+    a, b = np.meshgrid(np.arange(k),np.arange(k),indexing='ij')
+    quad = [(a,b),(a,b+1),(a+1,b+1),(a+1,b)]
+    tri = [quad[i] for i in (0,1,2,0,2,3)]                           # two triangles per quad
+    ia = np.stack([q[0] for q in tri],-1); ib = np.stack([q[1] for q in tri],-1)
+    return gp[:,ia,ib].reshape(-1,3), gc[:,ia,ib].reshape(-1,4)

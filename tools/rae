@@ -225,7 +225,8 @@ rae rviz [start | stop | status]
   (terrain_geometry.hercules_readonly: getLidarData + simGetVehiclePose at 5 Hz,
   never controls a vehicle), the terrain mapper and RViz.
     start   needs a simulator that answers (rae status); refuses if RViz already runs.
-            --height colours the 3D terrain mesh by height (blue low ... red high) instead of
+            --height uses 0.25 m terrain cells with 6 s of LiDAR history (fills in while driving),
+            colours the 3D terrain mesh by height (blue low ... red high) instead of
             by slope (green ... amber, hazards red), shows the LiDAR rings coloured by height
             and pulls the 3D camera back (rviz/terrain_3d.rviz); shows the Husky A200 and the X3
             drone models at their simulator poses (read-only, /sim/vehicles).
@@ -941,10 +942,10 @@ rviz_status() {
 
 rviz_start() {
     wants_help "$@" && { help_rviz; return 0; }
-    local mesh=slope cfg=terrain.rviz
+    local mesh=slope cfg=terrain.rviz sub=1 conf=ros2_ws/install/terrain_geometry/share/terrain_geometry/config/terrain.yaml
     case ${1:-} in
         "") ;;
-        --height) mesh=height cfg=terrain_3d.rviz ;;
+        --height) mesh=height cfg=terrain_3d.rviz sub=1 conf=ros2_ws/install/terrain_geometry/share/terrain_geometry/config/terrain_3d.yaml ;;
         *) die "rae rviz start: unknown option $1 (only --height)" ;;
     esac
     local pids; mapfile -t pids < <(rviz_pids)
@@ -954,7 +955,7 @@ rviz_start() {
     [ -f ros2_ws/install/setup.bash ] || die "ros2_ws is not built (no ros2_ws/install/setup.bash): cd ros2_ws && colcon build"
     mkdir -p log
     local logf; logf=log/rviz_terrain_$(date +%Y%m%d_%H%M%S).log
-    local inner="source $ROS_SETUP && source ros2_ws/install/setup.bash && exec ros2 launch terrain_geometry terrain.launch.py simulator:=true mesh_colour:=$mesh rviz_config:=$cfg"
+    local inner="source $ROS_SETUP && source ros2_ws/install/setup.bash && exec ros2 launch terrain_geometry terrain.launch.py simulator:=true mesh_colour:=$mesh mesh_subdiv:=$sub rviz_config:=$cfg config:=$conf"
     # setsid -f, not `&`: bash starts `&` jobs with SIGINT ignored, so the launch could not be stopped cleanly
     show setsid -f nohup bash -c "$inner"
     setsid -f nohup bash -c "$inner" >"$logf" 2>&1 < /dev/null

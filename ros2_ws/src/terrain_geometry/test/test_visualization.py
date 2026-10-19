@@ -37,3 +37,13 @@ def test_height_colour_mode_runs_blue_low_to_red_high():
     low,high=colors[np.argmin(xyz[:,2])],colors[np.argmax(xyz[:,2])]
     assert low[2]>low[0] and high[0]>high[2]
     assert not np.allclose(colors[xyz[:,2]==xyz[:,2].max()],[.90,.12,.08,1.])
+
+
+def test_subdivided_mesh_keeps_corners_and_cells():
+    g=grid()
+    xyz1,_=surface_mesh(g); xyz4,c4=surface_mesh(g,subdiv=4)
+    assert len(xyz4)==16*len(xyz1)
+    assert np.isclose(xyz4[:,2].min(),xyz1[:,2].min()) and np.isclose(xyz4[:,2].max(),xyz1[:,2].max())
+    assert xyz4[:,0].min()==xyz1[:,0].min() and xyz4[:,0].max()==xyz1[:,0].max()
+    g['cost'][0,0]=-1
+    assert len(surface_mesh(g,subdiv=4)[0])==16*18          # unknown cell stays a hole

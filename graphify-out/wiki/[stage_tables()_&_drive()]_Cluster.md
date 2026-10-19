@@ -1,6 +1,6 @@
 # [stage_tables() & drive()] Cluster
 
-> 33 nodes · cohesion 0.12
+> 34 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - [open_reader()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L46) (4 connections)
 - [yaw_of()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L60) (4 connections)
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L59) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L355) (3 connections)
 - [.feed()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L112) (3 connections)
 - [.tables()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L131) (3 connections)
 - [segment_passes()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L153) (3 connections)
@@ -28,8 +29,7 @@
 - [nmea_ok()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L90) (2 connections)
 - [qa()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L193) (2 connections)
 - [short()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L85) (2 connections)
-- [clients()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L53) (2 connections)
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Class Diagram
 
@@ -54,8 +54,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 121 (82%)
-- INFERRED: 27 (18%)
+- EXTRACTED: 122 (81%)
+- INFERRED: 29 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

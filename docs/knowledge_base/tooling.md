@@ -220,3 +220,13 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   Missing file → a blue sphere instead.
 - **Evidence:** `results/20261018_lidar_area_check/rviz_husky_model.jpg`, `rviz_drone_model.jpg`;
   tests `test_vehicle_markers.py` (22 terrain tests pass).
+
+### 3D view: finer terrain cells need more LiDAR history, not just a smaller grid (2026-10-19)
+- **What:** user asked for smaller, smoother 3D terrain cells. 0.2 m cells (same 2 s buffer) gave a ring pattern.
+- **Cause:** fewer returns per small cell; standing still, a 16-beam LiDAR only hits rings at any cell size.
+  A 4×4 display subdivision took ≈ 1.9 s per update (Point/ColorRGBA objects) and the mapper rejected clouds
+  ("stale tracking transform").
+- **Found by:** `results/20261019_terrain_cell_size/` replay (coverage within 10 m: 0.4 m/2 s 71 %, 0.2 m/2 s 47 %,
+  0.25 m/6 s 74 %); stale-warning count per log.
+- **Fix:** `config/terrain_3d.yaml` (0.25 m, 6 s, 0.5 Hz) for `rae rviz start --height`; `surface_mesh(subdiv)`
+  vectorised, default 1. The surface fills in only while the Husky drives.
