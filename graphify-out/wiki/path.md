@@ -1,6 +1,6 @@
 # path
 
-> God node · 164 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3)
+> God node · 165 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L3)
 
 ## Call Trace Diagram
 
@@ -244,11 +244,11 @@ sequenceDiagram
     participant P235 as tick()
     participant P236 as run_all_adversarial_tests()
     participant P237 as .takeoff_callback()
-    participant P238 as main()
-    participant P239 as .takeoff_cb()
-    participant P240 as .land_cb()
-    participant P241 as .land_callback()
-    participant P242 as .__init__()
+    participant P238 as .__init__()
+    participant P239 as main()
+    participant P240 as .takeoff_cb()
+    participant P241 as .land_cb()
+    participant P242 as .land_callback()
     participant P243 as main()
     participant P244 as main()
     participant P245 as main()
@@ -1393,6 +1393,8 @@ sequenceDiagram
     P360-->>- P0: return
     P0->>+ P361: calls
     P361-->>- P0: return
+    P0->>+ P238: calls
+    P238-->>- P0: return
     P0->>+ P362: calls
     P362-->>- P0: return
 ```

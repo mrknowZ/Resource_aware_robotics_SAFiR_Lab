@@ -1,6 +1,6 @@
 # [OPEN & guard_outputs()] Cluster
 
-> 358 nodes · cohesion 0.01
+> 370 nodes · cohesion 0.01
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - [add_overwrite_argument()](file:///home/holetown/resource_aware_exploration/scripts/field/output_safety.py#L21) (78 connections)
 - [read_table()](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py#L59) (41 connections)
 - [norm()](file:///home/holetown/resource_aware_exploration/scripts/field/check_registration_bev.py#L50) (34 connections)
+- [.stack()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L223) (34 connections)
 - [prepare()](file:///home/holetown/resource_aware_exploration/scripts/field/jackal_patch_study.py#L191) (27 connections)
 - [consume_overwrite_flag()](file:///home/holetown/resource_aware_exploration/scripts/field/output_safety.py#L25) (24 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/build_trajectory_labels.py#L120) (21 connections)
@@ -26,10 +27,9 @@
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py#L104) (13 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/cut_drone_patches.py#L81) (13 connections)
 - [mlp_head()](file:///home/holetown/resource_aware_exploration/scripts/field/dino_whole_frame.py#L172) (13 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/build_fused_view_dataset.py#L32) (12 connections)
 - [frame_mappings()](file:///home/holetown/resource_aware_exploration/scripts/field/build_odom_mosaic.py#L39) (12 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/check_registration_bev.py#L55) (12 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/raw_image_dataset.py#L163) (12 connections)
-- *... and 333 more nodes in this community*
+- *... and 345 more nodes in this community*
 
 ## Class Diagram
 
@@ -57,6 +57,8 @@ classDiagram
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js)
+- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py)
+- [/home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/tests/test_pipeline.py)
 - [/home/holetown/resource_aware_exploration/ml/exploration/online.py](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py)
 - [/home/holetown/resource_aware_exploration/scripts/compare_evals_common.py](file:///home/holetown/resource_aware_exploration/scripts/compare_evals_common.py)
 - [/home/holetown/resource_aware_exploration/scripts/compare_views.py](file:///home/holetown/resource_aware_exploration/scripts/compare_views.py)
@@ -70,17 +72,15 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/field/audit_stream_timing.py](file:///home/holetown/resource_aware_exploration/scripts/field/audit_stream_timing.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/backbone_comparison.py](file:///home/holetown/resource_aware_exploration/scripts/field/backbone_comparison.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/battery_mp_paths.py](file:///home/holetown/resource_aware_exploration/scripts/field/battery_mp_paths.py)
-- [/home/holetown/resource_aware_exploration/scripts/field/build_drone_patch_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_drone_patch_dataset.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/build_fused_view_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_fused_view_dataset.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/build_lidar_patch_features.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_lidar_patch_features.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/build_odom_mosaic.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_odom_mosaic.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_outdoor_patch_labels.py)
-- [/home/holetown/resource_aware_exploration/scripts/field/build_prior_map_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_prior_map_dataset.py)
 
 ## Audit Trail
 
-- EXTRACTED: 1036 (44%)
-- INFERRED: 1326 (56%)
+- EXTRACTED: 1051 (43%)
+- INFERRED: 1401 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

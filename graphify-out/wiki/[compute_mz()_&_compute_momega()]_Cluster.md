@@ -1,6 +1,6 @@
 # [compute_mz() & compute_momega()] Cluster
 
-> 82 nodes · cohesion 0.04
+> 85 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - [_smooth_finite()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L163) (7 connections)
 - [interval_indices()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/windows.py#L7) (7 connections)
 - [track_distance()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L89) (6 connections)
+- [spatial_roles()](file:///home/holetown/resource_aware_exploration/scripts/field/jackal_patch_study.py#L66) (6 connections)
 - [band_power()](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/labels.py#L132) (6 connections)
 - [analyse()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L56) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py#L86) (6 connections)
@@ -28,8 +29,7 @@
 - [check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L1) (5 connections)
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L50) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
-- [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
-- *... and 57 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
@@ -42,13 +42,14 @@
 - [/home/holetown/resource_aware_exploration/ml/terrain_costs/windows.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/windows.py)
 - [/home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py)
 - [/home/holetown/resource_aware_exploration/scripts/check_capture.py](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/jackal_patch_study.py](file:///home/holetown/resource_aware_exploration/scripts/field/jackal_patch_study.py)
 - [/home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py](file:///home/holetown/resource_aware_exploration/scripts/ra01_surface_repeatability.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_jackal_patch_study.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_jackal_patch_study.py)
 
 ## Audit Trail
 
-- EXTRACTED: 202 (60%)
-- INFERRED: 136 (40%)
+- EXTRACTED: 207 (59%)
+- INFERRED: 141 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

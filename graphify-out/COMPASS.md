@@ -5,7 +5,7 @@
 
 ## Core Abstractions (God Nodes)
 1. `OPEN` (189 edges)
-2. `path` (164 edges)
+2. `path` (165 edges)
 3. `guard_outputs()` (110 edges)
 4. `load()` (106 edges)
 5. `add_overwrite_argument()` (78 edges)

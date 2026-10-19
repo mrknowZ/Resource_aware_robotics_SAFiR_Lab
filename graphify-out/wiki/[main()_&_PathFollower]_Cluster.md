@@ -13,7 +13,6 @@
 - [speed_command()](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L38) (8 connections)
 - [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L68) (7 connections)
 - [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L36) (7 connections)
-- [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (7 connections)
 - [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (7 connections)
 - [body()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L12) (7 connections)
 - [drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L1) (6 connections)
@@ -26,6 +25,7 @@
 - [wheel_energy_build_info()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L74) (5 connections)
 - [wheel_energy_line()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L94) (5 connections)
 - [nadir_world()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L55) (5 connections)
+- [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (5 connections)
 - [drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L1) (5 connections)
 - [test_gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L1) (5 connections)
 - [.point_at()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L40) (5 connections)
@@ -61,8 +61,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 187 (63%)
-- INFERRED: 108 (37%)
+- EXTRACTED: 187 (64%)
+- INFERRED: 106 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

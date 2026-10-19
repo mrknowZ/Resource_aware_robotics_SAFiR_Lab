@@ -1,12 +1,12 @@
 # Graph Report - /home/holetown/resource_aware_exploration  (2026-10-19)
 
 ## Corpus Check
-- 309 files · ~3,910,700 words
+- 310 files · ~3,911,300 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2745 nodes · 6776 edges · 57 communities detected
-- Extraction: 59% EXTRACTED · 41% INFERRED · 0% AMBIGUOUS · INFERRED: 2801 edges (avg confidence: 0.79)
+- 2755 nodes · 6798 edges · 58 communities detected
+- Extraction: 59% EXTRACTED · 41% INFERRED · 0% AMBIGUOUS · INFERRED: 2808 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -67,10 +67,11 @@
 - [[_COMMUNITY_Community 54|Community 54]]
 - [[_COMMUNITY_Community 55|Community 55]]
 - [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 57|Community 57]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `OPEN` - 189 edges
-2. `path` - 164 edges
+2. `path` - 165 edges
 3. `guard_outputs()` - 110 edges
 4. `load()` - 106 edges
 5. `add_overwrite_argument()` - 78 edges
@@ -88,127 +89,124 @@
   /home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py → /home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js
 - `(start, end) of a straight lane along the layout's strips: northings for north/s` --uses--> `PathFollower`  [INFERRED]
   /home/holetown/resource_aware_exploration/scripts/tt_capture_run.py → /home/holetown/resource_aware_exploration/scripts/path_follow.py
-- `Every ~spacing_m along a cell path, plus the last cell; returns [[E, N], ...].` --uses--> `Grid`  [INFERRED]
-  /home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py → /home/holetown/resource_aware_exploration/ml/costmap/costmap.py
-- `World (E, N) and ground elevation (m, up, Husky-frame origin) of every valid dep` --uses--> `Grid`  [INFERRED]
-  /home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py → /home/holetown/resource_aware_exploration/ml/costmap/costmap.py
-- `Rebuild every layer for one cost map. settings: the plan_drive_paths settings di` --uses--> `Grid`  [INFERRED]
-  /home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py → /home/holetown/resource_aware_exploration/ml/costmap/costmap.py
+- `Loads one trained checkpoint and predicts de-normalized labels for 64 px patches` --uses--> `Grid`  [INFERRED]
+  /home/holetown/resource_aware_exploration/scripts/build_costmap.py → /home/holetown/resource_aware_exploration/ml/costmap/costmap.py
+- `Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si` --uses--> `Grid`  [INFERRED]
+  /home/holetown/resource_aware_exploration/scripts/build_costmap.py → /home/holetown/resource_aware_exploration/ml/costmap/costmap.py
+- `test_output_overwrite_requires_explicit_flag()` --calls--> `guard_outputs()`  [INFERRED]
+  /home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py → /home/holetown/resource_aware_exploration/scripts/field/output_safety.py
 
 ## Communities
 
 ### Community 0 - "Community 0"
 
 Cohesion: 0.01
-Nodes (262): corr_at(), main(), scan(), video_yaw_rate(), do_front(), init_drone(), init_front(), main() (+254 more)
+Nodes (272): corr_at(), main(), scan(), video_yaw_rate(), do_drone(), do_front(), init_drone(), init_front() (+264 more)
 
 ### Community 1 - "Community 1"
 
 Cohesion: 0.02
-Nodes (203): _inside_polygon(), load_frames(), main(), Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...]., run(), surface_map(), truth_medians(), geometry() (+195 more)
+Nodes (239): _inside_polygon(), load_frames(), main(), Even-odd ray test of grid points (gy = N, gx = E) against polygon [[n, e], ...]., run(), surface_map(), truth_medians(), geometry() (+231 more)
 
 ### Community 2 - "Community 2"
 
 Cohesion: 0.02
-Nodes (176): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+168 more)
+Nodes (127): sha256(), errors(), evaluate(), load_manifest(), main(), model(), normalization(), Patches (+119 more)
 
 ### Community 3 - "Community 3"
 
-Cohesion: 0.02
-Nodes (116): Step through a power series. ``dt`` scalar or per-sample array (power held over, main(), main(), main(), run(), drive_leg(), drone_video(), git_commit() (+108 more)
+Cohesion: 0.03
+Nodes (107): Step through a power series. ``dt`` scalar or per-sample array (power held over, main(), main(), main(), source_hashes(), main(), run(), dijkstra() (+99 more)
 
 ### Community 4 - "Community 4"
 
 Cohesion: 0.02
-Nodes (148): camera_info(), cmd_run(), cmd_table(), focal_px(), ground_pixel_height(), main(), make_table(), measured_pitch() (+140 more)
+Nodes (144): annotate(), detect_fiducial(), drone_tilt_deg(), goto_lead(), grab(), laplacian_energy(), main(), measure() (+136 more)
 
 ### Community 5 - "Community 5"
 
 Cohesion: 0.03
-Nodes (92): Enum, main(), quat(), Read-only adapter for this HERCULES fork's sensor-local LiDAR returns.  Only get, ReadOnlyLidar, vec(), capture_terminal_quiescence_evidence(), evaluate_stop_commands() (+84 more)
+Nodes (93): Enum, capture_terminal_quiescence_evidence(), evaluate_stop_commands(), evaluate_stop_odometry(), FirstMotionWatchdog, format_blockers(), LifecycleNodeReadiness, LifecycleReadinessMonitor (+85 more)
 
 ### Community 6 - "Community 6"
 
 Cohesion: 0.03
-Nodes (58): ACCENT, bullet(), caption(), children, doc, {
-  Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType,
-  ShadingType, ImageRun, LevelFormat, Footer, PageNumber, BorderStyle, TableOfContents,
-}, FAIL, FIG (+50 more)
+Nodes (112): camera_info(), cmd_report(), cmd_run(), cmd_table(), focal_px(), ground_pixel_height(), main(), make_table() (+104 more)
 
 ### Community 7 - "Community 7"
 
-Cohesion: 0.04
-Nodes (75): analyze(), _inside(), main(), Point-in-polygon (ray casting) in (N, E); same result as a bounding box for axis, region_of(), _m(), main(), parse_segments() (+67 more)
+Cohesion: 0.03
+Nodes (46): WARN, HerculesCameraBridge, main(), generate_launch_description(), main(), nwu_quat(), quat(), Read-only adapter for this HERCULES fork's sensor-local LiDAR returns.  Only get (+38 more)
 
 ### Community 8 - "Community 8"
 
-Cohesion: 0.04
-Nodes (60): BaseHTTPRequestHandler, integ(), load(), main(), count(), Handler, Listener, main() (+52 more)
+Cohesion: 0.03
+Nodes (80): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), octile_distance(), plan_astar(), Shortest paths on the traversable grid and the supervisor's outputs along a path, Calculates admissible Octile metric distance for an 8-connected grid., Calculates admissible Manhattan metric distance for a 4-connected grid. (+72 more)
 
 ### Community 9 - "Community 9"
+
+Cohesion: 0.04
+Nodes (78): analyze(), _inside(), main(), Point-in-polygon (ray casting) in (N, E); same result as a bounding box for axis, region_of(), _m(), main(), parse_segments() (+70 more)
+
+### Community 10 - "Community 10"
 
 Cohesion: 0.05
 Nodes (64): gate_reported_speed(), gate_speed_floor(), lane_reference(), Return (throttle to send, brake, integ) for target speed v_ref and measured spee, Chatter-free speed control for the api-brake plugin (2026-10-15). One signed com, Printed speeds at or below this are start-up/stop samples and are left out of th, Median of the printed speeds above gate_speed_floor(target_speed); None if there, Projection of (x, y) on the line through (x0, y0) along heading (rad, NED yaw): (+56 more)
 
-### Community 10 - "Community 10"
-
-Cohesion: 0.03
-Nodes (56): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), Terrain cost maps from aerial patch predictions, and a Dijkstra planner over the, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Regular map grid: cell (r, c) has centre (x0 + (c+0.5)*cell, y0 + (r+0.5)*cell)., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+48 more)
-
 ### Community 11 - "Community 11"
-
-Cohesion: 0.05
-Nodes (60): Grid, matplotlib imshow extent for origin='lower'., build_map(), cmd_plans(), cmd_validate(), git_commit(), lidar_model(), load_frames() (+52 more)
-
-### Community 12 - "Community 12"
 
 Cohesion: 0.06
 Nodes (57): _add3(), _apply(), _BufferBuilder, build_gltf(), _close_sequence(), _column_major(), _compose(), _cross() (+49 more)
 
+### Community 12 - "Community 12"
+
+Cohesion: 0.04
+Nodes (52): _build_mlp_head(), costmap_to_world_coords(), load_dino_costmap(), Terrain cost maps from aerial patch predictions, and a Dijkstra planner over the, Constructs the standard MLP regression head used in DINOv2/DINOv3 traversability, Regular map grid: cell (r, c) has centre (x0 + (c+0.5)*cell, y0 + (r+0.5)*cell)., Converts discrete grid cell (r, c) to continuous ENU world coordinates (x_m, y_m, Blends overlapping 2D terrain cost patches using weighted averaging into a globa (+44 more)
+
 ### Community 13 - "Community 13"
-
-Cohesion: 0.05
-Nodes (64): band_power(), enu(), load(), main(), style(), windows(), make_fixture(), Generate geometry/signal test fixtures, never a research dataset. (+56 more)
-
-### Community 14 - "Community 14"
 
 Cohesion: 0.07
 Nodes (43): build_forest(), ensure_materials(), log(), main(), mesh_actor(), Procedural Forest & Off-Road Terrain Environment Builder for HERCULES.  Creates, require(), spawn() (+35 more)
 
-### Community 15 - "Community 15"
+### Community 14 - "Community 14"
 
 Cohesion: 0.06
 Nodes (46): Battery, BatteryParams, current_from_power(), electrical_power(), get_params(), Robot battery model: state of charge, open-circuit voltage, internal resistance,, Stateful battery. ``step(p_elec, dt)`` or ``step_mech(p_mech, dt)``; ``run(p_ele, Invert the OCV table (needs a strictly increasing ocv_v); clips to the table ran (+38 more)
 
-### Community 16 - "Community 16"
-
-Cohesion: 0.05
-Nodes (62): euclidean_distance(), _is_obstacle_cell(), manhattan_distance(), octile_distance(), plan_astar(), Shortest paths on the traversable grid and the supervisor's outputs along a path, Calculates admissible Octile metric distance for an 8-connected grid., Calculates admissible Manhattan metric distance for a 4-connected grid. (+54 more)
-
-### Community 17 - "Community 17"
-
-Cohesion: 0.06
-Nodes (45): cmd_report(), collect(), main(), patch_id -> {'run','target','constant', model: pred, 'colour ridge': pred}., spearman(), main(), prior_throttle(), rmse() (+37 more)
-
-### Community 18 - "Community 18"
+### Community 15 - "Community 15"
 
 Cohesion: 0.06
 Nodes (59): make_fixture_capture(), Tests for scripts/trajectory_outcomes.py pure functions (synthetic tracks; no ca, A synthetic, labelled FIXTURE capture (never data): a 4 m-radius quarter circle, FIXTURE end to end. Uses the real check_capture when importable (herculesvenv);, test_cluster_bootstrap_on_identical_drives_has_no_spread(), test_crossing_times_attributes_a_stall_to_its_window(), test_distance_to_polyline(), test_fixture_capture_end_to_end() (+51 more)
 
-### Community 19 - "Community 19"
+### Community 16 - "Community 16"
+
+Cohesion: 0.07
+Nodes (47): Predictor, Loads one trained checkpoint and predicts de-normalized labels for 64 px patches, Checkpoint from scripts/paper_final_train.py (paper protocol, W6 2026-10-02): si, main(), blur_vertical(), build_parser(), dino_extractor(), errs() (+39 more)
+
+### Community 17 - "Community 17"
 
 Cohesion: 0.06
 Nodes (51): Check that the frozen risk model uses training events and combines segment risks, test_fit_uses_labeled_segments_only_and_keeps_empty_cells_finite(), test_route_risk_is_probability_of_at_least_one_stall(), test_score_requires_capture_gates_and_observed_event(), _plans(), Tests for the area-definition and reachable-path options of scripts/trajectory_t, _rows(), test_default_area_is_the_label_and_adds_no_keys() (+43 more)
 
-### Community 20 - "Community 20"
+### Community 18 - "Community 18"
+
+Cohesion: 0.07
+Nodes (51): band_power(), enu(), load(), main(), style(), windows(), make_fixture(), Generate geometry/signal test fixtures, never a research dataset. (+43 more)
+
+### Community 19 - "Community 19"
 
 Cohesion: 0.07
 Nodes (47): ci95(), classify_point(), cluster_bootstrap_rmse_mae(), compute_labels(), enu_xy_to_ne(), git_commit(), labels_from_terrain_field(), log_entry() (+39 more)
 
-### Community 21 - "Community 21"
+### Community 20 - "Community 20"
 
 Cohesion: 0.08
 Nodes (39): drive_distance_bounded(), log(), main(), Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver, HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl, snapshot(), wait_for_port(), _write_ppm() (+31 more)
+
+### Community 21 - "Community 21"
+
+Cohesion: 0.09
+Nodes (41): build_datasets_index(), build_experiments_index(), build_results_index(), citation_texts(), cited_in(), count_files(), date_from_name(), environment() (+33 more)
 
 ### Community 22 - "Community 22"
 
@@ -217,33 +215,36 @@ Nodes (35): main(), patch_features(), Rank correlation with average ranks for ti
 
 ### Community 23 - "Community 23"
 
-Cohesion: 0.11
-Nodes (36): main(), assess(), audit_bag(), digest(), finite(), live_probe(), load_config(), main() (+28 more)
+Cohesion: 0.09
+Nodes (26): main(), Read a file, optionally only its head/tail, so huge logs stay affordable., read_slice(), inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing(), main() (+18 more)
 
 ### Community 24 - "Community 24"
 
-Cohesion: 0.08
-Nodes (28): do_drone(), main(), Read a file, optionally only its head/tail, so huge logs stay affordable., read_slice(), inspect_bag(), main(), Read-only SQLite rosbag inventory; never creates a ROS node or replays data., timing() (+20 more)
+Cohesion: 0.09
+Nodes (32): fig1(), fig2(), fig3(), main(), style(), fill_boxes(), main(), crash_report() (+24 more)
 
 ### Community 25 - "Community 25"
+
+Cohesion: 0.09
+Nodes (14): BaseHTTPRequestHandler, integ(), load(), main(), count(), Handler, Listener, main() (+6 more)
+
+### Community 26 - "Community 26"
 
 Cohesion: 0.13
 Nodes (24): _blocked(), claim(), clients(), collision_survey(), collision_z(), depth_points(), destroy_all(), drone_state() (+16 more)
 
-### Community 26 - "Community 26"
-
-Cohesion: 0.17
-Nodes (17): build_front_images(), camera_world_to_pixel(), ground_distance_ahead(), quat_wxyz_to_matrix(), Bird's-eye view (BEV) of the ground from the robot's front camera, for the paper, Rotation matrix (body -> world) of a unit quaternion., Homography (E, N, 1) -> (u, v, w) for ground points on the horizontal plane z =, Horizontal distance (m) from the camera to a ground point, and whether it projec (+9 more)
-
 ### Community 27 - "Community 27"
 
-Cohesion: 0.16
-Nodes (13): blob(), main(), make_spec(), place_blobs(), Regular polygon [[n, e], ...] approximating a circle of radius r centred at (n,, Random non-overlapping centres inside box (n0, n1, e0, e1), each blob fully insi, _Grid, surface_map: strip rectangles keep the bounding-box rule; field blobs use point- (+5 more)
+Cohesion: 0.1
+Nodes (18): ACCENT, bullet(), caption(), children, doc, {
+  Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType,
+  ShadingType, ImageRun, LevelFormat, Footer, PageNumber, BorderStyle, TableOfContents,
+}, FAIL, FIG (+10 more)
 
 ### Community 28 - "Community 28"
 
-Cohesion: 0.21
-Nodes (15): crash_report(), fmt_uptime(), main(), port_open(), port_owners(), print_report(), query_sim(), {port: 'name pid N'} from `ss -ltnp` (only this user's processes are visible). (+7 more)
+Cohesion: 0.16
+Nodes (13): blob(), main(), make_spec(), place_blobs(), Regular polygon [[n, e], ...] approximating a circle of radius r centred at (n,, Random non-overlapping centres inside box (n0, n1, e0, e1), each blob fully insi, _Grid, surface_map: strip rectangles keep the bounding-box rule; field blobs use point- (+5 more)
 
 ### Community 29 - "Community 29"
 
@@ -383,10 +384,15 @@ Nodes (0):
 ### Community 56 - "Community 56"
 
 Cohesion: 1.0
+Nodes (1): NED quaternion -> the same rotation seen in NWU (x, -y, -z).
+
+### Community 57 - "Community 57"
+
+Cohesion: 1.0
 Nodes (0):
 
 ## Knowledge Gaps
-- **502 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+497 more)
+- **503 isolated node(s):** `calibrate_citymap_spawn.py — Step 4 fix: correct CityMap's Cesium georeference h`, `Iteratively correct CityMap's Cesium georeference until ground ~= z=0 at spawn.`, `check_and_fix_tileset_collision.py  Diagnoses why Husky1's LiDAR (Cosys-AirSim U`, `HERCULES's own P-controller (calibration_camimu_UGV.py), with a hard     wall-cl`, `Pure-Python binary PPM (P6) writer -- herculesvenv has no cv2/Pillow.     Conver` (+498 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **Thin community `Community 44`** (2 nodes): `test_mat.py`, `Test and create procedural forest materials in Unreal Engine.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -412,5 +418,7 @@ Nodes (0):
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 55`** (1 nodes): `setup.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 56`** (1 nodes): `__init__.py`
+- **Thin community `Community 56`** (1 nodes): `NED quaternion -> the same rotation seen in NWU (x, -y, -z).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 57`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.

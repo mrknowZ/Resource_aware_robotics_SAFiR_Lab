@@ -208,3 +208,15 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   Live sample at the Lake spawn (`terrain_map` frame): ground z −0.6…0.0 m (median −0.37). Fixed −0.8…0.0 m. On flat
   ground the rings still look similar in colour; that is the terrain, not a bug.
 - **Evidence:** `results/20261018_lidar_area_check/rviz_3d_height_lidar.jpg`.
+
+### Husky and drone models in the 3D RViz view (2026-10-19)
+- **What:** `terrain_geometry.hercules_readonly` (read-only) also publishes `/sim/vehicles`: the Husky as the Clearpath
+  A200 meshes (`clearpath_platform_description`: base, yellow top chassis, wheels at ±0.256/±0.2775 m) placed on the
+  median LiDAR ground 0.8–3 m around it, and Drone1 as the Gazebo Fuel X3 UAV mesh at true size, with a height label.
+- **Pitfall:** `simGetVehiclePose` is per-vehicle origin; the drone needs the settings.json spawn offset
+  (Drone1 − Husky1 = (3, 0, −1) m), as in `scripts/drone_follow.py`. Checked live: drone marker 3.0 m ahead,
+  10.1 m above ground, matching `rae status`.
+- **Licence:** the X3 mesh is read from `~/.gz/fuel/...` (not copied into the repo; no licence in its model.config).
+  Missing file → a blue sphere instead.
+- **Evidence:** `results/20261018_lidar_area_check/rviz_husky_model.jpg`, `rviz_drone_model.jpg`;
+  tests `test_vehicle_markers.py` (22 terrain tests pass).

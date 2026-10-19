@@ -1,6 +1,6 @@
 # [build_experiments_index() & build_results_index()] Cluster
 
-> 36 nodes · cohesion 0.12
+> 44 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -8,8 +8,11 @@
 - [build_experiments_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L426) (21 connections)
 - [build_results_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L576) (10 connections)
 - [build_datasets_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L665) (9 connections)
+- [search()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L215) (9 connections)
 - [load_json()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L80) (7 connections)
 - [md_cell()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L87) (6 connections)
+- [TestArtifactValidation](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L436) (6 connections)
+- [.test_existing_results_latex_table_syntax()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L466) (6 connections)
 - [first_git_date()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L108) (5 connections)
 - [folder_note()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L372) (5 connections)
 - [git_tracked_counts()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L118) (5 connections)
@@ -26,10 +29,20 @@
 - [fmt_num()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L93) (3 connections)
 - [gate_result()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L268) (3 connections)
 - [key_numbers()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L248) (3 connections)
-- [kind_of()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L173) (3 connections)
-- [manifest_fields()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L215) (3 connections)
-- [pose_flags()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L320) (3 connections)
-- *... and 11 more nodes in this community*
+- *... and 19 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class TestArtifactValidation {
+        +test_adversarial_stress.py()
+        +.test_existing_results_json_schema()
+        +.test_existing_results_png_dpi_and_dimensions()
+        +.test_existing_results_latex_table_syntax()
+        +.test_artifact_export_with_varied_parameters()
+    }
+```
 
 ## Relationships
 
@@ -37,12 +50,14 @@
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py)
 - [/home/holetown/resource_aware_exploration/scripts/index_records.py](file:///home/holetown/resource_aware_exploration/scripts/index_records.py)
 
 ## Audit Trail
 
-- EXTRACTED: 156 (93%)
-- INFERRED: 12 (7%)
+- EXTRACTED: 174 (89%)
+- INFERRED: 22 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -227,7 +227,8 @@ rae rviz [start | stop | status]
     start   needs a simulator that answers (rae status); refuses if RViz already runs.
             --height colours the 3D terrain mesh by height (blue low ... red high) instead of
             by slope (green ... amber, hazards red), shows the LiDAR rings coloured by height
-            and pulls the 3D camera back (rviz/terrain_3d.rviz).
+            and pulls the 3D camera back (rviz/terrain_3d.rviz); shows the Husky A200 and the X3
+            drone models at their simulator poses (read-only, /sim/vehicles).
             Runs detached, so it survives this terminal.
     stop    stops the launch (SIGINT by exact PID, SIGTERM after 15 s) with its adapter and mapper
     status  (default) is it running, which PIDs, where the log is

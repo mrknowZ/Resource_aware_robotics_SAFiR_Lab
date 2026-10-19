@@ -20,6 +20,14 @@ Visualization Manager:
         Depth: 2
       Namespaces:
         observed_terrain: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Husky and drone (models)
+      Enabled: true
+      Topic:
+        Value: /sim/vehicles
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 2
     - Class: rviz_default_plugins/Grid
       Name: Metric grid
       Enabled: true
