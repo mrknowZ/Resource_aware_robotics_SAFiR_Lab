@@ -459,3 +459,20 @@
 
     With the chattering brake, Mz was ≈ 0.25.
   - All 48 Lake drives were re-run with it. The chattering set is kept in `lake/runs_chatter/`.
+
+## Explorer mission ends with "STUCK" then `KeyError: 'sim'` (2026-10-17)
+- **What:** `rae explore` demo (B4, centre, learn) reported leg 5 STUCK, then crashed in `husky_pose()`.
+- **Cause:** the simulator window was closed mid-leg (`unreal.log`: `RequestExit(0, UGameEngine::Tick.ViewportClosed)`,
+  02:40:57); RViz closed too. Leg 5 had driven 10.6 m of 27 m. Not a terrain stall.
+- **Found by:** `experiments/20261017_023357_sim_start/unreal.log`, leg `check.json` (travel_m 10.64, no gate failures).
+- **Fix:** none needed in code; run folders renamed `*_FAILED_sim_window_closed` so the leg is never used as a stuck
+  outcome. Open: `husky_pose()` should report "simulator not responding" instead of a KeyError.
+
+## Sim start fails: "Error at startup: bind: Address already in use", then the window closes (2026-10-19)
+- **What:** `rae sim start --ue 54 --map /Game/Brushify/Maps/Forest/Lake_Showcase` printed `FAILED: RPC never came up`;
+  the map loaded (198 s) but the window closed at 04:55:35 (`RequestExit(0, UGameEngine::Tick.ViewportClosed)`).
+- **Cause:** AirSim could not open its RPC port (`Message dialog ... Error at startup: bind: Address already in use`),
+  so the Python client could never connect. Which process held 41451/41452 was not captured; by the time it was checked
+  (`ss -ltnp`) no process held either port. Whether the window was closed by a person or after the error dialog is unknown.
+- **Found by:** `experiments/20261019_005103_sim_start/unreal.log` lines 1660 and 1691.
+- **Fix / rule:** before a start, check `ss -ltnp | grep 4145` and stop the holder by PID; then start again.

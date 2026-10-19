@@ -2,8 +2,22 @@
 import numpy as np
 
 
-def surface_mesh(grid, slope_limit=20.0, edge_limit=.2):
+RAINBOW = np.array([[.10,.20,.90],[.05,.75,.95],[.15,.85,.25],[.98,.88,.10],[.95,.15,.05]])
+
+
+def height_colour(h, lo, hi):
+    """Blue (low) -> cyan -> green -> yellow -> red (high), like a height-coloured LiDAR cloud."""
+    t = float(np.clip((h-lo)/max(hi-lo,1e-6),0,1))*(len(RAINBOW)-1)
+    i = min(int(t),len(RAINBOW)-2); f = t-i
+    return [*(RAINBOW[i]+f*(RAINBOW[i+1]-RAINBOW[i])),1.]
+
+
+def surface_mesh(grid, slope_limit=20.0, edge_limit=.2, colour='slope'):
+    """colour='slope': green -> amber by slope, hazard cells red. colour='height': rainbow by height over the
+    2-98 % range of the observed cells (hazards then show only in the hazard layers)."""
     z, cost = grid['elevation'], grid['cost']
+    seen = z[(cost >= 0) & np.isfinite(z)]
+    lo, hi = (np.percentile(seen,2), np.percentile(seen,98)) if seen.size else (0., 1.)
     vertices, colors = [], []
     # Each measured cell owns its footprint. Average shared corner heights only
     # among supported cells on the same side of hazard/height discontinuities.
@@ -20,10 +34,11 @@ def surface_mesh(grid, slope_limit=20.0, edge_limit=.2):
             slope = float(np.mean([grid['slope_deg'][yy,xx] for yy,xx in neighbors]))
             t = np.clip(slope/slope_limit,0,1)
             # Calm green -> amber; actual hazard classifications remain red.
-            colour = ([.90,.12,.08,1.] if cost[y,x] == 100 else
-                      [.15+.80*t,.65-.15*t,.48-.38*t,1.])
+            rgba = (height_colour(height,lo,hi) if colour == 'height' else
+                    [.90,.12,.08,1.] if cost[y,x] == 100 else
+                    [.15+.80*t,.65-.15*t,.48-.38*t,1.])
             corners.append(([grid['origin'][0]+cx*grid['resolution'],
-                             grid['origin'][1]+cy*grid['resolution'],height],colour))
+                             grid['origin'][1]+cy*grid['resolution'],height],rgba))
         for i in (0,1,2,0,2,3):
             vertices.append(corners[i][0]); colors.append(corners[i][1])
     return np.asarray(vertices).reshape(-1,3), np.asarray(colors).reshape(-1,4)

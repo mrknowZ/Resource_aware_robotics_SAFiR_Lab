@@ -1,6 +1,6 @@
 # [read() & inspect_bag()] Cluster
 
-> 40 nodes · cohesion 0.09
+> 41 nodes · cohesion 0.08
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py#L1) (3 connections)
 - [source_index.py](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L1) (3 connections)
 - [inventory()](file:///home/holetown/resource_aware_exploration/scripts/maintenance/source_index.py#L19) (3 connections)
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,6 +55,7 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/audit.py)
 - [/home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/tests/test_audit.py)
+- [/home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py](file:///home/holetown/resource_aware_exploration/ml/terrain_costs/test_labels.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
 - [/home/holetown/resource_aware_exploration/scripts/ask_local.py](file:///home/holetown/resource_aware_exploration/scripts/ask_local.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/annotate_frames.py](file:///home/holetown/resource_aware_exploration/scripts/field/annotate_frames.py)
@@ -64,8 +65,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 113 (61%)
-- INFERRED: 71 (39%)
+- EXTRACTED: 114 (61%)
+- INFERRED: 73 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

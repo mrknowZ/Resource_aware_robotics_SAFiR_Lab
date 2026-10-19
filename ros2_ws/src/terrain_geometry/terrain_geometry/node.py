@@ -25,7 +25,7 @@ class TerrainMapper(Node):
         super().__init__('terrain_mapper')
         defaults = dict(input_topic='/terrain/input_points', fixed_frame='terrain_map',
                         tracking_frame='terrain_sensor', max_age_s=2.0, update_hz=2.0,
-                        max_points=100000, max_frames=20)
+                        max_points=100000, max_frames=20, mesh_colour='slope')
         defaults.update(vars(Parameters()))
         for key, value in defaults.items():
             self.declare_parameter(key, value)
@@ -98,7 +98,8 @@ class TerrainMapper(Node):
         m.info.resolution = float(g['resolution']); m.info.width = g['cost'].shape[1]; m.info.height = g['cost'].shape[0]
         m.info.origin.position.x = float(g['origin'][0]); m.info.origin.position.y = float(g['origin'][1]); m.info.origin.orientation.w = 1.0
         m.data = g['cost'].ravel().tolist(); self.cost_pub.publish(m)
-        vertices, colors = surface_mesh(g, self.geometry.slope_limit_deg, self.geometry.step_height_m)
+        vertices, colors = surface_mesh(g, self.geometry.slope_limit_deg, self.geometry.step_height_m,
+                                        self.cfg['mesh_colour'])
         mesh = Marker(); mesh.header = header; mesh.ns = 'observed_terrain'; mesh.id = 0
         mesh.type = Marker.TRIANGLE_LIST; mesh.action = Marker.ADD if len(vertices) else Marker.DELETE
         mesh.pose.orientation.w = 1.0

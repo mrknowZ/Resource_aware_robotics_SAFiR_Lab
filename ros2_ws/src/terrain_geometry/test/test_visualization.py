@@ -29,3 +29,11 @@ def test_hazard_and_step_are_not_blended_away():
     xyz,colors=surface_mesh(g)
     assert set(xyz[:,2])=={0.,1.}
     assert np.allclose(colors[xyz[:,2]==1],[.90,.12,.08,1.])
+
+
+def test_height_colour_mode_runs_blue_low_to_red_high():
+    g=grid();g['elevation']=np.array([[0.,0.],[2.,2.]]);g['cost'][:,1]=100
+    xyz,colors=surface_mesh(g,edge_limit=5.,colour='height')
+    low,high=colors[np.argmin(xyz[:,2])],colors[np.argmax(xyz[:,2])]
+    assert low[2]>low[0] and high[0]>high[2]
+    assert not np.allclose(colors[xyz[:,2]==xyz[:,2].max()],[.90,.12,.08,1.])

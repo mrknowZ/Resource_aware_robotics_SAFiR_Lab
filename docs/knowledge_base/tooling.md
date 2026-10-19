@@ -198,3 +198,13 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   show only the last to a late-starting RViz.
 - **Run:** `rae explore rviz`, then `rae explore --policy B4 --budget-kj 40 --area centre --offline` (no simulator)
   or without `--offline` with Lake_Showcase running. Evidence: `results/20261018_lidar_area_check/rviz_slope_obstacles_path.jpg`.
+
+### 3D height-coloured terrain view: `rae rviz start --height` (2026-10-19)
+- **What:** user asked for an RViz view like a height-coloured LiDAR + terrain surface picture. `terrain_geometry`
+  already had the 3D orbit view; added `surface_mesh(..., colour='height')` (node parameter / launch arg
+  `mesh_colour`), launch arg `rviz_config`, and `rviz/terrain_3d.rviz` (LiDAR on, 3 px, camera further back).
+  Default `rae rviz start` is unchanged (slope colours). Test: `test_height_colour_mode_runs_blue_low_to_red_high`.
+- **Pitfall:** RViz AxisColor with auto bounds spans the whole cloud (trees up to +1 m), so the ground was one colour.
+  Live sample at the Lake spawn (`terrain_map` frame): ground z −0.6…0.0 m (median −0.37). Fixed −0.8…0.0 m. On flat
+  ground the rings still look similar in colour; that is the terrain, not a bug.
+- **Evidence:** `results/20261018_lidar_area_check/rviz_3d_height_lidar.jpg`.

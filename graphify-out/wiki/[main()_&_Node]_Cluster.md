@@ -1,35 +1,35 @@
 # [main() & Node] Cluster
 
-> 91 nodes · cohesion 0.03
+> 107 nodes · cohesion 0.03
 
 ## Key Concepts
 
+- [build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L1) (26 connections)
 - [.destroy_node()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py#L589) (17 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L133) (16 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L134) (16 connections)
 - **Node** (13 connections)
 - [HerculesROSBridge](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_ros_bridge.py#L43) (12 connections)
-- [.spin()](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L172) (10 connections)
+- [.spin()](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L198) (10 connections)
 - [HerculesUAVController](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py#L26) (10 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/field/lane_drive_operator.py#L38) (9 connections)
+- [TerrainMapper](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L23) (9 connections)
 - [Teleop](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L45) (8 connections)
-- [test_final_checkpoint_roundtrip_through_build_costmap()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_final_train.py#L45) (8 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L132) (7 connections)
 - [test_watchdog_cleanup.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py#L1) (7 connections)
+- [test_ros_messages.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py#L1) (7 connections)
 - [HerculesCameraBridge](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_camera_bridge.py#L23) (6 connections)
 - [HerculesTwistToCarCmd](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py#L14) (6 connections)
-- [hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L1) (6 connections)
-- [parse_nvidia_smi()](file:///home/holetown/resource_aware_exploration/scripts/monitoring/resource_logger.py#L28) (6 connections)
-- [ReadOnlyLidar](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L22) (5 connections)
+- [.receive()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L51) (6 connections)
+- [test_scripted_import_does_not_certify_unknown_clock()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L79) (6 connections)
 - [.connect_sim()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py#L90) (5 connections)
-- [resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/monitoring/resource_logger.py#L1) (5 connections)
-- [test_resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_resource_logger.py#L1) (5 connections)
-- [sample()](file:///home/holetown/resource_aware_exploration/scripts/monitoring/resource_logger.py#L62) (5 connections)
+- [runs()](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L17) (4 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_camera_bridge.py#L152) (4 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py#L70) (4 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_ros_bridge.py#L552) (4 connections)
 - [._call()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L95) (4 connections)
 - [.tick()](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py#L101) (4 connections)
-- *... and 66 more nodes in this community*
+- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_twist_to_car_cmd.py#L110) (4 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py#L215) (4 connections)
+- *... and 82 more nodes in this community*
 
 ## Class Diagram
 
@@ -40,11 +40,6 @@ classDiagram
         +.__init__()
         +.ensure_connected()
         +.capture_and_publish()
-    }
-    class ReadOnlyLidar {
-        +hercules_readonly.py()
-        +.__init__()
-        +.poll()
     }
     class HerculesROSBridge {
         +hercules_ros_bridge.py()
@@ -82,6 +77,12 @@ classDiagram
         +.cmd_vel_callback()
         +.control_loop()
     }
+    class TerrainMapper {
+        +node.py()
+        +.__init__()
+        +.receive()
+        +.publish()
+    }
 ```
 
 ## Relationships
@@ -100,20 +101,19 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/scripts/hercules_uav_controller.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_cleanup.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/resource_aware_bringup/test/test_watchdog_stop_confirmation.py)
-- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/hercules_readonly.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/launch/terrain.launch.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/launch/terrain.launch.py)
 - [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_ros_messages.py)
 - [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/lane_drive_operator.py](file:///home/holetown/resource_aware_exploration/scripts/field/lane_drive_operator.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py)
 - [/home/holetown/resource_aware_exploration/scripts/hercules_teleop.py](file:///home/holetown/resource_aware_exploration/scripts/hercules_teleop.py)
-- [/home/holetown/resource_aware_exploration/scripts/resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/monitoring/resource_logger.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_paper_final_train.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_final_train.py)
-- [/home/holetown/resource_aware_exploration/scripts/tests/test_resource_logger.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_resource_logger.py)
+- [/home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py)
 
 ## Audit Trail
 
-- EXTRACTED: 210 (66%)
-- INFERRED: 108 (34%)
+- EXTRACTED: 244 (68%)
+- INFERRED: 116 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

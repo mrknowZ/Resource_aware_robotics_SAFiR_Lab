@@ -1,6 +1,6 @@
 # [compute_mz() & compute_momega()] Cluster
 
-> 83 nodes · cohesion 0.04
+> 82 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [region_of()](file:///home/holetown/resource_aware_exploration/scripts/analyze_drive_test.py#L50) (4 connections)
 - [_m()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L67) (4 connections)
 - [parse_segments()](file:///home/holetown/resource_aware_exploration/scripts/check_capture.py#L73) (4 connections)
-- *... and 58 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 203 (60%)
-- INFERRED: 138 (40%)
+- EXTRACTED: 202 (60%)
+- INFERRED: 136 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

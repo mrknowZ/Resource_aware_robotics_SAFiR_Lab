@@ -30,6 +30,7 @@ simulator, never an editor window.
 | `rae sim start --ue 54 --map /Game/...` | Start the standalone simulator, land the vehicles on loaded ground, prints `READY` (`--map ra01` = Rural Australia, `--rviz` = then RViz) | `experiments/<YYYYmmdd_HHMMSS>_sim_start/` |
 | `rae sim stop` | Stop the standalone simulator and RViz (`--force` = kill -9). Use it instead of closing the simulator window, which can leave a hung process | — |
 | `rae rviz start` / `stop` / `status` | RViz on the running simulator, read-only: live LiDAR, terrain surface and cost map (adapter polls at 5 Hz, never controls a vehicle) | `log/rviz_terrain_<YYYYmmdd_HHMMSS>.log` |
+| `rae rviz start --height` | Same, as a 3D view: terrain mesh coloured by height (blue low … red high) and the LiDAR rings coloured by height (fixed −0.8…0 m, `rviz/terrain_3d.rviz`) | `log/rviz_terrain_<YYYYmmdd_HHMMSS>.log` |
 | `rae drone up --agl 10` | Get the drone airborne and on station above the Husky | — |
 | `rae husky turn -48.2` | Turn the Husky in place to a heading, check it rests | — |
 | `rae survey ra01 --alt 60` | Drone up, then photo + depth map from 60 m for route planning | `experiments/<YYYYmmdd>_ra01_survey/C/` |

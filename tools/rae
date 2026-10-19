@@ -225,6 +225,9 @@ rae rviz [start | stop | status]
   (terrain_geometry.hercules_readonly: getLidarData + simGetVehiclePose at 5 Hz,
   never controls a vehicle), the terrain mapper and RViz.
     start   needs a simulator that answers (rae status); refuses if RViz already runs.
+            --height colours the 3D terrain mesh by height (blue low ... red high) instead of
+            by slope (green ... amber, hazards red), shows the LiDAR rings coloured by height
+            and pulls the 3D camera back (rviz/terrain_3d.rviz).
             Runs detached, so it survives this terminal.
     stop    stops the launch (SIGINT by exact PID, SIGTERM after 15 s) with its adapter and mapper
     status  (default) is it running, which PIDs, where the log is
@@ -234,6 +237,7 @@ rae rviz [start | stop | status]
   if the simulator gets unstable during a capture, stop RViz first.
   Log: log/rviz_terrain_<YYYYmmdd_HHMMSS>.log
   Example:  rae rviz start
+            rae rviz start --height
 EOF
 }
 help_drone() { cat <<'EOF'
@@ -936,7 +940,12 @@ rviz_status() {
 
 rviz_start() {
     wants_help "$@" && { help_rviz; return 0; }
-    [ $# -eq 0 ] || die "rae rviz start takes no options"
+    local mesh=slope cfg=terrain.rviz
+    case ${1:-} in
+        "") ;;
+        --height) mesh=height cfg=terrain_3d.rviz ;;
+        *) die "rae rviz start: unknown option $1 (only --height)" ;;
+    esac
     local pids; mapfile -t pids < <(rviz_pids)
     [ ${#pids[@]} -eq 0 ] || die "RViz (or a leftover of it) is already running (PID ${pids[*]}). Stop it first: rae rviz stop"
     require_sim
@@ -944,7 +953,7 @@ rviz_start() {
     [ -f ros2_ws/install/setup.bash ] || die "ros2_ws is not built (no ros2_ws/install/setup.bash): cd ros2_ws && colcon build"
     mkdir -p log
     local logf; logf=log/rviz_terrain_$(date +%Y%m%d_%H%M%S).log
-    local inner="source $ROS_SETUP && source ros2_ws/install/setup.bash && exec ros2 launch terrain_geometry terrain.launch.py simulator:=true"
+    local inner="source $ROS_SETUP && source ros2_ws/install/setup.bash && exec ros2 launch terrain_geometry terrain.launch.py simulator:=true mesh_colour:=$mesh rviz_config:=$cfg"
     # setsid -f, not `&`: bash starts `&` jobs with SIGINT ignored, so the launch could not be stopped cleanly
     show setsid -f nohup bash -c "$inner"
     setsid -f nohup bash -c "$inner" >"$logf" 2>&1 < /dev/null
