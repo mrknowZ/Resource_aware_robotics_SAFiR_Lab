@@ -13,8 +13,9 @@ RViz (frame `lake_map`, x = north, y = west; `rae explore rviz`):
   /explore/slope       ground slope (world.npz, 1 m cells): green 0 deg -> yellow -> red at the risk gate (15 deg), magenta above it
   /explore/obstacles   trees (obstacle cells) as 1.5 m dark-red columns
   /explore/blocked     flat red: land the static risk gate blocks (within 1 m of trees, 2 m of water, or slope > 15 deg)
-  /explore/candidates  frontier goals + candidate paths, coloured by score (yellow best ... purple worst), grey rejected
-  /explore/chosen      the path chosen this decision (thick)
+  /explore/candidates  frontier goals + candidate paths as DASHED lines coloured by score (yellow best ... purple
+                       worst), labels "#rank U score / time s / energy kJ" for the top 5 (rank only for the rest); rejected = grey DOTS with the reason
+  /explore/chosen      the path chosen this decision (thick SOLID yellow, label "CHOSEN")
   /explore/robot       the robot; /explore/trail its driven track; /explore/info battery / area / decision text
   /explore/inputs      image: how the inputs (survey view, path, speed) go through the model to the outputs, for the
                        chosen candidate (also saved as inputs_decKK.png in the run folder)
@@ -171,19 +172,35 @@ class Viz:
             s = self.base("goals", mid, Marker.SPHERE, (1.2, 1.2, 1.2), 0.6); mid += 1
             s.pose.position = self.P(*c["goal_ne"], 0.6); s.color = col; arr.markers.append(s)
             if c["path"]:
-                ln = self.base("paths", mid, Marker.LINE_STRIP, (0.15 if ok else 0.08, 0, 0), 0.15); mid += 1
-                ln.color = rgba(col.r, col.g, col.b, 0.85 if ok else 0.35)
-                ln.points = [self.P(*self.w.to_ne(i, j), 0.15) for i, j in c["path"][::2]]
+                pts = [self.P(*self.w.to_ne(i, j), 0.15) for i, j in c["path"][::2]]
+                if ok:                                              # dashed: every other segment
+                    ln = self.base("paths", mid, Marker.LINE_LIST, (0.15, 0, 0), 0.15)
+                    ln.points = [q for k in range(0, len(pts) - 1, 2) for q in (pts[k], pts[k + 1])]
+                    ln.color = rgba(col.r, col.g, col.b, 0.9)
+                else:                                               # dotted grey: rejected
+                    ln = self.base("paths", mid, Marker.POINTS, (0.15, 0.15, 0), 0.15)
+                    ln.points = pts[::2]; ln.color = rgba(0.6, 0.6, 0.6, 0.5)
+                mid += 1
                 arr.markers.append(ln)
             tx = self.base("labels", mid, Marker.TEXT_VIEW_FACING, (0, 0, 0.9), 2.0); mid += 1
             tx.pose.position = self.P(*c["goal_ne"], 2.0); tx.color = rgba(1, 1, 1) if ok else rgba(0.7, 0.7, 0.7)
-            tx.text = f"#{rank[id(c)]} {c['score']:.2f}" if ok else f"x {c['rejected']}"
+            o = c.get("o") or {}
+            if ok and rank[id(c)] <= 5:                             # full label for the top 5 only (readable)
+                tx.text = f"#{rank[id(c)]} U {c['score']:.2f}\n{o.get('T', 0):.0f} s  {o.get('E', 0) / 1000:.1f} kJ"
+            elif ok:
+                tx.text = f"#{rank[id(c)]}"; tx.scale.z = 0.6; tx.color = rgba(0.85, 0.85, 0.85, 0.7)
+            else:
+                tx.text = f"x {c['rejected']}"
             arr.markers.append(tx)
         self.cand.publish(arr)
         ch = self.base("chosen", 0, Marker.LINE_STRIP, (0.5, 0, 0), 0.3)
         ch.color = rgba(1.0, 0.95, 0.2)
         if best is not None and cands[best]["path"]:
             ch.points = [self.P(*self.w.to_ne(i, j), 0.3) for i, j in cands[best]["path"]]
+            lab = self.base("chosen_label", 0, Marker.TEXT_VIEW_FACING, (0, 0, 1.3), 3.2)
+            lab.pose.position = self.P(*cands[best]["goal_ne"], 3.2); lab.color = rgba(1.0, 0.95, 0.2)
+            lab.text = "CHOSEN (best utility)"; arr.markers.append(lab)
+            self.cand.publish(arr)
         else:
             ch.action = Marker.DELETE
         self.pub["chosen"].publish(ch)

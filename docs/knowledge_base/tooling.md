@@ -230,3 +230,18 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   0.25 m/6 s 74 %); stale-warning count per log.
 - **Fix:** `config/terrain_3d.yaml` (0.25 m, 6 s, 0.5 Hz) for `rae rviz start --height`; `surface_mesh(subdiv)`
   vectorised, default 1. The surface fills in only while the Husky drives.
+
+### `rae clean`: stop leftover processes before a fresh start (2026-10-19)
+- **What:** user wanted one command to clear orphans (e.g. a `resource_logger.py` left running for 2 days by the
+  failed 2026-10-17 explorer demo). `scripts/clean_processes.sh` (`rae clean [--yes]`) matches program/script names,
+  skips its own shell and parents; SIGINT → SIGTERM (10 s) → SIGKILL (5 s).
+- **Pitfall found:** passing the name list as `awk -v names=...` made awk match itself ("1 left", SIGKILLed its own
+  awk). Fix: pass the list through the environment. Tested with a dummy `record_screen.py`: listed, stopped, 0 left.
+
+### Explorer RViz: candidate paths dashed, chosen path solid (2026-10-19)
+- **What:** user asked to see every candidate path the inputs produce and which one is picked. `explore_live.py`
+  now draws feasible candidates as dashed lines coloured by utility, rejected ones as grey dots, the chosen one solid
+  yellow with "CHOSEN (best utility)". Labels "#rank U / time s / energy kJ" only for the top 5 (with ~40
+  candidates full labels overlapped). U = area gain minus time, energy and vibration terms (`ml/exploration/explorer.py`),
+  so "best utility" is the lowest combined cost for the area gained.
+- **Run:** `rae explore rviz`, then `rae explore --policy B4 --budget-kj 40 --area centre --offline` (no simulator).

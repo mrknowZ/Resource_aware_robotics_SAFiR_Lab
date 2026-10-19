@@ -1,6 +1,6 @@
 # main()
 
-> God node · 37 connections · [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L349)
+> God node · 37 connections · [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L366)
 
 ## Call Trace Diagram
 

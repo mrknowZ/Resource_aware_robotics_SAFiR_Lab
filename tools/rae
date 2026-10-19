@@ -109,6 +109,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
 
   Look
     rae status                         what is running: Unreal, RPC ports, Husky and drone
+    rae clean [--yes]                  list (or with --yes stop) every leftover simulator/RViz/logger process
   Unreal / simulator
     rae unreal [54|54-browser|52|52-browser]   open the Unreal editor (menu if no choice)
     rae sim start [--ue 54] [--map /Game/...|ra01] [--rviz]   start the standalone simulator
@@ -118,6 +119,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae explore [rviz | options]       watch the explorer's candidates and chosen paths in RViz (sim)
   Move things (simulation only)
     rae drone up [--agl 10]            get the drone airborne above the Husky
+    rae drone follow [--agl] [--lead]  drone stays above the Husky with its heading (Ctrl-C stops)
     rae husky turn <heading_deg>       turn the Husky in place (north 0, east 90)
     rae survey <name> [--alt 60]       drone photo + depth from above -> experiments/
     rae capture --heading D --distance M --tag NAME [--agl 10] [--speed 0.9]
@@ -242,8 +244,26 @@ rae rviz [start | stop | status]
             rae rviz start --height
 EOF
 }
+drone_follow() {
+    wants_help "$@" && { help_drone; return 0; }
+    local agl=10 lead=0
+    while [ $# -gt 0 ]; do
+        case $1 in --agl) agl=${2:-}; shift ;; --lead) lead=${2:-}; shift ;; *) die "unknown option '$1'" ;; esac
+        shift
+    done
+    is_num "$agl" && between "$agl" 5 60 || die "--agl must be a number between 5 and 60"
+    is_num "$lead" && between "$lead" 0 10 || die "--lead must be a number between 0 and 10"
+    require_sim; require_idle
+    say "Drone follows the Husky: ${lead} m ahead, ${agl} m up, same heading. Ctrl-C stops it (drone then hovers)."
+    run "$HPY" -u scripts/drone_follow.py --agl "$agl" --lead "$lead" --align-yaw
+}
 help_drone() { cat <<'EOF'
 rae drone up [--agl METRES]
+rae drone follow [--agl METRES] [--lead METRES]
+  SIMULATION ONLY. Keep the drone on the Husky's pose: straight above it (--lead 0, default) or that
+  many metres ahead, --agl metres up (default 10), turned to the Husky's heading. Runs until Ctrl-C.
+  Runs: herculesvenv python scripts/drone_follow.py (velocity control; never touches the Husky)
+  Example:  rae drone follow            rae drone follow --agl 15 --lead 4
   SIMULATION ONLY. Get the drone airborne and on station above the Husky
   (4 m ahead of it, --agl metres up; default 10, allowed 5-60). Uses the proven
   route-session code (Rig.ensure_airborne, then smooth glide moves).
@@ -543,8 +563,9 @@ cmd_drone() {
     local sub=${1:-}; shift || true
     case $sub in
         up) ;;
+        follow) drone_follow "$@"; return ;;
         ""|-h|--help|help) help_drone; return 0 ;;
-        *) die "unknown: rae drone $sub (use: rae drone up)" ;;
+        *) die "unknown: rae drone $sub (use: rae drone up | follow)" ;;
     esac
     wants_help "$@" && { help_drone; return 0; }
     local agl=10
@@ -1007,6 +1028,7 @@ main() {
         help|-h|--help)
             if [ $# -gt 0 ] && declare -F "help_$1" >/dev/null; then "help_$1"; else help_main; fi ;;
         status)    cmd_status "$@" ;;
+        clean)     exec scripts/clean_processes.sh "$@" ;;
         unreal)    cmd_unreal "$@" ;;
         sim)       cmd_sim "$@" ;;
         rviz)      cmd_rviz "$@" ;;
