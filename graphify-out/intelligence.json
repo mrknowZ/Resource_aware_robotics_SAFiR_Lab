@@ -11,26 +11,26 @@
       "type": "CLASS"
     },
     {
+      "label": "main()",
+      "risk": 0.44,
+      "type": "FUNCTION"
+    },
+    {
       "label": "build()",
-      "risk": 0.39,
+      "risk": 0.389,
       "type": "FUNCTION"
     },
     {
       "label": "MapFreshnessProbe",
       "risk": 0.383,
       "type": "CLASS"
-    },
-    {
-      "label": "main()",
-      "risk": 0.377,
-      "type": "FUNCTION"
     }
   ],
   "blast_radius": {
-    "OPEN": 189,
-    "path": 165,
+    "OPEN": 193,
+    "path": 167,
     "guard_outputs()": 110,
-    "load()": 106,
+    "load()": 107,
     "add_overwrite_argument()": 78
   }
 }

@@ -1,6 +1,6 @@
 # [Battery & synth()] Cluster
 
-> 65 nodes · cohesion 0.06
+> 66 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L1) (4 connections)
 - [test_coulomb_counting_and_energy()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L46) (4 connections)
 - [test_cutoff_latches_depleted()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L65) (4 connections)
-- *... and 40 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Class Diagram
 
@@ -78,8 +78,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 166 (61%)
-- INFERRED: 105 (39%)
+- EXTRACTED: 168 (62%)
+- INFERRED: 105 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

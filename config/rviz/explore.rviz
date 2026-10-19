@@ -20,6 +20,12 @@ Visualization Manager:
       Name: Blocked by risk gate
       Enabled: true
       Topic: {Value: /explore/blocked, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Map
+      Name: LiDAR map built while driving
+      Enabled: true
+      Alpha: 0.6
+      Color Scheme: map
+      Topic: {Value: /explore/live_map, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
     - Class: rviz_default_plugins/Marker
       Name: Discovered area
       Enabled: true

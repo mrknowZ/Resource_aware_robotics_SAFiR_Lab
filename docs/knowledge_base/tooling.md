@@ -245,3 +245,11 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
   candidates full labels overlapped). U = area gain minus time, energy and vibration terms (`ml/exploration/explorer.py`),
   so "best utility" is the lowest combined cost for the area gained.
 - **Run:** `rae explore rviz`, then `rae explore --policy B4 --budget-kj 40 --area centre --offline` (no simulator).
+
+### `rae dashboard`: live simulator readings in a web page (2026-10-19)
+- **What:** `scripts/dashboard/sim_dashboard.py` (herculesvenv) polls getImuData / getCarState / simGetVehiclePose at
+  10 Hz (read-only) plus CPU/RAM (/proc), CPU temp (hwmon) and GPU (nvidia-smi); `sim_dashboard.html` draws tiles and
+  60 s charts at http://localhost:8765. herculesvenv has no psutil, so /proc is read directly.
+- **Pitfalls:** the server reads the HTML once at start: restart it after editing the page. Near-constant signals
+  need a minimum axis span, or the axis zooms into noise ("0.00 / −0.00" labels).
+- **Note:** "vertical vibration" there is the 1 s std of z-acceleration, a live indicator, not the Mz label.

@@ -447,3 +447,11 @@
 - **How found:** `results/20261018_lidar_area_check/check_area.py`, `by_distance.py` on the lk/ls captures.
 - **Fix:** open. Do not report explorer areas as LiDAR-measured; options: effective range ≈ 10 m or distance weighting,
   then re-run B1/B3/B4. Evidence: `results/20261018_lidar_area_check/README.md`.
+
+### Map built while driving reproduces the LiDAR area label exactly (2026-10-19)
+- **What:** `ml/exploration/live_map.py` (Nav2-style occupancy grid from LiDAR scans) gives the same seen cells as
+  `trajectory_outcomes.lidar_scan_outcomes` on 16/16 Lake drives (`results/20261019_live_map/replay.json`).
+- **Limit:** bounded by the survey grid; up to 131 m² per drive outside it is dropped. Explorer not switched yet.
+- **Step 2 (2026-10-19):** the explorer now builds and uses the LiDAR map while driving (`--map lidar`). Test mission
+  `experiments/20261019_155148_explore_B4_lidarmap_test/`: 131 → 2257 m² seen in 5 legs; measured new area above the
+  predicted (view-from-goal) on all 5 legs because the LiDAR also maps along the path. `results/20261019_live_map/`.

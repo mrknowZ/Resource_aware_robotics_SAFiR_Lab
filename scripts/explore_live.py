@@ -9,7 +9,8 @@ energy modelled from the real driven poses (scripts/sim_battery.py) are compared
 
 RViz (frame `lake_map`, x = north, y = west; `rae explore rviz`):
   /explore/world       map: water blue, sand tan, grass green, trees brown (1 m cells)
-  /explore/known       discovered area (light overlay)
+  /explore/known       discovered area on the drone-map grid (light overlay)
+  /explore/live_map    map built from the LiDAR while driving: nav_msgs/OccupancyGrid (-1 unknown, 0 seen, 100 obstacle)
   /explore/slope       ground slope (world.npz, 1 m cells): green 0 deg -> yellow -> red at the risk gate (15 deg), magenta above it
   /explore/obstacles   trees (obstacle cells) as 1.5 m dark-red columns
   /explore/blocked     flat red: land the static risk gate blocks (within 1 m of trees, 2 m of water, or slope > 15 deg)
@@ -49,6 +50,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import record_screen  # noqa: E402
 from ml.exploration.planner import dijkstra, extract, path_outcomes  # noqa: E402
 from ml.exploration.world import World  # noqa: E402
+from ml.exploration.live_map import LiveMap  # noqa: E402
 
 import rclpy  # noqa: E402
 from rclpy.qos import DurabilityPolicy, QoSProfile  # noqa: E402
@@ -56,6 +58,7 @@ from geometry_msgs.msg import Point  # noqa: E402
 from std_msgs.msg import ColorRGBA  # noqa: E402
 from visualization_msgs.msg import Marker, MarkerArray  # noqa: E402
 from sensor_msgs.msg import Image as RosImage  # noqa: E402
+from nav_msgs.msg import OccupancyGrid  # noqa: E402
 
 HPY = "/home/holetown/hercules_ws/herculesvenv/bin/python"
 WORLD = REPO / "results/20261015_explorer/world.npz"
@@ -86,6 +89,7 @@ class Viz:
                     for n in ("world", "known", "slope", "obstacles", "blocked", "chosen", "robot", "trail", "info")}
         self.cand = self.node.create_publisher(MarkerArray, "/explore/candidates", q)
         self.img = self.node.create_publisher(RosImage, "/explore/inputs", q)
+        self.grid = self.node.create_publisher(OccupancyGrid, "/explore/live_map", q)
         self.w = world
         self.n_cands = 0
 
@@ -138,6 +142,16 @@ class Viz:
             n, e = w.to_ne(i, j)
             t.points.append(self.P(n, e, 0.75)); t.colors.append(rgba(0.45, 0.08, 0.05))
         self.pub["blocked"].publish(m); self.pub["obstacles"].publish(t)
+
+    def live_map(self, m):
+        """The map built from the LiDAR while driving, as a Nav2-style OccupancyGrid (-1 unknown, 0 seen, 100 obstacle)."""
+        data, (ox, oy) = m.occupancy_grid_nwu()
+        g = OccupancyGrid(); g.header.frame_id = FRAME; g.header.stamp = self.node.get_clock().now().to_msg()
+        g.info.resolution = float(m.res); g.info.height, g.info.width = data.shape
+        g.info.origin.position.x, g.info.origin.position.y, g.info.origin.position.z = float(ox), float(oy), 0.05
+        g.info.origin.orientation.w = 1.0
+        g.data = data.astype(np.int8).ravel().tolist()
+        self.grid.publish(g)
 
     def known(self, known):
         self.pub["known"].publish(self.cells(None, "known", 4, -0.04,
@@ -262,7 +276,7 @@ def drive_leg(world, path, run_dir, k, speed, log, prefix="ex_"):
     subprocess.run([str(REPO / "tools/rae"), "husky", "turn", f"{heading:.1f}"], cwd=REPO, capture_output=True)
     cmd = [HPY, str(REPO / "scripts/tt_capture_run.py"), "--no-place", "--run", str(k), "--tag-prefix", prefix,
            "--layout-dir", str(LAYOUT), "--waypoints", str(plan), "--path-name", f"leg{k:02d}", "--speed", f"{speed:g}",
-           "--steer-kp", "3.0", "--lookahead", "3.0", "--smooth-brake", "--stuck-s", "5"]
+           "--steer-kp", "3.0", "--lookahead", "3.0", "--smooth-brake", "--stuck-s", "5", "--lidar-hz", "10"]
     out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
     (run_dir / "legs" / f"leg{k:02d}_stdout.txt").write_text(out.stdout + out.stderr)
     cap = next((l.split()[-1] for l in out.stdout.splitlines() if l.startswith("CAPTURE_DIR")), None)
@@ -383,7 +397,11 @@ def main():
     ap.add_argument("--tag", default="", help="added to the run folder name, e.g. on / off")
     ap.add_argument("--no-record", action="store_true", help="no screen recording / screenshots")
     ap.add_argument("--place-ne", type=float, nargs=2, default=None, help="teleport the Husky here first (simulator only)")
+    ap.add_argument("--map", choices=["lidar", "raycast"], default=None,
+                    help="discovered area: 'lidar' = map built from the LiDAR while driving (default when driving), "
+                         "'raycast' = 15 m ray cast on the drone map (the only option with --offline)")
     a = ap.parse_args()
+    a.map = "raycast" if a.offline else (a.map or "lidar")
 
     world = World.load(WORLD)
     geo = (world.cls != 255) & (world.d_obst >= 1.0)
@@ -433,15 +451,31 @@ def main():
     start = snap(world, trav, n0, e0)
     pos, trail = start, [(n0, e0)]
     known = np.zeros(world.cls.shape, bool)
+    live = None
+    if a.map == "lidar":
+        live = LiveMap.for_world(world, margin_m=30.0)
+        snap_out = run_dir / "lidar_start"
+        r = subprocess.run([HPY, str(REPO / "scripts/lidar_snapshot.py"), "--out", str(snap_out)], cwd=REPO,
+                           capture_output=True, text=True)
+        if not snap_out.with_suffix(".npz").exists():
+            sys.exit(f"LiDAR snapshot failed: {r.stdout[-300:]} {r.stderr[-300:]}")
+        z = np.load(snap_out.with_suffix(".npz"))
+        live.integrate(z["points"], *z["pose"])
+        known = live.known_on(world)
+        viz.live_map(live)
+        log(f"discovered area: LiDAR map built while driving (start scan {len(z['points'])} points, {live.area_m2():.0f} m2)")
+    else:
+        log("discovered area: 15 m ray cast on the drone map (an estimate; over-counts ~46 % vs LiDAR, results/20261018_lidar_area_check)")
     dist_home, prev_home = dijkstra(trav, start)
     budget = a.budget_kj * 1000.0
     E_used = T_used = 0.0
     dec = (run_dir / "decisions.jsonl").open("w")
     for k in range(1, a.max_legs + 1):
-        known |= world.visible_from(*pos)
+        if live is None:
+            known |= world.visible_from(*pos)
         cands, best, _, _ = decide(world, known, pos, start, a.policy, budget, E_used, trav, dist_home, prev_home,
                                    v_plan=a.speed, region=region, correct=correct)
-        area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
+        area = live.area_m2() if live is not None else float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
         info = f"{a.policy} decision {k}\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ\narea {area:.0f} m2"
         if correct is not None:
             sm = model.summary()
@@ -517,8 +551,15 @@ def main():
             except OSError:
                 pass
             trail += track
-            for n, e in track[::10]:
-                known |= world.visible_from(*world.to_cell(n, e))
+            if live is not None:
+                a_before = live.area_m2()
+                live.integrate_capture(REPO / cap / "Husky1")
+                known = live.known_on(world); viz.live_map(live)
+                row["gain_pred_m2"] = c["gain_m2"]; row["gain_meas_m2"] = live.area_m2() - a_before
+                log(f"  LiDAR map: +{row['gain_meas_m2']:.0f} m2 new (predicted {c['gain_m2']:.0f}), total {live.area_m2():.0f} m2")
+            else:
+                for n, e in track[::10]:
+                    known |= world.visible_from(*world.to_cell(n, e))
             n1, e1, hdg = husky_pose()
             pos = snap(world, trav, n1, e1)
             E_used += E_m; T_used += T_m
@@ -550,13 +591,20 @@ def main():
                 res = drive_leg(world, path, run_dir, 99, a.speed, log, prefix=f"ex_{a.policy}{a.tag}_home_")
                 if res:
                     trail += res[0]
+                    if live is not None:
+                        live.integrate_capture(REPO / res[3] / "Husky1"); viz.live_map(live)
                     mh = measure_leg(REPO / res[3], world, run_dir / "legs" / "leg99_outcomes")
                     T_used += mh["T"]; E_used += mh["E"]
                     n1, e1, hdg = husky_pose(); pos = snap(world, trav, n1, e1)
                     log(f"  home leg done: time {mh['T']:.1f} s (predicted {back['T']:.1f}), energy {mh['E'] / 1000:.2f} kJ "
                         f"(predicted {back['E'] / 1000:.2f}){' STUCK' if mh['stuck'] else ''}; now {math.dist(world.to_ne(*pos), world.to_ne(*start)):.1f} m from home")
-    area = float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
-    summary = {"policy": a.policy, "allowance_kj": a.budget_kj, "area_m2": area, "energy_kj": E_used / 1000,
+    area = live.area_m2() if live is not None else float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
+    if live is not None:
+        np.savez_compressed(run_dir / "live_map.npz", occupancy=live.occupancy(), elevation=live.elevation(),
+                            i0=live.i0, j0=live.j0, res=live.res)
+    summary = {"policy": a.policy, "allowance_kj": a.budget_kj, "area_m2": area,
+               "area_definition": ("LiDAR map built while driving (0.5 m cells with a return within 15 m)" if live is not None
+                                   else "ray cast on the drone map (estimate)"), "energy_kj": E_used / 1000,
                "time_s": T_used, "returned_within_allowance": bool(math.dist(world.to_ne(*pos), world.to_ne(*start)) <= 3.0
                                                                    and E_used <= budget),
                "water_cells_on_trail": int(sum(1 for n, e in trail if 0 <= world.to_cell(n, e)[0] < world.cls.shape[0]

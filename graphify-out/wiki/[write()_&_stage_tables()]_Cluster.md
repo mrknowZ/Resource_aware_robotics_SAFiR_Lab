@@ -1,6 +1,6 @@
 # [write() & stage_tables()] Cluster
 
-> 46 nodes · cohesion 0.08
+> 45 nodes · cohesion 0.08
 
 ## Key Concepts
 
@@ -28,8 +28,8 @@
 - [yaw_of()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L60) (4 connections)
 - [drone_state()](file:///home/holetown/resource_aware_exploration/scripts/tt_probe.py#L59) (4 connections)
 - [wait_for_port()](file:///home/holetown/resource_aware_exploration/simulation/hercules/cesium/coexistence_probe.py#L54) (3 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L355) (3 connections)
-- *... and 21 more nodes in this community*
+- [.feed()](file:///home/holetown/resource_aware_exploration/scripts/field/extract_outdoor_session.py#L112) (3 connections)
+- *... and 20 more nodes in this community*
 
 ## Class Diagram
 
@@ -56,8 +56,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 158 (73%)
-- INFERRED: 59 (27%)
+- EXTRACTED: 157 (73%)
+- INFERRED: 57 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

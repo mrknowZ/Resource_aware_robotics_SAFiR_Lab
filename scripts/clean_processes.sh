@@ -9,7 +9,7 @@ set -u
 NAMES="UnrealEditor UnrealEditor-Cmd CrashReportClient rviz2 explore_live.py resource_logger.py lidar_logger.py
 imu_logger.py front_camera_logger.py wheel_energy_logger.py record_screen.py drone_follow.py hercules_teleop.py
 hercules_ros_bridge.py tt_capture_run.py drive_straight_capture.py run_route_session.py terrain_mapper
-hercules_readonly terrain_geometry.hercules_readonly terrain.launch.py"
+hercules_readonly terrain_geometry.hercules_readonly terrain.launch.py sim_dashboard.py lidar_snapshot.py"
 skip=" $$ $PPID "; p=$PPID
 while [ "$p" -gt 1 ]; do p=$(ps -o ppid= -p "$p" | tr -d ' '); [ -n "$p" ] || break; skip+="$p "; done
 

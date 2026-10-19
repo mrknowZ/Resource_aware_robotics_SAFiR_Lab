@@ -110,6 +110,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
   Look
     rae status                         what is running: Unreal, RPC ports, Husky and drone
     rae clean [--yes]                  list (or with --yes stop) every leftover simulator/RViz/logger process
+    rae dashboard [--port 8765]        live web page of IMU, speed, tilt, drone height, CPU/GPU (sim, read-only)
   Unreal / simulator
     rae unreal [54|54-browser|52|52-browser]   open the Unreal editor (menu if no choice)
     rae sim start [--ue 54] [--map /Game/...|ra01] [--rviz]   start the standalone simulator
@@ -1028,6 +1029,7 @@ main() {
         help|-h|--help)
             if [ $# -gt 0 ] && declare -F "help_$1" >/dev/null; then "help_$1"; else help_main; fi ;;
         status)    cmd_status "$@" ;;
+        dashboard) exec "$HPY" -u scripts/dashboard/sim_dashboard.py "$@" ;;
         clean)     exec scripts/clean_processes.sh "$@" ;;
         unreal)    cmd_unreal "$@" ;;
         sim)       cmd_sim "$@" ;;

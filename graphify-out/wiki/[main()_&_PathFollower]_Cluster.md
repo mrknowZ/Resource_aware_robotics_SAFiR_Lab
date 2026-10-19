@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L139) (24 connections)
-- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (22 connections)
+- [PathFollower](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L13) (23 connections)
 - [test_drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py#L1) (11 connections)
 - [gimbal_relative()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L60) (10 connections)
 - [qmul()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L22) (9 connections)
@@ -62,7 +62,7 @@ classDiagram
 ## Audit Trail
 
 - EXTRACTED: 187 (64%)
-- INFERRED: 106 (36%)
+- INFERRED: 107 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

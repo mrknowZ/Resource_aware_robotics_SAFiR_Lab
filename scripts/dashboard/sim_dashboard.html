@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator Live Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f3f3f1; --surface-1: #fcfcfb; --border: #e2e1dc;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #77766f;
+  --grid: #ebeae6; --axis: #b9b8b0;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --good: #1f7a3a; --bad: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #111110; --surface-1: #1a1a19; --border: #2e2e2b;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+    --grid: #262624; --axis: #4a4945;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+    --good: #4cb36a; --bad: #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #111110; --surface-1: #1a1a19; --border: #2e2e2b;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+  --grid: #262624; --axis: #4a4945;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+  --good: #4cb36a; --bad: #e66767;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; }
+h1 { font-size: 18px; margin: 0; font-weight: 650; }
+.pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+.pill.live { color: var(--good); } .pill.down { color: var(--bad); }
+.note { color: var(--text-muted); font-size: 12px; }
+.spacer { flex: 1; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+         background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; padding: 0 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.tile .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 12px; padding: 12px 16px 24px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; position: relative; }
+.card h2 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+.legend { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; min-height: 16px; }
+.legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; border-radius: 1px; }
+canvas { width: 100%; height: 170px; display: block; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+       border-radius: 6px; padding: 4px 8px; font-size: 12px; color: var(--text-primary); display: none;
+       box-shadow: 0 2px 8px rgba(0,0,0,.15); font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulator live dashboard</h1>
+  <span id="status" class="pill">connecting…</span>
+  <span class="note">SIMULATION · Husky1 + Drone1 · read-only · last 60 s</span>
+  <span class="spacer"></span>
+  <button id="pause">Pause</button>
+  <button id="theme">Theme</button>
+</header>
+<section class="tiles" id="tiles"></section>
+<main class="grid" id="charts"></main>
+<script>
+const TILES = [
+  ["speed", "Speed (m/s)", 2], ["gear", "Gear", 0], ["rpm", "Engine RPM", 0], ["roll", "Roll (°)", 1],
+  ["pitch", "Pitch (°)", 1], ["yaw", "Heading (°)", 0], ["vib", "Vertical vibration (m/s²)", 3],
+  ["drone_agl", "Drone above Husky (m)", 1], ["cpu_pct", "CPU (%)", 0], ["ram_pct", "RAM (%)", 0],
+  ["gpu_pct", "GPU (%)", 0], ["gpu_mem_pct", "GPU memory (%)", 0], ["cpu_temp_c", "CPU temp (°C)", 0],
+  ["gpu_temp_c", "GPU temp (°C)", 0], ["gpu_power_w", "GPU power (W)", 0]];
+const CHARTS = [
+  {id: "acc", span: 2, title: "IMU linear acceleration (m/s²)", s: [["ax", "x forward"], ["ay", "y right"], ["az", "z down"]]},
+  {id: "gyr", span: 0.2, title: "IMU angular velocity (rad/s)", s: [["gx", "roll rate"], ["gy", "pitch rate"], ["gz", "yaw rate"]]},
+  {id: "spd", span: 0.5, title: "Speed (m/s)", s: [["speed", "speed"]]},
+  {id: "att", span: 4, title: "Roll and pitch (°)", s: [["roll", "roll"], ["pitch", "pitch"]]},
+  {id: "vib", span: 0.1, title: "Vertical vibration: std of z-acceleration over 1 s (m/s²) — live indicator, not the Mz label", s: [["vib", "vibration"]]},
+  {id: "agl", span: 2, title: "Drone height above the Husky (m)", s: [["drone_agl", "height"]]},
+  {id: "cpu", fixed: [0, 100], title: "Computer load (%)", s: [["cpu_pct", "CPU"], ["gpu_pct", "GPU"], ["ram_pct", "RAM"]]},
+];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let rows = [], last = -1, paused = false;
+
+const tilesEl = document.getElementById("tiles");
+for (const [k, label] of TILES) tilesEl.insertAdjacentHTML("beforeend",
+  `<div class="tile"><div class="v" id="t_${k}">–</div><div class="k">${label}</div></div>`);
+const chartsEl = document.getElementById("charts");
+for (const c of CHARTS) {
+  const leg = c.s.length > 1 ? c.s.map((s, i) => `<span><i style="background:var(--series-${i + 1})"></i>${s[1]}</span>`).join("") : "";
+  chartsEl.insertAdjacentHTML("beforeend", `<div class="card"><h2>${c.title}</h2><div class="legend">${leg}</div>
+    <canvas id="c_${c.id}" role="img" aria-label="${c.title}"></canvas><div class="tip" id="tip_${c.id}"></div></div>`);
+  const cv = document.getElementById("c_" + c.id);
+  cv.addEventListener("mousemove", e => { c.hover = e.offsetX; draw(c); });
+  cv.addEventListener("mouseleave", () => { c.hover = null; draw(c); document.getElementById("tip_" + c.id).style.display = "none"; });
+}
+
+function draw(c) {
+  const cv = document.getElementById("c_" + c.id), dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const L = 44, R = 8, T = 6, B = 20, pw = W - L - R, ph = H - T - B;
+  const pts = rows.filter(r => c.s.some(([k]) => r[k] != null));
+  g.font = "11px system-ui, sans-serif"; g.fillStyle = css("--text-muted");
+  if (pts.length < 2) { g.fillText("waiting for data…", L + 8, T + 20); return; }
+  const t1 = pts[pts.length - 1].t, t0 = t1 - 60;
+  let lo = Infinity, hi = -Infinity;
+  for (const r of pts) for (const [k] of c.s) if (r[k] != null) { lo = Math.min(lo, r[k]); hi = Math.max(hi, r[k]); }
+  if (c.fixed) { [lo, hi] = c.fixed; }
+  else { const span = c.span || 1e-6; if (hi - lo < span) { const m = (hi + lo) / 2; lo = m - span / 2; hi = m + span / 2; }
+         const pad = (hi - lo) * 0.08; lo -= pad; hi += pad; }
+  const dec = Math.max(0, Math.min(3, Math.ceil(-Math.log10((hi - lo) / 4)) + 1));
+  const X = t => L + (t - t0) / 60 * pw, Y = v => T + ph - (v - lo) / (hi - lo) * ph;
+  g.strokeStyle = css("--grid"); g.lineWidth = 1; g.textAlign = "right"; g.textBaseline = "middle";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = Y(v);
+    g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(v.toFixed(dec).replace(/^-(0\.?0*)$/, "$1"), L - 4, y); }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (let s = 0; s <= 60; s += 15) g.fillText(s === 60 ? "now" : `-${60 - s} s`, X(t0 + s), T + ph + 4);
+  c.s.forEach(([k], i) => { g.strokeStyle = css(`--series-${i + 1}`); g.lineWidth = 2; g.lineJoin = "round"; g.beginPath();
+    let on = false; for (const r of pts) { if (r[k] == null || r.t < t0) continue; const x = X(r.t), y = Y(r[k]);
+      on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; } g.stroke(); });
+  const tip = document.getElementById("tip_" + c.id);
+  if (c.hover != null && c.hover > L) {
+    const tq = t0 + (c.hover - L) / pw * 60; let best = pts[0];
+    for (const r of pts) if (Math.abs(r.t - tq) < Math.abs(best.t - tq)) best = r;
+    const x = X(best.t); g.strokeStyle = css("--axis"); g.lineWidth = 1; g.beginPath(); g.moveTo(x, T); g.lineTo(x, T + ph); g.stroke();
+    c.s.forEach(([k], i) => { if (best[k] == null) return; g.fillStyle = css(`--series-${i + 1}`); g.beginPath();
+      g.arc(x, Y(best[k]), 4, 0, 7); g.fill(); g.strokeStyle = css("--surface-1"); g.lineWidth = 2; g.stroke(); });
+    tip.innerHTML = `<b>${(best.t - t1).toFixed(1)} s</b> ` + c.s.map(([k, n]) => `${n}: ${best[k] == null ? "–" : best[k].toFixed(3)}`).join(" · ");
+    tip.style.display = "block"; tip.style.left = Math.min(x + 14, W - tip.offsetWidth) + "px"; tip.style.top = "44px";
+  } else tip.style.display = "none";
+}
+
+function render() {
+  const r = rows[rows.length - 1];
+  if (r) for (const [k, , d] of TILES) document.getElementById("t_" + k).textContent = r[k] == null ? "–" : Number(r[k]).toFixed(d);
+  for (const c of CHARTS) draw(c);
+}
+
+async function tick() {
+  if (!paused) {
+    try {
+      const j = await (await fetch(`/data?since=${last}`, {cache: "no-store"})).json();
+      if (j.rows.length) { rows = rows.concat(j.rows); last = j.rows[j.rows.length - 1].t;
+        const cut = last - 62; rows = rows.filter(r => r.t > cut); }
+      const st = document.getElementById("status");
+      st.textContent = j.status === "live" ? `live · ${j.hz} Hz` : j.status;
+      st.className = "pill " + (j.status === "live" ? "live" : "down");
+      render();
+    } catch (e) { const st = document.getElementById("status"); st.textContent = "dashboard server not running"; st.className = "pill down"; }
+  }
+  setTimeout(tick, 1000);
+}
+document.getElementById("pause").onclick = e => { paused = !paused; e.target.textContent = paused ? "Resume" : "Pause"; };
+document.getElementById("theme").onclick = () => { const d = document.documentElement;
+  const dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  d.dataset.theme = dark ? "light" : "dark"; render(); };
+window.addEventListener("resize", render);
+tick();
+</script>
+</body>
+</html>
