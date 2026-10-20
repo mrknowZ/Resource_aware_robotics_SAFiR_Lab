@@ -1,0 +1,818 @@
+{
+ "lane_out/out_T_s": {
+  "rmse": {
+   "const": 0.8861527788215671,
+   "speed": 0.39326698438732455,
+   "oracle": 0.39301282519486386,
+   "dinov2+speed": 0.40077338186288447,
+   "resnet18+speed": 0.3975028704122143,
+   "dem+speed": 0.39472146081858694,
+   "dinov2+dem+speed": 0.4103405314546335,
+   "resnet18+dem+speed": 0.4058185452741966
+  },
+  "dem+speed_minus_speed_ci": [
+   0.0003403094285919353,
+   0.0029297380961865113
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.5694877799487834,
+   -0.4172767285268049
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.0003132057157013437,
+   0.004331568870913218
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   0.001737691690433704,
+   0.014409270577303575
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.0015424407840682706,
+   0.011267264158973549
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   0.005041865205356402,
+   0.029798501934050106
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   0.003076169503597498,
+   0.02058607496786305
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.012029931320864334,
+   -0.0008696155377517641
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.009257883660991818,
+   0.00313073089406671
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "lane_out/out_dv": {
+  "rmse": {
+   "const": 0.053992200454916324,
+   "speed": 0.0534824923203356,
+   "oracle": 0.05356928187859017,
+   "dinov2+speed": 0.05378877644084281,
+   "resnet18+speed": 0.05370696471109844,
+   "dem+speed": 0.05366452047727314,
+   "dinov2+dem+speed": 0.053666513946583,
+   "resnet18+dem+speed": 0.053680552381492795
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.0001341239967797293,
+   0.0004925976293411317
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.0007220993709112014,
+   0.00014245470957603544
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.0003604579841542981,
+   0.0005188807787954575
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.00015915500867709763,
+   0.0007607069241361092
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.00024389469189389258,
+   0.0006046399064163917
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.0003768890214313245,
+   0.00035745115059543283
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.00030718160692226983,
+   0.0003186644446634593
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.0004349974363636527,
+   0.00021767078638830622
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.0003510566090745232,
+   0.0002681978831062436
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "lane_out/out_Mz": {
+  "rmse": {
+   "const": 0.017085182289667645,
+   "speed": 0.017009892909683615,
+   "oracle": 0.017370251054242183,
+   "dinov2+speed": 0.015654992539094966,
+   "resnet18+speed": 0.01621501761424007,
+   "dem+speed": 0.015965919134709784,
+   "dinov2+dem+speed": 0.01648219132827216,
+   "resnet18+dem+speed": 0.016472101491732963
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.0017094552500804053,
+   -0.00045259579141411526
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.0017578983090525604,
+   -0.0005683789624293916
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.002319120211004023,
+   -0.0005599179939139062
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.0020710829122989227,
+   -0.0007348349185416107
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.0013896942967977902,
+   -0.000234446282781737
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   6.923812459700813e-05,
+   0.0010022091118494934
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   0.0001350164512399464,
+   0.0008874670546493172
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.000195417446684751,
+   0.0007866207323381269
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.0008171392219871438,
+   0.0002337469606186771
+  ],
+  "PASS_dem_vs_speed": true,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "lane_out/out_Momega": {
+  "rmse": {
+   "const": 0.032390628365140214,
+   "speed": 0.031524862968010756,
+   "oracle": 0.03152761223522006,
+   "dinov2+speed": 0.03200075086886621,
+   "resnet18+speed": 0.03178183305245429,
+   "dem+speed": 0.03268679368708649,
+   "dinov2+dem+speed": 0.034010143206339355,
+   "resnet18+dem+speed": 0.032070806244493474
+  },
+  "dem+speed_minus_speed_ci": [
+   3.018734200781197e-05,
+   0.0022491398290022603
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.0007074038240970741,
+   0.0013313151297838339
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.00029108506658068114,
+   0.002511342804298156
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.00028694907382835434,
+   0.0012155427123567999
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.0005881885483264095,
+   0.0011873098157499534
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   0.00015483695257515682,
+   0.0024944731382647843
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.0009026735705333087,
+   -0.00033557477965194055
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.0002982791704556454,
+   0.0016942145961478057
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.0001960435390961487,
+   0.001953263519984335
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": true
+ },
+ "lane_out/out_tilt_max_deg": {
+  "rmse": {
+   "const": 1.8413225860343532,
+   "speed": 1.8426222952230262,
+   "oracle": 1.8867193709374421,
+   "dinov2+speed": 1.8433097297821455,
+   "resnet18+speed": 1.8485032342901229,
+   "dem+speed": 1.8235473885076936,
+   "dinov2+dem+speed": 1.7824595741742548,
+   "resnet18+dem+speed": 1.7850106731952193
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.0748424223627462,
+   0.05005286883522045
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.07380799956332697,
+   0.04168128782446361
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.10427290822351437,
+   -0.024894895193473723
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.017719596279004008,
+   0.017404943123692354
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.011464425775052767,
+   0.023038928596758917
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.08068682651327765,
+   -0.004865340963356818
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.07852308480208019,
+   -0.0034437867640986033
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.08024492590521524,
+   0.04869064236641325
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.08200847681212868,
+   0.04376169296796047
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": true
+ },
+ "lane_out/out_d_min_m": {
+  "rmse": {
+   "const": 4.090656449945536,
+   "speed": 4.098888456737678,
+   "oracle": 4.3072770820748865,
+   "dinov2+speed": 4.20722955695308,
+   "resnet18+speed": 4.171073550306725,
+   "dem+speed": 4.2425334940914174,
+   "dinov2+dem+speed": 4.167354598153871,
+   "resnet18+dem+speed": 4.273588821271362
+  },
+  "dem+speed_minus_speed_ci": [
+   0.09751416683608484,
+   0.19452260608151165
+  ],
+  "dem+speed_minus_const_ci": [
+   0.1090093855309399,
+   0.1972076251995224
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.16524937247086025,
+   0.029713523237659342
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.041409190811761795,
+   0.25870180188453684
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   0.007607410859247977,
+   0.15112699548804007
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.12487449145402123,
+   -0.026783223541659244
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.034296671757235477,
+   0.10854214028293266
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.07854544542173714,
+   0.14636641719430643
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.022598286995742067,
+   0.15771074759185832
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "lane_out/out_area_new_m2": {
+  "rmse": {
+   "const": 29.31883072876934,
+   "speed": 29.333278708045203,
+   "oracle": 29.369045465495496,
+   "dinov2+speed": 29.25022060865064,
+   "resnet18+speed": 30.201274012750158,
+   "dem+speed": 29.7060870470215,
+   "dinov2+dem+speed": 29.23734507842513,
+   "resnet18+dem+speed": 30.393555255843342
+  },
+  "dem+speed_minus_speed_ci": [
+   0.1630368019710849,
+   0.614683878790145
+  ],
+  "dem+speed_minus_const_ci": [
+   0.18660235718643775,
+   0.6282836722297214
+  ],
+  "dem+speed_minus_oracle_ci": [
+   0.1071815917237851,
+   0.5738270971917583
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.6237286489406766,
+   0.5653152275518127
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.27956630330037374,
+   2.2106966422676333
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -1.0375142092620488,
+   0.15876458648175973
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.2867485752773507,
+   1.8587516891829932
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.28610541191779165,
+   1.1373827060353097
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -1.991681656069575,
+   0.7166880682798863
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "lane_out/E_model_J": {
+  "rmse": {
+   "const": 143.18147322268277,
+   "speed": 141.0986114314882,
+   "oracle": 136.66797470088042,
+   "dinov2+speed": 120.77476068100205,
+   "resnet18+speed": 114.98928250630547,
+   "dem+speed": 86.42993646268634,
+   "dinov2+dem+speed": 98.2705386035948,
+   "resnet18+dem+speed": 94.17184411831879
+  },
+  "dem+speed_minus_speed_ci": [
+   -65.43785568195385,
+   -43.679186677930325
+  ],
+  "dem+speed_minus_const_ci": [
+   -69.3704331719828,
+   -44.16541210439763
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -67.20708408976814,
+   -34.259516597229265
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -25.96269841918215,
+   -14.518757769777368
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -31.49518442164927,
+   -20.59145225256256
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   8.206799110147506,
+   15.519072087849157
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   4.9473377778025736,
+   10.542870924963925
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -41.59408239576428,
+   -27.22196325953651
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -37.59623514403161,
+   -20.046486943341414
+  ],
+  "PASS_dem_vs_speed": true,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_T_s": {
+  "rmse": {
+   "const": 0.8904891349182362,
+   "speed": 0.39394050310056966,
+   "oracle": 0.39319688455292967,
+   "dinov2+speed": 0.400763679062765,
+   "resnet18+speed": 0.4087246654406905,
+   "dem+speed": 0.3997221529818024,
+   "dinov2+dem+speed": 0.43950534586570367,
+   "resnet18+dem+speed": 0.4402278144428154
+  },
+  "dem+speed_minus_speed_ci": [
+   0.0024569766138732643,
+   0.010308831713463439
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.5675284872872903,
+   -0.4141567794852038
+  ],
+  "dem+speed_minus_oracle_ci": [
+   0.0033117078105337565,
+   0.010813004945549449
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.0022819583422849206,
+   0.016036959889382352
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   0.009854479204078087,
+   0.02154593685399658
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   0.021347952360392407,
+   0.062111690300622205
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   0.02489077406256448,
+   0.06171839015982838
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.009943190433307849,
+   0.008213219650501846
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.015083060807974055,
+   -0.0023395723398587924
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_dv": {
+  "rmse": {
+   "const": 0.05409681337585654,
+   "speed": 0.05361068714830693,
+   "oracle": 0.05353150603541988,
+   "dinov2+speed": 0.053651139669764536,
+   "resnet18+speed": 0.05392961294332054,
+   "dem+speed": 0.05418849468273326,
+   "dinov2+dem+speed": 0.05363723375723963,
+   "resnet18+dem+speed": 0.053905458448774514
+  },
+  "dem+speed_minus_speed_ci": [
+   0.00019987012566214223,
+   0.0009704851067173494
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.00029273146393922077,
+   0.0006462782047031492
+  ],
+  "dem+speed_minus_oracle_ci": [
+   7.941769547377253e-05,
+   0.0011948425827042568
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.0004758626110534521,
+   0.0004664252253880993
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.00029337187694627765,
+   0.0007941069546715376
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.0010185445522184282,
+   -0.0001761765411957034
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.0007650139918806678,
+   6.175386149670594e-05
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   0.00010476379219554934,
+   0.001028300893030179
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.00013172850638726256,
+   0.0008204704032542786
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_Mz": {
+  "rmse": {
+   "const": 0.01758363493239117,
+   "speed": 0.017535856331125078,
+   "oracle": 0.017920172787228357,
+   "dinov2+speed": 0.017257364881978012,
+   "resnet18+speed": 0.016773067866917884,
+   "dem+speed": 0.016347184504295776,
+   "dinov2+dem+speed": 0.016644797853737618,
+   "resnet18+dem+speed": 0.016123098265599684
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.0017851558593377508,
+   -0.000668514752887756
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.0018080457647430188,
+   -0.000756102890174471
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.0025679926294521664,
+   -0.0006938060636991008
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.0008880707471860355,
+   0.00031342777109364674
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.0014963709378847396,
+   -9.694655182423868e-05
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.00014410690389377067,
+   0.0006903185472801225
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -0.0006755916448710094,
+   0.0002810610601173224
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.0013455276880830333,
+   -0.0004861971388098005
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.0010476984159462233,
+   0.00014419836145230695
+  ],
+  "PASS_dem_vs_speed": true,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_Momega": {
+  "rmse": {
+   "const": 0.033569433508883625,
+   "speed": 0.03256284566617527,
+   "oracle": 0.03310487408669832,
+   "dinov2+speed": 0.03329943188361437,
+   "resnet18+speed": 0.03245941349172808,
+   "dem+speed": 0.03527514945629627,
+   "dinov2+dem+speed": 0.03278507241218988,
+   "resnet18+dem+speed": 0.039153889767515146
+  },
+  "dem+speed_minus_speed_ci": [
+   0.0015666258057730309,
+   0.0038615839011936523
+  ],
+  "dem+speed_minus_const_ci": [
+   0.000597267512750448,
+   0.0028610886493505893
+  ],
+  "dem+speed_minus_oracle_ci": [
+   0.0010782386807386042,
+   0.0032406261218416808
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -1.2124324658614042e-05,
+   0.0014176749190839958
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.0008490538550661529,
+   0.0006101293664240446
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.0038765572645413832,
+   -0.0013511713801947422
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   0.001421243152915352,
+   0.006260075180339927
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   0.0011789286351924176,
+   0.0027801513658073334
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   0.0018887517732908278,
+   0.0037302395679646486
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_tilt_max_deg": {
+  "rmse": {
+   "const": 1.9404221021704908,
+   "speed": 1.9397136939336268,
+   "oracle": 2.0003235012564957,
+   "dinov2+speed": 1.9216116276979724,
+   "resnet18+speed": 1.9481426340968857,
+   "dem+speed": 1.85331829058908,
+   "dinov2+dem+speed": 1.8483672413632783,
+   "resnet18+dem+speed": 1.8815860352982556
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.13708295433963044,
+   -0.039631522251742574
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.1352045388370787,
+   -0.041858271063619605
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.20675067458897847,
+   -0.0830759018076323
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.041247432698740434,
+   0.0027171210532148287
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.033627377194102435,
+   0.047104935967322396
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.02560384652137903,
+   0.012744938126030711
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   0.004823655899378559,
+   0.049034832880775626
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -0.10662649603120013,
+   -0.02388844172689891
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.1345213793776212,
+   -0.05166343024379818
+  ],
+  "PASS_dem_vs_speed": true,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": false
+ },
+ "area_out/out_d_min_m": {
+  "rmse": {
+   "const": 4.470253901146915,
+   "speed": 4.495419339457093,
+   "oracle": 5.159659922917642,
+   "dinov2+speed": 4.951938647066685,
+   "resnet18+speed": 4.715234671706464,
+   "dem+speed": 6.0643312618125575,
+   "dinov2+dem+speed": 5.34974760382946,
+   "resnet18+dem+speed": 4.910778483160541
+  },
+  "dem+speed_minus_speed_ci": [
+   1.2876583013448863,
+   1.839909259450174
+  ],
+  "dem+speed_minus_const_ci": [
+   1.3170721277225839,
+   1.859019466596952
+  ],
+  "dem+speed_minus_oracle_ci": [
+   0.657029426922825,
+   1.1504641706201162
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   0.2925532339883662,
+   0.6053179503056717
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   0.12044404276525504,
+   0.3243608130243845
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.8455773843789428,
+   -0.5763506567456672
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -1.4306525252463262,
+   -0.8873371853341522
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   0.9272752977567517,
+   1.3236444635330018
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   1.0277314520590455,
+   1.6680010646023273
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": true
+ },
+ "area_out/out_area_new_m2": {
+  "rmse": {
+   "const": 29.187694211840103,
+   "speed": 29.206585431009934,
+   "oracle": 29.23063689280368,
+   "dinov2+speed": 28.823119581172527,
+   "resnet18+speed": 29.45877872427553,
+   "dem+speed": 29.33454150406668,
+   "dinov2+dem+speed": 28.807106740215772,
+   "resnet18+dem+speed": 28.743584125181112
+  },
+  "dem+speed_minus_speed_ci": [
+   -0.0775272458786068,
+   0.3487212262605038
+  ],
+  "dem+speed_minus_const_ci": [
+   -0.05885831955120553,
+   0.3581979939848942
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -0.15333699930946132,
+   0.3576873396785036
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -0.5817317737380858,
+   -0.18666105720303705
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -0.335886785218796,
+   0.8624829330635843
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -0.7449523968464355,
+   -0.31652343387896775
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -1.0434421961854925,
+   -0.14715178895024478
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   0.16867294022100293,
+   0.882893042018947
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -0.8875701828451052,
+   0.5712587155056541
+  ],
+  "PASS_dem_vs_speed": false,
+  "PASS_dinov2_adds_to_dem": true,
+  "PASS_resnet18_adds_to_dem": true
+ },
+ "area_out/E_model_J": {
+  "rmse": {
+   "const": 157.85490022296943,
+   "speed": 158.19588151890366,
+   "oracle": 168.9908069679527,
+   "dinov2+speed": 151.31397074399786,
+   "resnet18+speed": 148.81142153682077,
+   "dem+speed": 112.15891465640182,
+   "dinov2+dem+speed": 115.63882124276992,
+   "resnet18+dem+speed": 99.5107755617771
+  },
+  "dem+speed_minus_speed_ci": [
+   -53.42144276559329,
+   -39.15074357974971
+  ],
+  "dem+speed_minus_const_ci": [
+   -56.807191587932095,
+   -34.556289498574635
+  ],
+  "dem+speed_minus_oracle_ci": [
+   -70.67401639838835,
+   -42.621511937129476
+  ],
+  "dinov2+speed_minus_speed_ci": [
+   -13.705872155023478,
+   -0.4583086787288259
+  ],
+  "resnet18+speed_minus_speed_ci": [
+   -16.58485301130354,
+   -2.1298202002781212
+  ],
+  "dinov2+dem+speed_minus_dem+speed_ci": [
+   -5.484401501604211,
+   11.029315267625318
+  ],
+  "resnet18+dem+speed_minus_dem+speed_ci": [
+   -19.154535960749826,
+   -6.496059951094802
+  ],
+  "dem+speed_minus_dinov2+speed_ci": [
+   -49.99299428127549,
+   -28.86324148139016
+  ],
+  "dem+speed_minus_resnet18+speed_ci": [
+   -46.315348134195084,
+   -26.732303695300207
+  ],
+  "PASS_dem_vs_speed": true,
+  "PASS_dinov2_adds_to_dem": false,
+  "PASS_resnet18_adds_to_dem": true
+ }
+}

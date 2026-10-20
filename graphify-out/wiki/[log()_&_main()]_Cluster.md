@@ -1,6 +1,6 @@
 # [log() & main()] Cluster
 
-> 72 nodes · cohesion 0.06
+> 66 nodes · cohesion 0.07
 
 ## Key Concepts
 
@@ -18,18 +18,18 @@
 - [build_forest()](file:///home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py#L90) (7 connections)
 - [build_week10_from_week08.py](file:///home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py#L1) (7 connections)
 - [run_route_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L1) (7 connections)
-- [check_run()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L394) (7 connections)
 - [Planner](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L72) (7 connections)
 - [.plan()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L98) (7 connections)
 - [require()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L31) (7 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L58) (7 connections)
 - [require()](file:///home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py#L31) (6 connections)
-- [unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L1) (6 connections)
+- [.cell()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L82) (6 connections)
 - [.drive_to()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L333) (6 connections)
 - [.glide()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L148) (6 connections)
 - [write_report()](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py#L119) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py#L182) (6 connections)
-- *... and 47 more nodes in this community*
+- [ensure_materials()](file:///home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py#L46) (5 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/drone_up.py#L42) (5 connections)
+- *... and 41 more nodes in this community*
 
 ## Class Diagram
 
@@ -64,6 +64,7 @@ classDiagram
 ## Source Files
 
 - [/home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py](file:///home/holetown/resource_aware_exploration/docs/reports/presentations/build_week10_from_week08.py)
+- [/home/holetown/resource_aware_exploration/docs/reports/presentations/final_2026-10_src/build_final_presentation.py](file:///home/holetown/resource_aware_exploration/docs/reports/presentations/final_2026-10_src/build_final_presentation.py)
 - [/home/holetown/resource_aware_exploration/scripts/drone_up.py](file:///home/holetown/resource_aware_exploration/scripts/drone_up.py)
 - [/home/holetown/resource_aware_exploration/scripts/husky_turn.py](file:///home/holetown/resource_aware_exploration/scripts/husky_turn.py)
 - [/home/holetown/resource_aware_exploration/scripts/run_route_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py)
@@ -71,12 +72,11 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py](file:///home/holetown/resource_aware_exploration/scripts/ue54_parity_probe.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/forest/build_forest_map.py)
 - [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_create_validation_map.py)
-- [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py)
 
 ## Audit Trail
 
-- EXTRACTED: 260 (74%)
-- INFERRED: 89 (26%)
+- EXTRACTED: 241 (74%)
+- INFERRED: 85 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

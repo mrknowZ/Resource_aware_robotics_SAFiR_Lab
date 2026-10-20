@@ -422,6 +422,19 @@
   - Never call a modelled-energy prediction terrain evidence.
   - Vary the lighting or the map before any generalisation claim.
 
+## Height map added to the UAV input replaces the image's shading cue (sim Lake_Showcase, 2026-10-20)
+- **What happened:** a 4 m travel-up height-map patch from the survey DEM was added beside the image patch. It is
+  reduced to 4 features: grade along travel, |cross slope|, roughness and relief.
+  - Modelled energy: DEM+speed 86 J vs ResNet18+speed 115 J vs speed 141 J (lane-out). Area-out: 112 vs 149 vs 158 J.
+  - Mz: DEM+speed passes against speed in both splits.
+  - The image adds nothing to the DEM, except one area-out energy case (ResNet18) that is not repeated lane-out.
+- **Cause:** the image gain of 10-15 was the slope read through shading. The height map carries the slope directly.
+- **How found:** a preregistered comparison with the same rows, splits and bootstrap as 10-15
+  (`results/20261020_predictor_dem/PROTOCOL.md`). Input check: DEM grade vs measured grade r = 0.87, bias −0.08°.
+- **Rule:** use height map + speed as the terrain input. Credit the image only where image+DEM beats DEM. Energy stays
+  modelled, so this is a consistency check, not terrain evidence.
+- **Evidence:** `results/20261020_predictor_dem/RESULTS.md`, `scores.json`, `fig_image_plus_heightmap.png`.
+
 ## Survey depth gives a usable DEM; geometry-only maps see the lake as ground (sim Lake, 2026-10-15)
 - **DEM:** elevation = −(drone_z + ground depth), with trees removed by the planner's grey-opening filter. Against
   the driven pose height: RMSE 4–8 cm, corr 0.997 on sloped lanes (`results/20261015_explorer/world_validation.json`).

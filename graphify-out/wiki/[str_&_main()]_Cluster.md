@@ -1,45 +1,81 @@
 # [str & main()] Cluster
 
-> 172 nodes · cohesion 0.02
+> 214 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- **str** (246 connections)
-- [.save()](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py#L75) (47 connections)
+- **str** (252 connections)
+- [.update()](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py#L33) (80 connections)
+- [.save()](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py#L75) (48 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L380) (46 connections)
 - [.run()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L144) (43 connections)
-- [paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L1) (21 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L475) (21 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/paper_final_train.py#L32) (18 connections)
+- [LiveMap](file:///home/holetown/resource_aware_exploration/ml/exploration/live_map.py#L32) (24 connections)
+- [.publish()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py#L88) (23 connections)
+- [OnlineModel](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py#L20) (22 connections)
+- [Viz](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L83) (20 connections)
 - [TestCLIErrorHandlingStress](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L539) (16 connections)
 - [.run_cli()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py#L542) (16 connections)
-- [export_evaluation_artifacts()](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py#L40) (16 connections)
-- [validate_samples()](file:///home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py#L5) (15 connections)
-- [test_paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_paper_protocol_cv.py#L1) (15 connections)
-- [train_one()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L352) (14 connections)
-- [test_safety_data_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_safety_data_boundaries.py#L1) (13 connections)
-- [validate_splits()](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py#L101) (13 connections)
+- [World](file:///home/holetown/resource_aware_exploration/ml/exploration/world.py#L18) (15 connections)
+- [SurveyImagery](file:///home/holetown/resource_aware_exploration/ml/exploration/input_sheet.py#L34) (14 connections)
 - [explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L1) (12 connections)
-- [test_scientific_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py#L1) (10 connections)
-- [dino_extractor()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L322) (10 connections)
-- [load_samples()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L119) (10 connections)
-- [make_explicit_folds()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L267) (10 connections)
-- [make_kfold()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L238) (10 connections)
+- [decide()](file:///home/holetown/resource_aware_exploration/ml/exploration/explorer.py#L23) (11 connections)
+- [run_mission()](file:///home/holetown/resource_aware_exploration/ml/exploration/explorer.py#L73) (11 connections)
+- [render()](file:///home/holetown/resource_aware_exploration/ml/exploration/input_sheet.py#L111) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/label_sheet.py#L32) (10 connections)
+- [.integrate()](file:///home/holetown/resource_aware_exploration/ml/exploration/live_map.py#L77) (10 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/build_front_session_dataset.py#L42) (9 connections)
 - [drive_leg()](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L265) (9 connections)
-- [.add()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L206) (9 connections)
-- [to_model_input()](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py#L227) (9 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/media/record_screen.py#L51) (9 connections)
-- *... and 147 more nodes in this community*
+- [.cells()](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py#L106) (9 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/lidar_logger.py#L50) (9 connections)
+- [path_outcomes()](file:///home/holetown/resource_aware_exploration/ml/exploration/planner.py#L49) (9 connections)
+- [.to_ne()](file:///home/holetown/resource_aware_exploration/ml/exploration/world.py#L44) (9 connections)
+- *... and 189 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class ImageStore {
-        +paper_protocol_cv.py()
+    class Viz {
+        +explore_live.py()
         +.__init__()
-        +.add()
-        +.stack()
+        +.P()
+        +.base()
+        +.cells()
+        +.world_map()
+        +.slope_map()
+        +.obstacles()
+        +.live_map()
+        +.known()
+    }
+    class SurveyImagery {
+        +input_sheet.py()
+        +.__init__()
+        +.locate()
+        +.patch()
+        +.route_view()
+    }
+    class LiveMap {
+        +live_map.py()
+        +.__init__()
+        +.integrate_capture()
+        +.occupancy_grid_nwu()
+        +._cells()
+        +.integrate()
+        +.occupancy()
+        +.elevation()
+        +.area_m2()
+        +.cell_keys()
+    }
+    class OnlineModel {
+        +online.py()
+        +.__init__()
+        +._vec()
+        +.update()
+        +.factors()
+        +.mz()
+        +.correct()
+        +.summary()
+        +.save()
     }
     class TestCLIErrorHandlingStress {
         +test_adversarial_stress.py()
@@ -53,6 +89,22 @@ classDiagram
         +.test_out_of_bounds_start_exit_code_3()
         +.test_out_of_bounds_goal_exit_code_3()
     }
+    class World {
+        +world.py()
+        +.__post_init__()
+        +.to_cell()
+        +.to_ne()
+        +.surface()
+        +.visible_from()
+    }
+    Viz --> SurveyImagery
+    Viz --> OnlineModel
+    Viz --> World
+    Viz --> LiveMap
+    SurveyImagery --> Viz
+    LiveMap --> Viz
+    OnlineModel --> Viz
+    World --> Viz
 ```
 
 ## Relationships
@@ -61,31 +113,31 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/docs/reports/presentations/final_2026-10_src/build_prof_deck.py](file:///home/holetown/resource_aware_exploration/docs/reports/presentations/final_2026-10_src/build_prof_deck.py)
 - [/home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py](file:///home/holetown/resource_aware_exploration/experiments/aerial_demo/spawn_fix/prepare_spawn.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/__init__.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/__init__.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/run_evaluation.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/run_evaluation.py)
 - [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_adversarial_stress.py)
 - [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_e2e_evaluation.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/tests/test_visualize.py)
-- [/home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py](file:///home/holetown/resource_aware_exploration/experiments/wp5_evaluation/visualize.py)
 - [/home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/front_bev.py)
-- [/home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py](file:///home/holetown/resource_aware_exploration/ml/aerial_features/pipeline.py)
-- [/home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py](file:///home/holetown/resource_aware_exploration/ml/data_readiness/boundaries.py)
 - [/home/holetown/resource_aware_exploration/ml/energy/battery.py](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/explorer.py](file:///home/holetown/resource_aware_exploration/ml/exploration/explorer.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/frontier.py](file:///home/holetown/resource_aware_exploration/ml/exploration/frontier.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/input_sheet.py](file:///home/holetown/resource_aware_exploration/ml/exploration/input_sheet.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/live_map.py](file:///home/holetown/resource_aware_exploration/ml/exploration/live_map.py)
 - [/home/holetown/resource_aware_exploration/ml/exploration/online.py](file:///home/holetown/resource_aware_exploration/ml/exploration/online.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/planner.py](file:///home/holetown/resource_aware_exploration/ml/exploration/planner.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/tests/test_exploration.py](file:///home/holetown/resource_aware_exploration/ml/exploration/tests/test_exploration.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/tests/test_live_map.py](file:///home/holetown/resource_aware_exploration/ml/exploration/tests/test_live_map.py)
+- [/home/holetown/resource_aware_exploration/ml/exploration/tests/test_online.py](file:///home/holetown/resource_aware_exploration/ml/exploration/tests/test_online.py)
 - [/home/holetown/resource_aware_exploration/ml/exploration/world.py](file:///home/holetown/resource_aware_exploration/ml/exploration/world.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/node.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_front_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/build_front_dataset.py)
+- [/home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py](file:///home/holetown/resource_aware_exploration/scripts/build_knowledge_graph.py)
 - [/home/holetown/resource_aware_exploration/scripts/build_route_dataset.py](file:///home/holetown/resource_aware_exploration/scripts/build_route_dataset.py)
-- [/home/holetown/resource_aware_exploration/scripts/explore_live.py](file:///home/holetown/resource_aware_exploration/scripts/explore_live.py)
-- [/home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_scientific_boundaries.py)
-- [/home/holetown/resource_aware_exploration/scripts/paper_final_train.py](file:///home/holetown/resource_aware_exploration/scripts/paper_final_train.py)
-- [/home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py](file:///home/holetown/resource_aware_exploration/scripts/paper_protocol_cv.py)
-- [/home/holetown/resource_aware_exploration/scripts/pc_exclude_samples.py](file:///home/holetown/resource_aware_exploration/scripts/pc_exclude_samples.py)
 
 ## Audit Trail
 
-- EXTRACTED: 489 (44%)
-- INFERRED: 614 (56%)
+- EXTRACTED: 566 (41%)
+- INFERRED: 808 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

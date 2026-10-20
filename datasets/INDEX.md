@@ -6,19 +6,19 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 
 | dataset | domain | samples | status | cited by results/ |
 |---|---|---|---|---|
-| 20260926_pipeline_dryrun_round2_reuse | - | - | in use | 20260926_pipeline_dryrun, 20261012_software_safety_hardening |
-| 20260926_pipeline_dryrun_single | - | - | in use | 20260926_pipeline_dryrun, 20261012_software_safety_hardening |
+| 20260926_pipeline_dryrun_round2_reuse | - | - | in use | 20260926_pipeline_dryrun, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20260926_pipeline_dryrun_single | - | - | in use | 20260926_pipeline_dryrun, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20260926_positive_control | - | - | in use | 20260926_pipeline_dryrun, 20260926_positive_control_eval, 20260928_momega_eval, 20260930_costmap_heldout, 20261002_second_location, 20261006_trajectory_test,... |
 | 20260926_positive_control_clean | - | - | in use | 20260926_positive_control_eval |
-| 20260926_positive_control_heldout_wingates | - | - | in use | 20260926_positive_control_eval, 20260930_costmap_heldout, 20261002_second_location, 20261012_software_safety_hardening |
+| 20260926_positive_control_heldout_wingates | - | - | in use | 20260926_positive_control_eval, 20260930_costmap_heldout, 20261002_second_location, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20260926_positive_control_heldout_wingates_clean | - | - | in use | 20260926_positive_control_eval, 20260930_costmap_heldout |
 | 20260926_positive_control_transfer_wingates_clean | - | - | in use | 20260926_positive_control_eval, 20260928_momega_eval |
-| 20260926_positive_control_wingates | - | - | in use | 20260926_positive_control_eval, 20260928_momega_eval, 20261012_software_safety_hardening |
+| 20260926_positive_control_wingates | - | - | in use | 20260926_positive_control_eval, 20260928_momega_eval, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20260926_positive_control_wingates_clean | - | - | in use | 20260926_positive_control_eval, 20260928_momega_eval |
-| 20261001_bev_drone_heldout | - | - | in use | 20261001_bev_drone_heldout_attempt1_FAILED_p15, 20261001_bev_vs_drone, 20261012_software_safety_hardening |
+| 20261001_bev_drone_heldout | - | - | in use | 20261001_bev_drone_heldout_attempt1_FAILED_p15, 20261001_bev_vs_drone, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261001_bev_drone_heldout_attempt1_FAILED_p15 | - | - | not cited | - |
 | 20261001_bev_drone_heldout_clean | - | - | not cited | - |
-| 20261001_bev_drone_seed0 | - | - | in use | 20261001_bev_drone_seed0_attempt1_FAILED_p15, 20261001_bev_vs_drone, 20261012_software_safety_hardening |
+| 20261001_bev_drone_seed0 | - | - | in use | 20261001_bev_drone_seed0_attempt1_FAILED_p15, 20261001_bev_vs_drone, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261001_bev_drone_seed0_attempt1_FAILED_p15 | - | - | not cited | - |
 | 20261001_bev_drone_seed0_clean | - | - | not cited | - |
 | 20261001_bev_front_heldout_raw | - | - | not cited | - |
@@ -29,60 +29,44 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261001_bev_pair_front_heldout | - | - | not cited | - |
 | 20261001_bev_pair_front_seed0 | - | - | not cited | - |
 | 20261001_bev_pair_front_transfer | - | - | not cited | - |
-| 20261002_paper_locA_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locA_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locA_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locA_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locA_drone_p15w2_clean | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locA_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_locA_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locA_drone_p15w2_tiltreg_clean | - | - | not cited | - |
-| 20261002_paper_locA_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locA_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locA_front_dist1to10_byview | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_locA_front_p15w2_raw | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locA_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locA_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locA_pair_drone_tiltreg | - | - | not cited | - |
-| 20261002_paper_locA_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locA_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locA_pair_front_tiltreg | - | - | not cited | - |
-| 20261002_paper_locC_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locC_drone_p15_strict_SUPERSEDED_mpsim_gap025 | - | - | superseded | 20261012_software_safety_hardening |
-| 20261002_paper_locC_drone_p15_strict_SUPERSEDED_wholerun_preflight | - | - | superseded | 20261012_software_safety_hardening |
-| 20261002_paper_locC_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locC_drone_p15w2_SUPERSEDED_mpsim_gap025 | - | - | superseded | 20261012_software_safety_hardening |
-| 20261002_paper_locC_drone_p15w2_SUPERSEDED_wholerun_preflight | - | - | superseded | 20261012_software_safety_hardening |
+| 20261002_paper_locC_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locC_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locC_drone_p15w2_clean | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locC_drone_p15w2_clean_SUPERSEDED_mpsim_gap025 | - | - | superseded | - |
-| 20261002_paper_locC_drone_p15w2_clean_SUPERSEDED_wholerun_preflight | - | - | superseded | - |
-| 20261002_paper_locC_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_locC_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locC_drone_p15w2_tiltreg_clean | - | - | not cited | - |
-| 20261002_paper_locC_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locC_front_dist1to10_SUPERSEDED_mpsim_gap025 | - | - | superseded | 20261012_software_safety_hardening |
-| 20261002_paper_locC_front_dist1to10_SUPERSEDED_wholerun_preflight | - | - | superseded | 20261012_software_safety_hardening |
+| 20261002_paper_locC_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locC_front_dist1to10_byview | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locC_front_dist1to10_byview_SUPERSEDED_mpsim_gap025 | - | - | superseded | - |
-| 20261002_paper_locC_front_dist1to10_byview_SUPERSEDED_wholerun_preflight | - | - | superseded | - |
 | 20261002_paper_locC_front_p15w2_raw | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locC_front_p15w2_raw_SUPERSEDED_mpsim_gap025 | - | - | superseded | - |
-| 20261002_paper_locC_front_p15w2_raw_SUPERSEDED_wholerun_preflight | - | - | superseded | - |
-| 20261002_paper_locC_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locC_pair_drone_SUPERSEDED_mpsim_gap025 | - | - | superseded | - |
-| 20261002_paper_locC_pair_drone_SUPERSEDED_wholerun_preflight | - | - | superseded | - |
+| 20261002_paper_locC_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locC_pair_drone_tiltreg | - | - | not cited | - |
-| 20261002_paper_locC_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locC_pair_front_SUPERSEDED_mpsim_gap025 | - | - | superseded | - |
-| 20261002_paper_locC_pair_front_SUPERSEDED_wholerun_preflight | - | - | superseded | - |
+| 20261002_paper_locC_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locC_pair_front_tiltreg | - | - | not cited | - |
-| 20261002_paper_locD_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locD_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locD_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locD_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locD_drone_p15w2_clean | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locD_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locD_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locD_front_dist1to10_byview | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_locD_front_p15w2_raw | - | - | in use | 20261002_paper_completion |
-| 20261002_paper_locD_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locD_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_locD_r7_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261012_software_safety_hardening |
-| 20261002_paper_locD_r7_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_locD_pair_drone | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locD_pair_front | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locD_r7_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_locD_r7_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locD_r7_drone_p15w2_clean | - | - | not cited | - |
-| 20261002_paper_locD_r7_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_locD_r7_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locD_r7_drone_p15w2_tiltreg_clean | - | - | not cited | - |
-| 20261002_paper_locD_r7_front_dist1to10 | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_locD_r7_front_dist1to10 | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_locD_r7_front_dist1to10_byview | - | - | not cited | - |
 | 20261002_paper_locD_r7_front_p15w2_raw | - | - | not cited | - |
 | 20261002_paper_locD_r7_pair_drone | - | - | in use | 20261002_paper_completion |
@@ -101,12 +85,12 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261002_paper_pair_front_ACD_r7_mpsim | - | - | not cited | - |
 | 20261002_paper_pair_front_ACD_r7_tiltreg | - | - | not cited | - |
 | 20261002_paper_pair_front_ACD_r7_tiltreg_mpsim | - | - | not cited | - |
-| 20261002_paper_regA_heldout_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_heldout_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_heldout_drone_p15w2_clean | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_heldout_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_regA_heldout_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_heldout_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_heldout_drone_p15w2_clean | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_heldout_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_heldout_drone_p15w2_tiltreg_clean | - | - | not cited | - |
-| 20261002_paper_regA_heldout_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_regA_heldout_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_heldout_front_dist1to10_byview | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_regA_heldout_front_p15w2_raw | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_regA_pair_drone_all | - | - | in use | 20261002_paper_completion |
@@ -117,48 +101,48 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261002_paper_regA_pair_drone_seed0_tiltreg | - | - | in use | 20261003_blur_investigation |
 | 20261002_paper_regA_pair_front_all | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_regA_pair_front_all_tiltreg | - | - | not cited | - |
-| 20261002_paper_regA_pair_front_heldout | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_regA_pair_front_heldout | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_pair_front_heldout_tiltreg | - | - | not cited | - |
-| 20261002_paper_regA_pair_front_seed0 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_regA_pair_front_seed0 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_pair_front_seed0_tiltreg | - | - | not cited | - |
-| 20261002_paper_regA_seed0_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_seed0_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_seed0_drone_p15w2_clean | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
-| 20261002_paper_regA_seed0_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening |
+| 20261002_paper_regA_seed0_drone_p15_strict_INVALID_window_too_short | - | - | INVALID | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_seed0_drone_p15w2 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_seed0_drone_p15w2_clean | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261002_paper_regA_seed0_drone_p15w2_tiltreg | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_seed0_drone_p15w2_tiltreg_clean | - | - | not cited | - |
-| 20261002_paper_regA_seed0_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening |
+| 20261002_paper_regA_seed0_front_dist1to10 | - | - | in use | 20261002_paper_completion, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_paper_regA_seed0_front_dist1to10_byview | - | - | in use | 20261002_paper_completion |
 | 20261002_paper_regA_seed0_front_p15w2_raw | - | - | in use | 20261002_paper_completion |
-| 20261002_second_location_trackC_wingates | - | - | in use | 20261002_second_location, 20261012_software_safety_hardening |
+| 20261002_second_location_trackC_wingates | - | - | in use | 20261002_second_location, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_second_location_trackC_wingates_clean | - | - | in use | 20261002_second_location |
-| 20261002_third_location_trackD_wingates | - | - | in use | 20261002_third_location, 20261012_software_safety_hardening |
+| 20261002_third_location_trackD_wingates | - | - | in use | 20261002_third_location, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261002_third_location_trackD_wingates_clean | - | - | not cited | - |
-| 20261003_gimbal_locA_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locA_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locA_drone_p15w2_clean | - | - | not cited | - |
-| 20261003_gimbal_locA_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locA_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locA_drone_p15w2_htrack_clean | - | - | not cited | - |
 | 20261003_gimbal_locA_front_p15w2_raw | - | - | not cited | - |
-| 20261003_gimbal_locA_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locA_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locA_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locA_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locA_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locA_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locA_pair_front_htrack | - | - | not cited | - |
-| 20261003_gimbal_locC_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locC_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locC_drone_p15w2_clean | - | - | not cited | - |
-| 20261003_gimbal_locC_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locC_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locC_drone_p15w2_htrack_clean | - | - | not cited | - |
 | 20261003_gimbal_locC_front_p15w2_raw | - | - | not cited | - |
-| 20261003_gimbal_locC_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locC_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locC_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locC_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locC_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locC_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locC_pair_front_htrack | - | - | not cited | - |
-| 20261003_gimbal_locD_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locD_drone_p15w2 | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locD_drone_p15w2_clean | - | - | in use | 20261003_gimbal_experiment |
-| 20261003_gimbal_locD_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locD_drone_p15w2_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locD_drone_p15w2_htrack_clean | - | - | in use | 20261003_gimbal_experiment |
 | 20261003_gimbal_locD_front_p15w2_raw | - | - | in use | 20261003_gimbal_experiment |
-| 20261003_gimbal_locD_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locD_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
-| 20261003_gimbal_locD_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening |
+| 20261003_gimbal_locD_pair_drone | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locD_pair_drone_htrack | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
+| 20261003_gimbal_locD_pair_front | - | - | in use | 20261003_gimbal_experiment, 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261003_gimbal_locD_pair_front_htrack | - | - | in use | 20261003_gimbal_experiment |
 | 20261003_gimbal_pair_drone_ACD | - | - | in use | 20261003_gimbal_experiment, 20261006_sprint |
 | 20261003_gimbal_pair_drone_ACD_htrack | - | - | in use | 20261003_gimbal_experiment |
@@ -190,7 +174,7 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261010_jackal_s3_sens_h0.55_up5.0_pair_front | real | 862 | not cited | - |
 | 20261010_jackal_s3_sens_h0.55_up5.0_pair_front_all | real | 862 | not cited | - |
 | 20261011_annotated_frames | - | - | in use | 20261012_software_safety_hardening |
-| 20261011_front_drone_pixel_check | - | - | in use | 20261012_software_safety_hardening |
+| 20261011_front_drone_pixel_check | - | - | in use | 20261012_software_safety_hardening, 20261016_repository_audit |
 | 20261011_jackal_front_s123 | real | 2250 | in use | 20261011_independent_sites |
 | 20261011_jackal_front_s123_s2raw | real | 2118 | in use | 20261011_independent_sites |
 | 20261011_jackal_s1_front | real | 801 | not cited | - |
@@ -199,9 +183,9 @@ Status rules: see `build_datasets_index()` (INVALID / fixture / superseded / raw
 | 20261011_prior_map_patches | - | - | not cited | - |
 | 20261011_prior_map_v5 | real | 2068 | in use | 20261008_jackal_s3_drone_patches, 20261011_prior_map_cross_day |
 | 20261011_prior_map_v6_steady | real | 1468 | in use | 20261008_jackal_s3_drone_patches, 20261011_clean_label_retrain, 20261012_battery_mp_training |
-| 20261012_SAFIR_dataset | - | - | not cited | - |
-| 20261012_jackal_patch_repair_v1 | real | 214 | in use | 20261012_paper_style_figures |
-| 20261012_raw_image_dataset | - | - | in use | 20261012_jackal_patch_repair_v1, 20261012_paper_methodology_audit |
-| 20261012_raw_image_dataset_dinov3 | - | - | not cited | - |
-| 20261012_raw_image_dataset_resnet18 | - | - | not cited | - |
+| 20261012_SAFIR_dataset | - | - | in use | 20261013_fig3_distance, 20261016_repository_audit |
+| 20261012_jackal_patch_repair_v1 | real | 214 | in use | 20261012_paper_style_figures, 20261016_repository_audit |
+| 20261012_raw_image_dataset | - | - | in use | 20261012_jackal_patch_repair_v1, 20261012_paper_methodology_audit, 20261016_repository_audit |
+| 20261012_raw_image_dataset_dinov3 | - | - | in use | 20261016_repository_audit |
+| 20261012_raw_image_dataset_resnet18 | - | - | in use | 20261016_repository_audit |
 | field | - | - | raw | 20260914_field_desktop_validation, 20260914_m1_m3_software_readiness, 20260921_homography_alignment_check, 20260924_cesium10_eval, 20260924_ra03_test, 202609... |

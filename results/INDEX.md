@@ -32,27 +32,27 @@ Columns:
 | `20260924_cesium10_dataset` | 2026-09-24 | Cesium round-1 dataset (57 samples, not accepted) [README.md] | - | 5/244 | yes |
 | `20260924_cesium10_dataset_attempt1_dronegap0.8` | 2026-09-24 | superseded first build of the round-1 dataset [README.md] | superseded attempt (name) | 1/184 | yes |
 | `20260924_cesium10_dataset_attempt2_INVALID_clearance3.5` | 2026-09-24 | INVALID: robot visible inside patches [README.md] | INVALID (name), superseded attempt (name) | 1/267 | yes |
-| `20260924_cesium10_eval` | 2026-09-24 | Cesium 10-run test — null result, exploratory [RESULTS.md] | null result (write-up; bootstrap: no model learned), exploratory; recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1326 | yes |
-| `20260924_cesium10_eval_INVALID_robot_in_patch` | 2026-09-24 | INVALID, aborted evaluation [README.md] | INVALID (name) | 1/102 | yes |
+| `20260924_cesium10_eval` | 2026-09-24 | Cesium 10-run test — null result, exploratory [RESULTS.md] | null result (write-up; bootstrap: no model learned), exploratory; recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1236 | yes |
+| `20260924_cesium10_eval_INVALID_robot_in_patch` | 2026-09-24 | INVALID, aborted evaluation [README.md] | INVALID (name) | 1/100 | yes |
 | `20260924_figures` | 2026-09-24 | figures of the Cesium test rounds [README.md] | - | 4/4 | yes |
 | `20260924_ra01_test` | 2026-09-24 | Rural Australia `Example_01` — asphalt → gravel road test (first surface-linked vibration signal) [RESULTS.md] | - | 8/8 | yes |
 | `20260924_ra03_test` | 2026-09-24 | Rural Australia (Fab) — first test drive, map `RuralAustralia_Example_03` [RESULTS.md] | - | 3/3 | yes |
 | `20260924_round2_dataset` | 2026-09-24 | Cesium round-2 dataset (120 samples, 9 runs, 5 surfaces) [README.md] | - | 6/290 | yes |
 | `20260924_round2_dataset_attempt1_nogapfix` | 2026-09-24 | superseded first build of the round-2 dataset [README.md] | superseded attempt (name) | 1/269 | yes |
 | `20260924_round2_dataset_by_area` | 2026-09-24 | round-2 dataset relabelled by area [README.md] | -; recorded: dataset.json status: generated | 3/123 | yes |
-| `20260924_round2_eval_by_area` | 2026-09-24 | Bootstrap intervals (120 samples, 4 runs, 3000 cluster-by-run resamples) [BOOTSTRAP.md] | null result (bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/785 | yes |
-| `20260924_round2_eval_by_run` | 2026-09-24 | Round 2 test — null, and now explained [RESULTS.md] | null result (write-up; bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1761 | yes |
+| `20260924_round2_eval_by_area` | 2026-09-24 | Bootstrap intervals (120 samples, 4 runs, 3000 cluster-by-run resamples) [BOOTSTRAP.md] | null result (bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 5/749 | yes |
+| `20260924_round2_eval_by_run` | 2026-09-24 | Round 2 test — null, and now explained [RESULTS.md] | null result (write-up; bootstrap: no model learned); recorded: loro_summary.json status: evaluation_complete_not_evidence_of_model_skill | 6/1680 | yes |
 | `20260924_ue54_verification` | 2026-09-24 | UE 5.4 port — simulator verification (Phase 3 of `docs/plans/UE54_UPGRADE_PLAN.md`) [RESULTS.md] | verification | 5/5 | yes |
 | `20260926_field_readiness` | 2026-09-26 | Field readiness check — 2026-09-26 (indoor, robot stationary) [README.md] | -; recorded: preflight_indoor.json status: blocked | 5/5 | yes |
 | `20260926_jackal_outdoor_s1` | 2026-09-26 | Results — Jackal outdoor session 1 (2026-09-26, asphalt road) [README.md] | - | 18/18 | yes |
 | `20260926_jackal_outdoor_s1_patches` | 2026-09-26 | no summary file | - | 11/11 | no |
 | `20260926_pipeline_dryrun` | 2026-09-26 | 20260926_pipeline_dryrun -- DRY RUN, not a research result [RESULTS.md] | null result, fixture | 2/2 | no |
-| `20260926_pipeline_dryrun_round2_reuse` | 2026-09-26 | no summary file | - | 8/1189 | no |
+| `20260926_pipeline_dryrun_round2_reuse` | 2026-09-26 | no summary file | - | 8/1180 | no |
 | `20260926_pipeline_dryrun_single` | 2026-09-26 | no summary file | - | 2/3 | no |
-| `20260926_positive_control_eval` | 2026-09-26 | Positive-control evaluation: H4, H5, H6 (simulated test track) [RESULTS.md] | - | 93/10657 | no |
+| `20260926_positive_control_eval` | 2026-09-26 | Positive-control evaluation: H4, H5, H6 (simulated test track) [RESULTS.md] | - | 93/10306 | no |
 | `20260926_test_track` | 2026-09-26 | Test track for the simulated positive control — H1, H2, H3 and the capture set (workstream S) [RESULTS.md] | superseded | 39/49 | no |
 | `20260926_test_track_heldout` | 2026-09-26 | no summary file | - | 23/41 | no |
-| `20260928_momega_eval` | 2026-09-28 | Mω (angular velocity) on the rock-track positive control — 2026-09-29 [RESULTS.md] | - | 14/4830 | no |
+| `20260928_momega_eval` | 2026-09-28 | Mω (angular velocity) on the rock-track positive control — 2026-09-29 [RESULTS.md] | - | 14/4695 | no |
 | `20260928_outdoor_s1_overview` | 2026-09-28 | results/20260928_outdoor_s1_overview/ — pictures and IMU of the first real Jackal session [README.md] | - | 4/4 | yes |
 | `20260928_signal_audit` | 2026-09-28 | no summary file | - | 2/2 | no |
 | `20260929_rural_australia_figures` | 2026-09-29 | results/20260929_rural_australia_figures/ — what the Husky felt on the Rural Australia road (simulation) [README.md] | - | 6/6 | yes |
@@ -62,16 +62,16 @@ Columns:
 | `20261001_bev_drone_heldout_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
 | `20261001_bev_drone_seed0` | 2026-10-01 | no summary file | - | 5/6 | no |
 | `20261001_bev_drone_seed0_attempt1_FAILED_p15` | 2026-10-01 | no summary file | superseded attempt (name) | 0/2 | no |
-| `20261001_bev_vs_drone` | 2026-10-01 | Drone view vs front-camera BEV on identical samples (simulation) — 2026-10-01 [RESULTS.md] | - | 52/24772 | no |
+| `20261001_bev_vs_drone` | 2026-10-01 | Drone view vs front-camera BEV on identical samples (simulation) — 2026-10-01 [RESULTS.md] | - | 52/24438 | no |
 | `20261001_outcome_labels_existing` | 2026-10-01 | Outcome labels from existing simulator drives — Step 1 of the trajectory-outcome plan (2026-10-01) [RESULTS.md] | exploratory, artefact | 20/20 | no |
 | `20261001_step2_brake_logging` | 2026-10-01 | Step 2 of the trajectory-outcome plan: control log, LiDAR logging, braking (simulation, 2026-10-01) [RESULTS.md] | artefact | 10/10 | no |
-| `20261001_step3_outcome_drives` | 2026-10-01 | no summary file | - | 16/18 | no |
-| `20261002_paper_completion` | 2026-10-02 | no summary file | - | 887/5585 | no |
+| `20261001_step3_outcome_drives` | 2026-10-01 | no summary file | - | 16/17 | no |
+| `20261002_paper_completion` | 2026-10-02 | no summary file | - | 887/5586 | no |
 | `20261002_second_location` | 2026-10-02 | Replication at a second location on Rural Australia — 2026-10-02 [RESULTS.md] | artefact | 191/198 | no |
 | `20261002_third_location` | 2026-10-02 | Replication at a third location on Rural Australia (Location D) — 2026-10-02 [RESULTS.md] | - | 200/206 | no |
 | `20261003_blur_investigation` | 2026-10-03 | no summary file | - | 56/189 | no |
 | `20261003_gimbal_experiment` | 2026-10-03 | no summary file | - | 162/771 | no |
-| `20261003_power_model` | 2026-10-03 | no summary file | - | 89/118 | no |
+| `20261003_power_model` | 2026-10-03 | no summary file | - | 89/117 | no |
 | `20261004_charts` | 2026-10-04 | Charts for the presentation / report (week 2026-09-29 … 10-04) [README.md] | - | 12/12 | yes |
 | `20261004_jackal_field_inspection` | 2026-10-04 | no summary file | - | 57/57 | no |
 | `20261004_jackal_s1_s2_labels` | 2026-10-04 | Real Jackal labels, session 1 (asphalt) + session 2 (grass) — supervisor's input/output list [README.md] | - | 12/12 | yes |
@@ -94,7 +94,7 @@ Columns:
 | `20261006_trajectory_model_figure` | 2026-10-06 | no summary file | - | 5/5 | no |
 | `20261006_trajectory_test` | 2026-10-06 | Held-out-layout trajectory-outcome test — results (2026-10-06). SIMULATION ONLY (HERCULES, simulated Husky) [RESULTS.md] | - | 38/47 | no |
 | `20261006_week09_figures` | 2026-10-06 | no summary file | - | 5/5 | no |
-| `20261007_time_area_gate` | 2026-10-07 | Fresh-layout time, stall and area test — 2026-10-07 [RESULTS.md] | - | 44/58 | no |
+| `20261007_time_area_gate` | 2026-10-07 | Fresh-layout time, stall and area test — 2026-10-07 [RESULTS.md] | - | 44/57 | no |
 | `20261008_jackal_s3_drone_patches` | 2026-10-08 | Results — first REAL drone-patch training (Jackal session 3, 2026-10-07 recording; trained 2026-10-09) [RESULTS.md] | - | 160/1243 | no |
 | `20261009_s3_verification` | 2026-10-09 | no summary file | - | 29/29 | no |
 | `20261010_energy_telemetry_audit` | 2026-10-10 | Real Jackal energy telemetry — evidence audit, 2026-10-10 EDT [README.md] | - | 1/1 | yes |
@@ -122,15 +122,15 @@ Columns:
 | `20261011_session_registration` | 2026-10-11 | 20261011_session_registration [README.md] | - | 40/40 | yes |
 | `20261011_slope_check` | 2026-10-11 | Does slope explain "same spot, different vibration"? (REAL) [RESULTS.md] | - | 3/3 | yes |
 | `20261011_status_figure` | 2026-10-11 | 20261011_status_figure: **What:** One-page project status in plain words (for meetings). [README.md] | - | 3/3 | yes |
-| `20261012_SAFIR_dataset` | 2026-10-12 | no summary file | - | 10/299 | no |
-| `20261012_backbone_comparison` | 2026-10-12 | 20261012_backbone_comparison [README.md] | - | 5/11 | yes |
+| `20261012_SAFIR_dataset` | 2026-10-12 | no summary file | - | 51/299 | no |
+| `20261012_backbone_comparison` | 2026-10-12 | 20261012_backbone_comparison [README.md] | - | 6/11 | yes |
 | `20261012_battery_energy` | 2026-10-12 | no summary file | - | 3/3 | no |
 | `20261012_battery_mp_training` | 2026-10-12 | Battery energy (paper Mp) — REAL Jackal, steady labels [RESULTS.md] | - | 67/295 | yes |
 | `20261012_clip_planning` | 2026-10-12 | 20261012_clip_planning: **What:** route planning on 20-second clips of our own session-3 drone video (R1), each stitched into ONE straight-down image (robot removed), with the planner `scripts/fiel... [README.md] | - | 10/10 | yes |
 | `20261012_dino_token_clusters` | 2026-10-12 | Addendum K — DINO token clusters vs vibration within a surface (REAL Jackal) [RESULTS.md] | - | 5/6 | yes |
 | `20261012_dino_whole_frame` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 10/13 | yes |
-| `20261012_hill_bump_check` | 2026-10-12 | 20261012_hill_bump_check: **What:** REAL Jackal, session 3 run R1M2, path 130–175 m: the uphill/downhill grass bank and the largest bump of the session, checked against the front-camera frames. Als... [README.md] | - | 0/2 | yes |
-| `20261012_jackal_patch_repair_v1` | 2026-10-12 | Jackal patch/window repair: real-data exploratory evaluation [RESULTS.md] | exploratory | 21/299 | yes |
+| `20261012_hill_bump_check` | 2026-10-12 | 20261012_hill_bump_check: **What:** REAL Jackal, session 3 run R1M2, path 130–175 m: the uphill/downhill grass bank and the largest bump of the session, checked against the front-camera frames. Als... [README.md] | - | 2/2 | yes |
+| `20261012_jackal_patch_repair_v1` | 2026-10-12 | Jackal patch/window repair: real-data exploratory evaluation [RESULTS.md] | exploratory | 292/299 | yes |
 | `20261012_multiobjective_routes` | 2026-10-12 | Multi-objective route choice: Mz + Mω + motor energy on real drone images (2026-10-12) [RESULTS.md] | - | 25/28 | no |
 | `20261012_paper_fig5_planning` | 2026-10-12 | 20261012_paper_fig5_planning [README.md] | - | 25/25 | yes |
 | `20261012_paper_methodology_audit` | 2026-10-12 | Paper methodology audit — 2026-10-12 [RESULTS.md] | - | 2/2 | yes |
@@ -139,14 +139,27 @@ Columns:
 | `20261012_raw_image_dataset_dinov3` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
 | `20261012_raw_image_dataset_resnet18` | 2026-10-12 | Addendum M — own dataset from raw drone and front images (REAL Jackal, session 3) [RESULTS.md] | - | 3/3 | no |
 | `20261012_session_readings` | 2026-10-12 | no summary file | - | 2/2 | no |
-| `20261012_skid_slip_check` | 2026-10-12 | 20261012_skid_slip_check: **What:** first look at slip on the skid-steer Jackal from its two motor sides (REAL, session 3 run R1, 7 Oct). Turn rate from the wheels, (v_right − v_left) / B_eff, is c... [README.md] | - | 0/3 | yes |
+| `20261012_skid_slip_check` | 2026-10-12 | 20261012_skid_slip_check: **What:** first look at slip on the skid-steer Jackal from its two motor sides (REAL, session 3 run R1, 7 Oct). Turn rate from the wheels, (v_right − v_left) / B_eff, is c... [README.md] | - | 3/3 | yes |
 | `20261012_software_safety_hardening` | 2026-10-12 | Software safety hardening output [README.md] | - | 42/9099 | yes |
 | `20261012_whole_frame_dinov3` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
 | `20261012_whole_frame_resnet18` | 2026-10-12 | Addendum L — whole-frame DINOv2 features vs 1.5 m crops (REAL Jackal, session-3 drone video) [RESULTS.md] | - | 5/6 | no |
 | `20261013_dji0012_unseen` | 2026-10-13 | no summary file | - | 15/15 | no |
 | `20261013_dji0012_unseen_filled` | 2026-10-13 | Deployed real-data models on an UNSEEN drone video (DJI_20260915105705_0012_D, 15 Sep 2026) [RESULTS.md] | - | 17/31 | no |
-| `20261013_sim_traversability_path` | 2026-10-13 | Simulation Fig. 5 (field E) + ONE traversability path (2026-10-13) [README.md] | - | 9/9 | yes |
-| `forest_verification` | 2026-09-22 (first git commit) | camera views of the forest map (no write-up) [README.md] | - | 8/8 | yes |
+| `20261013_fig3_distance` | 2026-10-13 | no summary file | - | 19/111 | no |
+| `20261013_model_comparison_sim_real` | 2026-10-13 | no summary file | - | 1/1 | no |
+| `20261013_sim_traversability_path` | 2026-10-13 | Simulation Fig. 5 (field E) + ONE traversability path (2026-10-13) [README.md] | - | 17/19 | yes |
+| `20261013_trajectory_model_figure` | 2026-10-13 | no summary file | - | 9/9 | no |
+| `20261014_sim_readings` | 2026-10-14 | no summary file | - | 40/52 | no |
+| `20261015_explorer` | 2026-10-15 | Explorer comparison B1 / B3 / B4 — offline results (SIMULATION, Lake_Showcase world, 2026-10-15) [RESULTS.md] | - | 9/11 | no |
+| `20261015_predictor` | 2026-10-15 | Predictor f — results (SIMULATION, Lake_Showcase, 2026-10-15) [RESULTS.md] | null result | 9/514 | no |
+| `20261015_summary` | 2026-10-15 | results page data (SIMULATION, Lake_Showcase) [README.md] | - | 9/9 | yes |
+| `20261016_online_learning` | 2026-10-16 | Online learning — results (SIMULATION, Lake_Showcase, 2026-10-15) [RESULTS.md] | - | 8/10 | no |
+| `20261016_repository_audit` | 2026-10-16 | no summary file | - | 7/8 | no |
+| `20261018_lidar_area_check` | 2026-10-18 | LiDAR check of the explorer's discovered area (2026-10-18, SIMULATION, offline) [README.md] | - | 10/10 | yes |
+| `20261019_lake_survey_overview` | 2026-10-19 | no summary file | - | 1/1 | no |
+| `20261019_live_map` | 2026-10-19 | Map built while driving: step 1, offline replay (2026-10-19, SIMULATION) [README.md] | - | 6/6 | yes |
+| `20261019_terrain_cell_size` | 2026-10-19 | Terrain cell size for the 3D RViz view (2026-10-19, SIMULATION, offline replay) [README.md] | - | 6/6 | yes |
+| `20261020_predictor_dem` | 2026-10-20 | Predictor f with the height map added to the UAV input — results (SIMULATION, Lake_Showcase, 2026-10-20) [RESULTS.md] | - | 0/13 | no |
 
 ## Loose files in results/
 
@@ -154,4 +167,4 @@ Columns:
 |---|---|
 | `20260921_SYNTHESIS.md` | 2026-09-21 — Synthesis: why no model predicts terrain roughness here |
 
-135 folders.
+148 folders.

@@ -1,6 +1,6 @@
 # [main() & solve()] Cluster
 
-> 27 nodes · cohesion 0.14
+> 28 nodes · cohesion 0.13
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - [enu()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L96) (3 connections)
 - [icp()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L168) (3 connections)
 - [rigid()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L100) (3 connections)
+- [.__init__()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L55) (3 connections)
 - [visits()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L153) (3 connections)
 - [windows()](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L177) (3 connections)
 - [boot_diff()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L54) (3 connections)
@@ -28,8 +29,7 @@
 - [rk()](file:///home/holetown/resource_aware_exploration/scripts/field/slope_check.py#L40) (2 connections)
 - [Rigid odometry → ENU fit over [t0, t1] (odometry at GNSS times).](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L106) (1 connections)
 - [Top-K distinct (R, t, score) with B ≈ R·A + t from occupancy cross-correlation o](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L119) (1 connections)
-- [ICP from each coarse peak; returns best (R, t, share, rms) and the margin to the](file:///home/holetown/resource_aware_exploration/scripts/field/register_sessions_lidar.py#L141) (1 connections)
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Class Diagram
 
@@ -54,8 +54,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 97 (78%)
-- INFERRED: 28 (22%)
+- EXTRACTED: 98 (77%)
+- INFERRED: 30 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

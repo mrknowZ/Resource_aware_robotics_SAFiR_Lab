@@ -1,6 +1,6 @@
 # OPEN
 
-> God node · 193 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L13)
+> God node · 196 connections · [/home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js](file:///home/holetown/resource_aware_exploration/docs/reports/build_detailed_report_2026-10-06.js#L13)
 
 ## Call Trace Diagram
 
@@ -287,33 +287,36 @@ sequenceDiagram
     participant P278 as .test_existing_results_json_schema()
     participant P279 as crop_to()
     participant P280 as picture()
-    participant P281 as write_csv()
-    participant P282 as load_rgb()
-    participant P283 as _write()
-    participant P284 as grab()
-    participant P285 as load()
-    participant P286 as route()
+    participant P281 as crop_to()
+    participant P282 as picture()
+    participant P283 as write_csv()
+    participant P284 as load_rgb()
+    participant P285 as _write()
+    participant P286 as grab()
     participant P287 as load()
-    participant P288 as open_reader()
+    participant P288 as route()
     participant P289 as load()
-    participant P290 as main()
-    participant P291 as _cpu()
-    participant P292 as test_score_requires_capture_gates_and_observed_event()
-    participant P293 as main()
-    participant P294 as patch_features()
-    participant P295 as load_poses()
-    participant P296 as write_csv()
-    participant P297 as feats()
-    participant P298 as load()
-    participant P299 as .__init__()
-    participant P300 as windows()
-    participant P301 as rd()
-    participant P302 as load_cal()
-    participant P303 as frame_lists()
-    participant P304 as .test_existing_results_png_dpi_and_dimensions()
-    participant P305 as test_module_is_numpy_only()
-    participant P306 as set_pic()
-    participant P307 as .__init__()
+    participant P290 as open_reader()
+    participant P291 as load()
+    participant P292 as main()
+    participant P293 as _cpu()
+    participant P294 as test_score_requires_capture_gates_and_observed_event()
+    participant P295 as main()
+    participant P296 as pic()
+    participant P297 as patch_features()
+    participant P298 as load_poses()
+    participant P299 as write_csv()
+    participant P300 as feats()
+    participant P301 as load()
+    participant P302 as .__init__()
+    participant P303 as windows()
+    participant P304 as rd()
+    participant P305 as load_cal()
+    participant P306 as frame_lists()
+    participant P307 as .test_existing_results_png_dpi_and_dimensions()
+    participant P308 as test_module_is_numpy_only()
+    participant P309 as set_pic()
+    participant P310 as .__init__()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -324,10 +327,10 @@ sequenceDiagram
     P3-->>- P2: return
     P2->>+ P4: calls
     P4-->>- P2: return
-    P2->>+ P1: calls
-    P1-->>- P2: return
     P2->>+ P5: calls
     P5-->>- P2: return
+    P2->>+ P1: calls
+    P1-->>- P2: return
     P2->>+ P6: calls
     P6-->>- P2: return
     P2->>+ P7: calls
@@ -742,10 +745,10 @@ sequenceDiagram
     P145-->>- P1: return
     P1->>+ P146: calls
     P146-->>- P1: return
-    P0->>+ P187: calls
-    P187-->>- P0: return
     P0->>+ P6: calls
     P6-->>- P0: return
+    P0->>+ P187: calls
+    P187-->>- P0: return
     P0->>+ P7: calls
     P7-->>- P0: return
     P0->>+ P188: calls
@@ -1070,32 +1073,32 @@ sequenceDiagram
     P283-->>- P0: return
     P0->>+ P284: calls
     P284-->>- P0: return
-    P0->>+ P143: calls
-    P143-->>- P0: return
     P0->>+ P285: calls
     P285-->>- P0: return
     P0->>+ P286: calls
     P286-->>- P0: return
+    P0->>+ P143: calls
+    P143-->>- P0: return
     P0->>+ P287: calls
     P287-->>- P0: return
-    P0->>+ P147: calls
-    P147-->>- P0: return
     P0->>+ P288: calls
     P288-->>- P0: return
     P0->>+ P289: calls
     P289-->>- P0: return
+    P0->>+ P147: calls
+    P147-->>- P0: return
     P0->>+ P290: calls
     P290-->>- P0: return
     P0->>+ P291: calls
     P291-->>- P0: return
     P0->>+ P292: calls
     P292-->>- P0: return
-    P0->>+ P151: calls
-    P151-->>- P0: return
     P0->>+ P293: calls
     P293-->>- P0: return
     P0->>+ P294: calls
     P294-->>- P0: return
+    P0->>+ P151: calls
+    P151-->>- P0: return
     P0->>+ P295: calls
     P295-->>- P0: return
     P0->>+ P296: calls
@@ -1108,14 +1111,14 @@ sequenceDiagram
     P299-->>- P0: return
     P0->>+ P300: calls
     P300-->>- P0: return
-    P0->>+ P161: calls
-    P161-->>- P0: return
     P0->>+ P301: calls
     P301-->>- P0: return
     P0->>+ P302: calls
     P302-->>- P0: return
     P0->>+ P303: calls
     P303-->>- P0: return
+    P0->>+ P161: calls
+    P161-->>- P0: return
     P0->>+ P304: calls
     P304-->>- P0: return
     P0->>+ P305: calls
@@ -1124,14 +1127,20 @@ sequenceDiagram
     P306-->>- P0: return
     P0->>+ P307: calls
     P307-->>- P0: return
+    P0->>+ P308: calls
+    P308-->>- P0: return
+    P0->>+ P309: calls
+    P309-->>- P0: return
+    P0->>+ P310: calls
+    P310-->>- P0: return
 ```
 
 ## Connections by Relation
 
 ### calls
 - [[sha256()]] `INFERRED`
-- [[main()]] `INFERRED`
 - [[convert()]] `INFERRED`
+- [[main()]] `INFERRED`
 - [[build()]] `INFERRED`
 - [[prepare()]] `INFERRED`
 - [[main()]] `INFERRED`

@@ -1,6 +1,6 @@
 # [main() & PathFollower] Cluster
 
-> 76 nodes · cohesion 0.05
+> 77 nodes · cohesion 0.04
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - [optical_axis_tilt_deg()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L68) (7 connections)
 - [q_axis()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L36) (7 connections)
 - [.initial_heading()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L51) (7 connections)
+- [check_run()](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py#L394) (7 connections)
 - [body()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L12) (7 connections)
 - [drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py#L1) (6 connections)
 - [test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py#L1) (6 connections)
@@ -28,8 +29,7 @@
 - [rotate()](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py#L49) (5 connections)
 - [drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/drive_control.py#L1) (5 connections)
 - [test_gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py#L1) (5 connections)
-- [.point_at()](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py#L40) (5 connections)
-- *... and 51 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Class Diagram
 
@@ -55,14 +55,15 @@ classDiagram
 - [/home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py](file:///home/holetown/resource_aware_exploration/scripts/drive_straight_capture.py)
 - [/home/holetown/resource_aware_exploration/scripts/gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/gimbal.py)
 - [/home/holetown/resource_aware_exploration/scripts/path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/path_follow.py)
+- [/home/holetown/resource_aware_exploration/scripts/run_route_session.py](file:///home/holetown/resource_aware_exploration/scripts/run_route_session.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_drive_control.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_gimbal.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_path_follow.py)
 
 ## Audit Trail
 
-- EXTRACTED: 187 (64%)
-- INFERRED: 107 (36%)
+- EXTRACTED: 189 (63%)
+- INFERRED: 112 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

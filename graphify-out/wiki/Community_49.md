@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py#L1) (0 connections)
+- [lidar_snapshot.py](file:///home/holetown/resource_aware_exploration/scripts/lidar_snapshot.py#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [/home/holetown/resource_aware_exploration/ml/costmap/__init__.py](file:///home/holetown/resource_aware_exploration/ml/costmap/__init__.py)
+- [/home/holetown/resource_aware_exploration/scripts/lidar_snapshot.py](file:///home/holetown/resource_aware_exploration/scripts/lidar_snapshot.py)
 
 ## Audit Trail
 
