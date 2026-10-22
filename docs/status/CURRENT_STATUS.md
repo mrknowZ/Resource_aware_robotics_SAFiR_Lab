@@ -1,5 +1,22 @@
 # Current status
 
+## Current check — 2026-10-21 (simulation unless marked)
+
+Project title and the input/output contract were fixed by the user (D-018). Inputs: UAV aerial view, robot
+(fixed), sensors (fixed), trajectory reference (x, ẋ). Outputs: time, energy use with remaining battery,
+discovered area, traversability (IMU, Δv), risk (LiDAR d_min, gyro tip-over). Definitions:
+[`../field/PAPER_INPUTS_OUTPUTS.md`](../field/PAPER_INPUTS_OUTPUTS.md).
+
+| Item | State | Evidence |
+|---|---|---|
+| Per-segment predictor | height map + speed beats speed for energy (modelled, 86 vs 141 J lane-out) and IMU vibration; area, Δv, d_min, tip-over: no signal from a 4 m patch | `results/20261020_predictor_dem/RESULTS.md` |
+| Height map from the UAV photo alone | shape yes (r 0.86), slope no (r 0.09); predictor energy no better than speed | `results/20261020_photo_heightmap/RESULTS.md` |
+| Discovered area | LiDAR map while driving = LiDAR label 16/16; explorer predicts area from the goal waypoint only, measured along the path | `results/20261019_live_map/`, `ml/exploration/explorer.py` line 52 |
+| Explorer B1/B3/B4 | runs offline and in sim; B4 returned 16/16; online correction 13.5 → 5.7 % energy error | `results/20261015_explorer/`, `results/20261016_online_learning/` |
+| Open | area along the path, Δv prediction, LiDAR/gyro risk prediction, degraded modes, B2, R6 ablation, R7 Jackal | `../plans/PROJECT_PLAN.md` (State) |
+
+Entries below are dated history; where they name other outputs (for example bumpiness under traversability), D-018 wins.
+
 ## Current check — 2026-10-16
 
 Resource logging, frontier detection, B1/B3/B4 exploration and online-correction code now exist. R1–R6 remain partial: ray-cast visibility, modelled energy, omitted compute score term, missing B2/full ablation and unestablished degraded modes. The October 13 “not started” statement below is historical. [Source-checked status and evidence](../audit/REPOSITORY_STATUS_2026-10-16.md). 32 relevant unit tests passed; existing offline mission CSVs were recounted, not replayed. No new field validation.

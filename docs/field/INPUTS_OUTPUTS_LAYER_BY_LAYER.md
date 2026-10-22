@@ -1,5 +1,9 @@
 # Professor's input/output list → where each item is used, layer by layer (2026-10-12)
 
+> **Dated status (2026-10-12, real Jackal data).** The input/output list is now fixed by D-018
+> (`PAPER_INPUTS_OUTPUTS.md`): Mz and Δv form *traversability*; the gyro measures (Mω, roll/pitch) belong to the
+> *tip-over risk*; energy is reported with the remaining battery. The rows below keep their 2026-10-12 wording.
+
 Source list: `docs/field/PAPER_INPUTS_OUTPUTS.md` (decision D-016). Status from the code and result files, checked
 2026-10-12. ✅ done on real data · 🟡 partly · ❌ not done. Robot facts: `docs/field/JACKAL_REFERENCE.md`.
 

@@ -1,8 +1,23 @@
-# Terrain-awareness ML workspace
+# ML workspace (ROS-free)
 
-See ../docs/plans/RESEARCH_SCOPE.md and ../docs/reference/REPOSITORY_MAP.md. Implement the paper's ResNet18 baseline and a DINOv2 extension after data validation. Implemented preparation: terrain_costs label math, data_readiness bag audit, aerial_features planar patch pipeline and traversability baseline. Tests and fixture smoke runs do not constitute research evaluation. Folder names do not establish trained capabilities.
+Python code for *Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability Priors*. The predictor's
+inputs and outputs are fixed by D-018 (`../docs/field/PAPER_INPUTS_OUTPUTS.md`):
+- **inputs:** UAV aerial view; robot and sensors (fixed); trajectory reference (x, ẋ);
+- **outputs:** time, energy use with remaining battery, discovered area, traversability (IMU, Δv), risk (LiDAR
+  d_min, gyro tip-over).
 
-Keep math/data/model code independent of ROS. Record dependencies before adding them; no ML package installation or training is performed by the scope update. Existing energy/JAFAR directories are deferred placeholders.
+| Folder | Role in the contract |
+|---|---|
+| `exploration/` | the explorer: predicted outputs along candidate paths (`planner.py`), frontier choice B1/B3/B4, LiDAR map, online correction |
+| `energy/` | output 2: drive power and battery models (Husky A200, Jackal); modelled in simulation |
+| `trajectory/` | geometric outcome prediction along a path |
+| `aerial_features/`, `dinov2/`, `dinov3/`, `traversability/` | input 1 → image features and the aerial terrain prior (paper reproduction, R0) |
+| `terrain_costs/` | IMU label maths: vibration Mz (output 4) and gyro Mω (output 5, tip-over) |
+| `costmap/` | cost maps, feasibility gate, multi-objective route scoring |
+| `data_readiness/` | bag and data audits |
+
+Keep maths, data and model code independent of ROS. Record dependencies before adding them. Tests and fixture
+smoke runs are not research evaluation, and folder names do not establish trained capabilities.
 
 ## Added 2026-09-25
 

@@ -1,54 +1,54 @@
-%% Supervisor's input/output model (D-016, D-017). Source: docs/field/PAPER_INPUTS_OUTPUTS.md.
-%% Status colours reflect evidence on 2026-10-14 (docs/SAFIR_MASTER_EXECUTION_PLAN.md); they are not research acceptance.
+%% Input/output contract of the predictor f (D-018, 2026-10-21). Source: docs/field/PAPER_INPUTS_OUTPUTS.md.
+%% Status colours = evidence on 2026-10-21 in SIMULATION (green: predicted and checked; yellow: partial or proxy;
+%% red: not predicted). They are not research acceptance and not Jackal results.
 flowchart TB
     classDef input fill:#dcecff,stroke:#315d9c,color:#10284a
     classDef fixed fill:#eeeeee,stroke:#777,color:#333
+    classDef inter fill:#f4f4f4,stroke:#aaa,color:#444,stroke-dasharray:4 3
     classDef model fill:#e8dcff,stroke:#5b3c9c,color:#24104a
+    classDef ok fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
     classDef partial fill:#fff3bf,stroke:#b08900,color:#3d3300
     classDef blocked fill:#ffd8d8,stroke:#a33,color:#4a1010
-    classDef use fill:#d8f3dc,stroke:#2d6a4f,color:#102a1d
+    classDef use fill:#e6f4ea,stroke:#2d6a4f,color:#102a1d
 
-    subgraph IN["INPUTS (before driving)"]
-        UAV["1 UAV aerial view<br/>drone nadir image, one fixed altitude 15–20 m"]:::input
-        TRAJ["2 Reference trajectory τ<br/>x_ref(t), v_ref(t)"]:::input
-        ROBOT["3 Robot: Jackal J100 (fixed)<br/>geometry, mass, static tip angle"]:::fixed
-        SENS["4 Sensors (fixed)<br/>IMU 50 Hz, VLP-16 10 Hz, D435, GNSS, BMS 1 Hz"]:::fixed
+    subgraph IN["INPUTS (exactly 4)"]
+        UAV["1 UAV aerial view<br/>drone survey: photo + depth image"]:::input
+        ROBOT["2 Robot type (kinodynamics)<br/>FIXED: sim Husky / Jackal J100"]:::fixed
+        SENS["3 Sensor configuration<br/>FIXED: IMU, LiDAR, battery"]:::fixed
+        TRAJ["4 Trajectory reference<br/>x (path), ẋ (v_ref)"]:::input
     end
 
-    UAV --> REG["Register image to the ground<br/>local map frame; global GNSS not usable (6–26 m)"]:::partial
-    TRAJ --> SEG["Cut τ into 2.5 m segments<br/>length, speed, heading change, slope"]:::input
-    REG --> PATCH["Image patch under each segment"]:::input
-    SEG --> PATCH
-    PATCH --> FEAT["Image features<br/>ResNet18 / DINOv2 / DINOv3"]:::input
-
-    FEAT --> F
+    UAV -.-> REP["intermediate forms of input 1 (not inputs):<br/>surface map, height map, image features"]:::inter
+    REP --> F
+    TRAJ --> SEG["cut x into 2.5 m segments"]:::inter
     SEG --> F
     ROBOT -. constants .-> F
     SENS -. constants .-> F
-    F(["Model f: predicts per segment"]):::model
+    F(["Predictor f<br/>per segment, summed along the path"]):::model
 
-    subgraph OUT["OUTPUTS (per segment, summed along the path)"]
-        T["Time T (s)"]:::blocked
-        E["Energy E (J)<br/>battery V·I"]:::partial
-        A["Discovered area A (m²)<br/>new 0.5 m LiDAR cells"]:::blocked
-        V["Traversability<br/>Mz, Mω (IMU) and ΔV = v_ref − v_real"]:::partial
-        R["Risk<br/>d_min (LiDAR) and tip-over (gyro, roll/pitch)"]:::partial
+    subgraph OUT["OUTPUT METRICS (exactly 5)"]
+        T["1 Time (s)<br/>L / v_ref"]:::ok
+        E["2 Energy use (J) and<br/>remaining battery (SoC)<br/>modelled in sim"]:::partial
+        A["3 Discovered area (m²)<br/>predicted at the goal waypoint,<br/>measured along the path"]:::partial
+        V["4 Traversability<br/>IMU vibration: partial<br/>Δv = v_ref − v_real: not predicted"]:::partial
+        R["5 Risk<br/>d_min (LiDAR), tip-over (gyro)<br/>today: map proxies"]:::partial
     end
     F --> T & E & A & V & R
 
-    subgraph LBL["TRAINING LABELS (measured on the Jackal, human-driven)"]
-        L_T["header stamps → T"]
-        L_E["/platform/mcu/status/power, BMS → E"]
-        L_A["velodyne_packets → A, d_min"]
-        L_V["imu_0/data_raw → Mz (1–20 Hz), Mω<br/>cmd_vel vs drone cone track → ΔV"]
-        L_R["imu_0/data orientation + geometry → tip-over"]
+    subgraph LBL["MEASURED LABELS (sim: trajectory_outcomes.py, sim_battery.py; Jackal: ROS topics)"]
+        L1["time stamps → 1"]
+        L2["battery V·I, SoC → 2"]
+        L3["LiDAR new cells within 15 m → 3"]
+        L4["IMU vertical accel → vibration; v_ref vs ground speed → Δv → 4"]
+        L5["LiDAR nearest obstacle → d_min; gyro roll/pitch rate + attitude → tip-over → 5"]
     end
-    LBL -. compare, train .-> F
+    LBL -. train, compare .-> F
 
-    T & E & A & V & R --> U["Frontier utility<br/>U(f) = w_A·A − w_T·T − w_E·E − w_V·V − w_C·C"]:::use
-    R --> GATE{"Hard risk gate and<br/>return-energy reserve"}:::use
+    T & E & A & V --> U["Frontier utility<br/>U(f) = w_A·A − w_T·T − w_E·E − w_V·Trav"]:::use
+    R --> GATE{"Hard risk gate and<br/>remaining battery ≥ go + return + reserve"}:::use
+    E --> GATE
     U --> GATE
-    GATE -->|pass| PICK["Choose next frontier / path"]:::use
+    GATE -->|pass| PICK["Choose next frontier"]:::use
     GATE -->|fail| REJ["Reject candidate"]:::blocked
     PICK --> RUN["Simulation first (HERCULES),<br/>then human-supervised Jackal"]:::use
     RUN -. new measured labels .-> LBL

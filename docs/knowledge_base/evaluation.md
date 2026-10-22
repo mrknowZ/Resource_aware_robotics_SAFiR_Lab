@@ -422,6 +422,20 @@
   - Never call a modelled-energy prediction terrain evidence.
   - Vary the lighting or the map before any generalisation claim.
 
+## A height map from the UAV photo alone gives the shape but not the slope (sim Lake_Showcase, 2026-10-20)
+- **What happened:** Depth Anything V2 Large was run on the 80 m survey photos, with the same tree filter as the true
+  DEM.
+  - Height vs the true DEM: r 0.86. 2 m slope: r 0.09. 4 m segment grade vs measured: r 0.54, 2.7–2.9°, against
+    3.3° for flat ground and 1.6° for the true DEM.
+  - Predictor energy: 132–149 J, the same as speed only (141 J). The true DEM gives 86 J.
+- **Cause:** tree clusters wider than the filter window remain, and the network adds a scene-wide gradient. It is
+  trained on perspective photos, not nadir maps.
+- **How found:** preregistered comparison, `results/20261020_photo_heightmap/PROTOCOL.md`; the scale was fitted by
+  oracle and by transfer from one photo (equal results).
+- **Rule:** do not use a monocular photo height map for slope or energy. The survey drone needs depth or stereo. Test
+  a nadir-trained model or stereo before claiming otherwise.
+- **Evidence:** `results/20261020_photo_heightmap/RESULTS.md`, `fig_photo_to_heightmap.png`; RViz: `rae predictor`.
+
 ## Height map added to the UAV input replaces the image's shading cue (sim Lake_Showcase, 2026-10-20)
 - **What happened:** a 4 m travel-up height-map patch from the survey DEM was added beside the image patch. It is
   reduced to 4 features: grade along travel, |cross slope|, roughness and relief.

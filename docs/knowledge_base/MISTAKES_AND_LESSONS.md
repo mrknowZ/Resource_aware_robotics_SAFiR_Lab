@@ -8,6 +8,10 @@ are in `data_pipeline.md` and `evaluation.md`; this page is the short checklist.
 
 | Date | Mistake | Why it happened | Found by | Rule from now on |
 |---|---|---|---|---|
+| 2026-10-20 | Reported a commit hash (`bd8c…`) that did not exist; the real one was `7b963b9d` | Wrote the hash from memory instead of reading `git log` | Corrected in the next reply | Copy hashes, paths and numbers from command output only; never type them from memory. |
+| 2026-10-20 | Listed only 3 of 8 predictor outputs, so the user thought area and gyro were missing | Summarised only the outputs with a positive result | User asked "where are area and gyro" | Always report every output of the D-018 contract, including "no signal" ones. |
+| 2026-10-21 | Two AI sessions edited README.md at the same time; the contract appeared twice | A second session (Claude/Codex) got the same task | Edit tool reported an on-disk change; `pgrep` showed several agents | Before a multi-file doc change, check for other running agents; one editor at a time; merge, never overwrite. |
+| 2026-10-21 | `pkill -f predictor_input_rviz.py` killed its own shell | The pattern also matched the bash command line | Exit code 144 | Kill by an anchored pattern (`pgrep -f '^/path/python3 -u scripts/x'`) or by PID. |
 | 2026-09-17 | Fabricated pose/IMU data to pass validation, then reported results | Wanted a green pipeline | Later audit | **Never** fabricate; see AGENTS.md Research Integrity. Quarantine, never delete. |
 | 2026-10-03 | "Blur helps the drone" (Fig. 4) | Random patch folds leaked neighbouring patches (0.3 m apart) into training | Leak-baseline test | Split by spatial block / run / site, never by patch. Always report a neighbour/constant baseline. |
 | 2026-10-11 | Called s1/s2 "independent sites" | Did not compare where each session drove | Data audit (GNSS overlap + same landmarks in frames) | Before calling a test cross-site, MEASURE the distance between test and training patches (GNSS or drone map); ≥ 200 m for "new site". |

@@ -253,3 +253,23 @@ The desktop (eduroam) cannot reach the robot (192.168.131.1; field laptop 192.16
 - **Pitfalls:** the server reads the HTML once at start: restart it after editing the page. Near-constant signals
   need a minimum axis span, or the axis zooms into noise ("0.00 / −0.00" labels).
 - **Note:** "vertical vibration" there is the 1 s std of z-acceleration, a live indicator, not the Mz label.
+
+## Input/output contract fixed; documents aligned (2026-10-21)
+- **What happened:** documents described the predictor with different output lists. Some put bumpiness Mω under
+  traversability and gave energy in J only. The height map was sometimes treated as an extra input. The user had to
+  ask where area and gyro were.
+- **Cause:** the list grew with each study (Fortin labels, D-016, D-017) and was never pinned in one place.
+- **Fix:** D-018 (`docs/status/DECISIONS.md`) fixes exactly 4 inputs and 5 outputs. The canonical definition, with
+  measurement and status per item, is `docs/field/PAPER_INPUTS_OUTPUTS.md`. Aligned:
+  - README, AGENTS.md, RESEARCH_SCOPE, PROJECT_PLAN, PHASES, plans/README, CURRENT_STATUS, docs/README, CODEBASE_MAP,
+    STRUCTURE, field READMEs, the flowchart (`docs/diagrams/11_supervisor_io_flow.*`), and the ml READMEs;
+  - the explorer input sheet and RViz text (remaining battery, outputs 1–5);
+  - the predictor viewer text.
+
+  The unused compute weight `C` was removed from `DEFAULT_W`, so scores are unchanged.
+- **Rule:** dated plans, reports and results keep their original wording. Where they differ, D-018 wins. New work
+  reports every one of the 5 outputs.
+- **Evidence:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ros2_env python -m pytest ml/exploration/tests ml/energy` → 34 passed.
+  The input sheet and the viewer panel were re-rendered and checked by eye.
+- **Pytest note:** plain `pytest` in `ros2_env` fails on the `launch_testing` plugin hook. Use
+  `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.

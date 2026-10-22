@@ -1,4 +1,4 @@
-# Resource-Aware Off-Road Exploration (Jackal + UAV prior)
+# Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability Priors
 
 ## Start here (every person and agent)
 
@@ -47,7 +47,8 @@ Standing rules from the user:
 
 ## Project
 
-Active research (D-017, 2026-10-13): resource-aware off-road exploration for the Jackal. The robot discovers as much
+Active research (D-017, 2026-10-13; title and I/O contract D-018, 2026-10-21): *Resource-Aware Off-Road Robotic
+Exploration Using Aerial Traversability Priors*, for the Jackal. The robot discovers as much
 area as possible per unit of time, battery energy and compute, under a hard terrain-risk gate. It uses a UAV aerial
 prior together with local LiDAR/camera sensing. The UAV-assisted terrain-awareness reproduction and the DINOv2/DINOv3
 comparison are finished as a workstream and are reused as the aerial-prior component.
@@ -97,12 +98,18 @@ Navigation:
 Scope: `docs/plans/RESEARCH_SCOPE.md`. Work packages: `docs/plans/PROJECT_PLAN.md`. Evidence:
 `docs/status/CURRENT_STATUS.md` and `docs/SAFIR_MASTER_EXECUTION_PLAN.md`.
 
-The supervisor's input/output list (`docs/field/PAPER_INPUTS_OUTPUTS.md`, flowchart
-`docs/diagrams/11_supervisor_io_flow.png`) is the per-frontier predictor:
-- inputs: aerial view + reference trajectory (x, ẋ), with the robot and sensors fixed;
-- outputs: time, energy, discovered area, traversability (IMU, ΔV) and risk (d_min, tip-over).
+The input/output contract (D-018, `docs/field/PAPER_INPUTS_OUTPUTS.md`, flowchart
+`docs/diagrams/11_supervisor_io_flow.png`) defines the per-frontier predictor. Use **exactly** these items, not more
+and not less:
+- inputs: (1) UAV aerial view; (2) robot type (kinodynamics), fixed; (3) sensor configuration, fixed;
+  (4) trajectory reference (x, ẋ);
+- outputs: (1) time; (2) energy use and the current remaining battery; (3) discovered area (m²);
+  (4) traversability: IMU vibration and Δv = v_ref − v_real; (5) risk: LiDAR closest obstacle d_min and the gyro for
+  tip-over.
 
-A classical utility U(f) chooses the next frontier, under a hard risk gate and a return-energy reserve (D-001).
+Surface map, height map and image features are intermediate forms of input 1. Mz, Mω, roll/pitch and grade are
+measurements behind outputs 4–5. Compute is a run-level log, not an output. A classical utility U(f) chooses the
+next frontier, under a hard risk gate and a return-energy reserve (D-001).
 
 Milestones:
 - R0: aerial prior (exists, with limits);
@@ -127,11 +134,11 @@ before using any paper setting.
 In simulation the robot is the **Husky** (`CPHusky`, 500 kg, speed cap 0.85 m/s; real A200 specs and the
 modelled battery): `docs/reference/HUSKY_SIM_REFERENCE.md`. Never mix Jackal readings with simulated-Husky values.
 
-## Supervisor inputs/outputs (the per-frontier predictor)
+## Inputs/outputs (the per-frontier predictor)
 
-Before any Jackal field session or real-data analysis, read `docs/field/PAPER_INPUTS_OUTPUTS.md`: the supervisor's
-input/output list for the trajectory-cost model, mapped to the Jackal's ROS topics. Full plan:
-`docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md` (on `main`).
+Before any analysis, field session or document change, read `docs/field/PAPER_INPUTS_OUTPUTS.md`. It holds the
+4 inputs and 5 outputs (D-018), how each is measured in simulation and on the Jackal, what the explorer predicts
+today, and the open gaps. Original plan (history): `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md`.
 
 ## Important Development Rules
 
@@ -301,9 +308,17 @@ doubt, report the uncertainty rather than resolving it in your own favor.
 
 ## Current Priority
 
-Start R1 (resource monitor) and R2 (map and discovered-area definition) in HERCULES, then R3 (frontier
-detection, B1 explorer). Reuse the existing aerial prior, cost-map and feasibility code; do not retrain it unless a
-gate needs it.
+State on 2026-10-21 (simulation only; `docs/status/CURRENT_STATUS.md`): the explorer (B1/B3/B4), the LiDAR map
+built while driving, online correction and the resource logger exist. R1–R5 are partial, R6 is offline only and
+R7 has not started. Open, in order:
+1. Close the gaps listed in `docs/field/PAPER_INPUTS_OUTPUTS.md`:
+   - predict area along the whole path, not from the goal waypoint;
+   - predict Δv;
+   - base d_min and tip-over on the LiDAR and gyro, not on map proxies.
+2. Degraded modes, and B2 for the B0–B4 ablation (R5, R6).
+3. Supervised Jackal validation (R7).
+
+Reuse the existing aerial prior, cost-map and feasibility code; do not retrain it unless a gate needs it.
 
 Do not claim:
 - a validated terrain-prediction capability;

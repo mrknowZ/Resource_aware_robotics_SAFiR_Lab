@@ -3,6 +3,8 @@
 > **Historical brief (2026-10-06).** On 2026-10-13 the active project returned to resource-aware off-road exploration
 > (D-017, `docs/plans/RESEARCH_SCOPE.md`). This brief describes the paper-reproduction workstream, which is now
 > the aerial-prior component.
+> Current project title and input/output contract (D-018, 2026-10-21): `README.md` and
+> `docs/field/PAPER_INPUTS_OUTPUTS.md`.
 
 **2026-10-06 audit update:** The current evidence and unresolved gates are consolidated in
 [`results/20261006_sprint/FINAL_REPORT.md`](../results/20261006_sprint/FINAL_REPORT.md). Both new simulated substep

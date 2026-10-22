@@ -6,6 +6,17 @@ Legend: ✅ validated · 🟡 partial · 🔴 blocked · ⬜ not started · ❌ 
 
 ## 1. Research Goal
 
+**Update 2026-10-21 (D-018):** title *Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability
+Priors*. The predictor's inputs and outputs are fixed:
+- inputs: UAV aerial view; robot (fixed); sensors (fixed); trajectory reference (x, ẋ);
+- outputs: time; energy use with remaining battery; discovered area; traversability (IMU vibration, Δv); risk (LiDAR
+  d_min, gyro tip-over).
+
+Canonical definition: `docs/field/PAPER_INPUTS_OUTPUTS.md`. The state of the exploration milestones R0–R7 is in
+`docs/status/CURRENT_STATUS.md` (2026-10-21) and `docs/plans/PROJECT_PLAN.md`. The M1–M12 entries below are the
+evidence record up to 2026-10-11; where they list outputs differently (for example Mz/Momega as traversability),
+D-018 wins.
+
 **Update 2026-10-13 (D-017):** the active goal is resource-aware off-road exploration
 (`docs/plans/RESEARCH_SCOPE.md`, work packages R0–R7 in `docs/plans/PROJECT_PLAN.md`). The trajectory-outcome
 predictor below is the per-frontier predictor inside the explorer. Milestones M1–M12 below remain the evidence

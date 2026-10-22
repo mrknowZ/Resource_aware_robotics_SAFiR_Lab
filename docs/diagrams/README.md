@@ -1,6 +1,6 @@
 # Diagram index
 
-Active diagram: **11_supervisor_io_flow.mmd** (resource-aware predictor, 2026-10-14; see the end of this file).
+Active diagram: **11_supervisor_io_flow.mmd** (the input/output contract D-018, redrawn 2026-10-21; see the end of this file).
 
 Paper/DINO diagrams (the aerial-prior component R0):
 - 01_system_architecture.mmd: machine roles and active system.
@@ -27,7 +27,20 @@ Validation: all four active `.mmd` files rendered successfully with Mermaid CLI 
   are implemented and were evaluated in 2026-09-24 (null results). The diagrams predate the direct-RPC
   capture pipeline; for the current pipeline see [`../CODEBASE_MAP.md`](../CODEBASE_MAP.md).
 
-## Added 2026-10-14
+## Updated 2026-10-21 (D-018)
+
+**`11_supervisor_io_flow.mmd`** (`.svg`, `.png`, rendered with mermaid-cli `mmdc`) shows the project contract:
+- the inputs (exactly 4): UAV aerial view, robot type (fixed), sensor configuration (fixed), trajectory reference
+  (x, ẋ);
+- the intermediate forms of input 1 (surface map, height map, image features) as dashed boxes: these are not inputs;
+- predictor f and the outputs (exactly 5): time, energy use with remaining battery, discovered area,
+  traversability (IMU, Δv) and risk (LiDAR d_min, gyro tip-over);
+- the measured labels, the frontier utility, and the hard gate with the battery reserve.
+
+Colours are the simulation evidence on 2026-10-21: green = predicted and checked, yellow = partial or proxy, red =
+not predicted or rejected. They are not research acceptance. Earlier version (2026-10-14): `git show eb85a7bf`.
+
+## Added 2026-10-14 (history)
 
 - **`11_supervisor_io_flow.mmd`** (`.svg`, `.png`) is the supervisor's input/output model inside the
   resource-aware explorer (D-016, D-017). It shows:

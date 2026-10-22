@@ -1,68 +1,88 @@
-# What the paper needs from the Jackal — inputs and outputs (READ FIRST)
+# Inputs and outputs — the project contract (READ FIRST)
 
-Source: the supervisor's input/output list (user, 2026-10-01), approved as decision D-016. Full plan in repo
-`mrknowZ/Resource_aware_robotics_SAFiR_Lab`, branch `main`: `docs/plans/TRAJECTORY_OUTCOME_PLAN_2026-10-01.md`.
-Copies of this file are on the field laptop (`~/field_data_log/`, repo `docs/field/`) and on the robot
-(`~/field_data/`). Written 2026-10-04 during outdoor session 2.
+**Project:** *Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability Priors.*
+**Fixed by the user on 2026-10-21 (decision D-018): exactly these 4 inputs and 5 outputs, not more and not less.**
+It refines the supervisor's list of 2026-10-01 (D-016). Since D-017 (2026-10-13) the model below is the per-frontier
+predictor of the resource-aware explorer (`docs/plans/RESEARCH_SCOPE.md`).
+Flowchart: [`docs/diagrams/11_supervisor_io_flow.png`](../diagrams/11_supervisor_io_flow.png) (source `.mmd`).
 
 ## The model
-For **one robot with fixed sensors**, before driving: a model f gets the **drone view of an area** and a **reference
-trajectory** and predicts what driving that trajectory will **cost** and how **risky** it is. A planner uses f to choose
-between candidate paths. Prediction is per 2.5 m segment (labels also per 1.5 m patch, Fortin et al.), summed along
-the path.
-
-Flowchart (inputs → model f → outputs → frontier utility, with measured training labels and current status):
-[`docs/diagrams/11_supervisor_io_flow.png`](../diagrams/11_supervisor_io_flow.png) (source `.mmd`). Since 2026-10-13 (D-017) f is the
-per-frontier predictor of the resource-aware explorer (`docs/plans/RESEARCH_SCOPE.md`).
+Before driving, a model f gets the **UAV aerial view** of the area and a **reference trajectory** for one fixed robot
+with fixed sensors. It predicts what driving that trajectory will cost and how risky it is. The explorer runs f on
+every candidate frontier path and picks one. Prediction is per 2.5 m segment, summed along the path.
 
 ```
-INPUTS                                    OUTPUTS (per trajectory, and per segment)
-1 UAV aerial view (drone nadir)           time T (s)
-2 reference trajectory x_ref(t), v_ref ─► f ─► energy E (J, battery)
-3 robot (fixed: this Jackal)              discovered area A (m2)
-4 sensors (fixed)                         traversability: vibration Mz, bumpiness Momega, speed loss dV
-                                          risk: closest obstacle d_min, tip-over
+INPUTS                                         OUTPUT METRICS (per segment, summed along the path)
+1 UAV aerial view                              1 time T (s)
+2 robot type (kinodynamics)  — fixed     ─► f ─► 2 energy use E (J) and the remaining battery after it (SoC)
+3 sensor configuration       — fixed           3 discovered area A (m²)
+4 trajectory reference (x, ẋ)                  4 traversability: IMU vibration, and Δv = v_ref − v_real
+                                               5 risk: closest obstacle d_min (LiDAR), tip-over (gyro)
 ```
 
-## Inputs → what to record on the real Jackal (j100_0751)
-| Input | How it is obtained | ROS topic / file |
-|---|---|---|
-| 1 UAV aerial view | drone camera straight down, ONE fixed altitude (15–20 m), whole strip + cones in view; plus one clean still per strip with no robot | drone video/photo files (not ROS); UTC sync shot |
-| 2 reference trajectory | human drives: commanded speed = v_ref; x_ref = taped straight lane with cones at both ends and every 5 m | `/j100_0751/joy_teleop/cmd_vel`, `/j100_0751/platform/cmd_vel_unstamped`; tape length in the pass log |
-| 3 robot (fixed) | Jackal J100, skid-steer. Never mix robots in one model | geometry for tip-over: track width, wheelbase, deck height, CoM height |
-| 4 sensors (fixed) | IMU 50 Hz, VLP-16 10 Hz, RealSense D435 (no IMU), GNSS (`gps_0`, standalone NMEA), battery/BMS 1 Hz | see outputs |
+## Inputs
+| # | Input | Simulation (HERCULES, Husky) | Real robot (Jackal j100_0751) |
+|---|---|---|---|
+| 1 | **UAV aerial view** | The 80 m drone survey from one flight: colour photo `top_scene.png` and depth image `top_depth.npy` (`scripts/survey_topview.py`). Everything the planner knows about terrain comes from it: the surface map, the height map (`results/20261015_explorer/world.npz`) and image features of the patch under each segment. | DJI Mini 5 Pro nadir video or stills at one fixed altitude. No depth camera, so no height map yet (`results/20261020_photo_heightmap/`: a height map from the photo alone has the shape but not the slope). |
+| 2 | **Robot type (kinodynamics), fixed** | Simulated CPHusky: 500 kg chassis, speed cap 0.85 m/s. The energy model uses the real Husky A200 specification (50 kg, `ml/energy/drive_power.py` `HUSKY_A200_DRIVE`). Details: `docs/reference/HUSKY_SIM_REFERENCE.md` | Jackal J100, skid-steer (`docs/field/JACKAL_REFERENCE.md`). Never mix robots in one model. |
+| 3 | **Sensor configuration, fixed** | Husky LiDAR 16 channels, IMU, poses; drone camera 60° FOV and depth camera (`simulation/hercules/uav_husky/config/pilot_leader_follower.json`) | IMU 50 Hz, VLP-16 10 Hz, RealSense D435, GNSS, battery/BMS 1 Hz |
+| 4 | **Trajectory reference (x, ẋ)** | x = the candidate path polyline (grid path to the frontier), or the planned lane; ẋ = v_ref (planned speed) | x = taped lane or planned route; ẋ = commanded speed from `joy_teleop/cmd_vel` |
 
-## Outputs → measured label → ROS source
-| Output | Measured label | Source topics |
-|---|---|---|
-| Time T | end − start of each pass / segment (s) | header stamps; pass log `passes_log.csv` |
-| Energy E | ∫ V·I dt from the battery (J) = idle power × T + driving energy; also motor energy V_batt × (I_left + I_right) | `/j100_0751/platform/mcu/status/power` (V[0] battery, I[0] total, 1 Hz), `/j100_0751/platform/bms/state` (1 Hz), `/j100_0751/platform/motors/feedback` (per-side current, 50 Hz). 2-min idle at start/end of every session |
-| Vibration Mz | ln(1 + band power) of vertical acceleration, 1–20 Hz (IMU is 50 Hz; paper used 1–30 Hz) | `/j100_0751/sensors/imu_0/data_raw` |
-| Bumpiness Momega | roll/pitch-rate norm | `/j100_0751/sensors/imu_0/data_raw` (gyro) |
-| Speed loss dV | v_ref − v_real; v_real = TRUE ground speed. Wheel odometry cannot see slip, so use the drone-video cone track and GNSS | cmd_vel; drone video; `/j100_0751/sensors/gps_0/fix`; `/j100_0751/platform/odom` (wheel speed only) |
-| Discovered area A | 0.5 m ground cells first seen by the LiDAR within range R | `/j100_0751/sensors/lidar3d_0/velodyne_packets` (convert to points offline) |
-| Risk: obstacle d_min | closest LiDAR return above the ground (m) | velodyne_packets; place 1–2 cones/boxes 1–2 m beside a strip for some passes |
-| Risk: tip-over | max roll/pitch ÷ static tip angle; peak roll/pitch rate | `/j100_0751/sensors/imu_0/data` (orientation) + data_raw (gyro); robot geometry |
-| Front view (Fortin baseline) | front camera patches | `/j100_0751/sensors/camera_0/color/image_raw/compressed`, depth `compressedDepth`, camera_info; camera tilted down, height/pitch measured |
+Inputs 2 and 3 are constants: one model per robot and sensor set.
 
-## Session protocol (per supervisor plan, Step 7)
-- Surfaces: grass, gravel, asphalt reference; a **slope** pass; a pass **beside an obstacle** at a safe distance.
-- Straight 20–50 m strips, tape-measured, cones at ends and every 5 m; ≥ 3 passes each direction.
-- **Three speeds per lane: ≈ 0.5 / 0.9 / 1.3 m/s.** Session 1 was only 0.54 m/s.
-- 2-min idle (motors on, parked) at start and end; a drone/robot/phone **UTC sync event** at start and end.
-- Keep slow, stuck and turning segments: they are outcomes. Flag them, don't drop them.
-- Record on the robot. Never record raw images or lidar points (session 1: 137 GB in 46 min).
+## Output metrics
+| # | Output | Definition (measured label) | Label in simulation (code) | Label on the Jackal (topic) | Predicted today by the explorer (`ml/exploration/planner.py` `path_outcomes`) |
+|---|---|---|---|---|---|
+| 1 | **Time T** | end − start of the segment (s) | `scripts/trajectory_outcomes.py` t0/t1 | header stamps | T = length / v_ref |
+| 2 | **Energy use E and remaining battery** | battery energy over the segment (J). The remaining battery (state of charge, SoC) after the trajectory equals the start SoC minus the use. | **Modelled**: `scripts/sim_battery.py` (Husky A200 battery model from the driven poses) → `E_model_J`, `soc` | ∫V·I dt from `/platform/mcu/status/power`; SoC from `/platform/bms/state` | modelled E from slope and surface; B4 keeps the remaining allowance ≥ E(go) + E(return) + reserve |
+| 3 | **Discovered area A** | new 0.5 m ground cells first seen by the LiDAR within 15 m (m²) | `trajectory_outcomes.py` `area_new_m2`; live map `ml/exploration/live_map.py` | velodyne_packets, offline | ray cast 15 m around the **goal waypoint only** (`explorer.py` line 52); the measured area is counted along the whole path |
+| 4 | **Traversability** | (a) IMU vibration: Mz = ln(1 + band power of vertical acceleration); (b) Δv = v_ref − v_real (true ground speed) | (a) Mz, IMU, 1–15 Hz; (b) `dv` | (a) `imu_0/data_raw`, 1–20 Hz (50 Hz IMU); (b) v_real from the drone track or GNSS (wheel odometry cannot see slip) | (a) per-surface Mz table × length; (b) **not predicted** (T assumes v_ref) |
+| 5 | **Risk** | (a) d_min: closest LiDAR return above the ground (m); (b) tip-over from the gyro: peak roll/pitch rate, and max roll/pitch vs the robot's static tip angle | (a) `d_min` (LiDAR); (b) `w_peak` (gyro) and roll/pitch | (a) VLP-16; (b) `imu_0/data_raw` gyro + `imu_0/data` orientation; robot geometry | (a) clearance to tree/water cells on the survey map, not LiDAR; (b) max height-map slope against the 15° gate, a proxy; used as a **hard gate**, never traded off |
 
-## Safety (absolute)
-A human drives with the PS4 joystick. An AI agent never publishes to cmd_vel/joy/teleop, never sends Nav2 goals, and
-never changes controllers, motors, e-stop or robot config. It writes the commands for the human. It never deletes,
-moves or overwrites recordings.
+## Not inputs or outputs
+These are intermediate steps or measurements behind the items above. Do not report them as extra inputs or outputs:
+- **Intermediate representations of input 1:** surface map, height map, image features (ResNet18, DINOv2, DINOv3),
+  image patches.
+- **Derived measurements behind the outputs:** Mz (output 4a); Mω, roll and pitch (output 5b); grade; wheel or motor
+  energy (output 2).
+- **Run-level logs:** compute (CPU, GPU, RAM, temperature) is logged per run by the resource monitor
+  (`scripts/monitoring/`). It is not a per-frontier output of f.
 
-## Known facts (verified 2026-10-04)
-- Power and BMS are only 1 Hz. Per-side motor current (50 Hz) × V_batt tracks the drive current (r = 0.80, ratio 0.97 on session 1).
+## How the explorer uses the outputs
+```
+U(f) = w_A·A(f) − w_T·T(f) − w_E·E(f) − w_V·Trav(f)
+choose f* = argmax U(f), subject to: risk R(f) passes the hard gate (d_min, tip-over),
+            the path is feasible, and the remaining battery ≥ E(go) + E(return) + reserve
+```
+Policies: B1 = area per metre (geometry only), B3 = B1 + aerial risk gate, B4 = utility + return reserve
+(`ml/exploration/explorer.py`).
+
+## Open gaps (2026-10-21, simulation; nothing here is a Jackal result)
+- **Area:** predicted from the goal waypoint, but measured along the path. The measured area was higher on 5/5 legs
+  (`results/20261019_live_map/`).
+- **Δv:** not predicted. In the Lake readings the controller held speed (sd 0.05 m/s), so no signal.
+- **d_min and tip-over:** the explorer uses map proxies (cell clearance, height-map slope), not LiDAR or gyro
+  predictions.
+- **Energy:** modelled. Absolute battery energy is not validated (energy audit M6 PARTIAL).
+- **Per-segment predictor:** height map + speed beats speed for E (86 vs 141 J) and Mz. Area, d_min and tip-over gave
+  no signal from a 4 m patch (`results/20261020_predictor_dem/RESULTS.md`).
+
+## Jackal field recording (for the outputs above)
+- **Surfaces:** grass, gravel, an asphalt reference; one **slope** pass; one pass **beside an obstacle** at a safe
+  distance.
+- **Lanes:** straight 20–50 m strips, tape-measured, with cones at both ends and every 5 m; ≥ 3 passes each direction;
+  three speeds ≈ 0.5 / 0.9 / 1.3 m/s.
+- **Idle and sync:** 2 min idle (motors on, parked) at start and end; a drone/robot/phone UTC sync event at start and
+  end.
+- **Keep hard segments:** slow, stuck and turning segments are outcomes. Flag them, never drop them.
+- **Record on the robot:** never record raw images or LiDAR points (session 1 produced 137 GB in 46 min).
+
+**Safety (absolute):** a human drives with the joystick. Software never publishes to cmd_vel, joy or teleop, never sends
+Nav2 goals, and never changes controllers, motors, e-stop or robot configuration. It writes the commands for the human.
+
+**Known facts (verified 2026-10-04):**
+- Power and BMS publish at only 1 Hz. Per-side motor current (50 Hz) × V_batt tracks the drive current (r 0.80).
 - BMS current is positive when discharging.
-- GPS `gps_0` is standalone (σ ≈ 3.8 m), so it is not enough for 1.5 m patches; use cones visible from the drone.
-- The robot clock drifts (3.49 s behind the laptop on 10-04, no NTP). Sync before every session.
-- `imu_0_link` has two TF parents (odom via Madgwick, chassis_link via URDF). Camera pose is not in TF; measure it.
-- Session 1 (2026-09-26): asphalt only, 3 passes at 0.54 m/s, no drone. Bag only on the robot:
-  `~/field_data/20260926_outdoor_s1/.../bag`. Cleaned copy: GitHub release `field-outdoor-s1-20260926`.
+- `gps_0` is standalone (σ ≈ 3.8 m), so use cones visible from the drone.
+- The robot clock drifts and has no NTP; sync before every session.
+- `imu_0_link` has two TF parents; the camera pose is not in TF.

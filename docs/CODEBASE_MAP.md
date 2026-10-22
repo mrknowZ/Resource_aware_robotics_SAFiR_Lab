@@ -1,7 +1,7 @@
 # Codebase map — start here
 
 For any person or AI agent arriving at this repository. Read this, then
-`docs/knowledge_base/README.md`, before touching code. Updated 2026-09-25.
+`docs/knowledge_base/README.md`, before touching code. Updated 2026-10-21 (exploration pipeline added; I/O contract D-018).
 
 The main pipeline below is the simulation path; the current Jackal paired-imagery repair is in
 [`plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md`](plans/JACKAL_METHOD_REPAIR_PLAN_2026-10-12.md)
@@ -13,18 +13,40 @@ anomaly list is [`docs/audit/REPO_AUDIT_2026-09-25.md`](audit/REPO_AUDIT_2026-09
 
 ## What the project does, in one line
 
-**Since 2026-10-13 (D-017):** resource-aware off-road exploration for the Jackal. The robot picks frontiers by the
-predicted area gained against time, energy, compute and terrain risk, using a UAV aerial prior and local sensing
-(`plans/RESEARCH_SCOPE.md`). As of 2026-10-16, resource logging and B1/B3/B4 exploration code exist; see `ml/exploration/`, `scripts/monitoring/` and [the current audit](audit/REPOSITORY_STATUS_2026-10-16.md). Their milestone gates are not all passed. The pipeline below is the
-aerial-prior component (R0), which already exists:
+*Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability Priors* (D-017, D-018): the robot picks the
+next frontier by predicted discovered area against time and energy use, under a hard terrain-risk gate and a
+return-battery reserve, using a UAV aerial prior. Predictor inputs and outputs (exactly these):
+[`field/PAPER_INPUTS_OUTPUTS.md`](field/PAPER_INPUTS_OUTPUTS.md). The robot in simulation is the Husky, in the field
+the Jackal.
 
+## The exploration pipeline (current main path, simulation)
 
-A drone photographs the ground ahead of a ground robot; the robot's IMU measures
-how rough it was; the photo is the input, the vibration the label; models
-(ResNet18, DINOv2, DINOv3) learn to predict roughness from the photo.
+```
+ 1 start sim        rae sim start --map /Game/... (Lake_Showcase)      status: rae status, rae dashboard
+ 2 UAV survey       scripts/survey_topview.py                  → experiments/<date>_lake_survey/{C,E,W,N,S}/
+                      (input 1: photo top_scene.png + depth top_depth.npy, 80 m)
+ 3 world map        results/20261014_sim_readings/lake/build_surface_map.py   (surface classes from the photo)
+                    results/20261015_explorer/build_world.py   → world.npz (surface, height map, slope)
+ 4 readings         results/20261014_sim_readings/lake/drive_set.sh → scripts/tt_capture_run.py
+                                                               (drive x, ẋ; IMU, LiDAR, poses) → experiments/
+   (labels)         scripts/trajectory_outcomes.py             (time, Δv, IMU vibration, gyro, tilt, d_min, area)
+                    scripts/sim_battery.py                     (modelled energy and SoC, Husky A200)
+                    scripts/monitoring/resource_logger.py      (CPU/GPU/RAM/temperature, run log)
+                    results/20261014_sim_readings/lake/join_readings.py  → readings_segments.csv
+ 5 predictor f      results/20261015_predictor/, results/20261020_predictor_dem/  (5 outputs per 2.5 m segment)
+ 6 explorer         ml/exploration/ (frontier, planner = predicted outputs along a path, explorer B1/B3/B4,
+                    live_map = LiDAR map while driving, online = learned corrections)
+                    scripts/explore_live.py   (rae explore; RViz: rae explore rviz)
+ 7 views            rae predictor (RViz: UAV photo, height maps, per-segment outputs)
+```
+
+## The aerial-prior pipeline (R0, paper reproduction; finished workstream, still runnable)
+
+A drone photographs the ground ahead of a ground robot; the robot's IMU measures how rough it was; the photo is the
+input, the vibration the label; models (ResNet18, DINOv2, DINOv3) learn to predict roughness from the photo.
 Reproduction of Fortin et al., ICRA 2025, in the HERCULES simulator.
 
-## The pipeline — current entry points only
+### Its entry points
 
 ```
  1 launch sim      scripts/start_cesium_sim.py

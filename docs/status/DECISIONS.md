@@ -149,3 +149,19 @@ Record durable research and architecture choices here. Add a new entry when a de
 - Supersedes: D-014's "defer the broader resource-aware exploration deliverable". It also supersedes D-016's deferral of frontier exploration as a planner and of degraded modes.
 - Consequence: `../plans/RESEARCH_SCOPE.md`, `../plans/PROJECT_PLAN.md`, `../plans/PHASES.md`, `README.md` and `AGENTS.md` were rewritten for this scope on 2026-10-13. The previous paper-scope versions are in git at commit `c4a692e0`. Development follows milestones R1–R7 and the staged baselines B0–B4.
 - Limits: unchanged. HERCULES is the only simulator (D-012) and Gazebo stays frozen. There is no automatic motion of the physical robot. Energy is called energy only when it comes from verified battery voltage and current (the M6 audit is PARTIAL). Simulation results are not Jackal results. JAFAR and RL/CMDP remain deferred (D-001). Original Phase 1 is not marked passed.
+
+## D-018: Fixed Input/Output Contract and Project Title
+
+- Date: 2026-10-21
+- Status: Accepted. Stated by the user in the project conversation: "I need these inputs and outputs, not more than that, not less", and asked that all documentation be corrected to match.
+- Title: *Resource-Aware Off-Road Robotic Exploration Using Aerial Traversability Priors.*
+- Decision: the predictor f and every document use exactly these items.
+  - Inputs: (1) UAV aerial view; (2) robot type (kinodynamics), assumed fixed; (3) sensor configuration, assumed fixed; (4) trajectory reference (x, ẋ).
+  - Output metrics: (1) time; (2) energy use with the current remaining battery; (3) discovered area (m²); (4) traversability: IMU and Δv between the reference and the real speed; (5) risk: LiDAR closest obstacle and the gyro for tip-over.
+- Refines D-016:
+  - The gyro-based measures (Mω, peak roll/pitch rate) move from traversability to the tip-over **risk**. Traversability is the IMU vibration (Mz) and Δv.
+  - Energy is reported as energy used and the remaining battery (SoC).
+  - The surface map, height map and image features are intermediate representations of input 1, not extra inputs.
+  - Compute (CPU/GPU/RAM) is a run-level resource log, not a per-frontier output, and is not in U(f).
+- Consequence: canonical definition in `../field/PAPER_INPUTS_OUTPUTS.md`. README, AGENTS.md, RESEARCH_SCOPE, PROJECT_PLAN, PHASES, CURRENT_STATUS, the I/O flowchart and the explorer/predictor labels were corrected on 2026-10-21. Dated plans, reports and results keep their original wording as history.
+- Limits: unchanged from D-017. Energy in simulation stays **modelled**. Simulation results are not Jackal results. No automatic motion of the physical robot.

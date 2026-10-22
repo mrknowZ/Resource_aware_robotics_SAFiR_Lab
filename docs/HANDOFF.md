@@ -1,31 +1,47 @@
-# HANDOFF — 2026-10-16
+# HANDOFF — 2026-10-21
 
-## Verified / evidence
-- Structural inventory: 318 first-party source paths, 46 folders; `rae structure --check`.
-  `docs/audit/SOURCE_INDEX.md` contains descriptions/symbols/imports; this is not a complete correctness review.
-- 32 resource logger, energy and exploration tests pass: `results/20261016_repository_audit/tests.txt`.
-- Existing offline mission CSV recounted: B1/B3/B4 each 16 missions, returns within allowance 4/4/16;
-  modelled energy, ray-cast visibility, not live driving. `mission_check.json` in the same audit output folder.
-- Lake_Showcase was responding; Husky stationary, drone hovering. `sim_status.json` in that folder.
-- 10,158 previously existing tracked regular-file paths remain readable; moved tools are byte-identical and
-  old/new CLI help passes. `preservation.json`. Fresh Graphify source hashes match.
+## Verified / evidence (simulation unless marked)
+- **I/O contract fixed by the user (D-018):** 4 inputs (UAV aerial view; robot fixed; sensors fixed; trajectory
+  reference x, ẋ) and 5 outputs (time; energy use + remaining battery; discovered area; traversability: IMU, Δv;
+  risk: LiDAR d_min, gyro tip-over). Canonical: `docs/field/PAPER_INPUTS_OUTPUTS.md`, with status and gaps per item.
+- **Height map next to the UAV image** (commit `7b963b9d`): energy (modelled) 86 J vs 141 J speed-only, lane-out;
+  Mz passes; area, Δv, d_min and tip-over show no signal from a 4 m patch. `results/20261020_predictor_dem/RESULTS.md`.
+- **Height map from the photo alone** (Depth Anything V2 Large, revision `7581137e`, GPU): height r 0.86, 2 m slope
+  r 0.09, predictor energy no better than speed. `results/20261020_photo_heightmap/RESULTS.md`.
+- **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ~/ros2_env/bin/python3 -m pytest ml/exploration/tests ml/energy` → 34
+  passed. The explorer input sheet and the `rae predictor` panel were re-rendered and checked by eye.
+- **Code-only copy published** to `github.com/SAFiRLab/AURA` (commits `5fd2090b`, `6f099bc2`, `04a16a71`; no data,
+  slides, images or AI files).
 
-## Changed (session commit)
-- Organization/status commit: `git log -1` after this session. Added `docs/STRUCTURE.md`, source index,
-  `rae structure`, missing READMEs; moved logger/recorder into monitoring/media with compatibility symlinks.
-- Corrected stale current status; scientific algorithms/data unchanged. Full report:
-  `docs/audit/REPOSITORY_STATUS_2026-10-16.md`. Knowledge-base entry: `tooling.md`.
-- Prior handoff preserved in `docs/handoffs/HANDOFF_before_2026-10-16_organization.md`.
-- Graphify omitted 16 old generated files during rebuilding; restored and labelled in
-  `graphify-out/PRESERVED_HISTORY.md`. No deletion. No push.
+## Changed — NOT committed (the user said "do not commit anything")
+- **Docs:** README, AGENTS.md, `docs/README.md`, CODEBASE_MAP, STRUCTURE, PROJECT_BRIEF(ING) banners,
+  `docs/field/{PAPER_INPUTS_OUTPUTS,README,INPUTS_OUTPUTS_LAYER_BY_LAYER}.md`,
+  `docs/plans/{RESEARCH_SCOPE,PROJECT_PLAN,PHASES,README}.md`, `docs/status/{CURRENT_STATUS,DECISIONS}.md` (D-018),
+  SAFIR_MASTER_EXECUTION_PLAN, flowchart `docs/diagrams/11_supervisor_io_flow.{mmd,png,svg}` and its README,
+  `ml/README.md`, `ml/exploration/README.md`, `docs/USER_GUIDE.md`, knowledge base (`tooling.md`, `evaluation.md`,
+  `MISTAKES_AND_LESSONS.md`).
+- **Code:**
+  - `ml/exploration/explorer.py`: unused compute weight `C` removed; scores are unchanged.
+  - `ml/exploration/input_sheet.py` and `scripts/explore_live.py`: outputs 1–5 and the remaining battery.
+  - New viewer `scripts/predictor_input_rviz.py`, `config/rviz/predictor_inputs.rviz`, and `rae predictor` in
+    `tools/rae`.
+- **Results:** new folder `results/20261020_photo_heightmap/`.
+- **Before this session:** the `.svg` flowchart had local edits. A copy is in the session scratchpad, and the
+  committed version is `eb85a7bf`.
 
-## Running / open / blockers
-- Simulator left running. No active explorer/logger/recorder/route session found at process-check time.
-  Scheduled jobs not inspected. Existing SVG edit, missing log links and untracked captures/assets untouched.
-- R1–R6 partial: actual LiDAR area validation, B2/full ablation, compute score term and degraded modes open.
-  B4 `decide()` defines a compute weight but omits it from the score. Absolute battery energy unvalidated.
-- R7/new-site Jackal validation and the earlier D435 measurement/deadline questions remain open.
+## Running / open
+- RViz (`config/rviz/predictor_inputs.rviz`) and the predictor viewer (read-only, offline; log
+  `log/predictor_viewer_20261021.log`) are still running. No simulator, recording or scheduled job was started.
+- Other AI sessions (Claude, Codex) were running at the same time and edited README.md once; the result was merged.
+  Check for parallel agents before editing documents.
+
+## Blockers / gaps (from D-018)
+- Area is predicted at the goal waypoint but measured along the path.
+- Δv is not predicted.
+- d_min and tip-over use map proxies.
+- Degraded modes, B2, R6 ablation and R7 Jackal validation remain open.
+- Energy is modelled; its absolute scale is not validated.
 
 ## Next gate
-Validate discovered area against actual LiDAR and define/test the compute/degraded-mode contribution before
-claiming milestone completion. Preserve modelled Husky versus measured Jackal distinctions.
+The user reviews the corrected documents and decides on committing. Then: predict discovered area along the whole
+candidate path, and compare predicted with LiDAR-measured area per leg.

@@ -105,6 +105,7 @@ After several good captures: `rae dataset`, `rae eval`, `rae bootstrap` (section
 | run the simulator without the editor | `rae sim start --ue 54 --map /Game/CityMapCalibrated` |
 | start Rural Australia and RViz in one go | `rae sim australia` |
 | watch the explorer pick frontiers and drive (candidates, paths, chosen path, battery) in RViz | `rae explore rviz`, then `rae explore --policy B4 --budget-kj 40 --area centre --step` (Lake_Showcase running; `--offline` needs no simulator) |
+| see the predictor input in RViz: UAV photo, height map from the photo alone (Depth Anything) and the true height map, per segment with all measured outputs (offline, no simulator) | `rae predictor` (`--seg ls_L1_v070_r101_k05`, `--zscale 3`) |
 | run a Brushify forest map (added 2026-10-14; `Forest` first needs its GameMode Override cleared) | `rae sim start --map /Game/Brushify/Maps/Forest/Woodland --rviz` |
 | open / close RViz on the running simulator | `rae rviz start` / `rae rviz stop` |
 | stop the standalone simulator | `rae sim stop` (if it hangs: `rae sim stop --force`); also stops RViz |

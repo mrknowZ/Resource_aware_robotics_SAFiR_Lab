@@ -15,7 +15,7 @@ symbols/imports. It is structural coverage, not a correctness review of every li
 | `scripts/aerial_demo/`, `scripts/dinov3_demo/` | Existing feature demos; also imported by other code |
 | `scripts/tests/`, `scripts/fixtures/` | Tests and explicitly labelled fixture inputs |
 | `scripts/` remaining entry points | Simulation capture, planning, datasets and evaluations; see source index for each file |
-| `ml/exploration/` | World, visibility, frontier detection, planning, B1/B3/B4 selection, online correction, tests |
+| `ml/exploration/` | World, visibility, frontier detection, planning (predicted outputs along a path), B1/B3/B4 selection, LiDAR map while driving, online correction, RViz input sheet, tests |
 | `ml/energy/`, `ml/trajectory/` | Battery/drive models and geometric outcome prediction |
 | `ml/aerial_features/`, `ml/terrain_costs/`, `ml/data_readiness/` | Patch preparation, label math, data checks |
 | `ml/traversability/`, `ml/dinov2/`, `ml/dinov3/` | Model implementations and tests |
