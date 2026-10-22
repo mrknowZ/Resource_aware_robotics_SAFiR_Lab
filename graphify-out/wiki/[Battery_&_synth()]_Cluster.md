@@ -27,8 +27,8 @@
 - [.step_mech()](file:///home/holetown/resource_aware_exploration/ml/energy/battery.py#L140) (4 connections)
 - [.placeholders()](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L59) (4 connections)
 - [drive_power.py](file:///home/holetown/resource_aware_exploration/ml/energy/drive_power.py#L1) (4 connections)
+- [surfaces_for()](file:///home/holetown/resource_aware_exploration/scripts/sim_battery.py#L42) (4 connections)
 - [test_coulomb_counting_and_energy()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L46) (4 connections)
-- [test_cutoff_latches_depleted()](file:///home/holetown/resource_aware_exploration/ml/energy/test_battery.py#L65) (4 connections)
 - *... and 41 more nodes in this community*
 
 ## Class Diagram
@@ -78,8 +78,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 168 (62%)
-- INFERRED: 105 (38%)
+- EXTRACTED: 168 (61%)
+- INFERRED: 106 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

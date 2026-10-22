@@ -1,35 +1,35 @@
 # [Weights & Safety] Cluster
 
-> 118 nodes · cohesion 0.04
+> 228 nodes · cohesion 0.02
 
 ## Key Concepts
 
 - [Weights](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L46) (30 connections)
 - [Safety](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L62) (28 connections)
+- [grid()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py#L6) (28 connections)
+- [close()](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py#L38) (28 connections)
 - [test_multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py#L1) (26 connections)
 - [score_path()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L316) (26 connections)
+- [run()](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py#L191) (22 connections)
 - [test_feasibility.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py#L1) (20 connections)
+- [dijkstra()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L194) (19 connections)
 - [multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L1) (19 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py#L55) (19 connections)
 - [plan()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L260) (18 connections)
+- [cmd_sweep()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L201) (18 connections)
+- [test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py#L1) (17 connections)
+- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/multiobjective_drone_routes.py#L101) (17 connections)
 - [validate_path_feasibility()](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py#L65) (16 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/multiobjective_drone_routes.py#L101) (16 connections)
+- [costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L1) (16 connections)
+- [build_layers()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L62) (16 connections)
+- [depth_heights()](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py#L67) (13 connections)
 - [cell_cost()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L170) (13 connections)
 - [CostLayers](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L79) (13 connections)
+- [cmd_reproduce()](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L159) (13 connections)
+- [plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py#L1) (12 connections)
 - [valid_fixture_layers()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py#L18) (11 connections)
-- [main()](file:///home/holetown/resource_aware_exploration/scripts/field/planner_eval_cross_day.py#L40) (10 connections)
-- [fixture_layers()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py#L27) (10 connections)
-- [feasibility.py](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py#L1) (9 connections)
-- [candidate_paths()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L364) (9 connections)
-- [geometry()](file:///home/holetown/resource_aware_exploration/scripts/field/build_lidar_patch_features.py#L40) (8 connections)
-- [require_feasible()](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py#L43) (8 connections)
-- [layers()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py#L8) (8 connections)
-- [test_clearance_penalty_pushes_path_away_from_obstacle()](file:///home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py#L75) (8 connections)
-- [route_record()](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py#L166) (7 connections)
-- [validate_sampled_line()](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py#L183) (7 connections)
-- [choose()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L406) (7 connections)
-- [clearance_map()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L132) (7 connections)
-- [DiscFootprintStandIn](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L279) (7 connections)
-- *... and 93 more nodes in this community*
+- [surface_mesh()](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py#L15) (11 connections)
+- *... and 203 more nodes in this community*
 
 ## Class Diagram
 
@@ -75,19 +75,30 @@ classDiagram
 
 ## Source Files
 
+- [/home/holetown/resource_aware_exploration/ml/costmap/costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/feasibility.py](file:///home/holetown/resource_aware_exploration/ml/costmap/feasibility.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py)
+- [/home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_costmap.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_feasibility.py)
 - [/home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py](file:///home/holetown/resource_aware_exploration/ml/costmap/test_multiobjective.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/terrain_geometry/visualization.py)
+- [/home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py](file:///home/holetown/resource_aware_exploration/ros2_ws/src/terrain_geometry/test/test_visualization.py)
+- [/home/holetown/resource_aware_exploration/scripts/build_costmap.py](file:///home/holetown/resource_aware_exploration/scripts/build_costmap.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/build_lidar_patch_features.py](file:///home/holetown/resource_aware_exploration/scripts/field/build_lidar_patch_features.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/multiobjective_drone_routes.py](file:///home/holetown/resource_aware_exploration/scripts/field/multiobjective_drone_routes.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/planner_eval_cross_day.py](file:///home/holetown/resource_aware_exploration/scripts/field/planner_eval_cross_day.py)
+- [/home/holetown/resource_aware_exploration/scripts/field/predict_unseen_drone_frames.py](file:///home/holetown/resource_aware_exploration/scripts/field/predict_unseen_drone_frames.py)
+- [/home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py](file:///home/holetown/resource_aware_exploration/scripts/plan_drive_paths.py)
+- [/home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py](file:///home/holetown/resource_aware_exploration/scripts/plan_multiobjective.py)
+- [/home/holetown/resource_aware_exploration/scripts/plot_round_results.py](file:///home/holetown/resource_aware_exploration/scripts/plot_round_results.py)
+- [/home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py](file:///home/holetown/resource_aware_exploration/scripts/start_cesium_sim.py)
 - [/home/holetown/resource_aware_exploration/scripts/tests/test_build_lidar_patch_features.py](file:///home/holetown/resource_aware_exploration/scripts/tests/test_build_lidar_patch_features.py)
+- [/home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py](file:///home/holetown/resource_aware_exploration/simulation/hercules/jackal_j100/tools/unreal_validate_j100.py)
 
 ## Audit Trail
 
-- EXTRACTED: 326 (52%)
-- INFERRED: 298 (48%)
+- EXTRACTED: 623 (51%)
+- INFERRED: 588 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

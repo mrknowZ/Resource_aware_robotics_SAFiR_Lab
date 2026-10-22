@@ -1,6 +1,6 @@
 # [Grid & path_geometry()] Cluster
 
-> 75 nodes · cohesion 0.05
+> 73 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [resample_path()](file:///home/holetown/resource_aware_exploration/ml/trajectory/geometry.py#L310) (5 connections)
 - [session_readings.py](file:///home/holetown/resource_aware_exploration/scripts/field/session_readings.py#L1) (5 connections)
 - [load_frames()](file:///home/holetown/resource_aware_exploration/scripts/geometric_predictors.py#L52) (4 connections)
-- *... and 50 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Class Diagram
 
@@ -83,8 +83,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 222 (61%)
-- INFERRED: 139 (39%)
+- EXTRACTED: 220 (62%)
+- INFERRED: 135 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # [main() & main()] Cluster
 
-> 32 nodes · cohesion 0.10
+> 34 nodes · cohesion 0.09
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - [write_fold()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L42) (4 connections)
 - [boot_pairs()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L83) (4 connections)
 - [rmse()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L49) (4 connections)
+- [test_isolated_imu_gap_blocks_run_unless_per_window_policy()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L98) (4 connections)
 - [spearman()](file:///home/holetown/resource_aware_exploration/scripts/bootstrap_eval.py#L37) (3 connections)
 - [spearman()](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L28) (3 connections)
 - [fold_train_runs()](file:///home/holetown/resource_aware_exploration/scripts/pc_eval_report.py#L100) (3 connections)
@@ -28,8 +29,7 @@
 - [test_reject_incomplete_or_corrupted_predictions()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L27) (2 connections)
 - [test_site_leakage_rejected()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L46) (2 connections)
 - [test_valid_reordered_predictions()](file:///home/holetown/resource_aware_exploration/scripts/tests/test_research_integrity.py#L32) (2 connections)
-- [Copy the dataset, reassigning splits so test_run is held out.](file:///home/holetown/resource_aware_exploration/scripts/loro_cv.py#L43) (1 connections)
-- *... and 7 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (65%)
-- INFERRED: 44 (35%)
+- EXTRACTED: 86 (65%)
+- INFERRED: 46 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

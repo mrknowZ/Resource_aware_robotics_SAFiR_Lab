@@ -1,10 +1,9 @@
 # [audit_bag() & config()] Cluster
 
-> 42 nodes · cohesion 0.11
+> 39 nodes · cohesion 0.12
 
 ## Key Concepts
 
-- [.add()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L105) (24 connections)
 - [test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L1) (18 connections)
 - [record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L1) (14 connections)
 - [audit_bag()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L278) (11 connections)
@@ -19,17 +18,18 @@
 - [load_config()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L46) (6 connections)
 - [fixture_selection()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L23) (6 connections)
 - [test_argv_preserves_spaces_without_shell_eval()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L93) (6 connections)
+- [test_blocked_preflight_cannot_start_recorder()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L161) (6 connections)
 - [.report()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L165) (5 connections)
 - [select_topics()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L68) (5 connections)
 - [source_provenance()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L390) (5 connections)
-- [test_blocked_preflight_cannot_start_recorder()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L161) (5 connections)
 - [test_fifty_hz_capture_is_not_a_thirty_hz_label_pass()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L63) (5 connections)
 - [test_rejects_recording_failures()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L80) (5 connections)
 - [test_samples_detect_invalid_imu_and_timing()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L109) (5 connections)
 - [test_supported_band_does_not_claim_research_readiness()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L72) (5 connections)
 - [recorder_command()](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py#L329) (4 connections)
 - [fixture_reports()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L27) (4 connections)
-- *... and 17 more nodes in this community*
+- [test_battery_empty_frame_is_valid_but_bad_calibration_is_not()](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py#L178) (4 connections)
+- *... and 14 more nodes in this community*
 
 ## Class Diagram
 
@@ -51,12 +51,11 @@ classDiagram
 
 - [/home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/record_outdoor.py)
 - [/home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py](file:///home/holetown/resource_aware_exploration/scripts/field/tests/test_record_outdoor.py)
-- [/home/holetown/resource_aware_exploration/scripts/merge_datasets.py](file:///home/holetown/resource_aware_exploration/scripts/merge_datasets.py)
 
 ## Audit Trail
 
-- EXTRACTED: 151 (64%)
-- INFERRED: 85 (36%)
+- EXTRACTED: 146 (70%)
+- INFERRED: 64 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

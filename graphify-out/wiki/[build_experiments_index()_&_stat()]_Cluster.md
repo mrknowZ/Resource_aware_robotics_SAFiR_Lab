@@ -12,18 +12,18 @@
 - [build_datasets_index()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L665) (9 connections)
 - [search()](file:///home/holetown/resource_aware_exploration/ml/costmap/multiobjective.py#L215) (9 connections)
 - [load_json()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L80) (7 connections)
+- [results_status()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L534) (7 connections)
 - [md_cell()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L87) (6 connections)
-- [results_status()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L534) (6 connections)
 - [crash_report()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L86) (6 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L316) (6 connections)
 - [query_sim()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L143) (6 connections)
+- [unreal_processes()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L60) (6 connections)
 - [citation_texts()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L393) (5 connections)
 - [first_git_date()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L108) (5 connections)
 - [folder_note()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L372) (5 connections)
 - [git_tracked_counts()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L118) (5 connections)
 - [load_sessions()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L200) (5 connections)
 - [print_report()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L221) (5 connections)
-- [unreal_processes()](file:///home/holetown/resource_aware_exploration/scripts/sim_status.py#L60) (5 connections)
 - [main()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L706) (4 connections)
 - [pose_flags()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L320) (4 connections)
 - [shorten()](file:///home/holetown/resource_aware_exploration/scripts/index_records.py#L165) (4 connections)
@@ -44,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 213 (83%)
-- INFERRED: 45 (17%)
+- EXTRACTED: 213 (82%)
+- INFERRED: 47 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

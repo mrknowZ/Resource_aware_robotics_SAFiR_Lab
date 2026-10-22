@@ -2,7 +2,7 @@
   "hotspots": [
     {
       "label": "main()",
-      "risk": 0.711,
+      "risk": 0.712,
       "type": "FUNCTION"
     },
     {
@@ -12,25 +12,25 @@
     },
     {
       "label": "main()",
-      "risk": 0.45,
-      "type": "FUNCTION"
-    },
-    {
-      "label": "build()",
-      "risk": 0.389,
+      "risk": 0.461,
       "type": "FUNCTION"
     },
     {
       "label": "MapFreshnessProbe",
       "risk": 0.383,
       "type": "CLASS"
+    },
+    {
+      "label": "build()",
+      "risk": 0.355,
+      "type": "FUNCTION"
     }
   ],
   "blast_radius": {
-    "OPEN": 196,
+    "OPEN": 199,
     "path": 167,
     "guard_outputs()": 110,
-    "load()": 107,
+    "load()": 109,
     "add_overwrite_argument()": 78
   }
 }

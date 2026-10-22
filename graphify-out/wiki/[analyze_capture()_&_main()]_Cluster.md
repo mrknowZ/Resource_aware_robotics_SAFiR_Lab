@@ -1,6 +1,6 @@
 # [analyze_capture() & main()] Cluster
 
-> 61 nodes · cohesion 0.06
+> 60 nodes · cohesion 0.06
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - [roll_pitch_deg()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L175) (4 connections)
 - [window_flags()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L251) (4 connections)
 - [window_ref_curvature()](file:///home/holetown/resource_aware_exploration/scripts/trajectory_outcomes.py#L207) (4 connections)
-- *... and 36 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
@@ -42,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 167 (74%)
-- INFERRED: 58 (26%)
+- EXTRACTED: 166 (74%)
+- INFERRED: 57 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---
