@@ -1,0 +1,64 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Terrain (survey DEM, survey photo colours)
+      Enabled: true
+      Style: Boxes
+      Size (m): 0.5
+      Color Transformer: RGB8
+      Topic: {Value: /pred/terrain, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/PointCloud2
+      Name: TRUE terrain (depth image), coloured by height
+      Enabled: false
+      Style: Boxes
+      Size (m): 0.5
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Value Bounds: false
+      Min Value: -3
+      Max Value: 2.5
+      Topic: {Value: /pred/terrain, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Terrain from the PHOTO alone (Depth Anything), coloured by height
+      Enabled: false
+      Style: Boxes
+      Size (m): 0.5
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Value Bounds: false
+      Min Value: -3
+      Max Value: 2.5
+      Topic: {Value: /pred/terrain_photo, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Lanes L1-L8
+      Enabled: true
+      Topic: {Value: /pred/lanes, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Segment input (footprint, height-map patch, numbers)
+      Enabled: true
+      Topic: {Value: /pred/segment, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+    - Class: rviz_default_plugins/Image
+      Name: Model input (UAV image | height map)
+      Enabled: true
+      Topic: {Value: /pred/inputs, Depth: 1, Durability Policy: Transient Local, Reliability Policy: Reliable, History Policy: Keep Last}
+  Global Options:
+    Fixed Frame: lake_map
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Follow segment
+      Target Frame: pred_segment
+      Distance: 14
+      Pitch: 0.55
+      Yaw: 3.6
+      Focal Point: {X: 0, Y: 0, Z: 0}
+Window Geometry:
+  Width: 1500
+  Height: 950

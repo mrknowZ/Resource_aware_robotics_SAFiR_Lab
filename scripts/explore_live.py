@@ -476,7 +476,8 @@ def main():
         cands, best, _, _ = decide(world, known, pos, start, a.policy, budget, E_used, trav, dist_home, prev_home,
                                    v_plan=a.speed, region=region, correct=correct)
         area = live.area_m2() if live is not None else float((known & ((world.cls == 1) | (world.cls == 2))).sum()) * world.res ** 2
-        info = f"{a.policy} decision {k}\nenergy {E_used / 1000:.1f}/{a.budget_kj:g} kJ\narea {area:.0f} m2"
+        info = (f"{a.policy} decision {k}\nbattery left {(budget - E_used) / 1000:.1f}/{a.budget_kj:g} kJ "
+                f"(used {E_used / 1000:.1f})\narea {area:.0f} m2")
         if correct is not None:
             sm = model.summary()
             info += (f"\nlearned ({sm['legs']} legs): time x{sm['k_T']['grass']:.2f} grass x{sm['k_T']['sand']:.2f} sand"

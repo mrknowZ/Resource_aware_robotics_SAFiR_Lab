@@ -16,8 +16,8 @@ import numpy as np
 from .frontier import frontier_clusters
 from .planner import dijkstra, extract, path_outcomes
 
-DEFAULT_W = {"A": 1.0, "T": 0.3, "E": 0.5, "V": 0.2, "C": 0.05}
-SCALE = {"A": 100.0, "T": 60.0, "E": 10000.0, "V": 0.2, "C": 1.0}
+DEFAULT_W = {"A": 1.0, "T": 0.3, "E": 0.5, "V": 0.2}       # no compute term: compute is a run log (D-018)
+SCALE = {"A": 100.0, "T": 60.0, "E": 10000.0, "V": 0.2}
 
 
 def decide(world, known, pos, start, policy, energy_budget_j, E_used, trav, dist_home, prev_home, v_plan=0.7,

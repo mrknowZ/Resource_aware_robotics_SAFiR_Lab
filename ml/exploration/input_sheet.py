@@ -120,9 +120,9 @@ def render(world, imagery, cand, *, k, policy, v_plan, E_used, budget_j, reserve
     d.text((24, 52), "SIMULATION · simulated Husky · energy is MODELLED (Husky A200 battery model) · not a Jackal result",
            font=font(15), fill=MUTED)
     # flow banner
-    boxes = [("INPUTS", "drone survey photo → surface map + elevation map\nplanned path x  +  planned speed ẋ"),
-             ("MODEL f", "per 2.5 m segment:\ntime, energy, vibration, risk"),
-             ("OUTPUTS", "time · energy · new area\nvibration · risk → score")]
+    boxes = [("INPUTS", "UAV view (→ surface + height map); robot, sensors fixed\ntrajectory reference: path x, speed ẋ"),
+             ("MODEL f", "per 2.5 m segment, summed along the path\n(D-018 contract)"),
+             ("OUTPUTS", "1 time · 2 energy + battery left · 3 new area\n4 traversability · 5 risk (gate)")]
     bx = 24
     for i, (t, sub) in enumerate(boxes):
         w = 455
@@ -183,9 +183,11 @@ def render(world, imagery, cand, *, k, policy, v_plan, E_used, budget_j, reserve
     # totals, risk, battery, score
     y2 = y1 + 230
     d.text((x0, y2), "4  Outputs for the whole path and the decision", font=font(17, True), fill=FG)
-    tot = (f"length {o['L']:.1f} m   ·   time {o['T']:.1f} s   ·   energy {o['E'] / 1000:.2f} kJ   ·   "
-           f"vibration {o['V']:.3f}   ·   new area {cand['gain_m2']:.0f} m²")
-    d.text((x0, y2 + 30), tot, font=font(15), fill=FG)
+    left = budget_j - E_used - o["E"]
+    tot = (f"length {o['L']:.1f} m  ·  1 time {o['T']:.1f} s  ·  2 energy {o['E'] / 1000:.2f} kJ, battery left "
+           f"{left / 1000:.1f} of {budget_j / 1000:.0f} kJ  ·  3 new area {cand['gain_m2']:.0f} m² (seen from the goal)\n"
+           f"4 traversability: vibration {o['V']:.3f} (Δv not predicted)")
+    d.multiline_text((x0, y2 + 26), tot, font=font(15), fill=FG, spacing=2)
     smax, cob, cwa = limits
     ok_s, ok_o, ok_w = o["max_slope"] <= smax, o["min_clear_obst"] >= cob, o["min_clear_water"] >= cwa
     gate = [(f"max slope {o['max_slope']:.1f}° (limit {smax:g}°)", ok_s),
@@ -193,9 +195,9 @@ def render(world, imagery, cand, *, k, policy, v_plan, E_used, budget_j, reserve
             (f"closest water {o['min_clear_water']:.1f} m (min {cwa:g} m)", ok_w)]
     for i, (t, ok) in enumerate(gate):
         c = OK if ok else BAD
-        d.ellipse((x0, y2 + 64 + i * 22, x0 + 12, y2 + 76 + i * 22), fill=c)
-        d.text((x0 + 20, y2 + 61 + i * 22), ("risk gate: " if i == 0 else "") + t, font=font(14), fill=FG)
-    yb = y2 + 134
+        d.ellipse((x0, y2 + 74 + i * 22, x0 + 12, y2 + 86 + i * 22), fill=c)
+        d.text((x0 + 20, y2 + 71 + i * 22), ("5 risk gate (map proxies): " if i == 0 else "") + t, font=font(14), fill=FG)
+    yb = y2 + 144
     if policy == "B4" and cand.get("E_back") is not None:
         need = E_used + o["E"] + cand["E_back"] + reserve_j
         c = OK if need <= budget_j else BAD

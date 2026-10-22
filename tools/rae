@@ -118,6 +118,7 @@ rae -- everyday commands for the UAV terrain-awareness project (simulator only)
     rae sim stop [--force]             stop the standalone simulator (never an editor) and RViz
     rae rviz [start|stop|status]       RViz: live LiDAR + terrain map of the running simulator
     rae explore [rviz | options]       watch the explorer's candidates and chosen paths in RViz (sim)
+    rae predictor [options]            RViz: predictor input per segment, UAV image + height map (offline)
   Move things (simulation only)
     rae drone up [--agl 10]            get the drone airborne above the Husky
     rae drone follow [--agl] [--lead]  drone stays above the Husky with its heading (Ctrl-C stops)
@@ -219,6 +220,19 @@ rae explore [--policy B1|B3|B4] [--budget-kj KJ] [--area all|east|west|centre | 
   Output: experiments/<YYYYmmdd_HHMMSS>_explore_<policy>/ (console.txt, decisions.jsonl, legs/, summary.json)
   Example:  rae explore rviz
             rae explore --policy B4 --budget-kj 60 --area east --step
+EOF2
+}
+help_predictor() { cat <<'EOF2'
+rae predictor [--seg ID | --drives SUBSTR.. [--all]] [--period S] [--zscale K] [--gain G]
+  Offline, read-only (no simulator, no vehicle). Opens RViz (config/rviz/predictor_inputs.rviz)
+  and runs scripts/predictor_input_rviz.py: the survey-depth terrain coloured by the survey photo,
+  lanes L1-L8, and for each 2.5 m segment its 4 m input footprint, the height-map patch as raised
+  cells, the UAV image | height map image, the height-map features and all measured outputs
+  (T, dv, energy, Mz, Mw gyro, tilt, d_min, new area). Default: one segment per lane, 3 s each.
+  Data: results/20261020_predictor_dem/ (build_dem_inputs.py must have run).
+  Stop: Ctrl-C (RViz stays open; close its window).
+  Example:  rae predictor
+            rae predictor --seg ls_L1_v070_r101_k05 --zscale 3
 EOF2
 }
 help_rviz() { cat <<'EOF'
@@ -942,6 +956,17 @@ cmd_explore() {
     run bash -c "source $ROS_SETUP && exec $MLPY scripts/explore_live.py $*"
 }
 
+cmd_predictor() {
+    wants_help "$@" && { help_predictor; return 0; }
+    [ -f "$ROS_SETUP" ] || die "ROS 2 not found: $ROS_SETUP"
+    [ -f results/20261020_predictor_dem/dem_features.npz ] || die "height-map inputs missing: .venv-terrain/bin/python results/20261020_predictor_dem/build_dem_inputs.py"
+    mkdir -p log
+    local logf; logf=log/rviz_predictor_$(date +%Y%m%d_%H%M%S).log
+    run setsid -f nohup bash -c "source $ROS_SETUP && exec rviz2 -d config/rviz/predictor_inputs.rviz" > "$logf" 2>&1 < /dev/null
+    say "RViz (predictor input view) started; log $logf"
+    run bash -c "source $ROS_SETUP && exec $MLPY -u scripts/predictor_input_rviz.py $*"
+}
+
 cmd_rviz() {
     local sub=${1:-status}; shift || true
     case $sub in
@@ -1035,6 +1060,7 @@ main() {
         sim)       cmd_sim "$@" ;;
         rviz)      cmd_rviz "$@" ;;
         explore)   cmd_explore "$@" ;;
+        predictor) cmd_predictor "$@" ;;
         drone)     cmd_drone "$@" ;;
         husky)     cmd_husky "$@" ;;
         survey)    cmd_survey "$@" ;;
