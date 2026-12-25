@@ -110,16 +110,6 @@ A code-only copy without data, slides, images or AI-assistant files is published
 Target: Ubuntu 22.04, ROS 2 Humble, Python 3.10. Which Python runs what is listed in
 [docs/knowledge_base/tooling.md](docs/knowledge_base/tooling.md).
 
-## Safety and integrity
-
-Read [AGENTS.md](AGENTS.md):
-- Never automatically command a physical robot. The simulator may be controlled automatically.
-- Never fabricate data, and never report a null or invalid result as a success.
-- Keep simulated and real data separate.
-
-Some legacy scripts are hazardous: they kill every editor, publish `/cmd_vel`, run `git add .`, or sync 22 GB to
-the robot. They are listed with warnings in [scripts/README.md](scripts/README.md) and
-[docs/audit/CLEANUP_REPORT_2026-09-25.md](docs/audit/CLEANUP_REPORT_2026-09-25.md).
 
 ## Repository navigation (2026-10-16)
 
