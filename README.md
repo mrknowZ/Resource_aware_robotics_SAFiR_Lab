@@ -7,7 +7,7 @@ risk of driving there. A classical utility then picks the next frontier, under a
 reserve. Robots: the Clearpath **Jackal** for field work, and a simulated **Husky** in HERCULES (Unreal Engine +
 Cosys-AirSim).
 
-## Inputs and outputs (decision D-018, 2026-10-21: exactly these, not more and not less)
+## Inputs and outputs 
 | Inputs | Output metrics (per 2.5 m segment, summed along the path) |
 |---|---|
 | 1. UAV aerial view | 1. time (s) |
