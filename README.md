@@ -111,6 +111,4 @@ Target: Ubuntu 22.04, ROS 2 Humble, Python 3.10. Which Python runs what is liste
 [docs/knowledge_base/tooling.md](docs/knowledge_base/tooling.md).
 
 
-## Repository navigation (2026-10-16)
 
-Start with [the folder guide](docs/STRUCTURE.md), [complete source index](docs/audit/SOURCE_INDEX.md), and [current audit/status](docs/audit/REPOSITORY_STATUS_2026-10-16.md). Regenerate the source index with `rae structure --write`.
